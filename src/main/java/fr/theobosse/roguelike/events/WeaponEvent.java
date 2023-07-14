@@ -33,33 +33,6 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        World world = player.getWorld();
-        Location loc = player.getEyeLocation();
-
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null) return;
-
-        NamespacedKey key = new NamespacedKey(RogueLike.instance, "name");
-        PersistentDataContainer container = itemMeta.getPersistentDataContainer();
-        String id = container.get(key, PersistentDataType.STRING);
-        Weapon weapon = Weapon.getWeapon(id);
-
-        // check for cooldown
-        if (player.getCooldown(itemStack.getType()) > 0) return;
-
-        if (weapon == null) return;
-        if (weapon.getProjectile() == null) return;
-
-        double projSpeed = weapon.getProjectileSpeed();
-
-        // Create & spawn arrow
-        Projectile p = (Projectile) world.spawnEntity(loc, EntityType.fromName(weapon.getProjectile()));
-
-        Vector dirVec = player.getLocation().getDirection().normalize().multiply(projSpeed);
-        p.setVelocity(dirVec);
-
-        // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
+        boolean success = Weapon.shoot(player);
     }
 }

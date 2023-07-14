@@ -4,15 +4,21 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.ItemBuilder;
+import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
+import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationOptions;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -79,38 +85,85 @@ public class Weapon {
             weapons.add(new Weapon(Objects.requireNonNull(config.getConfigurationSection(id))));
     }
 
-
     public ItemStack build() {
-        ItemBuilder ib = new ItemBuilder(Objects.requireNonNull(section.getConfigurationSection("item")));
-        setName(ib.getName());
-        ib.setName(ib.getName());
-        ib.setUnbreakable(true);
+        ConfigurationSection itemSection = section.getConfigurationSection("item");
+        ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
+        setName(itemBuilder.getName());
+        itemBuilder.setName(itemBuilder.getName());
+        itemBuilder.setUnbreakable(true);
         lore = new ArrayList<>();
         lore.add("§a");
 
         if (damage != 0) {
-            lore.add("§c§lDEGATS : §c" + damage);
-            ib.setDamage(damage);
+            lore.add("§c§l☠ Damage : §c" + damage);
+            itemBuilder.setDamage(damage);
         } if (speed != 0) {
-            lore.add("§b§lVITESSE : §b" + speed);
-            ib.setSpeed(speed * 0.2);
+            lore.add("§b§l☄ Speed : §b" + speed);
+            itemBuilder.setSpeed(speed * 0.2);
         } if (attackSpeed != 0) {
-            lore.add("§6§lVITESSE D'ATTAQUE : §6" + attackSpeed);
-            ib.setAttackSpeed(attackSpeed);
+            lore.add("§6§lAttack speed : §6" + attackSpeed);
+            itemBuilder.setAttackSpeed(attackSpeed);
         }
 
-        ib.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
-        ib.getFlags().add(ItemFlag.HIDE_UNBREAKABLE);
-        ib.getLore().addAll(lore);
-        ItemStack item = ib.getItem();
+        itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
+        itemBuilder.getFlags().add(ItemFlag.HIDE_UNBREAKABLE);
+        itemBuilder.getLore().addAll(lore);
+        ItemStack item = itemBuilder.getItem();
 
         ItemMeta im = item.getItemMeta();
         if (im == null) return null;
         PersistentDataContainer container = im.getPersistentDataContainer();
+        container.set(new NamespacedKey(RogueLike.instance, "type"), PersistentDataType.STRING, "weapon");
         container.set(new NamespacedKey(RogueLike.instance, "id"), PersistentDataType.STRING, id);
         container.set(new NamespacedKey(RogueLike.instance, "ammo"), PersistentDataType.INTEGER, maxAmmo);
         item.setItemMeta(im);
         return item;
+    }
+
+    private static boolean isWeapon(ItemMeta itemMeta) {
+        NamespacedKey key = new NamespacedKey(RogueLike.instance, "weapon");
+        if (! itemMeta.getPersistentDataContainer().getKeys().contains(key))
+            return false;
+        return itemMeta.getPersistentDataContainer().get(key, PersistentDataType.BOOLEAN);
+    }
+
+    public static boolean shoot(Player player) {
+        World world = player.getWorld();
+        Location loc = player.getEyeLocation();
+
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta == null)
+            return false;
+
+        if (!isWeapon(itemMeta))
+            return false;
+
+        NamespacedKey key = new NamespacedKey(RogueLike.instance, "name");
+        PersistentDataContainer container = itemMeta.getPersistentDataContainer();
+        String id = container.get(key, PersistentDataType.STRING);
+        Weapon weapon = Weapon.getWeapon(id);
+
+        // check for cooldown
+        if (player.getCooldown(itemStack.getType()) > 0)
+            return false;
+
+        if (weapon == null)
+            return false;
+        if (weapon.getProjectile() == null)
+            return false;
+
+        double projSpeed = weapon.getProjectileSpeed();
+
+        // Create & spawn arrow
+        Projectile p = (Projectile) world.spawnEntity(loc, EntityType.fromName(weapon.getProjectile()));
+
+        Vector dirVec = player.getLocation().getDirection().normalize().multiply(projSpeed);
+        p.setVelocity(dirVec);
+
+        // Reset cooldown
+        player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
+        return true
     }
 
     public String getItemClass() {

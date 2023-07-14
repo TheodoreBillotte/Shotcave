@@ -28,13 +28,15 @@ public class WeaponEvent implements Listener {
 
     @EventHandler
     public void shoot(PlayerInteractEvent event) {
-        if (!event.getAction().equals(Action.RIGHT_CLICK_AIR) && !event.getAction().equals(Action.RIGHT_CLICK_BLOCK)) return;
+        Action action = event.getAction();
+        if (!action.equals(Action.RIGHT_CLICK_AIR) && !action.equals(Action.RIGHT_CLICK_BLOCK))
+            return;
 
         Player player = event.getPlayer();
         World world = player.getWorld();
         Location loc = player.getEyeLocation();
 
-        ItemStack itemStack = player.getItemInHand();
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
         ItemMeta itemMeta = itemStack.getItemMeta();
         if (itemMeta == null) return;
 

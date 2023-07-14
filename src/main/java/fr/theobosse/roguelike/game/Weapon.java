@@ -2,12 +2,12 @@ package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.NamespacedKey;
+import org.bukkit.configuration.ConfigurationOptions;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Damageable;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -24,7 +24,6 @@ public class Weapon {
 
     private final ConfigurationSection section;
     private final String id;
-    private int ammo;
     private int maxAmmo;
     private String name;
     private String description;
@@ -43,7 +42,9 @@ public class Weapon {
     private int fireLen;
 
     public Weapon(ConfigurationSection section) {
-        ItemBuilder ib = new ItemBuilder(Objects.requireNonNull(section.getConfigurationSection("item")));
+        ConfigurationSection itemSection = section.getConfigurationSection("item");
+        ItemBuilder ib = new ItemBuilder(itemSection);
+
         this.section = section;
         this.id = section.getCurrentPath();
         this.name = ib.getName();
@@ -52,7 +53,6 @@ public class Weapon {
         this.damage = section.getInt("damage");
         this.speed = section.getDouble("speed");
         this.attackSpeed = section.getDouble("attack-speed");
-        this.ammo = section.getInt("ammo");
         this.maxAmmo = section.getInt("ammo");
         this.cooldown = section.getInt("cooldown");
 
@@ -63,7 +63,6 @@ public class Weapon {
         // Projectiles
         this.projectile = section.getString("projectile");
         this.projectileSpeed = section.getDouble("projectile-speed");
-        this.ammo = section.getInt("ammo");
     }
 
     public static Weapon getWeapon(String id) {
@@ -83,7 +82,7 @@ public class Weapon {
     public ItemStack build() {
         ItemBuilder ib = new ItemBuilder(Objects.requireNonNull(section.getConfigurationSection("item")));
         setName(ib.getName());
-        ib.setName(ib.getName() + " §6§l>> §e" + ammo);
+        ib.setName(ib.getName());
         ib.setUnbreakable(true);
         lore = new ArrayList<>();
         lore.add("§a");
@@ -184,10 +183,6 @@ public class Weapon {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public void setAmmo(int ammo) {
-        this.ammo = ammo;
     }
 
     public void setProjectile(String proj) {

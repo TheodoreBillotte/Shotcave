@@ -47,6 +47,7 @@ public class Weapon {
 
         this.section = section;
         this.id = section.getCurrentPath();
+
         this.name = ib.getName();
         this.description = section.getString("description");
         this.itemClass = section.getString("class");
@@ -104,9 +105,10 @@ public class Weapon {
         ItemStack item = ib.getItem();
 
         ItemMeta im = item.getItemMeta();
+        if (im == null) return null;
         PersistentDataContainer container = im.getPersistentDataContainer();
         container.set(new NamespacedKey(RogueLike.instance, "id"), PersistentDataType.STRING, id);
-        container.set(new NamespacedKey(RogueLike.instance, "ammo"), PersistentDataType.INTEGER, ammo);
+        container.set(new NamespacedKey(RogueLike.instance, "ammo"), PersistentDataType.INTEGER, maxAmmo);
         item.setItemMeta(im);
         return item;
     }
@@ -135,8 +137,8 @@ public class Weapon {
         return speed;
     }
 
-    public int getAmmo() {
-        return ammo;
+    public int getMaxAmmo() {
+        return maxAmmo;
     }
 
     public String getId() {

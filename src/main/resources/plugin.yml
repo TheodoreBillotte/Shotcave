@@ -1,16 +1,12 @@
 name: RogueLike
 version: '${project.version}'
 main: fr.theobosse.roguelike.RogueLike
-api-version: 1.18
+api-version: 1.20.1
 prefix: RL
 authors: [ Theobosse, Yolwoocle, Gouspourd ]
 description: Plugin de RogueLike sur Minecraft par des gens cons :))))
 website: yolwoocle.github.io
 commands:
-  gen:
-    aliases:
-      - generate
-    description: Génère une map
   weapon:
     aliases: [wp]
     description: Give specific weapon to a player

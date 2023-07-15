@@ -4,9 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.ItemBuilder;
-import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
-import org.bukkit.World;
+import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationOptions;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -18,6 +16,8 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 
+import javax.annotation.Nullable;
+import javax.xml.crypto.Data;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -49,6 +49,8 @@ public class Weapon {
 
     public Weapon(ConfigurationSection section) {
         ConfigurationSection itemSection = section.getConfigurationSection("item");
+        if (itemSection == null)
+            throw new NullPointerException("Item section is null");
         ItemBuilder ib = new ItemBuilder(itemSection);
 
         this.section = section;
@@ -60,7 +62,7 @@ public class Weapon {
         this.damage = section.getInt("damage");
         this.speed = section.getDouble("speed");
         this.attackSpeed = section.getDouble("attack-speed");
-        this.maxAmmo = section.getInt("ammo");
+        this.maxAmmo = section.getInt("max-ammo");
         this.cooldown = section.getInt("cooldown");
         this.range = section.getDouble("range");
 
@@ -80,6 +82,27 @@ public class Weapon {
         return null;
     }
 
+    @Nullable
+    public static Weapon getWeapon(Player player) {
+        return getWeapon(player.getInventory().getItemInMainHand());
+    }
+
+    @Nullable
+    public static Weapon getWeapon(ItemStack itemStack) {
+        if (itemStack == null) {
+            return null;
+        }
+        DataManager dataManager = new DataManager(itemStack);
+        if (! dataManager.get("type", PersistentDataType.STRING).equals("weapon")) {
+            return null;
+        }
+        String id = dataManager.get("id", PersistentDataType.STRING);
+        if (id == null) {
+            return null;
+        }
+        return getWeapon(id);
+    }
+
     public static void load() {
         YamlConfiguration config = Configs.getConfig("weapons");
         for (String id : config.getKeys(false))
@@ -96,13 +119,13 @@ public class Weapon {
         lore.add("§a");
 
         if (damage != 0) {
-            lore.add("§c§l☠ Damage : §c" + damage);
+            lore.add("§c☠ Damage : §a" + damage);
             itemBuilder.setDamage(damage);
         } if (speed != 0) {
-            lore.add("§b§l☄ Speed : §b" + speed);
+            lore.add("§b☄ Speed : §a" + speed);
             itemBuilder.setSpeed(speed * 0.2);
         } if (attackSpeed != 0) {
-            lore.add("§6§lAttack speed : §6" + attackSpeed);
+            lore.add("§6Attack speed : §a" + attackSpeed);
             itemBuilder.setAttackSpeed(attackSpeed);
         }
 
@@ -122,28 +145,36 @@ public class Weapon {
     }
 
     private static boolean isWeapon(ItemMeta itemMeta) {
-        NamespacedKey key = new NamespacedKey(RogueLike.instance, "weapon");
-        if (! itemMeta.getPersistentDataContainer().getKeys().contains(key))
+        NamespacedKey key = new NamespacedKey(RogueLike.instance, "type");
+        PersistentDataContainer data = itemMeta.getPersistentDataContainer();
+        if (! data.getKeys().contains(key))
             return false;
-        return itemMeta.getPersistentDataContainer().get(key, PersistentDataType.BOOLEAN);
+        return data.get(key, PersistentDataType.STRING).equals("weapon");
+    }
+
+    @Nullable
+    public static DataManager getWeaponData(Player player) {
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+        return getWeaponData(itemStack);
+    }
+
+    @Nullable
+    public static DataManager getWeaponData(ItemStack itemStack) {
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta == null || !isWeapon(itemMeta))
+            return null;
+        return new DataManager(itemStack);
     }
 
     public static boolean shoot(Player player) {
-        World world = player.getWorld();
-        Location loc = player.getEyeLocation();
-
         ItemStack itemStack = player.getInventory().getItemInMainHand();
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null)
+        DataManager container = getWeaponData(player);
+        if (container == null)
             return false;
 
-        if (!isWeapon(itemMeta))
-            return false;
-
-        NamespacedKey key = new NamespacedKey(RogueLike.instance, "name");
-        PersistentDataContainer container = itemMeta.getPersistentDataContainer();
-        String id = container.get(key, PersistentDataType.STRING);
+        String id = container.get("id", PersistentDataType.STRING);
         Weapon weapon = Weapon.getWeapon(id);
+        DataManager weaponDataManager = Weapon.getWeaponData(player);
 
         // check for cooldown
         if (player.getCooldown(itemStack.getType()) > 0)
@@ -162,7 +193,7 @@ public class Weapon {
 
         // Reset cooldown
         player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
-        return true
+        return true;
     }
 
     private static void shootProjectile(Player player, Weapon weapon) {

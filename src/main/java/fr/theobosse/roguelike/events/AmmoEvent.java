@@ -2,9 +2,12 @@ package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.game.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -13,11 +16,60 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 public class AmmoEvent implements Listener {
+    @EventHandler
+    public void onPlayerPickup(EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player))
+            return;
+
+        Player player = (Player) event.getEntity();
+
+        // Check if player item is ammo
+        ItemStack itemStack = event.getItem().getItemStack();
+        DataManager ammoDataManager = new DataManager(itemStack);
+        if (! ammoDataManager.get("type", PersistentDataType.STRING).equals("ammo")) {
+            return;
+        }
+        event.setCancelled(true);
+
+        // Check if player item is weapon
+        DataManager weaponDataManager = Weapon.getWeaponData(player);
+        if (weaponDataManager == null) {
+            return;
+        }
+
+        // Add ammo
+        Weapon weapon = Weapon.getWeapon(player);
+        if (weapon == null) {
+            return;
+        }
+        int stackSize = itemStack.getAmount();
+        int ammoPerItem =  ammoDataManager.get("amount", PersistentDataType.INTEGER);
+        int collectAmmoAmount = ammoPerItem * stackSize;
+
+        int playerAmmo = weaponDataManager.get("ammo", PersistentDataType.INTEGER);
+        int playerMaxAmmo = weapon.getMaxAmmo();
+        int missingAmmo = playerMaxAmmo - playerAmmo;
+
+        if (missingAmmo >= collectAmmoAmount) {
+            weaponDataManager.add("ammo", collectAmmoAmount);
+            event.getItem().remove();
+        } else {
+            int numItemsToCollect = missingAmmo / ammoPerItem;
+            weaponDataManager.add("ammo", numItemsToCollect * ammoPerItem);
+            itemStack.setAmount(itemStack.getAmount() - numItemsToCollect);
+        }
+
+        // Particles
+        Location location = event.getItem().getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, location, 10);
+        player.getWorld().playSound(location, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+    }
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void hitEvent(EntityDamageByEntityEvent event) {
@@ -60,7 +112,7 @@ public class AmmoEvent implements Listener {
             event.setCancelled(true);
             int weaponAmmo = wpData.get("ammo", PersistentDataType.INTEGER);
             int ammoAmount = ammoData.get("amount", PersistentDataType.INTEGER);
-            int maxWeaponAmmo = weapon.getAmmo();
+            int maxWeaponAmmo = weapon.getMaxAmmo();
 
             if (ammoAmount > 0 && weaponAmmo != maxWeaponAmmo) {
                 int newAmmo = event.getClick().isShiftClick() ? Math.min(ammoAmount, maxWeaponAmmo - weaponAmmo) : 1;
@@ -76,7 +128,7 @@ public class AmmoEvent implements Listener {
         }
     }
 
-    @EventHandler
+    /*@EventHandler
     public void onCollect(EntityPickupItemEvent event) {
         // Called when a player collects ammo
         if (!(event.getEntity() instanceof Player)) return;
@@ -106,7 +158,7 @@ public class AmmoEvent implements Listener {
         updateAmmoDisplay(is);
         event.setCancelled(true);
         item.remove();
-    }
+    }*/
 
     public void updateWeaponDisplay(ItemStack is) {
         DataManager data = new DataManager(is);
@@ -116,7 +168,7 @@ public class AmmoEvent implements Listener {
 
         int ammo = data.get("ammo", PersistentDataType.INTEGER);
         String name = weapon.getName();
-        int maxAmmo = weapon.getAmmo();
+        int maxAmmo = weapon.getMaxAmmo();
 
         if (ammo > 0)
             im.setDisplayName(name + " §6§l>> §e" + ammo + " §6/ §e" + maxAmmo);

@@ -10,9 +10,7 @@ import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationOptions;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -21,6 +19,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
@@ -37,6 +36,7 @@ public class Weapon {
     private String itemClass;
     private double speed;
     private double attackSpeed;
+    private double range;
     private ArrayList<String> lore;
 
     // Projectiles
@@ -62,6 +62,7 @@ public class Weapon {
         this.attackSpeed = section.getDouble("attack-speed");
         this.maxAmmo = section.getInt("ammo");
         this.cooldown = section.getInt("cooldown");
+        this.range = section.getDouble("range");
 
         // Fire
         this.isFire = section.getInt("is-fire");
@@ -147,23 +148,59 @@ public class Weapon {
         // check for cooldown
         if (player.getCooldown(itemStack.getType()) > 0)
             return false;
-
         if (weapon == null)
             return false;
         if (weapon.getProjectile() == null)
             return false;
-
-        double projSpeed = weapon.getProjectileSpeed();
+        if (weaponDataManager.get("ammo", PersistentDataType.INTEGER) <= 0) {
+            return false;
+        }
 
         // Create & spawn arrow
-        Projectile p = (Projectile) world.spawnEntity(loc, EntityType.fromName(weapon.getProjectile()));
-
-        Vector dirVec = player.getLocation().getDirection().normalize().multiply(projSpeed);
-        p.setVelocity(dirVec);
+        //shootProjectile(player, weapon);
+        shootRaycast(player, weapon, 0.1f);
 
         // Reset cooldown
         player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
         return true
+    }
+
+    private static void shootProjectile(Player player, Weapon weapon) {
+        double projSpeed = weapon.getProjectileSpeed();
+        World world = player.getWorld();
+        Location loc = player.getEyeLocation();
+        Vector dirVec = player.getLocation().getDirection().normalize();
+
+        Projectile p = (Projectile) world.spawnEntity(loc, EntityType.fromName(weapon.getProjectile()));
+        p.setVelocity(dirVec.multiply(projSpeed));
+    }
+
+    private static void shootRaycast(Player player, Weapon weapon, double precision) {
+        Location loc = player.getEyeLocation().clone();
+        Vector dirVecUnit = player.getLocation().getDirection();
+        Vector dirVec = dirVecUnit.multiply(precision);
+        World world = player.getWorld();
+
+        for (double m = 0.0f; m <= 10f; m += precision) {
+            loc.add( dirVec );
+            world.spawnParticle(Particle.REDSTONE, loc, 1, 0, 0, 0, 0.1,
+                    new Particle.DustOptions(Color.GRAY, 0.5F));
+
+            if (loc.getBlock().getType().isSolid()) {
+                world.spawnParticle(Particle.REDSTONE, loc, 1, 0, 0, 0, 0.1,
+                        new Particle.DustOptions(Color.GRAY, 0.8F));
+                break;
+            }
+            Collection<Entity> collide = world.getNearbyEntities(loc, .2, .2, .2, (e) -> e instanceof Damageable && e != player);
+            if (!collide.isEmpty()) {
+                collide.forEach(e -> {
+                    Damageable damageable = (Damageable) e;
+                    damageable.damage(weapon.getDamage());
+                    damageable.setVelocity(damageable.getVelocity().add( dirVecUnit.multiply(5) ));
+                });
+                break;
+            }
+        }
     }
 
     public String getItemClass() {
@@ -210,6 +247,22 @@ public class Weapon {
         return projectileSpeed;
     }
 
+    public int getFireLen() {
+        return fireLen;
+    }
+
+    public int getIsFire() {
+        return isFire;
+    }
+
+    public double getRange() {
+        return range;
+    }
+
+    public int getDamage() {
+        return damage;
+    }
+
     /// Setters
 
     public void setSpeed(double speed) {
@@ -252,11 +305,4 @@ public class Weapon {
         this.projectileSpeed = projectileSpeed;
     }
 
-    public int getFireLen() {
-        return fireLen;
-    }
-
-    public int getIsFire() {
-        return isFire;
-    }
 }

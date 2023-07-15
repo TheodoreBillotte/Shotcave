@@ -3,14 +3,14 @@ WoodenKnife:
   damage: 1
   attack-speed: 0.1
   speed: 0.1
-  ammo: 100
+  max-ammo: 100
   item:
     type: "WOODEN_SWORD"
     name: "§eCoûteau de bois"
     lore: ["§7Un coûteau, c'est un coûteau."]
 
 FireSaber:
-  class: DAGUE
+  clasas: DAGUE
   damage: 4
   attack-speed: 0.1
   speed: 0.2
@@ -38,7 +38,7 @@ SpeedItem:
   damage: 1
   attack-speed: 0.1
   speed: 10
-  ammo: 100
+  max-ammo: 100
   item:
     type: "HONEYCOMB"
     name: "§eFast boi"
@@ -47,12 +47,14 @@ SpeedItem:
 
 ArrowGun:
   class: PROJECTILE
+  max-ammo: 200
   damage: 1
   attack-speed: 0.1
   speed: 0.2
   durability: 100
   projectile: ARROW
-  cooldown: 40
+  cooldown: 1
+  range: 10.0
   item:
     type: "LEATHER_HORSE_ARMOR"
     name: "§eArrow Gun"

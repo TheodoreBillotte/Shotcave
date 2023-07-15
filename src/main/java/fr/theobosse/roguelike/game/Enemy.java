@@ -9,10 +9,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Mob;
-import org.bukkit.entity.Zombie;
+import org.bukkit.entity.*;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
@@ -66,6 +63,9 @@ public class Enemy {
 
         e.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(damage);
         e.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed * 0.2);
+        e.setNoDamageTicks(0);
+        e.setMaximumNoDamageTicks(0);
+        e.setNoActionTicks(0);
 
         if (section.contains("equipment.helmet"))
             e.getEquipment().setHelmet(LootCrateEvent.getItem(section, "equipment.helmet"));

@@ -1,7 +1,7 @@
 name: RogueLike
 version: '${project.version}'
 main: fr.theobosse.roguelike.RogueLike
-api-version: 1.20.1
+api-version: 1.20
 prefix: RL
 authors: [ Theobosse, Yolwoocle, Gouspourd ]
 description: Plugin de RogueLike sur Minecraft par des gens cons :))))
@@ -18,3 +18,6 @@ commands:
   ammo:
     aliases: [am]
     description: Give ammo to a player
+  generate:
+    aliases: [gen]
+    description: Generate a dungeon

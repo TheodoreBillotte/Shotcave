@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
+import fr.theobosse.roguelike.generation.DungeonGenerator;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -8,11 +9,19 @@ import org.jetbrains.annotations.NotNull;
 
 public class GenerationCommand implements CommandExecutor {
 
+
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if (!(sender instanceof Player)) return false;
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
+        if (!(sender instanceof Player)) {
+            sender.sendMessage("§cVous ne pouvez pas donner d'item à la console !");
+            return true;
+        }
+
         Player player = (Player) sender;
-        player.sendMessage("§eGeneration is comming soon !");
+        player.sendMessage("§aGénération du donjon en cours...");
+        DungeonGenerator generator = new DungeonGenerator();
+        generator.generate(player.getLocation());
+        player.sendMessage("§aGénération du donjon terminée !");
         return true;
     }
 }

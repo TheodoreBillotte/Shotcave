@@ -1,10 +1,6 @@
 package fr.theobosse.roguelike;
 
-import fr.theobosse.roguelike.commands.AmmoCommand;
-import fr.theobosse.roguelike.commands.GenerationCommand;
-import fr.theobosse.roguelike.commands.LootCrateCommand;
-import fr.theobosse.roguelike.commands.MobCommand;
-import fr.theobosse.roguelike.commands.WeaponCommand;
+import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.AmmoEvent;
 import fr.theobosse.roguelike.events.EnemiesEvent;
 import fr.theobosse.roguelike.events.LootCrateEvent;
@@ -12,6 +8,7 @@ import fr.theobosse.roguelike.events.WeaponEvent;
 import fr.theobosse.roguelike.game.Enemy;
 import fr.theobosse.roguelike.game.LootCrate;
 import fr.theobosse.roguelike.game.Weapon;
+import fr.theobosse.roguelike.gui.PlayerDataGUI;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -38,10 +35,10 @@ public final class RogueLike extends JavaPlugin {
 
         // COMMANDS
         getCommand("lootcrate").setExecutor(new LootCrateCommand());
-        getCommand("gen").setExecutor(new GenerationCommand());
         getCommand("weapon").setExecutor(new WeaponCommand());
         getCommand("ammo").setExecutor(new AmmoCommand());
         getCommand("mob").setExecutor(new MobCommand());
+        getCommand("generate").setExecutor(new GenerationCommand());
 
         // Autocompletion
         getCommand("lootcrate").setTabCompleter(new LootCrateCommand());
@@ -53,5 +50,7 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new EnemiesEvent(), this);
         pm.registerEvents(new AmmoEvent(), this);
         pm.registerEvents(new WeaponEvent(), this);
+
+        new PlayerDataGUI().runTaskTimer(this, 0l, 10l);
     }
 }

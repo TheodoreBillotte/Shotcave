@@ -37,7 +37,6 @@ public class DataManager {
     }
 
     public <T, Z> void set(String data, PersistentDataType<T, Z> type, Z value) {
-        // DEBUG : System.out.println(data + " : " + value);
         if (container == null) return;
         container.set(new NamespacedKey(RogueLike.instance, data), type, value);
         if (is != null) is.setItemMeta(im);
@@ -78,6 +77,10 @@ public class DataManager {
 
     public LootCrate getLootCrate() {
         return LootCrate.getLootCrate(get("id", PersistentDataType.STRING));
+    }
+
+    public static NamespacedKey getKey(String data) {
+        return new NamespacedKey(RogueLike.instance, data);
     }
 
 }

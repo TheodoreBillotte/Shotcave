@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -67,12 +68,9 @@ public class LootCrate {
         as.setMarker(true);
 
         UUID uuid = as.getUniqueId();
-
-
-        PersistentDataContainer data = b.getPersistentDataContainer();
-        data.set(new NamespacedKey(RogueLike.instance, "id"), PersistentDataType.STRING, id);
-        data.set(new NamespacedKey(RogueLike.instance, "as-uuid"), PersistentDataType.STRING, uuid.toString());
-        b.update();
+        DataManager data = new DataManager(b);
+        data.set("id", PersistentDataType.STRING, id);
+        data.set("as-uuid", PersistentDataType.STRING, uuid.toString());
         return b;
     }
 }

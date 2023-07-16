@@ -5,6 +5,7 @@ GrosZombie:
   speed: 1
   xp: 10
   type: ZOMBIE
+  is-enemy: true
   drop:
     1:
       type: DIRT
@@ -27,6 +28,7 @@ Skeleton:
   speed: 1
   xp: 20
   type: SKELETON
+  is-enemy: true
   drop:
     1:
       type: EMERALD
@@ -45,3 +47,11 @@ Skeleton:
       type: weapon
       weapon-type: ShardDagger
 
+SuperSilver:
+  hp: 50
+  name: "§dSuperSilver"
+  damage: 1
+  speed: 1
+  type: SILVERFISH
+  is-enemy: false
+  mob-life-duration: 100

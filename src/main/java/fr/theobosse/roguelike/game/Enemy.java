@@ -12,6 +12,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -28,6 +29,8 @@ public class Enemy {
     private final String id;
     private final String entityType;
     private final ConfigurationSection section;
+    private final Boolean isEnemy;
+    private final int mobLifeDuration;
 
 
     public Enemy(ConfigurationSection section) {
@@ -38,7 +41,8 @@ public class Enemy {
         this.name = section.getString("name");
         this.xp = section.getInt("xp");
         this.entityType = section.getString("type");
-        this.section = section;
+        this.isEnemy = section.getBoolean("is-enemy");
+        this.mobLifeDuration = section.getInt("mob-life-duration", -1);
     }
 
     public static Enemy getMob(String id) {

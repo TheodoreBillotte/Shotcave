@@ -73,3 +73,26 @@ SnowCannon:
     name: "§eArrow Gun"
     lore: ["§7RP Snow battle"]
 
+Gasparator2000:
+  category: summoner
+  max-ammo: 100
+  damage: 5
+  cooldown: 6
+  range: 20.0
+  attack-speed: 0.1
+  durability: 100
+  summon-mob: SuperSilver
+  item:
+    type: "LIGHTNING_ROD"
+    name: "§eGasparator2000"
+    lore: ["§7TRO BO"]
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      volume: 1.0
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2

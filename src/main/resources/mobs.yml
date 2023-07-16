@@ -1,5 +1,5 @@
 GrosZombie:
-  hp: 100
+  hp: 10
   name: "§4Gros Zombie Méchant"
   damage: 1
   speed: 1
@@ -8,9 +8,9 @@ GrosZombie:
   is-enemy: true
   drop:
     1:
-      type: DIRT
-      amount: 999
-      percent-drop: 10
+      type: ammo
+      amount: 1
+      percent-drop: 100
     2:
   equipment:
     main:
@@ -18,7 +18,7 @@ GrosZombie:
       weapon-type: WoodenKnife
     helmet:
       type: DIAMOND_HELMET
-    off:
+    offhand:
       type: DIRT
 
 Skeleton:

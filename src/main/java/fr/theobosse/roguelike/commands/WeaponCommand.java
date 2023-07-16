@@ -21,6 +21,11 @@ public class WeaponCommand implements CommandExecutor, @Nullable TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
+        if (!(commandSender instanceof Player)) {
+            commandSender.sendMessage("§cVous ne pouvez pas donner d'item à la console !");
+            return false;
+        }
+
         YamlConfiguration config = Configs.getConfig("weapons");
         if (args.length >= 2) {
             Weapon wp = Weapon.getWeapon(args[0]);

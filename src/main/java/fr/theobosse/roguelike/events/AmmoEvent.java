@@ -20,6 +20,7 @@ import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.Vector;
 
 public class AmmoEvent implements Listener {
     @EventHandler
@@ -32,6 +33,9 @@ public class AmmoEvent implements Listener {
         // Check if player item is ammo
         ItemStack itemStack = event.getItem().getItemStack();
         DataManager ammoDataManager = new DataManager(itemStack);
+        if (! ammoDataManager.contains("type", PersistentDataType.STRING)) {
+            return;
+        }
         if (! ammoDataManager.get("type", PersistentDataType.STRING).equals("ammo")) {
             return;
         }
@@ -55,20 +59,30 @@ public class AmmoEvent implements Listener {
         int playerAmmo = weaponDataManager.get("ammo", PersistentDataType.INTEGER);
         int playerMaxAmmo = weapon.getMaxAmmo();
         int missingAmmo = playerMaxAmmo - playerAmmo;
+        int collectedAmount = 0;
 
+        // Add just the right amount of ammo
+        if (missingAmmo <= 0) return;
         if (missingAmmo >= collectAmmoAmount) {
+            collectedAmount = collectAmmoAmount;
             weaponDataManager.add("ammo", collectAmmoAmount);
             event.getItem().remove();
         } else {
+            collectedAmount = missingAmmo;
             int numItemsToCollect = missingAmmo / ammoPerItem;
             weaponDataManager.add("ammo", numItemsToCollect * ammoPerItem);
             itemStack.setAmount(itemStack.getAmount() - numItemsToCollect);
         }
 
         // Particles
-        Location location = event.getItem().getLocation();
-        player.getWorld().spawnParticle(Particle.CRIT, location, 10);
-        player.getWorld().playSound(location, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        Location itemLocation = event.getItem().getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
+        player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+
+        Vector playerDirection = player.getLocation().getDirection();
+        Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
+        forward.normalize().multiply(1.5);
+        FloatingText.spawnFloatingText(itemLocation.clone().add(forward), "§6+" + collectedAmount + "§l ⛄", 0.0);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

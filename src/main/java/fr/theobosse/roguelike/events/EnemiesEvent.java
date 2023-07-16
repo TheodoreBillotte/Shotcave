@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Enemy;
+import fr.theobosse.roguelike.gui.FloatingText;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.ItemBuilder;
@@ -54,6 +55,7 @@ public class EnemiesEvent implements Listener {
             entity.setFireTicks(fireLen);
         }
     }
+
     @EventHandler(priority = EventPriority.LOWEST)
     public void damaged(EntityDamageEvent event) {
         if (event.isCancelled()) return;
@@ -61,49 +63,25 @@ public class EnemiesEvent implements Listener {
         Entity entity = event.getEntity();
         World world = entity.getWorld();
 
-        DataManager data = new DataManager(entity);
-        Enemy e = data.getEnemy();
+        DataManager entDataManager = new DataManager(entity);
+        Enemy e = entDataManager.getEnemy();
         Location loc = entity.getLocation();
 
-        if (data.contains("life", PersistentDataType.DOUBLE) && e != null) {
-            double life = data.get("life", PersistentDataType.DOUBLE);
-            ConfigurationSection section = Configs.getConfig("mobs").getConfigurationSection(e.getId());
-            data.sub("life", damage);
+        if (entDataManager.contains("life", PersistentDataType.DOUBLE) && e != null) {
+            double life = entDataManager.get("life", PersistentDataType.DOUBLE);
+            entDataManager.sub("life", damage);
             String name = e.getName();
             entity.setCustomName(name + " §c[" + Math.round(life - damage) + "]");
             event.setDamage(0);
 
             // Summon Armor Stand with damage quantity
-            Random rnd = new Random();
-            ArmorStand armorStand = (ArmorStand) world.spawnEntity(loc.clone().add(rnd.nextDouble() * 2 - 1, rnd.nextDouble() * 2 + 1, rnd.nextDouble() * 2 - 1), EntityType.ARMOR_STAND);
-            armorStand.setCustomName("§c" + Math.round(damage));
-            armorStand.setCustomNameVisible(true);
-            armorStand.setVisible(false);
-            armorStand.setGravity(false);
-            armorStand.setMarker(true);
-
-            Bukkit.getScheduler().runTaskLater(RogueLike.instance, armorStand::remove,30);
+            FloatingText.spawnFloatingText(loc, "§c" + Math.round(damage), 1.0);
 
             // Kill
             if (life - damage <= 0) {
-                entity.remove();
-
-                ((ExperienceOrb) entity.getWorld().spawn(loc, EntityType.EXPERIENCE_ORB.getEntityClass())).setExperience(section.getInt("xp"));
-                entity.getWorld().spawnParticle(Particle.SOUL, loc.add(0, 1, 0), 10, 0.5, 0.5, 0.5, 1);
-                entity.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME, loc.add(0, 1, 0), 10, 0.5, 0.5, 0.5, 1);
-
-                if (section.contains("drop")) {
-                    for(String item : section.getConfigurationSection("drop").getKeys(false)){
-                        if (section.contains("drop." + item + ".percent-drop")){
-                            int percent_drop = section.getInt("drop." + item + ".percent-drop");
-                            if (rnd.nextInt(100) < percent_drop)
-                                entity.getWorld().dropItem(loc, LootCrateEvent.getItem(section, "drop." + item));
-                        } else {
-                            entity.getWorld().dropItem(loc, LootCrateEvent.getItem(section, "drop." + item));
-                        }
-                    }
-                }
+                Enemy.die(entity);
             }
+
         }
     }
 }

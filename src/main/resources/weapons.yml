@@ -1,3 +1,48 @@
+Pistol:
+  category: raycast
+  max-ammo: 100
+  damage: 5
+  cooldown: 6
+  range: 20.0
+  attack-speed: 0.1
+  spread: 3
+  item:
+    type: "LEATHER_HORSE_ARMOR"
+    name: "§ePistol"
+    lore: ["§7Pew pew pew"]
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
+Shotgun:
+  category: raycast
+  max-ammo: 50
+  damage: 2
+  cooldown: 20
+  range: 10.0
+  range-randomness: 1.0
+  spread: 10
+  number-bullets: 8
+  item:
+    type: "STONE_HOE"
+    name: "§eShotgun"
+    lore: ["§7Bang!!!"]
+  sound:
+    shoot:
+      name: "ENTITY_GENERIC_EXPLODE"
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
 WoodenKnife:
   class: DAGUE
   damage: 1
@@ -10,7 +55,7 @@ WoodenKnife:
     lore: ["§7Un coûteau, c'est un coûteau."]
 
 FireSaber:
-  clasas: DAGUE
+  category: melee
   damage: 4
   attack-speed: 0.1
   speed: 0.2
@@ -23,6 +68,7 @@ FireSaber:
 
 
 ShardDagger:
+  category: melee
   kill-message: "Omg, t'es trop fort."
   class: DAGUE
   damage: 4
@@ -64,9 +110,11 @@ SnowCannon:
   class: PROJECTILE
   damage: 1
   attack-speed: 0.1
+  max-ammo: 200
   speed: 0.2
   durability: 100
-  projectile: SNOWBALL
+  projectile: FIREBALL
+  projectile-speed: 10.0
   cooldown: 20
   item:
     type: "IRON_HORSE_ARMOR"

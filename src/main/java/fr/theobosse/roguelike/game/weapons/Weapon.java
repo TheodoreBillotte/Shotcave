@@ -33,7 +33,6 @@ public class Weapon {
     private String name;
     private String description;
     private int damage;
-    private String itemClass;
     private double speed;
     private double attackSpeed;
     private double range;
@@ -44,13 +43,20 @@ public class Weapon {
     private double projectileSpeed;
     private double cooldown;
 
-    private int isFire;
+    private boolean isFire;
     private int fireLen;
 
     public Weapon(ConfigurationSection section) {
         ConfigurationSection itemSection = section.getConfigurationSection("item");
-        if (itemSection == null)
+        if (itemSection == null) {
+            for (Player player: Bukkit.getOnlinePlayers()) {
+                player.sendMessage("§cError: no item section found for '" +
+                        ((section.getCurrentPath() == null) ? section.getCurrentPath() : "[NULL]")
+                        + "' weapon."
+                );
+            }
             throw new NullPointerException("Item section is null");
+        }
         ItemBuilder ib = new ItemBuilder(itemSection);
 
         this.section = section;
@@ -67,8 +73,8 @@ public class Weapon {
         this.range = section.getDouble("range");
 
         // Fire
-        this.isFire = section.getInt("is-fire");
-        this.fireLen = section.getInt("fire-len");
+        this.isFire = section.getBoolean("is-fire", false);
+        this.fireLen = section.getInt("fire-len", 1);
 
         // Projectiles
         this.projectile = section.getString("projectile");
@@ -172,7 +178,7 @@ public class Weapon {
         if (container == null)
             return false;
 
-        String id = container.get("id", PersistentDataType.STRING);
+        String id = container.getString("id");
         Weapon weapon = Weapon.getWeapon(id);
         DataManager weaponDataManager = Weapon.getWeaponData(player);
 
@@ -233,10 +239,6 @@ public class Weapon {
             }
         }
     }
-
-    public String getItemClass() {
-        return itemClass;
-    }
     
     public String getDescription() {
         return description;
@@ -282,7 +284,7 @@ public class Weapon {
         return fireLen;
     }
 
-    public int getIsFire() {
+    public boolean getIsFire() {
         return isFire;
     }
 
@@ -292,6 +294,10 @@ public class Weapon {
 
     public int getDamage() {
         return damage;
+    }
+
+    public double getSpread() {
+        return spread;
     }
 
     /// Setters
@@ -310,10 +316,6 @@ public class Weapon {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public void setItemClass(String itemClass) {
-        this.itemClass = itemClass;
     }
 
     public void setLore(ArrayList<String> lore) {

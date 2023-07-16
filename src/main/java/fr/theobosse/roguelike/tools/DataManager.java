@@ -83,4 +83,35 @@ public class DataManager {
         return new NamespacedKey(RogueLike.instance, data);
     }
 
+    public int getInt(String data) {
+        return get(data, PersistentDataType.INTEGER);
+    }
+    public double getDouble(String data) {
+        return get(data, PersistentDataType.DOUBLE);
+    }
+    public float getFloat(String data) {
+        return get(data, PersistentDataType.FLOAT);
+    }
+    public String getString(String data) {
+        return get(data, PersistentDataType.STRING);
+    }
+    public boolean getBoolean(String data) {
+        return get(data, PersistentDataType.BOOLEAN);
+    }
+
+    public void setInt(String data, int value) {
+        set(data, PersistentDataType.INTEGER, value);
+    }
+    public void setDouble(String data, double value) {
+        set(data, PersistentDataType.DOUBLE, value);
+    }
+    public void setFloat(String data, float value) {
+        set(data, PersistentDataType.FLOAT, value);
+    }
+    public void setString(String data, String value) {
+        set(data, PersistentDataType.STRING, value);
+    }
+    public void setBoolean(String data, boolean value) {
+        set(data, PersistentDataType.BOOLEAN, value);
+    }
 }

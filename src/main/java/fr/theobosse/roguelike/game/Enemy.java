@@ -5,7 +5,7 @@ import fr.theobosse.roguelike.events.LootCrateEvent;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -16,6 +16,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Random;
 
 public class Enemy {
 
@@ -34,6 +35,8 @@ public class Enemy {
 
 
     public Enemy(ConfigurationSection section) {
+        this.section = section;
+
         this.id = section.getCurrentPath();
         this.life = section.getInt("hp");
         this.damage = section.getInt("damage");
@@ -60,13 +63,20 @@ public class Enemy {
 
     public Entity spawn(Location loc) {
         Mob e = (Mob) loc.getWorld().spawnEntity(loc, EntityType.fromName(entityType));
-        e.setCustomName(name + " §c[" + Math.round(life) + "]");
-        PersistentDataContainer data = e.getPersistentDataContainer();
-        data.set(new NamespacedKey(RogueLike.instance, "life"), PersistentDataType.DOUBLE, life);
-        data.set(new NamespacedKey(RogueLike.instance, "id"), PersistentDataType.STRING, id);
+        e.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
 
-        e.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(damage);
-        e.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed * 0.2);
+        int mobLifeDurationleft = mobLifeDuration;
+
+        DataManager dataManager = new DataManager(e);
+        dataManager.set("type", PersistentDataType.STRING, "enemy");
+        dataManager.set("id", PersistentDataType.STRING, id);
+        dataManager.set("life", PersistentDataType.DOUBLE, life);
+        dataManager.set("is-enemy", PersistentDataType.BOOLEAN, isEnemy);
+
+        if (e.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE) != null)
+            e.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(damage);
+        if (e.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED) != null)
+            e.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed * 0.2);
         e.setNoDamageTicks(0);
         e.setMaximumNoDamageTicks(0);
         e.setNoActionTicks(0);
@@ -81,11 +91,45 @@ public class Enemy {
             e.getEquipment().setBoots(LootCrateEvent.getItem(section, "equipment.boots"));
         if (section.contains("equipment.main"))
             e.getEquipment().setItemInMainHand(LootCrateEvent.getItem(section, "equipment.main"));
-        if (section.contains("equipment.off"))
-            e.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.off"));
+        if (section.contains("equipment.offhand"))
+            e.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.offhand"));
 
-
+        if (!isEnemy && mobLifeDuration != -1)
+            new DespawnMobRunnable(this, e).runTaskTimer(RogueLike.instance,0L,20L);
         return e;
+    }
+
+    public static void die(Entity entity) {
+        entity.remove();
+
+        Random rnd = new Random();
+
+        DataManager data = new DataManager(entity);
+        Enemy e = data.getEnemy();
+        ConfigurationSection section = Configs.getConfig("mobs").getConfigurationSection(e.getId());
+        Location loc = entity.getLocation();
+
+        ((ExperienceOrb) entity.getWorld().spawn(loc, EntityType.EXPERIENCE_ORB.getEntityClass())).setExperience(section.getInt("xp"));
+        entity.getWorld().spawnParticle(Particle.SOUL, loc.add(0, 1, 0), 10, 0, 0, 0, 1);
+        entity.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME, loc.add(0, 1, 0), 10, 0, 0, 0, 1);
+
+        if (section.contains("drop")) {
+            for(String item : section.getConfigurationSection("drop").getKeys(false)){
+                if (section.contains("drop." + item + ".percent-drop")){
+                    int percent_drop = section.getInt("drop." + item + ".percent-drop");
+                    if (rnd.nextInt(100) < percent_drop)
+                        entity.getWorld().dropItem(loc, LootCrateEvent.getItem(section, "drop." + item));
+                } else {
+                    entity.getWorld().dropItem(loc, LootCrateEvent.getItem(section, "drop." + item));
+                }
+            }
+        }
+    }
+
+    public boolean isEntityEnemy(Entity entity) {
+        DataManager dataManager = new DataManager(entity);
+        return dataManager.contains("is-enemy", PersistentDataType.BOOLEAN) &&
+                dataManager.getBoolean("is-enemy");
     }
 
     public ConfigurationSection getSection() {

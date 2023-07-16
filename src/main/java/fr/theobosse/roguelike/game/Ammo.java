@@ -30,7 +30,7 @@ import java.util.Objects;
 public class Ammo {
 
     public static ItemStack getItem(int amount) {
-        ItemStack itemStack = new ItemStack(Material.ARROW);
+        ItemStack itemStack = new ItemStack(Material.IRON_NUGGET);
         ItemMeta itemMeta = itemStack.getItemMeta();
         DataManager dataManager = new DataManager(itemStack);
 

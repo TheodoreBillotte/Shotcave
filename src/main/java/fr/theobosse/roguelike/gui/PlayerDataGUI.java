@@ -16,7 +16,7 @@ public class PlayerDataGUI extends BukkitRunnable {
     @Override
     public void run() {
         Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
-        for (Player player: playerList) {
+        for (Player player : playerList) {
             ItemStack itemStack = player.getInventory().getItemInMainHand();
             DataManager dataManager = Weapon.getWeaponData(itemStack);
             if (dataManager == null)
@@ -27,12 +27,36 @@ public class PlayerDataGUI extends BukkitRunnable {
             if (weapon == null)
                 continue;
 
+            int maxAmmo = weapon.getMaxAmmo();
+            double ratio = ((double) ammo) / ((double) maxAmmo);
+            String prefix = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
             player.spigot().sendMessage(
                     ChatMessageType.ACTION_BAR,
                     TextComponent.fromLegacyText(
-                            "§4§l⛄ Ammo: §r" + ammo + "/" + weapon.getMaxAmmo()
+                            "§6§l⛄ §r" + prefix + "" + ammo + " " + getBar(ammo, maxAmmo, maxAmmo / 5, prefix)
                     )
             );
         }
+    }
+
+    private String getBar(int value, int maxValue, int barSize) {
+        return getBar(value, maxValue, barSize, "§f");
+    }
+
+    private String getBar(int value, int maxValue, int barSize, String prefix) {
+        double ratio = ((double) value) / ((double) maxValue);
+        int numBars = (int) Math.round(ratio * barSize);
+        StringBuilder barStr = new StringBuilder(barSize);
+
+        //barStr.append("[");
+        for (int i=1; i <= barSize; i++) {
+            if (i <= numBars) {
+                barStr.append(prefix + "|");//"▊");
+            } else {
+                barStr.append("§0|");
+            }
+        }
+        //barStr.append("§f]");
+        return barStr.toString();
     }
 }

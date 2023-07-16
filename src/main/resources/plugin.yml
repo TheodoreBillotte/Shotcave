@@ -21,3 +21,5 @@ commands:
   generate:
     aliases: [gen]
     description: Generate a dungeon
+  room:
+    description: Manage rooms

@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.gui;
 
-import fr.theobosse.roguelike.game.Weapon;
+import fr.theobosse.roguelike.game.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;

@@ -1,13 +1,10 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.game.Ammo;
-import fr.theobosse.roguelike.game.Weapon;
-import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;

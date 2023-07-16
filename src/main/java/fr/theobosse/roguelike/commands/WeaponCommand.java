@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.game.Weapon;
+import fr.theobosse.roguelike.game.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -42,16 +42,11 @@ public class WeaponCommand implements CommandExecutor, @Nullable TabCompleter {
             }
 
             p.getInventory().addItem(wp.build());
-        } else if (args.length >= 1) {
+        } else if (args.length == 1) {
             Weapon wp = Weapon.getWeapon(args[0]);
 
             if (wp == null) {
                 commandSender.sendMessage("§cL'arme entrée n'a pas été trouvée !");
-                return false;
-            }
-
-            if (!(commandSender instanceof Player)) {
-                commandSender.sendMessage("§cVous ne pouvez pas donner d'item à la console !");
                 return false;
             }
 

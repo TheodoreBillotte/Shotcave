@@ -1,39 +1,46 @@
 package fr.theobosse.roguelike.generation;
 
-import fr.theobosse.roguelike.tools.Configs;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.entity.Player;
 import org.bukkit.util.noise.PerlinNoiseGenerator;
 import org.joml.Vector2i;
 
-import java.util.Collection;
 import java.util.Stack;
 
 public class DungeonGenerator {
 
-    private final int DUNGEON_ROOMS = 100;
-    private final int GRID_SIZE = 20;
-    private final int ROOM_SIZE = 4;
-    private final int BRANCH_SIZE = 4;
-    private final int BRANCH_SPAWN_CHANCE = 20;
-    private final int MAIN_ROTATION_CHANCE = 25;
-    private final int WALL_HEIGHT = 5;
-    private final Material[] dungeonBlocks = {Material.COBBLESTONE, Material.MOSSY_COBBLESTONE, Material.MOSS_BLOCK};
+    private final int dungeonRooms;
+    private final int gridSize;
+    private final int roomSize;
+    private final int roomHeight;
+    private final int branchSize;
+    private final int branchSpawnChance;
+    private final int mainRotationChance;
+    private final Material[] dungeonBlocks;
 
     private final RoomType[][] maze;
-    private PerlinNoiseGenerator noiseGenerator;
+    private final PerlinNoiseGenerator noiseGenerator;
 
-    public DungeonGenerator() {
-        this.maze = new RoomType[GRID_SIZE][GRID_SIZE];
+    public DungeonGenerator(int dungeonRooms, int gridSize, int roomSize, int roomHeight, int branchSpawnChance, int branchSize, int mainRotationChance, Material[] dungeonBlocks) {
+        this.dungeonRooms = dungeonRooms;
+        this.gridSize = gridSize;
+        this.roomSize = roomSize;
+        this.roomHeight = roomHeight;
+        this.branchSpawnChance = branchSpawnChance;
+        this.branchSize = branchSize;
+        this.mainRotationChance = mainRotationChance;
+        this.dungeonBlocks = dungeonBlocks;
+
+        this.maze = new RoomType[this.gridSize][this.gridSize];
         this.noiseGenerator = new PerlinNoiseGenerator(42);
+        clearMaze();
+    }
 
-        for (int i = 0; i < GRID_SIZE; i++)
-            for (int j = 0; j < GRID_SIZE; j++)
+    private void clearMaze() {
+        for (int i = 0; i < gridSize; i++)
+            for (int j = 0; j < gridSize; j++)
                 maze[i][j] = RoomType.VOID;
-        generateMaze();
     }
 
     private void generateMaze() {
@@ -41,8 +48,8 @@ public class DungeonGenerator {
         Vector2i mov = new Vector2i(1, 0);
         Stack<MazeMove> stack = new Stack<>();
 
-        while (i < DUNGEON_ROOMS) {
-            maze[x][y] = (i == 0) ? RoomType.START : (i == DUNGEON_ROOMS - 1) ? RoomType.END : RoomType.ROOM;
+        while (i < dungeonRooms) {
+            maze[x][y] = (i == 0) ? RoomType.START : (i == dungeonRooms - 1) ? RoomType.END : RoomType.ROOM;
 
             if (!findValidMove(mov, x, y)) {
                 if (stack.empty()) {
@@ -62,7 +69,7 @@ public class DungeonGenerator {
 
         for (MazeMove move : stack) {
             int rnd = (int) (Math.random() * 100);
-            if (rnd < 100 - BRANCH_SPAWN_CHANCE) continue;
+            if (rnd < 100 - branchSpawnChance) continue;
             x = move.x;
             y = move.y;
             if (maze[x][y] == RoomType.ROOM)
@@ -72,8 +79,8 @@ public class DungeonGenerator {
 
     private void findNewDir(Vector2i mov) {
         int dir = (int) (Math.random() * 100);
-        if (dir < 100 - MAIN_ROTATION_CHANCE * 2) return;
-        if (dir < 100 - MAIN_ROTATION_CHANCE) rotateLeft(mov);
+        if (dir < 100 - mainRotationChance * 2) return;
+        if (dir < 100 - mainRotationChance) rotateLeft(mov);
         else rotateRight(mov);
     }
 
@@ -84,8 +91,8 @@ public class DungeonGenerator {
         int newX = x + mov.x;
         int newY = y + mov.y;
 
-        for (int i = 0; i < BRANCH_SIZE; i++) {
-            if (newX < 0 || newX >= GRID_SIZE || newY < 0 || newY >= GRID_SIZE || maze[newX][newY] != RoomType.VOID)
+        for (int i = 0; i < branchSize; i++) {
+            if (newX < 0 || newX >= gridSize || newY < 0 || newY >= gridSize || maze[newX][newY] != RoomType.VOID)
                 return;
             maze[newX][newY] = RoomType.BRANCH;
             x = newX;
@@ -101,7 +108,7 @@ public class DungeonGenerator {
         int newY = y + mov.y;
 
         for (int i = 0; i < 3; i++) {
-            if (newX < 0 || newX >= GRID_SIZE || newY < 0 || newY >= GRID_SIZE || maze[newX][newY] != RoomType.VOID) {
+            if (newX < 0 || newX >= gridSize || newY < 0 || newY >= gridSize || maze[newX][newY] != RoomType.VOID) {
                 rotateRight(mov);
                 newX = x + mov.x;
                 newY = y + mov.y;
@@ -139,17 +146,19 @@ public class DungeonGenerator {
     }
 
     public void generate(Location location) {
+        generateMaze();
         World world = location.getWorld();
         if (world == null) return;
 
-        for (int i = 0; i < GRID_SIZE; i++) {
-            for (int j = 0; j < GRID_SIZE; j++) {
+        for (int i = 0; i < gridSize; i++) {
+            for (int j = 0; j < gridSize; j++) {
                 if (maze[i][j] != RoomType.VOID) {
                     spawnRoom(location, i, j);
                     spawnWalls(location, i, j);
                 }
             }
         }
+        clearMaze();
     }
 
     private void spawnRoom(Location loc, int i, int j) {
@@ -159,12 +168,12 @@ public class DungeonGenerator {
         World world = loc.getWorld();
         assert world != null;
 
-        for (int k = 0; k < ROOM_SIZE; k++) {
-            for (int m = 0; m < ROOM_SIZE; m++) {
-                int blockX = x + i * ROOM_SIZE + k;
-                int blockZ = z + j * ROOM_SIZE + m;
+        for (int k = 0; k < roomSize; k++) {
+            for (int m = 0; m < roomSize; m++) {
+                int blockX = x + i * roomSize + k;
+                int blockZ = z + j * roomSize + m;
                 Material matFloor = getRandomDungeonBlock(blockX, y, blockZ);
-                Material matCeil = getRandomDungeonBlock(blockX, y + WALL_HEIGHT, blockZ);
+                Material matCeil = getRandomDungeonBlock(blockX, y + roomHeight, blockZ);
 
                 if (maze[i][j] == RoomType.START) {
                     matFloor = Material.VERDANT_FROGLIGHT;
@@ -172,7 +181,7 @@ public class DungeonGenerator {
                     matFloor = Material.PEARLESCENT_FROGLIGHT;
                 }
                 world.getBlockAt(blockX, y, blockZ).setType(matFloor);
-                world.getBlockAt(blockX, y + WALL_HEIGHT, blockZ).setType(matCeil);
+                world.getBlockAt(blockX, y + roomHeight, blockZ).setType(matCeil);
             }
         }
     }
@@ -184,26 +193,66 @@ public class DungeonGenerator {
         World world = loc.getWorld();
         assert world != null;
 
-        for (int k = 0; k < ROOM_SIZE; k++) {
-            for (int m = 0; m < WALL_HEIGHT; m++) {
+        for (int k = 0; k < roomSize; k++) {
+            for (int m = 0; m < roomHeight; m++) {
                 if (i == 0 || maze[i - 1][j] == RoomType.VOID) {
-                    Material mat = getRandomDungeonBlock(x + i * ROOM_SIZE - 1, y + m, z + j * ROOM_SIZE + k);
-                    world.getBlockAt(x + i * ROOM_SIZE - 1, y + m, z + j * ROOM_SIZE + k).setType(mat);
+                    Material mat = getRandomDungeonBlock(x + i * roomSize - 1, y + m, z + j * roomSize + k);
+                    world.getBlockAt(x + i * roomSize - 1, y + m, z + j * roomSize + k).setType(mat);
                 }
-                if (i == GRID_SIZE - 1 || maze[i + 1][j] == RoomType.VOID) {
-                    Material mat = getRandomDungeonBlock(x + (i + 1) * ROOM_SIZE, y + m, z + j * ROOM_SIZE + k);
-                    world.getBlockAt(x + (i + 1) * ROOM_SIZE, y + m, z + j * ROOM_SIZE + k).setType(mat);
+                if (i == gridSize - 1 || maze[i + 1][j] == RoomType.VOID) {
+                    Material mat = getRandomDungeonBlock(x + (i + 1) * roomSize, y + m, z + j * roomSize + k);
+                    world.getBlockAt(x + (i + 1) * roomSize, y + m, z + j * roomSize + k).setType(mat);
                 }
                 if (j == 0 || maze[i][j - 1] == RoomType.VOID) {
-                    Material mat = getRandomDungeonBlock(x + i * ROOM_SIZE + k, y + m, z + j * ROOM_SIZE - 1);
-                    world.getBlockAt(x + i * ROOM_SIZE + k, y + m, z + j * ROOM_SIZE - 1).setType(mat);
+                    Material mat = getRandomDungeonBlock(x + i * roomSize + k, y + m, z + j * roomSize - 1);
+                    world.getBlockAt(x + i * roomSize + k, y + m, z + j * roomSize - 1).setType(mat);
                 }
-                if (j == GRID_SIZE - 1 || maze[i][j + 1] == RoomType.VOID) {
-                    Material mat = getRandomDungeonBlock(x + i * ROOM_SIZE + k, y + m, z + (j + 1) * ROOM_SIZE);
-                    world.getBlockAt(x + i * ROOM_SIZE + k, y + m, z + (j + 1) * ROOM_SIZE).setType(mat);
+                if (j == gridSize - 1 || maze[i][j + 1] == RoomType.VOID) {
+                    Material mat = getRandomDungeonBlock(x + i * roomSize + k, y + m, z + (j + 1) * roomSize);
+                    world.getBlockAt(x + i * roomSize + k, y + m, z + (j + 1) * roomSize).setType(mat);
                 }
             }
         }
+    }
+
+    public int getMainRotationChance() {
+        return mainRotationChance;
+    }
+
+    public int getDungeonRooms() {
+        return dungeonRooms;
+    }
+
+    public int getBranchSpawnChance() {
+        return branchSpawnChance;
+    }
+
+    public int getBranchSize() {
+        return branchSize;
+    }
+
+    public int getGridSize() {
+        return gridSize;
+    }
+
+    public int getRoomSize() {
+        return roomSize;
+    }
+
+    public int getRoomHeight() {
+        return roomHeight;
+    }
+
+    public Material[] getDungeonBlocks() {
+        return dungeonBlocks;
+    }
+
+    public PerlinNoiseGenerator getNoiseGenerator() {
+        return noiseGenerator;
+    }
+
+    public RoomType[][] getMaze() {
+        return maze;
     }
 
     private static class MazeMove {

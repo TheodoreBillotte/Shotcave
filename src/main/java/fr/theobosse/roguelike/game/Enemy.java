@@ -2,15 +2,15 @@ package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.events.LootCrateEvent;
+import fr.theobosse.roguelike.runnables.DespawnMobRunnable;
 import fr.theobosse.roguelike.tools.Configs;
-import fr.theobosse.roguelike.tools.ItemBuilder;
+import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
-import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -48,7 +48,7 @@ public class Enemy {
         this.mobLifeDuration = section.getInt("mob-life-duration", -1);
     }
 
-    public static Enemy getMob(String id) {
+    public static Enemy getEnemy(String id) {
         for (Enemy e : enemies)
             if (e.id.equals(id))
                 return e;
@@ -150,6 +150,10 @@ public class Enemy {
 
     public int getDamage() {
         return damage;
+    }
+
+    public int getMobLifeDuration() {
+        return mobLifeDuration;
     }
 
     public double getLife() {

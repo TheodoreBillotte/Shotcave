@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.generation.DungeonGenerator;
+import fr.theobosse.roguelike.game.level.Level;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -17,10 +17,20 @@ public class GenerationCommand implements CommandExecutor {
             return true;
         }
 
+        if (args.length != 1) {
+            sender.sendMessage("§cFormat: /generation <donjon>");
+            return true;
+        }
+
+        Level level = Level.getLevel(args[0]);
+        if (level == null) {
+            sender.sendMessage("§cLe donjon entré n'a pas été trouvé !");
+            return true;
+        }
+
         Player player = (Player) sender;
         player.sendMessage("§aGénération du donjon en cours...");
-        DungeonGenerator generator = new DungeonGenerator();
-        generator.generate(player.getLocation());
+        level.getGenerator().generate(player.getLocation());
         player.sendMessage("§aGénération du donjon terminée !");
         return true;
     }

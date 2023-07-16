@@ -1,0 +1,22 @@
+Dungeon:
+  dungeon-rooms: 100
+  grid-size: 20
+  room-size: 4
+  room-height: 8
+  branch-spawn-chance: 20
+  branch-size: 4
+  main-rotation-chance: 25
+  mob-spawn-chance: 10
+
+  wall-blocks:
+    - COBBLESTONE
+    - MOSSY_COBBLESTONE
+    - MOSS_BLOCK
+  rooms:
+    "name":
+      type: BOSS | ENTRY | NORMAL
+      blocks:
+        - block: x,y,z
+  mobs:
+    GrosZombie: 50
+    Skeleton: 50

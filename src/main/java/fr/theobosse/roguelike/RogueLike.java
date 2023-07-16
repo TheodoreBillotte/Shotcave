@@ -6,8 +6,9 @@ import fr.theobosse.roguelike.events.EnemiesEvent;
 import fr.theobosse.roguelike.events.LootCrateEvent;
 import fr.theobosse.roguelike.events.WeaponEvent;
 import fr.theobosse.roguelike.game.Enemy;
+import fr.theobosse.roguelike.game.level.Level;
 import fr.theobosse.roguelike.game.LootCrate;
-import fr.theobosse.roguelike.game.Weapon;
+import fr.theobosse.roguelike.game.weapons.Weapon;
 import fr.theobosse.roguelike.gui.PlayerDataGUI;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.plugin.PluginManager;
@@ -23,15 +24,20 @@ public final class RogueLike extends JavaPlugin {
         PluginManager pm = getServer().getPluginManager();
 
         // CONFIGS
+        RogueLike.instance.saveResource("weapons.yml", true);
+        RogueLike.instance.saveResource("mobs.yml", true);
+        RogueLike.instance.saveResource("loots.yml", true);
         Configs.register("weapons");
         Configs.register("mobs");
         Configs.register("loots");
+        Configs.register("levels");
         Configs.load();
 
         // LOAD CLASSES
         LootCrate.load();
-        Weapon.load();
         Enemy.load();
+        Weapon.load();
+        Level.load();
 
         // COMMANDS
         getCommand("lootcrate").setExecutor(new LootCrateCommand());
@@ -39,6 +45,7 @@ public final class RogueLike extends JavaPlugin {
         getCommand("ammo").setExecutor(new AmmoCommand());
         getCommand("mob").setExecutor(new MobCommand());
         getCommand("generate").setExecutor(new GenerationCommand());
+        getCommand("room").setExecutor(new RoomCommand());
 
         // Autocompletion
         getCommand("lootcrate").setTabCompleter(new LootCrateCommand());
@@ -51,6 +58,6 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new AmmoEvent(), this);
         pm.registerEvents(new WeaponEvent(), this);
 
-        new PlayerDataGUI().runTaskTimer(this, 0l, 10l);
+        new PlayerDataGUI().runTaskTimer(this, 0L, 2L);
     }
 }

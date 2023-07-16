@@ -1,29 +1,25 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Ammo;
 import fr.theobosse.roguelike.game.LootCrate;
-import fr.theobosse.roguelike.game.Weapon;
+import fr.theobosse.roguelike.game.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.*;
 import org.bukkit.block.Barrel;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Objects;
 import java.util.Random;
 import java.util.UUID;
-import java.util.logging.Logger;
 
 public class LootCrateEvent implements Listener {
 

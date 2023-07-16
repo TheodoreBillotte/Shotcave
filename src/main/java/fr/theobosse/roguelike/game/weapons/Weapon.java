@@ -1,11 +1,11 @@
-package fr.theobosse.roguelike.game;
+package fr.theobosse.roguelike.game.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.game.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.*;
-import org.bukkit.configuration.ConfigurationOptions;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
@@ -17,17 +17,17 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 
 import javax.annotation.Nullable;
-import javax.xml.crypto.Data;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
 public class Weapon {
+    public static double LOW_AMMO_PERCENTAGE = 0.2;
 
     public static final List<Weapon> weapons = new ArrayList<>();
 
     private final ConfigurationSection section;
+    private final String category;
     private final String id;
     private int maxAmmo;
     private String name;
@@ -35,7 +35,8 @@ public class Weapon {
     private int damage;
     private double speed;
     private double attackSpeed;
-    private double range;
+    private double spread;
+    private double numberBullets;
     private ArrayList<String> lore;
 
     // Projectiles
@@ -45,6 +46,10 @@ public class Weapon {
 
     private boolean isFire;
     private int fireLen;
+
+    // SFX
+    private SoundPlayer soundShoot;
+    private SoundPlayer soundNoAmmo;
 
     public Weapon(ConfigurationSection section) {
         ConfigurationSection itemSection = section.getConfigurationSection("item");
@@ -63,25 +68,34 @@ public class Weapon {
         this.id = section.getCurrentPath();
 
         this.name = ib.getName();
-        this.description = section.getString("description");
-        this.itemClass = section.getString("class");
-        this.damage = section.getInt("damage");
-        this.speed = section.getDouble("speed");
-        this.attackSpeed = section.getDouble("attack-speed");
-        this.maxAmmo = section.getInt("max-ammo");
-        this.cooldown = section.getInt("cooldown");
-        this.range = section.getDouble("range");
+        this.category = section.getString("category");
+        this.description = section.getString("description", "");
+        this.damage = section.getInt("damage", 5);
+        this.speed = section.getDouble("speed", 0.0d);
+        this.attackSpeed = section.getDouble("attack-speed", -1.0d);
+        this.maxAmmo = section.getInt("max-ammo", 100);
+        this.cooldown = section.getInt("cooldown", 1);
+        this.spread = section.getDouble("spread", 0.0d);
+        this.numberBullets = section.getInt("number-bullets", 1);
 
         // Fire
         this.isFire = section.getBoolean("is-fire", false);
         this.fireLen = section.getInt("fire-len", 1);
 
-        // Projectiles
-        this.projectile = section.getString("projectile");
-        this.projectileSpeed = section.getDouble("projectile-speed");
+        // SFX
+        ConfigurationSection soundSection = section.getConfigurationSection("sound");
+        if (soundSection == null) {
+            this.soundShoot = new SoundPlayer();
+            this.soundNoAmmo = new SoundPlayer();
+        } else {
+            this.soundShoot = new SoundPlayer(soundSection.getConfigurationSection("shoot"));
+            this.soundNoAmmo = new SoundPlayer(soundSection.getConfigurationSection("no-ammo"));
+        }
     }
 
+    @Nullable
     public static Weapon getWeapon(String id) {
+        if (id == null) return null;
         for (Weapon wp : weapons)
             if (wp.id.equals(id))
                 return wp;
@@ -111,8 +125,20 @@ public class Weapon {
 
     public static void load() {
         YamlConfiguration config = Configs.getConfig("weapons");
-        for (String id : config.getKeys(false))
-            weapons.add(new Weapon(Objects.requireNonNull(config.getConfigurationSection(id))));
+        for (String id : config.getKeys(false)) {
+            ConfigurationSection configSection = config.getConfigurationSection(id);
+            Weapon weapon;
+            if (configSection == null)
+                continue;
+
+            weapon = switch (configSection.getString("category", "")) {
+                case "raycast" -> new RaycastGun(configSection);
+                case "projectile" -> new ProjectileGun(configSection);
+                case "summoner" -> new SummonerGun(configSection);
+                default -> new Weapon(configSection);
+            };
+            weapons.add(weapon);
+        }
     }
 
     public ItemStack build() {
@@ -131,7 +157,7 @@ public class Weapon {
             lore.add("§b☄ Speed : §a" + speed);
             itemBuilder.setSpeed(speed * 0.2);
         } if (attackSpeed != 0) {
-            lore.add("§6Attack speed : §a" + attackSpeed);
+            lore.add("§6\uD83D\uDDE1 Attack speed : §a" + attackSpeed);
             itemBuilder.setAttackSpeed(attackSpeed);
         }
 
@@ -182,62 +208,41 @@ public class Weapon {
         Weapon weapon = Weapon.getWeapon(id);
         DataManager weaponDataManager = Weapon.getWeaponData(player);
 
-        // check for cooldown
-        if (player.getCooldown(itemStack.getType()) > 0)
+        World world = player.getWorld();
+        Location playerLocation = player.getLocation();
+
+        // check for Cooldown and Ammo
+        if (player.getCooldown(itemStack.getType()) > 0 || weapon == null || weaponDataManager == null)
             return false;
-        if (weapon == null)
-            return false;
-        if (weapon.getProjectile() == null)
-            return false;
-        if (weaponDataManager.get("ammo", PersistentDataType.INTEGER) <= 0) {
+
+        int ammo = weaponDataManager.getInt("ammo");
+        if (ammo <= 0) {
+            weapon.soundNoAmmo.play(playerLocation);
             return false;
         }
 
-        // Create & spawn arrow
-        //shootProjectile(player, weapon);
-        shootRaycast(player, weapon, 0.1f);
+        // Remove ammo
+        weaponDataManager.sub("ammo", 1);
 
+        // Shoot bullet(s) (i.e. raycast, projectile, ...)
+        for (int i=0; i < weapon.numberBullets; i++) {
+            Location location = player.getLocation().clone();
+            location.setPitch(location.getPitch() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
+            location.setYaw(location.getYaw() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
+            weapon.shootBullet(player, location.getDirection());
+        }
+
+        if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
+            weapon.soundNoAmmo.play(playerLocation);
+        }
+        weapon.soundShoot.play(playerLocation);
         // Reset cooldown
         player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
         return true;
     }
 
-    private static void shootProjectile(Player player, Weapon weapon) {
-        double projSpeed = weapon.getProjectileSpeed();
-        World world = player.getWorld();
-        Location loc = player.getEyeLocation();
-        Vector dirVec = player.getLocation().getDirection().normalize();
-
-        Projectile p = (Projectile) world.spawnEntity(loc, EntityType.fromName(weapon.getProjectile()));
-        p.setVelocity(dirVec.multiply(projSpeed));
-    }
-
-    private static void shootRaycast(Player player, Weapon weapon, double precision) {
-        Location loc = player.getEyeLocation().clone();
-        Vector dirVecUnit = player.getLocation().getDirection();
-        Vector dirVec = dirVecUnit.multiply(precision);
-        World world = player.getWorld();
-
-        for (double m = 0.0f; m <= 10f; m += precision) {
-            loc.add( dirVec );
-            world.spawnParticle(Particle.REDSTONE, loc, 1, 0, 0, 0, 0.1,
-                    new Particle.DustOptions(Color.GRAY, 0.5F));
-
-            if (loc.getBlock().getType().isSolid()) {
-                world.spawnParticle(Particle.REDSTONE, loc, 1, 0, 0, 0, 0.1,
-                        new Particle.DustOptions(Color.GRAY, 0.8F));
-                break;
-            }
-            Collection<Entity> collide = world.getNearbyEntities(loc, .2, .2, .2, (e) -> e instanceof Damageable && e != player);
-            if (!collide.isEmpty()) {
-                collide.forEach(e -> {
-                    Damageable damageable = (Damageable) e;
-                    damageable.damage(weapon.getDamage());
-                    damageable.setVelocity(damageable.getVelocity().add( dirVecUnit.multiply(5) ));
-                });
-                break;
-            }
-        }
+    public void shootBullet(Player player, Vector direction) {
+        // Implement in subclass
     }
     
     public String getDescription() {
@@ -268,16 +273,8 @@ public class Weapon {
         return id;
     }
 
-    public String getProjectile() { 
-        return projectile; 
-    }
-
     public double getCooldown() {
         return cooldown;
-    }
-
-    public double getProjectileSpeed() {
-        return projectileSpeed;
     }
 
     public int getFireLen() {
@@ -286,10 +283,6 @@ public class Weapon {
 
     public boolean getIsFire() {
         return isFire;
-    }
-
-    public double getRange() {
-        return range;
     }
 
     public int getDamage() {
@@ -338,4 +331,7 @@ public class Weapon {
         this.projectileSpeed = projectileSpeed;
     }
 
+    public String getCategory() {
+        return category;
+    }
 }

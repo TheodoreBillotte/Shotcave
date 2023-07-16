@@ -1,0 +1,85 @@
+package fr.theobosse.roguelike.game.weapons;
+
+import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.tools.DataManager;
+import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Damageable;
+import org.bukkit.entity.Player;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.Vector;
+
+public class RaycastGun extends Weapon {
+    private double range;
+    private double rangeRandomness;
+
+    private final double SHOOT_PARTICLE_SPACING = 0.1f;
+
+    public RaycastGun(ConfigurationSection section) {
+        super(section);
+
+        this.range = section.getDouble("range");
+        this.rangeRandomness = section.getDouble("range-randomness");
+    }
+
+    public void shootBullet(Player player, Vector shootDirection) {
+        RaycastGun weapon = this;
+        World world = player.getWorld();
+        double localRange = weapon.getRange() + (Math.random()*2 - 1) * weapon.getRangeRandomness();
+
+        Location eyeLocation = player.getEyeLocation();
+
+        RayTraceResult rayTraceResult = world.rayTrace(eyeLocation, shootDirection, localRange,
+                FluidCollisionMode.NEVER, true, 0.2, (e) -> (
+                        (e instanceof Damageable) && (new DataManager(e)).get("type", PersistentDataType.STRING) != null
+                )
+        );
+
+        if (rayTraceResult != null) {
+            Block hitBlock = rayTraceResult.getHitBlock();
+            Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
+            if (hitBlock != null) {
+                // Hit block
+                double hitDistance = eyeLocation.distance(hitLocation);
+                world.spawnParticle(Particle.REDSTONE, hitLocation, 1, 0, 0, 0, 0.1,
+                        new Particle.DustOptions(Color.GRAY, 3F));
+                // Offset sound in time to give the feeling that it travelled
+                Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
+                    world.playSound(hitLocation, Sound.BLOCK_STONE_BREAK, 1f, 1f);
+                }, Math.min(3, (int) hitDistance));
+
+            } else if (rayTraceResult.getHitEntity() != null) {
+                // Hit entity
+                Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
+                hitEntity.damage(weapon.getDamage(), player);
+
+            } else {
+                for (Player p: Bukkit.getOnlinePlayers()) {
+                    p.sendMessage("WOW");
+                }
+            }
+        }
+
+        // Particles
+        Location loc = player.getEyeLocation().clone();
+        Vector directionToAdd = shootDirection.clone().multiply(SHOOT_PARTICLE_SPACING);
+        double maxDist = (rayTraceResult == null) ?
+                localRange : eyeLocation.distance(rayTraceResult.getHitPosition().toLocation(world));
+        for (double m = 0.0f; m <= maxDist; m += SHOOT_PARTICLE_SPACING) {
+            loc.add(directionToAdd);
+            world.spawnParticle(Particle.REDSTONE, loc, 1, 0, 0, 0, 0.1,
+                    new Particle.DustOptions(Color.GRAY, 0.3F));
+        }
+    }
+
+
+    public double getRange() {
+        return range;
+    }
+
+    public double getRangeRandomness() {
+        return rangeRandomness;
+    }
+}

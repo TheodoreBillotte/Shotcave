@@ -3,7 +3,7 @@ package fr.theobosse.roguelike.tools;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Enemy;
 import fr.theobosse.roguelike.game.LootCrate;
-import fr.theobosse.roguelike.game.Weapon;
+import fr.theobosse.roguelike.game.weapons.Weapon;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.Entity;
@@ -72,7 +72,7 @@ public class DataManager {
     }
 
     public Enemy getEnemy() {
-        return Enemy.getMob(get("id", PersistentDataType.STRING));
+        return Enemy.getEnemy(get("id", PersistentDataType.STRING));
     }
 
     public LootCrate getLootCrate() {

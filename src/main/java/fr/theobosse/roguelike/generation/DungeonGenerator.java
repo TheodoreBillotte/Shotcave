@@ -6,6 +6,8 @@ import org.bukkit.World;
 import org.bukkit.util.noise.PerlinNoiseGenerator;
 import org.joml.Vector2i;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Stack;
 
 public class DungeonGenerator {
@@ -22,6 +24,8 @@ public class DungeonGenerator {
     private final RoomType[][] maze;
     private final PerlinNoiseGenerator noiseGenerator;
 
+    private final List<Room>[] rooms = new List[RoomType.values().length];
+
     public DungeonGenerator(int dungeonRooms, int gridSize, int roomSize, int roomHeight, int branchSpawnChance, int branchSize, int mainRotationChance, Material[] dungeonBlocks) {
         this.dungeonRooms = dungeonRooms;
         this.gridSize = gridSize;
@@ -31,6 +35,9 @@ public class DungeonGenerator {
         this.branchSize = branchSize;
         this.mainRotationChance = mainRotationChance;
         this.dungeonBlocks = dungeonBlocks;
+
+        for (int i = 0; i < rooms.length; i++)
+            rooms[i] = new ArrayList<>();
 
         this.maze = new RoomType[this.gridSize][this.gridSize];
         this.noiseGenerator = new PerlinNoiseGenerator(42);
@@ -253,6 +260,10 @@ public class DungeonGenerator {
 
     public RoomType[][] getMaze() {
         return maze;
+    }
+
+    public List<Room>[] getRooms() {
+        return rooms;
     }
 
     private static class MazeMove {

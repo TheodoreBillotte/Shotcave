@@ -1,11 +1,11 @@
-package fr.theobosse.roguelike.game.level;
+package fr.theobosse.roguelike.generation;
 
-import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -28,10 +28,23 @@ public class Level {
         final int mainRotationChance = section.getInt("main-rotation-chance", 25);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         final Material[] wallBlocks = new Material[blockTypeList.size()];
+
         for (int i = 0; i < blockTypeList.size(); i++)
             wallBlocks[i] = Material.getMaterial(blockTypeList.get(i));
+
         this.generator = new DungeonGenerator(dungeonRooms, gridSize, roomSize, roomHeight, branchSpawnChance,
                                                 branchSize, mainRotationChance, wallBlocks);
+
+        if (!section.contains("rooms")) return;
+        ConfigurationSection roomsSection = section.getConfigurationSection("rooms");
+        if (roomsSection == null) return;
+
+        for (String roomName : roomsSection.getKeys(false)) {
+            ConfigurationSection roomSection = roomsSection.getConfigurationSection(roomName);
+            if (roomSection == null) continue;
+            Room room = new Room(this, roomSection);
+            generator.getRooms()[room.getType().id].add(room);
+        }
     }
 
     public static void load() {

@@ -36,22 +36,15 @@ public class SummonerGun extends Weapon {
 
         Location spawnLocation = player.getEyeLocation();
 
-        if (rayTraceResult != null) {
+            if (rayTraceResult != null && rayTraceResult.getHitBlockFace() != null) {
+                Vector faceNormal = rayTraceResult.getHitBlockFace().getDirection();
+                Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
+                Entity hitEntity = rayTraceResult.getHitEntity();
 
-            Vector faceNormal = rayTraceResult.getHitBlockFace().getDirection();
-            Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
-            Entity hitEntity =  rayTraceResult.getHitEntity();
-
-            if (faceNormal != null) {
                 spawnLocation = hitLocation.add(faceNormal.multiply(.2));
-
-            } else if (hitEntity != null) {
-
-                spawnLocation = hitEntity.getLocation().subtract(shootDirection.multiply(.2));
+            } else {
+                spawnLocation = eyeLocation.add(shootDirection.multiply(range));
             }
-        } else {
-            spawnLocation = eyeLocation.add(shootDirection.multiply(range));
-        }
 
         mob.spawn(spawnLocation);
 

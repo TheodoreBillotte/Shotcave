@@ -1,13 +1,9 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Enemy;
-import fr.theobosse.roguelike.gui.FloatingText;
-import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.gui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.*;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -15,10 +11,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-
-import java.util.Random;
 
 
 public class EnemiesEvent implements Listener {
@@ -75,7 +68,7 @@ public class EnemiesEvent implements Listener {
             event.setDamage(0);
 
             // Summon Armor Stand with damage quantity
-            FloatingText.spawnFloatingText(loc, "§c" + Math.round(damage), 1.0);
+            DisplayText.spawnFloatingText(loc, "§c" + Math.round(damage), 1.0,10);
 
             // Kill
             if (life - damage <= 0) {

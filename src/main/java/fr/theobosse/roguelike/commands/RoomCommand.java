@@ -5,9 +5,9 @@ import com.sk89q.worldedit.LocalSession;
 import com.sk89q.worldedit.WorldEdit;
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.Region;
-import fr.theobosse.roguelike.game.level.Level;
+import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.generation.Room;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
-import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -45,16 +45,15 @@ public class RoomCommand implements CommandExecutor {
         }
         try {
             Region region = session.getRegionSelector(session.getSelectionWorld()).getRegion();
-            BlockVector3 dist = region.getMaximumPoint().subtract(region.getMinimumPoint());
+            BlockVector3 dist = region.getMaximumPoint().subtract(region.getMinimumPoint()).add(1, 1, 1);
             if (dist.getBlockX() != dungeon.getRoomSize() || dist.getBlockY() != dungeon.getRoomHeight() || dist.getBlockZ() != dungeon.getRoomSize()) {
                 sender.sendMessage("§cLa sélection doit faire " + dungeon.getRoomSize() + "x" + dungeon.getRoomHeight() + "x" + dungeon.getRoomSize() + " !");
+                sender.sendMessage("§cVous avez sélectionné une zone de " + dist.getBlockX() + "x" + dist.getBlockY() + "x" + dist.getBlockZ() + " !");
                 return true;
             }
-            region.iterator().forEachRemaining(blockVector3 -> {
-                Block block = player.getWorld().getBlockAt(blockVector3.getBlockX(), blockVector3.getBlockY(), blockVector3.getBlockZ());
-                String bd = block.getBlockData().getAsString(true);
-//                BlockData data = Bukkit.createBlockData(bd);
-            });
+
+            new Room(level, roomName, region);
+            sender.sendMessage("§aLa salle a été créée !");
         } catch (IncompleteRegionException e) {
             throw new RuntimeException(e);
         }

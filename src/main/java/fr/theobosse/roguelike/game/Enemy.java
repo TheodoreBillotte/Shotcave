@@ -1,18 +1,17 @@
 package fr.theobosse.roguelike.game;
 
-import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.events.LootCrateEvent;
-import fr.theobosse.roguelike.runnables.DespawnMobRunnable;
+import fr.theobosse.roguelike.game.loot.LootTableManager;
+import fr.theobosse.roguelike.gui.DisplayText;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.scheduler.BukkitRunnable;
+import org.joml.Vector3d;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -65,7 +64,7 @@ public class Enemy {
         Mob e = (Mob) loc.getWorld().spawnEntity(loc, EntityType.fromName(entityType));
         e.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
 
-        int mobLifeDurationleft = mobLifeDuration;
+        final int[] mobLifeDurationleft = {mobLifeDuration};
 
         DataManager dataManager = new DataManager(e);
         dataManager.set("type", PersistentDataType.STRING, "enemy");
@@ -94,8 +93,25 @@ public class Enemy {
         if (section.contains("equipment.offhand"))
             e.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.offhand"));
 
-        if (!isEnemy && mobLifeDuration != -1)
-            new DespawnMobRunnable(this, e).runTaskTimer(RogueLike.instance,0L,20L);
+        if (!isEnemy && mobLifeDuration != -1) {
+//            new DespawnMobRunnable(this, e).runTaskTimer(RogueLike.instance, 0L, 1L);
+            DisplayText.spawnFollowingText(e, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
+                as.setCustomName(String.format("%03.2f", (float) mobLifeDurationleft[0] / 20));
+                mobLifeDurationleft[0]--;
+                if (mobLifeDurationleft[0] <= 0) {
+                    as.remove();
+                    Enemy.die(e);
+                }
+                if (e.getTarget() == null || e.getTarget().isDead()) {
+                    for (Entity entity : e.getNearbyEntities(10, 10, 10)) {
+                        if (entity instanceof LivingEntity && entity != e && isEntityEnemy(entity)) {
+                            e.setTarget((LivingEntity) entity);
+                            break;
+                        }
+                    }
+                }
+            });
+        }
         return e;
     }
 

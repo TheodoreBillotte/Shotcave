@@ -6,7 +6,7 @@ import fr.theobosse.roguelike.events.EnemiesEvent;
 import fr.theobosse.roguelike.events.LootCrateEvent;
 import fr.theobosse.roguelike.events.WeaponEvent;
 import fr.theobosse.roguelike.game.Enemy;
-import fr.theobosse.roguelike.game.level.Level;
+import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.game.LootCrate;
 import fr.theobosse.roguelike.game.weapons.Weapon;
 import fr.theobosse.roguelike.gui.PlayerDataGUI;

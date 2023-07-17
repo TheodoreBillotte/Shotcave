@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.runnables;
 
 import fr.theobosse.roguelike.game.Enemy;
-import fr.theobosse.roguelike.gui.FloatingText;
+import fr.theobosse.roguelike.gui.DisplayText;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -24,14 +24,16 @@ public class DespawnMobRunnable extends BukkitRunnable {
     @Override
     public void run() {
         mobLifeDurationleft -= 1;
+        System.out.println(mobLifeDurationleft);
 
-        if (e.isDead() && mobLifeDurationleft<=0) {
+        if (e.isDead() || mobLifeDurationleft <= 0) {
             Enemy.die(e);
             as.remove();
             cancel();
         }
 
         as.teleport(e.getLocation().add(0,.5,0));
+        as.setCustomName(String.format("%03.2f", (float) mobLifeDurationleft / 20));
 
         if (e.getTarget() == null || e.getTarget().isDead()){
             for (Entity entity : e.getNearbyEntities(10,10,10)) {

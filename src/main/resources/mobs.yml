@@ -6,12 +6,24 @@ GrosZombie:
   xp: 10
   type: ZOMBIE
   is-enemy: true
-  drop:
+  loot:
+    0:
+      type: EMPTY
+      weigh: 100
     1:
-      type: ammo
-      amount: 1
-      percent-drop: 100
+      type: ITEM
+      item-type: DIRT
+      amount: [ 2, 5 ]
+      weight: 100
     2:
+      type: AMMO
+      amount: [ 3, 6 ]
+      weight: 100
+    3:
+      type: WEAPON
+      weapon-type: WoodenKnife
+      amount: [ 1, 1 ]
+      weight: 50
   equipment:
     main:
       type: weapon

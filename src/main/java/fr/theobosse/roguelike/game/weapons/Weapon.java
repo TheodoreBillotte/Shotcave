@@ -201,8 +201,9 @@ public class Weapon {
     public static boolean shoot(Player player) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
         DataManager container = getWeaponData(player);
-        if (container == null)
+        if (container == null) {
             return false;
+        }
 
         String id = container.getString("id");
         Weapon weapon = Weapon.getWeapon(id);

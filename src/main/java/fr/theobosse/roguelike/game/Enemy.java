@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.events.LootCrateEvent;
 import fr.theobosse.roguelike.runnables.DespawnMobRunnable;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
@@ -94,8 +95,9 @@ public class Enemy {
         if (section.contains("equipment.offhand"))
             e.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.offhand"));
 
-        if (!isEnemy && mobLifeDuration != -1)
-            new DespawnMobRunnable(this, e).runTaskTimer(RogueLike.instance,0L,20L);
+        if (!isEnemy && mobLifeDuration != -1) {
+            new DespawnMobRunnable(this, e).runTaskTimer(RogueLike.instance, 0L, 20L);
+        }
         return e;
     }
 

@@ -75,7 +75,7 @@ public class EnemiesEvent implements Listener {
             event.setDamage(0);
 
             // Summon Armor Stand with damage quantity
-            FloatingText.spawnFloatingText(loc, "§c" + Math.round(damage), 1.0);
+            FloatingText.spawnFloatingText(loc, "§c" + Math.round(damage), 1.0, 30);
 
             // Kill
             if (life - damage <= 0) {

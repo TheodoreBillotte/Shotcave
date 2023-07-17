@@ -4,7 +4,7 @@ GrosZombie:
   damage: 1
   speed: 1
   xp: 10
-  type: ZOMBIE
+  entity-type: ZOMBIE
   is-enemy: true
   loot:
     0:
@@ -26,7 +26,7 @@ GrosZombie:
       weight: 50
   equipment:
     main:
-      type: weapon
+      type: WEAPON
       weapon-type: WoodenKnife
     helmet:
       type: DIAMOND_HELMET
@@ -39,17 +39,18 @@ Skeleton:
   damage: 1
   speed: 1
   xp: 20
-  type: SKELETON
+  entity-type: SKELETON
   is-enemy: true
-  drop:
+  loot:
     1:
-      type: EMERALD
-      amount: 100
-      percent-drop: 75
+      type: ITEM
+      item-type: EMERALD
+      amount: [ 2, 100 ]
+      weight: 75
     2:
-      type: weapon
+      type: WEAPON
       weapon-type: SpeedItem
-      percent-drop: 50
+      weight: 50
 
   equipment:
     helmet:
@@ -64,6 +65,6 @@ SuperSilver:
   name: "§dSuperSilver"
   damage: 1
   speed: 1
-  type: SILVERFISH
+  entity-type: SILVERFISH
   is-enemy: false
   mob-life-duration: 600

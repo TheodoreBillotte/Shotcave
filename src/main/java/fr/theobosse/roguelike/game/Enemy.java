@@ -31,20 +31,26 @@ public class Enemy {
     private final ConfigurationSection section;
     private final Boolean isEnemy;
     private final int mobLifeDuration;
-
+    private final LootTableManager lootInfo;
 
     public Enemy(ConfigurationSection section) {
         this.section = section;
 
         this.id = section.getCurrentPath();
-        this.life = section.getInt("hp");
-        this.damage = section.getInt("damage");
-        this.speed = section.getDouble("speed");
-        this.name = section.getString("name");
-        this.xp = section.getInt("xp");
-        this.entityType = section.getString("type");
-        this.isEnemy = section.getBoolean("is-enemy");
+        this.life = section.getInt("hp", 10);
+        this.damage = section.getInt("damage", 1);
+        this.speed = section.getDouble("speed", 1.0);
+        this.name = section.getString("name", "Enemy");
+        this.xp = section.getInt("xp", 0);
+        this.entityType = section.getString("entity-type", "ZOMBIE");
+        this.isEnemy = section.getBoolean("is-enemy", true);
         this.mobLifeDuration = section.getInt("mob-life-duration", -1);
+
+        if (section.contains("loot")) {
+            this.lootInfo = new LootTableManager(section.getConfigurationSection("loot"));
+        } else {
+            this.lootInfo = null;
+        }
     }
 
     public static Enemy getEnemy(String id) {
@@ -116,7 +122,11 @@ public class Enemy {
     }
 
     public static void die(Entity entity) {
-        entity.remove();
+        if (entity instanceof Damageable) {
+            ((Damageable) entity).setHealth(0.0);
+        } else {
+            entity.remove();
+        }
 
         Random rnd = new Random();
 
@@ -126,9 +136,12 @@ public class Enemy {
         Location loc = entity.getLocation();
 
         ((ExperienceOrb) entity.getWorld().spawn(loc, EntityType.EXPERIENCE_ORB.getEntityClass())).setExperience(section.getInt("xp"));
+
+
+
+        /*
         entity.getWorld().spawnParticle(Particle.SOUL, loc.add(0, 1, 0), 10, 0, 0, 0, 1);
         entity.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME, loc.add(0, 1, 0), 10, 0, 0, 0, 1);
-
         if (section.contains("drop")) {
             for(String item : section.getConfigurationSection("drop").getKeys(false)){
                 if (section.contains("drop." + item + ".percent-drop")){
@@ -139,7 +152,7 @@ public class Enemy {
                     entity.getWorld().dropItem(loc, LootCrateEvent.getItem(section, "drop." + item));
                 }
             }
-        }
+        }*/
     }
 
     public boolean isEntityEnemy(Entity entity) {

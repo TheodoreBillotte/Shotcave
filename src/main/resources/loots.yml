@@ -1,6 +1,6 @@
 HelloWorld:
   name: "§5Hello§4WorldBox"
-  one-item: true
+  one-item: false
   drop:
     0:
       type: ammo

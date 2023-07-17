@@ -40,8 +40,6 @@ public class Weapon {
     private ArrayList<String> lore;
 
     // Projectiles
-    private String projectile;
-    private double projectileSpeed;
     private double cooldown;
 
     private boolean isFire;
@@ -166,13 +164,13 @@ public class Weapon {
         itemBuilder.getLore().addAll(lore);
         ItemStack item = itemBuilder.getItem();
 
-        ItemMeta im = item.getItemMeta();
-        if (im == null) return null;
-        PersistentDataContainer container = im.getPersistentDataContainer();
+        ItemMeta itemMeta = item.getItemMeta();
+        if (itemMeta == null) return null;
+        PersistentDataContainer container = itemMeta.getPersistentDataContainer();
         container.set(new NamespacedKey(RogueLike.instance, "type"), PersistentDataType.STRING, "weapon");
         container.set(new NamespacedKey(RogueLike.instance, "id"), PersistentDataType.STRING, id);
         container.set(new NamespacedKey(RogueLike.instance, "ammo"), PersistentDataType.INTEGER, maxAmmo);
-        item.setItemMeta(im);
+        item.setItemMeta(itemMeta);
         return item;
     }
 
@@ -319,16 +317,8 @@ public class Weapon {
         this.name = name;
     }
 
-    public void setProjectile(String proj) {
-        this.projectile = proj;
-    }
-
     public void setCooldown(int cooldown) {
         this.cooldown = cooldown;
-    }
-
-    public void setProjectileSpeed(double projectileSpeed) {
-        this.projectileSpeed = projectileSpeed;
     }
 
     public String getCategory() {

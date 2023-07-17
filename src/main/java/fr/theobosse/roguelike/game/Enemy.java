@@ -100,7 +100,6 @@ public class Enemy {
             e.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.offhand"));
 
         if (!isEnemy && mobLifeDuration != -1) {
-//            new DespawnMobRunnable(this, e).runTaskTimer(RogueLike.instance, 0L, 1L);
             DisplayText.spawnFollowingText(e, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("%03.2f", (float) mobLifeDurationleft[0] / 20));
                 mobLifeDurationleft[0]--;
@@ -136,8 +135,6 @@ public class Enemy {
         Location loc = entity.getLocation();
 
         ((ExperienceOrb) entity.getWorld().spawn(loc, EntityType.EXPERIENCE_ORB.getEntityClass())).setExperience(section.getInt("xp"));
-
-
 
         /*
         entity.getWorld().spawnParticle(Particle.SOUL, loc.add(0, 1, 0), 10, 0, 0, 0, 1);

@@ -10,13 +10,13 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class DespawnMobRunnable extends BukkitRunnable {
     private final Enemy enemy;
-    private final Mob e;
+    private final Mob mob;
     private final ArmorStand as;
     private int mobLifeDurationleft;
 
-    public DespawnMobRunnable(Enemy enemy, Mob e) {
+    public DespawnMobRunnable(Enemy enemy, Mob mob) {
         this.enemy = enemy;
-        this.e = e;
+        this.mob = mob;
         this.mobLifeDurationleft = enemy.getMobLifeDuration();
         this.as = DisplayText.spawnFloatingText(e.getLocation().add(0,.5,0), String.valueOf(mobLifeDurationleft / 20), 0.0);
     }
@@ -24,21 +24,20 @@ public class DespawnMobRunnable extends BukkitRunnable {
     @Override
     public void run() {
         mobLifeDurationleft -= 1;
-        System.out.println(mobLifeDurationleft);
 
         if (e.isDead() || mobLifeDurationleft <= 0) {
-            Enemy.die(e);
+            Enemy.die(mob);
             as.remove();
             cancel();
         }
 
-        as.teleport(e.getLocation().add(0,.5,0));
+        as.teleport(mob.getLocation().add(0,.5,0));
         as.setCustomName(String.format("%03.2f", (float) mobLifeDurationleft / 20));
 
-        if (e.getTarget() == null || e.getTarget().isDead()){
-            for (Entity entity : e.getNearbyEntities(10,10,10)) {
-                if (entity instanceof LivingEntity && entity != e && enemy.isEntityEnemy(entity)) {
-                    e.setTarget((LivingEntity) entity);
+        if (mob.getTarget() == null || mob.getTarget().isDead()){
+            for (Entity entity : mob.getNearbyEntities(10,10,10)) {
+                if (entity instanceof LivingEntity && entity != mob && enemy.isEntityEnemy(entity)) {
+                    mob.setTarget((LivingEntity) entity);
                     break;
                 }
             }

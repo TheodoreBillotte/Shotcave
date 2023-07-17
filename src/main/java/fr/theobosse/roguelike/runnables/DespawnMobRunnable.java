@@ -18,7 +18,7 @@ public class DespawnMobRunnable extends BukkitRunnable {
         this.enemy = enemy;
         this.e = e;
         this.mobLifeDurationleft = enemy.getMobLifeDuration();
-        this.as = FloatingText.spawnFloatingText(e.getLocation().add(0,.5,0), String.valueOf(mobLifeDurationleft/20), 0.0, 1);
+        this.as = DisplayText.spawnFloatingText(e.getLocation().add(0,.5,0), String.valueOf(mobLifeDurationleft / 20), 0.0);
     }
 
     @Override

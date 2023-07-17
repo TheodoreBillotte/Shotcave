@@ -23,12 +23,19 @@ public class MobCommand implements CommandExecutor, @Nullable TabCompleter {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player)) return false;
         Player p = (Player) sender;
+        int nbMobSpawned = 1;
 
-        if (args.length == 1) {
+        if (args.length == 2)
+            nbMobSpawned = Integer.valueOf(args[1]);
+
+        if (0 < args.length && args.length < 3) {
             String id = args[0];
             ConfigurationSection section = Configs.getConfig("mobs").getConfigurationSection(id);
             Enemy e = new Enemy(section);
-            e.spawn(p.getLocation());
+
+            for (int i = 1; i <= nbMobSpawned; i++){
+                e.spawn(p.getLocation());
+            }
         } else {
             p.sendMessage("§cVous devez entrer un argument !");
         }

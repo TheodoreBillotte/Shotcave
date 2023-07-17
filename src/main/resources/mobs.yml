@@ -66,4 +66,4 @@ SuperSilver:
   speed: 1
   type: SILVERFISH
   is-enemy: false
-  mob-life-duration: 100
+  mob-life-duration: 600

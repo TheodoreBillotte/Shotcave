@@ -38,11 +38,23 @@ public class LootTableManager {
         this.sumWeights = sum;
     }
 
-    public ItemStack getRandomItem() {
-        // TODO: random weighted item
+    public LootTableManager() {
+        this.lootEntries = new ArrayList<>();
+        this.sumWeights = 0;
+    }
 
-        int randomValue = GameMath.randint(0, this.sumWeights);
-        return new ItemStack(Material.DIRT);
+    public ItemStack getRandomItem() throws Exception {
+        int randomValue = GameMath.randint(1, this.sumWeights);
+        int weightSum = 0;
+        for (LootEntry lootEntry : this.lootEntries) {
+            int currentWeight = lootEntry.getWeight();
+            if (weightSum < randomValue && randomValue <= weightSum + currentWeight) {
+                return lootEntry.getLootItemStack();
+            }
+            weightSum += currentWeight;
+        }
+
+        throw new Exception("Loot table getRandomItem exceeded bounds: this should NOT have happened!");
     }
 
     class LootEntry {

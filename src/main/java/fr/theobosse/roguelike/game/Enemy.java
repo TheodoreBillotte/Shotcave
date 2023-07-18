@@ -49,7 +49,7 @@ public class Enemy {
         if (section.contains("loot")) {
             this.lootInfo = new LootTableManager(section.getConfigurationSection("loot"));
         } else {
-            this.lootInfo = null;
+            this.lootInfo = new LootTableManager();
         }
     }
 
@@ -67,57 +67,63 @@ public class Enemy {
     }
 
     public Entity spawn(Location loc) {
-        Mob e = (Mob) loc.getWorld().spawnEntity(loc, EntityType.fromName(entityType));
-        e.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
+        EntityType entType = EntityType.valueOf(entityType);
+        if (entType == null)
+            return null;
+        if (loc.getWorld() == null)
+            return null;
+
+        Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entType);
+        mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
 
         final int[] mobLifeDurationleft = {mobLifeDuration};
 
-        DataManager dataManager = new DataManager(e);
+        DataManager dataManager = new DataManager(mob);
         dataManager.set("type", PersistentDataType.STRING, "enemy");
         dataManager.set("id", PersistentDataType.STRING, id);
         dataManager.set("life", PersistentDataType.DOUBLE, life);
         dataManager.set("is-enemy", PersistentDataType.BOOLEAN, isEnemy);
 
-        if (e.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE) != null)
-            e.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(damage);
-        if (e.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED) != null)
-            e.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed * 0.2);
-        e.setNoDamageTicks(0);
-        e.setMaximumNoDamageTicks(0);
-        e.setNoActionTicks(0);
+        if (mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE) != null)
+            mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(damage);
+        if (mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED) != null)
+            mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed * 0.2);
+        mob.setNoDamageTicks(0);
+        mob.setMaximumNoDamageTicks(0);
+        mob.setNoActionTicks(0);
 
         if (section.contains("equipment.helmet"))
-            e.getEquipment().setHelmet(LootCrateEvent.getItem(section, "equipment.helmet"));
+            mob.getEquipment().setHelmet(LootCrateEvent.getItem(section, "equipment.helmet"));
         if (section.contains("equipment.chestplate"))
-            e.getEquipment().setChestplate(LootCrateEvent.getItem(section, "equipment.chestplate"));
+            mob.getEquipment().setChestplate(LootCrateEvent.getItem(section, "equipment.chestplate"));
         if (section.contains("equipment.leggings"))
-            e.getEquipment().setLeggings(LootCrateEvent.getItem(section, "equipment.leggings"));
+            mob.getEquipment().setLeggings(LootCrateEvent.getItem(section, "equipment.leggings"));
         if (section.contains("equipment.boots"))
-            e.getEquipment().setBoots(LootCrateEvent.getItem(section, "equipment.boots"));
+            mob.getEquipment().setBoots(LootCrateEvent.getItem(section, "equipment.boots"));
         if (section.contains("equipment.main"))
-            e.getEquipment().setItemInMainHand(LootCrateEvent.getItem(section, "equipment.main"));
+            mob.getEquipment().setItemInMainHand(LootCrateEvent.getItem(section, "equipment.main"));
         if (section.contains("equipment.offhand"))
-            e.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.offhand"));
+            mob.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.offhand"));
 
         if (!isEnemy && mobLifeDuration != -1) {
-            DisplayText.spawnFollowingText(e, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
+            DisplayText.spawnFollowingText(mob, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("%03.2f", (float) mobLifeDurationleft[0] / 20));
                 mobLifeDurationleft[0]--;
                 if (mobLifeDurationleft[0] <= 0) {
                     as.remove();
-                    Enemy.die(e);
+                    Enemy.die(mob);
                 }
-                if (e.getTarget() == null || e.getTarget().isDead()) {
-                    for (Entity entity : e.getNearbyEntities(10, 10, 10)) {
-                        if (entity instanceof LivingEntity && entity != e && isEntityEnemy(entity)) {
-                            e.setTarget((LivingEntity) entity);
+                if (mob.getTarget() == null || mob.getTarget().isDead()) {
+                    for (Entity entity : mob.getNearbyEntities(10, 10, 10)) {
+                        if (entity instanceof LivingEntity && entity != mob && isEntityEnemy(entity)) {
+                            mob.setTarget((LivingEntity) entity);
                             break;
                         }
                     }
                 }
             });
         }
-        return e;
+        return mob;
     }
 
     public static void die(Entity entity) {

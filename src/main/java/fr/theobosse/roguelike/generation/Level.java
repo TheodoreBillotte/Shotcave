@@ -16,6 +16,7 @@ public class Level {
 
     private final DungeonGenerator generator;
     private final String name;
+    private NaturalSpawn naturalSpawn;
 
     public Level(ConfigurationSection section) {
         this.name = section.getName();
@@ -33,7 +34,7 @@ public class Level {
             wallBlocks[i] = Material.getMaterial(blockTypeList.get(i));
 
         this.generator = new DungeonGenerator(dungeonRooms, gridSize, roomSize, roomHeight, branchSpawnChance,
-                                                branchSize, mainRotationChance, wallBlocks);
+                                                branchSize, mainRotationChance, wallBlocks, this);
 
         if (!section.contains("rooms")) return;
         ConfigurationSection roomsSection = section.getConfigurationSection("rooms");
@@ -42,9 +43,11 @@ public class Level {
         for (String roomName : roomsSection.getKeys(false)) {
             ConfigurationSection roomSection = roomsSection.getConfigurationSection(roomName);
             if (roomSection == null) continue;
-            Room room = new Room(this, roomSection);
+            Room room = new Room(roomSection);
             generator.getRooms()[room.getType().id].add(room);
         }
+
+        this.naturalSpawn = new NaturalSpawn(this, section);
     }
 
     public static void load() {
@@ -66,5 +69,13 @@ public class Level {
 
     public String getName() {
         return name;
+    }
+
+    public NaturalSpawn getNaturalSpawn() {
+        return naturalSpawn;
+    }
+
+    public static HashMap<String, Level> getLevels() {
+        return levels;
     }
 }

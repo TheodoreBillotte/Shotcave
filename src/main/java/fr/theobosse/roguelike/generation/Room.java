@@ -12,34 +12,35 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class Room {
 
     private final String name;
     private final RoomType type;
-    private final List<RoomBlock> blocks;
+    private final HashMap<Vector3i, BlockData> blocks;
 
-    public Room(Level level, ConfigurationSection section) {
+    public Room(ConfigurationSection section) {
         this.name = section.getName();
         this.type = RoomType.valueOf(section.getString("type", "NORMAL").toUpperCase());
 
-        this.blocks = new ArrayList<>();
+        this.blocks = new HashMap<>();
         section.getStringList("blocks").forEach(s -> {
             String[] data = s.split(";");
             String[] coords = data[1].split(",");
-            blocks.add(new RoomBlock(Bukkit.createBlockData(data[0]), new Vector3i(
+            blocks.put(new Vector3i(
                     Integer.parseInt(coords[0]),
                     Integer.parseInt(coords[1]),
                     Integer.parseInt(coords[2])
-            )));
+            ), Bukkit.createBlockData(data[0]));
         });
     }
 
     public Room(Level level, String name, Region region) {
         this.name = name;
         this.type = RoomType.NORMAL;
-        this.blocks = new ArrayList<>();
+        this.blocks = new HashMap<>();
 
         if (region == null || region.getWorld() == null) return;
         World world = Bukkit.getWorld(region.getWorld().getName());
@@ -71,7 +72,7 @@ public class Room {
                     vector.getBlockZ() - minPoint.getBlockZ()
             );
 
-            blocks.add(new RoomBlock(blockData, vector3));
+            blocks.put(vector3, blockData);
             configBlocks.add(blockData.getAsString() + ";" + vector3.x + "," + vector3.y + "," + vector3.z);
         });
         section.set("blocks", configBlocks);
@@ -86,7 +87,7 @@ public class Room {
         return type;
     }
 
-    public List<RoomBlock> getBlocks() {
+    public HashMap<Vector3i, BlockData> getBlocks() {
         return blocks;
     }
 
@@ -101,7 +102,5 @@ public class Room {
             this.id = id;
         }
     }
-
-    public record RoomBlock(BlockData data, Vector3i vec){}
 
 }

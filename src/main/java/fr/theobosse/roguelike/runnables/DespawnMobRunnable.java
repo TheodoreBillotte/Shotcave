@@ -18,14 +18,14 @@ public class DespawnMobRunnable extends BukkitRunnable {
         this.enemy = enemy;
         this.mob = mob;
         this.mobLifeDurationleft = enemy.getMobLifeDuration();
-        this.as = DisplayText.spawnFloatingText(e.getLocation().add(0,.5,0), String.valueOf(mobLifeDurationleft / 20), 0.0);
+        this.as = DisplayText.spawnFloatingText(mob.getLocation().add(0,.5,0), String.valueOf(mobLifeDurationleft / 20), 0.0);
     }
 
     @Override
     public void run() {
         mobLifeDurationleft -= 1;
 
-        if (e.isDead() || mobLifeDurationleft <= 0) {
+        if (mob.isDead() || mobLifeDurationleft <= 0) {
             Enemy.die(mob);
             as.remove();
             cancel();

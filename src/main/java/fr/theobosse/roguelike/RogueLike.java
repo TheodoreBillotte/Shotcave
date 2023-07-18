@@ -24,9 +24,6 @@ public final class RogueLike extends JavaPlugin {
         PluginManager pm = getServer().getPluginManager();
 
         // CONFIGS
-        RogueLike.instance.saveResource("weapons.yml", true);
-        RogueLike.instance.saveResource("mobs.yml", true);
-        RogueLike.instance.saveResource("loots.yml", true);
         Configs.register("weapons");
         Configs.register("mobs");
         Configs.register("loots");

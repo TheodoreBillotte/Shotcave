@@ -23,8 +23,8 @@ public class RoomCommand implements CommandExecutor {
             return true;
         }
         
-        if (args.length != 2) {
-            sender.sendMessage("§cFormat: /room <donjon> <nom de salle>");
+        if (args.length != 3) {
+            sender.sendMessage("§cFormat: /room <donjon> <room_type> <nom de salle>");
             return true;
         }
 
@@ -34,8 +34,16 @@ public class RoomCommand implements CommandExecutor {
             return true;
         }
 
+        Room.RoomType type;
+        try {
+            type = Room.RoomType.valueOf(args[1].toUpperCase());
+        } catch (IllegalArgumentException e) {
+            sender.sendMessage("§cLe type de salle entré n'a pas été trouvé !");
+            return true;
+        }
+
         DungeonGenerator dungeon = level.getGenerator();
-        String roomName = args[1];
+        String roomName = args[2];
 
         WorldEdit worldEdit = WorldEdit.getInstance();
         LocalSession session = worldEdit.getSessionManager().findByName(player.getName());
@@ -52,7 +60,7 @@ public class RoomCommand implements CommandExecutor {
                 return true;
             }
 
-            new Room(level, roomName, region);
+            new Room(level, roomName, region, type);
             sender.sendMessage("§aLa salle a été créée !");
         } catch (IncompleteRegionException e) {
             throw new RuntimeException(e);

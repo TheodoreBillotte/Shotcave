@@ -37,9 +37,9 @@ public class Room {
         });
     }
 
-    public Room(Level level, String name, Region region) {
+    public Room(Level level, String name, Region region, RoomType type) {
         this.name = name;
-        this.type = RoomType.NORMAL;
+        this.type = type;
         this.blocks = new HashMap<>();
 
         if (region == null || region.getWorld() == null) return;
@@ -57,7 +57,7 @@ public class Room {
             section.createSection(name);
         section = section.getConfigurationSection(name);
         if (section == null) return;
-        section.set("type", "NORMAL");
+        section.set("type", type.name());
         BlockVector3 minPoint = region.getMinimumPoint();
 
         List<String> configBlocks = new ArrayList<>();
@@ -94,7 +94,11 @@ public class Room {
     public enum RoomType {
         ENTRY(0),
         BOSS(1),
-        NORMAL(2);
+        OPEN_SPACE(2),
+        ONE_WALL(3),
+        TUNNEL(4),
+        CORNER(5),
+        DEAD_END(6);
 
         public final int id;
 

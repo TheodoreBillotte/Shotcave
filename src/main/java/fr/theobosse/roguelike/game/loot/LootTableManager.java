@@ -17,7 +17,7 @@ public class LootTableManager {
 
     public LootTableManager(ConfigurationSection configSection) {
         lootEntries = new ArrayList<>();
-        int sum = 0;
+        //int sum = 0;
 
         for (String item : configSection.getKeys(false)) {
             ConfigurationSection lootConfig = configSection.getConfigurationSection(item);
@@ -32,39 +32,35 @@ public class LootTableManager {
             };
             if (lootEntry != null) {
                 lootEntries.add(lootEntry);
-                sum += lootEntry.getWeight();
             }
         }
-        this.sumWeights = sum;
     }
 
     public LootTableManager() {
         this.lootEntries = new ArrayList<>();
-        this.sumWeights = 0;
     }
 
-    public ItemStack getRandomItem() throws Exception {
-        int randomValue = GameMath.randint(1, this.sumWeights);
-        int weightSum = 0;
-        for (LootEntry lootEntry : this.lootEntries) {
-            int currentWeight = lootEntry.getWeight();
-            if (weightSum < randomValue && randomValue <= weightSum + currentWeight) {
-                return lootEntry.getLootItemStack();
+    public ArrayList<ItemStack> getRandomItems() {
+        ArrayList<ItemStack> itemStackList = new ArrayList<>();
+        for (LootEntry lootEntry: lootEntries) {
+            double probability = lootEntry.getProbability();
+            double r = Math.random();
+            if (r <= probability) {
+                itemStackList.add(lootEntry.getItemStack());
             }
-            weightSum += currentWeight;
         }
-
-        throw new Exception("Loot table getRandomItem exceeded bounds: this should NOT have happened!");
+        return itemStackList;
     }
+
 
     class LootEntry {
-        private final int weight;
+        private final double probability;
 
         private final int minAmount;
         private final int maxAmount;
 
         public LootEntry(ConfigurationSection config) {
-            this.weight = config.getInt("weight", 0);
+            this.probability = config.getDouble("probability", 0.0) / 100.0;
             List<Integer> amounts = config.getIntegerList("amount");
             if (amounts.size() == 2) {
                 this.minAmount = amounts.get(0);
@@ -75,7 +71,7 @@ public class LootTableManager {
             }
         }
 
-        public ItemStack getLootItemStack() {
+        public ItemStack getItemStack() {
             // Implement in subclass
             return null;
         }
@@ -92,8 +88,8 @@ public class LootTableManager {
             return minAmount;
         }
 
-        public int getWeight() {
-            return weight;
+        public double getProbability() {
+            return probability;
         }
     }
 
@@ -103,7 +99,7 @@ public class LootTableManager {
             super(config);
         }
 
-        public ItemStack getLootItemStack() {
+        public ItemStack getItemStack() {
             return new ItemStack(Material.AIR);
         }
     }
@@ -118,7 +114,7 @@ public class LootTableManager {
             this.itemType = Material.getMaterial(config.getString("item-type", "DIRT"));
         }
 
-        public ItemStack getLootItemStack() {
+        public ItemStack getItemStack() {
             int amount = getRandomAmount();
             ItemStack itemStack = new ItemStack(this.itemType, amount);
             DataManager dataManager = new DataManager(itemStack);
@@ -135,7 +131,7 @@ public class LootTableManager {
             this.weaponType = config.getString("weapon-type", "Pistol");
         }
 
-        public ItemStack getLootItemStack() {
+        public ItemStack getItemStack() {
             int amount = getRandomAmount();
             Weapon weapon = Weapon.getWeapon(this.weaponType);
             if (weapon == null)
@@ -152,7 +148,7 @@ public class LootTableManager {
             this.valuePerItem = config.getInt("value-per-item", 1);
         }
 
-        public ItemStack getLootItemStack() {
+        public ItemStack getItemStack() {
             int amount = this.getRandomAmount();
             return Ammo.getItem(amount);
         }

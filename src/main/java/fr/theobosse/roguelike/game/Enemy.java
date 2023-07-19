@@ -10,6 +10,7 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.joml.Vector3d;
 
@@ -31,7 +32,7 @@ public class Enemy {
     private final ConfigurationSection section;
     private final Boolean isEnemy;
     private final int mobLifeDuration;
-    private final LootTableManager lootInfo;
+    private final LootTableManager lootTableManager;
 
     public Enemy(ConfigurationSection section) {
         this.section = section;
@@ -47,9 +48,9 @@ public class Enemy {
         this.mobLifeDuration = section.getInt("mob-life-duration", -1);
 
         if (section.contains("loot")) {
-            this.lootInfo = new LootTableManager(section.getConfigurationSection("loot"));
+            this.lootTableManager = new LootTableManager(section.getConfigurationSection("loot"));
         } else {
-            this.lootInfo = new LootTableManager();
+            this.lootTableManager = new LootTableManager();
         }
     }
 
@@ -68,15 +69,11 @@ public class Enemy {
 
     public Entity spawn(Location loc) {
         EntityType entType = EntityType.valueOf(entityType);
-        if (entType == null)
-            return null;
         if (loc.getWorld() == null)
             return null;
 
         Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entType);
         mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
-
-        final int[] mobLifeDurationleft = {mobLifeDuration};
 
         DataManager dataManager = new DataManager(mob);
         dataManager.set("type", PersistentDataType.STRING, "enemy");
@@ -106,10 +103,11 @@ public class Enemy {
             mob.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.offhand"));
 
         if (!isEnemy && mobLifeDuration != -1) {
+            final int[] mobLifeDurationLeft = {mobLifeDuration};
             DisplayText.spawnFollowingText(mob, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
-                as.setCustomName(String.format("%03.2f", (float) mobLifeDurationleft[0] / 20));
-                mobLifeDurationleft[0]--;
-                if (mobLifeDurationleft[0] <= 0) {
+                as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
+                mobLifeDurationLeft[0]--;
+                if (mobLifeDurationLeft[0] <= 0) {
                     as.remove();
                     Enemy.die(mob);
                 }
@@ -136,26 +134,16 @@ public class Enemy {
         Random rnd = new Random();
 
         DataManager data = new DataManager(entity);
-        Enemy e = data.getEnemy();
-        ConfigurationSection section = Configs.getConfig("mobs").getConfigurationSection(e.getId());
+        Enemy enemy = data.getEnemy();
+        ConfigurationSection section = Configs.getConfig("mobs").getConfigurationSection(enemy.getId());
         Location loc = entity.getLocation();
 
         ((ExperienceOrb) entity.getWorld().spawn(loc, EntityType.EXPERIENCE_ORB.getEntityClass())).setExperience(section.getInt("xp"));
 
-        /*
-        entity.getWorld().spawnParticle(Particle.SOUL, loc.add(0, 1, 0), 10, 0, 0, 0, 1);
-        entity.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME, loc.add(0, 1, 0), 10, 0, 0, 0, 1);
-        if (section.contains("drop")) {
-            for(String item : section.getConfigurationSection("drop").getKeys(false)){
-                if (section.contains("drop." + item + ".percent-drop")){
-                    int percent_drop = section.getInt("drop." + item + ".percent-drop");
-                    if (rnd.nextInt(100) < percent_drop)
-                        entity.getWorld().dropItem(loc, LootCrateEvent.getItem(section, "drop." + item));
-                } else {
-                    entity.getWorld().dropItem(loc, LootCrateEvent.getItem(section, "drop." + item));
-                }
-            }
-        }*/
+        ArrayList<ItemStack> dropStackList = enemy.getLootTableManager().getRandomItems();
+        for (ItemStack itemStack: dropStackList) {
+            entity.getWorld().dropItem(loc, itemStack);
+        }
     }
 
     public boolean isEntityEnemy(Entity entity) {
@@ -200,4 +188,7 @@ public class Enemy {
         return entityType;
     }
 
+    public LootTableManager getLootTableManager() {
+        return lootTableManager;
+    }
 }

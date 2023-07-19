@@ -4,8 +4,7 @@ import java.util.Random;
 
 public class GameMath {
     public static int randint(int min, int max) {
-
-        if (min >= max) {
+        if (min > max) {
             throw new IllegalArgumentException("max must be greater than min");
         }
 

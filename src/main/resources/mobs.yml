@@ -7,23 +7,15 @@ GrosZombie:
   entity-type: ZOMBIE
   is-enemy: true
   loot:
-    0:
-      type: EMPTY
-      weigh: 100
     1:
-      type: ITEM
-      item-type: DIRT
-      amount: [ 2, 5 ]
-      weight: 100
-    2:
       type: AMMO
+      probability: 100
       amount: [ 3, 6 ]
-      weight: 100
-    3:
+    2:
       type: WEAPON
       weapon-type: WoodenKnife
+      probability: 100
       amount: [ 1, 1 ]
-      weight: 50
   equipment:
     main:
       type: WEAPON
@@ -46,11 +38,11 @@ Skeleton:
       type: ITEM
       item-type: EMERALD
       amount: [ 2, 100 ]
-      weight: 75
+      probability: 75
     2:
       type: WEAPON
       weapon-type: SpeedItem
-      weight: 50
+      probability: 50
 
   equipment:
     helmet:

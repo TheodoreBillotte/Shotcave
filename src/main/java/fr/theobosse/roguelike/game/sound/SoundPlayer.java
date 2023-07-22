@@ -71,7 +71,10 @@ public class SoundPlayer {
 
     public void play(Location location) {
         float r = (float) ((Math.random()*2 - 1.0f) * this.randomOffset);
-        location.getWorld().playSound(location, this.sound, (float) this.volume, (float) (this.pitch + r));
+        World world = location.getWorld();
+        if (world == null)
+            return;
+        world.playSound(location, this.sound, (float) this.volume, (float) (this.pitch + r));
     }
 
     public void play(Player player, Location location) {

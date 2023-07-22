@@ -1,10 +1,10 @@
 package fr.theobosse.roguelike.game;
 
-import fr.theobosse.roguelike.events.LootCrateEvent;
 import fr.theobosse.roguelike.game.loot.LootTableManager;
 import fr.theobosse.roguelike.gui.DisplayText;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.ConfigurationSection;
@@ -18,6 +18,9 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Random;
 
+/**
+ * Classe abstratite pour un enemi. Stoque des propriétés générales à tous les enemis. Pour
+ */
 public class Enemy {
 
     public static ArrayList<Enemy> enemies = new ArrayList<>();
@@ -31,24 +34,28 @@ public class Enemy {
     private final String entityType;
     private final ConfigurationSection section;
     private final Boolean isEnemy;
-    private final int mobLifeDuration;
+    private final int enemyLifeDuration;
     private final LootTableManager lootTableManager;
 
-    public Enemy(ConfigurationSection section) {
-        this.section = section;
+    public Enemy(ConfigurationSection config) {
+        this.section = config;
 
-        this.id = section.getCurrentPath();
-        this.life = section.getInt("hp", 10);
-        this.damage = section.getInt("damage", 1);
-        this.speed = section.getDouble("speed", 1.0);
-        this.name = section.getString("name", "Enemy");
-        this.xp = section.getInt("xp", 0);
-        this.entityType = section.getString("entity-type", "ZOMBIE");
-        this.isEnemy = section.getBoolean("is-enemy", true);
-        this.mobLifeDuration = section.getInt("mob-life-duration", -1);
+        this.id = config.getCurrentPath();
+        this.life = config.getInt("hp", 10);
+        this.damage = config.getInt("damage", 1);
+        this.speed = config.getDouble("speed", 1.0);
+        this.name = config.getString("name", "Enemy");
+        this.xp = config.getInt("xp", 0);
+        this.entityType = config.getString("entity-type", "ZOMBIE");
+        this.isEnemy = config.getBoolean("is-enemy", true);
+        this.enemyLifeDuration = config.getInt("mob-life-duration", -1);
 
-        if (section.contains("loot")) {
-            this.lootTableManager = new LootTableManager(section.getConfigurationSection("loot"));
+        if (config.contains("loot-id")) {
+            ConfigurationSection lootConfig = Configs.getConfig("loots").getConfigurationSection(
+                    Objects.requireNonNull(config.getString("loot-id")));
+            assert lootConfig != null;
+            this.lootTableManager = new LootTableManager(lootConfig);
+
         } else {
             this.lootTableManager = new LootTableManager();
         }
@@ -90,20 +97,32 @@ public class Enemy {
         mob.setNoActionTicks(0);
 
         if (section.contains("equipment.helmet"))
-            mob.getEquipment().setHelmet(LootCrateEvent.getItem(section, "equipment.helmet"));
+            mob.getEquipment().setHelmet(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.helmet"))
+            );
         if (section.contains("equipment.chestplate"))
-            mob.getEquipment().setChestplate(LootCrateEvent.getItem(section, "equipment.chestplate"));
+            mob.getEquipment().setChestplate(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.chestplate"))
+            );
         if (section.contains("equipment.leggings"))
-            mob.getEquipment().setLeggings(LootCrateEvent.getItem(section, "equipment.leggings"));
+            mob.getEquipment().setLeggings(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.leggings"))
+            );
         if (section.contains("equipment.boots"))
-            mob.getEquipment().setBoots(LootCrateEvent.getItem(section, "equipment.boots"));
+            mob.getEquipment().setBoots(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.boots"))
+            );
         if (section.contains("equipment.main"))
-            mob.getEquipment().setItemInMainHand(LootCrateEvent.getItem(section, "equipment.main"));
+            mob.getEquipment().setItemInMainHand(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.main"))
+            );
         if (section.contains("equipment.offhand"))
-            mob.getEquipment().setItemInOffHand(LootCrateEvent.getItem(section, "equipment.offhand"));
+            mob.getEquipment().setItemInOffHand(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
+            );
 
-        if (!isEnemy && mobLifeDuration != -1) {
-            final int[] mobLifeDurationLeft = {mobLifeDuration};
+        if (!isEnemy && enemyLifeDuration != -1) {
+            final int[] mobLifeDurationLeft = {enemyLifeDuration};
             DisplayText.spawnFollowingText(mob, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
                 mobLifeDurationLeft[0]--;
@@ -140,10 +159,7 @@ public class Enemy {
 
         ((ExperienceOrb) entity.getWorld().spawn(loc, EntityType.EXPERIENCE_ORB.getEntityClass())).setExperience(section.getInt("xp"));
 
-        ArrayList<ItemStack> dropStackList = enemy.getLootTableManager().getRandomItems();
-        for (ItemStack itemStack: dropStackList) {
-            entity.getWorld().dropItem(loc, itemStack);
-        }
+        enemy.getLootTableManager().dropRandomItems(entity.getLocation());
     }
 
     public boolean isEntityEnemy(Entity entity) {
@@ -173,7 +189,7 @@ public class Enemy {
     }
 
     public int getMobLifeDuration() {
-        return mobLifeDuration;
+        return enemyLifeDuration;
     }
 
     public double getLife() {

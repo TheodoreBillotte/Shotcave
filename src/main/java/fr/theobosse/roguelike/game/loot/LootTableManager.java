@@ -1,39 +1,59 @@
 package fr.theobosse.roguelike.game.loot;
 
-import fr.theobosse.roguelike.game.Ammo;
-import fr.theobosse.roguelike.game.weapons.Weapon;
-import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
-import java.util.List;
 
+/**
+ * The type of randomness used for the loot table.
+ * `DROP`: Default value. Will cycle through all entries and add them to an ArrayList depending on their probability.
+ * `WEIGHTED`: Will generate `quantity` items where the `weight` of each entry affects how likely they are to be chosen.
+ */
+enum RandomType {
+    DROP,
+    WEIGHTED
+}
+
+/**
+ * Manages a loot table, for mob drops, crate drops, etc.
+ */
 public class LootTableManager {
-    private ArrayList<LootEntry> lootEntries;
+    private final ArrayList<LootEntry> lootEntries;
     private int sumWeights;
+    private RandomType randomType;
+    private RandomLaw randomLaw;
 
     public LootTableManager(ConfigurationSection configSection) {
+        ConfigurationSection entriesConfig = configSection.getConfigurationSection("entries");
+        assert entriesConfig != null;
+
+        // Load loot entries
         lootEntries = new ArrayList<>();
-        //int sum = 0;
+        for (String entryName : entriesConfig.getKeys(false)) {
+            ConfigurationSection lootConfig = entriesConfig.getConfigurationSection(entryName);
+            lootEntries.add(getLootEntry(lootConfig));
+        }
 
-        for (String item : configSection.getKeys(false)) {
-            ConfigurationSection lootConfig = configSection.getConfigurationSection(item);
-            LootType lootType = LootType.valueOf(lootConfig.getString("type", "item"));
+        // Load randomness law
+        if (configSection.contains("random-type")) {
+            randomType = RandomType.valueOf(configSection.getString("random-type"));
+        } else {
+            randomType = RandomType.DROP;
+        }
 
-            LootEntry lootEntry = null;
-            switch (lootType) {
-                case EMPTY -> lootEntry = new LootEntryEmpty(lootConfig);
-                case ITEM -> lootEntry = new LootEntryItem(lootConfig);
-                case WEAPON -> lootEntry = new LootEntryWeapon(lootConfig);
-                case AMMO -> lootEntry = new LootEntryAmmo(lootConfig);
-            };
-            if (lootEntry != null) {
-                lootEntries.add(lootEntry);
+        RandomLaw law = null;
+        switch (randomType) {
+            case DROP -> law = new RandomLawDrop();
+            case WEIGHTED -> {
+                int quantity = configSection.getInt("quantity", 1);
+                law = new RandomLawWeighted(quantity);
             }
         }
+        randomLaw = law;
     }
 
     public LootTableManager() {
@@ -41,124 +61,54 @@ public class LootTableManager {
     }
 
     public ArrayList<ItemStack> getRandomItems() {
-        ArrayList<ItemStack> itemStackList = new ArrayList<>();
-        for (LootEntry lootEntry: lootEntries) {
+        return this.randomLaw.getRandomItems(this.lootEntries);
+    }
+
+    public void dropRandomItems(Location location) {
+        assert location.getWorld() != null;
+        for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
             double r = Math.random();
             if (r <= probability) {
-                itemStackList.add(lootEntry.getItemStack());
+                lootEntry.dropItem(location);
             }
         }
-        return itemStackList;
     }
 
+    public static LootEntry getLootEntry(ConfigurationSection lootConfig) {
+        // Load loot entry
+        LootType lootType = LootType.valueOf(lootConfig.getString("type", "item"));
 
-    class LootEntry {
-        private final double probability;
-
-        private final int minAmount;
-        private final int maxAmount;
-
-        public LootEntry(ConfigurationSection config) {
-            this.probability = config.getDouble("probability", 0.0) / 100.0;
-            List<Integer> amounts = config.getIntegerList("amount");
-            if (amounts.size() == 2) {
-                this.minAmount = amounts.get(0);
-                this.maxAmount = amounts.get(1);
-            } else {
-                this.minAmount = 0;
-                this.maxAmount = 0;
+        switch (lootType) {
+            case EMPTY -> {
+                return new LootEntryEmpty(lootConfig);
+            }
+            case ITEM -> {
+                return new LootEntryItem(lootConfig);
+            }
+            case WEAPON -> {
+                return new LootEntryWeapon(lootConfig);
+            }
+            case AMMO -> {
+                return new LootEntryAmmo(lootConfig);
+            }
+            case LOOT_TABLE -> {
+                return new LootEntryLootTable(lootConfig);
+            }
+            default -> {
+                DebugUtil.warning("LootTableManager.getLootEntry: provided loot type is invalid (" + lootType + "), in configuration section '" + lootConfig.getName() + "'.");
+                return null;
             }
         }
+    }
 
-        public ItemStack getItemStack() {
-            // Implement in subclass
+    public static ItemStack getItemFromLootEntry(ConfigurationSection entryConfig) {
+        LootEntry lootEntry = getLootEntry(entryConfig);
+        if (lootEntry == null) {
+            DebugUtil.warning("LootTableManager.getItemFromLootEntry: Loot entry is null");
             return null;
         }
 
-        public int getRandomAmount() {
-            return GameMath.randint(this.getMinAmount(), this.getMaxAmount());
-        }
-
-        public int getMaxAmount() {
-            return maxAmount;
-        }
-
-        public int getMinAmount() {
-            return minAmount;
-        }
-
-        public double getProbability() {
-            return probability;
-        }
-    }
-
-
-    class LootEntryEmpty extends LootEntry {
-        public LootEntryEmpty(ConfigurationSection config) {
-            super(config);
-        }
-
-        public ItemStack getItemStack() {
-            return new ItemStack(Material.AIR);
-        }
-    }
-
-
-    class LootEntryItem extends LootEntry {
-        private final Material itemType;
-
-        public LootEntryItem(ConfigurationSection config) {
-            super(config);
-
-            this.itemType = Material.getMaterial(config.getString("item-type", "DIRT"));
-        }
-
-        public ItemStack getItemStack() {
-            int amount = getRandomAmount();
-            ItemStack itemStack = new ItemStack(this.itemType, amount);
-            DataManager dataManager = new DataManager(itemStack);
-            dataManager.setString("type", "loot");
-            return itemStack;
-        }
-    }
-
-    class LootEntryWeapon extends LootEntry {
-        private final String weaponType;
-
-        public LootEntryWeapon(ConfigurationSection config) {
-            super(config);
-            this.weaponType = config.getString("weapon-type", "Pistol");
-        }
-
-        public ItemStack getItemStack() {
-            int amount = getRandomAmount();
-            Weapon weapon = Weapon.getWeapon(this.weaponType);
-            if (weapon == null)
-                return null;
-            return weapon.build(); // /!\ may be null
-        }
-    }
-
-    class LootEntryAmmo extends LootEntry {
-        private final int valuePerItem;
-
-        public LootEntryAmmo(ConfigurationSection config) {
-            super(config);
-            this.valuePerItem = config.getInt("value-per-item", 1);
-        }
-
-        public ItemStack getItemStack() {
-            int amount = this.getRandomAmount();
-            return Ammo.getItem(amount);
-        }
-
-        public int getValuePerItem() {
-            return valuePerItem;
-        }
-    }
-
-    enum LootType {
-        EMPTY, ITEM, WEAPON, AMMO
+        return lootEntry.getItemStack();
     }
 }

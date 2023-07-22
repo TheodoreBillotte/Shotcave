@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.gui;
 
+import fr.theobosse.roguelike.game.weapons.Gun;
 import fr.theobosse.roguelike.game.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import net.md_5.bungee.api.ChatMessageType;
@@ -22,12 +23,15 @@ public class PlayerDataGUI extends BukkitRunnable {
             if (dataManager == null)
                 continue;
 
-            int ammo = dataManager.get("ammo", PersistentDataType.INTEGER);
             Weapon weapon = Weapon.getWeapon(itemStack);
             if (weapon == null)
                 continue;
+            if (!(weapon instanceof Gun))
+                continue;
+            Gun gun = (Gun) weapon;
 
-            int maxAmmo = weapon.getMaxAmmo();
+            int ammo = dataManager.get("ammo", PersistentDataType.INTEGER);
+            int maxAmmo = gun.getMaxAmmo();
             double ratio = ((double) ammo) / ((double) maxAmmo);
             String prefix = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
             player.spigot().sendMessage(

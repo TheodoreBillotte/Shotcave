@@ -114,4 +114,20 @@ public class DataManager {
     public void setBoolean(String data, boolean value) {
         set(data, PersistentDataType.BOOLEAN, value);
     }
+
+    public boolean containsInt(String name) {
+        return contains(name, PersistentDataType.INTEGER);
+    }
+    public boolean containsDouble(String name) {
+        return contains(name, PersistentDataType.DOUBLE);
+    }
+    public boolean containsFloat(String name) {
+        return contains(name, PersistentDataType.FLOAT);
+    }
+    public boolean containsString(String name) {
+        return contains(name, PersistentDataType.STRING);
+    }
+    public boolean containsBoolean(String name) {
+        return contains(name, PersistentDataType.BOOLEAN);
+    }
 }

@@ -10,11 +10,13 @@ GrosZombie:
   equipment:
     main:
       type: WEAPON
-      weapon-type: WoodenKnife
+      weapon-type: Knife
     helmet:
-      type: DIAMOND_HELMET
+      type: ITEM
+      item-type: DIAMOND_HELMET
     offhand:
-      type: DIRT
+      type: ITEM
+      item-type: DIRT
 
 Skeleton:
   hp: 50
@@ -24,23 +26,14 @@ Skeleton:
   xp: 20
   entity-type: SKELETON
   is-enemy: true
-  loot:
-    1:
-      type: ITEM
-      item-type: EMERALD
-      amount: [ 2, 100 ]
-      probability: 75
-    2:
-      type: WEAPON
-      weapon-type: SpeedItem
-      probability: 50
+  loot-id: loot-skeleton
 
   equipment:
     helmet:
-      type: weapon
+      type: WEAPON
       weapon-type: SpeedItem
     main:
-      type: weapon
+      type: WEAPON
       weapon-type: ShardDagger
 
 SuperSilver:

@@ -23,3 +23,5 @@ commands:
     description: Generate a dungeon
   room:
     description: Manage rooms
+  purge:
+    description: Remove all non-player entities without dropping their loot

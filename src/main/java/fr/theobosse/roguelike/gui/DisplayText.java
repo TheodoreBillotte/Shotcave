@@ -61,26 +61,26 @@ public class DisplayText {
         private static final List<FollowValues> followingTexts = new ArrayList<>();
 
         public FollowRunnable(ArmorStand as, Entity follow, Vector3d offset, Consumer<ArmorStand> consumer) {
-            FollowValues fv = new FollowValues(as, follow, offset, consumer);
+            FollowValues followValues = new FollowValues(as, follow, offset, consumer);
 
-            followingTexts.add(fv);
+            followingTexts.add(followValues);
             if (followingTexts.size() == 1)
                 this.runTaskTimer(RogueLike.instance, 0, 1);
         }
         @Override
         public void run() {
             for (int i = 0; i < followingTexts.size(); i++) {
-                FollowValues value = followingTexts.get(i);
-                ArmorStand as = value.as;
-                Entity follow = value.follow;
-                Vector3d offset = value.offset;
-                Consumer<ArmorStand> consumer = value.consumer;
+                FollowValues followValues = followingTexts.get(i);
+                ArmorStand as = followValues.as;
+                Entity follow = followValues.follow;
+                Vector3d offset = followValues.offset;
+                Consumer<ArmorStand> consumer = followValues.consumer;
 
                 if (follow == null || follow.isDead()) {
                     if (as != null && !as.isDead())
                         as.remove();
                     i--;
-                    followingTexts.remove(value);
+                    followingTexts.remove(followValues);
                     continue;
                 }
 
@@ -91,7 +91,7 @@ public class DisplayText {
                     if (!as.isDead())
                         as.remove();
                     i--;
-                    followingTexts.remove(value);
+                    followingTexts.remove(followValues);
                 }
             }
             

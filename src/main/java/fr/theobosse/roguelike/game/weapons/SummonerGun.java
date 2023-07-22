@@ -12,7 +12,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-public class SummonerGun extends Weapon {
+public class SummonerGun extends Gun {
     private final Enemy mob;
     private double range;
     private final String subCategory;

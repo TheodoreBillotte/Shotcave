@@ -26,69 +26,50 @@ public class Weapon {
 
     public static final List<Weapon> weapons = new ArrayList<>();
 
-    private final ConfigurationSection section;
-    private final String category;
-    private final String id;
-    private int maxAmmo;
+    private ConfigurationSection section;
+    private String category;
+    private String id;
     private String name;
     private String description;
     private int damage;
     private double speed;
     private double attackSpeed;
-    private double spread;
-    private double numberBullets;
     private ArrayList<String> lore;
-
-    // Projectiles
-    private double cooldown;
 
     private boolean isFire;
     private int fireLen;
 
-    // SFX
-    private SoundPlayer soundShoot;
-    private SoundPlayer soundNoAmmo;
-
     public Weapon(ConfigurationSection section) {
         ConfigurationSection itemSection = section.getConfigurationSection("item");
         if (itemSection == null) {
-            for (Player player: Bukkit.getOnlinePlayers()) {
-                player.sendMessage("§cError: no item section found for '" +
-                        ((section.getCurrentPath() == null) ? section.getCurrentPath() : "[NULL]")
-                        + "' weapon."
-                );
-            }
-            throw new NullPointerException("Item section is null");
+            String name = (section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath();
+            RogueLike.instance.getLogger().warning("WARNING: no item section found for '" +
+                    name + "' weapon. Aborting constructor of Weapon."
+            );
+            return;
         }
-        ItemBuilder ib = new ItemBuilder(itemSection);
+        ItemBuilder itemBuilder = new ItemBuilder(itemSection);
 
         this.section = section;
         this.id = section.getCurrentPath();
 
-        this.name = ib.getName();
+        this.name = itemBuilder.getName();
+        if (!section.contains("category")) {
+            RogueLike.instance.getLogger().warning("WARNING: no category provided for '" +
+                    ((section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath())
+                    + "' weapon. Aborting constructor of Weapon."
+            );
+            return;
+        }
         this.category = section.getString("category");
         this.description = section.getString("description", "");
         this.damage = section.getInt("damage", 5);
         this.speed = section.getDouble("speed", 0.0d);
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
-        this.maxAmmo = section.getInt("max-ammo", 100);
-        this.cooldown = section.getInt("cooldown", 1);
-        this.spread = section.getDouble("spread", 0.0d);
-        this.numberBullets = section.getInt("number-bullets", 1);
 
         // Fire
         this.isFire = section.getBoolean("is-fire", false);
         this.fireLen = section.getInt("fire-len", 1);
-
-        // SFX
-        ConfigurationSection soundSection = section.getConfigurationSection("sound");
-        if (soundSection == null) {
-            this.soundShoot = new SoundPlayer();
-            this.soundNoAmmo = new SoundPlayer();
-        } else {
-            this.soundShoot = new SoundPlayer(soundSection.getConfigurationSection("shoot"));
-            this.soundNoAmmo = new SoundPlayer(soundSection.getConfigurationSection("no-ammo"));
-        }
     }
 
     @Nullable
@@ -110,11 +91,11 @@ public class Weapon {
         if (itemStack == null) {
             return null;
         }
-        DataManager dataManager = new DataManager(itemStack);
-        if (! dataManager.get("type", PersistentDataType.STRING).equals("weapon")) {
+        if (! Weapon.isWeapon(itemStack)) {
             return null;
         }
-        String id = dataManager.get("id", PersistentDataType.STRING);
+        DataManager dataManager = new DataManager(itemStack);
+        String id = dataManager.getString("id");
         if (id == null) {
             return null;
         }
@@ -139,7 +120,7 @@ public class Weapon {
         }
     }
 
-    public ItemStack build() {
+    public ItemStack buildGeneric() {
         ConfigurationSection itemSection = section.getConfigurationSection("item");
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
         setName(itemBuilder.getName());
@@ -162,24 +143,24 @@ public class Weapon {
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
         itemBuilder.getFlags().add(ItemFlag.HIDE_UNBREAKABLE);
         itemBuilder.getLore().addAll(lore);
-        ItemStack item = itemBuilder.getItem();
+        ItemStack itemStack = itemBuilder.getItem();
 
-        ItemMeta itemMeta = item.getItemMeta();
-        if (itemMeta == null) return null;
-        PersistentDataContainer container = itemMeta.getPersistentDataContainer();
-        container.set(new NamespacedKey(RogueLike.instance, "type"), PersistentDataType.STRING, "weapon");
-        container.set(new NamespacedKey(RogueLike.instance, "id"), PersistentDataType.STRING, id);
-        container.set(new NamespacedKey(RogueLike.instance, "ammo"), PersistentDataType.INTEGER, maxAmmo);
-        item.setItemMeta(itemMeta);
-        return item;
+        DataManager dataManager = new DataManager(itemStack);
+        dataManager.setString("type", "weapon");
+        dataManager.setString("id", id);
+
+        return itemStack;
     }
 
-    private static boolean isWeapon(ItemMeta itemMeta) {
-        NamespacedKey key = new NamespacedKey(RogueLike.instance, "type");
-        PersistentDataContainer data = itemMeta.getPersistentDataContainer();
-        if (! data.getKeys().contains(key))
+    public ItemStack build() {
+        return this.buildGeneric();
+    }
+
+    public static boolean isWeapon(ItemStack itemStack) {
+        DataManager dataManager = new DataManager(itemStack);
+        if (!dataManager.containsString("type"))
             return false;
-        return data.get(key, PersistentDataType.STRING).equals("weapon");
+        return dataManager.getString("type").equals("weapon");
     }
 
     @Nullable
@@ -191,59 +172,11 @@ public class Weapon {
     @Nullable
     public static DataManager getWeaponData(ItemStack itemStack) {
         ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null || !isWeapon(itemMeta))
+        if (itemMeta == null || !isWeapon(itemStack))
             return null;
         return new DataManager(itemStack);
     }
 
-    public static boolean shoot(Player player) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        DataManager container = getWeaponData(player);
-        if (container == null) {
-            return false;
-        }
-
-        String id = container.getString("id");
-        Weapon weapon = Weapon.getWeapon(id);
-        DataManager weaponDataManager = Weapon.getWeaponData(player);
-
-        World world = player.getWorld();
-        Location playerLocation = player.getLocation();
-
-        // check for Cooldown and Ammo
-        if (player.getCooldown(itemStack.getType()) > 0 || weapon == null || weaponDataManager == null)
-            return false;
-
-        int ammo = weaponDataManager.getInt("ammo");
-        if (ammo <= 0) {
-            weapon.soundNoAmmo.play(playerLocation);
-            return false;
-        }
-
-        // Remove ammo
-        weaponDataManager.sub("ammo", 1);
-
-        // Shoot bullet(s) (i.e. raycast, projectile, ...)
-        for (int i=0; i < weapon.numberBullets; i++) {
-            Location location = player.getLocation().clone();
-            location.setPitch(location.getPitch() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
-            location.setYaw(location.getYaw() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
-            weapon.shootBullet(player, location.getDirection());
-        }
-
-        if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
-            weapon.soundNoAmmo.play(playerLocation);
-        }
-        weapon.soundShoot.play(playerLocation);
-        // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
-        return true;
-    }
-
-    public void shootBullet(Player player, Vector direction) {
-        // Implement in subclass
-    }
-    
     public String getDescription() {
         return description;
     }
@@ -264,16 +197,8 @@ public class Weapon {
         return speed;
     }
 
-    public int getMaxAmmo() {
-        return maxAmmo;
-    }
-
     public String getId() {
         return id;
-    }
-
-    public double getCooldown() {
-        return cooldown;
     }
 
     public int getFireLen() {
@@ -286,10 +211,6 @@ public class Weapon {
 
     public int getDamage() {
         return damage;
-    }
-
-    public double getSpread() {
-        return spread;
     }
 
     /// Setters
@@ -316,10 +237,6 @@ public class Weapon {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public void setCooldown(int cooldown) {
-        this.cooldown = cooldown;
     }
 
     public String getCategory() {

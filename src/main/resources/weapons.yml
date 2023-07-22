@@ -7,7 +7,7 @@ Pistol:
   attack-speed: 0.1
   spread: 3
   item:
-    type: "LEATHER_HORSE_ARMOR"
+    type: "WOODEN_HOE"
     name: "§ePistol"
     lore: ["§7Pew pew pew"]
   sound:
@@ -36,30 +36,53 @@ Shotgun:
   sound:
     shoot:
       name: "ENTITY_GENERIC_EXPLODE"
-      pitch: 1.2
-      random-offset: 0.2
+      pitch: 1.5
+      random-offset: 0.1
     no-ammo:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
 
-WoodenKnife:
+Sniper:
+  category: raycast
+  max-ammo: 30
+  damage: 8
+  cooldown: 30
+  range: 30.0
+  range-randomness: 5.0
+  spread: 0
+  item:
+    type: "STONE_AXE"
+    name: "§eSniper"
+    lore: ["§7Peeewww"]
+  sound:
+    shoot:
+      name: ENTITY_FIREWORK_ROCKET_BLAST
+      pitch: 1.5
+      random-offset: 0.1
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
+
+Knife:
   category: melee
-  damage: 1
+  damage: 5
   attack-speed: 0.1
   speed: 0.1
   max-ammo: 100
   item:
-    type: "WOODEN_SWORD"
-    name: "§eCoûteau de bois"
-    lore: ["§7Un coûteau, c'est un coûteau."]
+    type: "STONE_SWORD"
+    name: "§eKnife"
+    lore: ["§7Slash!"]
 
 FireSaber:
   category: melee
   damage: 4
   attack-speed: 0.1
   speed: 0.2
-  is-fire: 1
+  is-fire: true
   fire-len: 60
   item:
     type: "GOLDEN_SWORD"
@@ -68,7 +91,6 @@ FireSaber:
 
 ShardDagger:
   category: melee
-  kill-message: "Omg, t'es trop fort."
   damage: 4
   attack-speed: 0.1
   speed: 0.2

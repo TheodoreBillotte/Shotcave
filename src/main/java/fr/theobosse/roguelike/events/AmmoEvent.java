@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.game.Ammo;
+import fr.theobosse.roguelike.game.weapons.Gun;
 import fr.theobosse.roguelike.game.weapons.Weapon;
 import fr.theobosse.roguelike.gui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -36,21 +37,24 @@ public class AmmoEvent implements Listener {
 
         // Check if player item is weapon
         DataManager weaponDataManager = Weapon.getWeaponData(player);
-        if (weaponDataManager == null) {
+        Weapon weapon = Weapon.getWeapon(player);
+        if (weaponDataManager == null)
             return;
-        }
+
+        // Check if weapon exists and is gun
+        if (weapon == null)
+            return;
+        if (!(weapon instanceof Gun))
+            return;
+        Gun gun = (Gun) weapon;
 
         // Add ammo
-        Weapon weapon = Weapon.getWeapon(player);
-        if (weapon == null) {
-            return;
-        }
         int stackSize = itemStack.getAmount();
         int ammoPerItem =  ammoDataManager.get("amount", PersistentDataType.INTEGER);
         int collectAmmoAmount = ammoPerItem * stackSize;
 
         int playerAmmo = weaponDataManager.get("ammo", PersistentDataType.INTEGER);
-        int playerMaxAmmo = weapon.getMaxAmmo();
+        int playerMaxAmmo = gun.getMaxAmmo();
         int missingAmmo = playerMaxAmmo - playerAmmo;
         int collectedAmount = 0;
 
@@ -64,11 +68,13 @@ public class AmmoEvent implements Listener {
             collectedAmount = missingAmmo;
             int numItemsToCollect = missingAmmo / ammoPerItem;
             weaponDataManager.set("ammo", PersistentDataType.INTEGER, playerMaxAmmo);
-            if (itemStack.getAmount() - numItemsToCollect - 1 == 0)
+            if (itemStack.getAmount() - numItemsToCollect - 1 == 0) {
                 event.getItem().remove();
-            else
+            } else {
                 itemStack.setAmount(itemStack.getAmount() - numItemsToCollect - 1);
-            player.getWorld().dropItem(event.getItem().getLocation(), Ammo.getItem(ammoPerItem - (missingAmmo - numItemsToCollect * ammoPerItem)));
+            }
+            Location itemLocation = event.getItem().getLocation();
+            Ammo.spawnItem(itemLocation, ammoPerItem - (missingAmmo - numItemsToCollect * ammoPerItem));
         }
 
         // Particles

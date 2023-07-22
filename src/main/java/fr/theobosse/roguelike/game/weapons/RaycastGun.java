@@ -11,7 +11,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-public class RaycastGun extends Weapon {
+public class RaycastGun extends Gun {
     private double range;
     private double rangeRandomness;
 
@@ -45,9 +45,10 @@ public class RaycastGun extends Weapon {
                 double hitDistance = eyeLocation.distance(hitLocation);
                 world.spawnParticle(Particle.REDSTONE, hitLocation, 1, 0, 0, 0, 0.1,
                         new Particle.DustOptions(Color.GRAY, 3F));
+                Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
                 // Offset sound in time to give the feeling that it travelled
                 Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
-                    world.playSound(hitLocation, Sound.BLOCK_STONE_BREAK, 1f, 1f);
+                    world.playSound(hitLocation, hitSound, 0.5f, 1f);
                 }, Math.min(3, (int) hitDistance));
 
             } else if (rayTraceResult.getHitEntity() != null) {

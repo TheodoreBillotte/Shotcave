@@ -57,7 +57,7 @@ loot-skeleton:
 HelloWorld:
   name: "§5Hello§4WorldBox"
   one-item: false
-  drop:
+  entries:
     0:
       type: ammo
       ammo-quantity: 100

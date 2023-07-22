@@ -22,14 +22,14 @@ public class LootCrateCommand implements CommandExecutor, @Nullable TabCompleter
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (!(sender instanceof Player)) return false;
-        Player p = (Player) sender;
+        Player player = (Player) sender;
         if (args.length == 1) {
             String id = args[0];
             ConfigurationSection section = Configs.getConfig("loots").getConfigurationSection(id);
             LootCrate e = new LootCrate(section);
-            e.summon(p.getLocation());
+            e.summon(player.getLocation());
         } else {
-            p.sendMessage("§cVous devez entrer un argument !");
+            player.sendMessage("§cVous devez entrer un argument !");
         }
 
         return false;

@@ -43,6 +43,7 @@ public final class RogueLike extends JavaPlugin {
         getCommand("mob").setExecutor(new MobCommand());
         getCommand("generate").setExecutor(new GenerationCommand());
         getCommand("room").setExecutor(new RoomCommand());
+        getCommand("purge").setExecutor(new PurgeCommand());
 
         // Autocompletion
         getCommand("lootcrate").setTabCompleter(new LootCrateCommand());

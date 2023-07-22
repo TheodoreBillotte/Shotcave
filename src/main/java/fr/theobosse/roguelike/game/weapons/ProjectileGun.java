@@ -8,7 +8,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.util.Vector;
 
-public class ProjectileGun extends Weapon {
+public class ProjectileGun extends Gun {
     private final EntityType projectile;
     private final double projectileSpeed;
 

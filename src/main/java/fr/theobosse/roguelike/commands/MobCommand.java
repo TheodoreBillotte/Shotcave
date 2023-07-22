@@ -21,26 +21,37 @@ public class MobCommand implements CommandExecutor, @Nullable TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if (!(sender instanceof Player)) return false;
-        Player p = (Player) sender;
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage("§cOnly players can run this command.");
+            return false;
+        }
+
         int nbMobSpawned = 1;
+        if (args.length == 2) {
+            try {
+                nbMobSpawned = Integer.parseInt(args[1]);
+            } catch (NumberFormatException e) {
+                player.sendMessage("§cInvalid second argument: '" + args[1] + "' is not a number.");
+            }
+        }
 
-        if (args.length == 2)
-            nbMobSpawned = Integer.valueOf(args[1]);
-
-        if (0 < args.length && args.length < 3) {
+        if (1 <= args.length && args.length <= 2) {
             String id = args[0];
             ConfigurationSection section = Configs.getConfig("mobs").getConfigurationSection(id);
+            if (section == null) {
+                player.sendMessage("§cMob '" + id + " doesn't exist.");
+                return false;
+            }
             Enemy e = new Enemy(section);
 
             for (int i = 1; i <= nbMobSpawned; i++){
-                e.spawn(p.getLocation());
+                e.spawn(player.getLocation());
             }
+            return true;
         } else {
-            p.sendMessage("§cVous devez entrer un argument !");
+            player.sendMessage("§cInvalid number of arguments. Usage: /mob [enemy] [number]");
+            return false;
         }
-
-        return false;
     }
 
     @Override

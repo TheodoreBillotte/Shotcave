@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.util.noise.PerlinNoiseGenerator;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,33 +19,50 @@ public class Level {
     private final String name;
     private NaturalSpawn naturalSpawn;
 
+    private final int dungeonRooms;
+    private final int gridSize;
+    private final int roomSize;
+    private final int roomHeight;
+    private final int branchSize;
+    private final int branchSpawnChance;
+    private final int mainRotationChance;
+    private final Material[] dungeonBlocks;
+
+    private final List<Room>[] rooms = new List[Room.RoomType.values().length];
+
     public Level(ConfigurationSection section) {
         this.name = section.getName();
-        final int dungeonRooms = section.getInt("dungeon-rooms", 100);
-        final int gridSize = section.getInt("grid-size", 20);
-        final int roomSize = section.getInt("room-size", 4);
-        final int roomHeight = section.getInt("room-height", 8);
-        final int branchSpawnChance = section.getInt("branch-spawn-chance", 20);
-        final int branchSize = section.getInt("branch-size", 4);
-        final int mainRotationChance = section.getInt("main-rotation-chance", 25);
+        dungeonRooms = section.getInt("dungeon-rooms", 100);
+        gridSize = section.getInt("grid-size", 20);
+        roomSize = section.getInt("room-size", 4);
+        roomHeight = section.getInt("room-height", 8);
+        branchSpawnChance = section.getInt("branch-spawn-chance", 20);
+        branchSize = section.getInt("branch-size", 4);
+        mainRotationChance = section.getInt("main-rotation-chance", 25);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
-        final Material[] wallBlocks = new Material[blockTypeList.size()];
+        dungeonBlocks = new Material[blockTypeList.size()];
 
         for (int i = 0; i < blockTypeList.size(); i++)
-            wallBlocks[i] = Material.getMaterial(blockTypeList.get(i));
+            dungeonBlocks[i] = Material.getMaterial(blockTypeList.get(i));
 
-        this.generator = new DungeonGenerator(dungeonRooms, gridSize, roomSize, roomHeight, branchSpawnChance,
-                                                branchSize, mainRotationChance, wallBlocks, this);
+        for (int i = 0; i < rooms.length; i++)
+            rooms[i] = new ArrayList<>();
+
+        this.generator = new DungeonGenerator(this);
 
         if (!section.contains("rooms")) return;
         ConfigurationSection roomsSection = section.getConfigurationSection("rooms");
         if (roomsSection == null) return;
 
-        for (String roomName : roomsSection.getKeys(false)) {
-            ConfigurationSection roomSection = roomsSection.getConfigurationSection(roomName);
-            if (roomSection == null) continue;
-            Room room = new Room(roomSection);
-            generator.getRooms()[room.getType().id].add(room);
+        for (String roomType : roomsSection.getKeys(false)) {
+            ConfigurationSection roomTypeSection = roomsSection.getConfigurationSection(roomType);
+            if (roomTypeSection == null) continue;
+            for (String roomName : roomTypeSection.getKeys(false)) {
+                ConfigurationSection roomSection = roomTypeSection.getConfigurationSection(roomName);
+                if (roomSection == null) continue;
+                Room room = new Room(roomSection);
+                rooms[room.getType().id].add(room);
+            }
         }
 
         this.naturalSpawn = new NaturalSpawn(this, section);
@@ -77,5 +95,41 @@ public class Level {
 
     public static HashMap<String, Level> getLevels() {
         return levels;
+    }
+
+    public int getMainRotationChance() {
+        return mainRotationChance;
+    }
+
+    public int getDungeonRooms() {
+        return dungeonRooms;
+    }
+
+    public int getBranchSpawnChance() {
+        return branchSpawnChance;
+    }
+
+    public int getBranchSize() {
+        return branchSize;
+    }
+
+    public int getGridSize() {
+        return gridSize;
+    }
+
+    public int getRoomSize() {
+        return roomSize;
+    }
+
+    public int getRoomHeight() {
+        return roomHeight;
+    }
+
+    public Material[] getDungeonBlocks() {
+        return dungeonBlocks;
+    }
+
+    public List<Room>[] getRooms() {
+        return rooms;
     }
 }

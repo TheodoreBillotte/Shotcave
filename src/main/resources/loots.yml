@@ -1,3 +1,59 @@
+pot:
+  random-type: DROP
+  entries:
+    1:
+      type: ITEM
+      item-type: EMERALD
+      probability: 20
+      amount: [1, 3]
+    2:
+      type: AMMO
+      probability: 20
+      amount: [3, 10]
+    3:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      probability: 5
+
+zombie-loot:
+  random-type: DROP
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      probability: 100
+    2:
+      type: AMMO
+      probability: 50
+      amount: [3, 5]
+
+random-weapon:
+  random-type: WEIGHTED
+  quantity: 1
+  entries:
+    1:
+      type: WEAPON
+      weapon-type: Pistol
+      weight: 80
+      amount: [ 1, 1 ]
+    2:
+      type: WEAPON
+      weapon-type: ShardDagger
+      weight: 20
+      amount: [ 1, 1 ]
+
+loot-skeleton:
+  entries:
+    1:
+      type: ITEM
+      item-type: EMERALD
+      amount: [ 2, 100 ]
+      probability: 75
+    2:
+      type: WEAPON
+      weapon-type: SpeedItem
+      probability: 50
+
 HelloWorld:
   name: "§5Hello§4WorldBox"
   one-item: false

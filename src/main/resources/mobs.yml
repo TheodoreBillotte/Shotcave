@@ -6,16 +6,7 @@ GrosZombie:
   xp: 10
   entity-type: ZOMBIE
   is-enemy: true
-  loot:
-    1:
-      type: AMMO
-      probability: 100
-      amount: [ 3, 6 ]
-    2:
-      type: WEAPON
-      weapon-type: WoodenKnife
-      probability: 100
-      amount: [ 1, 1 ]
+  loot-id: zombie-loot
   equipment:
     main:
       type: WEAPON

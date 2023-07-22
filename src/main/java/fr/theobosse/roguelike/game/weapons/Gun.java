@@ -1,0 +1,117 @@
+package fr.theobosse.roguelike.game.weapons;
+
+import fr.theobosse.roguelike.game.sound.SoundPlayer;
+import fr.theobosse.roguelike.tools.DataManager;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
+
+public class Gun extends Weapon {
+    private final int maxAmmo;
+
+    // Projectiles
+    private final double cooldown;
+    private final double spread;
+    private final double numberBullets;
+
+    // SFX
+    private final SoundPlayer soundShoot;
+    private final SoundPlayer soundNoAmmo;
+
+    public Gun(ConfigurationSection section) {
+        super(section);
+
+        this.maxAmmo = section.getInt("max-ammo", 100);
+        this.cooldown = section.getInt("cooldown", 1);
+        this.spread = section.getDouble("spread", 0.0d);
+        this.numberBullets = section.getInt("number-bullets", 1);
+
+        // SFX
+        ConfigurationSection soundSection = section.getConfigurationSection("sound");
+        if (soundSection == null) {
+            this.soundShoot = new SoundPlayer();
+            this.soundNoAmmo = new SoundPlayer();
+        } else {
+            this.soundShoot = new SoundPlayer(soundSection.getConfigurationSection("shoot"));
+            this.soundNoAmmo = new SoundPlayer(soundSection.getConfigurationSection("no-ammo"));
+        }
+    }
+
+    public static boolean shoot(Player player) {
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+        DataManager container = getWeaponData(player);
+        if (container == null) {
+            return false;
+        }
+
+        String id = container.getString("id");
+        if (!(Weapon.getWeapon(id) instanceof Gun))
+            return false;
+        Gun weapon = (Gun) Weapon.getWeapon(id);
+        DataManager weaponDataManager = Weapon.getWeaponData(player);
+
+        World world = player.getWorld();
+        Location playerLocation = player.getLocation();
+
+        // check for Cooldown and Ammo
+        if (player.getCooldown(itemStack.getType()) > 0 || weapon == null || weaponDataManager == null)
+            return false;
+
+        int ammo = weaponDataManager.getInt("ammo");
+        if (ammo <= 0) {
+            weapon.soundNoAmmo.play(playerLocation);
+            return false;
+        }
+
+        // Remove ammo
+        weaponDataManager.sub("ammo", 1);
+
+        // Shoot bullet(s) (i.e. raycast, projectile, ...)
+        for (int i=0; i < weapon.numberBullets; i++) {
+            Location location = player.getLocation().clone();
+            location.setPitch(location.getPitch() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
+            location.setYaw(location.getYaw() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
+            weapon.shootBullet(player, location.getDirection());
+        }
+
+        if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
+            weapon.soundNoAmmo.play(playerLocation);
+        }
+        weapon.soundShoot.play(playerLocation);
+        // Reset cooldown
+        for (ItemStack invItem: player.getInventory().getContents()) {
+            if (invItem != null && Weapon.isWeapon(invItem))
+                player.setCooldown(invItem.getType(), (int) weapon.getCooldown());
+        }
+        return true;
+    }
+
+    public void shootBullet(Player player, Vector direction) {
+        // Implement in subclass
+    }
+
+
+    public ItemStack build() {
+        ItemStack itemStack = this.buildGeneric();
+
+        DataManager dataManager = new DataManager(itemStack);
+        dataManager.setInt("ammo", this.getMaxAmmo());
+
+        return itemStack;
+    }
+
+    public int getMaxAmmo() {
+        return maxAmmo;
+    }
+
+    public double getCooldown() {
+        return cooldown;
+    }
+
+    public double getSpread() {
+        return spread;
+    }
+}

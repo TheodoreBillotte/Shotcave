@@ -31,18 +31,23 @@ public class LootCrateEvent implements Listener {
 
     @EventHandler
     public void opened(PlayerInteractEvent event) {
-        if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK)) return;
+        //if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK)) return;
         if (event.getClickedBlock() == null) return;
 
         Player player = event.getPlayer();
+        Block clickedBlock = event.getClickedBlock();
 
-        if (!(event.getClickedBlock() instanceof TileState))
+        if (!LootCrate.isLootCrate(clickedBlock))
             return;
-        TileState blockState = (TileState) event.getClickedBlock().getState();
-        DataManager data = new DataManager(blockState);
-        LootCrate lootCrate = LootCrate.getLootCrate(blockState);
-        Location location = blockState.getLocation();
 
+        TileState tileState = (TileState) event.getClickedBlock().getState();
+        LootCrate lootCrate = LootCrate.getLootCrate(tileState);
+        if (lootCrate == null) {
+            DebugUtil.warning("LootCrateEvent.opened: lootCrate is null");
+            return;
+        }
+
+        Location location = tileState.getLocation();
         lootCrate.open(location.getBlock());
     }
 }

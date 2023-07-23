@@ -15,7 +15,23 @@ pot:
       loot-id: random-weapon
       probability: 5
 
-zombie-loot:
+loot-skeleton:
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      probability: 100
+    2:
+      type: ITEM
+      item-type: EMERALD
+      amount: [ 1, 2 ]
+      probability: 30
+    3:
+      type: AMMO
+      probability: 20
+      amount: [10, 30]
+
+loot-zombie:
   random-type: DROP
   entries:
     1:
@@ -24,37 +40,20 @@ zombie-loot:
       probability: 5
     2:
       type: AMMO
-      probability: 50
-      amount: [2, 6]
-
-loot-skeleton:
-  entries:
-    1:
-      type: ITEM
-      item-type: EMERALD
-      amount: [ 1, 2 ]
-      probability: 30
-    2:
-      type: AMMO
-      probability: 50
-      amount: [2, 6]
-    3:
-      type: LOOT_TABLE
-      loot-id: random-weapon
-      probability: 5
+      probability: 20
+      amount: [10, 20]
 
 random-weapon:
   random-type: WEIGHTED
-  quantity: 1
   entries:
     1:
       type: WEAPON
       weapon-type: Pistol
-      weight: 50
+      probability: 50
       amount: [ 1, 1 ]
     2:
       type: WEAPON
-      weapon-type: ShardDagger
+      weapon-type: Shotgun
       weight: 50
       amount: [ 1, 1 ]
     3:
@@ -66,4 +65,4 @@ random-weapon:
       type: WEAPON
       weapon-type: Knife
       weight: 50
-      amount: [1, 1]
+      amount: [ 1, 1 ]

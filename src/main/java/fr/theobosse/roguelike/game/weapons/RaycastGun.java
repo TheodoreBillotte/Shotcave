@@ -45,7 +45,9 @@ public class RaycastGun extends Gun {
                 // Hit block
                 double hitDistance = eyeLocation.distance(hitLocation);
 
-                LootCrate.onShot(hitBlock);
+                if (LootCrate.isLootCrate(hitBlock)) {
+                    LootCrate.onShot(hitBlock);
+                }
 
                 // Particles
                 world.spawnParticle(Particle.REDSTONE, hitLocation, 1, 0, 0, 0, 0.1,

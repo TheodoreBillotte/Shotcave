@@ -9,7 +9,6 @@ import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * The type of randomness used for the loot table.
@@ -27,7 +26,6 @@ enum RandomType {
 public class LootTableManager {
     private final ArrayList<LootEntry> lootEntries;
     private int sumWeights;
-    private RandomType randomType;
     private RandomLaw randomLaw;
 
     public LootTableManager(String lootId) {
@@ -46,6 +44,7 @@ public class LootTableManager {
         }
 
         // Load randomness law
+        RandomType randomType;
         if (configSection.contains("random-type")) {
             randomType = RandomType.valueOf(configSection.getString("random-type"));
         } else {
@@ -58,6 +57,9 @@ public class LootTableManager {
             case WEIGHTED -> {
                 int quantity = configSection.getInt("quantity", 1);
                 law = new RandomLawWeighted(quantity);
+            }
+            default -> {
+                DebugUtil.warning("LootTableManager.<init>: random type not found for '" + configSection.getName() + "', defaulting to null");
             }
         }
         randomLaw = law;
@@ -72,14 +74,7 @@ public class LootTableManager {
     }
 
     public void dropRandomItems(Location location) {
-        ArrayList<Item> arrayList = new ArrayList<>();
-        for (LootEntry lootEntry : lootEntries) {
-            double probability = lootEntry.getProbability();
-            double r = Math.random();
-            if (r <= probability) {
-                lootEntry.dropItem(location);
-            }
-        }
+        this.randomLaw.dropRandomItems(this.lootEntries, location);
     }
 
     public static LootEntry getLootEntry(ConfigurationSection lootConfig) {

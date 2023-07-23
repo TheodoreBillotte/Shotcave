@@ -4,15 +4,18 @@ import fr.theobosse.roguelike.game.Ammo;
 import fr.theobosse.roguelike.game.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 class LootEntry {
     private final double probability;
@@ -43,7 +46,7 @@ class LootEntry {
     public void dropItem(Location location) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, this.getItemStack());
-        item.setGlowing(true);
+        //item.setGlowing(true);
     }
 
     public int getRandomAmount() {
@@ -108,8 +111,10 @@ class LootEntryWeapon extends LootEntry {
     public ItemStack getItemStack() {
         int amount = getRandomAmount();
         Weapon weapon = Weapon.getWeapon(this.weaponType);
-        if (weapon == null)
+        if (weapon == null) {
+            DebugUtil.warning("LootEntryWeapon.getItemStack: weapon of type '" + this.weaponType + "' is null. Returning null.");
             return null;
+        }
         return weapon.build(); // /!\ may be null
     }
 }
@@ -137,19 +142,38 @@ class LootEntryAmmo extends LootEntry {
 }
 
 class LootEntryLootTable extends LootEntry {
-    private final String lootTableId;
-    private final LootTableManager lootTable;
+    private LootTableManager lootTable;
 
     public LootEntryLootTable(ConfigurationSection config) {
         super(config);
 
-        this.lootTableId = config.getString("loot-id");
+        String lootTableId = config.getString("loot-id");
+        if (lootTableId == null) {
+            DebugUtil.warning("LootEntryLootTable.<init>: loot table id is null. Aborting.");
+            return;
+        }
 
-        assert Configs.getConfig("loots") != null;
-        assert Configs.getConfig("loots").getConfigurationSection(this.lootTableId) != null;
-        this.lootTable = new LootTableManager(Configs.getConfig("loots").getConfigurationSection(this.lootTableId));
+        YamlConfiguration yamlConfig = Configs.getConfig("loots");
+        if (yamlConfig == null) {
+            DebugUtil.warning("LootEntryLootTable.<init>: cannot find loots.yml. Aborting.");
+            return;
+        }
+        if (!yamlConfig.contains(lootTableId)) {
+            DebugUtil.warning("LootEntryLootTable.<init>: cannot find '" + lootTableId + "' field in '" + config.getName() + "'. Aborting.");
+            return;
+        }
+        if (yamlConfig.getConfigurationSection(lootTableId) == null) {
+            DebugUtil.warning("LootEntryLootTable.<init>: config section '" + lootTableId + "' returns null in '" + config.getName() + "'. Aborting.");
+            return;
+        }
+        this.lootTable = new LootTableManager(Objects.requireNonNull(yamlConfig.getConfigurationSection(lootTableId)));
     }
 
+    public ItemStack getItemStack() {
+        // TODO: make getItemStack return a List instead of this madness
+        DebugUtil.warning("LootEntryLootTable.getItemStack called; returning null, please call getRandomItemStackList instead.");
+        return null;
+    }
 
     public ArrayList<ItemStack> getItemStackList() {
         return this.lootTable.getRandomItems();

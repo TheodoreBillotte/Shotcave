@@ -21,11 +21,27 @@ zombie-loot:
     1:
       type: LOOT_TABLE
       loot-id: random-weapon
-      probability: 100
+      probability: 5
     2:
       type: AMMO
       probability: 50
-      amount: [3, 5]
+      amount: [2, 6]
+
+loot-skeleton:
+  entries:
+    1:
+      type: ITEM
+      item-type: EMERALD
+      amount: [ 1, 2 ]
+      probability: 30
+    2:
+      type: AMMO
+      probability: 50
+      amount: [2, 6]
+    3:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      probability: 5
 
 random-weapon:
   random-type: WEIGHTED
@@ -34,49 +50,20 @@ random-weapon:
     1:
       type: WEAPON
       weapon-type: Pistol
-      weight: 80
+      weight: 50
       amount: [ 1, 1 ]
     2:
       type: WEAPON
       weapon-type: ShardDagger
-      weight: 20
+      weight: 50
       amount: [ 1, 1 ]
-
-loot-skeleton:
-  entries:
-    1:
-      type: ITEM
-      item-type: EMERALD
-      amount: [ 2, 100 ]
-      probability: 75
-    2:
-      type: WEAPON
-      weapon-type: SpeedItem
-      probability: 50
-
-HelloWorld:
-  name: "§5Hello§4WorldBox"
-  one-item: false
-  entries:
-    0:
-      type: ammo
-      ammo-quantity: 100
-      percent-drop: 10
-    1:
-      type: DIRT
-      percent-drop: 50
-    2:
-      type: weapon
-      weapon-type: WoodenKnife
-      percent-drop: 30
     3:
-      type: weapon
-      weapon-type: ShardDagger
-      percent-drop: 10
+      type: WEAPON
+      weapon-type: Sniper
+      weight: 50
+      amount: [ 1, 1 ]
     4:
-      type: weapon
-      weapon-type: SpeedItem
-      percent-drop: 50
-    5:
-      type: TUFF
-      percent-drop: 100
+      type: WEAPON
+      weapon-type: Knife
+      weight: 50
+      amount: [1, 1]

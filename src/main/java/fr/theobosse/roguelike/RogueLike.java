@@ -17,6 +17,8 @@ import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.Objects;
+
 public final class RogueLike extends JavaPlugin {
 
     public static RogueLike instance;
@@ -45,18 +47,18 @@ public final class RogueLike extends JavaPlugin {
         Level.load();
 
         // COMMANDS
-        getCommand("lootcrate").setExecutor(new LootCrateCommand());
-        getCommand("weapon").setExecutor(new WeaponCommand());
-        getCommand("ammo").setExecutor(new AmmoCommand());
-        getCommand("mob").setExecutor(new MobCommand());
-        getCommand("generate").setExecutor(new GenerationCommand());
-        getCommand("room").setExecutor(new RoomCommand());
-        getCommand("purge").setExecutor(new PurgeCommand());
+        Objects.requireNonNull(getCommand("lootcrate")).setExecutor(new LootCrateCommand());
+        Objects.requireNonNull(getCommand("weapon")).setExecutor(new WeaponCommand());
+        Objects.requireNonNull(getCommand("ammo")).setExecutor(new AmmoCommand());
+        Objects.requireNonNull(getCommand("mob")).setExecutor(new MobCommand());
+        Objects.requireNonNull(getCommand("generate")).setExecutor(new GenerationCommand());
+        Objects.requireNonNull(getCommand("room")).setExecutor(new RoomCommand());
+        Objects.requireNonNull(getCommand("purge")).setExecutor(new PurgeCommand());
 
         // Autocompletion
-        getCommand("lootcrate").setTabCompleter(new LootCrateCommand());
-        getCommand("weapon").setTabCompleter(new WeaponCommand());
-        getCommand("mob").setTabCompleter(new MobCommand());
+        Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());
+        Objects.requireNonNull(getCommand("weapon")).setTabCompleter(new WeaponCommand());
+        Objects.requireNonNull(getCommand("mob")).setTabCompleter(new MobCommand());
 
         // EVENTS
         pm.registerEvents(new LootCrateEvent(), this);

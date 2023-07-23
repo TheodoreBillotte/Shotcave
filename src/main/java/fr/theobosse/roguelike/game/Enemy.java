@@ -15,7 +15,6 @@ import org.joml.Vector3d;
 
 import java.util.ArrayList;
 import java.util.Objects;
-import java.util.Random;
 
 /**
  * Classe abstratite pour un enemi. Stoque des propriétés générales à tous les enemis. Pour

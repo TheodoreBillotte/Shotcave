@@ -39,9 +39,9 @@ public class LootCrate {
     }
 
     public static void load() {
-        YamlConfiguration config = Configs.getConfig("lootCrates");
+        YamlConfiguration config = Configs.getConfig("loot-crates");
         if (config == null) {
-            DebugUtil.warning("LootCrate.load: lootCrates.yml not found");
+            DebugUtil.warning("LootCrate.load: loot-crates.yml not found");
             return;
         }
         for (String id : config.getKeys(false))

@@ -7,7 +7,6 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.util.StringUtil;
@@ -18,16 +17,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class LootCrateCommand implements CommandExecutor, @Nullable TabCompleter {
+public class LootCrateCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
-        if (!(sender instanceof Player)) return false;
-        Player player = (Player) sender;
+        if (!(sender instanceof Player player)) return false;
 
         if (args.length == 1) {
-            if (Configs.getConfig("lootCrates") == null) {
-                DebugUtil.warnSenderAndLogger(sender, "§clootCrates.yml doesn't exist, or cannot be accessed.");
+            if (Configs.getConfig("loot-crates") == null) {
+                DebugUtil.warnSenderAndLogger(sender, "§cloot-crates.yml doesn't exist, or cannot be accessed.");
                 return false;
             }
 
@@ -48,7 +46,8 @@ public class LootCrateCommand implements CommandExecutor, @Nullable TabCompleter
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
-            YamlConfiguration config = Configs.getConfig("lootCrates");
+            YamlConfiguration config = Configs.getConfig("loot-crates");
+            if (config == null) return null;
             ArrayList<String> loots = new ArrayList<>(config.getKeys(false));
             ArrayList<String> completions = new ArrayList<>();
 

@@ -46,6 +46,7 @@ public class NaturalSpawn {
         if (Math.random() * 100 > mobSpawnChance) return null;
         World world = loc.getWorld();
         if (world == null) return null;
+
         for (int y = 0; y < level.getRoomHeight(); y++)
             if (!(world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y, loc.getBlockZ()).getType().isSolid() ||
                 world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y + 1, loc.getBlockZ()).getType().isSolid()))

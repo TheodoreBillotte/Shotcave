@@ -1,28 +1,27 @@
 package fr.theobosse.roguelike.generation;
 
-import com.sk89q.worldedit.math.BlockVector3;
-import com.sk89q.worldedit.regions.Region;
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.generation.roomblocks.RoomBlock;
+import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.tools.Configs;
-import org.bukkit.Bukkit;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.joml.Vector3i;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class Room {
 
     private final String name;
     private final int weight;
     private RoomType type;
-    private final HashMap<Vector3i, BlockData> blocks;
+    private final HashMap<Vector3i, RoomBlockData> blocks;
 
     public Room(ConfigurationSection section) {
         this.blocks = new HashMap<>();
@@ -54,8 +53,8 @@ public class Room {
                 continue;
             }
 
-            BlockData blockData = Bukkit.createBlockData(data);
-            blocks.put(new Vector3i(x, y, z), blockData);
+            String[] split = data.split(":");
+            blocks.put(new Vector3i(x, y, z), new RoomBlockData(RoomBlocks.get(split[0]), split[1]));
         }
     }
 
@@ -69,6 +68,10 @@ public class Room {
         if (world == null) return;
 
         YamlConfiguration levels = Configs.getConfig("levels");
+        if (levels == null) {
+            DebugUtil.warning("Unable to load levels config");
+            return;
+        }
         ConfigurationSection section = levels.getConfigurationSection(level.getName());
         if (section == null) return;
 
@@ -99,11 +102,15 @@ public class Room {
                 for (int iz = 0; iz < level.getRoomSize(); iz++) {
                     vector.z = iz;
 
-                    BlockData blockData = world.getBlockAt(loc.getBlockX() + ix, loc.getBlockY() + iy, loc.getBlockZ() + iz).getBlockData();
+                    Block block = world.getBlockAt(loc.getBlockX() + ix, loc.getBlockY() + iy, loc.getBlockZ() + iz);
+                    BlockData blockData = block.getBlockData();
                     if (blockData.getMaterial().equals(Material.AIR)) continue;
 
-                    blocks.put(vector, blockData);
-                    blockSection.set(vector.x + "," + vector.y + "," + vector.z, blockData.getAsString());
+                    RoomBlock roomBlock = RoomBlocks.get(block);
+                    if (roomBlock == null) continue;
+                    RoomBlockData roomBlockData = new RoomBlockData(roomBlock, roomBlock.getData(block));
+                    blocks.put(vector, roomBlockData);
+                    blockSection.set(vector.x + "," + vector.y + "," + vector.z, roomBlock.getNamespace() + ":" + roomBlockData.data);
                 }
             }
         }
@@ -118,7 +125,7 @@ public class Room {
         return type;
     }
 
-    public HashMap<Vector3i, BlockData> getBlocks() {
+    public HashMap<Vector3i, RoomBlockData> getBlocks() {
         return blocks;
     }
 
@@ -141,5 +148,7 @@ public class Room {
             this.id = id;
         }
     }
+
+    public record RoomBlockData(RoomBlock block, String data) {}
 
 }

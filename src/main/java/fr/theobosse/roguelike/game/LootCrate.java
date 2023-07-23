@@ -9,10 +9,8 @@ import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
-import org.bukkit.block.data.BlockData;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -42,6 +40,10 @@ public class LootCrate {
 
     public static void load() {
         YamlConfiguration config = Configs.getConfig("lootCrates");
+        if (config == null) {
+            DebugUtil.warning("LootCrate.load: lootCrates.yml not found");
+            return;
+        }
         for (String id : config.getKeys(false))
             lootCrates.add(new LootCrate(Objects.requireNonNull(config.getConfigurationSection(id))));
     }
@@ -75,15 +77,14 @@ public class LootCrate {
         return getLootCrate((TileState) block.getState());
     }
 
-    public void create(Location loc){
+    public void create(Location loc) {
         loc.getBlock().setType(this.blockMaterial);
 
         Block block = loc.getBlock();
-        if (!(block.getState() instanceof TileState)) {
+        if (!(block.getState() instanceof TileState tileState)) {
             return;
         }
 
-        TileState tileState = (TileState) block.getState();
         DataManager data = new DataManager(tileState);
         data.setString("type", "loot-crate");
         data.setString("loot-crate-id", this.getId());

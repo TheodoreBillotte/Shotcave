@@ -9,6 +9,9 @@ import fr.theobosse.roguelike.game.Enemy;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.game.LootCrate;
 import fr.theobosse.roguelike.game.weapons.Weapon;
+import fr.theobosse.roguelike.generation.roomblocks.LootcrateBlock;
+import fr.theobosse.roguelike.generation.roomblocks.MinecraftBlock;
+import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.gui.PlayerDataGUI;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.plugin.PluginManager;
@@ -22,6 +25,10 @@ public final class RogueLike extends JavaPlugin {
     public void onEnable() {
         instance = this;
         PluginManager pm = getServer().getPluginManager();
+
+        // ROOM BLOCKS
+        RoomBlocks.register(new LootcrateBlock());
+        RoomBlocks.register(new MinecraftBlock());
 
         // CONFIGS
         Configs.register("weapons");

@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
@@ -67,6 +68,10 @@ public class Enemy {
 
     public static void load() {
         YamlConfiguration config = Configs.getConfig("mobs");
+        if (config == null) {
+            System.out.println("Enemy.load: mobs.yml not found");
+            return;
+        }
         for (String id : config.getKeys(false))
             enemies.add(new Enemy(Objects.requireNonNull(config.getConfigurationSection(id))));
     }
@@ -85,14 +90,41 @@ public class Enemy {
         dataManager.set("life", PersistentDataType.DOUBLE, life);
         dataManager.set("is-enemy", PersistentDataType.BOOLEAN, isEnemy);
 
-        if (mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE) != null)
-            mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(damage);
-        if (mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED) != null)
-            mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed * 0.2);
+        AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
+        if (attribute != null)
+            attribute.setBaseValue(damage);
+
+        attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
+        if (attribute != null)
+            attribute.setBaseValue(speed * 0.2);
+
         mob.setNoDamageTicks(0);
         mob.setMaximumNoDamageTicks(0);
         mob.setNoActionTicks(0);
+        mob.setRemoveWhenFarAway(false);
 
+        if (!isEnemy && enemyLifeDuration != -1) {
+            final int[] mobLifeDurationLeft = {enemyLifeDuration};
+            DisplayText.spawnFollowingText(mob, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
+                as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
+                mobLifeDurationLeft[0]--;
+                if (mobLifeDurationLeft[0] <= 0) {
+                    as.remove();
+                    Enemy.die(mob);
+                }
+                if (mob.getTarget() == null || mob.getTarget().isDead()) {
+                    for (Entity entity : mob.getNearbyEntities(10, 10, 10)) {
+                        if (entity instanceof LivingEntity && entity != mob && isEntityEnemy(entity)) {
+                            mob.setTarget((LivingEntity) entity);
+                            break;
+                        }
+                    }
+                }
+            });
+        }
+
+        if (mob.getEquipment() == null)
+            return mob;
         if (section.contains("equipment.helmet"))
             mob.getEquipment().setHelmet(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.helmet"))
@@ -117,26 +149,6 @@ public class Enemy {
             mob.getEquipment().setItemInOffHand(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
             );
-
-        if (!isEnemy && enemyLifeDuration != -1) {
-            final int[] mobLifeDurationLeft = {enemyLifeDuration};
-            DisplayText.spawnFollowingText(mob, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
-                as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
-                mobLifeDurationLeft[0]--;
-                if (mobLifeDurationLeft[0] <= 0) {
-                    as.remove();
-                    Enemy.die(mob);
-                }
-                if (mob.getTarget() == null || mob.getTarget().isDead()) {
-                    for (Entity entity : mob.getNearbyEntities(10, 10, 10)) {
-                        if (entity instanceof LivingEntity && entity != mob && isEntityEnemy(entity)) {
-                            mob.setTarget((LivingEntity) entity);
-                            break;
-                        }
-                    }
-                }
-            });
-        }
         return mob;
     }
 
@@ -147,15 +159,13 @@ public class Enemy {
             entity.remove();
         }
 
-        Random rnd = new Random();
-
         DataManager data = new DataManager(entity);
         Enemy enemy = data.getEnemy();
-        ConfigurationSection section = Configs.getConfig("mobs").getConfigurationSection(enemy.getId());
+        ConfigurationSection section = Objects.requireNonNull(Configs.getConfig("mobs")).getConfigurationSection(enemy.getId());
         Location loc = entity.getLocation();
+        if (section == null) return;
 
-        ((ExperienceOrb) entity.getWorld().spawn(loc, EntityType.EXPERIENCE_ORB.getEntityClass())).setExperience(section.getInt("xp"));
-
+        ((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
         enemy.getLootTableManager().dropRandomItems(entity.getLocation());
     }
 

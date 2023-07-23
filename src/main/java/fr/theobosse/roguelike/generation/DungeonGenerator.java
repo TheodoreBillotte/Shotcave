@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.generation;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.structure.StructureRotation;
 import org.bukkit.util.noise.PerlinNoiseGenerator;
@@ -151,6 +152,10 @@ public class DungeonGenerator {
         return level.getDungeonBlocks()[(int) Math.floor(r * level.getDungeonBlocks().length * 0.99)];
     }
 
+    public Material getRandomDungeonBlock(Location loc) {
+        return getRandomDungeonBlock(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
+    }
+
     public void generate(Location location) {
         generateMaze();
         World world = location.getWorld();
@@ -271,7 +276,7 @@ public class DungeonGenerator {
         Room spawnedRoom = getRoomToSpawn(type);
 
         Vector3i pos = new Vector3i(0, 0, 0);
-        BlockData data;
+        Room.RoomBlockData data;
 
         for (int ix = 0; ix < level.getRoomSize(); ix++) {
             int blockX = roomX + ix;
@@ -289,19 +294,16 @@ public class DungeonGenerator {
                     executeRotation(rotatedPos, roomRotation);
 
                     data = spawnedRoom.getBlocks().get(rotatedPos);
+                    Block block = world.getBlockAt(blockX, blockY, blockZ);
                     if (data != null) {
-                        data = data.clone();
-                        if (data.getMaterial().equals(Material.SPONGE) || data.getMaterial().equals(Material.WET_SPONGE)) {
-                            world.getBlockAt(blockX, blockY, blockZ).setType(getRandomDungeonBlock(blockX, blockY, blockZ), false);
-                        } else {
-                            data.rotate(rotation);
-                            world.getBlockAt(blockX, blockY, blockZ).setBlockData(data, false);
-                        }
+                        data.block().spawnBlock(this, block.getLocation(), data.data());
+                        BlockData blockData = block.getBlockData();
+                        blockData.rotate(rotation);
+                        block.setBlockData(blockData, false);
                     } else {
-                        world.getBlockAt(blockX, blockY, blockZ).setType(Material.AIR, false);
+                        block.setType(Material.AIR, false);
                     }
                 }
-
                 level.getNaturalSpawn().spawnMob(new Location(world, blockX, y, blockZ));
             }
         }

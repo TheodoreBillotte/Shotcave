@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.tools;
 
 import fr.theobosse.roguelike.RogueLike;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 
 import java.util.logging.Level;
 
@@ -14,8 +15,13 @@ public class DebugUtil {
         RogueLike.instance.getLogger().warning("WARNING: " + msg);
     }
 
+    public static void warnSenderAndLogger(CommandSender sender, String msg) {
+        sender.sendMessage(msg);
+        DebugUtil.warning(msg);
+    }
+
     public static void info(String msg) {
-        RogueLike.instance.getLogger().info(msg);
+        RogueLike.instance.getLogger().info("INFO: " + msg);
     }
 
     public static void log(Level level, String msg) {

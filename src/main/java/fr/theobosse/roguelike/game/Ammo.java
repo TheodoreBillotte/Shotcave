@@ -9,8 +9,10 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
+import org.checkerframework.checker.units.qual.A;
 import org.joml.Vector3d;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -36,25 +38,18 @@ public class Ammo {
     }
 
     public static void spawnItem(Location location, int amount) {
-        assert location.getWorld() != null;
-        Item item = (Item) location.getWorld().dropItem(location, getItem(amount));
+        Item item = dropItem(location, amount);
         item.setVelocity(new Vector(0, 0, 0));
         item.teleport(location);
-        item.setGlowing(true);
-        DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) -> {
-            armorStand.setCustomName(String.format("§6" + amount + "§l ⛄", amount));
-            if (!item.isDead()) {
-                armorStand.remove();
-            }
-        });
     }
 
-    public static void dropItem(Location location, int amount) {
+    public static Item dropItem(Location location, int amount) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, getItem(amount));
         item.setGlowing(true);
         DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) -> {
             armorStand.setCustomName(String.format("§6" + amount + "§l ⛄", amount));
         });
+        return item;
     }
 }

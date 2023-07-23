@@ -2,7 +2,9 @@ package fr.theobosse.roguelike.tools;
 
 import fr.theobosse.roguelike.RogueLike;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.yaml.snakeyaml.Yaml;
 
+import javax.annotation.Nullable;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -39,8 +41,13 @@ public class Configs {
         configsName.remove(config);
     }
 
+    @Nullable
     public static YamlConfiguration getConfig(String config) {
-        return configs.get(config);
+        YamlConfiguration yamlConfig = configs.get(config);
+        if (yamlConfig == null) {
+            DebugUtil.warning("Config file '" + config + "' doesn't exist or cannot be accessed.");
+        }
+        return yamlConfig;
     }
 
     public static File getFile(String config) {

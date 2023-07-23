@@ -4,13 +4,11 @@ import fr.theobosse.roguelike.game.loot.LootTableManager;
 import fr.theobosse.roguelike.gui.DisplayText;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.joml.Vector3d;
 
@@ -51,8 +49,7 @@ public class Enemy {
         this.enemyLifeDuration = config.getInt("mob-life-duration", -1);
 
         if (config.contains("loot-id")) {
-            ConfigurationSection lootConfig = Configs.getConfig("loots").getConfigurationSection(
-                    Objects.requireNonNull(config.getString("loot-id")));
+            ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
             assert lootConfig != null;
             this.lootTableManager = new LootTableManager(lootConfig);
 

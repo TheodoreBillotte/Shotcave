@@ -28,6 +28,7 @@ public final class RogueLike extends JavaPlugin {
         Configs.register("mobs");
         Configs.register("loots");
         Configs.register("levels");
+        Configs.register("lootCrates");
         Configs.load();
 
         // LOAD CLASSES

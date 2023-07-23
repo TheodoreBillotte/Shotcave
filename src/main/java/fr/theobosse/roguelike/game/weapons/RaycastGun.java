@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.game.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.game.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -43,9 +44,15 @@ public class RaycastGun extends Gun {
             if (hitBlock != null) {
                 // Hit block
                 double hitDistance = eyeLocation.distance(hitLocation);
+
+                LootCrate.onShot(hitBlock);
+
+                // Particles
                 world.spawnParticle(Particle.REDSTONE, hitLocation, 1, 0, 0, 0, 0.1,
                         new Particle.DustOptions(Color.GRAY, 3F));
                 Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
+
+                // Sounds
                 // Offset sound in time to give the feeling that it travelled
                 Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
                     world.playSound(hitLocation, hitSound, 0.5f, 1f);

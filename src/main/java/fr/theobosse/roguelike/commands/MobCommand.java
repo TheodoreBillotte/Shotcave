@@ -42,10 +42,10 @@ public class MobCommand implements CommandExecutor, @Nullable TabCompleter {
                 player.sendMessage("§cMob '" + id + " doesn't exist.");
                 return false;
             }
-            Enemy e = new Enemy(section);
+            Enemy enemy = new Enemy(section);
 
             for (int i = 1; i <= nbMobSpawned; i++){
-                e.spawn(player.getLocation());
+                enemy.spawn(player.getLocation());
             }
             return true;
         } else {

@@ -1,12 +1,15 @@
 package fr.theobosse.roguelike.game.loot;
 
+import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The type of randomness used for the loot table.
@@ -26,6 +29,10 @@ public class LootTableManager {
     private int sumWeights;
     private RandomType randomType;
     private RandomLaw randomLaw;
+
+    public LootTableManager(String lootId) {
+        this(LootTableManager.getLootTableConfigById(lootId));
+    }
 
     public LootTableManager(ConfigurationSection configSection) {
         ConfigurationSection entriesConfig = configSection.getConfigurationSection("entries");
@@ -65,7 +72,7 @@ public class LootTableManager {
     }
 
     public void dropRandomItems(Location location) {
-        assert location.getWorld() != null;
+        ArrayList<Item> arrayList = new ArrayList<>();
         for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
             double r = Math.random();
@@ -110,5 +117,18 @@ public class LootTableManager {
         }
 
         return lootEntry.getItemStack();
+    }
+
+    public static ConfigurationSection getLootTableConfigById(String id) {
+        YamlConfiguration config = Configs.getConfig("loots");
+        if (config == null) {
+            DebugUtil.warning("LootTableManager.getLootConfigById: 'loots.yml' cannot be found");
+            return null;
+        }
+        if (! config.contains(id)) {
+            DebugUtil.warning("LootTableManager.getLootConfigById: field '" + id + "' does not exist in loots.yml");
+            return null;
+        }
+        return config.getConfigurationSection(id);
     }
 }

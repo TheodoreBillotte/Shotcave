@@ -8,6 +8,7 @@ import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -41,7 +42,8 @@ class LootEntry {
 
     public void dropItem(Location location) {
         assert location.getWorld() != null;
-        location.getWorld().dropItem(location, this.getItemStack());
+        Item item = location.getWorld().dropItem(location, this.getItemStack());
+        item.setGlowing(true);
     }
 
     public int getRandomAmount() {

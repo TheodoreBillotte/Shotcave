@@ -50,7 +50,6 @@ public class RoomCommand implements CommandExecutor {
             return;
         }
 
-        DungeonGenerator dungeon = level.getGenerator();
         String roomName = args[2];
 
         WorldEdit worldEdit = WorldEdit.getInstance();
@@ -100,8 +99,6 @@ public class RoomCommand implements CommandExecutor {
             player.sendMessage("§cLes offsets entrés ne sont pas des nombres !");
             return;
         }
-
-        DungeonGenerator dungeon = level.getGenerator();
 
         WorldEdit worldEdit = WorldEdit.getInstance();
         LocalSession session = worldEdit.getSessionManager().findByName(player.getName());

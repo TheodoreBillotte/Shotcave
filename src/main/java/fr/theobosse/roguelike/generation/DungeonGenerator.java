@@ -75,25 +75,44 @@ public class DungeonGenerator {
         else rotateRight(mov);
     }
 
+    private void findNewBranchDir(Vector2i mov) {
+        int dir = (int) (Math.random() * 100);
+        if (dir < 100 - level.getBranchRotationChance() * 2) return;
+        if (dir < 100 - level.getBranchRotationChance()) rotateLeft(mov);
+        else rotateRight(mov);
+    }
+
     private void generateBranch(int x, int y) {
         Vector2i mov = new Vector2i(1, 0);
-        if (!findValidMove(mov, x, y))
-            return;
-        int newX = x + mov.x;
-        int newY = y + mov.y;
+        int newX, newY;
 
         for (int i = 0; i < level.getBranchSize(); i++) {
-            if (newX < 0 || newX >= level.getGridSize() || newY < 0 || newY >= level.getGridSize() || maze[newX][newY] != GenerationRoomType.VOID)
+            if (!findValidBranchMove(mov, x, y))
                 return;
+            newX = x + mov.x;
+            newY = y + mov.y;
             maze[newX][newY] = GenerationRoomType.BRANCH;
             x = newX;
             y = newY;
-            newX = x + mov.x;
-            newY = y + mov.y;
         }
     }
 
     private boolean findValidMove(Vector2i mov, int x, int y) {
+        findNewBranchDir(mov);
+        int newX = x + mov.x;
+        int newY = y + mov.y;
+
+        for (int i = 0; i < 3; i++) {
+            if (newX < 0 || newX >= level.getGridSize() || newY < 0 || newY >= level.getGridSize() || maze[newX][newY] != GenerationRoomType.VOID) {
+                rotateRight(mov);
+                newX = x + mov.x;
+                newY = y + mov.y;
+            } else return true;
+        }
+        return false;
+    }
+
+    private boolean findValidBranchMove(Vector2i mov, int x, int y) {
         findNewDir(mov);
         int newX = x + mov.x;
         int newY = y + mov.y;
@@ -140,8 +159,8 @@ public class DungeonGenerator {
         for (int i = 0; i < level.getGridSize(); i++) {
             for (int j = 0; j < level.getGridSize(); j++) {
                 if (maze[i][j] != GenerationRoomType.VOID) {
-                    spawnRoom(location, i, j);
                     spawnWalls(location, i, j);
+                    spawnRoom(location, i, j);
                 }
             }
         }
@@ -283,7 +302,7 @@ public class DungeonGenerator {
                     }
                 }
 
-                level.getNaturalSpawn().spawnMob(new Location(world, blockX, y + 1, blockZ));
+                level.getNaturalSpawn().spawnMob(new Location(world, blockX, y, blockZ));
             }
         }
     }

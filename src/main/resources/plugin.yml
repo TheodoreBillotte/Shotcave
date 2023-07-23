@@ -25,3 +25,6 @@ commands:
     description: Manage rooms
   purge:
     description: Remove all non-player entities without dropping their loot
+  spawner:
+    description: set dungeon spawner where you are looking at
+    usage: /spawner <enemy>

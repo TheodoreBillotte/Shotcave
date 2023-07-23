@@ -4,7 +4,6 @@ import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.util.noise.PerlinNoiseGenerator;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,6 +24,7 @@ public class Level {
     private final int roomHeight;
     private final int branchSize;
     private final int branchSpawnChance;
+    private final int branchRotationChance;
     private final int mainRotationChance;
     private final Material[] dungeonBlocks;
 
@@ -39,6 +39,7 @@ public class Level {
         branchSpawnChance = section.getInt("branch-spawn-chance", 20);
         branchSize = section.getInt("branch-size", 4);
         mainRotationChance = section.getInt("main-rotation-chance", 25);
+        branchRotationChance = section.getInt("branch-rotation-chance", 25);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
 
@@ -107,6 +108,10 @@ public class Level {
 
     public int getBranchSpawnChance() {
         return branchSpawnChance;
+    }
+
+    public int getBranchRotationChance() {
+        return branchRotationChance;
     }
 
     public int getBranchSize() {

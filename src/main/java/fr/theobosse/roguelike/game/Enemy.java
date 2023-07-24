@@ -1,9 +1,12 @@
+
 package fr.theobosse.roguelike.game;
 
+import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.game.loot.LootTableManager;
 import fr.theobosse.roguelike.gui.DisplayText;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -17,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 /**
- * Classe abstratite pour un enemi. Stoque des propriétés générales à tous les enemis. Pour
+ * Classe abstraite pour un enemi. Stoque des propriétés générales à tous les enemis. Pour
  */
 public class Enemy {
 
@@ -29,7 +32,7 @@ public class Enemy {
     private final String name;
     private final int xp;
     private final String id;
-    private final String entityType;
+    private final EntityType entityType;
     private final ConfigurationSection section;
     private final Boolean isEnemy;
     private final int enemyLifeDuration;
@@ -44,7 +47,7 @@ public class Enemy {
         this.speed = config.getDouble("speed", 1.0);
         this.name = config.getString("name", "Enemy");
         this.xp = config.getInt("xp", 0);
-        this.entityType = config.getString("entity-type", "ZOMBIE");
+        this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
         this.isEnemy = config.getBoolean("is-enemy", true);
         this.enemyLifeDuration = config.getInt("mob-life-duration", -1);
 
@@ -65,23 +68,41 @@ public class Enemy {
         return null;
     }
 
+    public static Enemy getEnemy(Entity entity) {
+        if (!Enemy.isEnemy(entity))
+            return null;
+        DataManager dataManager = new DataManager(entity);
+        return getEnemy(dataManager.getString("id"));
+    }
+
     public static void load() {
         YamlConfiguration config = Configs.getConfig("mobs");
         if (config == null) {
-            System.out.println("Enemy.load: mobs.yml not found");
+            DebugUtil.warning("Enemy.load: mobs.yml not found");
             return;
         }
-        for (String id : config.getKeys(false))
-            enemies.add(new Enemy(Objects.requireNonNull(config.getConfigurationSection(id))));
+        for (String id : config.getKeys(false)) {
+            ConfigurationSection enemyConfig = Objects.requireNonNull(config.getConfigurationSection(id));
+            switch (enemyConfig.getString("enemy-class", "Enemy")) {
+                case "Enemy" -> enemies.add(new Enemy(enemyConfig));
+                case "SpiderEnemy" -> enemies.add(new SpiderEnemy(enemyConfig));
+                default -> {
+                    DebugUtil.warning("Enemy.load: enemy-class '" +
+                            enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
+                            "exist or is not defined.");
+                    enemies.add(new Enemy(enemyConfig));
+                }
+            }
+        }
     }
 
     public Entity spawn(Location loc) {
-        EntityType entType = EntityType.valueOf(entityType);
         if (loc.getWorld() == null)
             return null;
 
-        Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entType);
+        Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entityType);
         mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
+        mob.setCustomNameVisible(true);
 
         DataManager dataManager = new DataManager(mob);
         dataManager.set("type", PersistentDataType.STRING, "enemy");
@@ -113,7 +134,7 @@ public class Enemy {
                 }
                 if (mob.getTarget() == null || mob.getTarget().isDead()) {
                     for (Entity entity : mob.getNearbyEntities(10, 10, 10)) {
-                        if (entity instanceof LivingEntity && entity != mob && isEntityEnemy(entity)) {
+                        if (entity instanceof LivingEntity && entity != mob && isEnemy(entity)) {
                             mob.setTarget((LivingEntity) entity);
                             break;
                         }
@@ -168,10 +189,11 @@ public class Enemy {
         enemy.getLootTableManager().dropRandomItems(entity.getLocation());
     }
 
-    public boolean isEntityEnemy(Entity entity) {
+
+    public static boolean isEnemy(Entity entity) {
         DataManager dataManager = new DataManager(entity);
-        return dataManager.contains("is-enemy", PersistentDataType.BOOLEAN) &&
-                dataManager.getBoolean("is-enemy");
+        return dataManager.contains("type", PersistentDataType.BOOLEAN) &&
+                dataManager.getString("type").equals("enemy");
     }
 
     public ConfigurationSection getSection() {
@@ -206,7 +228,7 @@ public class Enemy {
         return xp;
     }
 
-    public String getEntityType() {
+    public EntityType getEntityType() {
         return entityType;
     }
 

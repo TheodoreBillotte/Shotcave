@@ -36,7 +36,7 @@ public class DespawnMobRunnable extends BukkitRunnable {
 
         if (mob.getTarget() == null || mob.getTarget().isDead()){
             for (Entity entity : mob.getNearbyEntities(10,10,10)) {
-                if (entity instanceof LivingEntity && entity != mob && enemy.isEntityEnemy(entity)) {
+                if (entity instanceof LivingEntity && entity != mob && enemy.isEnemy(entity)) {
                     mob.setTarget((LivingEntity) entity);
                     break;
                 }

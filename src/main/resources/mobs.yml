@@ -7,13 +7,9 @@ GrosZombie:
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-zombie
-  equipment:
-    main:
-      type: WEAPON
-      weapon-type: Knife
 
 Skeleton:
-  hp: 50
+  hp: 30
   name: "§dBof"
   damage: 1
   speed: 1
@@ -21,11 +17,20 @@ Skeleton:
   entity-type: SKELETON
   is-enemy: true
   loot-id: loot-skeleton
-
   equipment:
     main:
       type: WEAPON
       weapon-type: Knife
+
+Spider:
+  hp: 5
+  enemy-class: SpiderEnemy
+  name: "§4Spider"
+  damage: 1
+  speed: 1
+  entity-type: CAVE_SPIDER
+  is-enemy: true
+  loot-id: loot-spider
 
 SuperSilver:
   hp: 50

@@ -13,14 +13,26 @@ pot:
     3:
       type: LOOT_TABLE
       loot-id: random-weapon
-      probability: 5
+      probability: 1
+
+loot-zombie:
+  random-type: DROP
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      probability: 1
+    2:
+      type: AMMO
+      probability: 20
+      amount: [10, 20]
 
 loot-skeleton:
   entries:
     1:
       type: LOOT_TABLE
       loot-id: random-weapon
-      probability: 100
+      probability: 2
     2:
       type: ITEM
       item-type: EMERALD
@@ -31,17 +43,22 @@ loot-skeleton:
       probability: 20
       amount: [10, 30]
 
-loot-zombie:
-  random-type: DROP
+
+loot-spider:
   entries:
     1:
       type: LOOT_TABLE
       loot-id: random-weapon
-      probability: 5
+      probability: 2
     2:
+      type: ITEM
+      item-type: EMERALD
+      amount: [ 1, 2 ]
+      probability: 30
+    3:
       type: AMMO
       probability: 20
-      amount: [10, 20]
+      amount: [10, 30]
 
 random-weapon:
   random-type: WEIGHTED

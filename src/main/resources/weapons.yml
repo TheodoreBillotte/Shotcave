@@ -47,7 +47,7 @@ Sniper:
   category: raycast
   max-ammo: 30
   damage: 12
-  cooldown: 30
+  cooldown: 15
   range: 30.0
   range-randomness: 5.0
   spread: 0

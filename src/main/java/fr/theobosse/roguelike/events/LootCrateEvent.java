@@ -31,7 +31,7 @@ public class LootCrateEvent implements Listener {
 
     @EventHandler
     public void opened(PlayerInteractEvent event) {
-        //if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK)) return;
+        if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK)) return;
         if (event.getClickedBlock() == null) return;
 
         Player player = event.getPlayer();

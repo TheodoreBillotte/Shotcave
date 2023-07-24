@@ -1,8 +1,10 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Enemy;
 import fr.theobosse.roguelike.gui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -12,6 +14,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
 
 
 public class EnemiesEvent implements Listener {
@@ -76,5 +80,20 @@ public class EnemiesEvent implements Listener {
             }
 
         }
+    }
+
+    @EventHandler
+    public void disableCaveSpiderPoison(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Player player && event.getDamager() instanceof CaveSpider spider))
+            return;
+
+        event.setCancelled(true);
+        player.damage(event.getDamage());
+
+        Location location = spider.getLocation();
+        location.setPitch(location.getPitch()-15);
+        Vector knockback = location.toVector().subtract( player.getLocation().toVector() );
+
+        player.setVelocity(knockback.normalize().multiply(-1));
     }
 }

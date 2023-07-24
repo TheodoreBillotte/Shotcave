@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.game.weapons;
 
-import fr.theobosse.roguelike.game.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.game.Enemy;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;

@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.loot;
 
-import fr.theobosse.roguelike.objects.Ammo;
+import fr.theobosse.roguelike.objects.collectibles.Ammo;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;

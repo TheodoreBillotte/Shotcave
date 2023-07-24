@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.game.enemies;
 
-import fr.theobosse.roguelike.game.Enemy;
+import fr.theobosse.roguelike.objects.Enemy;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.CaveSpider;

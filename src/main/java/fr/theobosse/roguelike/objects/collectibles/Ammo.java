@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.objects;
+package fr.theobosse.roguelike.objects.collectibles;
 
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * Class that manages abstract Ammo (rather than individual items).
  */
-public class Ammo {
+public class Ammo implements Collectible {
     public static ItemStack getItem(int amount) {
         ItemStack itemStack = new ItemStack(Material.IRON_NUGGET);
         ItemMeta itemMeta = itemStack.getItemMeta();

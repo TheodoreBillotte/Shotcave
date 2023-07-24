@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.objects.Ammo;
+import fr.theobosse.roguelike.objects.collectibles.Ammo;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.ui.DisplayText;

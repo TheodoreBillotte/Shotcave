@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.game.sound;
+package fr.theobosse.roguelike.sound;
 
 import org.bukkit.Location;
 import org.bukkit.Sound;
@@ -7,7 +7,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
 public class SoundPlayer {
-    private Sound sound;
+    private final Sound sound;
     double volume;
     double pitch;
     double randomOffset;

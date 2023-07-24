@@ -1,7 +1,7 @@
-package fr.theobosse.roguelike.gui;
+package fr.theobosse.roguelike.ui;
 
-import fr.theobosse.roguelike.game.weapons.Gun;
-import fr.theobosse.roguelike.game.weapons.Weapon;
+import fr.theobosse.roguelike.objects.weapons.Gun;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -26,9 +26,8 @@ public class PlayerDataGUI extends BukkitRunnable {
             Weapon weapon = Weapon.getWeapon(itemStack);
             if (weapon == null)
                 continue;
-            if (!(weapon instanceof Gun))
+            if (!(weapon instanceof Gun gun))
                 continue;
-            Gun gun = (Gun) weapon;
 
             int ammo = dataManager.get("ammo", PersistentDataType.INTEGER);
             int maxAmmo = gun.getMaxAmmo();
@@ -37,7 +36,7 @@ public class PlayerDataGUI extends BukkitRunnable {
             player.spigot().sendMessage(
                     ChatMessageType.ACTION_BAR,
                     TextComponent.fromLegacyText(
-                            "§6§l⛄ §r" + prefix + "" + ammo + " " + getBar(ammo, maxAmmo, maxAmmo / 5, prefix)
+                            "§6§l⛄ §r" + prefix + ammo + " " + getBar(ammo, maxAmmo, maxAmmo / 5, prefix)
                     )
             );
         }
@@ -55,7 +54,7 @@ public class PlayerDataGUI extends BukkitRunnable {
         //barStr.append("[");
         for (int i=1; i <= barSize; i++) {
             if (i <= numBars) {
-                barStr.append(prefix + "|");//"▊");
+                barStr.append(prefix).append("|");//"▊");
             } else {
                 barStr.append("§0|");
             }

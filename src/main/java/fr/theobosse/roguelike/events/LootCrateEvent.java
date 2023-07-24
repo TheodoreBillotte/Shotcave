@@ -1,31 +1,14 @@
 package fr.theobosse.roguelike.events;
 
-import com.sun.jdi.InconsistentDebugInfoException;
-import fr.theobosse.roguelike.game.Ammo;
-import fr.theobosse.roguelike.game.LootCrate;
-import fr.theobosse.roguelike.game.loot.LootTableManager;
-import fr.theobosse.roguelike.game.weapons.Weapon;
-import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.*;
-import org.bukkit.block.Barrel;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockState;
 import org.bukkit.block.TileState;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataType;
-
-import java.util.Objects;
-import java.util.Random;
-import java.util.UUID;
 
 public class LootCrateEvent implements Listener {
 
@@ -34,14 +17,12 @@ public class LootCrateEvent implements Listener {
         if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK)) return;
         if (event.getClickedBlock() == null) return;
 
-        Player player = event.getPlayer();
-
         if (!(event.getClickedBlock() instanceof TileState))
             return;
         TileState blockState = (TileState) event.getClickedBlock().getState();
-        DataManager data = new DataManager(blockState);
         LootCrate lootCrate = LootCrate.getLootCrate(blockState);
         Location location = blockState.getLocation();
+        if (lootCrate == null) return;
 
         lootCrate.open(location.getBlock());
     }

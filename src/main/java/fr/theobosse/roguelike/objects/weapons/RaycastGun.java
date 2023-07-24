@@ -1,7 +1,7 @@
-package fr.theobosse.roguelike.game.weapons;
+package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.game.LootCrate;
+import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -13,8 +13,8 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
 public class RaycastGun extends Gun {
-    private double range;
-    private double rangeRandomness;
+    private final double range;
+    private final double rangeRandomness;
 
     private final double SHOOT_PARTICLE_SPACING = 0.1f;
 
@@ -54,9 +54,8 @@ public class RaycastGun extends Gun {
 
                 // Sounds
                 // Offset sound in time to give the feeling that it travelled
-                Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
-                    world.playSound(hitLocation, hitSound, 0.5f, 1f);
-                }, Math.min(3, (int) hitDistance));
+                Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
+                        world.playSound(hitLocation, hitSound, 0.5f, 1f), Math.min(3, (int) hitDistance));
 
             } else if (rayTraceResult.getHitEntity() != null) {
                 // Hit entity

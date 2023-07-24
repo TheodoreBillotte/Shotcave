@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.game.loot;
+package fr.theobosse.roguelike.loot;
 
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -9,7 +9,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 
 /**
  * The type of randomness used for the loot table.
@@ -26,12 +26,10 @@ enum RandomType {
  */
 public class LootTableManager {
     private final ArrayList<LootEntry> lootEntries;
-    private int sumWeights;
-    private RandomType randomType;
     private RandomLaw randomLaw;
 
     public LootTableManager(String lootId) {
-        this(LootTableManager.getLootTableConfigById(lootId));
+        this(Objects.requireNonNull(LootTableManager.getLootTableConfigById(lootId)));
     }
 
     public LootTableManager(ConfigurationSection configSection) {
@@ -42,10 +40,15 @@ public class LootTableManager {
         lootEntries = new ArrayList<>();
         for (String entryName : entriesConfig.getKeys(false)) {
             ConfigurationSection lootConfig = entriesConfig.getConfigurationSection(entryName);
+            if (lootConfig == null) {
+                DebugUtil.warning("LootTableManager: loot entry '" + entryName + "' is null");
+                continue;
+            }
             lootEntries.add(getLootEntry(lootConfig));
         }
 
         // Load randomness law
+        RandomType randomType;
         if (configSection.contains("random-type")) {
             randomType = RandomType.valueOf(configSection.getString("random-type"));
         } else {
@@ -72,7 +75,6 @@ public class LootTableManager {
     }
 
     public void dropRandomItems(Location location) {
-        ArrayList<Item> arrayList = new ArrayList<>();
         for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
             double r = Math.random();

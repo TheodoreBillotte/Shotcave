@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.game.weapons.Gun;
-import fr.theobosse.roguelike.game.weapons.Weapon;
+import fr.theobosse.roguelike.objects.weapons.Gun;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -24,9 +24,8 @@ public class WeaponEvent implements Listener {
         Weapon weapon = Weapon.getWeapon(player);
         if (weapon == null)
             return;
-        if (weapon instanceof Gun) {
-            boolean success = Gun.shoot(player);
-        }
+        if (weapon instanceof Gun)
+            Gun.shoot(player);
     }
 
     @EventHandler

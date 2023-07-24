@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.game.weapons;
+package fr.theobosse.roguelike.objects.weapons;
 
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -15,7 +15,7 @@ public class ProjectileGun extends Gun {
     public ProjectileGun(ConfigurationSection section) {
         super(section);
 
-        this.projectile = EntityType.fromName(section.getString("projectile", "ARROW"));
+        this.projectile = EntityType.valueOf(section.getString("projectile", "ARROW"));
         this.projectileSpeed = section.getDouble("projectile-speed", 2);
     }
 

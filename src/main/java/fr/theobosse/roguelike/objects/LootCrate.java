@@ -1,6 +1,6 @@
-package fr.theobosse.roguelike.game;
+package fr.theobosse.roguelike.objects;
 
-import fr.theobosse.roguelike.game.loot.LootTableManager;
+import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;

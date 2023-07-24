@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.game.weapons;
+package fr.theobosse.roguelike.objects.weapons;
 
 import org.bukkit.configuration.ConfigurationSection;
 

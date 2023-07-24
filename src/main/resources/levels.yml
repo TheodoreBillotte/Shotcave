@@ -428,7 +428,6 @@ dungeon:
           3,7,3: minecraft:sponge
       room_open_space_8:
         type: OPEN_SPACE
-        weight: 75
         blocks:
           0,0,0: minecraft:sponge
           0,0,1: minecraft:sponge
@@ -4623,7 +4622,6 @@ dungeon:
     DEAD_END:
       room_dead_end_0:
         type: DEAD_END
-        weight: 100
         blocks:
           0,0,0: minecraft:sponge
           0,0,1: minecraft:sponge

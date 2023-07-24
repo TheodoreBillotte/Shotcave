@@ -1,20 +1,15 @@
-package fr.theobosse.roguelike.game.weapons;
+package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.game.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.ItemBuilder;
-import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataContainer;
-import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.util.Vector;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -104,6 +99,10 @@ public class Weapon {
 
     public static void load() {
         YamlConfiguration config = Configs.getConfig("weapons");
+        if (config == null) {
+            RogueLike.instance.getLogger().warning("WARNING: no weapons.yml file found. Aborting loading of weapons.");
+            return;
+        }
         for (String id : config.getKeys(false)) {
             ConfigurationSection configSection = config.getConfigurationSection(id);
             Weapon weapon;

@@ -1,9 +1,9 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.game.Ammo;
-import fr.theobosse.roguelike.game.weapons.Gun;
-import fr.theobosse.roguelike.game.weapons.Weapon;
-import fr.theobosse.roguelike.gui.DisplayText;
+import fr.theobosse.roguelike.objects.Ammo;
+import fr.theobosse.roguelike.objects.weapons.Gun;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -19,10 +19,8 @@ import org.bukkit.util.Vector;
 public class AmmoEvent implements Listener {
     @EventHandler
     public void onPlayerPickup(EntityPickupItemEvent event) {
-        if (!(event.getEntity() instanceof Player))
+        if (!(event.getEntity() instanceof Player player))
             return;
-
-        Player player = (Player) event.getEntity();
 
         // Check if player item is ammo
         ItemStack itemStack = event.getItem().getItemStack();
@@ -41,12 +39,11 @@ public class AmmoEvent implements Listener {
         if (weaponDataManager == null)
             return;
 
-        // Check if weapon exists and is gun
+        // Check if weapon exists and is a gun
         if (weapon == null)
             return;
-        if (!(weapon instanceof Gun))
+        if (!(weapon instanceof Gun gun))
             return;
-        Gun gun = (Gun) weapon;
 
         // Add ammo
         int stackSize = itemStack.getAmount();
@@ -56,7 +53,7 @@ public class AmmoEvent implements Listener {
         int playerAmmo = weaponDataManager.get("ammo", PersistentDataType.INTEGER);
         int playerMaxAmmo = gun.getMaxAmmo();
         int missingAmmo = playerMaxAmmo - playerAmmo;
-        int collectedAmount = 0;
+        int collectedAmount;
 
         // Add just the right amount of ammo
         if (missingAmmo <= 0) return;

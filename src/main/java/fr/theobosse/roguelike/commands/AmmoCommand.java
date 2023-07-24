@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.game.Ammo;
+import fr.theobosse.roguelike.objects.Ammo;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -23,7 +23,7 @@ public class AmmoCommand implements CommandExecutor {
             return false;
         }
 
-        Player target = null;
+        Player target;
 
         try {
             Integer.parseInt(args[0]);
@@ -39,14 +39,8 @@ public class AmmoCommand implements CommandExecutor {
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);
-
-        } else if (args.length == 1) {
+        } else
             target = (Player) commandSender;
-
-        } else {
-            amount = 1;
-            target = (Player) commandSender;
-        }
 
         if (target == null) {
             commandSender.sendMessage(String.format("§cInvalid target: '%s'", args[1]));

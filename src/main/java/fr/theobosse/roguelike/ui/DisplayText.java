@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.gui;
+package fr.theobosse.roguelike.ui;
 
 import fr.theobosse.roguelike.RogueLike;
 import org.bukkit.Bukkit;

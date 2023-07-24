@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.game.Enemy;
-import fr.theobosse.roguelike.gui.DisplayText;
+import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.*;
 import org.bukkit.entity.*;
@@ -21,10 +21,8 @@ public class EnemiesEvent implements Listener {
         if (!(event.getCause().equals(EntityDamageEvent.DamageCause.PROJECTILE))) return;
 
         Arrow arrow = (Arrow) event.getDamager();
-        if (!(arrow.getShooter() instanceof Mob)) return;
-        Mob mob = (Mob) arrow.getShooter();
+        if (!(arrow.getShooter() instanceof Mob mob)) return;
         if (!(event.getEntity() instanceof Player)) return;
-        Player player = (Player) event.getEntity();
 
         DataManager data = new DataManager(mob);
         Enemy e = data.getEnemy();
@@ -36,11 +34,11 @@ public class EnemiesEvent implements Listener {
     @EventHandler
     public void damagedByPlayer(EntityDamageByEntityEvent event) {
         Entity damager = event.getDamager();
-        if (!(damager instanceof Player)) return;
-        Player player = (Player) damager;
+        if (!(damager instanceof Player player)) return;
 
         Entity entity = event.getEntity();
-        ItemStack itemStack = player.getItemInHand();
+        ItemStack itemStack = player.getItemInUse();
+        if (itemStack == null) return;
         DataManager itemData = new DataManager(itemStack);
 
         if (itemData.contains("fireLen", PersistentDataType.INTEGER)) {
@@ -54,7 +52,6 @@ public class EnemiesEvent implements Listener {
         if (event.isCancelled()) return;
         double damage = event.getFinalDamage();
         Entity entity = event.getEntity();
-        World world = entity.getWorld();
 
         DataManager entDataManager = new DataManager(entity);
         Enemy e = entDataManager.getEnemy();

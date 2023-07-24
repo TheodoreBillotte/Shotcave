@@ -1,6 +1,6 @@
-package fr.theobosse.roguelike.game.weapons;
+package fr.theobosse.roguelike.objects.weapons;
 
-import fr.theobosse.roguelike.game.Enemy;
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
@@ -24,10 +24,11 @@ public class SummonerGun extends Gun {
         super(section);
         this.mob = Enemy.getEnemy(section.getString("summon-mob", "GrosZombie"));
         this.subCategory = section.getString("sub-category");
+        if (subCategory == null) return;
 
         if (subCategory.equals("projectile")) {
 
-            this.projectile = EntityType.fromName(section.getString("projectile", "ARROW"));
+            this.projectile = EntityType.valueOf(section.getString("projectile", "ARROW"));
             this.projectileSpeed = section.getDouble("projectile-speed", 2);
 
         } else if(subCategory.equals("raycast")) {
@@ -51,13 +52,11 @@ public class SummonerGun extends Gun {
                     )
             );
 
-            Location spawnLocation = player.getEyeLocation();
+            Location spawnLocation;
 
             if (rayTraceResult != null && rayTraceResult.getHitBlockFace() != null) {
                 Vector faceNormal = rayTraceResult.getHitBlockFace().getDirection();
                 Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
-                Entity hitEntity = rayTraceResult.getHitEntity();
-
                 spawnLocation = hitLocation.add(faceNormal.multiply(.2));
             } else {
                 spawnLocation = eyeLocation.add(shootDirection.multiply(range));

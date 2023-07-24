@@ -1,6 +1,6 @@
-package fr.theobosse.roguelike.game;
+package fr.theobosse.roguelike.objects;
 
-import fr.theobosse.roguelike.gui.DisplayText;
+import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -9,10 +9,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
-import org.checkerframework.checker.units.qual.A;
 import org.joml.Vector3d;
 
-import java.util.ArrayList;
 import java.util.List;
 
 
@@ -47,9 +45,8 @@ public class Ammo {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, getItem(amount));
         item.setGlowing(true);
-        DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) -> {
-            armorStand.setCustomName(String.format("§6" + amount + "§l ⛄", amount));
-        });
+        DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
+                armorStand.setCustomName(String.format("§6" + amount + "§l ⛄", amount)));
         return item;
     }
 }

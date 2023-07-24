@@ -1,6 +1,6 @@
-package fr.theobosse.roguelike.game.weapons;
+package fr.theobosse.roguelike.objects.weapons;
 
-import fr.theobosse.roguelike.game.sound.SoundPlayer;
+import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -48,16 +48,14 @@ public class Gun extends Weapon {
         }
 
         String id = container.getString("id");
-        if (!(Weapon.getWeapon(id) instanceof Gun))
+        if (!(Weapon.getWeapon(id) instanceof Gun weapon))
             return false;
-        Gun weapon = (Gun) Weapon.getWeapon(id);
-        DataManager weaponDataManager = Weapon.getWeaponData(player);
 
-        World world = player.getWorld();
+        DataManager weaponDataManager = Weapon.getWeaponData(player);
         Location playerLocation = player.getLocation();
 
         // check for Cooldown and Ammo
-        if (player.getCooldown(itemStack.getType()) > 0 || weapon == null || weaponDataManager == null)
+        if (player.getCooldown(itemStack.getType()) > 0 || weaponDataManager == null)
             return false;
 
         int ammo = weaponDataManager.getInt("ammo");

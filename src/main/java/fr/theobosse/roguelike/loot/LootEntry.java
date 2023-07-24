@@ -1,13 +1,14 @@
-package fr.theobosse.roguelike.game.loot;
+package fr.theobosse.roguelike.loot;
 
-import fr.theobosse.roguelike.game.Ammo;
-import fr.theobosse.roguelike.game.weapons.Weapon;
+import fr.theobosse.roguelike.objects.Ammo;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
@@ -106,7 +107,6 @@ class LootEntryWeapon extends LootEntry {
     }
 
     public ItemStack getItemStack() {
-        int amount = getRandomAmount();
         Weapon weapon = Weapon.getWeapon(this.weaponType);
         if (weapon == null)
             return null;
@@ -137,17 +137,24 @@ class LootEntryAmmo extends LootEntry {
 }
 
 class LootEntryLootTable extends LootEntry {
-    private final String lootTableId;
     private final LootTableManager lootTable;
 
     public LootEntryLootTable(ConfigurationSection config) {
         super(config);
 
-        this.lootTableId = config.getString("loot-id");
+        String lootTableId = config.getString("loot-id");
+        YamlConfiguration lootConfig = Configs.getConfig("loots");
+        if (lootConfig == null || lootTableId == null) {
+            this.lootTable = null;
+            return;
+        }
 
-        assert Configs.getConfig("loots") != null;
-        assert Configs.getConfig("loots").getConfigurationSection(this.lootTableId) != null;
-        this.lootTable = new LootTableManager(Configs.getConfig("loots").getConfigurationSection(this.lootTableId));
+        ConfigurationSection lootTableConfig = lootConfig.getConfigurationSection(lootTableId);
+        if (lootTableConfig == null) {
+            this.lootTable = null;
+            return;
+        }
+        this.lootTable = new LootTableManager(lootTableConfig);
     }
 
 

@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.generation;
 
-import fr.theobosse.roguelike.game.Enemy;
+import fr.theobosse.roguelike.objects.Enemy;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;

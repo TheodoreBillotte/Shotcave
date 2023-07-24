@@ -72,9 +72,21 @@ public class LootCrate {
 
     @Nullable
     public static LootCrate getLootCrate(Block block) {
-        if (! (block.getState() instanceof TileState))
+        if (! (block.getState() instanceof TileState)) {
+            DebugUtil.warning("LootCrate.getLootCrate: block state is not instance of TileState. Returning null.");
             return null;
+        }
         return getLootCrate((TileState) block.getState());
+    }
+
+    public static boolean isLootCrate(Block block) {
+        if (! (block.getState() instanceof TileState tileState)) {
+            return false;
+        }
+        DataManager dataManager = new DataManager(tileState);
+        if (!dataManager.containsString("type"))
+            return false;
+        return dataManager.getString("type").equals("loot-crate");
     }
 
     public void create(Location loc) {
@@ -82,6 +94,9 @@ public class LootCrate {
 
         Block block = loc.getBlock();
         if (!(block.getState() instanceof TileState tileState)) {
+            DebugUtil.warning("LootCrate.create: loot crate block material is not of type TileState! Please " +
+                    "use a block in the 'loot-crates.yml' config file that is an instance of TileState, like a barrel, " +
+                    "chest, etc. Aborting creation of loot crate.");
             return;
         }
 
@@ -94,6 +109,7 @@ public class LootCrate {
     public static void onShot(Block block) {
         LootCrate lootCrate = getLootCrate(block);
         if (lootCrate == null) {
+            DebugUtil.warning("LootCrate.onShot: lootCrate.getLootCrate returned null. Aborting.");
             return;
         }
         lootCrate.open(block);
@@ -102,7 +118,7 @@ public class LootCrate {
     public void open(Block block) {
         LootTableManager lootTable = this.getLootTable();
         if (lootTable == null) {
-            DebugUtil.warning("LootCrateEvent.opened: loot table not found");
+            DebugUtil.warning("LootCrateEvent.opened: loot table not found (is null). Aborting.");
             return;
         }
 
@@ -131,14 +147,3 @@ public class LootCrate {
         return lootTableId;
     }
 }
-
-
-        /*ArmorStand as = (ArmorStand) loc.getWorld().spawnEntity(b.getLocation().clone().add(0.5, 1, 0.5), EntityType.ARMOR_STAND);
-        as.setVisible(false);
-        as.setCustomNameVisible(true);
-        as.setCustomName(name);
-        as.setGravity(false);
-        as.setMarker(true);
-        UUID uuid = as.getUniqueId();
-        data.set("as-uuid", PersistentDataType.STRING, uuid.toString());
-        */

@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -73,6 +74,7 @@ public class Weapon {
         for (Weapon wp : weapons)
             if (wp.id.equals(id))
                 return wp;
+        DebugUtil.warning("Weapon.getWeapon: cannot find weapon with id '" + id + "', returning null");
         return null;
     }
 

@@ -6,17 +6,11 @@ GrosZombie:
   xp: 10
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: zombie-loot
+  loot-id: loot-zombie
   equipment:
     main:
       type: WEAPON
       weapon-type: Knife
-    helmet:
-      type: ITEM
-      item-type: DIAMOND_HELMET
-    offhand:
-      type: ITEM
-      item-type: DIRT
 
 Skeleton:
   hp: 50
@@ -29,12 +23,9 @@ Skeleton:
   loot-id: loot-skeleton
 
   equipment:
-    helmet:
-      type: WEAPON
-      weapon-type: SpeedItem
     main:
       type: WEAPON
-      weapon-type: ShardDagger
+      weapon-type: Knife
 
 SuperSilver:
   hp: 50

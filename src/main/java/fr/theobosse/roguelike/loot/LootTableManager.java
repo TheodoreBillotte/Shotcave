@@ -5,7 +5,6 @@ import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -25,6 +24,7 @@ enum RandomType {
  * Manages a loot table, for mob drops, crate drops, etc.
  */
 public class LootTableManager {
+
     private final ArrayList<LootEntry> lootEntries;
     private RandomLaw randomLaw;
 
@@ -62,6 +62,9 @@ public class LootTableManager {
                 int quantity = configSection.getInt("quantity", 1);
                 law = new RandomLawWeighted(quantity);
             }
+            default -> {
+                DebugUtil.warning("LootTableManager.<init>: random type not found for '" + configSection.getName() + "', defaulting to null");
+            }
         }
         randomLaw = law;
     }
@@ -75,13 +78,7 @@ public class LootTableManager {
     }
 
     public void dropRandomItems(Location location) {
-        for (LootEntry lootEntry : lootEntries) {
-            double probability = lootEntry.getProbability();
-            double r = Math.random();
-            if (r <= probability) {
-                lootEntry.dropItem(location);
-            }
-        }
+        this.randomLaw.dropRandomItems(this.lootEntries, location);
     }
 
     public static LootEntry getLootEntry(ConfigurationSection lootConfig) {

@@ -7,7 +7,7 @@ Pistol:
   attack-speed: 0.1
   spread: 3
   item:
-    type: "WOODEN_HOE"
+    type: "STONE_HOE"
     name: "§ePistol"
     lore: ["§7Pew pew pew"]
   sound:
@@ -30,7 +30,7 @@ Shotgun:
   spread: 10
   number-bullets: 8
   item:
-    type: "STONE_HOE"
+    type: "IRON_HOE"
     name: "§eShotgun"
     lore: ["§7Bang!!!"]
   sound:
@@ -52,13 +52,13 @@ Sniper:
   range-randomness: 5.0
   spread: 0
   item:
-    type: "STONE_AXE"
+    type: "IRON_AXE"
     name: "§eSniper"
     lore: ["§7Peeewww"]
   sound:
     shoot:
-      name: ENTITY_FIREWORK_ROCKET_BLAST
-      pitch: 1.5
+      name: ENTITY_GENERIC_EXPLODE
+      pitch: 1.9
       random-offset: 0.1
     no-ammo:
       name: "BLOCK_IRON_DOOR_OPEN"

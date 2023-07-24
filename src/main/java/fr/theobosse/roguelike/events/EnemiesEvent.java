@@ -1,8 +1,8 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.game.Enemy;
-import fr.theobosse.roguelike.gui.DisplayText;
+import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
@@ -25,8 +25,7 @@ public class EnemiesEvent implements Listener {
         if (!(event.getCause().equals(EntityDamageEvent.DamageCause.PROJECTILE))) return;
 
         Arrow arrow = (Arrow) event.getDamager();
-        if (!(arrow.getShooter() instanceof Mob)) return;
-        Mob mob = (Mob) arrow.getShooter();
+        if (!(arrow.getShooter() instanceof Mob mob)) return;
         if (!(event.getEntity() instanceof Player)) return;
         Player player = (Player) event.getEntity();
 
@@ -40,11 +39,11 @@ public class EnemiesEvent implements Listener {
     @EventHandler
     public void damagedByPlayer(EntityDamageByEntityEvent event) {
         Entity damager = event.getDamager();
-        if (!(damager instanceof Player)) return;
-        Player player = (Player) damager;
+        if (!(damager instanceof Player player)) return;
 
         Entity entity = event.getEntity();
-        ItemStack itemStack = player.getItemInHand();
+        ItemStack itemStack = player.getItemInUse();
+        if (itemStack == null) return;
         DataManager itemData = new DataManager(itemStack);
 
         if (itemData.contains("fireLen", PersistentDataType.INTEGER)) {

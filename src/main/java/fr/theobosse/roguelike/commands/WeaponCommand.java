@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.game.weapons.Weapon;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class WeaponCommand implements CommandExecutor, @Nullable TabCompleter {
+public class WeaponCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
@@ -26,7 +26,6 @@ public class WeaponCommand implements CommandExecutor, @Nullable TabCompleter {
             return false;
         }
 
-        YamlConfiguration config = Configs.getConfig("weapons");
         if (args.length >= 2) {
             Weapon wp = Weapon.getWeapon(args[0]);
             Player p = Bukkit.getPlayer(args[1]);
@@ -61,6 +60,7 @@ public class WeaponCommand implements CommandExecutor, @Nullable TabCompleter {
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             YamlConfiguration config = Configs.getConfig("weapons");
+            if (config == null) return null;
             ArrayList<String> weapons = new ArrayList<>(config.getKeys(false));
             ArrayList<String> completions = new ArrayList<>();
 

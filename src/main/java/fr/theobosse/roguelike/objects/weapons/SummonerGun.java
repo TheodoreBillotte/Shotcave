@@ -1,7 +1,8 @@
-package fr.theobosse.roguelike.game.weapons;
+package fr.theobosse.roguelike.objects.weapons;
 
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.game.Enemy;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -19,20 +20,29 @@ public class SummonerGun extends Gun {
     private EntityType projectile;
     private double projectileSpeed;
 
+    private final String mobName;
+
 
     public SummonerGun(ConfigurationSection section) {
         super(section);
-        this.mob = Enemy.getEnemy(section.getString("summon-mob", "GrosZombie"));
+        this.mobName = section.getString("summon-mob", "GrosZombie");
+        this.mob = Enemy.getEnemy(mobName);
         this.subCategory = section.getString("sub-category");
+        if (subCategory == null) return;
 
         if (subCategory.equals("projectile")) {
 
-            this.projectile = EntityType.fromName(section.getString("projectile", "ARROW"));
+            this.projectile = EntityType.valueOf(section.getString("projectile", "ARROW"));
             this.projectileSpeed = section.getDouble("projectile-speed", 2);
 
         } else if(subCategory.equals("raycast")) {
             this.range = section.getDouble("range", 10);
         }
+
+        if (mob == null) {
+            DebugUtil.warning("SummonerGun.init: Invalid Mob name " + mobName);
+        }
+
     }
 
     @Override
@@ -51,13 +61,11 @@ public class SummonerGun extends Gun {
                     )
             );
 
-            Location spawnLocation = player.getEyeLocation();
+            Location spawnLocation;
 
             if (rayTraceResult != null && rayTraceResult.getHitBlockFace() != null) {
                 Vector faceNormal = rayTraceResult.getHitBlockFace().getDirection();
                 Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
-                Entity hitEntity = rayTraceResult.getHitEntity();
-
                 spawnLocation = hitLocation.add(faceNormal.multiply(.2));
             } else {
                 spawnLocation = eyeLocation.add(shootDirection.multiply(range));
@@ -66,8 +74,11 @@ public class SummonerGun extends Gun {
             mob.spawn(spawnLocation);
         } else if (subCategory.equals("projectile")){
 
-            Projectile p = (Projectile) world.spawnEntity(eyeLocation, projectile);
-            p.setVelocity(shootDirection.multiply(projectileSpeed));
+            Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, projectile);
+            projectileEntity.setVelocity(shootDirection.multiply(projectileSpeed));
+
+            DataManager dataManager = new DataManager(projectileEntity);
+            dataManager.set("summon-mob", PersistentDataType.STRING, mobName);
 
 
         }

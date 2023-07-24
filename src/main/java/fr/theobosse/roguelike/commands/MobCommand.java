@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.game.Enemy;
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class MobCommand implements CommandExecutor, @Nullable TabCompleter {
+public class MobCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
@@ -37,7 +37,12 @@ public class MobCommand implements CommandExecutor, @Nullable TabCompleter {
 
         if (1 <= args.length && args.length <= 2) {
             String id = args[0];
-            ConfigurationSection section = Configs.getConfig("mobs").getConfigurationSection(id);
+            YamlConfiguration config = Configs.getConfig("mobs");
+            if (config == null) {
+                player.sendMessage("§cMobs config file not found.");
+                return false;
+            }
+            ConfigurationSection section = config.getConfigurationSection(id);
             if (section == null) {
                 player.sendMessage("§cMob '" + id + " doesn't exist.");
                 return false;
@@ -58,6 +63,7 @@ public class MobCommand implements CommandExecutor, @Nullable TabCompleter {
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             YamlConfiguration config = Configs.getConfig("mobs");
+            if (config == null) return null;
             ArrayList<String> mobs = new ArrayList<>(config.getKeys(false));
             ArrayList<String> completions = new ArrayList<>();
 

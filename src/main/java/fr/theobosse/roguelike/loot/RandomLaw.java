@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.game.loot;
+package fr.theobosse.roguelike.loot;
 
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;

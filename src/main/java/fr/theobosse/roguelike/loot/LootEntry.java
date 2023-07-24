@@ -1,7 +1,7 @@
-package fr.theobosse.roguelike.game.loot;
+package fr.theobosse.roguelike.loot;
 
-import fr.theobosse.roguelike.game.Ammo;
-import fr.theobosse.roguelike.game.weapons.Weapon;
+import fr.theobosse.roguelike.objects.Ammo;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -10,7 +10,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -45,7 +44,7 @@ class LootEntry {
 
     public void dropItem(Location location) {
         assert location.getWorld() != null;
-        Item item = location.getWorld().dropItem(location, this.getItemStack());
+        location.getWorld().dropItem(location, this.getItemStack());
         //item.setGlowing(true);
     }
 
@@ -109,7 +108,6 @@ class LootEntryWeapon extends LootEntry {
     }
 
     public ItemStack getItemStack() {
-        int amount = getRandomAmount();
         Weapon weapon = Weapon.getWeapon(this.weaponType);
         if (weapon == null) {
             DebugUtil.warning("LootEntryWeapon.getItemStack: weapon of type '" + this.weaponType + "' is null. Returning null.");

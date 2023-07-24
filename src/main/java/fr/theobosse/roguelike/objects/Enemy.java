@@ -1,6 +1,7 @@
+package fr.theobosse.roguelike.objects;
 
-package fr.theobosse.roguelike.game;
-
+import fr.theobosse.roguelike.loot.LootTableManager;
+import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.game.loot.LootTableManager;
 import fr.theobosse.roguelike.gui.DisplayText;

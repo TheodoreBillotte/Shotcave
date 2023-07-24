@@ -1,14 +1,14 @@
-package fr.theobosse.roguelike.game.loot;
+package fr.theobosse.roguelike.loot;
 
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  * The type of randomness used for the loot table.
@@ -24,12 +24,12 @@ enum RandomType {
  * Manages a loot table, for mob drops, crate drops, etc.
  */
 public class LootTableManager {
+
     private final ArrayList<LootEntry> lootEntries;
-    private int sumWeights;
     private RandomLaw randomLaw;
 
     public LootTableManager(String lootId) {
-        this(LootTableManager.getLootTableConfigById(lootId));
+        this(Objects.requireNonNull(LootTableManager.getLootTableConfigById(lootId)));
     }
 
     public LootTableManager(ConfigurationSection configSection) {
@@ -40,6 +40,10 @@ public class LootTableManager {
         lootEntries = new ArrayList<>();
         for (String entryName : entriesConfig.getKeys(false)) {
             ConfigurationSection lootConfig = entriesConfig.getConfigurationSection(entryName);
+            if (lootConfig == null) {
+                DebugUtil.warning("LootTableManager: loot entry '" + entryName + "' is null");
+                continue;
+            }
             lootEntries.add(getLootEntry(lootConfig));
         }
 

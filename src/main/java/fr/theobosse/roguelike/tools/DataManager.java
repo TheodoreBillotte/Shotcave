@@ -1,9 +1,9 @@
 package fr.theobosse.roguelike.tools;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.game.Enemy;
-import fr.theobosse.roguelike.game.LootCrate;
-import fr.theobosse.roguelike.game.weapons.Weapon;
+import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.Entity;
@@ -54,7 +54,7 @@ public class DataManager {
         return null;
     }
 
-    public <T, Z> void add(String data, double value) {
+    public void add(String data, double value) {
         if (contains(data, PersistentDataType.INTEGER))
             set(data, PersistentDataType.INTEGER, get(data, PersistentDataType.INTEGER) + (int) value);
         else if (contains(data, PersistentDataType.FLOAT))
@@ -63,7 +63,7 @@ public class DataManager {
             set(data, PersistentDataType.DOUBLE, get(data, PersistentDataType.DOUBLE) + value);
     }
 
-    public <T, Z> void sub(String data, double value) {
+    public void sub(String data, double value) {
         add(data, -value);
     }
 

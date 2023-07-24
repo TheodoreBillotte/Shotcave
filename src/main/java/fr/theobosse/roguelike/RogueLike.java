@@ -1,19 +1,16 @@
 package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
-import fr.theobosse.roguelike.events.AmmoEvent;
-import fr.theobosse.roguelike.events.EnemiesEvent;
-import fr.theobosse.roguelike.events.LootCrateEvent;
-import fr.theobosse.roguelike.events.WeaponEvent;
-import fr.theobosse.roguelike.game.Enemy;
+import fr.theobosse.roguelike.events.*;
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.generation.Level;
-import fr.theobosse.roguelike.game.LootCrate;
-import fr.theobosse.roguelike.game.weapons.Weapon;
+import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.generation.roomblocks.LootcrateBlock;
 import fr.theobosse.roguelike.generation.roomblocks.MinecraftBlock;
 import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.generation.roomblocks.SpawnerBlock;
-import fr.theobosse.roguelike.gui.PlayerDataGUI;
+import fr.theobosse.roguelike.ui.PlayerDataGUI;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -69,6 +66,7 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new EnemiesEvent(), this);
         pm.registerEvents(new AmmoEvent(), this);
         pm.registerEvents(new WeaponEvent(), this);
+        pm.registerEvents(new ProjectileLandingEvent(), this);
 
         new PlayerDataGUI().runTaskTimer(this, 0L, 2L);
     }

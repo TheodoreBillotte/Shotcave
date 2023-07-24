@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.runnables;
 
-import fr.theobosse.roguelike.game.Enemy;
-import fr.theobosse.roguelike.gui.DisplayText;
+import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;

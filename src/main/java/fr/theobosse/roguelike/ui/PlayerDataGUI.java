@@ -20,19 +20,20 @@ public class PlayerDataGUI extends BukkitRunnable {
         for (Player player : playerList) {
             ItemStack itemStack = player.getInventory().getItemInMainHand();
             DataManager dataManager = Weapon.getWeaponData(itemStack);
-            if (dataManager == null)
-                continue;
-
             Weapon weapon = Weapon.getWeapon(itemStack);
-            if (weapon == null)
+
+            // Remove all hotbar text if non-applicable item held in hand
+            if (dataManager == null || !(weapon instanceof Gun gun)) {
+                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(""));
                 continue;
-            if (!(weapon instanceof Gun gun))
-                continue;
+            }
 
             int ammo = dataManager.get("ammo", PersistentDataType.INTEGER);
             int maxAmmo = gun.getMaxAmmo();
             double ratio = ((double) ammo) / ((double) maxAmmo);
             String prefix = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
+
+            // Print hotbar text
             player.spigot().sendMessage(
                     ChatMessageType.ACTION_BAR,
                     TextComponent.fromLegacyText(

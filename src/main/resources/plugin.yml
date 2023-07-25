@@ -18,6 +18,11 @@ commands:
   ammo:
     aliases: [am]
     description: Give ammo to a player
+    usage: /ammo <quantity> [player|@drop]
+  health:
+    aliases: [hp]
+    description: Give health collectibles to a player
+    usage: /health <quantity> [player|@drop]
   generate:
     aliases: [gen]
     description: Generate a dungeon

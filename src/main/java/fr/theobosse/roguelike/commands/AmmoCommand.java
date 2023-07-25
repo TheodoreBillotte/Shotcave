@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.collectibles.Ammo;
+import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -14,12 +15,12 @@ public class AmmoCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (!(commandSender instanceof Player)) {
-            commandSender.sendMessage("§cVous ne pouvez pas donner d'item à la console !");
+            commandSender.sendMessage("§cCommand must run by a player!");
             return false;
         }
 
         if (args.length > 2) {
-            commandSender.sendMessage("Invalid number of arguments");
+            commandSender.sendMessage("Invalid number of arguments. Type /help ammo for usage.");
             return false;
         }
 
@@ -28,14 +29,14 @@ public class AmmoCommand implements CommandExecutor {
         try {
             Integer.parseInt(args[0]);
         } catch(NumberFormatException e){
-            commandSender.sendMessage(String.format("§cNombre invalide: '%s'", args[0]));
+            commandSender.sendMessage(String.format("§cInvalid number: '%s'", args[0]));
             return false;
         }
         int amount = Integer.parseInt(args[0]);
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                Ammo.dropItem(((Player) commandSender).getLocation(), amount);
+                Collectible.dropAmmoItem(((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);
@@ -47,7 +48,7 @@ public class AmmoCommand implements CommandExecutor {
             return false;
         }
 
-        ItemStack item = Ammo.getItem(amount);
+        ItemStack item = Collectible.getAmmoItem(amount);
         target.getInventory().setItem(8, item);
 
         return true;

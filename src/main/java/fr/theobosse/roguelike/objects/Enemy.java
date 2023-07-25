@@ -101,7 +101,8 @@ public class Enemy {
             return null;
 
         Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entityType);
-        mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
+        mob.setCustomName((isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
+//        mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
         mob.setCustomNameVisible(true);
 
         DataManager dataManager = new DataManager(mob);

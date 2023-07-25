@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.loot;
 
 import fr.theobosse.roguelike.objects.collectibles.Ammo;
+import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -127,11 +128,11 @@ class LootEntryAmmo extends LootEntry {
 
     public ItemStack getItemStack() {
         int amount = this.getRandomAmount();
-        return Ammo.getItem(amount);
+        return Collectible.getAmmoItem(amount);
     }
 
     public void dropItem(Location location) {
-        Ammo.dropItem(location, this.getRandomAmount());
+        Collectible.dropAmmoItem(location, this.getRandomAmount());
     }
 
     public int getValuePerItem() {

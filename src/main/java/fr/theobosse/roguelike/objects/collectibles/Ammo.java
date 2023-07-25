@@ -47,33 +47,11 @@ public class Ammo extends Collectible {
             return;
         DataManager ammoDataManager = new DataManager(itemStack);
 
-        int stackSize = itemStack.getAmount();
-        int ammoPerItem =  ammoDataManager.getInt("amount");
-        int collectAmmoAmount = ammoPerItem * stackSize;
-
-        int playerAmmo = weaponDataManager.getInt("ammo");
-        int playerMaxAmmo = gun.getMaxAmmo();
-        int missingAmmo = playerMaxAmmo - playerAmmo;
-        int collectedAmount;
-
-        // Add just the right amount of ammo
-        if (missingAmmo <= 0) return;
-        if (missingAmmo >= collectAmmoAmount) {
-            collectedAmount = collectAmmoAmount;
-            weaponDataManager.add("ammo", collectAmmoAmount);
-            event.getItem().remove();
-        } else {
-            collectedAmount = missingAmmo;
-            int numItemsToCollect = missingAmmo / ammoPerItem;
-            weaponDataManager.setInt("ammo", playerMaxAmmo);
-            if (itemStack.getAmount() - numItemsToCollect - 1 == 0) {
-                event.getItem().remove();
-            } else {
-                itemStack.setAmount(itemStack.getAmount() - numItemsToCollect - 1);
-            }
-            Location itemLocation = event.getItem().getLocation();
-            Collectible.spawnAmmoItem(itemLocation, ammoPerItem - (missingAmmo - numItemsToCollect * ammoPerItem));
-        }
+        // Collect item
+        int collectedAmount = this.doPickup(event.getItem(), weaponDataManager.getInt("ammo"), gun.getMaxAmmo());
+        if (collectedAmount == 0)
+            return;
+        weaponDataManager.add("ammo", collectedAmount);
 
         // Particles & Sound
         Location itemLocation = event.getItem().getLocation();

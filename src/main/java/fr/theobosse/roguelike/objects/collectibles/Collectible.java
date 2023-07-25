@@ -9,7 +9,6 @@ import org.bukkit.entity.Item;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 import org.joml.Vector3d;
 
@@ -108,6 +107,53 @@ public abstract class Collectible {
         DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
                 armorStand.setCustomName(String.format("§6" + amount + "§l ⛄", amount)));
         return item;
+    }
+
+
+    /**
+     * Manages the pickup of a collectible itemStack. Correctly subtracts the amount that should be taken from the
+     * ItemStack, deletes the item or spawns a new one if needed, and returns the amount that should be given to the
+     * collector. (Correctly manages cases where the ItemStack size and amount per item are more than 1)
+     * @param item The item of Collectibles that is being picked up
+     * @param collectorAmount The amount of the Collectible's resource (ammo, health...) that the collector (player, ...) has
+     * @param collectorMaxAmount The maximum amount the collector can have
+     * @return The amount that should be given the collector
+     */
+    public int doPickup(Item item, int collectorAmount, int collectorMaxAmount) {
+        ItemStack itemStack = item.getItemStack();
+        DataManager itemDataManager = new DataManager(itemStack);
+
+        int stackSize = itemStack.getAmount();
+        if (stackSize == 0) {
+            DebugUtil.warning("Collectible.doPickup: attempt to collect item with stack size 0");
+            return 0;
+        }
+        int amountPerItem =  itemDataManager.getInt("amount");
+        int totalItemAmount = amountPerItem * stackSize;
+
+        int collectorMissingAmount = collectorMaxAmount - collectorAmount;
+
+        // Add just the right amount of ammo
+        if (collectorMissingAmount <= 0)
+            return 0;
+        if (collectorMissingAmount >= totalItemAmount) {
+            // If the item has less to offer than what the collector is missing, let them collect everything
+            item.remove();
+            return totalItemAmount;
+        } else {
+            // If the item has more to offer than what the collector is missing, only give them what is needed
+
+            int amountAfterCollect = totalItemAmount - collectorMissingAmount;
+            // Manage cases where there are more than 1 item in the itemStack
+            /*if (stackSize == 1) {
+                itemDataManager.setInt("amount", amountAfterCollect);
+            } else {
+            }*/
+                item.remove();
+                this.spawnItem(item.getLocation(), amountAfterCollect);
+
+            return collectorMissingAmount;
+        }
     }
 
     public static ItemStack getAmmoItem(int amount) {

@@ -3,15 +3,21 @@ package fr.theobosse.roguelike.objects.collectibles;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
+import org.w3c.dom.Attr;
+
+import java.util.Objects;
 
 public class Health extends Collectible{
 
@@ -32,9 +38,13 @@ public class Health extends Collectible{
         DataManager itemDataManager = new DataManager(itemStack);
 
         int amount = itemDataManager.getInt("amount");
-        player.setHealth(Math.min(20.0, player.getHealth() + amount));
-        //TODO: drop plus de health si le collectible a plus du max health, et faire une fonction générale pour gérer ce genre de cas
-        event.getItem().remove();
+
+        AttributeInstance attribute = Objects.requireNonNull(player.getAttribute(Attribute.GENERIC_MAX_HEALTH));
+        double maxHealth = attribute.getDefaultValue();
+        int collectedHealth = this.doPickup(event.getItem(), (int) Math.round(player.getHealth()), (int) maxHealth);
+        if (collectedHealth == 0)
+            return;
+        player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
 
         // Particles & Sound
         Location itemLocation = event.getItem().getLocation();

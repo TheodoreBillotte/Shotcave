@@ -20,7 +20,7 @@ import org.bukkit.util.Vector;
 public class Ammo extends Collectible {
 
     public Ammo() {
-        super("ammo", Material.IRON_NUGGET);
+        super("ammo", Material.IRON_NUGGET, "§6%d§l ⛄");
     }
 
     @Override

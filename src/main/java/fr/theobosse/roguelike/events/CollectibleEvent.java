@@ -1,24 +1,14 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.objects.collectibles.Ammo;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
-import fr.theobosse.roguelike.objects.weapons.Gun;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.util.Vector;
 
-public class AmmoEvent implements Listener {
+public class CollectibleEvent implements Listener {
     @EventHandler
     public void onPlayerPickup(EntityPickupItemEvent event) {
         if (!(event.getEntity() instanceof Player))

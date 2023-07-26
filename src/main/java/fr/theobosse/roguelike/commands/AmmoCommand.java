@@ -2,6 +2,9 @@ package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.collectibles.Ammo;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
+import fr.theobosse.roguelike.objects.weapons.Gun;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -14,13 +17,25 @@ public class AmmoCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
-        if (!(commandSender instanceof Player)) {
+        if (!(commandSender instanceof Player player)) {
             commandSender.sendMessage("§cCommand must run by a player!");
             return false;
         }
 
+        if (args.length == 0) {
+            Weapon weapon = Weapon.getWeapon(player);
+            DataManager weaponData = Weapon.getWeaponData(player);
+            if (weaponData == null || !(weapon instanceof Gun gun)) {
+                commandSender.sendMessage("§cNo weapon or invalid weapon held in hand. Please hold a valid weapon.");
+                return false;
+            }
+            commandSender.sendMessage("§aWeapon charged to max.");
+            weaponData.setInt("ammo", gun.getMaxAmmo());
+            return true;
+        }
+
         if (args.length > 2) {
-            commandSender.sendMessage("Invalid number of arguments. Type /help ammo for usage.");
+            commandSender.sendMessage("§cInvalid number of arguments. Type /help ammo for usage.");
             return false;
         }
 

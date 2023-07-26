@@ -118,6 +118,8 @@ class LootEntryWeapon extends LootEntry {
     }
 }
 
+
+
 class LootEntryAmmo extends LootEntry {
     private final int valuePerItem;
 
@@ -133,6 +135,30 @@ class LootEntryAmmo extends LootEntry {
 
     public void dropItem(Location location) {
         Collectible.dropAmmoItem(location, this.getRandomAmount());
+    }
+
+    public int getValuePerItem() {
+        return valuePerItem;
+    }
+}
+
+
+class LootEntryHealth extends LootEntry {
+    private final int valuePerItem;
+
+    public LootEntryHealth(ConfigurationSection config) {
+        super(config);
+        this.valuePerItem = config.getInt("value-per-item", 1);
+    }
+
+    public ItemStack getItemStack() {
+        int amount = this.getRandomAmount();
+        return Collectible.getHealthItem(amount);
+    }
+
+    public void dropItem(Location location) {
+
+        Collectible.dropHealthItem(location, this.getRandomAmount());
     }
 
     public int getValuePerItem() {

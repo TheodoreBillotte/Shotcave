@@ -22,7 +22,7 @@ import java.util.Objects;
 public class Health extends Collectible{
 
     public Health() {
-        super("health", Material.APPLE);
+        super("health", Material.APPLE, "§c%d ❤");
     }
 
     @Override
@@ -37,7 +37,7 @@ public class Health extends Collectible{
 
         DataManager itemDataManager = new DataManager(itemStack);
 
-        int amount = itemDataManager.getInt("amount");
+        int amount = itemDataManager.getInt("amount") * 2;
 
         AttributeInstance attribute = Objects.requireNonNull(player.getAttribute(Attribute.GENERIC_MAX_HEALTH));
         double maxHealth = attribute.getDefaultValue();
@@ -55,6 +55,6 @@ public class Health extends Collectible{
         Vector playerDirection = player.getLocation().getDirection();
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§6+" + amount + "§l ⛄", 0.0, 30);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§c+" + amount + " ❤", 0.0, 30);
     }
 }

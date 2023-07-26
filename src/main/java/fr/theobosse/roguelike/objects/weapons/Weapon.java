@@ -132,7 +132,7 @@ public class Weapon {
 
         if (damage != 0) {
             lore.add("§c☠ Damage : §a" + damage);
-            itemBuilder.setDamage(damage);
+            //itemBuilder.setDamage(damage); // Uniquement pour armes melee
         } if (speed != 0) {
             lore.add("§b☄ Speed : §a" + speed);
             itemBuilder.setSpeed(speed * 0.2);

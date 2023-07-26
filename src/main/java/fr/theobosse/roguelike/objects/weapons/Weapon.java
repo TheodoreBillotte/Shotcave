@@ -121,7 +121,7 @@ public class Weapon {
         }
     }
 
-    public ItemStack buildGeneric() {
+    public ItemStack build() {
         ConfigurationSection itemSection = section.getConfigurationSection("item");
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
         setName(itemBuilder.getName());
@@ -151,10 +151,6 @@ public class Weapon {
         dataManager.setString("id", id);
 
         return itemStack;
-    }
-
-    public ItemStack build() {
-        return this.buildGeneric();
     }
 
     public static boolean isWeapon(ItemStack itemStack) {
@@ -215,32 +211,7 @@ public class Weapon {
     }
 
     /// Setters
-
-    public void setSpeed(double speed) {
-        this.speed = speed;
-    }
-
-    public void setDamage(int damage) {
-        this.damage = damage;
-    }
-
-    public void setAttackSpeed(double attackSpeed) {
-        this.attackSpeed = attackSpeed;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public void setLore(ArrayList<String> lore) {
-        this.lore = lore;
-    }
-
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getCategory() {
-        return category;
     }
 }

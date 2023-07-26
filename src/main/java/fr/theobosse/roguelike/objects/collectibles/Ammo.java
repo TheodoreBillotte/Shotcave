@@ -52,6 +52,8 @@ public class Ammo extends Collectible {
         if (collectedAmount == 0)
             return;
         weaponDataManager.add("ammo", collectedAmount);
+        weaponDataManager.setDouble("last-collected-ammo-time", System.currentTimeMillis());
+        weaponDataManager.setInt("last-collected-ammo-amount", collectedAmount);
 
         // Particles & Sound
         Location itemLocation = event.getItem().getLocation();

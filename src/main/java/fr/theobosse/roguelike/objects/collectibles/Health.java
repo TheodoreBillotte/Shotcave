@@ -37,7 +37,7 @@ public class Health extends Collectible{
 
         DataManager itemDataManager = new DataManager(itemStack);
 
-        int amount = itemDataManager.getInt("amount") * 2;
+        int amount = itemDataManager.getInt("amount");
 
         AttributeInstance attribute = Objects.requireNonNull(player.getAttribute(Attribute.GENERIC_MAX_HEALTH));
         double maxHealth = attribute.getDefaultValue();
@@ -55,6 +55,11 @@ public class Health extends Collectible{
         Vector playerDirection = player.getLocation().getDirection();
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§c+" + amount + " ❤", 0.0, 30);
+
+        double amountHearts = ((double) collectedHealth) / 2;
+        String amountDisplayed = amountHearts == ((int) amountHearts) ?
+                String.valueOf((int) amountHearts) :
+                String.valueOf(amountHearts);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§c+" + amountDisplayed + " ❤", 0.0, 30);
     }
 }

@@ -58,7 +58,7 @@ Every entry needs a `probability` properties that otherwise defaults to 0.0. The
 ```yaml
 loot-table-name:
   random-type: "WEIGHTED"
-	quantity: QUANTITY
+  quantity: QUANTITY
   entries:
     entry-id:
       type: LOOT_TYPE

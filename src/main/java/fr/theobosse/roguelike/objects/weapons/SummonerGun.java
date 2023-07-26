@@ -3,21 +3,25 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.EulerAngle;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
+import org.joml.Vector3d;
 
 public class SummonerGun extends Gun {
     private final Enemy mob;
     private double range;
     private final String subCategory;
-    private EntityType projectile;
+    private ItemStack projectileSprite;
     private double projectileSpeed;
 
     private final String mobName;
@@ -32,7 +36,7 @@ public class SummonerGun extends Gun {
 
         if (subCategory.equals("projectile")) {
 
-            this.projectile = EntityType.valueOf(section.getString("projectile", "ARROW"));
+            this.projectileSprite = new ItemStack(Material.valueOf(section.getString("projectile", "SNOWBALL")));
             this.projectileSpeed = section.getDouble("projectile-speed", 2);
 
         } else if(subCategory.equals("raycast")) {
@@ -74,11 +78,19 @@ public class SummonerGun extends Gun {
             mob.spawn(spawnLocation);
         } else if (subCategory.equals("projectile")){
 
-            Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, projectile);
+            Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, EntityType.SNOWBALL);
             projectileEntity.setVelocity(shootDirection.multiply(projectileSpeed));
+            projectileEntity.setVisibleByDefault(false);
 
             DataManager dataManager = new DataManager(projectileEntity);
             dataManager.set("summon-mob", PersistentDataType.STRING, mobName);
+
+            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2.2, 0), "", (armorStand) ->
+            {
+                armorStand.getEquipment().setHelmet(projectileSprite);
+                armorStand.getLocation().setYaw(player.getLocation().getYaw());
+
+            });
 
 
         }

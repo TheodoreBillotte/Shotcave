@@ -93,10 +93,12 @@ public class Gun extends Weapon {
 
 
     public ItemStack build() {
-        ItemStack itemStack = this.buildGeneric();
+        ItemStack itemStack = super.build();
 
         DataManager dataManager = new DataManager(itemStack);
         dataManager.setInt("ammo", this.getMaxAmmo());
+        dataManager.setDouble("last-collected-ammo-time", 0.0);
+        dataManager.setInt("last-collected-ammo-amount", 0);
 
         return itemStack;
     }

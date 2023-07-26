@@ -3,9 +3,11 @@ package fr.theobosse.roguelike.ui;
 import fr.theobosse.roguelike.RogueLike;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.joml.Vector3d;
 
@@ -35,7 +37,7 @@ public class DisplayText {
         );
         armorStand.setVisible(false);
         armorStand.setCustomName(text);
-        armorStand.setCustomNameVisible(true);
+        if (!text.equals("")) armorStand.setCustomNameVisible(true);
         armorStand.setGravity(false);
         armorStand.setMarker(true);
 

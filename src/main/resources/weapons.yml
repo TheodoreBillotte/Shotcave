@@ -127,6 +127,7 @@ SnowCannon:
 Gasparator2000:
   category: summoner
   sub-category: projectile
+  projectile: BREAD
   max-ammo: 100
   damage: 5
   cooldown: 6

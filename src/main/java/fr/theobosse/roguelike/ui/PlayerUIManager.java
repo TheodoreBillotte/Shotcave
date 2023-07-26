@@ -12,33 +12,50 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.Collection;
+import java.util.HashMap;
 
-public class PlayerDataGUI extends BukkitRunnable {
+public class PlayerUIManager extends BukkitRunnable {
+    // TODO: finir PlayerUI pour avoir un système robuste d'UI (hashmap player -> UI ?)
+    private double ammoNotificationTime = 1500.0;
+
+    public PlayerUIManager() {
+        super();
+    }
+
     @Override
     public void run() {
         Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
         for (Player player : playerList) {
             ItemStack itemStack = player.getInventory().getItemInMainHand();
-            DataManager dataManager = Weapon.getWeaponData(itemStack);
+            DataManager weaponData = Weapon.getWeaponData(itemStack);
             Weapon weapon = Weapon.getWeapon(itemStack);
 
             // Remove all hotbar text if non-applicable item held in hand
-            if (dataManager == null || !(weapon instanceof Gun gun)) {
+            if (weaponData == null || !(weapon instanceof Gun gun)) {
                 player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(""));
                 continue;
             }
 
-            int ammo = dataManager.get("ammo", PersistentDataType.INTEGER);
+            StringBuilder message = new StringBuilder();
+
+            int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
             int maxAmmo = gun.getMaxAmmo();
             double ratio = ((double) ammo) / ((double) maxAmmo);
-            String prefix = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
+            String color = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
+            message.append("§6§l⛄ §r" + color + ammo + " ");
+
+            // Little "(+42)" text when ammo collected
+            //if (weaponData.containsDouble("last-collected-ammo-time") && weaponData.contains("last-collected-ammo-amount"))
+            if (((double) System.currentTimeMillis()) - weaponData.getDouble("last-collected-ammo-time") <= this.ammoNotificationTime) {
+                message.append(" §6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
+            }
+
+             message.append(getBar(ammo, maxAmmo, maxAmmo / 5, color));
 
             // Print hotbar text
             player.spigot().sendMessage(
                     ChatMessageType.ACTION_BAR,
-                    TextComponent.fromLegacyText(
-                            "§6§l⛄ §r" + prefix + ammo + " " + getBar(ammo, maxAmmo, maxAmmo / 5, prefix)
-                    )
+                    TextComponent.fromLegacyText(message.toString())
             );
         }
     }

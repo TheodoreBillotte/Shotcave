@@ -28,7 +28,7 @@ loot-table-name:
   entries:
     entry_id:
       type: ITEM_TYPE
-			probability/weight: VALUE
+      probability/weight: VALUE
       properties...
     ...
 ```

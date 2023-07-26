@@ -34,3 +34,6 @@ commands:
   spawner:
     description: set dungeon spawner where you are looking at
     usage: /spawner <enemy>
+  game:
+    description: Manage game
+    usage: /game <create|join|leave|start>

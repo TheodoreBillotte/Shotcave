@@ -2,17 +2,19 @@ package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
-import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
-import fr.theobosse.roguelike.objects.LootCrate;
-import fr.theobosse.roguelike.objects.collectibles.Collectible;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.generation.roomblocks.LootcrateBlock;
 import fr.theobosse.roguelike.generation.roomblocks.MinecraftBlock;
 import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.generation.roomblocks.SpawnerBlock;
 import fr.theobosse.roguelike.ui.PlayerUIManager;
+import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.collectibles.Collectible;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.ui.PlayerDataGUI;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -37,6 +39,7 @@ public final class RogueLike extends JavaPlugin {
         Configs.register("loots");
         Configs.register("levels");
         Configs.register("loot-crates");
+        Configs.register("games");
         Configs.load();
 
         // LOAD CLASSES
@@ -45,6 +48,7 @@ public final class RogueLike extends JavaPlugin {
         Collectible.load();
         Weapon.load();
         Level.load();
+        GameStructure.load();
 
         // COMMANDS
         Objects.requireNonNull(getCommand("lootcrate")).setExecutor(new LootCrateCommand());
@@ -56,6 +60,7 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("room")).setExecutor(new RoomCommand());
         Objects.requireNonNull(getCommand("purge")).setExecutor(new PurgeCommand());
         Objects.requireNonNull(getCommand("spawner")).setExecutor(new SpawnerCommand());
+        Objects.requireNonNull(getCommand("game")).setExecutor(new GameCommand());
 
         // Autocompletion
         Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());

@@ -57,6 +57,8 @@ public class Enemy {
             this.lootTableManager = new LootTableManager(lootConfig);
 
         } else {
+            DebugUtil.warning("Enemy.<inti>: enemy '" + this.id + "' doesn't have loot-id property, defaulting " +
+                    "to empty loot table. Please provide a loot table in mobs.yml");
             this.lootTableManager = new LootTableManager();
         }
     }

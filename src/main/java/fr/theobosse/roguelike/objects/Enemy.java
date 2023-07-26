@@ -132,7 +132,8 @@ public class Enemy {
                     as.remove();
                     Enemy.die(mob);
                 }
-                if (mob.getTarget() == null || mob.getTarget().isDead()) {
+                //TODO : Stop être nul(l).e.s
+                if (mob.getTarget() == null || mob.getTarget().isDead() || mob.getTarget() instanceof Player) {
                     for (Entity entity : mob.getNearbyEntities(10, 10, 10)) {
                         if (entity instanceof LivingEntity && entity != mob && isEnemy(entity)) {
                             mob.setTarget((LivingEntity) entity);

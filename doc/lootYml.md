@@ -45,13 +45,13 @@ loot-table-name:
   random-type: "DROP"
   entries:
     entry-id:
-			type: LOOT_TYPE
-			probability: VALUE
-			properties...
-		...
+      type: LOOT_TYPE
+      probability: VALUE
+      properties...
+    ...
 ```
 The `DROP` random type is based on drop probabilities. Each entry has a chance to be selected individually. This means that multiple entries, or none, might be selected.
-Every entry needs a `probability` entry that otherwise defaults to 0.0. Entries are doubles from 0.0 to 100.0.
+Every entry needs a `probability` properties that otherwise defaults to 0.0. They are doubles from 0.0 to 100.0.
 
 ### Weighted Type
 
@@ -61,13 +61,13 @@ loot-table-name:
 	quantity: QUANTITY
   entries:
     entry-id:
-			type: LOOT_TYPE
-			weight: VALUE
-			properties...
+      type: LOOT_TYPE
+      weight: VALUE
+      properties...
 ```
 
-The `WEIGHTED` random type selects items from the loot table based on specified weights. Higher weights mean higher chances of selection for the entry.
-Every entry needs a `weight` property that otherwise defaults to 0. They are positive integer numbers.
+The `WEIGHTED` random type selects items from the loot table based on specified weights. Higher weights mean higher chances of selection for the entry. 
+Every entry needs a `weight` property that otherwise defaults to 0. They are positive integer numbers. The probability of an entry being picked is `weight / sumOfAllWeights`.
 
 - `quantity`: determines the total number of items to be chosen from the loot table. Defaults to 1.
 
@@ -78,7 +78,7 @@ Each entry within a loot table has the following structure:
 ```yaml
 entry_id:
   type: LOOT_TYPE
-	probability/weight: VALUE
+  probability/weight: VALUE
   properties...
 ```
 

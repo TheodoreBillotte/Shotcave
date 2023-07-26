@@ -14,8 +14,9 @@ dungeon:
   - MOSSY_COBBLESTONE
   - MOSS_BLOCK
   mobs:
-    GrosZombie: 70
+    GrosZombie: 40
     Skeleton: 30
+    Spider: 50
   rooms:
     ENTRY:
       start:

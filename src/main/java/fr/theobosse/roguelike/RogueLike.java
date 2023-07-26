@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.events.*;
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.generation.roomblocks.LootcrateBlock;
 import fr.theobosse.roguelike.generation.roomblocks.MinecraftBlock;
@@ -42,6 +43,7 @@ public final class RogueLike extends JavaPlugin {
         // LOAD CLASSES
         LootCrate.load();
         Enemy.load();
+        Collectible.load();
         Weapon.load();
         Level.load();
 
@@ -49,6 +51,7 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("lootcrate")).setExecutor(new LootCrateCommand());
         Objects.requireNonNull(getCommand("weapon")).setExecutor(new WeaponCommand());
         Objects.requireNonNull(getCommand("ammo")).setExecutor(new AmmoCommand());
+        Objects.requireNonNull(getCommand("health")).setExecutor(new HealthCommand());
         Objects.requireNonNull(getCommand("mob")).setExecutor(new MobCommand());
         Objects.requireNonNull(getCommand("generate")).setExecutor(new GenerationCommand());
         Objects.requireNonNull(getCommand("room")).setExecutor(new RoomCommand());

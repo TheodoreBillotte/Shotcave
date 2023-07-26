@@ -57,6 +57,8 @@ public class Enemy {
             this.lootTableManager = new LootTableManager(lootConfig);
 
         } else {
+            DebugUtil.warning("Enemy.<inti>: enemy '" + this.id + "' doesn't have loot-id property, defaulting " +
+                    "to empty loot table. Please provide a loot table in mobs.yml");
             this.lootTableManager = new LootTableManager();
         }
     }
@@ -101,7 +103,8 @@ public class Enemy {
             return null;
 
         Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entityType);
-        mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
+        mob.setCustomName((isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
+//        mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
         mob.setCustomNameVisible(true);
 
         DataManager dataManager = new DataManager(mob);

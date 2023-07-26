@@ -6,25 +6,17 @@ import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Debug;
 
 import java.util.ArrayList;
 import java.util.Objects;
 
-/**
- * The type of randomness used for the loot table.
- * `DROP`: Default value. Will cycle through all entries and add them to an ArrayList depending on their probability.
- * `WEIGHTED`: Will generate `quantity` items where the `weight` of each entry affects how likely they are to be chosen.
- */
-enum RandomType {
-    DROP,
-    WEIGHTED
-}
 
 /**
  * Manages a loot table, for mob drops, crate drops, etc.
  */
 public class LootTableManager {
-
+    private String name;
     private final ArrayList<LootEntry> lootEntries;
     private RandomLaw randomLaw;
 
@@ -33,8 +25,11 @@ public class LootTableManager {
     }
 
     public LootTableManager(ConfigurationSection configSection) {
+        assert configSection != null;
         ConfigurationSection entriesConfig = configSection.getConfigurationSection("entries");
         assert entriesConfig != null;
+
+        this.name = configSection.getName();
 
         // Load loot entries
         lootEntries = new ArrayList<>();
@@ -70,10 +65,16 @@ public class LootTableManager {
     }
 
     public LootTableManager() {
+        this.name = "";
         this.lootEntries = new ArrayList<>();
+        this.randomLaw = new RandomLawDrop();
     }
 
     public ArrayList<ItemStack> getRandomItems() {
+        if (this.randomLaw == null) {
+            DebugUtil.warning("LootTableManager.getRandomItems: randomLaw is null for '" + this.name + "'");
+            return null;
+        }
         return this.randomLaw.getRandomItems(this.lootEntries);
     }
 

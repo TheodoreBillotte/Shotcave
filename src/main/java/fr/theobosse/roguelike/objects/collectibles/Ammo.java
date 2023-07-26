@@ -1,52 +1,67 @@
 package fr.theobosse.roguelike.objects.collectibles;
 
-import fr.theobosse.roguelike.ui.DisplayText;
+import fr.theobosse.roguelike.objects.weapons.Gun;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.entity.Item;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
-import org.joml.Vector3d;
-
-import java.util.List;
 
 
 /**
  * Class that manages abstract Ammo (rather than individual items).
  */
-public class Ammo implements Collectible {
-    public static ItemStack getItem(int amount) {
-        ItemStack itemStack = new ItemStack(Material.IRON_NUGGET);
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        DataManager dataManager = new DataManager(itemStack);
+public class Ammo extends Collectible {
 
-        // CUSTOMIZE AMMO
-        assert itemMeta != null;
-        itemMeta.setDisplayName("§5Munitions §e(§a§l" + amount + "§e)");
-        itemMeta.setLore(List.of("Permet de recharger les armes."));
-        itemStack.setItemMeta(itemMeta);
-
-        dataManager.set("type", PersistentDataType.STRING, "ammo");
-        dataManager.set("amount", PersistentDataType.INTEGER, amount);
-
-        return itemStack;
+    public Ammo() {
+        super("ammo", Material.IRON_NUGGET);
     }
 
-    public static void spawnItem(Location location, int amount) {
-        Item item = dropItem(location, amount);
-        item.setVelocity(new Vector(0, 0, 0));
-        item.teleport(location);
-    }
+    @Override
+    public void onPickup(EntityPickupItemEvent event) {
+        event.setCancelled(true);
 
-    public static Item dropItem(Location location, int amount) {
-        assert location.getWorld() != null;
-        Item item = location.getWorld().dropItem(location, getItem(amount));
-//        item.setGlowing(true);
-        DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
-                armorStand.setCustomName(String.format("§6" + amount + "§l ⛄", amount)));
-        return item;
+        Player player = (Player) event.getEntity();
+
+        // Check if player item is weapon
+        DataManager weaponDataManager = Weapon.getWeaponData(player);
+        Weapon weapon = Weapon.getWeapon(player);
+        if (weaponDataManager == null)
+            return;
+
+        // Check if weapon exists and is a gun
+        if (weapon == null)
+            return;
+        if (!(weapon instanceof Gun gun))
+            return;
+
+        // Add ammo
+        ItemStack itemStack = event.getItem().getItemStack();
+        if (!Collectible.isValidCollectible(itemStack, "ammo"))
+            return;
+        DataManager ammoDataManager = new DataManager(itemStack);
+
+        // Collect item
+        int collectedAmount = this.doPickup(event.getItem(), weaponDataManager.getInt("ammo"), gun.getMaxAmmo());
+        if (collectedAmount == 0)
+            return;
+        weaponDataManager.add("ammo", collectedAmount);
+
+        // Particles & Sound
+        Location itemLocation = event.getItem().getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
+        player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+
+        // Spawn floating text
+        Vector playerDirection = player.getLocation().getDirection();
+        Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
+        forward.normalize().multiply(1.5);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§6+" + collectedAmount + "§l ⛄", 0.0, 30);
     }
 }

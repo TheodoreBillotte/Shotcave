@@ -2,7 +2,6 @@ package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
-import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
@@ -11,14 +10,16 @@ import fr.theobosse.roguelike.generation.roomblocks.LootcrateBlock;
 import fr.theobosse.roguelike.generation.roomblocks.MinecraftBlock;
 import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.generation.roomblocks.SpawnerBlock;
-import fr.theobosse.roguelike.ui.PlayerUIManager;
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.ui.PlayerDataGUI;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Objects;
 
 public final class RogueLike extends JavaPlugin {
+
     public static RogueLike instance;
 
     @Override
@@ -66,10 +67,10 @@ public final class RogueLike extends JavaPlugin {
         // EVENTS
         pm.registerEvents(new LootCrateEvent(), this);
         pm.registerEvents(new EnemiesEvent(), this);
-        pm.registerEvents(new CollectibleEvent(), this);
+        pm.registerEvents(new AmmoEvent(), this);
         pm.registerEvents(new WeaponEvent(), this);
         pm.registerEvents(new ProjectileLandingEvent(), this);
 
-        new PlayerUIManager().runTaskTimer(this, 0L, 2L);
+        new PlayerDataGUI().runTaskTimer(this, 0L, 2L);
     }
 }

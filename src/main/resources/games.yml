@@ -1,0 +1,39 @@
+name:
+  world: world
+  lobby:
+    world: world
+    x: 0
+    y: 0
+    z: 0
+  dungeon-size: 500
+  levels:
+    - dungeon
+    - dungeon
+    - dungeon
+    - dungeon
+    - dungeon
+    - dungeon
+    - dungeon
+    - dungeon
+  end-kill-percent: 90
+  regeneration: true
+  difficulty:
+    health-multiplier: 1.0
+    damage-multiplier: 1.0
+    speed-multiplier: 1.0
+  equipment:
+    helmet:
+      type: CHAINMAIL_HELMET
+    chestplate:
+      type: CHAINMAIL_CHESTPLATE
+    leggings:
+      type: CHAINMAIL_LEGGINGS
+    boots:
+      type: CHAINMAIL_BOOTS
+    inventory:
+      1:
+        type: WEAPON
+        weapon-type: Knife
+      2:
+        type: WEAPON
+        weapon-type: Pistol

@@ -23,8 +23,6 @@ public class MeleeWeapon extends Weapon {
 
         ItemBuilder itemBuilder = new ItemBuilder(itemSection);
 
-        DebugUtil.sendToAllPlayers(this.getId() + " " + "ok");
-
         return itemStack;
     }
 

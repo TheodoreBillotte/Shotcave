@@ -14,9 +14,9 @@ import org.bukkit.util.Vector;
  */
 public abstract class Gun extends Weapon {
     private final int maxAmmo;
+    private final int ammoPerShot;
 
     // Projectiles
-    private final double cooldown;
     private final double spread;
     private final double numberBullets;
 
@@ -28,7 +28,7 @@ public abstract class Gun extends Weapon {
         super(section);
 
         this.maxAmmo = section.getInt("max-ammo", 100);
-        this.cooldown = section.getInt("cooldown", 1);
+        this.ammoPerShot = section.getInt("ammo-per-shot", 1);
         this.spread = section.getDouble("spread", 0.0d);
         this.numberBullets = section.getInt("number-bullets", 1);
 
@@ -62,13 +62,13 @@ public abstract class Gun extends Weapon {
             return false;
 
         int ammo = weaponDataManager.getInt("ammo");
-        if (ammo <= 0) {
+        if (ammo < weapon.getAmmoPerShot()) {
             weapon.soundNoAmmo.play(playerLocation);
             return false;
         }
 
         // Remove ammo
-        weaponDataManager.sub("ammo", 1);
+        weaponDataManager.sub("ammo", weapon.getAmmoPerShot());
 
         // Shoot bullet(s) (i.e. raycast, projectile, ...)
         for (int i=0; i < weapon.numberBullets; i++) {
@@ -109,11 +109,11 @@ public abstract class Gun extends Weapon {
         return maxAmmo;
     }
 
-    public double getCooldown() {
-        return cooldown;
-    }
-
     public double getSpread() {
         return spread;
+    }
+
+    public int getAmmoPerShot() {
+        return ammoPerShot;
     }
 }

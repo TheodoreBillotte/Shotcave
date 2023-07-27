@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -42,16 +43,34 @@ public class EnemiesEvent implements Listener {
         if (!(damager instanceof Player player)) return;
 
         Entity entity = event.getEntity();
+        if (entity instanceof Player) {
+            //friendly fire / friendlyfire
+            event.setCancelled(true);
+            return;
+        }
         ItemStack itemStack = player.getInventory().getItemInMainHand();
 
         Weapon weapon = Weapon.getWeapon(player);
         DataManager weaponData = Weapon.getWeaponData(player);
-        if (weapon == null || weaponData == null)
+        if (weapon == null || weaponData == null) {
+            event.setCancelled(true);
+            return;
+        }
+
+        if (player.getCooldown(itemStack.getType()) > 0)
             return;
 
-        if (weapon.getIsFire()) {
-            entity.setFireTicks(weapon.getFireLen());
+        if (weapon instanceof MeleeWeapon meleeWeapon) {
+            player.setCooldown(itemStack.getType(), (int) meleeWeapon.getCooldown());
+
+            if (weapon.getIsFire()) {
+                entity.setFireTicks(weapon.getFireLen());
+            }
+        } else {
+            // Only melee weapons can hit mobs
+            event.setCancelled(true);
         }
+
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

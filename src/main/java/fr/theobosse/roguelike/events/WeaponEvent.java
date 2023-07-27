@@ -2,7 +2,9 @@ package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Gun;
+import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.tools.ActionUtil;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Material;
 import org.bukkit.entity.*;
@@ -29,6 +31,29 @@ public class WeaponEvent implements Listener {
             return;
         if (weapon instanceof Gun)
             Gun.shoot(player);
+    }
+
+    @EventHandler
+    public void onLeftClickMeleeWeapon(PlayerInteractEvent event) {
+        Action action = event.getAction();
+        if (!ActionUtil.isLeftClick(action))
+            return;
+
+        Player player = event.getPlayer();
+        Weapon weapon = Weapon.getWeapon(player);
+        if (weapon == null)
+            return;
+
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+        if (player.getCooldown(itemStack.getType()) > 0) {
+            return;
+        }
+
+        // Set melee cooldown
+        if (weapon instanceof MeleeWeapon) {
+            player.setCooldown(itemStack.getType(), weapon.getCooldown());
+        }
+
     }
 
     /**

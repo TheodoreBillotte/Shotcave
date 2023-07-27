@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.tools.Configs;
@@ -9,7 +10,6 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
@@ -204,10 +204,14 @@ public class Enemy {
                 dataManager.getBoolean("is-enemy");
     }
 
-    public void hurt(Damageable hitEntity, Player player) {
+    public void hurtRaycast(Damageable hitEntity, Player player) {
         Weapon weapon = Weapon.getWeapon(player);
         if (weapon == null) {
             return;
+        }
+
+        if (weapon.getIsFire()) {
+            hitEntity.setFireTicks(weapon.getFireLen());
         }
 
         hitEntity.damage(weapon.getDamage(), player);
@@ -261,6 +265,8 @@ public class Enemy {
         double life = dataManager.getDouble("life");
         int lifeInt = (int) Math.ceil(life);
         entity.setCustomName("§c❤ §r" + lifeInt + " " +
-                UIManager.getBar((int) Math.round(life), (int) this.life, Math.min((int) this.life, 50)));
+                UIManager.getBar((int) Math.round(life), (int) this.life,
+                        GameMath.clamp((int) (this.life / 4), 5, 50)
+                ));
     }
 }

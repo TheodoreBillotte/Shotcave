@@ -4,7 +4,6 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -13,7 +12,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
-import org.jetbrains.annotations.Debug;
 
 public class RaycastGun extends Gun {
     private final double range;
@@ -67,12 +65,12 @@ public class RaycastGun extends Gun {
                 Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
                 Enemy enemy = Enemy.getEnemy(hitEntity);
                 if (enemy != null) {
-                    enemy.hurt(hitEntity, player);
+                    enemy.hurtRaycast(hitEntity, player);
                 }
 
             } else {
                 for (Player p: Bukkit.getOnlinePlayers()) {
-                    p.sendMessage("WOW");
+                    //p.sendMessage("WOW");
                 }
             }
         }
@@ -88,7 +86,6 @@ public class RaycastGun extends Gun {
                     new Particle.DustOptions(Color.GRAY, 0.3F));
         }
     }
-
 
     public double getRange() {
         return range;

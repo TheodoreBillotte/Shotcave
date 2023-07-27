@@ -31,10 +31,6 @@ public class UIManager extends BukkitRunnable {
             DataManager weaponData = Weapon.getWeaponData(itemStack);
             Weapon weapon = Weapon.getWeapon(itemStack);
 
-            if (weaponData != null) {
-                player.sendMessage();
-            }
-
             // Remove all hotbar text if non-applicable item held in hand
             if (weaponData == null || !(weapon instanceof Gun gun)) {
                 player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(""));
@@ -55,7 +51,7 @@ public class UIManager extends BukkitRunnable {
                     message.append(" §6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
                 }
             }
-            message.append(getBar(ammo, maxAmmo, maxAmmo / 5, color));
+            message.append(getBar(ammo, maxAmmo, Math.min(maxAmmo / 5, 30), color));
 
             // Print hotbar text
             player.spigot().sendMessage(

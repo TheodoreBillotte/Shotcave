@@ -105,7 +105,7 @@ public abstract class Collectible {
     public Item dropItem(Location location, int amount) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, getItem(amount));
-//        item.setGlowing(true);
+        item.setGlowing(true);
         DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
                 armorStand.setCustomName(String.format(this.infoString, amount)));
         return item;

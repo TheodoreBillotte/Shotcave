@@ -28,6 +28,7 @@ public class Weapon {
     private String name; // This doesn't seem to be used, remove?
     private String description;
     private int damage;
+    private int cooldown;
     private double speed;
     private double attackSpeed;
     private ArrayList<String> lore;
@@ -60,6 +61,7 @@ public class Weapon {
         this.category = section.getString("category");
         this.description = section.getString("description", "");
         this.damage = section.getInt("damage", 5);
+        this.cooldown = section.getInt("cooldown", 1);
         this.speed = section.getDouble("speed", 0.0d);
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
 
@@ -132,7 +134,7 @@ public class Weapon {
         lore = new ArrayList<>();
         lore.add("§a");
 
-        itemBuilder.setDamage(20);
+        itemBuilder.setDamage(1);
 
         if (damage != 0) {
             lore.add("§c☠ Damage : §a" + damage);
@@ -146,7 +148,6 @@ public class Weapon {
             String categ = configSection.getString("category");
             if (categ != null && categ.equals("melee")) {
                 if (this.getDamage() != 0) {
-                    DebugUtil.sendToAllPlayers(this.getId() + " dmg" + this.getDamage());
                     itemBuilder.setDamage(this.getDamage()); // Uniquement pour armes melee
                 }
                 if (this.getAttackSpeed() != 0) {
@@ -227,5 +228,9 @@ public class Weapon {
 
     public ConfigurationSection getConfigSection() {
         return configSection;
+    }
+
+    public int getCooldown() {
+        return cooldown;
     }
 }

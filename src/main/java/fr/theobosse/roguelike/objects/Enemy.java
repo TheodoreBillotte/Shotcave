@@ -108,8 +108,6 @@ public class Enemy {
         Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entityType);
 
         //mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
-        updateName(mob);
-        mob.setCustomNameVisible(true);
 
         DataManager dataManager = new DataManager(mob);
         dataManager.set("type", PersistentDataType.STRING, "enemy");
@@ -177,6 +175,11 @@ public class Enemy {
             mob.getEquipment().setItemInOffHand(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
             );
+
+        // Custom name
+        updateName(mob);
+        mob.setCustomNameVisible(true);
+
         return mob;
     }
 

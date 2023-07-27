@@ -1,12 +1,12 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.loot.LootTableManager;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.objects.Enemy;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -198,6 +198,14 @@ public class Enemy {
         DataManager dataManager = new DataManager(entity);
         return dataManager.contains("type", PersistentDataType.BOOLEAN) &&
                 dataManager.getString("type").equals("enemy");
+    }
+
+    public void hurt(Damageable hitEntity, Player player) {
+        Weapon weapon = Weapon.getWeapon(player);
+        if (weapon == null)
+            return;
+
+        hitEntity.damage(weapon.getDamage(), player);
     }
 
     public ConfigurationSection getSection() {

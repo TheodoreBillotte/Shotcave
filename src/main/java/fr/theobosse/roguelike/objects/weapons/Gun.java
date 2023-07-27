@@ -9,7 +9,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
-public class Gun extends Weapon {
+/**
+ * Weapon that is capable of shooting and holding ammo.
+ */
+public abstract class Gun extends Weapon {
     private final int maxAmmo;
 
     // Projectiles
@@ -87,9 +90,7 @@ public class Gun extends Weapon {
         return true;
     }
 
-    public void shootBullet(Player player, Vector direction) {
-        // Implement in subclass
-    }
+    public abstract void shootBullet(Player player, Vector direction);
 
 
     public ItemStack build() {

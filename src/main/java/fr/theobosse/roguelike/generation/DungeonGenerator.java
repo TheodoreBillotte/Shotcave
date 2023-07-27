@@ -304,7 +304,8 @@ public class DungeonGenerator {
                         block.setType(Material.AIR, false);
                     }
                 }
-                level.getNaturalSpawn().spawnMob(new Location(world, blockX, y, blockZ));
+                if (type != Room.RoomType.ENTRY && type != Room.RoomType.BOSS)
+                    level.getNaturalSpawn().spawnMob(new Location(world, blockX, y, blockZ));
             }
         }
     }
@@ -362,4 +363,6 @@ public class DungeonGenerator {
         ROOM,
         BRANCH
     }
+
+    public record GenerationInfo(int endX, int endY, int spawnedMobs) { }
 }

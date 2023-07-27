@@ -18,12 +18,14 @@ import java.util.List;
 public abstract class Collectible {
     private final Material material;
     private final String collectibleId;
+    private final String infoString; // Example: "§6%d§l ⛄", "[color code]%d§l [icon]"
 
     public static HashMap<String, Collectible> collectibles = new HashMap<>();
 
-    protected Collectible(String collectibleId, Material material) {
+    protected Collectible(String collectibleId, Material material, String infoString) {
         this.collectibleId = collectibleId;
         this.material = material;
+        this.infoString = infoString;
     }
 
     public static void load() {
@@ -105,7 +107,7 @@ public abstract class Collectible {
         Item item = location.getWorld().dropItem(location, getItem(amount));
 //        item.setGlowing(true);
         DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
-                armorStand.setCustomName(String.format("§6" + amount + "§l ⛄", amount)));
+                armorStand.setCustomName(String.format(this.infoString, amount)));
         return item;
     }
 
@@ -149,8 +151,8 @@ public abstract class Collectible {
                 itemDataManager.setInt("amount", amountAfterCollect);
             } else {
             }*/
-                item.remove();
-                this.spawnItem(item.getLocation(), amountAfterCollect);
+            item.remove();
+            this.spawnItem(item.getLocation(), amountAfterCollect);
 
             return collectorMissingAmount;
         }

@@ -2,7 +2,7 @@ name: RogueLike
 version: '${project.version}'
 main: fr.theobosse.roguelike.RogueLike
 api-version: 1.20
-prefix: RL
+prefix: RogueLike
 authors: [ Theobosse, Yolwoocle, Gouspourd ]
 description: Plugin de RogueLike sur Minecraft par des gens cons :))))
 website: yolwoocle.github.io
@@ -29,7 +29,11 @@ commands:
   room:
     description: Manage rooms
   purge:
-    description: Remove all non-player entities without dropping their loot
+    description: Remove or kill all non-player entities.
+    usage: "/purge: delete all entities; /purge kill: kill all entities"
   spawner:
     description: set dungeon spawner where you are looking at
     usage: /spawner <enemy>
+  game:
+    description: Manage game
+    usage: /game <create|join|leave|start>

@@ -2,7 +2,6 @@ package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
-import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
@@ -11,9 +10,9 @@ import fr.theobosse.roguelike.generation.roomblocks.LootcrateBlock;
 import fr.theobosse.roguelike.generation.roomblocks.MinecraftBlock;
 import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.generation.roomblocks.SpawnerBlock;
-import fr.theobosse.roguelike.ui.PlayerDataGUI;
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
-import org.bukkit.Material;
+import fr.theobosse.roguelike.ui.PlayerDataGUI;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 

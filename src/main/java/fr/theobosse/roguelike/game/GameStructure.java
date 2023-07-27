@@ -1,0 +1,192 @@
+package fr.theobosse.roguelike.game;
+
+import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.tools.ConfigUtils;
+import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.ItemBuilder;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class GameStructure {
+
+    private static final HashMap<String, GameStructure> structures = new HashMap<>();
+    private final ArrayList<Level> levels;
+    private final boolean canRegen;
+    private final GameDifficulty difficulty;
+    private final GameEquipment equipments;
+    private final String name;
+    private final World world;
+    private final Location lobby;
+
+    public GameStructure(ConfigurationSection section) {
+        this.name = section.getName();
+        this.levels = new ArrayList<>();
+        this.canRegen = section.getBoolean("regeneration", false);
+        this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
+        this.equipments = new GameEquipment(section.getConfigurationSection("equipments"));
+        String worldName = section.getString("world");
+
+        if (worldName == null)
+            this.world = Bukkit.getWorlds().get(0);
+        else
+            this.world = Bukkit.getWorld(worldName);
+        this.lobby = ConfigUtils.getLocation(section.getConfigurationSection("lobby"));
+
+        for (String levelName : section.getStringList("levels"))
+            levels.add(Level.getLevel(levelName));
+    }
+
+    public ArrayList<Level> getLevels() {
+        return levels;
+    }
+
+    public GameDifficulty getDifficulty() {
+        return difficulty;
+    }
+
+    public GameEquipment getEquipments() {
+        return equipments;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public boolean canRegen() {
+        return canRegen;
+    }
+
+    public World getWorld() {
+        return world;
+    }
+
+    public Location getLobby() {
+        return lobby;
+    }
+
+    public static void load() {
+        structures.clear();
+        YamlConfiguration gameConfig = Configs.getConfig("games");
+        if (gameConfig == null) {
+            DebugUtil.warning("Unable to load game config");
+            return;
+        }
+        for (String game : gameConfig.getKeys(false)) {
+            ConfigurationSection gameSection = gameConfig.getConfigurationSection(game);
+            if (gameSection == null) continue;
+            addStructure(new GameStructure(gameSection));
+        }
+    }
+
+    public static HashMap<String, GameStructure> getStructures() {
+        return structures;
+    }
+
+    public static void addStructure(GameStructure structure) {
+        structures.put(structure.name, structure);
+    }
+
+    public static GameStructure getStructure(String name) {
+        return structures.get(name);
+    }
+
+    public static class GameDifficulty {
+        private final double healthMultiplier;
+        private final double damageMultiplier;
+        private final double speedMultiplier;
+
+        public GameDifficulty(ConfigurationSection section) {
+            if (section == null) {
+                this.healthMultiplier = 1.0;
+                this.damageMultiplier = 1.0;
+                this.speedMultiplier = 1.0;
+                return;
+            }
+            this.healthMultiplier = section.getDouble("health-multiplier", 1.0);
+            this.damageMultiplier = section.getDouble("damage-multiplier", 1.0);
+            this.speedMultiplier = section.getDouble("speed-multiplier", 1.0);
+        }
+
+        public double getDamageMultiplier() {
+            return damageMultiplier;
+        }
+
+        public double getHealthMultiplier() {
+            return healthMultiplier;
+        }
+
+        public double getSpeedMultiplier() {
+            return speedMultiplier;
+        }
+    }
+
+    public static class GameEquipment {
+
+        private final ItemStack helmet;
+        private final ItemStack chestplate;
+        private final ItemStack leggings;
+        private final ItemStack boots;
+        private final ArrayList<ItemStack> inventory;
+
+        public GameEquipment(ConfigurationSection section) {
+            this.inventory = new ArrayList<>();
+            if (section == null) {
+                this.helmet = null;
+                this.chestplate = null;
+                this.leggings = null;
+                this.boots = null;
+                return;
+            }
+
+            ConfigurationSection inventorySection = section.getConfigurationSection("helmet");
+            if (inventorySection != null)
+                this.helmet = new ItemBuilder(inventorySection).getItem();
+            else
+                this.helmet = null;
+            inventorySection = section.getConfigurationSection("chestplate");
+            if (inventorySection != null)
+                this.chestplate = new ItemBuilder(inventorySection).getItem();
+            else
+                this.chestplate = null;
+            inventorySection = section.getConfigurationSection("leggings");
+            if (inventorySection != null)
+                this.leggings = new ItemBuilder(inventorySection).getItem();
+            else
+                this.leggings = null;
+            inventorySection = section.getConfigurationSection("boots");
+            if (inventorySection != null)
+                this.boots = new ItemBuilder(inventorySection).getItem();
+            else
+                this.boots = null;
+            inventorySection = section.getConfigurationSection("inventory");
+            if (inventorySection == null) return;
+            for (String key : inventorySection.getKeys(false)) {
+                ConfigurationSection itemSection = inventorySection.getConfigurationSection(key);
+                assert itemSection != null;
+                this.inventory.add(new ItemBuilder(itemSection).getItem());
+            }
+        }
+
+        public void giveItems(Player player) {
+            PlayerInventory inventory = player.getInventory();
+            if (this.helmet != null) inventory.setHelmet(this.helmet);
+            if (this.chestplate != null) inventory.setChestplate(this.chestplate);
+            if (this.leggings != null) inventory.setLeggings(this.leggings);
+            if (this.boots != null) inventory.setBoots(this.boots);
+            for (ItemStack item : this.inventory)
+                inventory.addItem(item);
+        }
+
+    }
+
+}

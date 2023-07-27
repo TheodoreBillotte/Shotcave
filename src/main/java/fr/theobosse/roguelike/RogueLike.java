@@ -13,6 +13,7 @@ import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.generation.roomblocks.SpawnerBlock;
 import fr.theobosse.roguelike.ui.PlayerDataGUI;
 import fr.theobosse.roguelike.tools.Configs;
+import org.bukkit.Material;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 

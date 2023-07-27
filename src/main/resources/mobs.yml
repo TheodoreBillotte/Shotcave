@@ -36,7 +36,7 @@ SuperWolf:
   hp: 15
   name: "§dSuperWolf"
   damage: 1
-  speed: 1
+  speed: 1.75
   entity-type: WOLF
   is-enemy: false
-  mob-life-duration: 600
+  mob-life-duration: 300

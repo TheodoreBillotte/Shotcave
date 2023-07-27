@@ -9,6 +9,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
@@ -199,8 +200,8 @@ public class Enemy {
 
     public static boolean isEnemy(Entity entity) {
         DataManager dataManager = new DataManager(entity);
-        return dataManager.containsString("type") &&
-                dataManager.getString("type").equals("enemy");
+        return dataManager.containsBoolean("is-enemy") &&
+                dataManager.getBoolean("is-enemy");
     }
 
     public void hurt(Damageable hitEntity, Player player) {

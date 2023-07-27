@@ -124,19 +124,20 @@ SnowCannon:
     name: "§eArrow Gun"
     lore: ["§7RP Snow battle"]
 
-Gasparator2000:
+ShamanWand:
   category: summoner
   sub-category: projectile
-  projectile: BONE
-  max-ammo: 20
+  projectile: GHAST_TEAR
+  projectile-speed: .75
+  max-ammo: 40
   damage: 5
-  cooldown: 10
+  cooldown: 6
   range: 6.0
   attack-speed: 0.1
   durability: 100
   summon-mob: SuperWolf
   item:
-    type: "LIGHTNING_ROD"
+    type: "BONE"
     name: "§eGasparator2000"
     lore: ["§7TRO BO"]
   sound:

@@ -83,7 +83,7 @@ public class SummonerGun extends Gun {
             dataManager.set("summon-mob", PersistentDataType.STRING, mobName);
             dataManager.set("player-id", PersistentDataType.STRING, player.getUniqueId().toString());
 
-            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -1.5, 0), "", (armorStand) ->
+            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
             {
                 armorStand.getEquipment().setHelmet(projectileSprite);
                 armorStand.setRotation(player.getLocation().getYaw(),player.getLocation().getPitch());

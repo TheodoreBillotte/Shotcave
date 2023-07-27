@@ -33,6 +33,11 @@ random-weapon:
       weapon-type: Knife
       weight: 50
       amount: [ 1, 1 ]
+    5:
+      type: WEAPON
+      weapon-type: FireSaber
+      weight: 50
+      amount: [1, 1]
 
 
 pot:
@@ -46,7 +51,7 @@ pot:
     2:
       type: LOOT_TABLE
       loot-id: random-collectible
-      probability: 2
+      probability: 3
     3:
       type: LOOT_TABLE
       loot-id: random-weapon

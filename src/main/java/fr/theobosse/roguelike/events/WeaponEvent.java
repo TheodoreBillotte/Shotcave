@@ -1,13 +1,16 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import org.bukkit.Material;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
@@ -40,6 +43,24 @@ public class WeaponEvent implements Listener {
             String type = data.get("type", PersistentDataType.STRING);
             if (type.equals("weapon"))
                 event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void limitWeaponSlots(EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player player))
+            return;
+
+        // Check if player item is weapon
+        ItemStack itemStack = event.getItem().getItemStack();
+        if (! Weapon.isWeapon(itemStack))
+            return;
+
+        if (player.getInventory().getHeldItemSlot() >= 3) {
+            event.setCancelled(true);
+        }
+        if (! player.getInventory().getItemInMainHand().getType().equals(Material.AIR)) {
+            event.setCancelled(true);
         }
     }
 }

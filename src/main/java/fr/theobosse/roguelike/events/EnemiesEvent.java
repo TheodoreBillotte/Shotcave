@@ -68,6 +68,7 @@ public class EnemiesEvent implements Listener {
         if (entDataManager.containsDouble("life") && enemy != null) {
             double life = entDataManager.getDouble("life");
             entDataManager.sub("life", damage);
+            entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
             String name = enemy.getName();
             event.setDamage(0);
 

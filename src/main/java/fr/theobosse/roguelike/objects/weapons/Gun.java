@@ -83,10 +83,11 @@ public abstract class Gun extends Weapon {
         }
         weapon.soundShoot.play(playerLocation);
         // Reset cooldown
-        for (ItemStack invItem: player.getInventory().getContents()) {
-            if (invItem != null && Weapon.isWeapon(invItem))
-                player.setCooldown(invItem.getType(), (int) weapon.getCooldown());
-        }
+        player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
+//        for (ItemStack invItem: player.getInventory().getContents()) {
+//            if (invItem != null && Weapon.isWeapon(invItem))
+//                player.setCooldown(invItem.getType(), (int) weapon.getCooldown());
+//        }
         return true;
     }
 

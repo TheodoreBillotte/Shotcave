@@ -22,10 +22,10 @@ public class Weapon {
 
     public static final List<Weapon> weapons = new ArrayList<>();
 
-    private ConfigurationSection section;
+    private final ConfigurationSection configSection;
     private String category;
     private String id;
-    private String name;
+    private String name; // This doesn't seem to be used, remove?
     private String description;
     private int damage;
     private double speed;
@@ -36,6 +36,8 @@ public class Weapon {
     private int fireLen;
 
     public Weapon(ConfigurationSection section) {
+        this.configSection = section;
+
         ConfigurationSection itemSection = section.getConfigurationSection("item");
         if (itemSection == null) {
             String name = (section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath();
@@ -44,12 +46,10 @@ public class Weapon {
             );
             return;
         }
-        ItemBuilder itemBuilder = new ItemBuilder(itemSection);
 
-        this.section = section;
         this.id = section.getCurrentPath();
 
-        this.name = itemBuilder.getName();
+        this.name = itemSection.getString("name"); // Doesn't seem to be used, remove?
         if (!section.contains("category")) {
             RogueLike.instance.getLogger().warning("WARNING: no category provided for '" +
                     ((section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath())
@@ -115,6 +115,7 @@ public class Weapon {
                 case "raycast" -> new RaycastGun(configSection);
                 case "projectile" -> new ProjectileGun(configSection);
                 case "summoner" -> new SummonerGun(configSection);
+                case "melee" -> new MeleeWeapon(configSection);
                 default -> new Weapon(configSection);
             };
             weapons.add(weapon);
@@ -122,9 +123,10 @@ public class Weapon {
     }
 
     public ItemStack build() {
-        ConfigurationSection itemSection = section.getConfigurationSection("item");
+        ConfigurationSection itemSection = configSection.getConfigurationSection("item");
+
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
-        setName(itemBuilder.getName());
+
         itemBuilder.setName(itemBuilder.getName());
         itemBuilder.setUnbreakable(true);
         lore = new ArrayList<>();
@@ -132,13 +134,9 @@ public class Weapon {
 
         if (damage != 0) {
             lore.add("§c☠ Damage : §a" + damage);
-            //itemBuilder.setDamage(damage); // Uniquement pour armes melee
         } if (speed != 0) {
             lore.add("§b☄ Speed : §a" + speed);
             itemBuilder.setSpeed(speed * 0.2);
-        } if (attackSpeed != 0) {
-            lore.add("§6\uD83D\uDDE1 Attack speed : §a" + attackSpeed);
-            itemBuilder.setAttackSpeed(attackSpeed);
         }
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
@@ -210,8 +208,7 @@ public class Weapon {
         return damage;
     }
 
-    /// Setters
-    public void setName(String name) {
-        this.name = name;
+    public ConfigurationSection getConfigSection() {
+        return configSection;
     }
 }

@@ -1,10 +1,9 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -14,7 +13,6 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
 
@@ -42,18 +40,18 @@ public class EnemiesEvent implements Listener {
         if (!(damager instanceof Player player)) return;
 
         Entity entity = event.getEntity();
-        ItemStack itemStack = player.getItemInUse();
-        if (itemStack == null) return;
-        DataManager itemData = new DataManager(itemStack);
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
 
-        if (itemData.contains("fireLen", PersistentDataType.INTEGER)) {
-            int fireLen = itemData.get("fireLen", PersistentDataType.INTEGER);
-            entity.setFireTicks(fireLen);
+        Weapon weapon = Weapon.getWeapon(player);
+        DataManager weaponData = Weapon.getWeaponData(player);
+
+        if (weapon.getIsFire()) {
+            entity.setFireTicks(weapon.getFireLen());
         }
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void damaged(EntityDamageEvent event) {
+    public void enemyDamaged(EntityDamageEvent event) {
         if (event.isCancelled()) return;
         double damage = event.getFinalDamage();
         Entity entity = event.getEntity();

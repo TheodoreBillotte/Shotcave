@@ -28,6 +28,10 @@ public class WeaponEvent implements Listener {
             Gun.shoot(player);
     }
 
+    /**
+     * Prevent weapons that are blocks from being placed in the world.
+     * @param event The event about the placed block
+     */
     @EventHandler
     public void onWeaponPlace(BlockPlaceEvent event) {
         ItemStack item = event.getItemInHand();

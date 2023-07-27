@@ -6,10 +6,7 @@ import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.EulerAngle;
@@ -84,14 +81,14 @@ public class SummonerGun extends Gun {
 
             DataManager dataManager = new DataManager(projectileEntity);
             dataManager.set("summon-mob", PersistentDataType.STRING, mobName);
+            dataManager.set("player-id", PersistentDataType.STRING, player.getUniqueId().toString());
 
-            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2.2, 0), "", (armorStand) ->
+            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -1.5, 0), "", (armorStand) ->
             {
                 armorStand.getEquipment().setHelmet(projectileSprite);
-                armorStand.getLocation().setYaw(player.getLocation().getYaw());
+                armorStand.setRotation(player.getLocation().getYaw(),player.getLocation().getPitch());
 
             });
-
 
         }
 

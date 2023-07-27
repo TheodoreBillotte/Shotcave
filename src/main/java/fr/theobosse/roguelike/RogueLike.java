@@ -70,6 +70,7 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new CollectibleEvent(), this);
         pm.registerEvents(new WeaponEvent(), this);
         pm.registerEvents(new ProjectileLandingEvent(), this);
+        pm.registerEvents(new TeleportEvent(), this);
 
         new PlayerUIManager().runTaskTimer(this, 0L, 2L);
     }

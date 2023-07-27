@@ -66,13 +66,16 @@ public class SummonerGun extends Gun {
 
             if (rayTraceResult != null && rayTraceResult.getHitBlockFace() != null) {
                 Vector faceNormal = rayTraceResult.getHitBlockFace().getDirection();
-                Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
-                spawnLocation = hitLocation.add(faceNormal.multiply(.2));
+                spawnLocation = rayTraceResult.getHitBlock().getLocation().add(faceNormal).add(new Vector(.5, 0, .5));
             } else {
                 spawnLocation = eyeLocation.add(shootDirection.multiply(range));
             }
 
-            mob.spawn(spawnLocation);
+            Entity ally = mob.spawn(spawnLocation);
+            if (ally instanceof Tameable tameable){
+                tameable.setOwner(player);
+            }
+
         } else if (subCategory.equals("projectile")){
 
             Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, EntityType.SNOWBALL);

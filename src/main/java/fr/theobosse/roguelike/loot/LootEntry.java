@@ -45,8 +45,7 @@ class LootEntry {
 
     public void dropItem(Location location) {
         assert location.getWorld() != null;
-        location.getWorld().dropItem(location, this.getItemStack());
-        //item.setGlowing(true);
+        location.getWorld().dropItem(location, this.getItemStack()).setGlowing(true);
     }
 
     public int getRandomAmount() {

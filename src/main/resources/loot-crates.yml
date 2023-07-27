@@ -1,3 +1,9 @@
 pot:
   block: DECORATED_POT
   loot-id: pot
+  sound:
+    break:
+      name: BLOCK_GLASS_BREAK
+      volume: 0.8
+      pitch: 0.5
+      random-offset: 0.1

@@ -1,12 +1,15 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.loot.LootTableManager;
+import fr.theobosse.roguelike.sound.SoundPlayer;
+import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
 import org.bukkit.configuration.ConfigurationSection;
@@ -22,6 +25,8 @@ public class LootCrate {
     private final Material blockMaterial;
     private final LootTableManager lootTable;
 
+    private SoundPlayer breakSoundPlayer;
+
     public static ArrayList<LootCrate> lootCrates = new ArrayList<>();
 
     public LootCrate(ConfigurationSection lootTableConfig){
@@ -35,6 +40,12 @@ public class LootCrate {
             DebugUtil.warning("LootCrate constructor: No loot table id provided for '" + this.id + "'");
             this.lootTableId = "INVALID_ID";
             this.lootTable = new LootTableManager();
+        }
+
+        if (lootTableConfig.contains("sound.break")) {
+            this.breakSoundPlayer = new SoundPlayer(lootTableConfig.getConfigurationSection("sound.break"));
+        } else {
+            this.breakSoundPlayer = new SoundPlayer(Sound.BLOCK_GLASS_BREAK, 0.8, 0.5, 0.1);
         }
     }
 
@@ -126,6 +137,7 @@ public class LootCrate {
         block.getWorld().spawnParticle(Particle.BLOCK_CRACK, block.getLocation().add(.5, .5, .5), 16,
                 this.getBlockMaterial().createBlockData());
         lootTable.dropRandomItems(block.getLocation());
+        this.breakSoundPlayer.play(block.getLocation());
     }
 
     public String getId() { return this.id; }

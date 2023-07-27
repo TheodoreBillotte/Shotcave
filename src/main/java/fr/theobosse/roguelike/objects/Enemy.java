@@ -2,12 +2,9 @@ package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
-import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
-import fr.theobosse.roguelike.tools.Configs;
-import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
@@ -16,6 +13,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.persistence.PersistentDataType;
+import org.joml.Vector2i;
 import org.joml.Vector3d;
 
 import java.util.ArrayList;
@@ -40,6 +38,12 @@ public class Enemy {
     private final int enemyLifeDuration;
     private final LootTableManager lootTableManager;
 
+    // Spawn entities after death
+    private boolean doDeathSpawn;
+    private Enemy enemyDeathSpawn;
+    private int minEnemyDeathSpawn;
+    private int maxEnemyDeathSpawn;
+
     public Enemy(ConfigurationSection config) {
         this.section = config;
 
@@ -63,9 +67,23 @@ public class Enemy {
                     "to empty loot table. Please provide a loot table in mobs.yml");
             this.lootTableManager = new LootTableManager();
         }
+
+        this.doDeathSpawn = false;
+        ConfigurationSection deathSpawnConfig = config.getConfigurationSection("death-spawn");
+        if (config.contains("death-spawn") && deathSpawnConfig != null) {
+            this.enemyDeathSpawn = Enemy.getEnemy(deathSpawnConfig.getString("enemy-id"));
+            if (this.enemyDeathSpawn == null) {
+                DebugUtil.warning("Enemy.<init>: no enemy with id '"+ deathSpawnConfig.getString("enemy-id") +"' in death-spawn.enemy-id for enemy '"+ this.id + "'");
+            }
+            Vector2i amountRange = ConfigUtils.getRange(deathSpawnConfig, "amount");
+            this.minEnemyDeathSpawn = amountRange.x;
+            this.maxEnemyDeathSpawn = amountRange.y;
+            this.doDeathSpawn = true;
+        }
     }
 
     public static Enemy getEnemy(String id) {
+        // TODO: use a hash map instead, for now this is good enough
         for (Enemy e : enemies)
             if (e.id.equals(id))
                 return e;
@@ -198,6 +216,13 @@ public class Enemy {
 
         ((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
         enemy.getLootTableManager().dropRandomItems(entity.getLocation());
+
+        if (enemy.isDoDeathSpawn()) {
+            int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(), enemy.getMaxEnemyDeathSpawn());
+            for (int i = 0; i < spawnAmount; i++) {
+                enemy.getEnemyDeathSpawn().spawn(loc);
+            }
+        }
     }
 
 
@@ -271,5 +296,21 @@ public class Enemy {
                 UIManager.getBar((int) Math.round(life), (int) this.life,
                         GameMath.clamp((int) (this.life / 4), 5, 50)
                 ));
+    }
+
+    public Enemy getEnemyDeathSpawn() {
+        return enemyDeathSpawn;
+    }
+
+    public int getMinEnemyDeathSpawn() {
+        return minEnemyDeathSpawn;
+    }
+
+    public int getMaxEnemyDeathSpawn() {
+        return maxEnemyDeathSpawn;
+    }
+
+    public boolean isDoDeathSpawn() {
+        return doDeathSpawn;
     }
 }

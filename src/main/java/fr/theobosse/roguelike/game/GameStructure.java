@@ -22,6 +22,7 @@ public class GameStructure {
     private static final HashMap<String, GameStructure> structures = new HashMap<>();
     private final ArrayList<Level> levels;
     private final boolean canRegen;
+    private final boolean friendlyFire;
     private final GameDifficulty difficulty;
     private final GameEquipment equipments;
     private final String name;
@@ -32,6 +33,7 @@ public class GameStructure {
         this.name = section.getName();
         this.levels = new ArrayList<>();
         this.canRegen = section.getBoolean("regeneration", false);
+        this.friendlyFire = section.getBoolean("friendly-fire", false);
         this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
         this.equipments = new GameEquipment(section.getConfigurationSection("equipments"));
         String worldName = section.getString("world");

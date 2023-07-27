@@ -7,6 +7,7 @@ import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -104,8 +105,9 @@ public class Enemy {
             return null;
 
         Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entityType);
-        mob.setCustomName((isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
-//        mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
+
+        //mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
+        updateName(mob);
         mob.setCustomNameVisible(true);
 
         DataManager dataManager = new DataManager(mob);
@@ -248,5 +250,16 @@ public class Enemy {
 
     public LootTableManager getLootTableManager() {
         return lootTableManager;
+    }
+
+    public void updateName(Entity entity) {
+        DataManager dataManager = new DataManager(entity);
+        if (!dataManager.containsDouble("life"))
+            return;
+
+        double life = dataManager.getDouble("life");
+        int lifeInt = (int) Math.ceil(life);
+        entity.setCustomName("§c❤ §r" + lifeInt + " " +
+                UIManager.getBar((int) Math.round(life), (int) this.life, Math.min((int) this.life, 50)));
     }
 }

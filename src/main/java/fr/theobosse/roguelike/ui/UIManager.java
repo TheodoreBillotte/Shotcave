@@ -3,6 +3,8 @@ package fr.theobosse.roguelike.ui;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.ItemBuilder;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
@@ -12,13 +14,12 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.Collection;
-import java.util.HashMap;
 
-public class PlayerUIManager extends BukkitRunnable {
+public class UIManager extends BukkitRunnable {
     // TODO: finir PlayerUI pour avoir un système robuste d'UI (hashmap player -> UI ?)
     private double ammoNotificationTime = 1500.0;
 
-    public PlayerUIManager() {
+    public UIManager() {
         super();
     }
 
@@ -29,6 +30,10 @@ public class PlayerUIManager extends BukkitRunnable {
             ItemStack itemStack = player.getInventory().getItemInMainHand();
             DataManager weaponData = Weapon.getWeaponData(itemStack);
             Weapon weapon = Weapon.getWeapon(itemStack);
+
+            if (weaponData != null) {
+                player.sendMessage();
+            }
 
             // Remove all hotbar text if non-applicable item held in hand
             if (weaponData == null || !(weapon instanceof Gun gun)) {
@@ -60,11 +65,11 @@ public class PlayerUIManager extends BukkitRunnable {
         }
     }
 
-    private String getBar(int value, int maxValue, int barSize) {
+    public static String getBar(int value, int maxValue, int barSize) {
         return getBar(value, maxValue, barSize, "§f");
     }
 
-    private String getBar(int value, int maxValue, int barSize, String prefix) {
+    public static String getBar(int value, int maxValue, int barSize, String prefix) {
         double ratio = ((double) value) / ((double) maxValue);
         int numBars = (int) Math.round(ratio * barSize);
         StringBuilder barStr = new StringBuilder(barSize);

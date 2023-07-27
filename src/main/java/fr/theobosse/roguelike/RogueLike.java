@@ -13,7 +13,7 @@ import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.generation.roomblocks.SpawnerBlock;
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
-import fr.theobosse.roguelike.ui.PlayerUIManager;
+import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -76,6 +76,6 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new ProjectileLandingEvent(), this);
         pm.registerEvents(new TeleportEvent(), this);
 
-        new PlayerUIManager().runTaskTimer(this, 0L, 2L);
+        new UIManager().runTaskTimer(this, 0L, 2L);
     }
 }

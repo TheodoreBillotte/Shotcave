@@ -23,13 +23,7 @@ public class MeleeWeapon extends Weapon {
 
         ItemBuilder itemBuilder = new ItemBuilder(itemSection);
 
-        if (this.getDamage() != 0) {
-            itemBuilder.setDamage(this.getDamage()); // Uniquement pour armes melee
-        }
-        if (this.getAttackSpeed() != 0) {
-            itemBuilder.getLore().add("§6\uD83D\uDDE1 Attack speed : §a" + this.getAttackSpeed());
-            itemBuilder.setAttackSpeed(this.getAttackSpeed());
-        }
+        DebugUtil.sendToAllPlayers(this.getId() + " " + "ok");
 
         return itemStack;
     }

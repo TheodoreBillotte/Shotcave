@@ -132,11 +132,28 @@ public class Weapon {
         lore = new ArrayList<>();
         lore.add("§a");
 
+        itemBuilder.setDamage(20);
+
         if (damage != 0) {
             lore.add("§c☠ Damage : §a" + damage);
         } if (speed != 0) {
             lore.add("§b☄ Speed : §a" + speed);
             itemBuilder.setSpeed(speed * 0.2);
+        }
+
+        // FIXME: this is ugly but I can't find a better way to assign melee properties, change later if needed
+        if (configSection.contains("category")) {
+            String categ = configSection.getString("category");
+            if (categ != null && categ.equals("melee")) {
+                if (this.getDamage() != 0) {
+                    DebugUtil.sendToAllPlayers(this.getId() + " dmg" + this.getDamage());
+                    itemBuilder.setDamage(this.getDamage()); // Uniquement pour armes melee
+                }
+                if (this.getAttackSpeed() != 0) {
+                    itemBuilder.getLore().add("§6\uD83D\uDDE1 Attack speed : §a" + this.getAttackSpeed());
+                    itemBuilder.setAttackSpeed(this.getAttackSpeed());
+                }
+            }
         }
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);

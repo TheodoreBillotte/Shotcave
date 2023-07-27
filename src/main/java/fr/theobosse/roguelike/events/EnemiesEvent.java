@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.*;
@@ -61,20 +62,20 @@ public class EnemiesEvent implements Listener {
         World world = entity.getWorld();
 
         DataManager entDataManager = new DataManager(entity);
-        Enemy e = entDataManager.getEnemy();
+        Enemy enemy = entDataManager.getEnemy();
         Location loc = entity.getLocation();
 
-        if (entDataManager.contains("life", PersistentDataType.DOUBLE) && e != null) {
-            double life = entDataManager.get("life", PersistentDataType.DOUBLE);
+        if (entDataManager.containsDouble("life") && enemy != null) {
+            double life = entDataManager.getDouble("life");
             entDataManager.sub("life", damage);
-            String name = e.getName();
-            entity.setCustomName(name + " §c[" + Math.round(life - damage) + "]");
+            String name = enemy.getName();
             event.setDamage(0);
 
             // Summon Armor Stand with damage quantity
             DisplayText.spawnFloatingText(loc, "§c" + Math.round(damage), 1.0,10);
 
             // Kill
+            enemy.updateName(entity);
             if (life - damage <= 0) {
                 Enemy.die(entity);
             }

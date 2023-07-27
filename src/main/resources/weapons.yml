@@ -131,14 +131,14 @@ ShamanWand:
   projectile-speed: .75
   max-ammo: 40
   damage: 5
-  cooldown: 6
+  cooldown: 45
   range: 6.0
   attack-speed: 0.1
   durability: 100
   summon-mob: SuperWolf
   item:
     type: "BONE"
-    name: "§eGasparator2000"
+    name: "§eShamanWand"
     lore: ["§7TRO BO"]
   sound:
     shoot:

@@ -33,10 +33,10 @@ Spider:
   loot-id: loot-spider
 
 SuperWolf:
-  hp: 15
+  hp: 5
   name: "§dSuperWolf"
   damage: 1
   speed: 1.75
   entity-type: WOLF
   is-enemy: false
-  mob-life-duration: 300
+  mob-life-duration: 200

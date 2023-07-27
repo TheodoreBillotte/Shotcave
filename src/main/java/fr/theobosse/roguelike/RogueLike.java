@@ -2,6 +2,7 @@ package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
+import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
@@ -38,6 +39,7 @@ public final class RogueLike extends JavaPlugin {
         Configs.register("loots");
         Configs.register("levels");
         Configs.register("loot-crates");
+        Configs.register("games");
         Configs.load();
 
         // LOAD CLASSES
@@ -46,6 +48,7 @@ public final class RogueLike extends JavaPlugin {
         Collectible.load();
         Weapon.load();
         Level.load();
+        GameStructure.load();
 
         // COMMANDS
         Objects.requireNonNull(getCommand("lootcrate")).setExecutor(new LootCrateCommand());
@@ -57,6 +60,7 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("room")).setExecutor(new RoomCommand());
         Objects.requireNonNull(getCommand("purge")).setExecutor(new PurgeCommand());
         Objects.requireNonNull(getCommand("spawner")).setExecutor(new SpawnerCommand());
+        Objects.requireNonNull(getCommand("game")).setExecutor(new SpawnerCommand());
 
         // Autocompletion
         Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());

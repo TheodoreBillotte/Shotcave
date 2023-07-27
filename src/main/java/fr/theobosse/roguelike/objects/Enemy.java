@@ -148,7 +148,7 @@ public class Enemy {
 
         if (!isEnemy && enemyLifeDuration != -1) {
             final int[] mobLifeDurationLeft = {enemyLifeDuration};
-            DisplayText.spawnFollowingText(mob, new Vector3d(0, .5, 0), "§cREMAINING TIME", (as) -> {
+            DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight()+.3, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
@@ -156,7 +156,7 @@ public class Enemy {
                     Enemy.die(mob);
                 }
                 //TODO : Stop être nul(l).e.s
-                if (mob.getTarget() == null || mob.getTarget().isDead() || mob.getTarget() instanceof Player) {
+                if (mob.getTarget() == null || mob.getTarget().isDead() || mob.getTarget() instanceof Player || !isEnemy(mob.getTarget())) {
                     for (Entity entity : mob.getNearbyEntities(10, 10, 10)) {
                         if (entity instanceof LivingEntity && entity != mob && isEnemy(entity)) {
                             mob.setTarget((LivingEntity) entity);

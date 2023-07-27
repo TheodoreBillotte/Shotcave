@@ -155,17 +155,70 @@ ShamanWand:
   sub-category: projectile
   projectile: GHAST_TEAR
   projectile-speed: .75
-  max-ammo: 100
+  max-ammo: 80
   ammo-per-shot: 2
-  damage: 5
+  damage: 0
   cooldown: 45
-  range: 6.0
   attack-speed: 0.1
   durability: 100
   summon-mob: SuperWolf
   item:
     type: "BONE"
-    name: "§eShamanWand"
+    name: "§eShaman Wand"
+    lore: ["§7TRO BO"]
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      volume: 1.0
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
+WandOfTheHusk:
+  category: summoner
+  sub-category: projectile
+  projectile: ZOMBIE_HEAD
+  projectile-speed: .75
+  max-ammo: 50
+  ammo-per-shot: 10
+  damage: 0
+  cooldown: 400
+  attack-speed: 0.1
+  durability: 100
+  summon-mob: SuperBob
+  item:
+    type: "GREEN_CANDLE"
+    name: "§eWand Of The Husk"
+    lore: ["§7TRO BO"]
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      volume: 1.0
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
+WandOfTheSilverfish:
+  category: summoner
+  sub-category: projectile
+  projectile: STONE_BUTTON
+  projectile-speed: .75
+  max-ammo: 50
+  ammo-per-shot: 1
+  damage: 0
+  cooldown: 10
+  attack-speed: 0.1
+  durability: 100
+  summon-mob: SuperSliverfish
+  item:
+    type: "END_ROD"
+    name: "§eWand Of The Silverfish"
     lore: ["§7TRO BO"]
   sound:
     shoot:

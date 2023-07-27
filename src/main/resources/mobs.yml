@@ -53,3 +53,28 @@ SuperWolf:
   entity-type: WOLF
   is-enemy: false
   mob-life-duration: 200
+
+SuperBob:
+  hp: 30
+  name: "§dSuperBob"
+  damage: 3
+  speed: 2
+  entity-type: HUSK
+  is-enemy: false
+  mob-life-duration: 1000
+  main:
+    type: WEAPON
+    weapon-type: Knife
+  equipment:
+    helmet:
+      type: ITEM
+      item-type: IRON_HELMET
+
+SuperSliverfish:
+  hp: 1
+  name: "§dSuperSliverfish"
+  damage: .5
+  speed: 1.5
+  entity-type: SILVERFISH
+  is-enemy: false
+  mob-life-duration: 200

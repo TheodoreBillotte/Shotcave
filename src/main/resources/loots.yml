@@ -8,7 +8,7 @@ random-collectible:
     2:
       type: HEALTH
       weight: 20
-      amount: [ 1, 2 ]
+      amount: [ 1, 6 ]
 
 random-weapon:
   random-type: WEIGHTED
@@ -74,7 +74,7 @@ loot-skeleton:
     1:
       type: LOOT_TABLE
       loot-id: random-weapon
-      probability: 2
+      probability: 1
     2:
       type: LOOT_TABLE
       loot-id: random-collectible

@@ -34,7 +34,8 @@ public class DungeonGenerator {
     }
 
     private void generateMaze() {
-        int x = 0, y = 0, i = 0;
+        int mid = (int) (level.getGridSize() / 2);
+        int x = mid, y = mid, i = 0;
         Vector2i mov = new Vector2i(1, 0);
         Stack<MazeMove> stack = new Stack<>();
 

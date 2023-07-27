@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -30,7 +31,7 @@ public class PurgeCommand implements CommandExecutor {
                 }
             }
         }
-        player.sendMessage("§6Removed " + numEntities + " entities.");
+        DebugUtil.sendToAllPlayers("§6Removed " + numEntities + " entities.");
         return true;
     }
 

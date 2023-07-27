@@ -5,8 +5,8 @@ dungeon:
   room-height: 8
   branch-spawn-chance: 20
   branch-size: 8
-  main-rotation-chance: 25
-  branch-rotation-chance: 50
+  main-rotation-chance: 10 #25
+  branch-rotation-chance: 5 #50
   mob-spawn-chance: 3
   
   wall-blocks:
@@ -22,38 +22,38 @@ dungeon:
       start:
         type: ENTRY
         blocks:
-          0,0,0: minecraft:green_wool
-          0,0,1: minecraft:green_wool
-          0,0,2: minecraft:green_wool
-          0,0,3: minecraft:green_wool
-          0,7,0: minecraft:green_wool
-          0,7,1: minecraft:green_wool
-          0,7,2: minecraft:green_wool
-          0,7,3: minecraft:green_wool
-          1,0,0: minecraft:green_wool
-          1,0,1: minecraft:green_wool
-          1,0,2: minecraft:green_wool
-          1,0,3: minecraft:green_wool
-          1,7,0: minecraft:green_wool
-          1,7,1: minecraft:green_wool
-          1,7,2: minecraft:green_wool
-          1,7,3: minecraft:green_wool
-          2,0,0: minecraft:green_wool
-          2,0,1: minecraft:green_wool
-          2,0,2: minecraft:green_wool
-          2,0,3: minecraft:green_wool
-          2,7,0: minecraft:green_wool
-          2,7,1: minecraft:green_wool
-          2,7,2: minecraft:green_wool
-          2,7,3: minecraft:green_wool
-          3,0,0: minecraft:green_wool
-          3,0,1: minecraft:green_wool
-          3,0,2: minecraft:green_wool
-          3,0,3: minecraft:green_wool
-          3,7,0: minecraft:green_wool
-          3,7,1: minecraft:green_wool
-          3,7,2: minecraft:green_wool
-          3,7,3: minecraft:green_wool
+          0,0,0: minecraft:lime_wool
+          0,0,1: minecraft:lime_wool
+          0,0,2: minecraft:lime_wool
+          0,0,3: minecraft:lime_wool
+          0,7,0: minecraft:lime_wool
+          0,7,1: minecraft:lime_wool
+          0,7,2: minecraft:lime_wool
+          0,7,3: minecraft:lime_wool
+          1,0,0: minecraft:lime_wool
+          1,0,1: minecraft:lime_wool
+          1,0,2: minecraft:lime_wool
+          1,0,3: minecraft:lime_wool
+          1,7,0: minecraft:lime_wool
+          1,7,1: minecraft:lime_wool
+          1,7,2: minecraft:lime_wool
+          1,7,3: minecraft:lime_wool
+          2,0,0: minecraft:lime_wool
+          2,0,1: minecraft:lime_wool
+          2,0,2: minecraft:lime_wool
+          2,0,3: minecraft:lime_wool
+          2,7,0: minecraft:lime_wool
+          2,7,1: minecraft:lime_wool
+          2,7,2: minecraft:lime_wool
+          2,7,3: minecraft:lime_wool
+          3,0,0: minecraft:lime_wool
+          3,0,1: minecraft:lime_wool
+          3,0,2: minecraft:lime_wool
+          3,0,3: minecraft:lime_wool
+          3,7,0: minecraft:lime_wool
+          3,7,1: minecraft:lime_wool
+          3,7,2: minecraft:lime_wool
+          3,7,3: minecraft:lime_wool
     BOSS:
       boss:
         type: BOSS

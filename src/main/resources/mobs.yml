@@ -9,7 +9,7 @@ GrosZombie:
   loot-id: loot-zombie
 
 Skeleton:
-  hp: 30
+  hp: 40
   name: "§dBof"
   damage: 1
   speed: 1

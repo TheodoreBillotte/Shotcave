@@ -38,6 +38,11 @@ random-weapon:
       weapon-type: FireSaber
       weight: 50
       amount: [1, 1]
+    6:
+      type: WEAPON
+      weapon-type: ShamanWand
+      weight: 50
+      amount: [ 1, 1 ]
 
 
 pot:

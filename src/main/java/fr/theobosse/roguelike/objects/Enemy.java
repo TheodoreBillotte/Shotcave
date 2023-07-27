@@ -184,6 +184,11 @@ public class Enemy {
     }
 
     public static void die(Entity entity) {
+
+        if (entity instanceof Tameable tameable){
+            tameable.setOwner(null);
+        }
+
         if (entity instanceof Damageable) {
             ((Damageable) entity).setHealth(0.0);
         } else {

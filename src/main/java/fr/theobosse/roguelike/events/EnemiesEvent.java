@@ -22,16 +22,17 @@ public class EnemiesEvent implements Listener {
     public void onArrowHit(EntityDamageByEntityEvent event){
         if (!(event.getCause().equals(EntityDamageEvent.DamageCause.PROJECTILE))) return;
 
-        Arrow arrow = (Arrow) event.getDamager();
-        if (!(arrow.getShooter() instanceof Mob mob)) return;
-        if (!(event.getEntity() instanceof Player)) return;
-        Player player = (Player) event.getEntity();
+        if (event.getDamager() instanceof Arrow arrow) {
+            if (!(arrow.getShooter() instanceof Mob mob)) return;
+            if (!(event.getEntity() instanceof Player)) return;
+            Player player = (Player) event.getEntity();
 
-        DataManager data = new DataManager(mob);
-        Enemy e = data.getEnemy();
+            DataManager data = new DataManager(mob);
+            Enemy enemy = data.getEnemy();
 
-        if (e == null) return;
-        event.setDamage(e.getDamage());
+            if (enemy == null) return;
+            event.setDamage(enemy.getDamage());
+        }
     }
 
     @EventHandler
@@ -44,6 +45,8 @@ public class EnemiesEvent implements Listener {
 
         Weapon weapon = Weapon.getWeapon(player);
         DataManager weaponData = Weapon.getWeaponData(player);
+        if (weapon == null || weaponData == null)
+            return;
 
         if (weapon.getIsFire()) {
             entity.setFireTicks(weapon.getFireLen());

@@ -71,8 +71,9 @@ public class Enemy {
     }
 
     public static Enemy getEnemy(Entity entity) {
-        if (!Enemy.isEnemy(entity))
+        if (!Enemy.isEnemy(entity)) {
             return null;
+        }
         DataManager dataManager = new DataManager(entity);
         return getEnemy(dataManager.getString("id"));
     }
@@ -196,14 +197,15 @@ public class Enemy {
 
     public static boolean isEnemy(Entity entity) {
         DataManager dataManager = new DataManager(entity);
-        return dataManager.contains("type", PersistentDataType.BOOLEAN) &&
+        return dataManager.containsString("type") &&
                 dataManager.getString("type").equals("enemy");
     }
 
     public void hurt(Damageable hitEntity, Player player) {
         Weapon weapon = Weapon.getWeapon(player);
-        if (weapon == null)
+        if (weapon == null) {
             return;
+        }
 
         hitEntity.damage(weapon.getDamage(), player);
     }

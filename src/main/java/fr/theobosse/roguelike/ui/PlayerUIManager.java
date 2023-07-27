@@ -45,12 +45,12 @@ public class PlayerUIManager extends BukkitRunnable {
             message.append("§6§l⛄ §r" + color + ammo + " ");
 
             // Little "(+42)" text when ammo collected
-            //if (weaponData.containsDouble("last-collected-ammo-time") && weaponData.contains("last-collected-ammo-amount"))
-            if (((double) System.currentTimeMillis()) - weaponData.getDouble("last-collected-ammo-time") <= this.ammoNotificationTime) {
-                message.append(" §6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
+            if (weaponData.containsDouble("last-collected-ammo-time") && weaponData.containsInt("last-collected-ammo-amount")) {
+                if (((double) System.currentTimeMillis()) - weaponData.getDouble("last-collected-ammo-time") <= this.ammoNotificationTime) {
+                    message.append(" §6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
+                }
             }
-
-             message.append(getBar(ammo, maxAmmo, maxAmmo / 5, color));
+            message.append(getBar(ammo, maxAmmo, maxAmmo / 5, color));
 
             // Print hotbar text
             player.spigot().sendMessage(

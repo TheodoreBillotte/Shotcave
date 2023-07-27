@@ -1,6 +1,6 @@
 # Documentation Minecraft Roguelike: Fichier `loot.yml`
 
-(Traduction de la version anglaise à l'aide de [ChatGPT](https://chat.openai.com/), peut contenir des erreurs.)
+> _(Traduction de la version anglaise à l'aide de [ChatGPT](https://chat.openai.com/), peut contenir des erreurs.)_
 
 Le fichier `loot.yml` stocke les tables de butin pour générer des objets et des récompenses aléatoires dans un jeu. La structure se compose de différentes tables de butin, chacune contenant des entrées avec des types et des probabilités spécifiques.
 

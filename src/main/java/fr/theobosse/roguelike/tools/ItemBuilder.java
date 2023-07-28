@@ -29,6 +29,7 @@ public class ItemBuilder {
     private int amount;
     private double defence;
     private double defenceToughness;
+    private double maxHealth;
     private short dura;
     private double damage;
     private double attackSpeed;
@@ -60,6 +61,9 @@ public class ItemBuilder {
 
         if (section.contains("defence-toughness"))
             defenceToughness = section.getDouble("defence-toughness");
+
+        if (section.contains("max-health"))
+            maxHealth = section.getDouble("max-health");
 
         if (section.contains("lore"))
             lore.addAll(section.getStringList("lore"));
@@ -120,6 +124,11 @@ public class ItemBuilder {
         if (defenceToughness > 0) {
             AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defence Toughness", defenceToughness, AttributeModifier.Operation.ADD_NUMBER);
             meta.addAttributeModifier(Attribute.GENERIC_ARMOR_TOUGHNESS, modifier);
+        }
+
+        if (maxHealth > 0) {
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Max Health", maxHealth, AttributeModifier.Operation.ADD_NUMBER);
+            meta.addAttributeModifier(Attribute.GENERIC_MAX_HEALTH, modifier);
         }
 
         for (Map.Entry<Enchantment, Integer> entry : enchants.entrySet()) {
@@ -222,6 +231,11 @@ public class ItemBuilder {
 
     public ItemBuilder setDefenceToughness(double defenceToughness) {
         this.defenceToughness = defenceToughness;
+        return this;
+    }
+
+    public ItemBuilder setmaxHealth(double maxHealth) {
+        this.maxHealth = maxHealth;
         return this;
     }
 

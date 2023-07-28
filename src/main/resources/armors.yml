@@ -20,6 +20,7 @@ GodChestplate:
     name: "God Chestplate"
   defence: 10
   defence-toughness: 10
+  max-health: 4
   speed: 1
 
 

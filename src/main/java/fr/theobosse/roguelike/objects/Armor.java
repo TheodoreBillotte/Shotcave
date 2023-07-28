@@ -21,6 +21,7 @@ public class Armor {
     private final double speed;
     private final double defence;
     private final double defenceToughness;
+    private final double maxHealth;
     private final String id;
     private String name;
     private ArrayList<String> lore;
@@ -32,15 +33,15 @@ public class Armor {
 
         this.id = config.getCurrentPath();
 
-        ConfigurationSection itemSection = config.getConfigurationSection("item");
-
-        this.name = itemSection.getString("name");
-
         this.defence = config.getDouble("defence",1);
 
         this.defenceToughness = config.getDouble("defence-toughness",1);
 
         this.speed = config.getDouble("speed",0);
+
+        this.maxHealth = config.getDouble("max-health",0);
+
+        ConfigurationSection itemSection = config.getConfigurationSection("item");
 
         if (itemSection == null) {
             String name = (config.getCurrentPath() == null) ? "[NULL]" : config.getCurrentPath();
@@ -49,6 +50,8 @@ public class Armor {
             );
             return;
         }
+
+        this.name = itemSection.getString("name");
 
     }
 
@@ -78,6 +81,10 @@ public class Armor {
         if (defenceToughness != 0){
             lore.add("§c☠ Defence Toughness: §a" + defenceToughness);
             itemBuilder.setDefenceToughness(defenceToughness);
+        }
+        if (maxHealth != 0){
+            lore.add("§c❤ Max Health: §a" + maxHealth);
+            itemBuilder.setmaxHealth(maxHealth);
         }
         if (speed != 0) {
             lore.add("§b☄ Speed : §a" + speed);

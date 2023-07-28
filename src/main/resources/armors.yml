@@ -1,0 +1,5 @@
+NoobChestplate:
+  type: LEATHER_CHESTPLATE
+  name: "Noob Chestplate"
+  defence: 10
+  speed: 10

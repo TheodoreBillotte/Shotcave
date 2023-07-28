@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
@@ -37,6 +38,7 @@ public final class RogueLike extends JavaPlugin {
 
         // CONFIGS
         Configs.register("weapons");
+        Configs.register("armors");
         Configs.register("mobs");
         Configs.register("loots");
         Configs.register("levels");
@@ -51,10 +53,12 @@ public final class RogueLike extends JavaPlugin {
         Weapon.load();
         Level.load();
         GameStructure.load();
+        Armor.load();
 
         // COMMANDS
         Objects.requireNonNull(getCommand("lootcrate")).setExecutor(new LootCrateCommand());
         Objects.requireNonNull(getCommand("weapon")).setExecutor(new WeaponCommand());
+        Objects.requireNonNull(getCommand("armor")).setExecutor(new ArmorCommand());
         Objects.requireNonNull(getCommand("ammo")).setExecutor(new AmmoCommand());
         Objects.requireNonNull(getCommand("health")).setExecutor(new HealthCommand());
         Objects.requireNonNull(getCommand("mob")).setExecutor(new MobCommand());
@@ -67,6 +71,7 @@ public final class RogueLike extends JavaPlugin {
         // Autocompletion
         Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());
         Objects.requireNonNull(getCommand("weapon")).setTabCompleter(new WeaponCommand());
+        Objects.requireNonNull(getCommand("armor")).setTabCompleter(new ArmorCommand());
         Objects.requireNonNull(getCommand("mob")).setTabCompleter(new MobCommand());
         Objects.requireNonNull(getCommand("spawner")).setTabCompleter(new MobCommand());
 

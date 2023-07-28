@@ -68,6 +68,32 @@ Shotgun:
       pitch: 2.0
       random-offset: 0.2
 
+DoubleBarreledShotgun:
+  category: raycast
+  max-ammo: 120
+  ammo-per-shot: 4
+  damage: 2
+  cooldown: 30
+  range: 8
+  burstCount: 2
+  burstDelay: 7
+  range-randomness: 1.0
+  spread: 7
+  number-bullets: 6
+  item:
+    type: "SHEARS"
+    name: "§eDouble-Barreled Shotgun:"
+    lore: ["§7Bang Bang!!!"]
+  sound:
+    shoot:
+      name: "ENTITY_GENERIC_EXPLODE"
+      pitch: 1.5
+      random-offset: 0.1
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
 Sniper:
   category: raycast
   max-ammo: 30

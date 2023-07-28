@@ -28,17 +28,16 @@ Spider:
   name: "§4Spider"
   damage: 1
   speed: 1
-  entity-type: SPIDER
+  entity-type: CAVE_SPIDER
   is-enemy: true
   loot-id: loot-spider
 
 MotherSpider:
   hp: 30
-  enemy-class: SpiderEnemy
   name: "§4Mother Spider"
   damage: 4
   speed: 1
-  entity-type: CAVE_SPIDER
+  entity-type: SPIDER
   is-enemy: true
   loot-id: loot-spider
   death-spawn:

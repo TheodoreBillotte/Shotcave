@@ -48,7 +48,7 @@ public class UIManager extends BukkitRunnable {
             // Little "(+42)" text when ammo collected
             if (weaponData.containsDouble("last-collected-ammo-time") && weaponData.containsInt("last-collected-ammo-amount")) {
                 if (((double) System.currentTimeMillis()) - weaponData.getDouble("last-collected-ammo-time") <= this.ammoNotificationTime) {
-                    message.append(" §6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
+                    message.append("§6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
                 }
             }
             message.append(getBar(ammo, maxAmmo, Math.min(maxAmmo / 5, 30), color));

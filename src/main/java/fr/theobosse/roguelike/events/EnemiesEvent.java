@@ -44,7 +44,7 @@ public class EnemiesEvent implements Listener {
 
         Entity entity = event.getEntity();
         if (entity instanceof Player) {
-            //friendly fire / friendlyfire
+            // friendly fire
             event.setCancelled(true);
             return;
         }
@@ -57,8 +57,10 @@ public class EnemiesEvent implements Listener {
             return;
         }
 
-        if (player.getCooldown(itemStack.getType()) > 0)
+        if (player.getCooldown(itemStack.getType()) > 0) {
+            event.setCancelled(true);
             return;
+        }
 
         if (weapon instanceof MeleeWeapon meleeWeapon) {
             player.setCooldown(itemStack.getType(), (int) meleeWeapon.getCooldown());
@@ -67,8 +69,9 @@ public class EnemiesEvent implements Listener {
                 entity.setFireTicks(weapon.getFireLen());
             }
         } else {
+            player.setCooldown(itemStack.getType(), Weapon.DEFAULT_MELEE_COOLDOWN);
             // Only melee weapons can hit mobs
-            event.setCancelled(true);
+            //event.setCancelled(true);
         }
 
     }

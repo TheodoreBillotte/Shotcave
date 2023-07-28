@@ -52,9 +52,9 @@ public class PlayerManager {
     }
 
     public static void reset(Player player) {
-        player.setWalkSpeed(0f);
-        player.setInvisible(true);
-        player.setFlying(true);
-        player.setAllowFlight(true);
+        player.setWalkSpeed(0.2f);
+        player.setInvisible(false);
+        player.setFlying(false);
+        player.setAllowFlight(false);
     }
 }

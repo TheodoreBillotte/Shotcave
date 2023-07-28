@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.objects;
 
+import fr.theobosse.roguelike.death.Corpse;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
@@ -317,8 +318,10 @@ public class Enemy {
         double life = dataManager.getDouble("life");
         int lifeInt = (int) Math.ceil(life);
         entity.setCustomName("§c❤ " + (isEnemy ? "§r" : "§a") + lifeInt + " " +
-                UIManager.getBar((int) Math.round(life), (int) this.life,
-                        GameMath.clamp((int) (this.life / 4), 5, 50), (isEnemy ? "§r" : "§a")
+                UIManager.getBar(
+                        (int) Math.round(life), (int) this.life,
+                        GameMath.clamp((int) (this.life / 4), 5, 50),
+                        (life <= this.life * 0.2) ? "§c" : (isEnemy ? "§r" : "§a")
                 ));
     }
 

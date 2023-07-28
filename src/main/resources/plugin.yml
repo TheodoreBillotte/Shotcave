@@ -40,3 +40,6 @@ commands:
   game:
     description: Manage game
     usage: /game <create|join|leave|start>
+  player:
+    description: Manage players
+    usage: /player [reset]

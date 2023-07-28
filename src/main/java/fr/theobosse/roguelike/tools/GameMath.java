@@ -1,5 +1,7 @@
 package fr.theobosse.roguelike.tools;
 
+import org.bukkit.util.EulerAngle;
+
 import java.util.Random;
 
 public class GameMath {
@@ -17,5 +19,9 @@ public class GameMath {
     }
     public static double clamp(double val, double min, double max) {
         return Math.max(Math.min(val, max), min);
+    }
+
+    public static EulerAngle degEulerAngles(float x, float y, float z) {
+        return new EulerAngle(Math.toRadians(x), Math.toRadians(y), Math.toRadians(z));
     }
 }

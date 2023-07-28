@@ -28,17 +28,11 @@ public class Armor {
 
 
     public Armor(ConfigurationSection config) {
-
         this.configSection = config;
-
         this.id = config.getCurrentPath();
-
         this.defence = config.getDouble("defence",1);
-
         this.defenceToughness = config.getDouble("defence-toughness",1);
-
         this.speed = config.getDouble("speed",0);
-
         this.maxHealth = config.getDouble("max-health",0);
 
         ConfigurationSection itemSection = config.getConfigurationSection("item");
@@ -50,9 +44,7 @@ public class Armor {
             );
             return;
         }
-
         this.name = itemSection.getString("name");
-
     }
 
     public static Armor getArmor(String id) {

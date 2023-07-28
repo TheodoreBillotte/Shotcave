@@ -119,5 +119,6 @@ public class EnemiesEvent implements Listener {
         Vector knockback = location.toVector().subtract( player.getLocation().toVector() );
 
         player.setVelocity(knockback.normalize().multiply(-1));
+
     }
 }

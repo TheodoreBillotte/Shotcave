@@ -22,7 +22,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (!(commandSender instanceof Player)) {
-            commandSender.sendMessage("§cVous ne pouvez pas donner d'item à la console !");
+            commandSender.sendMessage("§cYou cant give this item to the console");
             return false;
         }
 
@@ -31,12 +31,12 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             Player p = Bukkit.getPlayer(args[1]);
 
             if (wp == null) {
-                commandSender.sendMessage("§cL'arme entrée n'a pas été trouvée !");
+                commandSender.sendMessage("§cWeapon not found !");
                 return false;
             }
 
             if (p == null) {
-                commandSender.sendMessage("§cLe joueur entré est invalide !");
+                commandSender.sendMessage("§cPlayer not found !");
                 return false;
             }
 
@@ -45,13 +45,13 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             Weapon wp = Weapon.getWeapon(args[0]);
 
             if (wp == null) {
-                commandSender.sendMessage("§cL'arme entrée n'a pas été trouvée !");
+                commandSender.sendMessage("§cWeapon not found !");
                 return false;
             }
 
             ((Player) commandSender).getInventory().addItem(wp.build());
         } else {
-            commandSender.sendMessage("§cFormat: /weapon <arme> [joueur]");
+            commandSender.sendMessage("§cFormat: /weapon <weapon> [player]");
         }
         return true;
     }

@@ -27,6 +27,7 @@ public class ItemBuilder {
     private Material type;
     private String name;
     private int amount;
+    private double defence;
     private short dura;
     private double damage;
     private double attackSpeed;
@@ -52,6 +53,9 @@ public class ItemBuilder {
 
         if (section.contains("amount"))
             amount = section.getInt("amount");
+
+        if (section.contains("defence"))
+            defence = section.getInt("defence");
 
         if (section.contains("lore"))
             lore.addAll(section.getStringList("lore"));
@@ -102,6 +106,11 @@ public class ItemBuilder {
         if (speed > 0) {
             AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Speed", speed, AttributeModifier.Operation.ADD_NUMBER);
             meta.addAttributeModifier(Attribute.GENERIC_MOVEMENT_SPEED, modifier);
+        }
+
+        if (defence > 0) {
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Speed", speed, AttributeModifier.Operation.ADD_NUMBER);
+            meta.addAttributeModifier(Attribute.GENERIC_ARMOR, modifier);
         }
 
         for (Map.Entry<Enchantment, Integer> entry : enchants.entrySet()) {
@@ -194,6 +203,11 @@ public class ItemBuilder {
 
     public ItemBuilder setDurability(short dura) {
         this.dura = dura;
+        return this;
+    }
+
+    public ItemBuilder setDefence(double defence) {
+        this.defence = defence;
         return this;
     }
 

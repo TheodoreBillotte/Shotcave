@@ -10,6 +10,9 @@ commands:
   weapon:
     aliases: [wp]
     description: Give specific weapon to a player
+  armor:
+    aliases: [ am ]
+    description: Give specific armor to a player
   mob:
     description: Spawn custom mobs
   lootcrate:

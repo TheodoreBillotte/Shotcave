@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.ui.UIManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -160,12 +161,14 @@ public class Enemy {
                     Enemy.die(mob);
                 }
 
+                if (mob.getType().equals(EntityType.WOLF) && ((Wolf) mob).isSitting()){((Wolf) mob).setSitting(false);}
+
                 if (mob.getTarget() == null || mob.getTarget().isDead()) {
 
                     Entity clossestEnemy = null;
                     double distMin = 100;
 
-                for (Entity entity : mob.getNearbyEntities(10, 3, 10)){
+                for (Entity entity : mob.getNearbyEntities(10, 2, 10)){
                     double newdist = entity.getLocation().distance(mob.getLocation());
                     if ( newdist <= distMin && entity instanceof LivingEntity && entity != mob && isEnemy(entity) && !(entity instanceof Player)){
                         distMin = newdist;
@@ -175,7 +178,12 @@ public class Enemy {
                 }
                 }
             });
-        }
+        }// else {
+         //   Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
+         //       System.out.println("run");
+         //   }, 20L, 20L);
+//
+         //}
 
         if (mob.getEquipment() == null)
             return mob;

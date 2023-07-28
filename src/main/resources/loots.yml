@@ -40,10 +40,19 @@ random-weapon:
       amount: [1, 1]
     6:
       type: WEAPON
-      weapon-type: ShamanWand
+      weapon-type: WandOfTheSilverfish
       weight: 50
       amount: [ 1, 1 ]
-
+    7:
+      type: WEAPON
+      weapon-type: ShamanWand
+      weight: 30
+      amount: [ 1, 1 ]
+    8:
+      type: WEAPON
+      weapon-type: WandOfTheHusk
+      weight: 25
+      amount: [ 1, 1 ]
 
 pot:
   random-type: DROP
@@ -97,6 +106,26 @@ loot-spider:
       amount: [ 1, 2 ]
       probability: 30
     3:
-      type: AMMO
+      type: LOOT_TABLE
+      loot-id: random-collectible
       probability: 20
-      amount: [10, 30]
+
+loot-caveWarden:
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      probability: 100
+    2:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      probability: 100
+    3:
+      type: ITEM
+      item-type: EMERALD
+      amount: [ 15, 20 ]
+      probability: 100
+    4:
+      type: AMMO
+      probability: 100
+      amount: [150, 500]

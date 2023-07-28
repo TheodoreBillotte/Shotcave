@@ -30,6 +30,9 @@ public class Weapon {
     private String description;
     private int damage;
     private int cooldown;
+    private int burstCount;
+
+    private int burstDelay;
     private double speed;
     private double attackSpeed;
     private ArrayList<String> lore;
@@ -59,6 +62,8 @@ public class Weapon {
             );
             return;
         }
+        this.burstCount = section.getInt("burstCount", 1);
+        this.burstDelay = section.getInt("burstDelay", 5);
         this.category = section.getString("category");
         this.description = section.getString("description", "");
         this.damage = section.getInt("damage", 5);
@@ -226,6 +231,10 @@ public class Weapon {
     public int getDamage() {
         return damage;
     }
+
+    public int getBurstCount() { return burstCount; }
+
+    public int getBurstDelay() {return burstDelay;}
 
     public ConfigurationSection getConfigSection() {
         return configSection;

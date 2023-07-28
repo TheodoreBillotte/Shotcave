@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.*;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.type.Bed;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Player;
@@ -16,6 +17,7 @@ import org.bukkit.util.Vector;
 public class RaycastGun extends Gun {
     private final double range;
     private final double rangeRandomness;
+    private final Particle rayParticle;
 
     private final double SHOOT_PARTICLE_SPACING = 0.1f;
 
@@ -24,6 +26,7 @@ public class RaycastGun extends Gun {
 
         this.range = section.getDouble("range");
         this.rangeRandomness = section.getDouble("range-randomness");
+        this.rayParticle = Particle.valueOf(section.getString("ray-particle","REDSTONE"));
     }
 
     public void shootBullet(Player player, Vector shootDirection) {
@@ -82,8 +85,12 @@ public class RaycastGun extends Gun {
                 localRange : eyeLocation.distance(rayTraceResult.getHitPosition().toLocation(world));
         for (double m = 0.0f; m <= maxDist; m += SHOOT_PARTICLE_SPACING) {
             loc.add(directionToAdd);
-            world.spawnParticle(Particle.REDSTONE, loc, 1, 0, 0, 0, 0.1,
+            if (rayParticle.equals(Particle.REDSTONE)){
+            world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1,
                     new Particle.DustOptions(Color.GRAY, 0.3F));
+            } else {
+                world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1);
+            }
         }
     }
 

@@ -1,7 +1,9 @@
 package fr.theobosse.roguelike.objects.weapons;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
@@ -71,17 +73,27 @@ public abstract class Gun extends Weapon {
         weaponDataManager.sub("ammo", weapon.getAmmoPerShot());
 
         // Shoot bullet(s) (i.e. raycast, projectile, ...)
-        for (int i=0; i < weapon.numberBullets; i++) {
-            Location location = player.getLocation().clone();
-            location.setPitch(location.getPitch() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
-            location.setYaw(location.getYaw() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
-            weapon.shootBullet(player, location.getDirection());
+
+        for (int j = 0; j < weapon.getBurstCount(); j++) {
+            Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
+
+                for (int i = 0; i < weapon.numberBullets; i++) {
+                    Location location = player.getLocation().clone();
+                    location.setPitch(location.getPitch() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
+                    location.setYaw(location.getYaw() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
+                    weapon.shootBullet(player, location.getDirection());
+
+                    if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
+                        weapon.soundNoAmmo.play(playerLocation);
+                    }
+                    weapon.soundShoot.play(playerLocation);
+                }
+
+            },
+
+            j*weapon.getBurstDelay());
         }
 
-        if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
-            weapon.soundNoAmmo.play(playerLocation);
-        }
-        weapon.soundShoot.play(playerLocation);
         // Reset cooldown
         player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
 //        for (ItemStack invItem: player.getInventory().getContents()) {

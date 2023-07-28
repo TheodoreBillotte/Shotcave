@@ -13,7 +13,7 @@ public class GenerationCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
-        if (!(sender instanceof Player)) {
+        if (!(sender instanceof Player player)) {
             sender.sendMessage("§cVous ne pouvez pas donner d'item à la console !");
             return true;
         }
@@ -29,7 +29,6 @@ public class GenerationCommand implements CommandExecutor {
             return true;
         }
 
-        Player player = (Player) sender;
         player.sendMessage("§aGénération du donjon en cours...");
         level.getGenerator().generate(player.getLocation(), 50, new Vector3i(25, player.getLocation().getBlockY(), 25));
         player.sendMessage("§aGénération du donjon terminée !");

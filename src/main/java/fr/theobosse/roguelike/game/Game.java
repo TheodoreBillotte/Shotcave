@@ -8,7 +8,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.joml.Vector2i;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;

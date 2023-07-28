@@ -18,9 +18,10 @@ public class Armor {
 
     public static final List<Armor> armors = new ArrayList<>();
     private final ConfigurationSection configSection;
-    private double speed;
-    private double defence;
-    private String id;
+    private final double speed;
+    private final double defence;
+    private final double defenceToughness;
+    private final String id;
     private String name;
     private ArrayList<String> lore;
 
@@ -29,7 +30,17 @@ public class Armor {
 
         this.configSection = config;
 
+        this.id = config.getCurrentPath();
+
         ConfigurationSection itemSection = config.getConfigurationSection("item");
+
+        this.name = itemSection.getString("name");
+
+        this.defence = config.getDouble("defence",1);
+
+        this.defenceToughness = config.getDouble("defence-toughness",1);
+
+        this.speed = config.getDouble("speed",0);
 
         if (itemSection == null) {
             String name = (config.getCurrentPath() == null) ? "[NULL]" : config.getCurrentPath();
@@ -38,14 +49,6 @@ public class Armor {
             );
             return;
         }
-
-        this.id = config.getCurrentPath();
-
-        this.name = itemSection.getString("name");
-
-        this.defence = itemSection.getDouble("defence");
-
-        this.speed = itemSection.getDouble("speed");
 
     }
 
@@ -70,13 +73,15 @@ public class Armor {
 
         if (defence != 0) {
             lore.add("§c☠ Defence : §a" + defence);
-        } if (speed != 0) {
+            itemBuilder.setDefence(defence);
+        }
+        if (defenceToughness != 0){
+            lore.add("§c☠ Defence Toughness: §a" + defenceToughness);
+            itemBuilder.setDefenceToughness(defenceToughness);
+        }
+        if (speed != 0) {
             lore.add("§b☄ Speed : §a" + speed);
             itemBuilder.setSpeed(speed * 0.2);
-        }
-
-        if (this.getDefence() != 0) {
-            itemBuilder.setDefence(this.getDefence());
         }
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);

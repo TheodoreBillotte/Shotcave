@@ -28,6 +28,7 @@ public class ItemBuilder {
     private String name;
     private int amount;
     private double defence;
+    private double defenceToughness;
     private short dura;
     private double damage;
     private double attackSpeed;
@@ -55,7 +56,10 @@ public class ItemBuilder {
             amount = section.getInt("amount");
 
         if (section.contains("defence"))
-            defence = section.getInt("defence");
+            defence = section.getDouble("defence");
+
+        if (section.contains("defence-toughness"))
+            defenceToughness = section.getDouble("defence-toughness");
 
         if (section.contains("lore"))
             lore.addAll(section.getStringList("lore"));
@@ -109,8 +113,13 @@ public class ItemBuilder {
         }
 
         if (defence > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Speed", speed, AttributeModifier.Operation.ADD_NUMBER);
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defence", defence, AttributeModifier.Operation.ADD_NUMBER);
             meta.addAttributeModifier(Attribute.GENERIC_ARMOR, modifier);
+        }
+
+        if (defenceToughness > 0) {
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defence Toughness", defenceToughness, AttributeModifier.Operation.ADD_NUMBER);
+            meta.addAttributeModifier(Attribute.GENERIC_ARMOR_TOUGHNESS, modifier);
         }
 
         for (Map.Entry<Enchantment, Integer> entry : enchants.entrySet()) {
@@ -208,6 +217,11 @@ public class ItemBuilder {
 
     public ItemBuilder setDefence(double defence) {
         this.defence = defence;
+        return this;
+    }
+
+    public ItemBuilder setDefenceToughness(double defenceToughness) {
+        this.defenceToughness = defenceToughness;
         return this;
     }
 

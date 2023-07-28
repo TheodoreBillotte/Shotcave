@@ -1,5 +1,25 @@
 NoobChestplate:
-  type: LEATHER_CHESTPLATE
-  name: "Noob Chestplate"
+  item:
+    type: LEATHER_CHESTPLATE
+    name: "Noob Chestplate"
+  defence: 5
+  defence-toughness: 0
+  speed: 1
+
+ProChestplate:
+  item:
+    type: LEATHER_CHESTPLATE
+    name: "Pro Chestplate"
   defence: 10
-  speed: 10
+  defence-toughness: 0
+  speed: 1
+
+GodChestplate:
+  item:
+    type: LEATHER_CHESTPLATE
+    name: "God Chestplate"
+  defence: 10
+  defence-toughness: 10
+  speed: 1
+
+

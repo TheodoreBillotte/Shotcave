@@ -53,7 +53,6 @@ public class EnemiesEvent implements Listener {
         Weapon weapon = Weapon.getWeapon(player);
         DataManager weaponData = Weapon.getWeaponData(player);
         if (weapon == null || weaponData == null) {
-            event.setCancelled(true);
             return;
         }
 

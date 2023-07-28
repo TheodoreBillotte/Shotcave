@@ -14,8 +14,6 @@ import fr.theobosse.roguelike.generation.roomblocks.SpawnerBlock;
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.Material;
-import org.bukkit.entity.EntityType;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -63,6 +61,7 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("purge")).setExecutor(new PurgeCommand());
         Objects.requireNonNull(getCommand("spawner")).setExecutor(new SpawnerCommand());
         Objects.requireNonNull(getCommand("game")).setExecutor(new GameCommand());
+        Objects.requireNonNull(getCommand("player")).setExecutor(new PlayerCommand());
 
         // Autocompletion
         Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());
@@ -71,6 +70,8 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("spawner")).setTabCompleter(new MobCommand());
 
         // EVENTS
+        pm.registerEvents(new PlayerEvent(), this);
+        pm.registerEvents(new PlayerInventoryEvent(), this);
         pm.registerEvents(new LootCrateEvent(), this);
         pm.registerEvents(new EnemiesEvent(), this);
         pm.registerEvents(new CollectibleEvent(), this);

@@ -1,0 +1,172 @@
+package fr.theobosse.roguelike.death;
+
+import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.objects.PlayerManager;
+import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.ui.UIManager;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.EulerAngle;
+import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+
+public class Corpse {
+    public static double FAINT_TIME = 40_000.0;
+    public static double REVIVE_TIME = 3000;
+
+    public static void spawn(Player player) {
+        Location location = player.getLocation();
+
+        ArmorStand corpse = summonArmorStand(location, player);
+
+        double deathTime = System.currentTimeMillis();
+        String playerName = player.getDisplayName();
+
+        DataManager dataManager = new DataManager(corpse);
+        dataManager.setString("type", "corpse");
+        dataManager.setString("player", player.getUniqueId().toString());
+        dataManager.setDouble("death-time", System.currentTimeMillis());
+
+        new CorpseRunnable(player, corpse, deathTime).runTaskTimer(RogueLike.instance, 0, 1);
+    }
+
+    private static ArmorStand summonArmorStand(Location location, Player player) {
+        ArmorStand corpse = location.getWorld().spawn(location.add(new Vector(0, -0.5, 0)), ArmorStand.class);
+        // Thanks to https://haselkern.com/Minecraft-ArmorStand/
+        // Properties
+        corpse.setCustomNameVisible(true);
+        corpse.setInvulnerable(true);
+        corpse.setArms(true);
+        corpse.setBasePlate(false);
+        corpse.setGravity(false);
+        corpse.setGravity(false);
+
+        // Pose
+        corpse.setRotation(player.getLocation().getYaw(), corpse.getLocation().getPitch());
+        corpse.setBodyPose(GameMath.degEulerAngles(11f,350f,4f));
+        corpse.setHeadPose(GameMath.degEulerAngles(30f,346f,29f));
+        corpse.setLeftLegPose(GameMath.degEulerAngles(265f,342f,25f));
+        corpse.setRightLegPose(GameMath.degEulerAngles(259f,39f,338f));
+        corpse.setLeftArmPose(GameMath.degEulerAngles(327f,26f,330f));
+        corpse.setRightArmPose(GameMath.degEulerAngles(313f,35f,351f));
+
+        EntityEquipment corpseEquipment = corpse.getEquipment();
+        assert corpseEquipment != null;
+
+        // Head
+        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+        SkullMeta skullMeta = (SkullMeta) head.getItemMeta();
+        assert skullMeta != null;
+        skullMeta.setOwningPlayer(Bukkit.getOfflinePlayer(player.getUniqueId()));
+        head.setItemMeta(skullMeta);
+
+        corpseEquipment.setHelmet(head);
+        EntityEquipment playerEquipment = player.getEquipment();
+        if (playerEquipment != null) {
+            if (playerEquipment.getChestplate() != null)
+                corpseEquipment.setChestplate(playerEquipment.getChestplate());
+            else
+                corpseEquipment.setChestplate(new ItemStack(Material.LEATHER_CHESTPLATE));
+
+            if (playerEquipment.getLeggings() != null)
+                corpseEquipment.setLeggings(playerEquipment.getLeggings());
+            else
+                corpseEquipment.setLeggings(new ItemStack(Material.LEATHER_LEGGINGS));
+
+            if (playerEquipment.getBoots() != null)
+                corpseEquipment.setBoots(playerEquipment.getBoots());
+            else
+                corpseEquipment.setBoots(new ItemStack(Material.LEATHER_BOOTS));
+        }
+        corpseEquipment.setItemInMainHand(player.getInventory().getItemInMainHand());
+
+        return corpse;
+    }
+}
+
+class CorpseRunnable extends BukkitRunnable {
+    private final Player player;
+    private final Entity corpse;
+    private final double deathTime;
+    private HashMap<Player, Long> revivingPlayers;
+
+    public CorpseRunnable(Player player, Entity corpse, double deathTime) {
+        this.player = player;
+        this.corpse = corpse;
+        this.deathTime = deathTime;
+
+        this.revivingPlayers = new HashMap<>();
+        for (Player onlinePlayer: Bukkit.getOnlinePlayers()) {
+            this.revivingPlayers.put(onlinePlayer, -1L);
+        }
+    }
+
+    @Override
+    public void run() {
+        double remainingTime = Corpse.FAINT_TIME - (System.currentTimeMillis() - deathTime);
+        player.sendMessage("time " + remainingTime);
+
+        // Get nearby sneaking players
+        ArrayList<Entity> nearbySneakingPlayers = new ArrayList<>();
+        for (Entity entity: corpse.getNearbyEntities(1, 1, 2)) {
+            if (entity instanceof Player nearbyPlayer && nearbyPlayer.isSneaking()) {
+                nearbySneakingPlayers.add(nearbyPlayer);
+            }
+        }
+
+        // Update crouch timers
+        for (Player onlinePlayer: Bukkit.getOnlinePlayers()) {
+            if (nearbySneakingPlayers.contains(onlinePlayer)) {
+                if (onlinePlayer.isSneaking()) {
+                    // new sneaking player
+                    if (this.revivingPlayers.get(onlinePlayer) == -1L)
+                        this.revivingPlayers.put(onlinePlayer, System.currentTimeMillis());
+                } else {
+                    if (this.revivingPlayers.get(onlinePlayer) != -1L)
+                        this.revivingPlayers.put(onlinePlayer, -1L);
+                }
+            } else {
+                this.revivingPlayers.put(onlinePlayer, -1L);
+            }
+        }
+
+        // Revive player after enough tile has passed
+        for (Map.Entry<Player, Long> entry: this.revivingPlayers.entrySet()) {
+            double playerReviveBeginning = entry.getValue();
+            if (playerReviveBeginning != -1L) {
+                if (System.currentTimeMillis() - playerReviveBeginning >= Corpse.REVIVE_TIME) {
+                    PlayerManager.revive(player, entry.getKey(), corpse.getLocation());
+                    corpse.remove();
+                    this.cancel();
+                }
+            }
+        }
+
+        // Modify custom name
+        corpse.setCustomName("Remaining time: " + String.format("%.2f", remainingTime/1000) + " " +
+                UIManager.getBar((int) (remainingTime * 5), (int) (Corpse.FAINT_TIME * 5), 20,
+                        (remainingTime <= Corpse.FAINT_TIME * 0.2) ? "§c" : "§f")
+        );
+
+        // Remove after delay is over
+        if (remainingTime < 0) {
+            corpse.remove();
+            PlayerManager.onDeath(player);
+            this.cancel();
+        }
+    }
+}
+

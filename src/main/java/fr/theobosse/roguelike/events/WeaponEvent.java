@@ -44,6 +44,7 @@ public class WeaponEvent implements Listener {
         if (weapon == null)
             return;
 
+        // Any item can hit enemies
         ItemStack itemStack = player.getInventory().getItemInMainHand();
         if (player.getCooldown(itemStack.getType()) > 0) {
             return;

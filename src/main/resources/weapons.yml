@@ -31,7 +31,7 @@ Rifle:
   burstCount: 3
   burstDelay: 2
   item:
-    type: "IRON_HOE"
+    type: "NETHERITE_HOE"
     name: "§eRifle"
     lore: [ "§7Pew pew pew" ]
   sound:

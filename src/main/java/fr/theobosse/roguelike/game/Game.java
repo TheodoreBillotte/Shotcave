@@ -1,19 +1,30 @@
 package fr.theobosse.roguelike.game;
 
+import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.joml.Vector2i;
+import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
 
+    private final List<DungeonGenerator.GenerationInfo> generationInfos = new ArrayList<>();
+    private final List<Entity> mobs = new ArrayList<>();
     private final GameStructure structure;
     private final List<GamePlayer> players;
+    private final Location dungeonStart;
+    private final Location dungeonLoc;
+    private final GameRunnable runnable;
     private final Player host;
-    private final Location startLoc;
+    private int currentLevel;
     private GameState state;
 
     public Game(GameStructure structure, Player host) {
@@ -21,17 +32,38 @@ public class Game {
         this.players = new ArrayList<>();
         this.host = host;
         this.state = GameState.WAITING;
-
-        players.add(new GamePlayer(host, this));
+        this.currentLevel = 0;
+        this.runnable = new GameRunnable(this);
         GameManager.addGame(this);
 
-        this.startLoc = new Location(structure.getWorld(), 0, 200, 0);
-        Location dungeonSpawn = startLoc.clone().subtract(1, 1 - structure.getLevels().get(0).getRoomHeight(), 1);
+        this.dungeonLoc = new Location(structure.getWorld(), 0, 200, 0);
+        Location dungeonSpawn = dungeonLoc.clone().subtract(1, 1 - structure.getLevels().get(0).getRoomHeight(), 1);
+
+        int i = 0;
+        int startPos = 0;
+        Vector3i previous = null;
         for (Level level : structure.getLevels()) {
+            int size = structure.getDungeonSize() / level.getRoomSize();
+            if (previous == null)
+                previous = new Vector3i(size / 2, dungeonLoc.getBlockY(), size / 2);
+
             dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
-            level.getGenerator().generate(dungeonSpawn);
+            DungeonGenerator.GenerationInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
+
+            if (i == 0) startPos = size / 2 * level.getRoomSize();
+
+            generationInfos.add(info);
+            previous.x = info.endPos().x;
+            previous.y -= level.getRoomHeight();
+            previous.z = info.endPos().z;
+            i++;
         }
-        host.teleport(startLoc);
+        this.dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
+        join(host);
+    }
+
+    private Vector3i cloneVector(Vector3i vector) {
+        return new Vector3i(vector.x, vector.y, vector.z);
     }
 
     public GameState getState() {
@@ -48,6 +80,30 @@ public class Game {
 
     public Player getHost() {
         return host;
+    }
+
+    public GameRunnable getRunnable() {
+        return runnable;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public List<DungeonGenerator.GenerationInfo> getGenerationInfos() {
+        return generationInfos;
+    }
+
+    public Location getDungeonLoc() {
+        return dungeonLoc;
+    }
+
+    public Location getDungeonStart() {
+        return dungeonStart;
+    }
+
+    public List<Entity> getMobs() {
+        return mobs;
     }
 
     public void setState(GameState state) {
@@ -72,17 +128,79 @@ public class Game {
 
     public void join(Player player) {
         addPlayer(player);
-        // TODO: Teleport player to the game
+        player.teleport(dungeonStart);
     }
 
     public void leave(Player player) {
+        if (state == GameState.IN_GAME) {
+            player.sendMessage("§cVous ne pouvez pas quitter la partie en cours !");
+            return;
+        }
+
         removePlayer(player);
-        // TODO: Teleport player to the lobby
+        player.teleport(structure.getLobby());
+
+        if (players.isEmpty())
+            GameManager.removeGame(this);
     }
 
     public void start() {
-        setState(GameState.STARTING);
-        // TODO: Start the game
+//        if (players.size() < 2) {
+//            host.sendMessage("§cVous devez être au moins 2 joueurs pour commencer la partie !");
+//            return;
+//        }
+
+        if (state != GameState.WAITING) {
+            host.sendMessage("§cLa partie a déjà commencé !");
+            return;
+        }
+        setState(GameState.IN_GAME);
+        Level level = structure.getLevels().get(0);
+        DungeonGenerator.GenerationInfo info = generationInfos.get(0);
+        level.getNaturalSpawn().spawnMobs(level, info, dungeonLoc, mobs);
+
+        players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(dungeonStart));
+        runnable.runTaskTimer(RogueLike.instance, 20, 20);
+    }
+
+    public void end() {
+        setState(GameState.ENDING);
+        players.forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            player.sendTitle("§aVictory !", "§7You just finished the dungeon !", 10, 70, 20);
+        });
+
+        Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
+            players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(structure.getLobby()));
+            GameManager.removeGame(this);
+        }, 20 * 10);
+        runnable.cancel();
+    }
+
+    public void levelCleared() {
+        currentLevel++;
+        if (currentLevel >= structure.getLevels().size()) {
+            end();
+            return;
+        }
+
+        Level level = structure.getLevels().get(currentLevel);
+
+        // Clear mobs from the previous level
+        mobs.forEach(e -> {
+            if (e != null) e.remove();
+        });
+        mobs.clear();
+
+        // Spawn mobs for the next level
+        DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
+        Location dungeonLoc = this.dungeonLoc.clone();
+        dungeonLoc.setY(info.startPos().y);
+        level.getNaturalSpawn().spawnMobs(level, info, dungeonLoc, mobs);
+
+        // Teleport players to the next level
+        Location newStart = dungeonLoc.clone().add(info.startPos().x * level.getRoomSize(), 0, info.startPos().z * level.getRoomSize());
+        players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(newStart));
     }
 
     public enum GameState {

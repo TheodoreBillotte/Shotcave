@@ -19,7 +19,6 @@ public class Level {
     private NaturalSpawn naturalSpawn;
 
     private final int dungeonRooms;
-    private final int gridSize;
     private final int roomSize;
     private final int roomHeight;
     private final int branchSize;
@@ -33,7 +32,6 @@ public class Level {
     public Level(ConfigurationSection section) {
         this.name = section.getName();
         dungeonRooms = section.getInt("dungeon-rooms", 100);
-        gridSize = section.getInt("grid-size", 20);
         roomSize = section.getInt("room-size", 4);
         roomHeight = section.getInt("room-height", 8);
         branchSpawnChance = section.getInt("branch-spawn-chance", 20);
@@ -71,6 +69,7 @@ public class Level {
 
     public static void load() {
         YamlConfiguration config = Configs.getConfig("levels");
+        if (config == null) return;
         for (String levelName : config.getKeys(false)) {
             ConfigurationSection section = config.getConfigurationSection(levelName);
             if (section == null) continue;
@@ -94,10 +93,6 @@ public class Level {
         return naturalSpawn;
     }
 
-    public static HashMap<String, Level> getLevels() {
-        return levels;
-    }
-
     public int getMainRotationChance() {
         return mainRotationChance;
     }
@@ -116,10 +111,6 @@ public class Level {
 
     public int getBranchSize() {
         return branchSize;
-    }
-
-    public int getGridSize() {
-        return gridSize;
     }
 
     public int getRoomSize() {

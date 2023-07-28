@@ -28,6 +28,7 @@ public class GameStructure {
     private final String name;
     private final World world;
     private final Location lobby;
+    private final int dungeonSize;
 
     public GameStructure(ConfigurationSection section) {
         this.name = section.getName();
@@ -36,6 +37,7 @@ public class GameStructure {
         this.friendlyFire = section.getBoolean("friendly-fire", false);
         this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
         this.equipments = new GameEquipment(section.getConfigurationSection("equipments"));
+        this.dungeonSize = section.getInt("dungeon-size", 500);
         String worldName = section.getString("world");
 
         if (worldName == null)
@@ -74,6 +76,14 @@ public class GameStructure {
 
     public Location getLobby() {
         return lobby;
+    }
+
+    public int getDungeonSize() {
+        return dungeonSize;
+    }
+
+    public boolean isFriendlyFire() {
+        return friendlyFire;
     }
 
     public static void load() {

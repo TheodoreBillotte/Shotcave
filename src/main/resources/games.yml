@@ -3,15 +3,10 @@ name:
   lobby:
     world: world
     x: 0
-    y: 0
+    y: 200
     z: 0
   dungeon-size: 500
   levels:
-    - dungeon
-    - dungeon
-    - dungeon
-    - dungeon
-    - dungeon
     - dungeon
     - dungeon
     - dungeon

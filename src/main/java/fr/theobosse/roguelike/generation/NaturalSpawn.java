@@ -1,12 +1,15 @@
 package fr.theobosse.roguelike.generation;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Enemy;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class NaturalSpawn {
 
@@ -49,9 +52,33 @@ public class NaturalSpawn {
 
         for (int y = 0; y < level.getRoomHeight(); y++)
             if (!(world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y, loc.getBlockZ()).getType().isSolid() ||
-                world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y + 1, loc.getBlockZ()).getType().isSolid()))
+                world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y + 1, loc.getBlockZ()).getType().isSolid()) &&
+                world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y - 1, loc.getBlockZ()).getType().isSolid())
                 return getRandomMob().spawn(loc.clone().add(.5, y, .5));
         return null;
+    }
+
+    public void spawnMobs(Level level, DungeonGenerator.GenerationInfo generation, Location loc, List<Entity> mobs) {
+        Location spawnLoc = loc.clone();
+
+        Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
+            DungeonGenerator.GenerationRoomType roomType;
+            for (int ix = 0; ix < generation.maze().length; ix++) {
+                for (int iz = 0; iz < generation.maze().length; iz++) {
+
+                    roomType = generation.maze()[ix][iz];
+                    if (!(roomType == DungeonGenerator.GenerationRoomType.ROOM || roomType == DungeonGenerator.GenerationRoomType.BRANCH))
+                        continue;
+
+                    for (int x = 0; x < level.getRoomSize(); x++) {
+                        for (int z = 0; z < level.getRoomSize(); z++) {
+                            Location blockLoc = spawnLoc.clone().add(ix * level.getRoomSize() + x, 0, iz * level.getRoomSize() + z);
+                            Bukkit.getScheduler().runTask(RogueLike.instance, () -> mobs.add(spawnMob(blockLoc)));
+                        }
+                    }
+                }
+            }
+        });
     }
 
     private record MobSpawn(Enemy enemy, int chance) {}

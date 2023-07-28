@@ -15,48 +15,47 @@ import java.util.Stack;
 
 public class DungeonGenerator {
     private final Level level;
-
-    private final DungeonGenerator.GenerationRoomType[][] maze;
     private final PerlinNoiseGenerator noiseGenerator;
 
     public DungeonGenerator(Level level) {
-        this.level = level;
-
-        this.maze = new GenerationRoomType[this.level.getGridSize()][this.level.getGridSize()];
         this.noiseGenerator = new PerlinNoiseGenerator(42);
-        clearMaze();
+        this.level = level;
     }
 
-    private void clearMaze() {
-        for (int i = 0; i < level.getGridSize(); i++)
-            for (int j = 0; j < level.getGridSize(); j++)
+    private void clearMaze(GenerationRoomType[][] maze) {
+        for (int i = 0; i < maze.length; i++)
+            for (int j = 0; j < maze.length; j++)
                 maze[i][j] = GenerationRoomType.VOID;
     }
 
-    private void generateMaze() {
-        int mid = (int) (level.getGridSize() / 2);
-        int x = mid, y = mid, i = 0;
+    private Vector3i generateMaze(GenerationRoomType[][] maze, Vector3i start) {
+        int x = start.x, z = start.z, i = 0;
         Vector2i mov = new Vector2i(1, 0);
+        Vector3i end = new Vector3i(0, 0, 0);
         Stack<MazeMove> stack = new Stack<>();
 
         while (i < level.getDungeonRooms()) {
-            maze[x][y] = (i == 0) ? GenerationRoomType.START : GenerationRoomType.ROOM;
+            maze[x][z] = (i == 0) ? GenerationRoomType.START : GenerationRoomType.ROOM;
 
-            if (!findValidMove(mov, x, y)) {
+            if (!findValidMove(maze, mov, x, z)) {
                 if (stack.empty()) {
                     break;
                 } else {
                     MazeMove move = stack.pop();
                     x = move.x;
-                    y = move.y;
+                    z = move.y;
                 }
             } else {
-                stack.push(new MazeMove(x, y));
+                stack.push(new MazeMove(x, z));
                 x += mov.x;
-                y += mov.y;
+                z += mov.y;
                 i++;
-                if (i == level.getDungeonRooms())
-                    maze[x][y] = GenerationRoomType.END;
+                if (i == level.getDungeonRooms()) {
+                    maze[x][z] = GenerationRoomType.END;
+                    end.x = x;
+                    end.y = start.y;
+                    end.z = z;
+                }
             }
         }
 
@@ -64,10 +63,11 @@ public class DungeonGenerator {
             int rnd = (int) (Math.random() * 100);
             if (rnd < 100 - level.getBranchSpawnChance()) continue;
             x = move.x;
-            y = move.y;
-            if (maze[x][y] == GenerationRoomType.ROOM)
-                generateBranch(x, y);
+            z = move.y;
+            if (maze[x][z] == GenerationRoomType.ROOM)
+                generateBranch(maze, x, z);
         }
+        return end;
     }
 
     private void findNewDir(Vector2i mov) {
@@ -84,12 +84,12 @@ public class DungeonGenerator {
         else rotateRight(mov);
     }
 
-    private void generateBranch(int x, int y) {
+    private void generateBranch(GenerationRoomType[][] maze, int x, int y) {
         Vector2i mov = new Vector2i(1, 0);
         int newX, newY;
 
         for (int i = 0; i < level.getBranchSize(); i++) {
-            if (!findValidBranchMove(mov, x, y))
+            if (!findValidBranchMove(maze, mov, x, y))
                 return;
             newX = x + mov.x;
             newY = y + mov.y;
@@ -99,13 +99,13 @@ public class DungeonGenerator {
         }
     }
 
-    private boolean findValidMove(Vector2i mov, int x, int y) {
+    private boolean findValidMove(GenerationRoomType[][] maze, Vector2i mov, int x, int y) {
         findNewBranchDir(mov);
         int newX = x + mov.x;
         int newY = y + mov.y;
 
         for (int i = 0; i < 3; i++) {
-            if (newX < 0 || newX >= level.getGridSize() || newY < 0 || newY >= level.getGridSize() || maze[newX][newY] != GenerationRoomType.VOID) {
+            if (newX < 0 || newX >= maze.length || newY < 0 || newY >= maze.length || maze[newX][newY] != GenerationRoomType.VOID) {
                 rotateRight(mov);
                 newX = x + mov.x;
                 newY = y + mov.y;
@@ -114,13 +114,13 @@ public class DungeonGenerator {
         return false;
     }
 
-    private boolean findValidBranchMove(Vector2i mov, int x, int y) {
+    private boolean findValidBranchMove(GenerationRoomType[][] maze, Vector2i mov, int x, int y) {
         findNewDir(mov);
         int newX = x + mov.x;
         int newY = y + mov.y;
 
         for (int i = 0; i < 3; i++) {
-            if (newX < 0 || newX >= level.getGridSize() || newY < 0 || newY >= level.getGridSize() || maze[newX][newY] != GenerationRoomType.VOID) {
+            if (newX < 0 || newX >= maze.length || newY < 0 || newY >= maze.length || maze[newX][newY] != GenerationRoomType.VOID) {
                 rotateRight(mov);
                 newX = x + mov.x;
                 newY = y + mov.y;
@@ -157,53 +157,55 @@ public class DungeonGenerator {
         return getRandomDungeonBlock(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
     }
 
-    public void generate(Location location) {
-        generateMaze();
+    public GenerationInfo generate(Location location, int size, Vector3i start) {
+        GenerationRoomType[][] maze = new GenerationRoomType[size][size];
+        clearMaze(maze);
+        Vector3i end = generateMaze(maze, start);
         World world = location.getWorld();
-        if (world == null) return;
+        if (world == null) return null;
 
-        for (int i = 0; i < level.getGridSize(); i++) {
-            for (int j = 0; j < level.getGridSize(); j++) {
+        for (int i = 0; i < maze.length; i++) {
+            for (int j = 0; j < maze.length; j++) {
                 if (maze[i][j] != GenerationRoomType.VOID) {
-                    spawnWalls(location, i, j);
-                    spawnRoom(location, i, j);
+                    spawnWalls(maze, location, i, j);
+                    spawnRoom(maze, location, i, j);
                 }
             }
         }
-        clearMaze();
+        return new GenerationInfo(start, end, maze);
     }
 
-    private int getRoomRotation(int i, int j, Room.RoomType type) {
+    private int getRoomRotation(GenerationRoomType[][] maze, int i, int j, Room.RoomType type) {
         if (type == Room.RoomType.DEAD_END) {
             if (i > 0 && maze[i - 1][j] != GenerationRoomType.VOID) return 3;
-            if (i < level.getGridSize() - 1 && maze[i + 1][j] != GenerationRoomType.VOID) return 1;
+            if (i < maze.length - 1 && maze[i + 1][j] != GenerationRoomType.VOID) return 1;
             if (j > 0 && maze[i][j - 1] != GenerationRoomType.VOID) return 0;
             return 2;
         }
         if (type == Room.RoomType.TUNNEL) {
             int rnd = ((int) (Math.random() * 2)) * 2;
-            if ((i == level.getGridSize() - 1 || maze[i + 1][j] == GenerationRoomType.VOID) && (i == 0 || maze[i - 1][j] == GenerationRoomType.VOID)) return rnd;
+            if ((i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.VOID) && (i == 0 || maze[i - 1][j] == GenerationRoomType.VOID)) return rnd;
             return 1 + rnd;
         }
         if (type == Room.RoomType.ONE_WALL) {
-            if (i == level.getGridSize() - 1 || maze[i + 1][j] == GenerationRoomType.VOID) return 0;
-            if (j == level.getGridSize() - 1 || maze[i][j + 1] == GenerationRoomType.VOID) return 1;
+            if (i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.VOID) return 0;
+            if (j == maze.length - 1 || maze[i][j + 1] == GenerationRoomType.VOID) return 1;
             if (i == 0 || maze[i - 1][j] == GenerationRoomType.VOID) return 2;
             return 3;
         }
         if (type == Room.RoomType.CORNER) {
-            if (i == level.getGridSize() - 1 || maze[i + 1][j] == GenerationRoomType.VOID) {
-                if (j == level.getGridSize() - 1 || maze[i][j + 1] == GenerationRoomType.VOID) return 1;
+            if (i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.VOID) {
+                if (j == maze.length - 1 || maze[i][j + 1] == GenerationRoomType.VOID) return 1;
                 return 0;
             }
-            if (j == level.getGridSize() - 1 || maze[i][j + 1] == GenerationRoomType.VOID) return 2;
+            if (j == maze.length - 1 || maze[i][j + 1] == GenerationRoomType.VOID) return 2;
             return 3;
         }
 
         return (int) (Math.random() * 4);
     }
 
-    private Room.RoomType getRoomType(int i, int j) {
+    private Room.RoomType getRoomType(GenerationRoomType[][] maze, int i, int j) {
         GenerationRoomType type = maze[i][j];
 
         if (type == GenerationRoomType.START) return Room.RoomType.ENTRY;
@@ -211,15 +213,15 @@ public class DungeonGenerator {
 
         int cnt = 0;
         if (i == 0 || maze[i - 1][j] == GenerationRoomType.VOID) cnt++;
-        if (i == level.getGridSize() - 1 || maze[i + 1][j] == GenerationRoomType.VOID) cnt++;
+        if (i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.VOID) cnt++;
         if (j == 0 || maze[i][j - 1] == GenerationRoomType.VOID) cnt++;
-        if (j == level.getGridSize() - 1 || maze[i][j + 1] == GenerationRoomType.VOID) cnt++;
+        if (j == maze.length - 1 || maze[i][j + 1] == GenerationRoomType.VOID) cnt++;
 
         if (cnt == 3)
             return Room.RoomType.DEAD_END;
         if (cnt == 2)
-            if (((i == 0 || maze[i - 1][j] == GenerationRoomType.VOID) && (i == level.getGridSize() - 1 || maze[i + 1][j] == GenerationRoomType.VOID)) ||
-                    ((j == 0 || maze[i][j - 1] == GenerationRoomType.VOID) && (j == level.getGridSize() - 1 || maze[i][j + 1] == GenerationRoomType.VOID)))
+            if (((i == 0 || maze[i - 1][j] == GenerationRoomType.VOID) && (i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.VOID)) ||
+                    ((j == 0 || maze[i][j - 1] == GenerationRoomType.VOID) && (j == maze.length - 1 || maze[i][j + 1] == GenerationRoomType.VOID)))
                 return Room.RoomType.TUNNEL;
             else
                 return Room.RoomType.CORNER;
@@ -260,7 +262,7 @@ public class DungeonGenerator {
         return rooms.get(0);
     }
 
-    private void spawnRoom(Location loc, int roomPosX, int roomPosZ) {
+    private void spawnRoom(GenerationRoomType[][] maze, Location loc, int roomPosX, int roomPosZ) {
         int x = loc.getBlockX();
         int y = loc.getBlockY();
         int z = loc.getBlockZ();
@@ -271,8 +273,8 @@ public class DungeonGenerator {
         World world = loc.getWorld();
         assert world != null;
 
-        Room.RoomType type = getRoomType(roomPosX, roomPosZ);
-        int roomRotation = getRoomRotation(roomPosX, roomPosZ, type);
+        Room.RoomType type = getRoomType(maze, roomPosX, roomPosZ);
+        int roomRotation = getRoomRotation(maze, roomPosX, roomPosZ, type);
         StructureRotation rotation = StructureRotation.values()[roomRotation];
         Room spawnedRoom = getRoomToSpawn(type);
 
@@ -305,14 +307,12 @@ public class DungeonGenerator {
                         block.setType(Material.AIR, false);
                     }
                 }
-                if (type != Room.RoomType.ENTRY && type != Room.RoomType.BOSS)
-                    level.getNaturalSpawn().spawnMob(new Location(world, blockX, y, blockZ));
             }
         }
     }
 
-    private void spawnWalls(Location loc, int i, int j) {
-        int roomSize = level.getRoomSize(), roomHeight = level.getRoomHeight(), gridSize = level.getGridSize();
+    private void spawnWalls(GenerationRoomType[][] maze, Location loc, int i, int j) {
+        int roomSize = level.getRoomSize(), roomHeight = level.getRoomHeight(), gridSize = maze.length;
         int x = loc.getBlockX(), y = loc.getBlockY(), z = loc.getBlockZ();
         World world = loc.getWorld();
         assert world != null;
@@ -339,14 +339,6 @@ public class DungeonGenerator {
         }
     }
 
-    public PerlinNoiseGenerator getNoiseGenerator() {
-        return noiseGenerator;
-    }
-
-    public DungeonGenerator.GenerationRoomType[][] getMaze() {
-        return maze;
-    }
-
     private static class MazeMove {
         public int x;
         public int y;
@@ -357,7 +349,7 @@ public class DungeonGenerator {
         }
     }
 
-    private enum GenerationRoomType {
+    public enum GenerationRoomType {
         VOID,
         START,
         END,
@@ -365,5 +357,5 @@ public class DungeonGenerator {
         BRANCH
     }
 
-    public record GenerationInfo(int endX, int endY, int spawnedMobs) { }
+    public record GenerationInfo(Vector3i startPos, Vector3i endPos, DungeonGenerator.GenerationRoomType[][] maze) { }
 }

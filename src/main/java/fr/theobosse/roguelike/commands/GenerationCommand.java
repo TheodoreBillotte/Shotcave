@@ -6,6 +6,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3i;
 
 public class GenerationCommand implements CommandExecutor {
 
@@ -30,7 +31,7 @@ public class GenerationCommand implements CommandExecutor {
 
         Player player = (Player) sender;
         player.sendMessage("§aGénération du donjon en cours...");
-        level.getGenerator().generate(player.getLocation());
+        level.getGenerator().generate(player.getLocation(), 50, new Vector3i(25, player.getLocation().getBlockY(), 25));
         player.sendMessage("§aGénération du donjon terminée !");
         return true;
     }

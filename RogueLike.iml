@@ -13,8 +13,5 @@
         </autoDetectTypes>
       </configuration>
     </facet>
-    <facet type="Python" name="Python">
-      <configuration sdkName="Python 3.11 (RogueLikeMC)" />
-    </facet>
   </component>
 </module>

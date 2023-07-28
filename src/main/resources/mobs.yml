@@ -55,16 +55,16 @@ CaveWarden:
 
 SuperWolf:
   hp: 5
-  name: "§dSuperWolf"
+  name: "§dSuper Wolf"
   damage: 1
   speed: 1.75
   entity-type: WOLF
   is-enemy: false
   mob-life-duration: 200
 
-SuperBob:
+SuperHusk:
   hp: 30
-  name: "§dSuperBob"
+  name: "§dSuper Husk"
   damage: 3
   speed: 2
   entity-type: HUSK
@@ -80,7 +80,7 @@ SuperBob:
 
 SuperSliverfish:
   hp: 1
-  name: "§dSuperSliverfish"
+  name: "§dSuper Sliverfish"
   damage: 1
   speed: 1.5
   entity-type: SILVERFISH

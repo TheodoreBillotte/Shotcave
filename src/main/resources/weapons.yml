@@ -32,7 +32,7 @@ Rifle:
   burstDelay: 2
   item:
     type: "IRON_HOE"
-    name: "§ePistol"
+    name: "§eRifle"
     lore: [ "§7Pew pew pew" ]
   sound:
     shoot:
@@ -93,7 +93,7 @@ Sniper:
 FlameThrower:
   category: raycast
   max-ammo: 100
-  damage: 0.2
+  damage: 0.5
   is-fire: true
   fire-len: 60
   spread: 1
@@ -216,7 +216,7 @@ WandOfTheHusk:
   cooldown: 400
   attack-speed: 0.1
   durability: 100
-  summon-mob: SuperBob
+  summon-mob: SuperHusk
   item:
     type: "GREEN_CANDLE"
     name: "§eWand Of The Husk"

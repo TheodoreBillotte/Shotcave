@@ -28,7 +28,7 @@ public class Weapon {
     private String id;
     private String name; // This doesn't seem to be used, remove?
     private String description;
-    private int damage;
+    private double damage;
     private int cooldown;
     private int burstCount;
 
@@ -66,7 +66,7 @@ public class Weapon {
         this.burstDelay = section.getInt("burstDelay", 5);
         this.category = section.getString("category");
         this.description = section.getString("description", "");
-        this.damage = section.getInt("damage", 5);
+        this.damage = section.getDouble("damage", 5);
         this.cooldown = section.getInt("cooldown", 1);
         this.speed = section.getDouble("speed", 0.0d);
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
@@ -228,7 +228,7 @@ public class Weapon {
         return isFire;
     }
 
-    public int getDamage() {
+    public double getDamage() {
         return damage;
     }
 

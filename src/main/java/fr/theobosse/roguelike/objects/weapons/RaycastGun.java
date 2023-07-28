@@ -89,7 +89,7 @@ public class RaycastGun extends Gun {
             world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1,
                     new Particle.DustOptions(Color.GRAY, 0.3F));
             } else {
-                world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1);
+                world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, .01);
             }
         }
     }

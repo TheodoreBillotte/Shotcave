@@ -28,7 +28,7 @@ public class ItemBuilder {
     private String name;
     private int amount;
     private short dura;
-    private int damage;
+    private double damage;
     private double attackSpeed;
     private double speed;
 
@@ -163,7 +163,7 @@ public class ItemBuilder {
         return attackSpeed;
     }
 
-    public int getDamage() {
+    public double getDamage() {
         return damage;
     }
 
@@ -217,7 +217,7 @@ public class ItemBuilder {
         return this;
     }
 
-    public ItemBuilder setDamage(int damage) {
+    public ItemBuilder setDamage(double damage) {
         this.damage = damage;
         return this;
     }

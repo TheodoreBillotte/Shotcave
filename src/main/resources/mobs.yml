@@ -73,7 +73,7 @@ SuperBob:
 SuperSliverfish:
   hp: 1
   name: "§dSuperSliverfish"
-  damage: .5
+  damage: 1
   speed: 1.5
   entity-type: SILVERFISH
   is-enemy: false

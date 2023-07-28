@@ -12,11 +12,15 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
+import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
+import java.lang.annotation.Target;
 import java.util.ArrayList;
+
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -155,14 +159,20 @@ public class Enemy {
                     as.remove();
                     Enemy.die(mob);
                 }
-                //TODO : Stop être nul(l).e.s
-                if (mob.getTarget() == null || mob.getTarget().isDead() || mob.getTarget() instanceof Player || !isEnemy(mob.getTarget())) {
-                    for (Entity entity : mob.getNearbyEntities(10, 10, 10)) {
-                        if (entity instanceof LivingEntity && entity != mob && isEnemy(entity)) {
-                            mob.setTarget((LivingEntity) entity);
-                            break;
-                        }
+
+                if (mob.getTarget() == null || mob.getTarget().isDead()) {
+
+                    Entity clossestEnemy = null;
+                    double distMin = 100;
+
+                for (Entity entity : mob.getNearbyEntities(10, 3, 10)){
+                    double newdist = entity.getLocation().distance(mob.getLocation());
+                    if ( newdist <= distMin && entity instanceof LivingEntity && entity != mob && isEnemy(entity) && !(entity instanceof Player)){
+                        distMin = newdist;
+                        clossestEnemy = entity;
                     }
+                    mob.setTarget((LivingEntity) clossestEnemy);
+                }
                 }
             });
         }
@@ -297,9 +307,9 @@ public class Enemy {
 
         double life = dataManager.getDouble("life");
         int lifeInt = (int) Math.ceil(life);
-        entity.setCustomName("§c❤ §r" + lifeInt + " " +
+        entity.setCustomName("§c❤ " + (isEnemy ? "§r" : "§a") + lifeInt + " " +
                 UIManager.getBar((int) Math.round(life), (int) this.life,
-                        GameMath.clamp((int) (this.life / 4), 5, 50)
+                        GameMath.clamp((int) (this.life / 4), 5, 50), (isEnemy ? "§r" : "§a")
                 ));
     }
 

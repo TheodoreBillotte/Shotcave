@@ -134,16 +134,16 @@ public class ItemBuilder {
         for (ItemFlag flag : flags)
             meta.addItemFlags(flag);
 
-        if (section.contains("Skull")) {
+        if (section.contains("skull")) {
             if (material == Material.PLAYER_HEAD && meta instanceof SkullMeta) {
-                ((SkullMeta) meta).setOwner(section.getString("Skull"));
+                ((SkullMeta) meta).setOwner(section.getString("skull"));
             }
         }
 
-        if (section.contains("Color")) {
+        if (section.contains("color")) {
             if (material == Material.LEATHER_BOOTS || material == Material.LEATHER_CHESTPLATE || material == Material.LEATHER_HELMET || material == Material.LEATHER_LEGGINGS) {
-                if (section.contains("Color.R") && section.contains("Color.G") && section.contains("Color.B")) {
-                    ((LeatherArmorMeta) meta).setColor(Color.fromBGR(section.getInt("Color.B"), section.getInt("Color.G"), section.getInt("Color.R")));
+                if (section.contains("color.r") && section.contains("color.g") && section.contains("color.b")) {
+                    ((LeatherArmorMeta) meta).setColor(Color.fromBGR(section.getInt("color.b"), section.getInt("color.g"), section.getInt("color.r")));
                 }
             }
         }

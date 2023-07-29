@@ -63,6 +63,11 @@ class RandomLawWeighted extends RandomLaw {
             sumWeights += lootEntry.getWeight();
         }
 
+        if (sumWeights == 0) {
+            DebugUtil.warning("RandomLawWeighted.getRandomItems: sum of loot weights is 0");
+            return itemStackList;
+        }
+
         for (int i = 0; i < this.quantity; i++) {
             LootEntry lootEntry = this.getRandomWeightedEntry(lootEntries, sumWeights);
             if (lootEntry instanceof LootEntryLootTable) {

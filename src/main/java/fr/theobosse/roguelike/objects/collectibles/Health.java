@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.objects.collectibles;
 
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.tools.PlayerUtil;
 import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -36,8 +37,7 @@ public class Health extends Collectible {
 
         int amount = itemDataManager.getInt("amount");
 
-        AttributeInstance attribute = Objects.requireNonNull(player.getAttribute(Attribute.GENERIC_MAX_HEALTH));
-        double maxHealth = attribute.getDefaultValue();
+        double maxHealth = PlayerUtil.getPlayerMaxHeath(player);
         int collectedHealth = this.doPickup(event.getItem(), (int) Math.round(player.getHealth()), (int) maxHealth);
         if (collectedHealth == 0)
             return;
@@ -53,10 +53,10 @@ public class Health extends Collectible {
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
 
-        double amountHearts = ((double) collectedHealth) / 2;
-        String amountDisplayed = amountHearts == ((int) amountHearts) ?
-                String.valueOf((int) amountHearts) :
-                String.valueOf(amountHearts);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§c+" + amountDisplayed + " ❤", 0.0, 30);
+//        double amountHearts = ((double) collectedHealth) / 2;
+//        String amountDisplayed = amountHearts == ((int) amountHearts) ?
+//                String.valueOf((int) amountHearts) :
+//                String.valueOf(amountHearts);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§c+" + collectedHealth + " ❤", 0.0, 30);
     }
 }

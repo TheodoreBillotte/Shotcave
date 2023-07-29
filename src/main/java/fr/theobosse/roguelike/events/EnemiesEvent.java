@@ -11,6 +11,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
 
 
@@ -97,5 +98,14 @@ public class EnemiesEvent implements Listener {
         player.damage(event.getDamage());
 
         Enemy.knockback(spider, player);
+    }
+
+    @EventHandler
+    public void onEnemyDeath(EntityDeathEvent event) {
+        if (!Enemy.isEnemy(event.getEntity())) {
+            return;
+        }
+
+        event.getDrops().clear();
     }
 }

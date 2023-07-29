@@ -2,12 +2,20 @@ RookieHelmet:
   item:
     material: LEATHER_HELMET
     name: "§6Rookie Helmet"
+    color:
+      r: 0
+      g: 0
+      b: 0
   defence: 2
 
 RookieChestplate:
   item:
     material: LEATHER_CHESTPLATE
     name: "§6Rookie Chestplate"
+    color:
+      r: 0
+      g: 0
+      b: 0
   max-health: 4
   defence: 5
 
@@ -15,6 +23,10 @@ RookieLeggings:
   item:
     material: LEATHER_LEGGINGS
     name: "§6Rookie Leggings"
+    color:
+      r: 0
+      g: 0
+      b: 0
   defence: 4
   speed: 5
 
@@ -22,6 +34,10 @@ RookieBoots:
   item:
     material: LEATHER_BOOTS
     name: "§6Rookie Boots"
+    color:
+      r: 0
+      g: 0
+      b: 0
   defence: 1
 
 ProChestplate:

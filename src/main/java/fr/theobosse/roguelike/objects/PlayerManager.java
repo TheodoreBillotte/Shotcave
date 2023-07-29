@@ -39,7 +39,7 @@ public class PlayerManager {
     }
 
     public static void revive(Player player, Player reviver, Location reviveLocation) {
-        DebugUtil.sendToAllPlayers("§a§l" + player.getDisplayName() + " was revived by ! §r[envoyé à tous les " +
+        DebugUtil.sendToAllPlayers("§a§l" + player.getDisplayName() + " was revived by " + reviver.getDisplayName() + "! §r[envoyé à tous les " +
                 "joueurs, changer à juste joueurs ds partie]");
 
         DataManager dataManager = new DataManager(player);

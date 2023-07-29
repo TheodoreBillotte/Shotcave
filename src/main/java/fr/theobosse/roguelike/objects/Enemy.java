@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.objects;
 
-import fr.theobosse.roguelike.death.Corpse;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
@@ -9,23 +8,18 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
-import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
-import java.lang.annotation.Target;
 import java.util.ArrayList;
 
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -267,7 +261,7 @@ public class Enemy {
 
     public void hurtRaycast(Damageable hitEntity, Player player) {
         Weapon weapon = Weapon.getWeapon(player);
-        Double ArmorBoost = Armor.getPlayerBulletDamage(player);
+        double ArmorBoost = Armor.getPlayerBulletDamage(player);
         if (weapon == null) {
             return;
         }

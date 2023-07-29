@@ -45,10 +45,10 @@ RookieBoots:
       b: 0
   defence: 1
 
-GodChestplate:
+DebugChestplate:
   item:
     material: LEATHER_CHESTPLATE
-    name: "§6God Chestplate"
+    name: "§6Debug Chestplate"
     color:
       r: 255
       g: 255

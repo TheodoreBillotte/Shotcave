@@ -11,7 +11,7 @@ name:
     - dungeon
     - dungeon
   end-kill-percent: 90
-  regeneration: true
+  regeneration: false
   friendly-fire: false
   difficulty:
     health-multiplier: 1.0

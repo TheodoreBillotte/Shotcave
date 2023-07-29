@@ -1,24 +1,31 @@
 package fr.theobosse.roguelike.objects;
 
+import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.loot.LootTableManager;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.ui.UIManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
+import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
+import java.lang.annotation.Target;
 import java.util.ArrayList;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -166,7 +173,7 @@ public class Enemy {
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
                     as.remove();
-                    this.die(mob);
+                    Enemy.die(mob);
                 }
 
                 if (mob.getType().equals(EntityType.WOLF) && ((Wolf) mob).isSitting()){((Wolf) mob).setSitting(false);}
@@ -252,6 +259,13 @@ public class Enemy {
             int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(), enemy.getMaxEnemyDeathSpawn());
             for (int i = 0; i < spawnAmount; i++) {
                 enemy.getEnemyDeathSpawn().spawn(loc);
+            }
+        }
+
+        for (Game game : GameManager.getGames()) {
+            if (game.getMobs().contains(entity)) {
+                game.getMobs().remove(entity);
+                break;
             }
         }
     }

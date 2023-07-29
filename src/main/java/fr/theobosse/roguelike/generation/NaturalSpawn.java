@@ -50,7 +50,7 @@ public class NaturalSpawn {
         World world = loc.getWorld();
         if (world == null) return null;
 
-        for (int y = 0; y < level.getRoomHeight(); y++)
+        for (int y = 0; y < level.getRoomHeight() - 2; y++)
             if (!(world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y, loc.getBlockZ()).getType().isSolid() ||
                 world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y + 1, loc.getBlockZ()).getType().isSolid()) &&
                 world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y - 1, loc.getBlockZ()).getType().isSolid())
@@ -73,7 +73,11 @@ public class NaturalSpawn {
                     for (int x = 0; x < level.getRoomSize(); x++) {
                         for (int z = 0; z < level.getRoomSize(); z++) {
                             Location blockLoc = spawnLoc.clone().add(ix * level.getRoomSize() + x, 0, iz * level.getRoomSize() + z);
-                            Bukkit.getScheduler().runTask(RogueLike.instance, () -> mobs.add(spawnMob(blockLoc)));
+                            Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
+                                Entity mob = spawnMob(blockLoc);
+                                if (mob != null)
+                                    mobs.add(mob);
+                            });
                         }
                     }
                 }

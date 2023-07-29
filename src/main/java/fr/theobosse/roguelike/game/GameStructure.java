@@ -29,6 +29,7 @@ public class GameStructure {
     private final World world;
     private final Location lobby;
     private final int dungeonSize;
+    private final double endKillPercentage;
 
     public GameStructure(ConfigurationSection section) {
         this.name = section.getName();
@@ -38,6 +39,7 @@ public class GameStructure {
         this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
         this.equipments = new GameEquipment(section.getConfigurationSection("equipments"));
         this.dungeonSize = section.getInt("dungeon-size", 500);
+        this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         String worldName = section.getString("world");
 
         if (worldName == null)
@@ -80,6 +82,10 @@ public class GameStructure {
 
     public int getDungeonSize() {
         return dungeonSize;
+    }
+
+    public double getEndKillPercentage() {
+        return endKillPercentage;
     }
 
     public boolean isFriendlyFire() {

@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.joml.Vector3i;
@@ -25,6 +26,7 @@ public class Game {
     private final Player host;
     private int currentLevel;
     private GameState state;
+    private int levelSpawnedMobs = 0;
 
     public Game(GameStructure structure, Player host) {
         this.structure = structure;
@@ -105,6 +107,18 @@ public class Game {
         return mobs;
     }
 
+    public int getLevelSpawnedMobs() {
+        return levelSpawnedMobs;
+    }
+
+    public void setLevelSpawnedMobs(int levelSpawnedMobs) {
+        this.levelSpawnedMobs = levelSpawnedMobs;
+    }
+
+    public void setCurrentLevel(int currentLevel) {
+        this.currentLevel = currentLevel;
+    }
+
     public void setState(GameState state) {
         this.state = state;
     }
@@ -157,6 +171,7 @@ public class Game {
         Level level = structure.getLevels().get(0);
         DungeonGenerator.GenerationInfo info = generationInfos.get(0);
         level.getNaturalSpawn().spawnMobs(level, info, dungeonLoc, mobs);
+        levelSpawnedMobs = mobs.size();
 
         players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(dungeonStart));
         runnable.runTaskTimer(RogueLike.instance, 20, 20);
@@ -177,6 +192,23 @@ public class Game {
     }
 
     public void levelCleared() {
+        Level level = structure.getLevels().get(currentLevel);
+        DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
+        Location endPos = dungeonLoc.clone().add(info.endPos().x * level.getRoomSize() - 1, 0, info.endPos().z * level.getRoomSize() - 1);
+        endPos.setY(info.endPos().y);
+
+        // remove the 4 center room blocks
+        System.out.printf("endPos: %s\n", endPos);
+        endPos.add(level.getRoomSize() / 2D, -1, level.getRoomSize() / 2D);
+        for (int x = 0; x < 2; x++) {
+            for (int z = 0; z < 2; z++) {
+                endPos.clone().subtract(x, 0, z).getBlock().setType(Material.AIR);
+                endPos.clone().subtract(x, 1, z).getBlock().setType(Material.AIR);
+            }
+        }
+    }
+
+    public void nextLevel() {
         currentLevel++;
         if (currentLevel >= structure.getLevels().size()) {
             end();
@@ -196,6 +228,7 @@ public class Game {
         Location dungeonLoc = this.dungeonLoc.clone();
         dungeonLoc.setY(info.startPos().y);
         level.getNaturalSpawn().spawnMobs(level, info, dungeonLoc, mobs);
+        levelSpawnedMobs = mobs.size();
 
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.startPos().x * level.getRoomSize(), 0, info.startPos().z * level.getRoomSize());

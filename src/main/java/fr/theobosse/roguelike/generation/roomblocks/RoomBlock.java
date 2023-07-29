@@ -7,7 +7,9 @@ import org.bukkit.block.Block;
 public interface RoomBlock {
 
     String getNamespace();
+
     void spawnBlock(DungeonGenerator generator, Location loc, String data);
+
     String getData(Block block);
 
 }

@@ -1,7 +1,6 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.*;
@@ -25,13 +24,13 @@ public class RaycastGun extends Gun {
 
         this.range = section.getDouble("range");
         this.rangeRandomness = section.getDouble("range-randomness");
-        this.rayParticle = Particle.valueOf(section.getString("ray-particle","REDSTONE"));
+        this.rayParticle = Particle.valueOf(section.getString("ray-particle", "REDSTONE"));
     }
 
     public void shootBullet(Player player, Vector shootDirection) {
         RaycastGun weapon = this;
         World world = player.getWorld();
-        double localRange = weapon.getRange() + (Math.random()*2 - 1) * weapon.getRangeRandomness();
+        double localRange = weapon.getRange() + (Math.random() * 2 - 1) * weapon.getRangeRandomness();
 
         Location eyeLocation = player.getEyeLocation();
 
@@ -68,7 +67,7 @@ public class RaycastGun extends Gun {
                 onHit(player, hitEntity);
 
             } else {
-                for (Player p: Bukkit.getOnlinePlayers()) {
+                for (Player p : Bukkit.getOnlinePlayers()) {
                     //p.sendMessage("WOW");
                 }
             }
@@ -81,9 +80,9 @@ public class RaycastGun extends Gun {
                 localRange : eyeLocation.distance(rayTraceResult.getHitPosition().toLocation(world));
         for (double m = 0.0f; m <= maxDist; m += SHOOT_PARTICLE_SPACING) {
             loc.add(directionToAdd);
-            if (rayParticle.equals(Particle.REDSTONE)){
-            world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1,
-                    new Particle.DustOptions(Color.GRAY, 0.3F));
+            if (rayParticle.equals(Particle.REDSTONE)) {
+                world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1,
+                        new Particle.DustOptions(Color.GRAY, 0.3F));
             } else {
                 world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, .01);
             }

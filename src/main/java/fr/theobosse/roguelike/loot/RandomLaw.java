@@ -23,7 +23,7 @@ public class RandomLaw {
 class RandomLawDrop extends RandomLaw {
     public ArrayList<ItemStack> getRandomItems(ArrayList<LootEntry> lootEntries) {
         ArrayList<ItemStack> outItemStacks = new ArrayList<>();
-        for (LootEntry lootEntry: lootEntries) {
+        for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
             double r = Math.random();
             if (r <= probability) {
@@ -39,7 +39,7 @@ class RandomLawDrop extends RandomLaw {
     }
 
     public void dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
-        for (LootEntry lootEntry: lootEntries) {
+        for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
             double r = Math.random();
             if (r <= probability) {
@@ -48,8 +48,10 @@ class RandomLawDrop extends RandomLaw {
         }
     }
 }
+
 class RandomLawWeighted extends RandomLaw {
     private final int quantity;
+
     public RandomLawWeighted(int quantity) {
         this.quantity = quantity;
     }
@@ -57,11 +59,11 @@ class RandomLawWeighted extends RandomLaw {
     public ArrayList<ItemStack> getRandomItems(ArrayList<LootEntry> lootEntries) {
         ArrayList<ItemStack> itemStackList = new ArrayList<>();
         int sumWeights = 0;
-        for (LootEntry lootEntry: lootEntries) {
+        for (LootEntry lootEntry : lootEntries) {
             sumWeights += lootEntry.getWeight();
         }
 
-        for (int i=0; i < this.quantity; i++) {
+        for (int i = 0; i < this.quantity; i++) {
             LootEntry lootEntry = this.getRandomWeightedEntry(lootEntries, sumWeights);
             if (lootEntry instanceof LootEntryLootTable) {
                 itemStackList.addAll(((LootEntryLootTable) lootEntry).getItemStackList());
@@ -75,11 +77,11 @@ class RandomLawWeighted extends RandomLaw {
 
     public void dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
         int sumWeights = 0;
-        for (LootEntry lootEntry: lootEntries) {
+        for (LootEntry lootEntry : lootEntries) {
             sumWeights += lootEntry.getWeight();
         }
 
-        for (int i=0; i < this.quantity; i++) {
+        for (int i = 0; i < this.quantity; i++) {
             this.getRandomWeightedEntry(lootEntries, sumWeights).dropItem(location);
         }
     }

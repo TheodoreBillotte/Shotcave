@@ -37,7 +37,7 @@ random-weapon:
       type: WEAPON
       weapon-type: FireSaber
       weight: 50
-      amount: [1, 1]
+      amount: [ 1, 1 ]
     6:
       type: WEAPON
       weapon-type: WandOfTheSilverfish
@@ -61,7 +61,7 @@ pot:
       type: ITEM
       item-type: EMERALD
       probability: 20
-      amount: [1, 3]
+      amount: [ 1, 3 ]
     2:
       type: LOOT_TABLE
       loot-id: random-collectible
@@ -128,4 +128,4 @@ loot-caveWarden:
     4:
       type: AMMO
       probability: 100
-      amount: [150, 500]
+      amount: [ 150, 500 ]

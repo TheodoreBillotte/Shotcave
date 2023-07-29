@@ -11,9 +11,9 @@ dungeon:
   boss: CaveWarden
   
   wall-blocks:
-  - COBBLESTONE
-  - MOSSY_COBBLESTONE
-  - MOSS_BLOCK
+    - COBBLESTONE
+    - MOSSY_COBBLESTONE
+    - MOSS_BLOCK
   mobs:
     GrosZombie: 40
     Skeleton: 30

@@ -32,7 +32,7 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
             String id = args[0];
             LootCrate lootCrate = LootCrate.getLootCrate(id);
             if (lootCrate == null) {
-                DebugUtil.warnSenderAndLogger(sender, "§cLoot crate '"+ id +"' not found.");
+                DebugUtil.warnSenderAndLogger(sender, "§cLoot crate '" + id + "' not found.");
                 return false;
             }
             lootCrate.create(player.getLocation());

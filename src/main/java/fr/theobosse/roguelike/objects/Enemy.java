@@ -76,7 +76,7 @@ public class Enemy {
         if (config.contains("death-spawn") && deathSpawnConfig != null) {
             this.enemyDeathSpawn = Enemy.getEnemy(deathSpawnConfig.getString("enemy-id"));
             if (this.enemyDeathSpawn == null) {
-                DebugUtil.warning("Enemy.<init>: no enemy with id '"+ deathSpawnConfig.getString("enemy-id") +"' in death-spawn.enemy-id for enemy '"+ this.id + "'");
+                DebugUtil.warning("Enemy.<init>: no enemy with id '" + deathSpawnConfig.getString("enemy-id") + "' in death-spawn.enemy-id for enemy '" + this.id + "'");
             }
             Vector2i amountRange = ConfigUtils.getRange(deathSpawnConfig, "amount");
             this.minEnemyDeathSpawn = amountRange.x;
@@ -125,12 +125,19 @@ public class Enemy {
     public static void knockback(Entity attacker, Entity attacked) {
         knockback(attacker, attacked, 1.0f);
     }
+
     public static void knockback(Entity attacker, Entity attacked, double multiplier) {
         Location location = attacker.getLocation();
-        location.setPitch(location.getPitch()-15);
-        Vector knockback = location.toVector().subtract( attacked.getLocation().toVector() );
+        location.setPitch(location.getPitch() - 15);
+        Vector knockback = location.toVector().subtract(attacked.getLocation().toVector());
 
         attacked.setVelocity(knockback.normalize().multiply(-1 * multiplier));
+    }
+
+    public static boolean isEnemy(Entity entity) {
+        DataManager dataManager = new DataManager(entity);
+        return dataManager.containsBoolean("is-enemy") &&
+                dataManager.getBoolean("is-enemy");
     }
 
     public Entity spawn(Location loc) {
@@ -177,7 +184,7 @@ public class Enemy {
 
         if (!isEnemy && enemyLifeDuration != -1) {
             final int[] mobLifeDurationLeft = {enemyLifeDuration};
-            DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight()+.3, 0), "§cREMAINING TIME", (as) -> {
+            DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
@@ -185,16 +192,18 @@ public class Enemy {
                     die(mob);
                 }
 
-                if (mob.getType().equals(EntityType.WOLF) && ((Wolf) mob).isSitting()){((Wolf) mob).setSitting(false);}
+                if (mob.getType().equals(EntityType.WOLF) && ((Wolf) mob).isSitting()) {
+                    ((Wolf) mob).setSitting(false);
+                }
 
                 if (mob.getTarget() == null || mob.getTarget().isDead()) {
 
                     Entity clossestEnemy = null;
                     double distMin = 100;
 
-                    for (Entity entity : mob.getNearbyEntities(10, 2, 10)){
+                    for (Entity entity : mob.getNearbyEntities(10, 2, 10)) {
                         double newdist = entity.getLocation().distance(mob.getLocation());
-                        if ( newdist <= distMin && entity instanceof LivingEntity && entity != mob && isEnemy(entity) && !(entity instanceof Player)){
+                        if (newdist <= distMin && entity instanceof LivingEntity && entity != mob && isEnemy(entity) && !(entity instanceof Player)) {
                             distMin = newdist;
                             clossestEnemy = entity;
                         }
@@ -203,11 +212,11 @@ public class Enemy {
                 }
             });
         }// else {
-         //   Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
-         //       System.out.println("run");
-         //   }, 20L, 20L);
+        //   Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
+        //       System.out.println("run");
+        //   }, 20L, 20L);
 //
-         //}
+        //}
 
         if (mob.getEquipment() == null)
             return mob;
@@ -245,7 +254,7 @@ public class Enemy {
 
     public void die(Entity entity) {
 
-        if (entity instanceof Tameable tameable){
+        if (entity instanceof Tameable tameable) {
             tameable.setOwner(null);
         }
 
@@ -282,14 +291,6 @@ public class Enemy {
         }
     }
 
-
-    public static boolean isEnemy(Entity entity) {
-        DataManager dataManager = new DataManager(entity);
-        return dataManager.containsBoolean("is-enemy") &&
-                dataManager.getBoolean("is-enemy");
-    }
-
-
     public void hurt(Damageable hitEntity, Player player, double amount) {
         Weapon weapon = Weapon.getWeapon(player);
         if (weapon == null)
@@ -308,7 +309,7 @@ public class Enemy {
             entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
 
             // Summon Armor Stand with damage quantity
-            DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0,10);
+            DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0, 10);
 
             // Kill
             this.updateName(hitEntity);

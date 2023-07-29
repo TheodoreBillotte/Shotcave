@@ -12,7 +12,6 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EntityEquipment;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.SkullMeta;
@@ -58,12 +57,12 @@ public class Death {
 
         // Pose
         corpse.setRotation(player.getLocation().getYaw(), corpse.getLocation().getPitch());
-        corpse.setBodyPose(GameMath.degEulerAngles(11f,350f,4f));
-        corpse.setHeadPose(GameMath.degEulerAngles(30f,346f,29f));
-        corpse.setLeftLegPose(GameMath.degEulerAngles(265f,342f,25f));
-        corpse.setRightLegPose(GameMath.degEulerAngles(259f,39f,338f));
-        corpse.setLeftArmPose(GameMath.degEulerAngles(327f,26f,330f));
-        corpse.setRightArmPose(GameMath.degEulerAngles(313f,35f,351f));
+        corpse.setBodyPose(GameMath.degEulerAngles(11f, 350f, 4f));
+        corpse.setHeadPose(GameMath.degEulerAngles(30f, 346f, 29f));
+        corpse.setLeftLegPose(GameMath.degEulerAngles(265f, 342f, 25f));
+        corpse.setRightLegPose(GameMath.degEulerAngles(259f, 39f, 338f));
+        corpse.setLeftArmPose(GameMath.degEulerAngles(327f, 26f, 330f));
+        corpse.setRightArmPose(GameMath.degEulerAngles(313f, 35f, 351f));
 
         EntityEquipment corpseEquipment = corpse.getEquipment();
         assert corpseEquipment != null;
@@ -105,8 +104,8 @@ class CorpseRunnable extends BukkitRunnable {
     private final Entity corpse;
     private final double deathTime;
     private final Location deathLocation;
-    private HashMap<Player, Long> revivingPlayers;
-    private PlayerInventory inventory;
+    private final HashMap<Player, Long> revivingPlayers;
+    private final PlayerInventory inventory;
 
     public CorpseRunnable(Player player, Entity corpse, double deathTime, Location deathLocation) {
         this.player = player;
@@ -118,7 +117,7 @@ class CorpseRunnable extends BukkitRunnable {
         this.inventory = player.getInventory();
 
         this.revivingPlayers = new HashMap<>();
-        for (Player onlinePlayer: Bukkit.getOnlinePlayers()) {
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             this.revivingPlayers.put(onlinePlayer, -1L);
         }
     }
@@ -131,7 +130,7 @@ class CorpseRunnable extends BukkitRunnable {
 
         // Get nearby sneaking players
         ArrayList<Entity> nearbySneakingPlayers = new ArrayList<>();
-        for (Entity entity: corpse.getNearbyEntities(1, 1, 2)) {
+        for (Entity entity : corpse.getNearbyEntities(1, 1, 2)) {
             if (entity instanceof Player nearbyPlayer && nearbyPlayer.isSneaking() &&
                     !nearbyPlayer.getUniqueId().equals(playerUUID)) {
                 nearbySneakingPlayers.add(nearbyPlayer);
@@ -139,7 +138,7 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Update crouch timers
-        for (Player onlinePlayer: Bukkit.getOnlinePlayers()) {
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             if (nearbySneakingPlayers.contains(onlinePlayer)) {
                 if (onlinePlayer.isSneaking()) {
                     // new sneaking player
@@ -155,7 +154,7 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Revive player after enough tile has passed
-        for (Map.Entry<Player, Long> entry: this.revivingPlayers.entrySet()) {
+        for (Map.Entry<Player, Long> entry : this.revivingPlayers.entrySet()) {
             double playerReviveBeginning = entry.getValue();
             Player revivingPlayer = entry.getKey();
 
@@ -176,7 +175,7 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Modify custom name
-        corpse.setCustomName("Remaining time: " + String.format("%.2f", remainingTime/1000) + " " +
+        corpse.setCustomName("Remaining time: " + String.format("%.2f", remainingTime / 1000) + " " +
                 UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME * 5), 20,
                         (remainingTime <= Death.FAINT_TIME * 0.2) ? "§c" : "§f")
         );

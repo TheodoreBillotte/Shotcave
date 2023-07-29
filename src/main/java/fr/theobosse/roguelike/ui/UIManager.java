@@ -3,8 +3,6 @@ package fr.theobosse.roguelike.ui;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.ItemBuilder;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
@@ -17,10 +15,39 @@ import java.util.Collection;
 
 public class UIManager extends BukkitRunnable {
     // TODO: finir PlayerUI pour avoir un système robuste d'UI (hashmap player -> UI ?)
-    private double ammoNotificationTime = 1500.0;
+    private final double ammoNotificationTime = 1500.0;
 
     public UIManager() {
         super();
+    }
+
+    public static String getBar(int value, int maxValue, int barSize) {
+        return getBar(value, maxValue, barSize, "§f");
+    }
+
+    public static String getBar(int value, int maxValue, int barSize, String prefix) {
+        return getBar(value, (double) maxValue, barSize, prefix);
+    }
+
+    public static String getBar(double value, double maxValue, int barSize) {
+        return getBar(value, maxValue, barSize, "§f");
+    }
+
+    public static String getBar(double value, double maxValue, int barSize, String prefix) {
+        double ratio = value / maxValue;
+        int numBars = (int) Math.round(ratio * barSize);
+        StringBuilder barStr = new StringBuilder(barSize);
+
+        //barStr.append("[");
+        for (int i = 1; i <= barSize; i++) {
+            if (i <= numBars) {
+                barStr.append(prefix).append("|");//"▊");
+            } else {
+                barStr.append("§0|");
+            }
+        }
+        //barStr.append("§f]");
+        return barStr.toString();
     }
 
     @Override
@@ -59,34 +86,5 @@ public class UIManager extends BukkitRunnable {
                     TextComponent.fromLegacyText(message.toString())
             );
         }
-    }
-
-    public static String getBar(int value, int maxValue, int barSize) {
-        return getBar(value, maxValue, barSize, "§f");
-    }
-
-    public static String getBar(int value, int maxValue, int barSize, String prefix) {
-        return getBar((double) value, (double) maxValue, barSize, prefix);
-    }
-
-    public static String getBar(double value, double maxValue, int barSize) {
-        return getBar(value, maxValue, barSize, "§f");
-    }
-
-    public static String getBar(double value, double maxValue, int barSize, String prefix) {
-        double ratio = value / maxValue;
-        int numBars = (int) Math.round(ratio * barSize);
-        StringBuilder barStr = new StringBuilder(barSize);
-
-        //barStr.append("[");
-        for (int i=1; i <= barSize; i++) {
-            if (i <= numBars) {
-                barStr.append(prefix).append("|");//"▊");
-            } else {
-                barStr.append("§0|");
-            }
-        }
-        //barStr.append("§f]");
-        return barStr.toString();
     }
 }

@@ -6,7 +6,6 @@ import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.Debug;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -16,9 +15,9 @@ import java.util.Objects;
  * Manages a loot table, for mob drops, crate drops, etc.
  */
 public class LootTableManager {
-    private String name;
+    private final String name;
     private final ArrayList<LootEntry> lootEntries;
-    private RandomLaw randomLaw;
+    private final RandomLaw randomLaw;
 
     public LootTableManager(String lootId) {
         this(Objects.requireNonNull(LootTableManager.getLootTableConfigById(lootId)));
@@ -70,18 +69,6 @@ public class LootTableManager {
         this.randomLaw = new RandomLawDrop();
     }
 
-    public ArrayList<ItemStack> getRandomItems() {
-        if (this.randomLaw == null) {
-            DebugUtil.warning("LootTableManager.getRandomItems: randomLaw is null for '" + this.name + "'");
-            return null;
-        }
-        return this.randomLaw.getRandomItems(this.lootEntries);
-    }
-
-    public void dropRandomItems(Location location) {
-        this.randomLaw.dropRandomItems(this.lootEntries, location);
-    }
-
     public static LootEntry getLootEntry(ConfigurationSection lootConfig) {
         // Load loot entry
         LootType lootType = LootType.valueOf(lootConfig.getString("type", "item"));
@@ -128,10 +115,22 @@ public class LootTableManager {
             DebugUtil.warning("LootTableManager.getLootConfigById: 'loots.yml' cannot be found");
             return null;
         }
-        if (! config.contains(id)) {
+        if (!config.contains(id)) {
             DebugUtil.warning("LootTableManager.getLootConfigById: field '" + id + "' does not exist in loots.yml");
             return null;
         }
         return config.getConfigurationSection(id);
+    }
+
+    public ArrayList<ItemStack> getRandomItems() {
+        if (this.randomLaw == null) {
+            DebugUtil.warning("LootTableManager.getRandomItems: randomLaw is null for '" + this.name + "'");
+            return null;
+        }
+        return this.randomLaw.getRandomItems(this.lootEntries);
+    }
+
+    public void dropRandomItems(Location location) {
+        this.randomLaw.dropRandomItems(this.lootEntries, location);
     }
 }

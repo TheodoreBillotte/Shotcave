@@ -4,24 +4,25 @@ import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.DisplayText;
-import org.bukkit.*;
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.util.EulerAngle;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.joml.Vector3d;
 
 public class SummonerGun extends Gun {
     private final Enemy mob;
-    private double range;
     private final String subCategory;
+    private final String mobName;
+    private double range;
     private ItemStack projectileSprite;
     private double projectileSpeed;
-
-    private final String mobName;
 
 
     public SummonerGun(ConfigurationSection section) {
@@ -36,7 +37,7 @@ public class SummonerGun extends Gun {
             this.projectileSprite = new ItemStack(Material.valueOf(section.getString("projectile", "SNOWBALL")));
             this.projectileSpeed = section.getDouble("projectile-speed", 2);
 
-        } else if(subCategory.equals("raycast")) {
+        } else if (subCategory.equals("raycast")) {
             this.range = section.getDouble("range", 10);
         }
 
@@ -51,7 +52,7 @@ public class SummonerGun extends Gun {
         Location eyeLocation = player.getEyeLocation();
         World world = player.getWorld();
 
-        if(subCategory.equals("raycast")) {
+        if (subCategory.equals("raycast")) {
 
             SummonerGun weapon = this;
             double range = weapon.getRange();
@@ -72,11 +73,11 @@ public class SummonerGun extends Gun {
             }
 
             Entity ally = mob.spawn(spawnLocation);
-            if (ally instanceof Tameable tameable){
+            if (ally instanceof Tameable tameable) {
                 tameable.setOwner(player);
             }
 
-        } else if (subCategory.equals("projectile")){
+        } else if (subCategory.equals("projectile")) {
 
             Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, EntityType.SNOWBALL);
             projectileEntity.setVelocity(shootDirection.multiply(projectileSpeed));
@@ -89,7 +90,7 @@ public class SummonerGun extends Gun {
             DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
             {
                 armorStand.getEquipment().setHelmet(projectileSprite);
-                armorStand.setRotation(player.getLocation().getYaw(),player.getLocation().getPitch());
+                armorStand.setRotation(player.getLocation().getYaw(), player.getLocation().getPitch());
 
             });
 

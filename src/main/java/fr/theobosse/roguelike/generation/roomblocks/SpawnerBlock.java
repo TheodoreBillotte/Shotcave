@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.generation.roomblocks;
 
-import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.Material;

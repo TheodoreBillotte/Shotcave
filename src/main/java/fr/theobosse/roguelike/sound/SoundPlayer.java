@@ -54,7 +54,7 @@ public class SoundPlayer {
             this.pitch = 1.0f;
             this.randomOffset = 0.0f;
         } else {
-            this.sound = Sound.valueOf( configSection.getString("name", "ENTITY_CAT_AMBIENT") );
+            this.sound = Sound.valueOf(configSection.getString("name", "ENTITY_CAT_AMBIENT"));
             this.volume = configSection.getDouble("volume", 1.0);
             this.pitch = configSection.getDouble("pitch", 1.0);
             this.randomOffset = configSection.getDouble("random-offset", 0.0);
@@ -63,14 +63,14 @@ public class SoundPlayer {
     }
 
     public SoundPlayer(ConfigurationSection configSection, String defName, double defVolume, double defPitch, double defRandomOffset) {
-        this.sound = Sound.valueOf( configSection.getString("name", defName) );
+        this.sound = Sound.valueOf(configSection.getString("name", defName));
         this.volume = configSection.getDouble("volume", defVolume);
         this.pitch = configSection.getDouble("pitch", defPitch);
         this.randomOffset = configSection.getDouble("random-offset", defRandomOffset);
     }
 
     public void play(Location location) {
-        float r = (float) ((Math.random()*2 - 1.0f) * this.randomOffset);
+        float r = (float) ((Math.random() * 2 - 1.0f) * this.randomOffset);
         World world = location.getWorld();
         if (world == null)
             return;
@@ -78,7 +78,7 @@ public class SoundPlayer {
     }
 
     public void play(Player player, Location location) {
-        float r = (float) ((Math.random()*2 - 1.0f) * this.randomOffset);
+        float r = (float) ((Math.random() * 2 - 1.0f) * this.randomOffset);
         player.playSound(location, this.sound, (float) this.volume, (float) (this.pitch + r));
     }
 

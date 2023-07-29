@@ -1,21 +1,14 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
-import fr.theobosse.roguelike.objects.weapons.Gun;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
-import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.Objects;
 
 public class HealthCommand implements CommandExecutor {
 
@@ -42,7 +35,7 @@ public class HealthCommand implements CommandExecutor {
 
         try {
             Integer.parseInt(args[0]);
-        } catch(NumberFormatException e){
+        } catch (NumberFormatException e) {
             commandSender.sendMessage(String.format("§cInvalid number: '%s'", args[0]));
             return false;
         }

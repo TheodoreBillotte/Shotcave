@@ -4,12 +4,8 @@ import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
-import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Item;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -19,8 +15,8 @@ import org.bukkit.inventory.meta.SkullMeta;
 import java.util.*;
 
 public class ItemBuilder {
-    private HashMap<Enchantment, Integer> enchants;
     private final ConfigurationSection section;
+    private HashMap<Enchantment, Integer> enchants;
     private List<ItemFlag> flags;
     private boolean unbreakable;
     private List<String> lore;
@@ -162,8 +158,18 @@ public class ItemBuilder {
         return name;
     }
 
+    public ItemBuilder setName(String name) {
+        this.name = name;
+        return this;
+    }
+
     public Material getType() {
         return type;
+    }
+
+    public ItemBuilder setType(Material type) {
+        this.type = type;
+        return this;
     }
 
     public int getAmount() {
@@ -174,53 +180,76 @@ public class ItemBuilder {
         return dura;
     }
 
+    public ItemBuilder setDurability(short dura) {
+        this.dura = dura;
+        return this;
+    }
+
     public HashMap<Enchantment, Integer> getEnchants() {
         return enchants;
+    }
+
+    public ItemBuilder setEnchants(HashMap<Enchantment, Integer> enchants) {
+        this.enchants = enchants;
+        return this;
     }
 
     public List<ItemFlag> getFlags() {
         return flags;
     }
 
+    public ItemBuilder setFlags(List<ItemFlag> flags) {
+        this.flags = flags;
+        return this;
+    }
+
     public List<String> getLore() {
         return lore;
+    }
+
+    public ItemBuilder setLore(List<String> lore) {
+        this.lore = lore;
+        return this;
     }
 
     public double getAttackSpeed() {
         return attackSpeed;
     }
 
+    public ItemBuilder setAttackSpeed(double attackSpeed) {
+        this.attackSpeed = attackSpeed;
+        return this;
+    }
+
     public double getDamage() {
         return damage;
+    }
+
+    public ItemBuilder setDamage(double damage) {
+        this.damage = damage;
+        return this;
     }
 
     public double getSpeed() {
         return speed;
     }
 
+    public ItemBuilder setSpeed(double speed) {
+        this.speed = speed;
+        return this;
+    }
+
     public boolean isUnbreakable() {
         return unbreakable;
     }
 
-
-
-    public ItemBuilder setType(Material type) {
-        this.type = type;
-        return this;
-    }
-
-    public ItemBuilder setName(String name) {
-        this.name = name;
+    public ItemBuilder setUnbreakable(boolean unbreakable) {
+        this.unbreakable = unbreakable;
         return this;
     }
 
     public ItemBuilder setQuantity(int quantity) {
         this.amount = quantity;
-        return this;
-    }
-
-    public ItemBuilder setDurability(short dura) {
-        this.dura = dura;
         return this;
     }
 
@@ -236,41 +265,6 @@ public class ItemBuilder {
 
     public ItemBuilder setmaxHealth(double maxHealth) {
         this.maxHealth = maxHealth;
-        return this;
-    }
-
-    public ItemBuilder setLore(List<String> lore) {
-        this.lore = lore;
-        return this;
-    }
-
-    public ItemBuilder setEnchants(HashMap<Enchantment, Integer> enchants) {
-        this.enchants = enchants;
-        return this;
-    }
-
-    public ItemBuilder setFlags(List<ItemFlag> flags) {
-        this.flags = flags;
-        return this;
-    }
-
-    public ItemBuilder setAttackSpeed(double attackSpeed) {
-        this.attackSpeed = attackSpeed;
-        return this;
-    }
-
-    public ItemBuilder setDamage(double damage) {
-        this.damage = damage;
-        return this;
-    }
-
-    public ItemBuilder setSpeed(double speed) {
-        this.speed = speed;
-        return this;
-    }
-
-    public ItemBuilder setUnbreakable(boolean unbreakable) {
-        this.unbreakable = unbreakable;
         return this;
     }
 }

@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.objects.collectibles.Ammo;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
@@ -43,7 +42,7 @@ public class AmmoCommand implements CommandExecutor {
 
         try {
             Integer.parseInt(args[0]);
-        } catch(NumberFormatException e){
+        } catch (NumberFormatException e) {
             commandSender.sendMessage(String.format("§cInvalid number: '%s'", args[0]));
             return false;
         }

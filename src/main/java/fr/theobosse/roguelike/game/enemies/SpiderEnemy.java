@@ -22,9 +22,8 @@ public class SpiderEnemy extends Enemy {
     @Override
     public Entity spawn(Location loc) {
         Entity entity = super.spawn(loc);
-        if (!(entity instanceof CaveSpider))
+        if (!(entity instanceof CaveSpider spider))
             return entity;
-        CaveSpider spider = (CaveSpider) entity;
         spider.removePotionEffect(PotionEffectType.POISON);
         return spider;
     }

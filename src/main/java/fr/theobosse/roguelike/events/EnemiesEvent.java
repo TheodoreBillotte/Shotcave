@@ -1,8 +1,6 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.Enemy;
-import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.entity.*;
@@ -17,13 +15,12 @@ import org.bukkit.inventory.ItemStack;
 public class EnemiesEvent implements Listener {
 
     @EventHandler
-    public void onArrowHit(EntityDamageByEntityEvent event){
+    public void onArrowHit(EntityDamageByEntityEvent event) {
         if (!(event.getCause().equals(EntityDamageEvent.DamageCause.PROJECTILE))) return;
 
         if (event.getDamager() instanceof Arrow arrow) {
             if (!(arrow.getShooter() instanceof Mob mob)) return;
-            if (!(event.getEntity() instanceof Player)) return;
-            Player player = (Player) event.getEntity();
+            if (!(event.getEntity() instanceof Player player)) return;
 
             DataManager data = new DataManager(mob);
             Enemy enemy = data.getEnemy();

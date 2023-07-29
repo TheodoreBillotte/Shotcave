@@ -3,15 +3,15 @@ package fr.theobosse.roguelike.ui;
 import fr.theobosse.roguelike.RogueLike;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.joml.Vector3d;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import java.util.function.Consumer;
 
 public class DisplayText {
@@ -29,9 +29,9 @@ public class DisplayText {
             return null;
         Random rnd = new Random();
         ArmorStand armorStand = (ArmorStand) loc.getWorld().spawnEntity(loc.clone().add(
-                    randomAmount * (rnd.nextDouble() * 2 - 1),
-                    randomAmount * (rnd.nextDouble() * 2 - 1) + 2,
-                    randomAmount * (rnd.nextDouble() * 2 - 1)
+                        randomAmount * (rnd.nextDouble() * 2 - 1),
+                        randomAmount * (rnd.nextDouble() * 2 - 1) + 2,
+                        randomAmount * (rnd.nextDouble() * 2 - 1)
                 ),
                 EntityType.ARMOR_STAND
         );
@@ -55,7 +55,8 @@ public class DisplayText {
     }
 
     public static ArmorStand spawnFollowingText(Entity follow, Vector3d offset, String text) {
-        return spawnFollowingText(follow, offset, text, as -> {});
+        return spawnFollowingText(follow, offset, text, as -> {
+        });
     }
 
     private static class FollowRunnable extends BukkitRunnable {
@@ -69,6 +70,13 @@ public class DisplayText {
             if (followingTexts.size() == 1)
                 this.runTaskTimer(RogueLike.instance, 0, 1);
         }
+
+        private static Location getOffsetLocation(Entity follow, Vector3d offset) {
+            Location loc = follow.getLocation();
+            loc.add(offset.x, offset.y, offset.z);
+            return loc;
+        }
+
         @Override
         public void run() {
             for (int i = 0; i < followingTexts.size(); i++) {
@@ -96,18 +104,12 @@ public class DisplayText {
                     followingTexts.remove(followValues);
                 }
             }
-            
+
             if (followingTexts.size() == 0)
                 this.cancel();
         }
 
-
-        private static Location getOffsetLocation(Entity follow, Vector3d offset) {
-            Location loc = follow.getLocation();
-            loc.add(offset.x, offset.y, offset.z);
-            return loc;
+        private record FollowValues(ArmorStand as, Entity follow, Vector3d offset, Consumer<ArmorStand> consumer) {
         }
-
-        private record FollowValues(ArmorStand as, Entity follow, Vector3d offset, Consumer<ArmorStand> consumer) {}
     }
 }

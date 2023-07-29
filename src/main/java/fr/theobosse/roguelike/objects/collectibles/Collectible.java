@@ -16,11 +16,10 @@ import java.util.HashMap;
 import java.util.List;
 
 public abstract class Collectible {
+    public static HashMap<String, Collectible> collectibles = new HashMap<>();
     private final Material material;
     private final String collectibleId;
     private final String infoString; // Example: "§6%d§l ⛄", "[color code]%d§l [icon]"
-
-    public static HashMap<String, Collectible> collectibles = new HashMap<>();
 
     protected Collectible(String collectibleId, Material material, String infoString) {
         this.collectibleId = collectibleId;
@@ -48,18 +47,18 @@ public abstract class Collectible {
 
     public static boolean isValidCollectible(ItemStack itemStack) {
         DataManager itemDataManager = new DataManager(itemStack);
-        if (! itemDataManager.containsString("type")) {
+        if (!itemDataManager.containsString("type")) {
             return false;
         }
-        if (! itemDataManager.getString("type").equals("collectible")) {
+        if (!itemDataManager.getString("type").equals("collectible")) {
             return false;
         }
-        if (! itemDataManager.containsString("collectible-id")) {
+        if (!itemDataManager.containsString("collectible-id")) {
             DebugUtil.warning("Collectible.isValidCollectible: item of type collectible doesn't contain collectible-id property");
             return false;
         }
-        if (! Collectible.collectibleExists(itemDataManager.getString("collectible-id"))) {
-            DebugUtil.warning("Collectible.isValidCollectible: Collectible's collectible-id property is not valid: '"+ itemDataManager.getString("collectible-id") + "'");
+        if (!Collectible.collectibleExists(itemDataManager.getString("collectible-id"))) {
+            DebugUtil.warning("Collectible.isValidCollectible: Collectible's collectible-id property is not valid: '" + itemDataManager.getString("collectible-id") + "'");
             return false;
         }
         return true;
@@ -75,6 +74,36 @@ public abstract class Collectible {
             return null;
         }
         return collectibles.get(id);
+    }
+
+    public static ItemStack getAmmoItem(int amount) {
+        assert collectibles.containsKey("ammo");
+        return collectibles.get("ammo").getItem(amount);
+    }
+
+    public static void spawnAmmoItem(Location location, int amount) {
+        assert collectibles.containsKey("ammo");
+        collectibles.get("ammo").spawnItem(location, amount);
+    }
+
+    public static void dropAmmoItem(Location location, int amount) {
+        assert collectibles.containsKey("ammo");
+        collectibles.get("ammo").dropItem(location, amount);
+    }
+
+    public static ItemStack getHealthItem(int amount) {
+        assert collectibles.containsKey("health");
+        return collectibles.get("health").getItem(amount);
+    }
+
+    public static void spawnHealthItem(Location location, int amount) {
+        assert collectibles.containsKey("health");
+        collectibles.get("health").spawnItem(location, amount);
+    }
+
+    public static void dropHealthItem(Location location, int amount) {
+        assert collectibles.containsKey("health");
+        collectibles.get("health").dropItem(location, amount);
     }
 
     public ItemStack getItem(int amount) {
@@ -111,13 +140,13 @@ public abstract class Collectible {
         return item;
     }
 
-
     /**
      * Manages the pickup of a collectible itemStack. Correctly subtracts the amount that should be taken from the
      * ItemStack, deletes the item or spawns a new one if needed, and returns the amount that should be given to the
      * collector. (Correctly manages cases where the ItemStack size and amount per item are more than 1)
-     * @param item The item of Collectibles that is being picked up
-     * @param collectorAmount The amount of the Collectible's resource (ammo, health...) that the collector (player, ...) has
+     *
+     * @param item               The item of Collectibles that is being picked up
+     * @param collectorAmount    The amount of the Collectible's resource (ammo, health...) that the collector (player, ...) has
      * @param collectorMaxAmount The maximum amount the collector can have
      * @return The amount that should be given the collector
      */
@@ -130,7 +159,7 @@ public abstract class Collectible {
             DebugUtil.warning("Collectible.doPickup: attempt to collect item with stack size 0");
             return 0;
         }
-        int amountPerItem =  itemDataManager.getInt("amount");
+        int amountPerItem = itemDataManager.getInt("amount");
         int totalItemAmount = amountPerItem * stackSize;
 
         int collectorMissingAmount = collectorMaxAmount - collectorAmount;
@@ -156,31 +185,6 @@ public abstract class Collectible {
 
             return collectorMissingAmount;
         }
-    }
-
-    public static ItemStack getAmmoItem(int amount) {
-        assert collectibles.containsKey("ammo");
-        return collectibles.get("ammo").getItem(amount);
-    }
-    public static void spawnAmmoItem(Location location, int amount) {
-        assert collectibles.containsKey("ammo");
-        collectibles.get("ammo").spawnItem(location, amount);
-    }
-    public static void dropAmmoItem(Location location, int amount) {
-        assert collectibles.containsKey("ammo");
-        collectibles.get("ammo").dropItem(location, amount);
-    }
-    public static ItemStack getHealthItem(int amount) {
-        assert collectibles.containsKey("health");
-        return collectibles.get("health").getItem(amount);
-    }
-    public static void spawnHealthItem(Location location, int amount) {
-        assert collectibles.containsKey("health");
-        collectibles.get("health").spawnItem(location, amount);
-    }
-    public static void dropHealthItem(Location location, int amount) {
-        assert collectibles.containsKey("health");
-        collectibles.get("health").dropItem(location, amount);
     }
 
     public abstract void onPickup(EntityPickupItemEvent event);

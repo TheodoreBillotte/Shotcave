@@ -7,7 +7,6 @@ import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Player;
@@ -92,11 +91,11 @@ public abstract class Gun extends Weapon {
                     weapon.soundShoot.play(playerLocation);
                 }
 
-            }, j*weapon.getBurstDelay());
+            }, (long) j * weapon.getBurstDelay());
         }
 
         // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int)Math.max((weapon.getCooldown()*(1 - Armor.getPlayerCooldownReduction(player))),0));
+        player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player))), 0));
         return true;
     }
 
@@ -118,7 +117,7 @@ public abstract class Gun extends Weapon {
         Enemy enemy = Enemy.getEnemy(hitEntity);
         if (enemy != null) {
             double armorDamageBoost = Armor.getPlayerBulletDamage(player);
-            double damage = getDamage() * (1+((armorDamageBoost/100)));
+            double damage = getDamage() * (1 + ((armorDamageBoost / 100)));
             enemy.hurt(hitEntity, player, damage);
             if (getIsFire()) {
                 hitEntity.setFireTicks(getFireLen());

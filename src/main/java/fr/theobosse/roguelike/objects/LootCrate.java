@@ -2,7 +2,6 @@ package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.sound.SoundPlayer;
-import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -20,16 +19,14 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class LootCrate {
+    public static ArrayList<LootCrate> lootCrates = new ArrayList<>();
     private final String id;
     private final String lootTableId;
     private final Material blockMaterial;
     private final LootTableManager lootTable;
+    private final SoundPlayer breakSoundPlayer;
 
-    private SoundPlayer breakSoundPlayer;
-
-    public static ArrayList<LootCrate> lootCrates = new ArrayList<>();
-
-    public LootCrate(ConfigurationSection lootTableConfig){
+    public LootCrate(ConfigurationSection lootTableConfig) {
         this.id = lootTableConfig.getName();
         this.blockMaterial = Material.getMaterial(lootTableConfig.getString("block", "MAGENTA_GLAZED_TERRACOTTA"));
 
@@ -66,7 +63,7 @@ public class LootCrate {
         }
         for (LootCrate lootCrate : lootCrates)
             if (lootCrate.getId().equals(id)) return lootCrate;
-        DebugUtil.warning("LootCrate.getLootCrate: loot crate with id '"+id+"' not found.");
+        DebugUtil.warning("LootCrate.getLootCrate: loot crate with id '" + id + "' not found.");
         return null;
     }
 
@@ -83,7 +80,7 @@ public class LootCrate {
 
     @Nullable
     public static LootCrate getLootCrate(Block block) {
-        if (! (block.getState() instanceof TileState)) {
+        if (!(block.getState() instanceof TileState)) {
             DebugUtil.warning("LootCrate.getLootCrate: block state is not instance of TileState. Returning null.");
             return null;
         }
@@ -91,13 +88,26 @@ public class LootCrate {
     }
 
     public static boolean isLootCrate(Block block) {
-        if (! (block.getState() instanceof TileState tileState)) {
+        if (!(block.getState() instanceof TileState tileState)) {
             return false;
         }
         DataManager dataManager = new DataManager(tileState);
         if (!dataManager.containsString("type"))
             return false;
         return dataManager.getString("type").equals("loot-crate");
+    }
+
+    public static void onShot(Block block) {
+        LootCrate lootCrate = getLootCrate(block);
+        if (lootCrate == null) {
+            DebugUtil.warning("LootCrate.onShot: lootCrate.getLootCrate returned null. Aborting.");
+            return;
+        }
+        lootCrate.open(block);
+    }
+
+    public static ArrayList<LootCrate> getLootCrates() {
+        return lootCrates;
     }
 
     public void create(Location loc) {
@@ -117,15 +127,6 @@ public class LootCrate {
         data.setString("loot-table-id", this.lootTableId);
     }
 
-    public static void onShot(Block block) {
-        LootCrate lootCrate = getLootCrate(block);
-        if (lootCrate == null) {
-            DebugUtil.warning("LootCrate.onShot: lootCrate.getLootCrate returned null. Aborting.");
-            return;
-        }
-        lootCrate.open(block);
-    }
-
     public void open(Block block) {
         LootTableManager lootTable = this.getLootTable();
         if (lootTable == null) {
@@ -140,10 +141,8 @@ public class LootCrate {
         this.breakSoundPlayer.play(block.getLocation());
     }
 
-    public String getId() { return this.id; }
-
-    public static ArrayList<LootCrate> getLootCrates() {
-        return lootCrates;
+    public String getId() {
+        return this.id;
     }
 
     @Nullable

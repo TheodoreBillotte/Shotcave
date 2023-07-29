@@ -49,7 +49,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
             Enemy enemy = new Enemy(section);
 
-            for (int i = 1; i <= nbMobSpawned; i++){
+            for (int i = 1; i <= nbMobSpawned; i++) {
                 enemy.spawn(player.getLocation());
             }
             return true;

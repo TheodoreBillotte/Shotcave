@@ -4,7 +4,9 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
-import org.bukkit.*;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public class PlayerManager {
@@ -12,7 +14,7 @@ public class PlayerManager {
 
     public static void onFaint(Player player) {
         DebugUtil.sendToAllPlayers("§c§l" + player.getDisplayName() + " fainted!§r§c You have " +
-                Death.FAINT_TIME /1000 + " seconds to revive them! §r[envoyé à tous les joueurs, " +
+                Death.FAINT_TIME / 1000 + " seconds to revive them! §r[envoyé à tous les joueurs, " +
                 "changer à juste joueurs ds partie]");
 
         DataManager dataManager = new DataManager(player);
@@ -78,13 +80,13 @@ public class PlayerManager {
     }
 
     public static void hideToAllPlayers(Player playerToHide) {
-        for (Player onlinePlayer: Bukkit.getOnlinePlayers()) {
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             onlinePlayer.hidePlayer(RogueLike.instance, playerToHide);
         }
     }
 
     public static void showToAllPlayers(Player playerToShow) {
-        for (Player onlinePlayer: Bukkit.getOnlinePlayers()) {
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             onlinePlayer.showPlayer(RogueLike.instance, playerToShow);
         }
     }

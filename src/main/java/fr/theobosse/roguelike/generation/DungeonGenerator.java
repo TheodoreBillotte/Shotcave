@@ -144,11 +144,11 @@ public class DungeonGenerator {
     private Material getRandomDungeonBlock(int x, int y, int z) {
         double scale = 0.3;
         double scaleBig = 0.05;
-        double r = noiseGenerator.noise(x*scale, y*scale, z*scale);
-        double rBig = noiseGenerator.noise(x*scaleBig + 4269, y*scaleBig + 4269, z*scaleBig + 4269);
+        double r = noiseGenerator.noise(x * scale, y * scale, z * scale);
+        double rBig = noiseGenerator.noise(x * scaleBig + 4269, y * scaleBig + 4269, z * scaleBig + 4269);
 
         r = Math.min(Math.max(-1.0f, r * 2.0f + rBig), 1.0f);
-        r = r/2 + 0.5f;
+        r = r / 2 + 0.5f;
 
         return level.getDungeonBlocks()[(int) Math.floor(r * level.getDungeonBlocks().length * 0.99)];
     }
@@ -184,7 +184,8 @@ public class DungeonGenerator {
         }
         if (type == Room.RoomType.TUNNEL) {
             int rnd = ((int) (Math.random() * 2)) * 2;
-            if ((i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.VOID) && (i == 0 || maze[i - 1][j] == GenerationRoomType.VOID)) return rnd;
+            if ((i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.VOID) && (i == 0 || maze[i - 1][j] == GenerationRoomType.VOID))
+                return rnd;
             return 1 + rnd;
         }
         if (type == Room.RoomType.ONE_WALL) {
@@ -339,6 +340,14 @@ public class DungeonGenerator {
         }
     }
 
+    public enum GenerationRoomType {
+        VOID,
+        START,
+        END,
+        ROOM,
+        BRANCH
+    }
+
     private static class MazeMove {
         public int x;
         public int y;
@@ -349,13 +358,6 @@ public class DungeonGenerator {
         }
     }
 
-    public enum GenerationRoomType {
-        VOID,
-        START,
-        END,
-        ROOM,
-        BRANCH
+    public record GenerationInfo(Vector3i startPos, Vector3i endPos, DungeonGenerator.GenerationRoomType[][] maze) {
     }
-
-    public record GenerationInfo(Vector3i startPos, Vector3i endPos, DungeonGenerator.GenerationRoomType[][] maze) { }
 }

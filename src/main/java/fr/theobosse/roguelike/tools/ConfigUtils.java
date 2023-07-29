@@ -8,7 +8,7 @@ import org.joml.Vector2i;
 
 public class ConfigUtils {
 
-    public static Location getLocation(ConfigurationSection section)  {
+    public static Location getLocation(ConfigurationSection section) {
         if (section == null)
             return new Location(Bukkit.getWorld("world"), 0, 100, 0, 0, 0);
         return new Location(
@@ -21,7 +21,7 @@ public class ConfigUtils {
         );
     }
 
-    public static Location getLocation(ConfigurationSection section, World world)  {
+    public static Location getLocation(ConfigurationSection section, World world) {
         if (section == null)
             return new Location(world, 0, 100, 0, 0, 0);
         return new Location(

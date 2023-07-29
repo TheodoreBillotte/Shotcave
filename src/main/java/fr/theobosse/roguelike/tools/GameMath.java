@@ -17,6 +17,7 @@ public class GameMath {
     public static int clamp(int val, int min, int max) {
         return Math.max(Math.min(val, max), min);
     }
+
     public static double clamp(double val, double min, double max) {
         return Math.max(Math.min(val, max), min);
     }

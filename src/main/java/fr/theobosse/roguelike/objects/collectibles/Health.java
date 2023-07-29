@@ -1,7 +1,5 @@
 package fr.theobosse.roguelike.objects.collectibles;
 
-import fr.theobosse.roguelike.objects.weapons.Gun;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -15,11 +13,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
-import org.w3c.dom.Attr;
 
 import java.util.Objects;
 
-public class Health extends Collectible{
+public class Health extends Collectible {
 
     public Health() {
         super("health", Material.APPLE, "§c%d ❤");

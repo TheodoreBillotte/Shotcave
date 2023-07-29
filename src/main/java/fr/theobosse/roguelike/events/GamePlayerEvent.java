@@ -1,9 +1,7 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.objects.PlayerManager;
-import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -18,6 +16,7 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
         }
     }
+
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerPickup(EntityPickupItemEvent event) {
         if (event.getEntity() instanceof Player player && PlayerManager.isGhost(player)) {
@@ -31,6 +30,7 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
         }
     }
+
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerEntityInteraction(PlayerInteractEntityEvent event) {
         if (PlayerManager.isGhost(event.getPlayer())) {

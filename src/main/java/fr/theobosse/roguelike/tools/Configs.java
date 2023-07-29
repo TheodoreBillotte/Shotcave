@@ -2,7 +2,6 @@ package fr.theobosse.roguelike.tools;
 
 import fr.theobosse.roguelike.RogueLike;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.yaml.snakeyaml.Yaml;
 
 import javax.annotation.Nullable;
 import java.io.File;
@@ -21,7 +20,7 @@ public class Configs {
         configsFile.clear();
         configs.clear();
         for (String config : configsName) {
-            File file = new File(RogueLike.instance.getDataFolder()+ "/" + config + ".yml");
+            File file = new File(RogueLike.instance.getDataFolder() + "/" + config + ".yml");
             if (!file.isFile()) RogueLike.instance.saveResource(config + ".yml", true);
 
             configsFile.put(config, file);

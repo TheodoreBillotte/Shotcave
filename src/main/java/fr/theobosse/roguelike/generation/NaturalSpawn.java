@@ -57,8 +57,8 @@ public class NaturalSpawn {
 
         for (int y = 0; y < level.getRoomHeight() - 2; y++)
             if (!(world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y, loc.getBlockZ()).getType().isSolid() ||
-                world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y + 1, loc.getBlockZ()).getType().isSolid()) &&
-                world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y - 1, loc.getBlockZ()).getType().isSolid())
+                    world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y + 1, loc.getBlockZ()).getType().isSolid()) &&
+                    world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y - 1, loc.getBlockZ()).getType().isSolid())
                 return getRandomMob().spawn(loc.clone().add(.5, y, .5), game);
         return null;
     }
@@ -90,6 +90,7 @@ public class NaturalSpawn {
         });
     }
 
-    private record MobSpawn(Enemy enemy, int chance) {}
+    private record MobSpawn(Enemy enemy, int chance) {
+    }
 
 }

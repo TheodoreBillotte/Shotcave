@@ -72,6 +72,10 @@ public class Game {
         return state;
     }
 
+    public void setState(GameState state) {
+        this.state = state;
+    }
+
     public GameStructure getStructure() {
         return structure;
     }
@@ -90,6 +94,10 @@ public class Game {
 
     public int getCurrentLevel() {
         return currentLevel;
+    }
+
+    public void setCurrentLevel(int currentLevel) {
+        this.currentLevel = currentLevel;
     }
 
     public List<DungeonGenerator.GenerationInfo> getGenerationInfos() {
@@ -112,24 +120,16 @@ public class Game {
         return boss;
     }
 
+    public void setBoss(Entity boss) {
+        this.boss = boss;
+    }
+
     public int getLevelSpawnedMobs() {
         return levelSpawnedMobs;
     }
 
     public void setLevelSpawnedMobs(int levelSpawnedMobs) {
         this.levelSpawnedMobs = levelSpawnedMobs;
-    }
-
-    public void setBoss(Entity boss) {
-        this.boss = boss;
-    }
-
-    public void setCurrentLevel(int currentLevel) {
-        this.currentLevel = currentLevel;
-    }
-
-    public void setState(GameState state) {
-        this.state = state;
     }
 
     public void addPlayer(Player player) {

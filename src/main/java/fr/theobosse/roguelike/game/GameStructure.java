@@ -52,6 +52,32 @@ public class GameStructure {
             levels.add(Level.getLevel(levelName));
     }
 
+    public static void load() {
+        structures.clear();
+        YamlConfiguration gameConfig = Configs.getConfig("games");
+        if (gameConfig == null) {
+            DebugUtil.warning("Unable to load game config");
+            return;
+        }
+        for (String game : gameConfig.getKeys(false)) {
+            ConfigurationSection gameSection = gameConfig.getConfigurationSection(game);
+            if (gameSection == null) continue;
+            addStructure(new GameStructure(gameSection));
+        }
+    }
+
+    public static HashMap<String, GameStructure> getStructures() {
+        return structures;
+    }
+
+    public static void addStructure(GameStructure structure) {
+        structures.put(structure.name, structure);
+    }
+
+    public static GameStructure getStructure(String name) {
+        return structures.get(name);
+    }
+
     public ArrayList<Level> getLevels() {
         return levels;
     }
@@ -90,32 +116,6 @@ public class GameStructure {
 
     public boolean isFriendlyFire() {
         return friendlyFire;
-    }
-
-    public static void load() {
-        structures.clear();
-        YamlConfiguration gameConfig = Configs.getConfig("games");
-        if (gameConfig == null) {
-            DebugUtil.warning("Unable to load game config");
-            return;
-        }
-        for (String game : gameConfig.getKeys(false)) {
-            ConfigurationSection gameSection = gameConfig.getConfigurationSection(game);
-            if (gameSection == null) continue;
-            addStructure(new GameStructure(gameSection));
-        }
-    }
-
-    public static HashMap<String, GameStructure> getStructures() {
-        return structures;
-    }
-
-    public static void addStructure(GameStructure structure) {
-        structures.put(structure.name, structure);
-    }
-
-    public static GameStructure getStructure(String name) {
-        return structures.get(name);
     }
 
     public static class GameDifficulty {

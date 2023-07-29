@@ -23,7 +23,7 @@ public class PurgeCommand implements CommandExecutor {
         boolean killFlag = args.length >= 1 && args[0].equals("kill");
 
         int numEntities = 0;
-        for (Entity entity: player.getWorld().getEntities()) {
+        for (Entity entity : player.getWorld().getEntities()) {
             if (!(entity instanceof Player)) {
                 numEntities += 1;
 

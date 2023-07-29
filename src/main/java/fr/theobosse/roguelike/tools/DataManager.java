@@ -36,6 +36,10 @@ public class DataManager {
         this.container = entity.getPersistentDataContainer();
     }
 
+    public static NamespacedKey getKey(String data) {
+        return new NamespacedKey(RogueLike.instance, data);
+    }
+
     public <T, Z> void set(String data, PersistentDataType<T, Z> type, Z value) {
         if (container == null) return;
         container.set(new NamespacedKey(RogueLike.instance, data), type, value);
@@ -79,22 +83,22 @@ public class DataManager {
         return LootCrate.getLootCrate(get("id", PersistentDataType.STRING));
     }
 
-    public static NamespacedKey getKey(String data) {
-        return new NamespacedKey(RogueLike.instance, data);
-    }
-
     public int getInt(String data) {
         return get(data, PersistentDataType.INTEGER);
     }
+
     public double getDouble(String data) {
         return get(data, PersistentDataType.DOUBLE);
     }
+
     public float getFloat(String data) {
         return get(data, PersistentDataType.FLOAT);
     }
+
     public String getString(String data) {
         return get(data, PersistentDataType.STRING);
     }
+
     public boolean getBoolean(String data) {
         return get(data, PersistentDataType.BOOLEAN);
     }
@@ -102,15 +106,19 @@ public class DataManager {
     public void setInt(String data, int value) {
         set(data, PersistentDataType.INTEGER, value);
     }
+
     public void setDouble(String data, double value) {
         set(data, PersistentDataType.DOUBLE, value);
     }
+
     public void setFloat(String data, float value) {
         set(data, PersistentDataType.FLOAT, value);
     }
+
     public void setString(String data, String value) {
         set(data, PersistentDataType.STRING, value);
     }
+
     public void setBoolean(String data, boolean value) {
         set(data, PersistentDataType.BOOLEAN, value);
     }
@@ -118,15 +126,19 @@ public class DataManager {
     public boolean containsInt(String name) {
         return contains(name, PersistentDataType.INTEGER);
     }
+
     public boolean containsDouble(String name) {
         return contains(name, PersistentDataType.DOUBLE);
     }
+
     public boolean containsFloat(String name) {
         return contains(name, PersistentDataType.FLOAT);
     }
+
     public boolean containsString(String name) {
         return contains(name, PersistentDataType.STRING);
     }
+
     public boolean containsBoolean(String name) {
         return contains(name, PersistentDataType.BOOLEAN);
     }

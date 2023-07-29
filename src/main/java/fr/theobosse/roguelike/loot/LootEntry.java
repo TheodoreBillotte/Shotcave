@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.loot;
 
-import fr.theobosse.roguelike.objects.collectibles.Ammo;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
@@ -116,7 +115,6 @@ class LootEntryWeapon extends LootEntry {
         return weapon.build(); // /!\ may be null
     }
 }
-
 
 
 class LootEntryAmmo extends LootEntry {

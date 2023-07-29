@@ -16,7 +16,7 @@ public class CollectibleEvent implements Listener {
 
         // Check if player item is collectible
         ItemStack itemStack = event.getItem().getItemStack();
-        if (! Collectible.isValidCollectible(itemStack))
+        if (!Collectible.isValidCollectible(itemStack))
             return;
 
         DataManager itemDataManager = new DataManager(itemStack);

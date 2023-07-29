@@ -8,7 +8,7 @@ description: Plugin de RogueLike sur Minecraft par des gens cons :))))
 website: yolwoocle.github.io
 commands:
   weapon:
-    aliases: [wp]
+    aliases: [ wp ]
     description: Give specific weapon to a player
   armor:
     aliases: [ am ]
@@ -16,18 +16,18 @@ commands:
   mob:
     description: Spawn custom mobs
   lootcrate:
-    aliases: [lc]
+    aliases: [ lc ]
     description: Spawn loot crate at your location
   ammo:
-    aliases: [am]
+    aliases: [ am ]
     description: Give ammo to a player
     usage: /ammo <quantity> [player|@drop]
   health:
-    aliases: [hp]
+    aliases: [ hp ]
     description: Give health collectibles to a player
     usage: /health <quantity> [player|@drop]
   generate:
-    aliases: [gen]
+    aliases: [ gen ]
     description: Generate a dungeon
   room:
     description: Manage rooms

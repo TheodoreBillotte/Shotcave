@@ -7,7 +7,6 @@ import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.Region;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.Room;
-import fr.theobosse.roguelike.generation.DungeonGenerator;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -23,7 +22,7 @@ public class RoomCommand implements CommandExecutor {
             sender.sendMessage("§cVous ne pouvez pas faire ça avec la console !");
             return true;
         }
-        
+
         if (args.length < 3 || args.length > 4) {
             sender.sendMessage("§cFormat: /room <donjon> <room_type> <nom de salle> ou /room <donjon> ALL <x_offset> <z_offset>");
             return true;

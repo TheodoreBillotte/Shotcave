@@ -1,12 +1,11 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.objects.weapons.Gun;
-import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.ActionUtil;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Material;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -54,6 +53,7 @@ public class WeaponEvent implements Listener {
 
     /**
      * Prevent weapons that are blocks from being placed in the world.
+     *
      * @param event The event about the placed block
      */
     @EventHandler
@@ -74,13 +74,13 @@ public class WeaponEvent implements Listener {
 
         // Check if player item is weapon
         ItemStack itemStack = event.getItem().getItemStack();
-        if (! Weapon.isWeapon(itemStack))
+        if (!Weapon.isWeapon(itemStack))
             return;
 
         if (player.getInventory().getHeldItemSlot() >= 3) {
             event.setCancelled(true);
         }
-        if (! player.getInventory().getItemInMainHand().getType().equals(Material.AIR)) {
+        if (!player.getInventory().getItemInMainHand().getType().equals(Material.AIR)) {
             event.setCancelled(true);
         }
     }

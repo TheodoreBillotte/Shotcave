@@ -20,8 +20,8 @@ public class Room {
 
     private final String name;
     private final int weight;
-    private RoomType type;
     private final HashMap<Vector3i, RoomBlockData> blocks;
+    private RoomType type;
 
     public Room(ConfigurationSection section) {
         this.blocks = new HashMap<>();
@@ -90,7 +90,7 @@ public class Room {
         section = section.getConfigurationSection(name);
         if (section == null) return;
         section.createSection("blocks");
-        
+
         ConfigurationSection blockSection = section.getConfigurationSection("blocks");
         if (blockSection == null) return;
         Vector3i vector = new Vector3i();
@@ -149,6 +149,7 @@ public class Room {
         }
     }
 
-    public record RoomBlockData(RoomBlock block, String data) {}
+    public record RoomBlockData(RoomBlock block, String data) {
+    }
 
 }

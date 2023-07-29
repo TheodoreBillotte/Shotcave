@@ -4,14 +4,14 @@ import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Server;
-import org.bukkit.block.data.type.Snow;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
+import org.bukkit.entity.Tameable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.util.Vector;
-import org.joml.Vector3d;
 
 import java.util.UUID;
 
@@ -26,7 +26,7 @@ public class ProjectileLandingEvent implements Listener {
 
         Location location = projectileEntity.getLocation();
 
-        if (!(event.getHitBlock() == null)){
+        if (!(event.getHitBlock() == null)) {
             location = event.getHitBlock().getLocation().add(event.getHitBlockFace().getDirection()).add(new Vector(.5, 0, .5));
         }
 
@@ -43,7 +43,7 @@ public class ProjectileLandingEvent implements Listener {
 
         Entity ally = mob.spawn(location);
 
-        if (ally instanceof Tameable tameable){
+        if (ally instanceof Tameable tameable) {
             tameable.setOwner(player);
         }
 

@@ -7,7 +7,8 @@ import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -19,10 +20,8 @@ import java.util.Objects;
 
 public class Weapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 20;
-    public static double LOW_AMMO_PERCENTAGE = 0.2;
-
     public static final List<Weapon> weapons = new ArrayList<>();
-
+    public static double LOW_AMMO_PERCENTAGE = 0.2;
     private final ConfigurationSection configSection;
     private String category;
     private String id;
@@ -96,7 +95,7 @@ public class Weapon {
         if (itemStack == null) {
             return null;
         }
-        if (! Weapon.isWeapon(itemStack)) {
+        if (!Weapon.isWeapon(itemStack)) {
             return null;
         }
         DataManager dataManager = new DataManager(itemStack);
@@ -130,6 +129,27 @@ public class Weapon {
         }
     }
 
+    public static boolean isWeapon(ItemStack itemStack) {
+        DataManager dataManager = new DataManager(itemStack);
+        if (!dataManager.containsString("type"))
+            return false;
+        return dataManager.getString("type").equals("weapon");
+    }
+
+    @Nullable
+    public static DataManager getWeaponData(Player player) {
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+        return getWeaponData(itemStack);
+    }
+
+    @Nullable
+    public static DataManager getWeaponData(ItemStack itemStack) {
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta == null || !isWeapon(itemStack))
+            return null;
+        return new DataManager(itemStack);
+    }
+
     public ItemStack build() {
         ConfigurationSection itemSection = configSection.getConfigurationSection("item");
 
@@ -144,7 +164,8 @@ public class Weapon {
 
         if (damage != 0) {
             lore.add("§c☠ Damage : §a" + damage);
-        } if (speed != 0) {
+        }
+        if (speed != 0) {
             lore.add("§b☄ Speed : §a" + speed);
             itemBuilder.setSpeed(speed * 0.2);
         }
@@ -173,27 +194,6 @@ public class Weapon {
         dataManager.setString("id", id);
 
         return itemStack;
-    }
-
-    public static boolean isWeapon(ItemStack itemStack) {
-        DataManager dataManager = new DataManager(itemStack);
-        if (!dataManager.containsString("type"))
-            return false;
-        return dataManager.getString("type").equals("weapon");
-    }
-
-    @Nullable
-    public static DataManager getWeaponData(Player player) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        return getWeaponData(itemStack);
-    }
-
-    @Nullable
-    public static DataManager getWeaponData(ItemStack itemStack) {
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null || !isWeapon(itemStack))
-            return null;
-        return new DataManager(itemStack);
     }
 
     public void onMeleeAttack(Player player, Entity attacked) {
@@ -241,9 +241,13 @@ public class Weapon {
         return damage;
     }
 
-    public int getBurstCount() { return burstCount; }
+    public int getBurstCount() {
+        return burstCount;
+    }
 
-    public int getBurstDelay() {return burstDelay;}
+    public int getBurstDelay() {
+        return burstDelay;
+    }
 
     public ConfigurationSection getConfigSection() {
         return configSection;

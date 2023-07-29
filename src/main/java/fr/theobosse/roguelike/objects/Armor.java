@@ -5,7 +5,6 @@ import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
-import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -18,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Armor extends ItemStack{
+public class Armor extends ItemStack {
 
     public static final List<Armor> armors = new ArrayList<>();
     private final ConfigurationSection configSection;
@@ -38,15 +37,15 @@ public class Armor extends ItemStack{
     public Armor(ConfigurationSection config) {
         this.configSection = config;
         this.id = config.getCurrentPath();
-        this.defence = config.getDouble("defence",1);
-        this.defenceToughness = config.getDouble("defence-toughness",1);
-        this.speed = config.getDouble("speed",0);
-        this.maxHealth = config.getDouble("max-health",0);
+        this.defence = config.getDouble("defence", 1);
+        this.defenceToughness = config.getDouble("defence-toughness", 1);
+        this.speed = config.getDouble("speed", 0);
+        this.maxHealth = config.getDouble("max-health", 0);
 
-        this.bulletDamage = config.getDouble("bullet-damage",0);
-        this.meleeDamage = config.getDouble("melee-damage",0);
-        this.cooldownReduction = config.getDouble("cooldown-reduction",0);
-        this.attackSpeed = config.getDouble("attack-speed",0);
+        this.bulletDamage = config.getDouble("bullet-damage", 0);
+        this.meleeDamage = config.getDouble("melee-damage", 0);
+        this.cooldownReduction = config.getDouble("cooldown-reduction", 0);
+        this.attackSpeed = config.getDouble("attack-speed", 0);
 
         ConfigurationSection itemSection = config.getConfigurationSection("item");
 
@@ -69,58 +68,6 @@ public class Armor extends ItemStack{
         return null;
     }
 
-    public ItemStack build() {
-        ConfigurationSection itemSection = configSection.getConfigurationSection("item");
-
-        ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
-
-        itemBuilder.setName(itemBuilder.getName());
-        itemBuilder.setUnbreakable(true);
-        lore = new ArrayList<>();
-        lore.add("§a");
-
-        if (defence != 0) {
-            lore.add("§c☠ Defence : §a" + defence);
-            itemBuilder.setDefence(defence);
-        }
-        if (defenceToughness != 0){
-            lore.add("§c☠ Defence Toughness: §a" + defenceToughness);
-            itemBuilder.setDefenceToughness(defenceToughness);
-        }
-        if (maxHealth != 0){
-            lore.add("§c❤ Max Health: §a" + maxHealth);
-            itemBuilder.setmaxHealth(maxHealth);
-        }
-        if (bulletDamage != 0){
-            lore.add("§r☄ Bullet Damage: §a +" + bulletDamage + "%");
-        }
-        if (meleeDamage != 0){
-            lore.add("§r☄ Melee Damage: §a +" + meleeDamage + "%");
-        }
-        if (cooldownReduction != 0){
-            lore.add("§d☄ Cooldown Reduction: §a +" + cooldownReduction + "%");
-        }
-        if (attackSpeed != 0){
-            lore.add("§d☄ Attack Speed: §a +" + attackSpeed + "%");
-        }
-        if (speed != 0) {
-            lore.add("§b☄ Speed : +§a" + speed + "%");
-            itemBuilder.setSpeed((speed/100) * 0.2);
-        }
-
-
-        itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
-        itemBuilder.getFlags().add(ItemFlag.HIDE_UNBREAKABLE);
-        itemBuilder.getLore().addAll(lore);
-        ItemStack itemStack = itemBuilder.getItem();
-
-        DataManager dataManager = new DataManager(itemStack);
-        dataManager.setString("type", "armor");
-        dataManager.setString("id", id);
-
-        return itemStack;
-    }
-
     public static void load() {
         YamlConfiguration config = Configs.getConfig("armors");
         if (config == null) {
@@ -138,6 +85,7 @@ public class Armor extends ItemStack{
             armors.add(armor);
         }
     }
+
     public static boolean isArmor(ItemStack itemStack) {
         DataManager dataManager = new DataManager(itemStack);
         if (!dataManager.containsString("type"))
@@ -149,14 +97,17 @@ public class Armor extends ItemStack{
     public static Armor getHelmet(Player player) {
         return getArmor(player.getEquipment().getHelmet());
     }
+
     @Nullable
     public static Armor getChestplate(Player player) {
         return getArmor(player.getEquipment().getChestplate());
     }
+
     @Nullable
     public static Armor getLeggings(Player player) {
         return getArmor(player.getEquipment().getLeggings());
     }
+
     @Nullable
     public static Armor getBoots(Player player) {
         return getArmor(player.getEquipment().getBoots());
@@ -167,7 +118,7 @@ public class Armor extends ItemStack{
         if (itemStack == null) {
             return null;
         }
-        if (! Armor.isArmor(itemStack)) {
+        if (!Armor.isArmor(itemStack)) {
             return null;
         }
         DataManager dataManager = new DataManager(itemStack);
@@ -178,23 +129,26 @@ public class Armor extends ItemStack{
         return getArmor(id);
     }
 
-
     public static DataManager getHelmetData(Player player) {
         ItemStack itemStack = player.getEquipment().getHelmet();
         return getArmorData(itemStack);
     }
+
     public static DataManager getChestplateData(Player player) {
         ItemStack itemStack = player.getEquipment().getChestplate();
         return getArmorData(itemStack);
     }
+
     public static DataManager getLeggingsData(Player player) {
         ItemStack itemStack = player.getEquipment().getLeggings();
         return getArmorData(itemStack);
     }
+
     public static DataManager getBootsData(Player player) {
         ItemStack itemStack = player.getEquipment().getBoots();
         return getArmorData(itemStack);
     }
+
     @Nullable
     public static DataManager getArmorData(ItemStack itemStack) {
         ItemMeta itemMeta = itemStack.getItemMeta();
@@ -203,42 +157,129 @@ public class Armor extends ItemStack{
         return new DataManager(itemStack);
     }
 
-    public static double getPlayerBulletDamage(Player player){
+    public static double getPlayerBulletDamage(Player player) {
         double bulletDamage = 0;
-        if (getHelmet(player) != null){bulletDamage += getHelmet(player).getBulletDamage();}
-        if (getChestplate(player) != null){bulletDamage += getChestplate(player).getBulletDamage();}
-        if (getLeggings(player) != null){bulletDamage += getLeggings(player).getBulletDamage();}
-        if (getBoots(player) != null){bulletDamage += getBoots(player).getBulletDamage();}
+        if (getHelmet(player) != null) {
+            bulletDamage += getHelmet(player).getBulletDamage();
+        }
+        if (getChestplate(player) != null) {
+            bulletDamage += getChestplate(player).getBulletDamage();
+        }
+        if (getLeggings(player) != null) {
+            bulletDamage += getLeggings(player).getBulletDamage();
+        }
+        if (getBoots(player) != null) {
+            bulletDamage += getBoots(player).getBulletDamage();
+        }
         return bulletDamage;
     }
 
-    public static double getPlayerMeleeDamage(Player player){
+    public static double getPlayerMeleeDamage(Player player) {
         double meleeDamage = 0;
-        if (getHelmet(player) != null){meleeDamage += getHelmet(player).getMeleeDamage();}
-        if (getChestplate(player) != null){meleeDamage += getChestplate(player).getMeleeDamage();}
-        if (getLeggings(player) != null){meleeDamage += getLeggings(player).getMeleeDamage();}
-        if (getBoots(player) != null){meleeDamage += getBoots(player).getMeleeDamage();}
+        if (getHelmet(player) != null) {
+            meleeDamage += getHelmet(player).getMeleeDamage();
+        }
+        if (getChestplate(player) != null) {
+            meleeDamage += getChestplate(player).getMeleeDamage();
+        }
+        if (getLeggings(player) != null) {
+            meleeDamage += getLeggings(player).getMeleeDamage();
+        }
+        if (getBoots(player) != null) {
+            meleeDamage += getBoots(player).getMeleeDamage();
+        }
         return meleeDamage;
     }
 
-    public static double getPlayerCooldownReduction(Player player){
+    public static double getPlayerCooldownReduction(Player player) {
         double cooldownReduction = 0;
-        if (getHelmet(player) != null){cooldownReduction += getHelmet(player).getCooldownReduction();}
-        if (getChestplate(player) != null){cooldownReduction += getChestplate(player).getCooldownReduction();}
-        if (getLeggings(player) != null){cooldownReduction += getLeggings(player).getCooldownReduction();}
-        if (getBoots(player) != null){cooldownReduction += getBoots(player).getCooldownReduction();}
+        if (getHelmet(player) != null) {
+            cooldownReduction += getHelmet(player).getCooldownReduction();
+        }
+        if (getChestplate(player) != null) {
+            cooldownReduction += getChestplate(player).getCooldownReduction();
+        }
+        if (getLeggings(player) != null) {
+            cooldownReduction += getLeggings(player).getCooldownReduction();
+        }
+        if (getBoots(player) != null) {
+            cooldownReduction += getBoots(player).getCooldownReduction();
+        }
         return cooldownReduction;
     }
-    public static double getPlayerAttaqueSpeedIncrease(Player player){
+
+    public static double getPlayerAttaqueSpeedIncrease(Player player) {
         double attackSpeedIncrease = 0;
-        if (getHelmet(player) != null){attackSpeedIncrease += getHelmet(player).getAttackSpeed();}
-        if (getChestplate(player) != null){attackSpeedIncrease += getChestplate(player).getAttackSpeed();}
-        if (getLeggings(player) != null){attackSpeedIncrease += getLeggings(player).getAttackSpeed();}
-        if (getBoots(player) != null){attackSpeedIncrease += getBoots(player).getAttackSpeed();}
+        if (getHelmet(player) != null) {
+            attackSpeedIncrease += getHelmet(player).getAttackSpeed();
+        }
+        if (getChestplate(player) != null) {
+            attackSpeedIncrease += getChestplate(player).getAttackSpeed();
+        }
+        if (getLeggings(player) != null) {
+            attackSpeedIncrease += getLeggings(player).getAttackSpeed();
+        }
+        if (getBoots(player) != null) {
+            attackSpeedIncrease += getBoots(player).getAttackSpeed();
+        }
         return attackSpeedIncrease;
     }
 
-    private double getDefence() { return defence;}
+    public ItemStack build() {
+        ConfigurationSection itemSection = configSection.getConfigurationSection("item");
+
+        ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
+
+        itemBuilder.setName(itemBuilder.getName());
+        itemBuilder.setUnbreakable(true);
+        lore = new ArrayList<>();
+        lore.add("§a");
+
+        if (defence != 0) {
+            lore.add("§c☠ Defence : §a" + defence);
+            itemBuilder.setDefence(defence);
+        }
+        if (defenceToughness != 0) {
+            lore.add("§c☠ Defence Toughness: §a" + defenceToughness);
+            itemBuilder.setDefenceToughness(defenceToughness);
+        }
+        if (maxHealth != 0) {
+            lore.add("§c❤ Max Health: §a" + maxHealth);
+            itemBuilder.setmaxHealth(maxHealth);
+        }
+        if (bulletDamage != 0) {
+            lore.add("§r☄ Bullet Damage: §a +" + bulletDamage + "%");
+        }
+        if (meleeDamage != 0) {
+            lore.add("§r☄ Melee Damage: §a +" + meleeDamage + "%");
+        }
+        if (cooldownReduction != 0) {
+            lore.add("§d☄ Cooldown Reduction: §a +" + cooldownReduction + "%");
+        }
+        if (attackSpeed != 0) {
+            lore.add("§d☄ Attack Speed: §a +" + attackSpeed + "%");
+        }
+        if (speed != 0) {
+            lore.add("§b☄ Speed : +§a" + speed + "%");
+            itemBuilder.setSpeed((speed / 100) * 0.2);
+        }
+
+
+        itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
+        itemBuilder.getFlags().add(ItemFlag.HIDE_UNBREAKABLE);
+        itemBuilder.getLore().addAll(lore);
+        ItemStack itemStack = itemBuilder.getItem();
+
+        DataManager dataManager = new DataManager(itemStack);
+        dataManager.setString("type", "armor");
+        dataManager.setString("id", id);
+
+        return itemStack;
+    }
+
+    private double getDefence() {
+        return defence;
+    }
 
     public double getDefenceToughness() {
         return defenceToughness;

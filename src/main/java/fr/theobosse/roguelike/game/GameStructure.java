@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -37,7 +38,7 @@ public class GameStructure {
         this.canRegen = section.getBoolean("regeneration", false);
         this.friendlyFire = section.getBoolean("friendly-fire", false);
         this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
-        this.equipments = new GameEquipment(section.getConfigurationSection("equipments"));
+        this.equipments = new GameEquipment(section.getConfigurationSection("equipment"));
         this.dungeonSize = section.getInt("dungeon-size", 500);
         this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         String worldName = section.getString("world");
@@ -168,22 +169,22 @@ public class GameStructure {
 
             ConfigurationSection inventorySection = section.getConfigurationSection("helmet");
             if (inventorySection != null)
-                this.helmet = new ItemBuilder(inventorySection).getItem();
+                this.helmet = LootTableManager.getItemFromLootEntry(inventorySection);
             else
                 this.helmet = null;
             inventorySection = section.getConfigurationSection("chestplate");
             if (inventorySection != null)
-                this.chestplate = new ItemBuilder(inventorySection).getItem();
+                this.chestplate = LootTableManager.getItemFromLootEntry(inventorySection);
             else
                 this.chestplate = null;
             inventorySection = section.getConfigurationSection("leggings");
             if (inventorySection != null)
-                this.leggings = new ItemBuilder(inventorySection).getItem();
+                this.leggings = LootTableManager.getItemFromLootEntry(inventorySection);
             else
                 this.leggings = null;
             inventorySection = section.getConfigurationSection("boots");
             if (inventorySection != null)
-                this.boots = new ItemBuilder(inventorySection).getItem();
+                this.boots = LootTableManager.getItemFromLootEntry(inventorySection);
             else
                 this.boots = null;
             inventorySection = section.getConfigurationSection("inventory");
@@ -191,7 +192,7 @@ public class GameStructure {
             for (String key : inventorySection.getKeys(false)) {
                 ConfigurationSection itemSection = inventorySection.getConfigurationSection(key);
                 assert itemSection != null;
-                this.inventory.add(new ItemBuilder(itemSection).getItem());
+                this.inventory.add(LootTableManager.getItemFromLootEntry(itemSection));
             }
         }
 

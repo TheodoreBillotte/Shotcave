@@ -76,7 +76,7 @@ SuperHusk:
   equipment:
     helmet:
       type: ITEM
-      item-type: IRON_HELMET
+      material: IRON_HELMET
 
 SuperSilverfish:
   hp: 1

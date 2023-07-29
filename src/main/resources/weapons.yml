@@ -7,7 +7,7 @@ Pistol:
   attack-speed: 0.1
   spread: 3
   item:
-    type: "STONE_HOE"
+    material: "STONE_HOE"
     name: "§ePistol"
     lore: ["§7Pew pew pew"]
   sound:
@@ -31,7 +31,7 @@ Rifle:
   burstCount: 3
   burstDelay: 2
   item:
-    type: "NETHERITE_HOE"
+    material: "NETHERITE_HOE"
     name: "§eRifle"
     lore: [ "§7Pew pew pew" ]
   sound:
@@ -55,7 +55,7 @@ Shotgun:
   spread: 10
   number-bullets: 8
   item:
-    type: "IRON_HOE"
+    material: "IRON_HOE"
     name: "§eShotgun"
     lore: ["§7Bang!!!"]
   sound:
@@ -81,7 +81,7 @@ DoubleBarreledShotgun:
   spread: 7
   number-bullets: 6
   item:
-    type: "SHEARS"
+    material: "SHEARS"
     name: "§eDouble-Barreled Shotgun:"
     lore: ["§7Bang Bang!!!"]
   sound:
@@ -103,7 +103,7 @@ Sniper:
   range-randomness: 5.0
   spread: 0
   item:
-    type: "IRON_AXE"
+    material: "IRON_AXE"
     name: "§eSniper"
     lore: ["§7Peeewww"]
   sound:
@@ -131,7 +131,7 @@ FlameThrower:
   ammo-per-shot: 1
   ray-particle: FLAME
   item:
-    type: "GOLDEN_AXE"
+    material: "GOLDEN_AXE"
     name: "§eFlamethrower"
     lore: ["§Pshiooooshhhoooo"]
   sound:
@@ -154,7 +154,7 @@ Knife:
   max-ammo: 100
   cooldown: 6
   item:
-    type: "STONE_SWORD"
+    material: "STONE_SWORD"
     name: "§eKnife"
     lore: ["§7Slash!"]
 
@@ -164,7 +164,7 @@ FireSaber:
   is-fire: true
   fire-len: 60
   item:
-    type: "GOLDEN_SWORD"
+    material: "GOLDEN_SWORD"
     name: "§eFire Saber"
     lore: ["§Pshiooo"]
 
@@ -174,7 +174,7 @@ ShardDagger:
   damage: 4
   attack-speed: 0.1
   item:
-    type: "AMETHYST_CLUSTER"
+    material: "AMETHYST_CLUSTER"
     name: "§eShard Dagger"
     lore: ["§7Les piques, ça pique."]
 
@@ -184,7 +184,7 @@ Hammer:
   attack-speed: -10
   cooldown: 100
   item:
-    type: "STONE_SWORD"
+    material: "STONE_SWORD"
     name: "§eHammer"
     lore: ["§7BONG !"]
 
@@ -195,7 +195,7 @@ SpeedItem:
   speed: 10
   max-ammo: 100
   item:
-    type: "HONEYCOMB"
+    material: "HONEYCOMB"
     name: "§eFast boi"
     lore: ["§7Gotta go fast"]
 
@@ -210,7 +210,7 @@ SnowCannon:
   projectile-speed: 10.0
   cooldown: 20
   item:
-    type: "IRON_HORSE_ARMOR"
+    material: "IRON_HORSE_ARMOR"
     name: "§eArrow Gun"
     lore: ["§7RP Snow battle"]
 
@@ -227,7 +227,7 @@ ShamanWand:
   durability: 100
   summon-mob: SuperWolf
   item:
-    type: "BONE"
+    material: "BONE"
     name: "§eShaman Wand"
     lore: ["§7TRO BO"]
   sound:
@@ -254,7 +254,7 @@ WandOfTheHusk:
   durability: 100
   summon-mob: SuperHusk
   item:
-    type: "GREEN_CANDLE"
+    material: "GREEN_CANDLE"
     name: "§eWand Of The Husk"
     lore: ["§7TRO BO"]
   sound:
@@ -281,7 +281,7 @@ WandOfTheSilverfish:
   durability: 100
   summon-mob: SuperSilverfish
   item:
-    type: "END_ROD"
+    material: "END_ROD"
     name: "§eWand Of The Silverfish"
     lore: ["§7TRO BO"]
   sound:

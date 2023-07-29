@@ -1,32 +1,32 @@
 RookieHelmet:
   item:
-    type: LEATHER_HELMET
+    material: LEATHER_HELMET
     name: "Rookie Helmet"
   defence: 2
 
 RookieChestplate:
   item:
-    type: LEATHER_CHESTPLATE
+    material: LEATHER_CHESTPLATE
     name: "Rookie Chestplate"
   max-health: 4
   defence: 5
 
 RookieLeggings:
   item:
-    type: LEATHER_LEGGINGS
+    material: LEATHER_LEGGINGS
     name: "Rookie Leggings"
   defence: 4
   speed: 5
 
 RookieBoots:
   item:
-    type: LEATHER_BOOTS
+    material: LEATHER_BOOTS
     name: "Rookie Boots"
   defence: 1
 
 ProChestplate:
   item:
-    type: LEATHER_CHESTPLATE
+    material: LEATHER_CHESTPLATE
     name: "Pro Chestplate"
   defence: 10
   defence-toughness: 0
@@ -34,7 +34,7 @@ ProChestplate:
 
 GodChestplate:
   item:
-    type: LEATHER_CHESTPLATE
+    material: LEATHER_CHESTPLATE
     name: "God Chestplate"
   defence: 10
   defence-toughness: 10

@@ -2,10 +2,7 @@ package fr.theobosse.roguelike.loot;
 
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
-import fr.theobosse.roguelike.tools.Configs;
-import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.tools.*;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -81,17 +78,18 @@ class LootEntryEmpty extends LootEntry {
 
 
 class LootEntryItem extends LootEntry {
-    private final Material itemType;
+
+    private final ItemBuilder itemBuilder;
 
     public LootEntryItem(ConfigurationSection config) {
         super(config);
 
-        this.itemType = Material.getMaterial(config.getString("item-type", "BARRIER"));
+        this.itemBuilder = new ItemBuilder(config);
     }
 
     public ItemStack getItemStack() {
         int amount = getRandomAmount();
-        ItemStack itemStack = new ItemStack(this.itemType, amount);
+        ItemStack itemStack = this.itemBuilder.setQuantity(amount).getItem();
         DataManager dataManager = new DataManager(itemStack);
         dataManager.setString("type", "loot");
         return itemStack;

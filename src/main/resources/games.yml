@@ -19,13 +19,17 @@ name:
     speed-multiplier: 1.0
   equipment:
     helmet:
-      type: CHAINMAIL_HELMET
+      type: ITEM
+      material: CHAINMAIL_HELMET
     chestplate:
-      type: CHAINMAIL_CHESTPLATE
+      type: ITEM
+      material: CHAINMAIL_CHESTPLATE
     leggings:
-      type: CHAINMAIL_LEGGINGS
+      type: ITEM
+      material: CHAINMAIL_LEGGINGS
     boots:
-      type: CHAINMAIL_BOOTS
+      type: ITEM
+      material: CHAINMAIL_BOOTS
     inventory:
       1:
         type: WEAPON

@@ -188,6 +188,8 @@ public class Game {
             Player player = gamePlayer.getPlayer();
             player.teleport(dungeonStart);
             player.setGlowing(true);
+            player.getInventory().clear();
+            structure.getEquipments().giveItems(player);
         });
         runnable.runTaskTimer(RogueLike.instance, 20, 20);
     }

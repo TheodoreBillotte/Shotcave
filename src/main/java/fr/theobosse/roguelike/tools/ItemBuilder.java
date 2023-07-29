@@ -20,7 +20,7 @@ public class ItemBuilder {
     private List<ItemFlag> flags;
     private boolean unbreakable;
     private List<String> lore;
-    private Material type;
+    private Material material;
     private String name;
     private int amount;
     private double defence;
@@ -43,8 +43,8 @@ public class ItemBuilder {
         amount = 1;
         dura = 0;
 
-        if (section.contains("type"))
-            type = Material.getMaterial(Objects.requireNonNull(section.getString("type")));
+        if (section.contains("material"))
+            material = Material.getMaterial(Objects.requireNonNull(section.getString("material")));
 
         if (section.contains("name"))
             name = section.getString("name");
@@ -86,9 +86,7 @@ public class ItemBuilder {
     @SuppressWarnings("deprecated")
     public ItemStack getItem() {
         ItemStack item;
-        if (type != null)
-            item = new ItemStack(type);
-        else item = new ItemStack(Material.BARRIER);
+        item = new ItemStack(Objects.requireNonNullElse(material, Material.BARRIER));
         item.setDurability(dura);
         item.setAmount(amount);
         ItemMeta meta = item.getItemMeta();
@@ -137,13 +135,13 @@ public class ItemBuilder {
             meta.addItemFlags(flag);
 
         if (section.contains("Skull")) {
-            if (type == Material.PLAYER_HEAD) {
+            if (material == Material.PLAYER_HEAD && meta instanceof SkullMeta) {
                 ((SkullMeta) meta).setOwner(section.getString("Skull"));
             }
         }
 
         if (section.contains("Color")) {
-            if (type == Material.LEATHER_BOOTS || type == Material.LEATHER_CHESTPLATE || type == Material.LEATHER_HELMET || type == Material.LEATHER_LEGGINGS) {
+            if (material == Material.LEATHER_BOOTS || material == Material.LEATHER_CHESTPLATE || material == Material.LEATHER_HELMET || material == Material.LEATHER_LEGGINGS) {
                 if (section.contains("Color.R") && section.contains("Color.G") && section.contains("Color.B")) {
                     ((LeatherArmorMeta) meta).setColor(Color.fromBGR(section.getInt("Color.B"), section.getInt("Color.G"), section.getInt("Color.R")));
                 }
@@ -163,12 +161,12 @@ public class ItemBuilder {
         return this;
     }
 
-    public Material getType() {
-        return type;
+    public Material getMaterial() {
+        return material;
     }
 
-    public ItemBuilder setType(Material type) {
-        this.type = type;
+    public ItemBuilder setMaterial(Material material) {
+        this.material = material;
         return this;
     }
 

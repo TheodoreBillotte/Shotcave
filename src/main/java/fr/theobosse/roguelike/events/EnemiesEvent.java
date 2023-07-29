@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
@@ -63,6 +64,7 @@ public class EnemiesEvent implements Listener {
 
         if (weapon instanceof MeleeWeapon meleeWeapon) {
             player.setCooldown(itemStack.getType(), (int) meleeWeapon.getCooldown());
+            meleeWeapon.onAttack();
 
             if (weapon.getIsFire()) {
                 entity.setFireTicks(weapon.getFireLen());
@@ -75,9 +77,10 @@ public class EnemiesEvent implements Listener {
 
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.LOW)
     public void enemyDamaged(EntityDamageEvent event) {
         if (event.isCancelled()) return;
+
         double damage = event.getFinalDamage();
         Entity entity = event.getEntity();
         World world = entity.getWorld();
@@ -102,6 +105,30 @@ public class EnemiesEvent implements Listener {
                 Enemy.die(entity);
             }
 
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void DamageModifiers(EntityDamageByEntityEvent event) {
+        Entity damager = event.getDamager();
+
+        if (!(damager instanceof Player player)) return;
+
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+        Weapon weapon = Weapon.getWeapon(player);
+        DataManager weaponData = Weapon.getWeaponData(player);
+
+        if (weapon == null || weaponData == null) {
+            return;
+        }
+
+        if (player.getCooldown(itemStack.getType()) > 0) {
+            event.setCancelled(true);
+            return;
+        }
+
+        if (weapon instanceof MeleeWeapon meleeWeapon) {
+            event.setDamage(event.getDamage()*(1+Armor.getPlayerMeleeDamage(player)/100));
         }
     }
 

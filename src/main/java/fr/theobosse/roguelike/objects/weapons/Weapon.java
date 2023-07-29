@@ -196,6 +196,7 @@ public class Weapon {
         return new DataManager(itemStack);
     }
 
+
     public String getDescription() {
         return description;
     }

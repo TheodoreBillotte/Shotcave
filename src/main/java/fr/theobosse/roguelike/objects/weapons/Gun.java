@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
@@ -95,7 +96,7 @@ public abstract class Gun extends Weapon {
         }
 
         // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int) weapon.getCooldown());
+        player.setCooldown(itemStack.getType(), (int)(weapon.getCooldown()*(1 - Armor.getPlayerCooldownReduction(player))));
 //        for (ItemStack invItem: player.getInventory().getContents()) {
 //            if (invItem != null && Weapon.isWeapon(invItem))
 //                player.setCooldown(invItem.getType(), (int) weapon.getCooldown());

@@ -21,6 +21,9 @@ GodChestplate:
   defence: 10
   defence-toughness: 10
   max-health: 4
-  speed: 1
+  bullet-damage: 100
+  speed: 100
+  melee-damage: 100
+  cooldown-reduction: 100
 
 

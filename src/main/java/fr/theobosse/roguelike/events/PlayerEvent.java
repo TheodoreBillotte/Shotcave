@@ -22,4 +22,5 @@ public class PlayerEvent implements Listener {
 
         PlayerManager.onFaint(player);
     }
+
 }

@@ -57,4 +57,5 @@ public class PlayerManager {
         player.setFlying(false);
         player.setAllowFlight(false);
     }
+
 }

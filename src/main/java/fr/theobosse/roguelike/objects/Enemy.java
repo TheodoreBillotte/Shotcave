@@ -170,14 +170,14 @@ public class Enemy {
                     Entity clossestEnemy = null;
                     double distMin = 100;
 
-                for (Entity entity : mob.getNearbyEntities(10, 2, 10)){
-                    double newdist = entity.getLocation().distance(mob.getLocation());
-                    if ( newdist <= distMin && entity instanceof LivingEntity && entity != mob && isEnemy(entity) && !(entity instanceof Player)){
-                        distMin = newdist;
-                        clossestEnemy = entity;
+                    for (Entity entity : mob.getNearbyEntities(10, 2, 10)){
+                        double newdist = entity.getLocation().distance(mob.getLocation());
+                        if ( newdist <= distMin && entity instanceof LivingEntity && entity != mob && isEnemy(entity) && !(entity instanceof Player)){
+                            distMin = newdist;
+                            clossestEnemy = entity;
+                        }
+                        mob.setTarget((LivingEntity) clossestEnemy);
                     }
-                    mob.setTarget((LivingEntity) clossestEnemy);
-                }
                 }
             });
         }// else {
@@ -259,6 +259,7 @@ public class Enemy {
 
     public void hurtRaycast(Damageable hitEntity, Player player) {
         Weapon weapon = Weapon.getWeapon(player);
+        Double ArmorBoost = Armor.getPlayerBulletDamage(player);
         if (weapon == null) {
             return;
         }
@@ -267,7 +268,9 @@ public class Enemy {
             hitEntity.setFireTicks(weapon.getFireLen());
         }
 
-        hitEntity.damage(weapon.getDamage(), player);
+        double damage = weapon.getDamage()*(1+((ArmorBoost/100)));
+
+        hitEntity.damage(damage, player);
     }
 
     public ConfigurationSection getSection() {

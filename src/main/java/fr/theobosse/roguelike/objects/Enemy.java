@@ -126,12 +126,12 @@ public class Enemy {
         knockback(attacker, attacked, 1.0f);
     }
 
-    public static void knockback(Entity attacker, Entity attacked, double multiplier) {
-        Location location = attacker.getLocation();
-        location.setPitch(location.getPitch() - 15);
-        Vector knockback = location.toVector().subtract(attacked.getLocation().toVector());
+    public static void knockback(Entity attacker, Entity victim, double multiplier) {
+        Location attackerLoc = attacker.getLocation();
+        //attackerLoc.setPitch(attackerLoc.getPitch() + 15);
 
-        attacked.setVelocity(knockback.normalize().multiply(-1 * multiplier));
+        Vector knockback = attackerLoc.toVector().subtract(victim.getLocation().toVector());
+        victim.setVelocity(knockback.normalize().multiply(-1 * multiplier));
     }
 
     public static boolean isEnemy(Entity entity) {
@@ -291,35 +291,38 @@ public class Enemy {
         }
     }
 
-    public void hurt(Damageable hitEntity, Player player, double amount) {
-        Weapon weapon = Weapon.getWeapon(player);
-        if (weapon == null)
-            return;
+    public void hurt(Damageable hitEntity, Entity damager, double amount) {
+        if (damager instanceof Player player) {
+            Weapon weapon = Weapon.getWeapon(player);
+            if (weapon == null)
+                return;
+        }
         hitEntity.damage(amount);
-        Enemy.knockback(player, hitEntity);
+        Enemy.knockback(damager, hitEntity);
+        onHurt(hitEntity, damager, amount);
     }
 
-    public boolean onHurt(Damageable hitEntity, Player player, double amount) {
+    public void onHurt(Damageable hitEntity, Entity damager, double amount) {
         DataManager entDataManager = new DataManager(hitEntity);
         Location loc = hitEntity.getLocation();
 
-        if (entDataManager.containsDouble("life")) {
-            double life = entDataManager.getDouble("life");
-            entDataManager.sub("life", amount);
-            entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
-
-            // Summon Armor Stand with damage quantity
-            DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0, 10);
-
-            // Kill
-            this.updateName(hitEntity);
-            if (life - amount <= 0) {
-                this.die(hitEntity);
-            }
-
-            return true;
+        if (!entDataManager.containsDouble("life")) {
+            DebugUtil.warning("Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
+            return;
         }
-        return false;
+
+        double life = entDataManager.getDouble("life");
+        entDataManager.sub("life", amount);
+        entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
+
+        // Summon Armor Stand with damage quantity
+        DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0, 10);
+
+        // Kill
+        this.updateName(hitEntity);
+        if (life - amount <= 0) {
+            this.die(hitEntity);
+        }
     }
 
     public ConfigurationSection getSection() {

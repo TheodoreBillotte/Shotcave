@@ -55,11 +55,6 @@ public class PlayerManager {
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
 
-        if (player.getAllowFlight()) {
-            player.setFlying(false);
-            player.setAllowFlight(false);
-        }
-
         disableGhostMode(player);
     }
 

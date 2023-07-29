@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.events;
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -30,51 +31,55 @@ public class EnemiesEvent implements Listener {
         }
     }
 
-    @EventHandler
-    public void damagedByPlayer(EntityDamageByEntityEvent event) {
-        Entity damager = event.getDamager();
-        if (!(damager instanceof Player player)) return;
-
-        Entity entity = event.getEntity();
-        if (entity instanceof Player) {
-            // friendly fire
-            event.setCancelled(true);
-            return;
-        }
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-
-        Weapon weapon = Weapon.getWeapon(player);
-        DataManager weaponData = Weapon.getWeaponData(player);
-        if (weapon == null || weaponData == null) {
-            return;
-        }
-
-        if (player.getCooldown(itemStack.getType()) > 0) {
-            // Don't damage if cooldown still active
-            event.setCancelled(true);
-            return;
-        }
-
-        weapon.onMeleeAttack(player, entity);
-    }
-
     @EventHandler(priority = EventPriority.LOW)
     public void enemyDamaged(EntityDamageEvent event) {
         if (event.isCancelled()) return;
 
+        Entity victim = event.getEntity();
+        Enemy enemy = Enemy.getEnemy(victim);
         double damage = event.getFinalDamage();
-        Entity entity = event.getEntity();
 
-        Enemy enemy = Enemy.getEnemy(entity);
-
-        if (!(entity instanceof Damageable damageable))
+        if (!(victim instanceof Damageable damageable))
             return;
         if (enemy == null)
             return;
 
-        boolean success = enemy.onHurt(damageable, null, damage);
-        if (success) {
-            event.setDamage(0);
+        event.setDamage(0);
+        if (event instanceof EntityDamageByEntityEvent entityEvent){
+            // Damaged by player
+            Entity damager = entityEvent.getDamager();
+
+            if (damager instanceof Player player) {
+                // Friendly fire
+                if (victim instanceof Player) {
+                    event.setCancelled(true);
+                    return;
+                }
+
+                // Victim damaged by player
+                ItemStack itemStack = player.getInventory().getItemInMainHand();
+                Weapon weapon = Weapon.getWeapon(player);
+                DataManager weaponData = Weapon.getWeaponData(player);
+                if (weapon == null || weaponData == null) {
+                    event.setCancelled(true);
+                    return;
+                }
+
+                // Don't damage if cooldown still active
+                if (player.getCooldown(itemStack.getType()) > 0) {
+                    event.setCancelled(true);
+                    return;
+                }
+
+                weapon.onMeleeAttack(player, victim);
+            }
+
+            enemy.onHurt(damageable, damager, damage);
+
+
+        } else {
+            // Natural damage causes
+            enemy.onHurt(damageable, null, damage);
         }
     }
 

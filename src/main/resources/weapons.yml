@@ -131,7 +131,7 @@ FlameThrower:
   ammo-per-shot: 1
   ray-particle: FLAME
   item:
-    type: "GOLDEN_SHOVEL"
+    type: "GOLDEN_AXE"
     name: "§eFlamethrower"
     lore: ["§Pshiooooshhhoooo"]
   sound:

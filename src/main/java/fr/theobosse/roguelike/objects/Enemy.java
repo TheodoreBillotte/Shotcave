@@ -125,7 +125,7 @@ public class Enemy {
     }
 
     public static void knockback(Entity attacker, Entity attacked) {
-        knockback(attacker, attacked, 1.0f);
+        knockback(attacker, attacked, .4f);
     }
 
     public static void knockback(Entity attacker, Entity victim, double multiplier) {
@@ -255,6 +255,8 @@ public class Enemy {
     }
 
     public void die(Entity entity) {
+
+        if (entity.isDead()){return;}
 
         if (entity instanceof Tameable tameable) {
             tameable.setOwner(null);

@@ -54,6 +54,32 @@ random-weapon:
       weight: 25
       amount: [ 1, 1 ]
 
+random-rookie-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      weapon-type: RookieHelmet
+      weight: 50
+      amount: [ 1, 1 ]
+    2:
+      type: ARMOR
+      weapon-type: RookieChestplate
+      weight: 50
+      amount: [ 1, 1 ]
+    3:
+      type: ARMOR
+      weapon-type: RookieLeggings
+      weight: 50
+      amount: [ 1, 1 ]
+    4:
+      type: ARMOR
+      weapon-type: RookieBoots
+      weight: 50
+      amount: [ 1, 1 ]
+
+
+
 pot:
   random-type: DROP
   entries:

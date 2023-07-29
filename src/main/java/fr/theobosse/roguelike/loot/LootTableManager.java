@@ -83,6 +83,9 @@ public class LootTableManager {
             case WEAPON -> {
                 return new LootEntryWeapon(lootConfig);
             }
+            case ARMOR -> {
+                return new LootEntryArmor(lootConfig);
+            }
             case AMMO -> {
                 return new LootEntryAmmo(lootConfig);
             }

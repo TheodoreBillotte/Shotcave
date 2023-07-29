@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.loot;
 
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
@@ -111,6 +112,24 @@ class LootEntryWeapon extends LootEntry {
             return null;
         }
         return weapon.build(); // /!\ may be null
+    }
+}
+
+class LootEntryArmor extends LootEntry {
+    private final String armorType;
+
+    public LootEntryArmor(ConfigurationSection config) {
+        super(config);
+        this.armorType = config.getString("armor-type", "RookieChestplate");
+    }
+
+    public ItemStack getItemStack() {
+        Armor armor = Armor.getArmor(this.armorType);
+        if (armor == null) {
+            DebugUtil.warning("LootEntryArmor.getItemStack: armor of type '" + this.armorType + "' is null. Returning null.");
+            return null;
+        }
+        return armor.build(); // /!\ may be null
     }
 }
 

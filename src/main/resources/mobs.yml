@@ -22,6 +22,30 @@ Skeleton:
       type: WEAPON
       weapon-type: Knife
 
+Rookie:
+  hp: 300
+  name: "§4Rookie"
+  damage: 10
+  speed: 1.5
+  xp: 30
+  entity-type: ZOMBIE
+  is-enemy: true
+  loot-id: random-rookie-armor
+  equipment:
+    helmet:
+      type: ITEM
+      material: LEATHER_HELMET
+    chestplate:
+      type: ITEM
+      material: LEATHER_CHESTPLATE
+    leggings:
+      type: ITEM
+      material: LEATHER_LEGGINGS
+    boots:
+      type: ITEM
+      material: LEATHER_BOOTS
+
+
 Spider:
   hp: 5
   enemy-class: SpiderEnemy

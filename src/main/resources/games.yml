@@ -5,7 +5,7 @@ name:
     x: 0
     y: 200
     z: 0
-  dungeon-size: 500
+  dungeon-size: 200
   levels:
     - dungeon
     - dungeon

@@ -1,7 +1,9 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.death.Corpse;
+import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.loot.LootTableManager;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -222,7 +224,6 @@ public class Enemy {
     }
 
     public static void die(Entity entity) {
-
         if (entity instanceof Tameable tameable){
             tameable.setOwner(null);
         }
@@ -246,6 +247,13 @@ public class Enemy {
             int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(), enemy.getMaxEnemyDeathSpawn());
             for (int i = 0; i < spawnAmount; i++) {
                 enemy.getEnemyDeathSpawn().spawn(loc);
+            }
+        }
+
+        for (Game game : GameManager.getGames()) {
+            if (game.getMobs().contains(entity)) {
+                game.getMobs().remove(entity);
+                break;
             }
         }
     }

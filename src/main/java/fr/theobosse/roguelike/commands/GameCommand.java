@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.manager.GameManager;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -27,9 +28,39 @@ public class GameCommand implements CommandExecutor {
             case "join" -> joinGame(player, args);
             case "leave" -> leaveGame(player);
             case "start" -> startGame(player);
+            case "clear" -> clearGame(player);
+            case "info" -> infoGame(player);
             default -> sender.sendMessage("§cUsage: /game <create|join|leave>");
         }
         return true;
+    }
+
+    private void infoGame(Player player) {
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage("§cYou are not in a game.");
+            return;
+        }
+
+        player.sendMessage("§aGame info:");
+        player.sendMessage("§a- Name: " + game.getHost().getName());
+        player.sendMessage("§a- Structure: " + game.getStructure().getName());
+        player.sendMessage("§a- Players: " + game.getPlayers().size());
+        player.sendMessage("§a- Mobs: " + game.getMobs().size());
+
+        game.getMobs().forEach(mob -> player.sendMessage("§a    - Mob: " + mob.getName()));
+    }
+
+    private void clearGame(Player player) {
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage("§cYou are not in a game.");
+            return;
+        }
+
+        game.getMobs().forEach(Entity::remove);
+        game.getMobs().clear();
+        player.sendMessage("§aYou cleared the game.");
     }
 
     private void startGame(Player player) {

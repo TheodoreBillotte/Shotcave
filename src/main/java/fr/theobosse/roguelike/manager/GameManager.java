@@ -35,4 +35,7 @@ public class GameManager {
         return gamePlayer.getGame();
     }
 
+    public static List<Game> getGames() {
+        return games;
+    }
 }

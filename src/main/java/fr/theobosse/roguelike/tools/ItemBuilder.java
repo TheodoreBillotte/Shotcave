@@ -1,9 +1,11 @@
 package fr.theobosse.roguelike.tools;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.block.Skull;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
@@ -11,6 +13,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.inventory.meta.trim.ArmorTrim;
+import org.bukkit.inventory.meta.trim.TrimMaterial;
+import org.bukkit.inventory.meta.trim.TrimPattern;
 
 import java.util.*;
 
@@ -134,9 +139,12 @@ public class ItemBuilder {
         for (ItemFlag flag : flags)
             meta.addItemFlags(flag);
 
-        if (section.contains("skull")) {
-            if (material == Material.PLAYER_HEAD && meta instanceof SkullMeta) {
-                ((SkullMeta) meta).setOwner(section.getString("skull"));
+        if (material == Material.PLAYER_HEAD && meta instanceof SkullMeta) {
+            if (section.contains("skull-owner")) {
+                ((SkullMeta) meta).setOwner(section.getString("skull-owner"));
+            }
+            if (section.contains("skull-url")) {
+                return SkullCreator.itemFromUrl(section.getString("skull-url"));
             }
         }
 
@@ -264,5 +272,24 @@ public class ItemBuilder {
     public ItemBuilder setmaxHealth(double maxHealth) {
         this.maxHealth = maxHealth;
         return this;
+    }
+
+    public static ItemStack getCustomHead(String skullOwnerData) {
+        return getCustomHead(skullOwnerData, "Player Head");
+    }
+
+    public static ItemStack getCustomHead(String skullOwnerData, String name) {//}, List<String> lore) {
+        // https://www.spigotmc.org/threads/custom-player-heads.553341/
+//        if (lore == null)
+//            lore = new ArrayList<>();
+        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+        head = Bukkit.getUnsafe().modifyItemStack(head, "{display:{Name:\"{\\\"text\\\":\\\"" + name + "\\\"}\"},SkullOwner:{" + skullOwnerData +"}");
+        ItemMeta meta = head.getItemMeta();
+        if (meta == null)
+            return null;
+        meta.setDisplayName(name);
+//        meta.setLore(lore);
+        head.setItemMeta(meta);
+        return head;
     }
 }

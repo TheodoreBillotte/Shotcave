@@ -1,3 +1,8 @@
+ZombieMinerHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
+
 RookieHelmet:
   item:
     material: LEATHER_HELMET

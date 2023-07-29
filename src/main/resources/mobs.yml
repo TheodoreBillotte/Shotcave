@@ -1,6 +1,6 @@
-GrosZombie:
+Zombie:
   hp: 10
-  name: "§4Gros Zombie Méchant"
+  name: "Zombie"
   damage: 1
   speed: 1
   xp: 10
@@ -8,9 +8,29 @@ GrosZombie:
   is-enemy: true
   loot-id: loot-zombie
 
+MinerZombie:
+  hp: 10
+  name: "Miner Zombie"
+  damage: 1
+  speed: 1
+  xp: 10
+  entity-type: ZOMBIE
+  is-enemy: true
+  loot-id: loot-zombie
+  equipment:
+    main:
+      type: ITEM
+      material: STONE_PICKAXE
+    offhand:
+      type: ITEM
+      material: TORCH
+    helmet:
+      type: ARMOR
+      armor-type: ZombieMinerHead
+
 Skeleton:
   hp: 40
-  name: "§dBof"
+  name: "Skeleton"
   damage: 1
   speed: 1
   xp: 20

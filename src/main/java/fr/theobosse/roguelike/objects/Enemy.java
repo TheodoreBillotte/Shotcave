@@ -21,6 +21,7 @@ import org.bukkit.util.Vector;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
+import org.w3c.dom.Attr;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -50,6 +51,7 @@ public class Enemy {
     private Enemy enemyDeathSpawn;
     private int minEnemyDeathSpawn;
     private int maxEnemyDeathSpawn;
+    private double range;
 
     public Enemy(ConfigurationSection config) {
         this.section = config;
@@ -64,6 +66,7 @@ public class Enemy {
         this.isEnemy = config.getBoolean("is-enemy", true);
         this.enemyLifeDuration = config.getInt("mob-life-duration", -1);
         this.knockback = config.getDouble("knockback", .4);
+        this.range = config.getDouble("range", 60.0);
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
@@ -171,8 +174,6 @@ public class Enemy {
 
         Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entityType);
 
-        //mob.setCustomName(name + " " + (isEnemy ? "§c" : "§a") + "[" + Math.round(life) + "]");
-
         DataManager dataManager = new DataManager(mob);
         dataManager.set("type", PersistentDataType.STRING, "enemy");
         dataManager.set("id", PersistentDataType.STRING, id);
@@ -194,6 +195,7 @@ public class Enemy {
         mob.setMaximumNoDamageTicks(0);
         mob.setNoActionTicks(0);
         mob.setRemoveWhenFarAway(false);
+        mob.getAttribute(Attribute.GENERIC_FOLLOW_RANGE).setBaseValue(range);
 
         int lifeDuration = enemyLifeDuration;
 
@@ -230,12 +232,7 @@ public class Enemy {
                     }
                 }
             });
-        }// else {
-        //   Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> {
-        //       System.out.println("run");
-        //   }, 20L, 20L);
-//
-        //}
+        }
 
         if (mob.getEquipment() == null)
             return mob;

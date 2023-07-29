@@ -1,8 +1,11 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.PlayerManager;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -10,6 +13,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
 
 public class GamePlayerEvent implements Listener {
@@ -52,12 +56,13 @@ public class GamePlayerEvent implements Listener {
     }
 
     @EventHandler
-    public void onPlayerDeath(EntityDeathEvent event) {
-        if (!(event.getEntity() instanceof Player player)) {
-            return;
-        }
-
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        Player player = event.getEntity();
+        Location deathLocation = event.getEntity().getLocation();
         PlayerManager.onFaint(player);
+        Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
+            player.teleport(deathLocation);
+        }, 10); // HACK BODGE FIXME: DON'T DO THIS
     }
 
     @EventHandler

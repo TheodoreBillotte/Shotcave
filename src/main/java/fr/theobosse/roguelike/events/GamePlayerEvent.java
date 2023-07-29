@@ -1,5 +1,7 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.PlayerManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -7,6 +9,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.player.*;
 
 public class GamePlayerEvent implements Listener {
@@ -55,6 +58,17 @@ public class GamePlayerEvent implements Listener {
         }
 
         PlayerManager.onFaint(player);
+    }
+
+    @EventHandler
+    public void onStarve(FoodLevelChangeEvent event) {
+        if (!(event.getEntity() instanceof Player player))
+            return;
+
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null)
+            return;
+        event.setFoodLevel(20);
     }
 
 }

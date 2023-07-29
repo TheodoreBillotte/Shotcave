@@ -9,6 +9,7 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;

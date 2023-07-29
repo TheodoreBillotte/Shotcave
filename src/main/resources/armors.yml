@@ -1,10 +1,28 @@
-NoobChestplate:
+RookieHelmet:
+  item:
+    type: LEATHER_HELMET
+    name: "Rookie Helmet"
+  defence: 2
+
+RookieChestplate:
   item:
     type: LEATHER_CHESTPLATE
-    name: "Noob Chestplate"
+    name: "Rookie Chestplate"
+  max-health: 4
   defence: 5
-  defence-toughness: 0
-  speed: 1
+
+RookieLeggings:
+  item:
+    type: LEATHER_LEGGINGS
+    name: "Rookie Leggings"
+  defence: 4
+  speed: 5
+
+Rookieboots:
+  item:
+    type: LEATHER_BOOTS
+    name: "Rookie Boots"
+  defence: 1
 
 ProChestplate:
   item:

@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.tools;
 
+import org.bukkit.Material;
 import org.bukkit.util.EulerAngle;
 
 import java.util.Random;

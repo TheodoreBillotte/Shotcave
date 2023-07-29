@@ -1,10 +1,9 @@
 dungeon:
-  dungeon-rooms: 250
-  grid-size: 50
+  dungeon-rooms: 150
   room-size: 4
   room-height: 8
-  branch-spawn-chance: 20
-  branch-size: 8
+  branch-spawn-chance: 5
+  branch-size: 15
   main-rotation-chance: 10 #25
   branch-rotation-chance: 5 #50
   mob-spawn-chance: 3

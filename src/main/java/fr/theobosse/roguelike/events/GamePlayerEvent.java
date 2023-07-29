@@ -10,10 +10,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDeathEvent;
-import org.bukkit.event.entity.EntityPickupItemEvent;
-import org.bukkit.event.entity.FoodLevelChangeEvent;
-import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.entity.*;
 import org.bukkit.event.player.*;
 
 public class GamePlayerEvent implements Listener {
@@ -74,6 +71,17 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
         event.setFoodLevel(20);
+    }
+
+    @EventHandler
+    public void onRegen(EntityRegainHealthEvent event) {
+        if (!(event.getEntity() instanceof Player player))
+            return;
+
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null)
+            return;
+        event.setCancelled(!gamePlayer.getGame().getStructure().canRegen());
     }
 
 }

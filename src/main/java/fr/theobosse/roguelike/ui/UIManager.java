@@ -66,7 +66,15 @@ public class UIManager extends BukkitRunnable {
     }
 
     public static String getBar(int value, int maxValue, int barSize, String prefix) {
-        double ratio = ((double) value) / ((double) maxValue);
+        return getBar((double) value, (double) maxValue, barSize, prefix);
+    }
+
+    public static String getBar(double value, double maxValue, int barSize) {
+        return getBar(value, maxValue, barSize, "§f");
+    }
+
+    public static String getBar(double value, double maxValue, int barSize, String prefix) {
+        double ratio = value / maxValue;
         int numBars = (int) Math.round(ratio * barSize);
         StringBuilder barStr = new StringBuilder(barSize);
 

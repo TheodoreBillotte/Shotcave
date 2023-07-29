@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
@@ -8,7 +7,9 @@ import fr.theobosse.roguelike.tools.ActionUtil;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Material;
 import org.bukkit.entity.*;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
@@ -19,8 +20,12 @@ import org.bukkit.persistence.PersistentDataType;
 
 public class WeaponEvent implements Listener {
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void shoot(PlayerInteractEvent event) {
+        if (event.useInteractedBlock() == Event.Result.DENY && event.useItemInHand() == Event.Result.DENY) {
+            return;
+        }
+
         Action action = event.getAction();
         if (!action.equals(Action.RIGHT_CLICK_AIR) && !action.equals(Action.RIGHT_CLICK_BLOCK))
             return;
@@ -33,7 +38,7 @@ public class WeaponEvent implements Listener {
             Gun.shoot(player);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onLeftClickMeleeWeapon(PlayerInteractEvent event) {
         Action action = event.getAction();
         if (!ActionUtil.isLeftClick(action))
@@ -43,18 +48,7 @@ public class WeaponEvent implements Listener {
         Weapon weapon = Weapon.getWeapon(player);
         if (weapon == null)
             return;
-
-        // Any item can hit enemies
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        if (player.getCooldown(itemStack.getType()) > 0) {
-            return;
-        }
-
-        // Set melee cooldown
-        if (weapon instanceof MeleeWeapon) {
-            player.setCooldown(itemStack.getType(), weapon.getCooldown());
-        }
-
+        weapon.onMeleeAttack(player, null);
     }
 
     /**

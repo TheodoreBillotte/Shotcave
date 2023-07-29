@@ -1,29 +1,24 @@
 package fr.theobosse.roguelike.objects;
 
-import fr.theobosse.roguelike.death.Corpse;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
-import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.Vector;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
-import java.lang.annotation.Target;
 import java.util.ArrayList;
 
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -126,6 +121,17 @@ public class Enemy {
         }
     }
 
+    public static void knockback(Entity attacker, Entity attacked) {
+        knockback(attacker, attacked, 1.0f);
+    }
+    public static void knockback(Entity attacker, Entity attacked, double multiplier) {
+        Location location = attacker.getLocation();
+        location.setPitch(location.getPitch()-15);
+        Vector knockback = location.toVector().subtract( attacked.getLocation().toVector() );
+
+        attacked.setVelocity(knockback.normalize().multiply(-1 * multiplier));
+    }
+
     public Entity spawn(Location loc) {
         if (loc.getWorld() == null)
             return null;
@@ -160,7 +166,7 @@ public class Enemy {
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
                     as.remove();
-                    Enemy.die(mob);
+                    this.die(mob);
                 }
 
                 if (mob.getType().equals(EntityType.WOLF) && ((Wolf) mob).isSitting()){((Wolf) mob).setSitting(false);}
@@ -221,7 +227,7 @@ public class Enemy {
         return mob;
     }
 
-    public static void die(Entity entity) {
+    public void die(Entity entity) {
 
         if (entity instanceof Tameable tameable){
             tameable.setOwner(null);
@@ -257,20 +263,36 @@ public class Enemy {
                 dataManager.getBoolean("is-enemy");
     }
 
-    public void hurtRaycast(Damageable hitEntity, Player player) {
+
+    public void hurt(Damageable hitEntity, Player player, double amount) {
         Weapon weapon = Weapon.getWeapon(player);
-        Double ArmorBoost = Armor.getPlayerBulletDamage(player);
-        if (weapon == null) {
+        if (weapon == null)
             return;
+        hitEntity.damage(amount);
+        Enemy.knockback(player, hitEntity);
+    }
+
+    public boolean onHurt(Damageable hitEntity, Player player, double amount) {
+        DataManager entDataManager = new DataManager(hitEntity);
+        Location loc = hitEntity.getLocation();
+
+        if (entDataManager.containsDouble("life")) {
+            double life = entDataManager.getDouble("life");
+            entDataManager.sub("life", amount);
+            entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
+
+            // Summon Armor Stand with damage quantity
+            DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0,10);
+
+            // Kill
+            this.updateName(hitEntity);
+            if (life - amount <= 0) {
+                this.die(hitEntity);
+            }
+
+            return true;
         }
-
-        if (weapon.getIsFire()) {
-            hitEntity.setFireTicks(weapon.getFireLen());
-        }
-
-        double damage = weapon.getDamage()*(1+((ArmorBoost/100)));
-
-        hitEntity.damage(damage, player);
+        return false;
     }
 
     public ConfigurationSection getSection() {

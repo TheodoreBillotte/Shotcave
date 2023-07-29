@@ -196,6 +196,14 @@ public class Weapon {
         return new DataManager(itemStack);
     }
 
+    public void onMeleeAttack(Player player, Entity attacked) {
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+
+        if (player.getCooldown(itemStack.getType()) > 0) {
+            return;
+        }
+        player.setCooldown(itemStack.getType(), Weapon.DEFAULT_MELEE_COOLDOWN);
+    }
 
     public String getDescription() {
         return description;

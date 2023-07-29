@@ -3,7 +3,11 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Close-range weapon that can deals damage through direct
@@ -26,7 +30,19 @@ public class MeleeWeapon extends Weapon {
         return itemStack;
     }
 
-    public void onAttack() {
+    public void onMeleeAttack(@NotNull Player player, @Nullable Entity attacked) {
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
 
+        if (player.getCooldown(itemStack.getType()) > 0) {
+            return;
+        }
+
+        player.setCooldown(itemStack.getType(), getCooldown());
+
+        if (attacked != null) {
+            if (getIsFire()) {
+                attacked.setFireTicks(getFireLen());
+            }
+        }
     }
 }

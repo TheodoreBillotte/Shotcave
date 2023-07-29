@@ -6,7 +6,6 @@ import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.*;
 import org.bukkit.block.Block;
-import org.bukkit.block.data.type.Bed;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Player;
@@ -66,10 +65,7 @@ public class RaycastGun extends Gun {
             } else if (rayTraceResult.getHitEntity() != null) {
                 // Hit entity
                 Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
-                Enemy enemy = Enemy.getEnemy(hitEntity);
-                if (enemy != null) {
-                    enemy.hurtRaycast(hitEntity, player);
-                }
+                onHit(player, hitEntity);
 
             } else {
                 for (Player p: Bukkit.getOnlinePlayers()) {

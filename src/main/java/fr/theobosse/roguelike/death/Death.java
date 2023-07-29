@@ -12,18 +12,20 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 
-public class Corpse {
+public class Death {
     public static double FAINT_TIME = 40_000.0;
     public static double REVIVE_TIME = 3000;
 
@@ -40,11 +42,11 @@ public class Corpse {
         dataManager.setString("player", player.getUniqueId().toString());
         dataManager.setDouble("death-time", System.currentTimeMillis());
 
-        new CorpseRunnable(player, corpse, deathTime).runTaskTimer(RogueLike.instance, 0, 1);
+        new CorpseRunnable(player, corpse, deathTime, location).runTaskTimer(RogueLike.instance, 0, 1);
     }
 
     private static ArmorStand summonArmorStand(Location location, Player player) {
-        ArmorStand corpse = location.getWorld().spawn(location.add(new Vector(0, -0.5, 0)), ArmorStand.class);
+        ArmorStand corpse = location.getWorld().spawn(location.clone().add(new Vector(0, -0.5, 0)), ArmorStand.class);
         // Thanks to https://haselkern.com/Minecraft-ArmorStand/
         // Properties
         corpse.setCustomNameVisible(true);
@@ -99,14 +101,21 @@ public class Corpse {
 
 class CorpseRunnable extends BukkitRunnable {
     private final Player player;
+    private final UUID playerUUID;
     private final Entity corpse;
     private final double deathTime;
+    private final Location deathLocation;
     private HashMap<Player, Long> revivingPlayers;
+    private PlayerInventory inventory;
 
-    public CorpseRunnable(Player player, Entity corpse, double deathTime) {
+    public CorpseRunnable(Player player, Entity corpse, double deathTime, Location deathLocation) {
         this.player = player;
+        this.playerUUID = player.getUniqueId();
         this.corpse = corpse;
         this.deathTime = deathTime;
+        this.deathLocation = deathLocation;
+
+        this.inventory = player.getInventory();
 
         this.revivingPlayers = new HashMap<>();
         for (Player onlinePlayer: Bukkit.getOnlinePlayers()) {
@@ -116,13 +125,15 @@ class CorpseRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        double remainingTime = Corpse.FAINT_TIME - (System.currentTimeMillis() - deathTime);
-        player.sendMessage("time " + remainingTime);
+        double remainingTime = Death.FAINT_TIME - (System.currentTimeMillis() - deathTime);
+
+        DataManager dataManager = new DataManager(player);
 
         // Get nearby sneaking players
         ArrayList<Entity> nearbySneakingPlayers = new ArrayList<>();
         for (Entity entity: corpse.getNearbyEntities(1, 1, 2)) {
-            if (entity instanceof Player nearbyPlayer && nearbyPlayer.isSneaking()) {
+            if (entity instanceof Player nearbyPlayer && nearbyPlayer.isSneaking() &&
+                    !nearbyPlayer.getUniqueId().equals(playerUUID)) {
                 nearbySneakingPlayers.add(nearbyPlayer);
             }
         }
@@ -146,9 +157,18 @@ class CorpseRunnable extends BukkitRunnable {
         // Revive player after enough tile has passed
         for (Map.Entry<Player, Long> entry: this.revivingPlayers.entrySet()) {
             double playerReviveBeginning = entry.getValue();
-            if (playerReviveBeginning != -1L) {
-                if (System.currentTimeMillis() - playerReviveBeginning >= Corpse.REVIVE_TIME) {
-                    PlayerManager.revive(player, entry.getKey(), corpse.getLocation());
+            Player revivingPlayer = entry.getKey();
+
+            if (playerReviveBeginning != -1L && !PlayerManager.isGhost(revivingPlayer)) {
+                double progress = System.currentTimeMillis() - playerReviveBeginning;
+                revivingPlayer.sendTitle(
+                        "Reviving " + player.getDisplayName() + "...",
+                        UIManager.getBar(progress, Death.REVIVE_TIME, 30),
+                        0, 30, 0
+                );
+                if (progress >= Death.REVIVE_TIME) {
+                    revivingPlayer.resetTitle();
+                    PlayerManager.revive(player, revivingPlayer, deathLocation);
                     corpse.remove();
                     this.cancel();
                 }
@@ -157,8 +177,8 @@ class CorpseRunnable extends BukkitRunnable {
 
         // Modify custom name
         corpse.setCustomName("Remaining time: " + String.format("%.2f", remainingTime/1000) + " " +
-                UIManager.getBar((int) (remainingTime * 5), (int) (Corpse.FAINT_TIME * 5), 20,
-                        (remainingTime <= Corpse.FAINT_TIME * 0.2) ? "§c" : "§f")
+                UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME * 5), 20,
+                        (remainingTime <= Death.FAINT_TIME * 0.2) ? "§c" : "§f")
         );
 
         // Remove after delay is over

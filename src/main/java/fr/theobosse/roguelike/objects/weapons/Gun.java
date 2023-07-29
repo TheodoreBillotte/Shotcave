@@ -2,12 +2,14 @@ package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -97,10 +99,6 @@ public abstract class Gun extends Weapon {
 
         // Reset cooldown
         player.setCooldown(itemStack.getType(), (int)(weapon.getCooldown()*(1 - Armor.getPlayerCooldownReduction(player))));
-//        for (ItemStack invItem: player.getInventory().getContents()) {
-//            if (invItem != null && Weapon.isWeapon(invItem))
-//                player.setCooldown(invItem.getType(), (int) weapon.getCooldown());
-//        }
         return true;
     }
 
@@ -116,6 +114,18 @@ public abstract class Gun extends Weapon {
         dataManager.setInt("last-collected-ammo-amount", 0);
 
         return itemStack;
+    }
+
+    public void onHit(Player player, Damageable hitEntity) {
+        Enemy enemy = Enemy.getEnemy(hitEntity);
+        if (enemy != null) {
+            double armorBoost = Armor.getPlayerBulletDamage(player);
+            double damage = getDamage() * (1+((armorBoost/100)));
+            enemy.hurt(hitEntity, player, damage);
+            if (getIsFire()) {
+                hitEntity.setFireTicks(getFireLen());
+            }
+        }
     }
 
     public int getMaxAmmo() {

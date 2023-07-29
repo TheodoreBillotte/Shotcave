@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -44,7 +45,6 @@ public class EnemiesEvent implements Listener {
         if (enemy == null)
             return;
 
-        event.setDamage(0);
         if (event instanceof EntityDamageByEntityEvent entityEvent){
             // Damaged by player
             Entity damager = entityEvent.getDamager();
@@ -72,6 +72,8 @@ public class EnemiesEvent implements Listener {
                 }
 
                 weapon.onMeleeAttack(player, victim);
+                event.setDamage(event.getDamage()*(1+(Armor.getPlayerMeleeDamage(player)/100)));
+                damage = event.getFinalDamage();
             }
 
             enemy.onHurt(damageable, damager, damage);
@@ -81,6 +83,7 @@ public class EnemiesEvent implements Listener {
             // Natural damage causes
             enemy.onHurt(damageable, null, damage);
         }
+        event.setDamage(0);
     }
 
     @EventHandler

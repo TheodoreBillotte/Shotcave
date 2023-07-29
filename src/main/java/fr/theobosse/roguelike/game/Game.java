@@ -182,19 +182,24 @@ public class Game {
         level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 
-        players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(dungeonStart));
+        players.forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            player.teleport(dungeonStart);
+            player.setGlowing(true);
+        });
         runnable.runTaskTimer(RogueLike.instance, 20, 20);
     }
 
     public void end() {
         setState(GameState.ENDING);
-        players.forEach(gamePlayer -> {
-            Player player = gamePlayer.getPlayer();
-            player.sendTitle("§aVictory !", "§7You just finished the dungeon !", 10, 70, 20);
-        });
+        players.forEach(gamePlayer -> gamePlayer.getPlayer().sendTitle("§aVictory !", "§7You just finished the dungeon !", 10, 70, 20));
 
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
-            players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(structure.getLobby()));
+            players.forEach(gamePlayer -> {
+                Player player = gamePlayer.getPlayer();
+                player.teleport(structure.getLobby());
+                player.setGlowing(false);
+            });
             GameManager.removeGame(this);
         }, 20 * 10);
         runnable.cancel();
@@ -207,7 +212,6 @@ public class Game {
         endPos.setY(info.endPos().y);
 
         // remove the 4 center room blocks
-        System.out.printf("endPos: %s\n", endPos);
         endPos.add(level.getRoomSize() / 2D, -1, level.getRoomSize() / 2D);
         for (int x = 0; x < 2; x++) {
             for (int z = 0; z < 2; z++) {

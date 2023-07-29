@@ -63,17 +63,17 @@ Rookie:
   loot-id: random-rookie-armor
   equipment:
     helmet:
-      type: ITEM
-      material: LEATHER_HELMET
+      type: ARMOR
+      armor-type: RookieHelmet
     chestplate:
-      type: ITEM
-      material: LEATHER_CHESTPLATE
+      type: ARMOR
+      armor-type: RookieChestplate
     leggings:
-      type: ITEM
-      material: LEATHER_LEGGINGS
+      type: ARMOR
+      armor-type: RookieLeggings
     boots:
-      type: ITEM
-      material: LEATHER_BOOTS
+      type: ARMOR
+      armor-type: RookieBoots
 
 
 Spider:

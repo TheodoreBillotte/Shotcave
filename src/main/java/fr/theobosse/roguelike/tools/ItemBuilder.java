@@ -154,6 +154,9 @@ public class ItemBuilder {
                 if (section.contains("color.r") && section.contains("color.g") && section.contains("color.b")) {
                     ((LeatherArmorMeta) meta).setColor(Color.fromBGR(section.getInt("color.b"), section.getInt("color.g"), section.getInt("color.r")));
                 }
+                if (section.contains("color.dec")) {
+                    ((LeatherArmorMeta) meta).setColor(Color.fromRGB(section.getInt("color.dec")));
+                }
             }
         }
 

@@ -1,7 +1,32 @@
-ZombieMinerHead:
+MinerHead:
   item:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
+
+MinerChestplate:
+  item:
+    material: LEATHER_CHESTPLATE
+    color:
+      r: 122
+      g: 90
+      b: 46
+
+MinerLeggings:
+  item:
+    material: LEATHER_LEGGINGS
+    color:
+      r: 60
+      g: 66
+      b: 88
+
+MinerBoots:
+  item:
+    material: LEATHER_BOOTS
+    color:
+      r: 33
+      g: 241
+      b: 4
+
 
 RookieHelmet:
   item:

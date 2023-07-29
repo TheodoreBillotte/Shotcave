@@ -26,7 +26,16 @@ MinerZombie:
       material: TORCH
     helmet:
       type: ARMOR
-      armor-type: ZombieMinerHead
+      armor-type: MinerHead
+    chestplate:
+      type: ARMOR
+      armor-type: MinerChestplate
+    leggings:
+      type: ARMOR
+      armor-type: MinerLeggings
+    boots:
+      type: ARMOR
+      armor-type: MinerBoots
 
 Skeleton:
   hp: 40

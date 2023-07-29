@@ -17,6 +17,7 @@ dungeon:
     GrosZombie: 40
     Skeleton: 30
     Spider: 50
+    Rookie: 5
   rooms:
     ENTRY:
       start:

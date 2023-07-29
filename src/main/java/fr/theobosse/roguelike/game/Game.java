@@ -234,7 +234,7 @@ public class Game {
                 0,
                 info.endPos().z * level.getRoomSize() - 1 + level.getRoomSize() / 2D);
         endPos.setY(info.endPos().y);
-        boss = level.getBoss().spawn(endPos, this, true);
+        boss = level.getBoss().spawn(endPos, this, true, null);
     }
 
     public void nextLevel() {

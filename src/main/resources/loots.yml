@@ -59,22 +59,22 @@ random-rookie-armor:
   entries:
     1:
       type: ARMOR
-      weapon-type: RookieHelmet
+      armor-type: RookieHelmet
       weight: 50
       amount: [ 1, 1 ]
     2:
       type: ARMOR
-      weapon-type: RookieChestplate
+      armor-type: RookieChestplate
       weight: 50
       amount: [ 1, 1 ]
     3:
       type: ARMOR
-      weapon-type: RookieLeggings
+      armor-type: RookieLeggings
       weight: 50
       amount: [ 1, 1 ]
     4:
       type: ARMOR
-      weapon-type: RookieBoots
+      armor-type: RookieBoots
       weight: 50
       amount: [ 1, 1 ]
 

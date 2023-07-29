@@ -18,6 +18,7 @@ import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
+import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
@@ -42,6 +43,7 @@ public class Enemy {
     private final Boolean isEnemy;
     private final int enemyLifeDuration;
     private final LootTableManager lootTableManager;
+    private final double knockback;
 
     // Spawn entities after death
     private boolean doDeathSpawn;
@@ -61,6 +63,7 @@ public class Enemy {
         this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
         this.isEnemy = config.getBoolean("is-enemy", true);
         this.enemyLifeDuration = config.getInt("mob-life-duration", -1);
+        this.knockback = config.getDouble("knockback", .4);
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
@@ -125,7 +128,12 @@ public class Enemy {
     }
 
     public static void knockback(Entity attacker, Entity attacked) {
-        knockback(attacker, attacked, .4f);
+        double knockback = .4;
+        Enemy enemy = Enemy.getEnemy(attacked);
+        if (enemy != null){
+            knockback = enemy.getKnockback();
+        }
+        knockback(attacker, attacked, knockback);
     }
 
     public static void knockback(Entity attacker, Entity victim, double multiplier) {
@@ -143,18 +151,21 @@ public class Enemy {
     }
 
     public Entity spawn(Location loc) {
-        return spawn(loc, null, false);
+        return spawn(loc, null, false, null);
     }
 
     public Entity spawn(Location loc, boolean isBoss) {
-        return spawn(loc, null, isBoss);
+        return spawn(loc, null, isBoss, null);
     }
 
     public Entity spawn(Location loc, Game game) {
-        return spawn(loc, game, false);
+        return spawn(loc, game, false, null);
+    }
+    public Entity spawn(Location loc, Player player) {
+        return spawn(loc, null, false, player);
     }
 
-    public Entity spawn(Location loc, Game game, boolean isBoss) {
+    public Entity spawn(Location loc, Game game, boolean isBoss, Player summoner) {
         if (loc.getWorld() == null)
             return null;
 
@@ -184,8 +195,14 @@ public class Enemy {
         mob.setNoActionTicks(0);
         mob.setRemoveWhenFarAway(false);
 
+        int lifeDuration = enemyLifeDuration;
+
+        if (summoner != null) {
+            lifeDuration = (int) (enemyLifeDuration*(1 + Armor.getPlayerSummonLifeDuration(summoner)/100));
+        }
+
         if (!isEnemy && enemyLifeDuration != -1) {
-            final int[] mobLifeDurationLeft = {enemyLifeDuration};
+            final int[] mobLifeDurationLeft = {lifeDuration};
             DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
                 mobLifeDurationLeft[0]--;
@@ -255,7 +272,6 @@ public class Enemy {
     }
 
     public void die(Entity entity) {
-
         if (entity.isDead()){return;}
 
         if (entity instanceof Tameable tameable) {
@@ -376,6 +392,10 @@ public class Enemy {
 
     public int getXp() {
         return xp;
+    }
+
+    public double getKnockback() {
+        return knockback;
     }
 
     public EntityType getEntityType() {

@@ -28,6 +28,7 @@ Rookie:
   damage: 10
   speed: 1.5
   xp: 30
+  knockback: 0
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: random-rookie-armor

@@ -41,7 +41,7 @@ public class ProjectileLandingEvent implements Listener {
         if (player == null) return;
         if (mob == null) return;
 
-        Entity ally = mob.spawn(location);
+        Entity ally = mob.spawn(location, player);
 
         if (ally instanceof Tameable tameable) {
             tameable.setOwner(player);

@@ -29,6 +29,7 @@ public class Armor extends ItemStack {
     private final double meleeDamage;
     private final double cooldownReduction;
     private final double attackSpeed;
+    private final double summonLifeDuration;
     private final String id;
     private String name;
     private ArrayList<String> lore;
@@ -46,6 +47,7 @@ public class Armor extends ItemStack {
         this.meleeDamage = config.getDouble("melee-damage", 0);
         this.cooldownReduction = config.getDouble("cooldown-reduction", 0);
         this.attackSpeed = config.getDouble("attack-speed", 0);
+        this.summonLifeDuration = config.getDouble("summon-life-duration", 0);
 
         ConfigurationSection itemSection = config.getConfigurationSection("item");
 
@@ -225,6 +227,23 @@ public class Armor extends ItemStack {
         return attackSpeedIncrease;
     }
 
+    public static double getPlayerSummonLifeDuration(Player player) {
+        double SummonLifeDuration = 0;
+        if (getHelmet(player) != null) {
+            SummonLifeDuration += getHelmet(player).getSummonLifeDuration();
+        }
+        if (getChestplate(player) != null) {
+            SummonLifeDuration += getChestplate(player).getSummonLifeDuration();
+        }
+        if (getLeggings(player) != null) {
+            SummonLifeDuration += getLeggings(player).getSummonLifeDuration();
+        }
+        if (getBoots(player) != null) {
+            SummonLifeDuration += getBoots(player).getSummonLifeDuration();
+        }
+        return SummonLifeDuration;
+    }
+
     public ItemStack build() {
         ConfigurationSection itemSection = configSection.getConfigurationSection("item");
 
@@ -236,11 +255,11 @@ public class Armor extends ItemStack {
         lore.add("§a");
 
         if (defence != 0) {
-            lore.add("§c☠ Defence : §a" + defence);
+            lore.add("§e\uD83D\uDEE1 Defence : §a" + defence);
             itemBuilder.setDefence(defence);
         }
         if (defenceToughness != 0) {
-            lore.add("§c☠ Defence Toughness: §a" + defenceToughness);
+            lore.add("§e⛨ Defence Toughness: §a" + defenceToughness);
             itemBuilder.setDefenceToughness(defenceToughness);
         }
         if (maxHealth != 0) {
@@ -248,16 +267,19 @@ public class Armor extends ItemStack {
             itemBuilder.setmaxHealth(maxHealth);
         }
         if (bulletDamage != 0) {
-            lore.add("§r☄ Bullet Damage: §a +" + bulletDamage + "%");
+            lore.add("§4\uD83C\uDFF9 Bullet Damage: §a +" + bulletDamage + "%");
         }
         if (meleeDamage != 0) {
-            lore.add("§r☄ Melee Damage: §a +" + meleeDamage + "%");
+            lore.add("§4\uD83D\uDDE1 Melee Damage: §a +" + meleeDamage + "%");
         }
         if (cooldownReduction != 0) {
-            lore.add("§d☄ Cooldown Reduction: §a +" + cooldownReduction + "%");
+            lore.add("§d\uD83E\uDDEA Cooldown Reduction: §a +" + cooldownReduction + "%");
         }
         if (attackSpeed != 0) {
-            lore.add("§d☄ Attack Speed: §a +" + attackSpeed + "%");
+            lore.add("§d\uD83D\uDDE1 Attack Speed: §a +" + attackSpeed + "%");
+        }
+        if  (summonLifeDuration != 0){
+            lore.add("§d⏳ Summon Duration: §a +" + summonLifeDuration + "%");
         }
         if (speed != 0) {
             lore.add("§b☄ Speed : §a +" + speed + "%");
@@ -287,6 +309,10 @@ public class Armor extends ItemStack {
 
     public double getBulletDamage() {
         return bulletDamage;
+    }
+
+    public double getSummonLifeDuration() {
+        return summonLifeDuration;
     }
 
     public double getMeleeDamage() {

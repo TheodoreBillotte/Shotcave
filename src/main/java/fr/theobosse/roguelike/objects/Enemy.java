@@ -173,7 +173,7 @@ public class Enemy {
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
                     as.remove();
-                    Enemy.die(mob);
+                    die(mob);
                 }
 
                 if (mob.getType().equals(EntityType.WOLF) && ((Wolf) mob).isSitting()){((Wolf) mob).setSitting(false);}

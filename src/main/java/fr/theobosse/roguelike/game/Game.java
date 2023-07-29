@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -151,6 +152,7 @@ public class Game {
     public void join(Player player) {
         addPlayer(player);
         player.teleport(dungeonStart);
+        player.setGameMode(GameMode.ADVENTURE);
     }
 
     public void leave(Player player) {

@@ -16,9 +16,6 @@ RookieChestplate:
       r: 0
       g: 0
       b: 0
-    trim:
-      pattern: DUNE
-      material: EMERALD
   max-health: 4
   defence: 5
 
@@ -43,26 +40,25 @@ RookieBoots:
       b: 0
   defence: 1
 
-ProChestplate:
-  item:
-    material: LEATHER_CHESTPLATE
-    name: "§6Pro Chestplate"
-  defence: 10
-  defence-toughness: 0
-  speed: 1
-
 GodChestplate:
   item:
     material: LEATHER_CHESTPLATE
     name: "§6God Chestplate"
-  defence: 10
-  defence-toughness: 10
-  max-health: 4
-  bullet-damage: 100
+    color:
+      r: 255
+      g: 255
+      b: 255
+    trim:
+      pattern: EYE
+      material: DIAMOND
+  defence: 100
+  defence-toughness: 100
+  max-health: 40
+  bullet-damage: 1000
   speed: 100
   attack-speed: 100
-  melee-damage: 100
+  melee-damage: 1000
   cooldown-reduction: 100
-  summon-life-duration: 100
+  summon-life-duration: 500
 
 

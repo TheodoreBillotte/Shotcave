@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.generation.DungeonGenerator;
+import fr.theobosse.roguelike.generation.Level;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class GameRunnable extends BukkitRunnable {
@@ -26,15 +27,30 @@ public class GameRunnable extends BukkitRunnable {
             return;
         }
 
-        if (justCleared && !isCleared() && state == GameState.CLEARING) {
-            justCleared = false;
-            return;
+        if (state == GameState.CLEARING) {
+            if (justCleared && !isCleared()) {
+                justCleared = false;
+                return;
+            }
+
+            if (isCleared() && !justCleared) {
+                Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
+                if (level.getBoss() != null) {
+                    state = GameState.BOSS;
+                    game.spawnBoss();
+                } else {
+                    state = GameState.CLEARED;
+                    game.levelCleared();
+                }
+                justCleared = true;
+            }
         }
 
-        if (isCleared() && !justCleared && state == GameState.CLEARING) {
-            state = GameState.CLEARED;
-            game.levelCleared();
-            justCleared = true;
+        if (state == GameState.BOSS) {
+            if (game.getBoss() == null) {
+                state = GameState.CLEARED;
+                game.levelCleared();
+            }
         }
 
         if (state == GameState.CLEARED) {

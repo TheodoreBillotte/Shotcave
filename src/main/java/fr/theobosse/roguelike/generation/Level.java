@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.generation;
 
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -16,8 +17,7 @@ public class Level {
 
     private final DungeonGenerator generator;
     private final String name;
-    private NaturalSpawn naturalSpawn;
-
+    private final Enemy boss;
     private final int dungeonRooms;
     private final int roomSize;
     private final int roomHeight;
@@ -26,11 +26,11 @@ public class Level {
     private final int branchRotationChance;
     private final int mainRotationChance;
     private final Material[] dungeonBlocks;
-
     private final List<Room>[] rooms = new List[Room.RoomType.values().length];
+    private NaturalSpawn naturalSpawn;
 
     public Level(ConfigurationSection section) {
-        this.name = section.getName();
+        name = section.getName();
         dungeonRooms = section.getInt("dungeon-rooms", 100);
         roomSize = section.getInt("room-size", 4);
         roomHeight = section.getInt("room-height", 8);
@@ -38,6 +38,7 @@ public class Level {
         branchSize = section.getInt("branch-size", 4);
         mainRotationChance = section.getInt("main-rotation-chance", 25);
         branchRotationChance = section.getInt("branch-rotation-chance", 25);
+        this.boss = Enemy.getEnemy(section.getString("boss", ""));
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
 
@@ -127,5 +128,9 @@ public class Level {
 
     public List<Room>[] getRooms() {
         return rooms;
+    }
+
+    public Enemy getBoss() {
+        return boss;
     }
 }

@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -29,11 +30,16 @@ public class PurgeCommand implements CommandExecutor {
                 if (killFlag && entity instanceof Damageable damageable) {
                     damageable.setHealth(0.0);
                 } else {
+                    DataManager dataManager = new DataManager(entity);
+                    if (dataManager.containsString("game")) {
+                        Game game = GameManager.getGame(dataManager.getString("game"));
+                        if (game != null) {
+                            game.getMobs().remove(entity);
+                        }
+                    }
                     entity.remove();
                 }
             }
-            for (Game game : GameManager.getGames())
-                game.getMobs().remove(entity);
         }
         DebugUtil.sendToAllPlayers("§6Removed " + numEntities + " entities.");
         return true;

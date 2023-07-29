@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.generation;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.objects.Enemy;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -46,6 +47,10 @@ public class NaturalSpawn {
     }
 
     public Entity spawnMob(Location loc) {
+        return spawnMob(null, loc);
+    }
+
+    public Entity spawnMob(Game game, Location loc) {
         if (Math.random() * 100 > mobSpawnChance) return null;
         World world = loc.getWorld();
         if (world == null) return null;
@@ -54,11 +59,11 @@ public class NaturalSpawn {
             if (!(world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y, loc.getBlockZ()).getType().isSolid() ||
                 world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y + 1, loc.getBlockZ()).getType().isSolid()) &&
                 world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y - 1, loc.getBlockZ()).getType().isSolid())
-                return getRandomMob().spawn(loc.clone().add(.5, y, .5));
+                return getRandomMob().spawn(loc.clone().add(.5, y, .5), game);
         return null;
     }
 
-    public void spawnMobs(Level level, DungeonGenerator.GenerationInfo generation, Location loc, List<Entity> mobs) {
+    public void spawnMobs(Game game, Level level, DungeonGenerator.GenerationInfo generation, Location loc, List<Entity> mobs) {
         Location spawnLoc = loc.clone();
 
         Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
@@ -74,7 +79,7 @@ public class NaturalSpawn {
                         for (int z = 0; z < level.getRoomSize(); z++) {
                             Location blockLoc = spawnLoc.clone().add(ix * level.getRoomSize() + x, 0, iz * level.getRoomSize() + z);
                             Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
-                                Entity mob = spawnMob(blockLoc);
+                                Entity mob = spawnMob(game, blockLoc);
                                 if (mob != null)
                                     mobs.add(mob);
                             });

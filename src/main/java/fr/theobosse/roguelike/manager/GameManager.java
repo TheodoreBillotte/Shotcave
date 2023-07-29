@@ -5,22 +5,23 @@ import fr.theobosse.roguelike.game.GamePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class GameManager {
 
-    private static final List<Game> games = new ArrayList<>();
+    private static final HashMap<String, Game> games = new HashMap<>();
 
     public static void addGame(Game game) {
-        games.add(game);
+        games.put(game.getHost().getName(), game);
     }
 
     public static void removeGame(Game game) {
-        games.remove(game);
+        games.remove(game.getHost().getName());
     }
 
     public static GamePlayer getGamePlayer(Player player) {
-        for (Game game : games) {
+        for (Game game : games.values()) {
             GamePlayer gamePlayer = game.getGamePlayer(player);
             if (gamePlayer != null)
                 return gamePlayer;
@@ -35,7 +36,11 @@ public class GameManager {
         return gamePlayer.getGame();
     }
 
-    public static List<Game> getGames() {
+    public static Game getGame(String name) {
+        return games.get(name);
+    }
+
+    public static HashMap<String, Game> getGames() {
         return games;
     }
 }

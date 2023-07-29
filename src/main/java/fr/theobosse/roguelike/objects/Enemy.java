@@ -140,6 +140,18 @@ public class Enemy {
     }
 
     public Entity spawn(Location loc) {
+        return spawn(loc, null, false);
+    }
+
+    public Entity spawn(Location loc, boolean isBoss) {
+        return spawn(loc, null, isBoss);
+    }
+
+    public Entity spawn(Location loc, Game game) {
+        return spawn(loc, game, false);
+    }
+
+    public Entity spawn(Location loc, Game game, boolean isBoss) {
         if (loc.getWorld() == null)
             return null;
 
@@ -152,6 +164,9 @@ public class Enemy {
         dataManager.set("id", PersistentDataType.STRING, id);
         dataManager.set("life", PersistentDataType.DOUBLE, life);
         dataManager.set("is-enemy", PersistentDataType.BOOLEAN, isEnemy);
+        dataManager.set("is-boss", PersistentDataType.BOOLEAN, true);
+        if (game != null)
+            dataManager.set("game", PersistentDataType.STRING, game.getHost().getName());
 
         AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
@@ -262,11 +277,14 @@ public class Enemy {
             }
         }
 
-        for (Game game : GameManager.getGames()) {
-            if (game.getMobs().contains(entity)) {
-                game.getMobs().remove(entity);
-                break;
+        if (data.containsString("game")) {
+            Game game = GameManager.getGame(data.getString("game"));
+            if (data.containsBoolean("is-boss") && data.getBoolean("is-boss")) {
+                if (game != null)
+                    game.setBoss(null);
             }
+            if (game != null)
+                game.getMobs().remove(entity);
         }
     }
 

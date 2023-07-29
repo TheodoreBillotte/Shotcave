@@ -8,6 +8,7 @@ dungeon:
   main-rotation-chance: 10 #25
   branch-rotation-chance: 5 #50
   mob-spawn-chance: 3
+  boss: CaveWarden
   
   wall-blocks:
   - COBBLESTONE

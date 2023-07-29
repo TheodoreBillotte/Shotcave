@@ -26,6 +26,7 @@ public class Game {
     private final Player host;
     private int currentLevel;
     private GameState state;
+    private Entity boss = null;
     private int levelSpawnedMobs = 0;
 
     public Game(GameStructure structure, Player host) {
@@ -107,12 +108,20 @@ public class Game {
         return mobs;
     }
 
+    public Entity getBoss() {
+        return boss;
+    }
+
     public int getLevelSpawnedMobs() {
         return levelSpawnedMobs;
     }
 
     public void setLevelSpawnedMobs(int levelSpawnedMobs) {
         this.levelSpawnedMobs = levelSpawnedMobs;
+    }
+
+    public void setBoss(Entity boss) {
+        this.boss = boss;
     }
 
     public void setCurrentLevel(int currentLevel) {
@@ -170,7 +179,7 @@ public class Game {
         setState(GameState.IN_GAME);
         Level level = structure.getLevels().get(0);
         DungeonGenerator.GenerationInfo info = generationInfos.get(0);
-        level.getNaturalSpawn().spawnMobs(level, info, dungeonLoc, mobs);
+        level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 
         players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(dungeonStart));
@@ -208,6 +217,18 @@ public class Game {
         }
     }
 
+    public void spawnBoss() {
+        Level level = structure.getLevels().get(currentLevel);
+        DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
+
+        Location endPos = dungeonLoc.clone().add(
+                info.endPos().x * level.getRoomSize() - 1 + level.getRoomSize() / 2D,
+                0,
+                info.endPos().z * level.getRoomSize() - 1 + level.getRoomSize() / 2D);
+        endPos.setY(info.endPos().y);
+        boss = level.getBoss().spawn(endPos, this, true);
+    }
+
     public void nextLevel() {
         currentLevel++;
         if (currentLevel >= structure.getLevels().size()) {
@@ -227,7 +248,7 @@ public class Game {
         DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
         Location dungeonLoc = this.dungeonLoc.clone();
         dungeonLoc.setY(info.startPos().y);
-        level.getNaturalSpawn().spawnMobs(level, info, dungeonLoc, mobs);
+        level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 
         // Teleport players to the next level

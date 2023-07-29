@@ -79,6 +79,8 @@ public class EnemiesEvent implements Listener {
             enemy.onHurt(damageable, damager, damage);
 
 
+        } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
+            // Do nothing for now
         } else {
             // Natural damage causes
             enemy.onHurt(damageable, null, damage);

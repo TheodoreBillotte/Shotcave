@@ -15,6 +15,7 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 import org.joml.Vector2i;
@@ -298,15 +299,17 @@ public class Enemy {
             if (weapon == null)
                 return;
         }
+
         hitEntity.damage(amount);
+        hitEntity.setLastDamageCause(new EntityDamageEvent(hitEntity, EntityDamageEvent.DamageCause.CUSTOM, amount));
         Enemy.knockback(damager, hitEntity);
         onHurt(hitEntity, damager, amount);
     }
 
     public void onHurt(Damageable hitEntity, Entity damager, double amount) {
-        DataManager entDataManager = new DataManager(hitEntity);
         Location loc = hitEntity.getLocation();
 
+        DataManager entDataManager = new DataManager(hitEntity);
         if (!entDataManager.containsDouble("life")) {
             DebugUtil.warning("Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
             return;
@@ -324,6 +327,21 @@ public class Enemy {
         if (life - amount <= 0) {
             this.die(hitEntity);
         }
+    }
+
+    public void updateName(Entity entity) {
+        DataManager dataManager = new DataManager(entity);
+        if (!dataManager.containsDouble("life"))
+            return;
+
+        double life = dataManager.getDouble("life");
+        int lifeInt = (int) Math.ceil(life);
+        entity.setCustomName("§c❤ " + (isEnemy ? "§r" : "§a") + lifeInt + " " +
+                UIManager.getBar(
+                        (int) Math.round(life), (int) this.life,
+                        GameMath.clamp((int) (this.life / 4), 5, 50),
+                        (life <= this.life * 0.2) ? "§c" : (isEnemy ? "§r" : "§a")
+                ));
     }
 
     public ConfigurationSection getSection() {
@@ -364,21 +382,6 @@ public class Enemy {
 
     public LootTableManager getLootTableManager() {
         return lootTableManager;
-    }
-
-    public void updateName(Entity entity) {
-        DataManager dataManager = new DataManager(entity);
-        if (!dataManager.containsDouble("life"))
-            return;
-
-        double life = dataManager.getDouble("life");
-        int lifeInt = (int) Math.ceil(life);
-        entity.setCustomName("§c❤ " + (isEnemy ? "§r" : "§a") + lifeInt + " " +
-                UIManager.getBar(
-                        (int) Math.round(life), (int) this.life,
-                        GameMath.clamp((int) (this.life / 4), 5, 50),
-                        (life <= this.life * 0.2) ? "§c" : (isEnemy ? "§r" : "§a")
-                ));
     }
 
     public Enemy getEnemyDeathSpawn() {

@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -47,7 +48,7 @@ public class PlayerManager {
         disableGhostMode(player);
         PlayerManager.reset(player);
 
-        player.setGameMode(GameMode.ADVENTURE);
+        player.setHealth(PlayerUtil.getPlayerMaxHeath(player));
         player.teleport(reviveLocation);
     }
 

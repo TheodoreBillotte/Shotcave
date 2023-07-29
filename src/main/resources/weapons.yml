@@ -279,7 +279,7 @@ WandOfTheSilverfish:
   cooldown: 10
   attack-speed: 0.1
   durability: 100
-  summon-mob: SuperSliverfish
+  summon-mob: SuperSilverfish
   item:
     type: "END_ROD"
     name: "§eWand Of The Silverfish"

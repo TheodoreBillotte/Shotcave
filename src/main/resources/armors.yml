@@ -18,7 +18,7 @@ RookieLeggings:
   defence: 4
   speed: 5
 
-Rookieboots:
+RookieBoots:
   item:
     type: LEATHER_BOOTS
     name: "Rookie Boots"

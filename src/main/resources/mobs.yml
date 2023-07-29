@@ -78,9 +78,9 @@ SuperHusk:
       type: ITEM
       item-type: IRON_HELMET
 
-SuperSliverfish:
+SuperSilverfish:
   hp: 1
-  name: "§dSuper Sliverfish"
+  name: "§dSuper Silverfish"
   damage: 1
   speed: 1.5
   entity-type: SILVERFISH

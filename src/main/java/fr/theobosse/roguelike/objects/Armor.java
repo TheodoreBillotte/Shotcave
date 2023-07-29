@@ -38,7 +38,7 @@ public class Armor extends ItemStack {
         this.configSection = config;
         this.id = config.getCurrentPath();
         this.defence = config.getDouble("defence", 1);
-        this.defenceToughness = config.getDouble("defence-toughness", 1);
+        this.defenceToughness = config.getDouble("defence-toughness", 0);
         this.speed = config.getDouble("speed", 0);
         this.maxHealth = config.getDouble("max-health", 0);
 
@@ -260,7 +260,7 @@ public class Armor extends ItemStack {
             lore.add("§d☄ Attack Speed: §a +" + attackSpeed + "%");
         }
         if (speed != 0) {
-            lore.add("§b☄ Speed : +§a" + speed + "%");
+            lore.add("§b☄ Speed : §a +" + speed + "%");
             itemBuilder.setSpeed((speed / 100) * 0.2);
         }
 

@@ -10,6 +10,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ArmorMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.SkullMeta;
@@ -154,6 +155,10 @@ public class ItemBuilder {
                     ((LeatherArmorMeta) meta).setColor(Color.fromBGR(section.getInt("color.b"), section.getInt("color.g"), section.getInt("color.r")));
                 }
             }
+        }
+
+        if (section.contains("trim")) {
+            ((ArmorMeta) meta).setTrim(new ArmorTrim(ConfigUtils.getTrimMaterial(section.getString("trim.material")), ConfigUtils.getTrimPattern(section.getString("trim.pattern"))));
         }
 
         item.setItemMeta(meta);

@@ -23,6 +23,7 @@ GodChestplate:
   max-health: 4
   bullet-damage: 100
   speed: 100
+  attack-speed: 100
   melee-damage: 100
   cooldown-reduction: 100
 

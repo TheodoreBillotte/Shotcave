@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.objects.weapons;
 
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.configuration.ConfigurationSection;
@@ -37,7 +38,7 @@ public class MeleeWeapon extends Weapon {
             return;
         }
 
-        player.setCooldown(itemStack.getType(), getCooldown());
+        player.setCooldown(itemStack.getType(), (int)Math.max(getCooldown()*(1 - Armor.getPlayerAttaqueSpeedIncrease(player)/100),0));
 
         if (attacked != null) {
             if (getIsFire()) {

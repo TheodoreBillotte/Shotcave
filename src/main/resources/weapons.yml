@@ -178,6 +178,16 @@ ShardDagger:
     name: "§eShard Dagger"
     lore: ["§7Les piques, ça pique."]
 
+Hammer:
+  category: melee
+  damage: 10
+  attack-speed: -10
+  cooldown: 100
+  item:
+    type: "STONE_SWORD"
+    name: "§eHammer"
+    lore: ["§7BONG !"]
+
 SpeedItem:
   category: melee
   damage: 1

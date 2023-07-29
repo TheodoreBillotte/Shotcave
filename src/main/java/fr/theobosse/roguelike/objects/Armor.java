@@ -1,11 +1,11 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
+import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -29,6 +29,7 @@ public class Armor extends ItemStack{
     private final double bulletDamage;
     private final double meleeDamage;
     private final double cooldownReduction;
+    private final double attackSpeed;
     private final String id;
     private String name;
     private ArrayList<String> lore;
@@ -45,6 +46,7 @@ public class Armor extends ItemStack{
         this.bulletDamage = config.getDouble("bullet-damage",0);
         this.meleeDamage = config.getDouble("melee-damage",0);
         this.cooldownReduction = config.getDouble("cooldown-reduction",0);
+        this.attackSpeed = config.getDouble("attack-speed",0);
 
         ConfigurationSection itemSection = config.getConfigurationSection("item");
 
@@ -97,6 +99,9 @@ public class Armor extends ItemStack{
         }
         if (cooldownReduction != 0){
             lore.add("§d☄ Cooldown Reduction: §a +" + cooldownReduction + "%");
+        }
+        if (attackSpeed != 0){
+            lore.add("§d☄ Attack Speed: §a +" + attackSpeed + "%");
         }
         if (speed != 0) {
             lore.add("§b☄ Speed : +§a" + speed + "%");
@@ -224,6 +229,14 @@ public class Armor extends ItemStack{
         if (getBoots(player) != null){cooldownReduction += getBoots(player).getCooldownReduction();}
         return cooldownReduction;
     }
+    public static double getPlayerAttaqueSpeedIncrease(Player player){
+        double attackSpeedIncrease = 0;
+        if (getHelmet(player) != null){attackSpeedIncrease += getHelmet(player).getAttackSpeed();}
+        if (getChestplate(player) != null){attackSpeedIncrease += getChestplate(player).getAttackSpeed();}
+        if (getLeggings(player) != null){attackSpeedIncrease += getLeggings(player).getAttackSpeed();}
+        if (getBoots(player) != null){attackSpeedIncrease += getBoots(player).getAttackSpeed();}
+        return attackSpeedIncrease;
+    }
 
     private double getDefence() { return defence;}
 
@@ -241,6 +254,10 @@ public class Armor extends ItemStack{
 
     public double getCooldownReduction() {
         return cooldownReduction;
+    }
+
+    public double getAttackSpeed() {
+        return attackSpeed;
     }
 
     public double getMaxHealth() {

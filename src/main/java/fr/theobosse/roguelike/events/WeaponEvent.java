@@ -48,6 +48,7 @@ public class WeaponEvent implements Listener {
         Weapon weapon = Weapon.getWeapon(player);
         if (weapon == null)
             return;
+
         weapon.onMeleeAttack(player, null);
     }
 

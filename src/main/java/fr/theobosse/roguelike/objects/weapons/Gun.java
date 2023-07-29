@@ -92,13 +92,11 @@ public abstract class Gun extends Weapon {
                     weapon.soundShoot.play(playerLocation);
                 }
 
-            },
-
-            j*weapon.getBurstDelay());
+            }, j*weapon.getBurstDelay());
         }
 
         // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int)(weapon.getCooldown()*(1 - Armor.getPlayerCooldownReduction(player))));
+        player.setCooldown(itemStack.getType(), (int)Math.max((weapon.getCooldown()*(1 - Armor.getPlayerCooldownReduction(player))),0));
         return true;
     }
 
@@ -119,8 +117,8 @@ public abstract class Gun extends Weapon {
     public void onHit(Player player, Damageable hitEntity) {
         Enemy enemy = Enemy.getEnemy(hitEntity);
         if (enemy != null) {
-            double armorBoost = Armor.getPlayerBulletDamage(player);
-            double damage = getDamage() * (1+((armorBoost/100)));
+            double armorDamageBoost = Armor.getPlayerBulletDamage(player);
+            double damage = getDamage() * (1+((armorDamageBoost/100)));
             enemy.hurt(hitEntity, player, damage);
             if (getIsFire()) {
                 hitEntity.setFireTicks(getFireLen());

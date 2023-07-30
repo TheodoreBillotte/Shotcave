@@ -73,8 +73,9 @@ public class EnemiesEvent implements Listener {
                 }
 
                 weapon.onMeleeAttack(player, victim);
-                event.setDamage(event.getDamage()*(1+(Armor.getPlayerMeleeDamage(player)/100)));
-                damage = event.getFinalDamage();
+                //event.setDamage(event.getDamage()*(1+(Armor.getPlayerMeleeDamage(player)/100)));
+                //damage = event.getFinalDamage();
+                damage = damage*(1+(Armor.getPlayerMeleeDamage(player)/100));
             }
 
             enemy.onHurt(damageable, damager, damage);

@@ -28,6 +28,34 @@ MinerBoots:
       b: 4
 
 
+
+
+AdventurerHelmet:
+  item:
+    material: CHAINMAIL_HELMET
+    name: "§6Adventurer Helmet"
+  defence: 2
+
+AdventurerChestplate:
+  item:
+    material: CHAINMAIL_CHESTPLATE
+    name: "§6Adventurer Chestplate"
+  defence: 5
+
+AdventurerLeggings:
+  item:
+    material: CHAINMAIL_LEGGINGS
+    name: "§6Adventurer Leggings"
+  defence: 4
+
+AdventurerBoots:
+  item:
+    material: CHAINMAIL_BOOTS
+    name: "§6Adventurer Boots"
+  defence: 1
+
+
+
 RookieHelmet:
   item:
     material: LEATHER_HELMET
@@ -36,7 +64,7 @@ RookieHelmet:
       r: 0
       g: 0
       b: 0
-  defence: 2
+  defence: 3
 
 RookieChestplate:
   item:
@@ -47,7 +75,7 @@ RookieChestplate:
       g: 0
       b: 0
   max-health: 4
-  defence: 5
+  defence: 7
 
 RookieLeggings:
   item:
@@ -57,7 +85,7 @@ RookieLeggings:
       r: 0
       g: 0
       b: 0
-  defence: 4
+  defence: 5
   speed: 5
 
 RookieBoots:
@@ -68,7 +96,159 @@ RookieBoots:
       r: 0
       g: 0
       b: 0
+  defence: 2
+
+
+
+GunnerHelmet:
+  item:
+    material: GOLDEN_HELMET
+    name: "§6Gunner Helmet"
+  defence: 2
+  bullet-damage: 5
+
+GunnerChestplate:
+  item:
+    material: GOLDEN_CHESTPLATE
+    name: "§6Gunner Chestplate"
+  defence: 5
+  bullet-damage: 15
+
+GunnerLeggings:
+  item:
+    material: GOLDEN_LEGGINGS
+    name: "§6Gunner Leggings"
+  defence: 4
+  bullet-damage: 10
+
+GunnerBoots:
+  item:
+    material: GOLDEN_BOOTS
+    name: "§6Gunner Boots"
   defence: 1
+  bullet-damage: 5
+
+
+
+TacticienHelmet:
+  item:
+    material: IRON_HELMET
+    name: "§6Tacticien Helmet"
+  defence: 2
+  cooldown-reduction: 5
+
+TacticienChestplate:
+  item:
+    material: IRON_CHESTPLATE
+    name: "§6Tacticien Chestplate"
+  defence: 5
+  attack-speed: 10
+
+TacticienLeggings:
+  item:
+    material: IRON_LEGGINGS
+    name: "§6Tacticien Leggings"
+  defence: 4
+  speed: 10
+  cooldown-reduction: 7
+
+TacticienBoots:
+  item:
+    material: IRON_BOOTS
+    name: "§6Tacticien Boots"
+  defence: 1
+  speed: 5
+  attack-speed: 5
+
+
+
+BerserkerHelmet:
+  item:
+    material: IRON_HELMET
+    name: "§6Berserker Helmet"
+    trim:
+      pattern: DUNE
+      material: QUARTZ
+  defence: 3
+  defence-toughness: 1
+  max-health: 2
+
+BerserkerChestplate:
+  item:
+    material: IRON_CHESTPLATE
+    name: "§6Berserker Chestplate"
+    trim:
+      pattern: DUNE
+      material: QUARTZ
+  defence: 8
+  defence-toughness: 1
+  max-health: 4
+
+BerserkerLeggings:
+  item:
+    material: IRON_LEGGINGS
+    name: "§6Berserker Leggings"
+    trim:
+      pattern: DUNE
+      material: QUARTZ
+  defence: 5
+  melee-damage: 10
+
+BerserkerBoots:
+  item:
+    material: IRON_BOOTS
+    name: "§6Berserker Boots"
+    trim:
+      pattern: DUNE
+      material: QUARTZ
+  defence: 2
+  melee-damage: 5
+
+
+
+WizardHelmet:
+  item:
+    material: IRON_HELMET
+    name: "§6Wizard Helmet"
+    trim:
+      pattern: VEX
+      material: LAPIS
+  defence: 1
+  cooldown-reduction: 10
+
+WizardChestplate:
+  item:
+    material: IRON_CHESTPLATE
+    name: "§6Wizard Chestplate"
+    trim:
+      pattern: VEX
+      material: LAPIS
+  defence: 3
+  cooldown-reduction: 15
+
+WizardLeggings:
+  item:
+    material: IRON_LEGGINGS
+    name: "§6Wizard Leggings"
+    trim:
+      pattern: VEX
+      material: LAPIS
+  defence: 2
+  speed: 10
+  summon-life-duration: 15
+
+WizardBoots:
+  item:
+    material: IRON_BOOTS
+    name: "§6Wizard Boots"
+    trim:
+      pattern: VEX
+      material: LAPIS
+  defence: 1
+  speed: 5
+  summon-life-duration: 10
+
+
 
 DebugChestplate:
   item:

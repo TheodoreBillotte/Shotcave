@@ -95,7 +95,7 @@ public abstract class Gun extends Weapon {
         }
 
         // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player))), 0));
+        player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player)/100)), 0));
         return true;
     }
 

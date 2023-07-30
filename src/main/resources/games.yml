@@ -19,17 +19,17 @@ name:
     speed-multiplier: 1.0
   equipment:
     helmet:
-      type: ITEM
-      material: CHAINMAIL_HELMET
+      type: ARMOR
+      armor-type: AdventurerHelmet
     chestplate:
-      type: ITEM
-      material: CHAINMAIL_CHESTPLATE
+      type: ARMOR
+      armor-type: AdventurerChestplate
     leggings:
-      type: ITEM
-      material: CHAINMAIL_LEGGINGS
+      type: ARMOR
+      armor-type: AdventurerLeggings
     boots:
-      type: ITEM
-      material: CHAINMAIL_BOOTS
+      type: ARMOR
+      armor-type: AdventurerBoots
     inventory:
       1:
         type: WEAPON

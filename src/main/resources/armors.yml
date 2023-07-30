@@ -105,32 +105,32 @@ GunnerBoots:
 
 
 
-TacticienHelmet:
+TacticianHelmet:
   item:
     material: IRON_HELMET
-    name: "§6Tacticien Helmet"
+    name: "§6Tactician Helmet"
   defence: 2
   cooldown-reduction: 5
 
-TacticienChestplate:
+TacticianChestplate:
   item:
     material: IRON_CHESTPLATE
-    name: "§6Tacticien Chestplate"
+    name: "§6Tactician Chestplate"
   defence: 5
   attack-speed: 10
 
-TacticienLeggings:
+TacticianLeggings:
   item:
     material: IRON_LEGGINGS
-    name: "§6Tacticien Leggings"
+    name: "§6Tactician Leggings"
   defence: 4
   speed: 10
   cooldown-reduction: 7
 
-TacticienBoots:
+TacticianBoots:
   item:
     material: IRON_BOOTS
-    name: "§6Tacticien Boots"
+    name: "§6Tactician Boots"
   defence: 1
   speed: 5
   attack-speed: 5
@@ -189,7 +189,7 @@ WizardHelmet:
       pattern: VEX
       material: LAPIS
   defence: 1
-  cooldown-reduction: 10
+  cooldown-reduction: 5
 
 WizardChestplate:
   item:
@@ -199,7 +199,7 @@ WizardChestplate:
       pattern: VEX
       material: LAPIS
   defence: 3
-  cooldown-reduction: 15
+  cooldown-reduction: 10
 
 WizardLeggings:
   item:
@@ -210,7 +210,7 @@ WizardLeggings:
       material: LAPIS
   defence: 2
   speed: 10
-  summon-life-duration: 15
+  summon-life-duration: 12
 
 WizardBoots:
   item:
@@ -221,7 +221,7 @@ WizardBoots:
       material: LAPIS
   defence: 1
   speed: 5
-  summon-life-duration: 10
+  summon-life-duration: 7
 
 
 

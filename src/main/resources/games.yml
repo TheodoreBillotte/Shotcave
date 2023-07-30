@@ -30,6 +30,7 @@ name:
     boots:
       type: ARMOR
       armor-type: AdventurerBoots
+
     inventory:
       1:
         type: WEAPON

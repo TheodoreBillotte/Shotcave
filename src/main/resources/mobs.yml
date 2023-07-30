@@ -51,7 +51,7 @@ Rookie:
   knockback: 0
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: random-rookie-armor
+  loot-id: random-low-tier-armor
   equipment:
     helmet:
       type: ARMOR
@@ -92,9 +92,10 @@ MotherSpider:
 CaveWarden:
   hp: 500
   name: "§4Cave Warden"
-  damage: 15
+  damage: 10
   speed: 1.40
   entity-type: WARDEN
+  knockback: 0
   is-enemy: true
   loot-id: loot-caveWarden
 

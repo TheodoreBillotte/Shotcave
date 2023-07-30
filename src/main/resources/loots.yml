@@ -54,32 +54,6 @@ random-weapon:
       weight: 25
       amount: [ 1, 1 ]
 
-random-rookie-armor:
-  random-type: WEIGHTED
-  entries:
-    1:
-      type: ARMOR
-      armor-type: RookieHelmet
-      weight: 50
-      amount: [ 1, 1 ]
-    2:
-      type: ARMOR
-      armor-type: RookieChestplate
-      weight: 50
-      amount: [ 1, 1 ]
-    3:
-      type: ARMOR
-      armor-type: RookieLeggings
-      weight: 50
-      amount: [ 1, 1 ]
-    4:
-      type: ARMOR
-      armor-type: RookieBoots
-      weight: 50
-      amount: [ 1, 1 ]
-
-
-
 pot:
   random-type: DROP
   entries:
@@ -144,7 +118,7 @@ loot-caveWarden:
       probability: 100
     2:
       type: LOOT_TABLE
-      loot-id: random-weapon
+      loot-id: random-medium-tier-armor
       probability: 100
     3:
       type: ITEM
@@ -154,4 +128,132 @@ loot-caveWarden:
     4:
       type: AMMO
       probability: 100
-      amount: [ 150, 500 ]
+      amount: [ 100 , 100 ]
+
+random-low-tier-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-gunner-armor
+      weight: 50
+    2:
+      type: LOOT_TABLE
+      loot-id: random-tactician-armor
+      weight: 50
+    3:
+      type: LOOT_TABLE
+      loot-id: random-rookie-armor
+      weight: 50
+
+random-medium-tier-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-wizard-armor
+      weight: 50
+    2:
+      type: LOOT_TABLE
+      loot-id: random-berserker-armor
+      weight: 50
+
+random-rookie-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: RookieHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: RookieChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: RookieLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: RookieBoots
+      weight: 50
+
+random-gunner-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: GunnerHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: GunnerChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: GunnerLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: GunnerBoots
+      weight: 50
+
+random-tactician-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: TacticianHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: TacticianChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: TacticianLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: TacticianBoots
+      weight: 50
+
+random-berserker-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: BerserkerHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: BerserkerChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: BerserkerLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: BerserkerBoots
+      weight: 50
+
+random-wizard-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: WizardHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: WizardChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: WizardLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: WizardBoots
+      weight: 50

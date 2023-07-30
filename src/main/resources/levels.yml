@@ -14,7 +14,7 @@ dungeon:
     - MOSSY_COBBLESTONE
     - MOSS_BLOCK
   mobs:
-    GrosZombie: 40
+    MinerZombie: 40
     Skeleton: 30
     Spider: 50
     MotherSpider: 20

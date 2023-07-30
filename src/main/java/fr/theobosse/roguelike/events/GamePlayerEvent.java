@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.PlayerManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -37,7 +38,26 @@ public class GamePlayerEvent implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerEntityInteraction(PlayerInteractEntityEvent event) {
+        event.getPlayer().sendMessage("ent interact");
         if (PlayerManager.isGhost(event.getPlayer())) {
+            event.getPlayer().sendMessage("no ent interact");
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableGhostPlayerDamage(EntityDamageByEntityEvent event) {
+        if (event.getDamager() instanceof Player player && PlayerManager.isGhost(player)) {
+            event.setCancelled(true);
+        }
+        if (event.getEntity() instanceof Player player && PlayerManager.isGhost(player)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableGhostPlayerTargeting(EntityTargetEvent event) {
+        if (event.getTarget() instanceof Player player && PlayerManager.isGhost(player)) {
             event.setCancelled(true);
         }
     }
@@ -92,5 +112,4 @@ public class GamePlayerEvent implements Listener {
             return;
         event.setCancelled(!gamePlayer.getGame().getStructure().canRegen());
     }
-
 }

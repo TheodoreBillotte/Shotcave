@@ -54,6 +54,7 @@ public class Death {
         corpse.setBasePlate(false);
         corpse.setGravity(false);
         corpse.setGravity(false);
+        corpse.setGlowing(true);
 
         // Pose
         corpse.setRotation(player.getLocation().getYaw(), corpse.getLocation().getPitch());

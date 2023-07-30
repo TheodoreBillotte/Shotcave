@@ -62,6 +62,7 @@ public class PlayerManager {
     public static void enableGhostMode(Player player) {
         hideToAllPlayers(player);
         player.setInvisible(true);
+        player.setGlowing(false);
 
         DataManager dataManager = new DataManager(player);
         dataManager.setBoolean("is-ghost", true);
@@ -70,6 +71,7 @@ public class PlayerManager {
     public static void disableGhostMode(Player player) {
         showToAllPlayers(player);
         player.setInvisible(false);
+        player.setGlowing(true);
 
         DataManager dataManager = new DataManager(player);
         dataManager.setBoolean("is-ghost", false);

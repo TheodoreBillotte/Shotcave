@@ -16,7 +16,7 @@ MinerZombie:
   xp: 10
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: loot-zombie
+  loot-id: loot-minerzombie
   equipment:
     main:
       type: ITEM
@@ -105,7 +105,7 @@ CaveWarden:
   speed: 1.40
   entity-type: WARDEN
   is-enemy: true
-  loot-id: loot-caveWarden
+  loot-id: loot-cavewarden
 
 SuperWolf:
   hp: 5

@@ -19,12 +19,10 @@ public abstract class Collectible {
     public static HashMap<String, Collectible> collectibles = new HashMap<>();
     private final Material material;
     private final String collectibleId;
-    private final String infoString; // Example: "§6%d§l ⛄", "[color code]%d§l [icon]"
 
-    protected Collectible(String collectibleId, Material material, String infoString) {
+    protected Collectible(String collectibleId, Material material) {
         this.collectibleId = collectibleId;
         this.material = material;
-        this.infoString = infoString;
     }
 
     public static void load() {
@@ -134,11 +132,18 @@ public abstract class Collectible {
     public Item dropItem(Location location, int amount) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, getItem(amount));
-        item.setGlowing(true);
+        //item.setGlowing(true);
         DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
-                armorStand.setCustomName(String.format(this.infoString, amount)));
+                armorStand.setCustomName(this.getDroppedName(amount)));
         return item;
     }
+
+    /**
+     * Returns the string representing the floating text above the dropped item.
+     * @param amount The amount stored in the item.
+     * @return The string that should be displayed above the item.
+     */
+    public abstract String getDroppedName(int amount);
 
     /**
      * Manages the pickup of a collectible itemStack. Correctly subtracts the amount that should be taken from the
@@ -150,13 +155,13 @@ public abstract class Collectible {
      * @param collectorMaxAmount The maximum amount the collector can have
      * @return The amount that should be given the collector
      */
-    public int doPickup(Item item, int collectorAmount, int collectorMaxAmount) {
+    public int pickupItem(Item item, int collectorAmount, int collectorMaxAmount) {
         ItemStack itemStack = item.getItemStack();
         DataManager itemDataManager = new DataManager(itemStack);
 
         int stackSize = itemStack.getAmount();
         if (stackSize == 0) {
-            DebugUtil.warning("Collectible.doPickup: attempt to collect item with stack size 0");
+            DebugUtil.warning("Collectible.pickupItem: attempt to collect item with stack size 0");
             return 0;
         }
         int amountPerItem = itemDataManager.getInt("amount");

@@ -14,24 +14,24 @@ public class GenerationCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("§cVous ne pouvez pas donner d'item à la console !");
+            sender.sendMessage("§cCommand must be run by aa player!");
             return true;
         }
 
         if (args.length != 1) {
-            sender.sendMessage("§cFormat: /generation <donjon>");
+            sender.sendMessage("§cFormat: /generation <dungeon>");
             return true;
         }
 
         Level level = Level.getLevel(args[0]);
         if (level == null) {
-            sender.sendMessage("§cLe donjon entré n'a pas été trouvé !");
+            sender.sendMessage("§cThe entered dungeon was not found!");
             return true;
         }
 
-        player.sendMessage("§aGénération du donjon en cours...");
+        player.sendMessage("§aGenerating dungeon...");
         level.getGenerator().generate(player.getLocation(), 50, new Vector3i(25, player.getLocation().getBlockY(), 25));
-        player.sendMessage("§aGénération du donjon terminée !");
+        player.sendMessage("§aFinished generating dungeon!");
         return true;
     }
 }

@@ -8,19 +8,21 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
-import java.util.Objects;
-
 public class Health extends Collectible {
 
     public Health() {
-        super("health", Material.APPLE, "§c%d ❤");
+        super("health", Material.APPLE);
+    }
+
+
+    @Override
+    public String getDroppedName(int amount) {
+        return "§c" + amount + " ❤";
     }
 
     @Override
@@ -38,7 +40,7 @@ public class Health extends Collectible {
         int amount = itemDataManager.getInt("amount");
 
         double maxHealth = PlayerUtil.getPlayerMaxHeath(player);
-        int collectedHealth = this.doPickup(event.getItem(), (int) Math.round(player.getHealth()), (int) maxHealth);
+        int collectedHealth = this.pickupItem(event.getItem(), (int) Math.round(player.getHealth()), (int) maxHealth);
         if (collectedHealth == 0)
             return;
         player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));

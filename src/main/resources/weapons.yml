@@ -150,9 +150,7 @@ Knife:
   category: melee
   damage: 5
   attack-speed: 0.1
-  speed: 0.1
-  max-ammo: 100
-  cooldown: 6
+  cooldown: 8
   item:
     material: "STONE_SWORD"
     name: "§eKnife"
@@ -163,11 +161,20 @@ FireSaber:
   damage: 4
   is-fire: true
   fire-len: 60
+  cooldown: 6
   item:
     material: "GOLDEN_SWORD"
     name: "§eFire Saber"
-    lore: ["§Pshiooo"]
+    lore: ["Pshiooo"]
 
+MinerPickaxe:
+  category: melee
+  damage: 4
+  cooldown: 10
+  item:
+    material: "STONE_PICKAXE"
+    name: "§eMiner's Pickaxe"
+    lore: ["Ouch."]
 
 ShardDagger:
   category: melee

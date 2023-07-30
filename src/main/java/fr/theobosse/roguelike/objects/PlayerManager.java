@@ -3,33 +3,20 @@ package fr.theobosse.roguelike.objects;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public class PlayerManager {
+    // TODO: move all of this to GamePlayer
     private Location lastFaintLocation;
 
     public static void onFaint(Player player) {
-        DebugUtil.sendToAllPlayers("§c§l" + player.getDisplayName() + " fainted!§r§c You have " +
-                Death.FAINT_TIME / 1000 + " seconds to revive them! §r[envoyé à tous les joueurs, " +
-                "changer à juste joueurs ds partie]");
-
-        DataManager dataManager = new DataManager(player);
-        dataManager.setString("state", "fainted");
-
-        enableGhostMode(player);
-
-        Death.spawn(player);
+        Death.onFaint(player);
     }
 
     public static void onDeath(Player player) {
-        DebugUtil.sendToAllPlayers("§c§l" + player.getDisplayName() + " died! §r[envoyé à tous les " +
-                "joueurs, changer à juste joueurs ds partie]");
-
         DataManager dataManager = new DataManager(player);
         dataManager.setString("state", "dead");
 
@@ -39,9 +26,6 @@ public class PlayerManager {
     }
 
     public static void revive(Player player, Player reviver, Location reviveLocation) {
-        DebugUtil.sendToAllPlayers("§a§l" + player.getDisplayName() + " was revived by " + reviver.getDisplayName() + "! §r[envoyé à tous les " +
-                "joueurs, changer à juste joueurs ds partie]");
-
         DataManager dataManager = new DataManager(player);
         dataManager.setString("state", "alive");
 

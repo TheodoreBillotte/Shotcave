@@ -1,11 +1,15 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.PlayerManager;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -13,65 +17,9 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.*;
+import org.bukkit.inventory.ItemStack;
 
 public class GamePlayerEvent implements Listener {
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void disableGhostPlayerInteractions(PlayerInteractEvent event) {
-        if (PlayerManager.isGhost(event.getPlayer())) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void disableGhostPlayerPickup(EntityPickupItemEvent event) {
-        if (event.getEntity() instanceof Player player && PlayerManager.isGhost(player)) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void disableGhostPlayerDrop(PlayerDropItemEvent event) {
-        if (PlayerManager.isGhost(event.getPlayer())) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void disableGhostPlayerEntityInteraction(PlayerInteractEntityEvent event) {
-        event.getPlayer().sendMessage("ent interact");
-        if (PlayerManager.isGhost(event.getPlayer())) {
-            event.getPlayer().sendMessage("no ent interact");
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void disableGhostPlayerDamage(EntityDamageByEntityEvent event) {
-        if (event.getDamager() instanceof Player player && PlayerManager.isGhost(player)) {
-            event.setCancelled(true);
-        }
-        if (event.getEntity() instanceof Player player && PlayerManager.isGhost(player)) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void disableGhostPlayerTargeting(EntityTargetEvent event) {
-        if (event.getTarget() instanceof Player player && PlayerManager.isGhost(player)) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler
-    public void disableOffHand(PlayerSwapHandItemsEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void disableArmorStandInteractions(PlayerArmorStandManipulateEvent event) {
-        event.setCancelled(true);
-    }
-
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
@@ -79,8 +27,8 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
         event.setKeepInventory(true);
-        event.getDrops().clear();
         event.setKeepLevel(true);
+        event.getDrops().clear();
         event.setDeathMessage(null);
 
         Location deathLocation = event.getEntity().getLocation();
@@ -112,4 +60,23 @@ public class GamePlayerEvent implements Listener {
             return;
         event.setCancelled(!gamePlayer.getGame().getStructure().canRegen());
     }
+
+    /*
+    @EventHandler
+    public void limitWeaponSlots(EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player player))
+            return;
+
+        // Check if player item is weapon
+        ItemStack itemStack = event.getItem().getItemStack();
+        if (!Weapon.isWeapon(itemStack))
+            return;
+
+        if (player.getInventory().getHeldItemSlot() >= 3) {
+            event.setCancelled(true);
+        }
+        if (!player.getInventory().getItemInMainHand().getType().equals(Material.AIR)) {
+            event.setCancelled(true);
+        }
+    } */
 }

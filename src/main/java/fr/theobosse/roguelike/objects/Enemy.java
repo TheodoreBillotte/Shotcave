@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.game.enemies.SpiderEnemy;
+import fr.theobosse.roguelike.objects.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
@@ -9,7 +9,6 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
@@ -18,10 +17,8 @@ import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
-import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
-import org.w3c.dom.Attr;
 
 import java.util.ArrayList;
 import java.util.Objects;

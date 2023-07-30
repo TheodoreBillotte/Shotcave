@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.game.enemies;
+package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.objects.Enemy;
 import org.bukkit.Location;

@@ -67,21 +67,4 @@ public class WeaponEvent implements Listener {
         }
     }
 
-    @EventHandler
-    public void limitWeaponSlots(EntityPickupItemEvent event) {
-        if (!(event.getEntity() instanceof Player player))
-            return;
-
-        // Check if player item is weapon
-        ItemStack itemStack = event.getItem().getItemStack();
-        if (!Weapon.isWeapon(itemStack))
-            return;
-
-        if (player.getInventory().getHeldItemSlot() >= 3) {
-            event.setCancelled(true);
-        }
-        if (!player.getInventory().getItemInMainHand().getType().equals(Material.AIR)) {
-            event.setCancelled(true);
-        }
-    }
 }

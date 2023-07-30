@@ -203,18 +203,23 @@ random-miner-armor:
     1:
       type: ARMOR
       armor-type: MinerHelmet
+      weight: 50
     2:
       type: ARMOR
       armor-type: MinerChestplate
+      weight: 50
     3:
       type: ARMOR
       armor-type: MinerLeggings
+      weight: 50
     4:
       type: ARMOR
       armor-type: MinerBoots
+      weight: 50
     5:
       type: WEAPON
       weapon-id: MinerPickaxe
+      weight: 50
 
 random-gunner-armor:
   random-type: WEIGHTED

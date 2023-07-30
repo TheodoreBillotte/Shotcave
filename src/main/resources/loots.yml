@@ -121,27 +121,8 @@ loot-minerzombie:
       probability: 20
     2:
       type: LOOT_TABLE
-      loot-id: random-miner-loot
+      loot-id: random-miner-armor
       probability: 100
-
-random-miner-loot:
-  type: WEIGHTED
-  entries:
-    1:
-      type: ARMOR
-      armor-type: MinerHelmet
-    2:
-      type: ARMOR
-      armor-type: MinerChestplate
-    3:
-      type: ARMOR
-      armor-type: MinerLeggings
-    4:
-      type: ARMOR
-      armor-type: MinerBoots
-    5:
-      type: WEAPON
-      weapon-id: MinerPickaxe
 
 loot-cavewarden:
   amount: 2~3
@@ -163,6 +144,8 @@ loot-cavewarden:
       type: AMMO
       probability: 100
       amount: [ 100 , 100 ]
+
+########################### random Armor ################################
 
 random-low-tier-armor:
   random-type: WEIGHTED
@@ -192,6 +175,8 @@ random-medium-tier-armor:
       loot-id: random-berserker-armor
       weight: 50
 
+########################### Armor loot ################################
+
 random-rookie-armor:
   random-type: WEIGHTED
   entries:
@@ -211,6 +196,25 @@ random-rookie-armor:
       type: ARMOR
       armor-type: RookieBoots
       weight: 50
+
+random-miner-armor:
+  type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: MinerHelmet
+    2:
+      type: ARMOR
+      armor-type: MinerChestplate
+    3:
+      type: ARMOR
+      armor-type: MinerLeggings
+    4:
+      type: ARMOR
+      armor-type: MinerBoots
+    5:
+      type: WEAPON
+      weapon-id: MinerPickaxe
 
 random-gunner-armor:
   random-type: WEIGHTED

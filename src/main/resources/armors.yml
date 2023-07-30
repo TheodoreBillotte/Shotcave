@@ -1,3 +1,6 @@
+
+########################### Miner Armor ################################
+
 MinerHead:
   item:
     material: PLAYER_HEAD
@@ -42,8 +45,7 @@ MinerBoots:
       g: 25
       b: 20
 
-
-
+########################### Adventurer Armor ################################
 
 AdventurerHelmet:
   item:
@@ -69,7 +71,7 @@ AdventurerBoots:
     name: "§6Adventurer Boots"
   defence: 1
 
-
+########################### Rookie Armor ################################
 
 RookieHelmet:
   item:
@@ -113,7 +115,7 @@ RookieBoots:
       b: 0
   defence: 2
 
-
+########################### Gunner Armor ################################
 
 GunnerHelmet:
   item:
@@ -143,7 +145,7 @@ GunnerBoots:
   defence: 1
   bullet-damage: 5
 
-
+########################### Tactician Armor ################################
 
 TacticianHelmet:
   item:
@@ -175,7 +177,7 @@ TacticianBoots:
   speed: 5
   attack-speed: 5
 
-
+########################### Berserker Armor ################################
 
 BerserkerHelmet:
   item:
@@ -219,7 +221,7 @@ BerserkerBoots:
   defence: 2
   melee-damage: 5
 
-
+########################### Wizard Armor ################################
 
 WizardHelmet:
   item:
@@ -263,7 +265,7 @@ WizardBoots:
   speed: 5
   summon-life-duration: 7
 
-
+########################### Debug Armor ################################
 
 DebugChestplate:
   item:

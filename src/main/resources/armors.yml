@@ -124,6 +124,7 @@ TacticienLeggings:
     material: IRON_LEGGINGS
     name: "§6Tacticien Leggings"
   defence: 4
+  speed: 10
   cooldown-reduction: 7
 
 TacticienBoots:
@@ -131,6 +132,7 @@ TacticienBoots:
     material: IRON_BOOTS
     name: "§6Tacticien Boots"
   defence: 1
+  speed: 5
   attack-speed: 5
 
 
@@ -207,6 +209,7 @@ WizardLeggings:
       pattern: VEX
       material: LAPIS
   defence: 2
+  speed: 10
   summon-life-duration: 15
 
 WizardBoots:
@@ -217,6 +220,7 @@ WizardBoots:
       pattern: VEX
       material: LAPIS
   defence: 1
+  speed: 5
   summon-life-duration: 10
 
 

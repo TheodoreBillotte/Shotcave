@@ -59,14 +59,16 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
         event.setKeepInventory(true);
+        event.getDrops().clear();
         event.setKeepLevel(true);
         event.setDeathMessage(null);
+
         Location deathLocation = event.getEntity().getLocation();
         PlayerManager.onFaint(player);
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
             player.spigot().respawn();
             player.teleport(deathLocation);
-        }, 5); // HACK BODGE FIXME: DON'T DO THIS
+        }, 4);
     }
 
     @EventHandler

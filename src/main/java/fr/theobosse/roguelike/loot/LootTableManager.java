@@ -1,11 +1,14 @@
 package fr.theobosse.roguelike.loot;
 
+import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
+import org.joml.Vector2i;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -53,8 +56,8 @@ public class LootTableManager {
         switch (randomType) {
             case DROP -> law = new RandomLawDrop();
             case WEIGHTED -> {
-                int quantity = configSection.getInt("quantity", 1);
-                law = new RandomLawWeighted(quantity);
+                Vector2i quantity = ConfigUtils.getRange(configSection, "quantity", 1);
+                law = new RandomLawWeighted(quantity.x, quantity.y);
             }
             default -> {
                 DebugUtil.warning("LootTableManager.<init>: random type not found for '" + configSection.getName() + "', defaulting to null");

@@ -50,10 +50,12 @@ class RandomLawDrop extends RandomLaw {
 }
 
 class RandomLawWeighted extends RandomLaw {
-    private final int quantity;
+    private final int minQuantity;
+    private final int maxQuantity;
 
-    public RandomLawWeighted(int quantity) {
-        this.quantity = quantity;
+    public RandomLawWeighted(int minQuantity, int maxQuantity) {
+        this.minQuantity = minQuantity;
+        this.maxQuantity = maxQuantity;
     }
 
     public ArrayList<ItemStack> getRandomItems(ArrayList<LootEntry> lootEntries) {
@@ -68,7 +70,8 @@ class RandomLawWeighted extends RandomLaw {
             return itemStackList;
         }
 
-        for (int i = 0; i < this.quantity; i++) {
+        int quantity = GameMath.randint(this.minQuantity, this.maxQuantity);
+        for (int i = 0; i < quantity; i++) {
             LootEntry lootEntry = this.getRandomWeightedEntry(lootEntries, sumWeights);
             if (lootEntry instanceof LootEntryLootTable) {
                 itemStackList.addAll(((LootEntryLootTable) lootEntry).getItemStackList());
@@ -86,7 +89,8 @@ class RandomLawWeighted extends RandomLaw {
             sumWeights += lootEntry.getWeight();
         }
 
-        for (int i = 0; i < this.quantity; i++) {
+        int quantity = GameMath.randint(this.minQuantity, this.maxQuantity);
+        for (int i = 0; i < quantity; i++) {
             this.getRandomWeightedEntry(lootEntries, sumWeights).dropItem(location);
         }
     }

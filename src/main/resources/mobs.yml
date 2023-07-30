@@ -16,7 +16,7 @@ MinerZombie:
   xp: 10
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: loot-zombie
+  loot-id: loot-minerzombie
   equipment:
     main:
       type: ITEM
@@ -26,7 +26,16 @@ MinerZombie:
       material: TORCH
     helmet:
       type: ARMOR
-      armor-type: ZombieMinerHead
+      armor-type: MinerHead
+    chestplate:
+      type: ARMOR
+      armor-type: MinerChestplate
+    leggings:
+      type: ARMOR
+      armor-type: MinerLeggings
+    boots:
+      type: ARMOR
+      armor-type: MinerBoots
 
 Skeleton:
   hp: 40
@@ -97,7 +106,7 @@ CaveWarden:
   entity-type: WARDEN
   knockback: 0
   is-enemy: true
-  loot-id: loot-caveWarden
+  loot-id: loot-cavewarden
 
 SuperWolf:
   hp: 5

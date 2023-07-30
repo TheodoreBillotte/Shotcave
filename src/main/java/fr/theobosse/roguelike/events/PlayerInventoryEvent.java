@@ -5,10 +5,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 
 public class PlayerInventoryEvent implements Listener {
-    @EventHandler
-    public void inventoryClick(InventoryClickEvent event) {
-        if (event.getSlot() == 45) { // Offhand
-            event.setCancelled(true);
-        }
-    }
+//    @EventHandler
+//    public void inventoryClick(InventoryClickEvent event) {
+//        if (event.getSlot() == 45) { // Offhand
+//            event.setCancelled(true);
+//        }
+//    }
 }

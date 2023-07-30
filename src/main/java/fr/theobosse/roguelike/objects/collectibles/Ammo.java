@@ -8,11 +8,11 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
-
 
 /**
  * Class that manages abstract Ammo (rather than individual items).
@@ -20,37 +20,43 @@ import org.bukkit.util.Vector;
 public class Ammo extends Collectible {
 
     public Ammo() {
-        super("ammo", Material.IRON_NUGGET, "§6%d§l ⛄");
+        super("ammo", Material.IRON_NUGGET);
+    }
+
+    @Override
+    public String getDroppedName(int amount) {
+        return "§6" + amount + "% §l⛄";
     }
 
     @Override
     public void onPickup(EntityPickupItemEvent event) {
         event.setCancelled(true);
-
-        Player player = (Player) event.getEntity();
-
-        // Check if player item is weapon
-        DataManager weaponDataManager = Weapon.getWeaponData(player);
-        Weapon weapon = Weapon.getWeapon(player);
-        if (weaponDataManager == null)
+        if (!(event.getEntity() instanceof Player player))
             return;
 
-        // Check if weapon exists and is a gun
-        if (weapon == null)
+        // Check if player item is a valid weapon
+        DataManager weaponDataManager = Weapon.getWeaponData(player);
+        Weapon weapon = Weapon.getWeapon(player);
+        if (weaponDataManager == null || weapon == null)
             return;
         if (!(weapon instanceof Gun gun))
             return;
 
         // Add ammo
         ItemStack itemStack = event.getItem().getItemStack();
+        DataManager itemDataManager = new DataManager(itemStack);
         if (!Collectible.isValidCollectible(itemStack, "ammo"))
             return;
-        DataManager ammoDataManager = new DataManager(itemStack);
 
         // Collect item
-        int collectedAmount = this.doPickup(event.getItem(), weaponDataManager.getInt("ammo"), gun.getMaxAmmo());
-        if (collectedAmount == 0)
-            return;
+        Item item = event.getItem();
+        int weaponAmmo = weaponDataManager.getInt("ammo");
+        item.remove();
+        int collectedAmount = (int) Math.ceil(gun.getMaxAmmo() * ((double) itemDataManager.getInt("amount") / 100));
+        if (weaponAmmo + collectedAmount > gun.getMaxAmmo()) {
+            collectedAmount = gun.getMaxAmmo() - weaponAmmo;
+        }
+
         weaponDataManager.add("ammo", collectedAmount);
         weaponDataManager.setDouble("last-collected-ammo-time", System.currentTimeMillis());
         weaponDataManager.setInt("last-collected-ammo-amount", collectedAmount);

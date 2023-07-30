@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.ui;
 
+import fr.theobosse.roguelike.objects.PlayerManager;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -54,6 +55,12 @@ public class UIManager extends BukkitRunnable {
     public void run() {
         Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
         for (Player player : playerList) {
+            if (PlayerManager.isGhost(player)) {
+                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText("You are currently a ghost!"));
+                continue;
+            }
+
+            // Display weapon info
             ItemStack itemStack = player.getInventory().getItemInMainHand();
             DataManager weaponData = Weapon.getWeaponData(itemStack);
             Weapon weapon = Weapon.getWeapon(itemStack);

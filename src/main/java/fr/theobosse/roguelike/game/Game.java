@@ -264,6 +264,12 @@ public class Game {
         players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(newStart));
     }
 
+    public void broadcast(String message) {
+        players.forEach(gamePlayer -> {
+            gamePlayer.getPlayer().sendMessage(message);
+        });
+    }
+
     public enum GameState {
         WAITING,
         STARTING,

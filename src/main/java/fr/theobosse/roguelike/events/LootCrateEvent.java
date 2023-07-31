@@ -19,6 +19,7 @@ public class LootCrateEvent implements Listener {
         if (event.getClickedBlock() == null) return;
 
         Player player = event.getPlayer();
+
         Block clickedBlock = event.getClickedBlock();
 
         if (!LootCrate.isLootCrate(clickedBlock))

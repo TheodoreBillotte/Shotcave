@@ -45,13 +45,14 @@ public final class RogueLike extends JavaPlugin {
         Configs.load();
 
         // LOAD CLASSES
+        Collectible.load();
+        Armor.load();
+        Weapon.load();
+
         LootCrate.load();
         Enemy.load();
-        Collectible.load();
-        Weapon.load();
         Level.load();
         GameStructure.load();
-        Armor.load();
 
         // COMMANDS
         Objects.requireNonNull(getCommand("lootcrate")).setExecutor(new LootCrateCommand());

@@ -63,9 +63,10 @@ public class Armor extends ItemStack {
 
     public static Armor getArmor(String id) {
         if (id == null) return null;
-        for (Armor am : armors)
+        for (Armor am : armors) {
             if (am.id.equals(id))
                 return am;
+        }
         DebugUtil.warning("Armor.getArmor: cannot find armor with id '" + id + "', returning null");
         return null;
     }
@@ -73,7 +74,7 @@ public class Armor extends ItemStack {
     public static void load() {
         YamlConfiguration config = Configs.getConfig("armors");
         if (config == null) {
-            RogueLike.instance.getLogger().warning("WARNING: no armors.yml file found. Aborting loading of armors.");
+            DebugUtil.warning("Armor.load: no armors.yml file found. Aborting loading of armors.");
             return;
         }
         for (String id : config.getKeys(false)) {

@@ -2,8 +2,8 @@ package fr.theobosse.roguelike.death;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.objects.PlayerManager;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
@@ -32,16 +32,16 @@ public class Death {
     public static double REVIVE_TIME = 3000;
 
     public static void onFaint(Player player) {
-        Game game = GameManager.getGame(player);
-        if (game == null) {
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null) {
             DebugUtil.warning("Death.onFaint: function called on player that is not in a game");
             return;
         }
-        game.broadcast("§c⚠ §l" + player.getDisplayName() + " fainted!§r§c You have " +
+        gamePlayer.getGame().broadcast("§c⚠ §l" + player.getDisplayName() + " fainted!§r§c You have " +
                 Death.FAINT_TIME / 1000 + " seconds to revive them!");
 
         (new DataManager(player)).setString("state", "fainted");
-        PlayerManager.enableGhostMode(player); // TODO: bouger ça à gameplayer
+        gamePlayer.enableGhostMode(); // TODO: bouger ça à gameplayer
 
         Location location = player.getLocation();
 
@@ -117,6 +117,7 @@ public class Death {
 
 class CorpseRunnable extends BukkitRunnable {
     private final Player player;
+    private final GamePlayer gamePlayer;
     private final UUID playerUUID;
     private final Entity corpse;
     private final double deathTime;
@@ -128,6 +129,7 @@ class CorpseRunnable extends BukkitRunnable {
 
     public CorpseRunnable(Player player, Entity corpse, double deathTime, Location deathLocation) {
         this.player = player;
+        this.gamePlayer = GameManager.getGamePlayer(player);
         this.game = GameManager.getGame(player);
         this.playerUUID = player.getUniqueId();
         this.corpse = corpse;
@@ -179,8 +181,9 @@ class CorpseRunnable extends BukkitRunnable {
         for (Map.Entry<Player, Long> entry : this.revivingPlayers.entrySet()) {
             double playerReviveBeginning = entry.getValue();
             Player reviver = entry.getKey();
+            GamePlayer revivorGamePlayer = GameManager.getGamePlayer(player);
 
-            if (playerReviveBeginning != -1L && !PlayerManager.isGhost(reviver)) {
+            if (playerReviveBeginning != -1L && revivorGamePlayer != null && !revivorGamePlayer.isGhost()) {
                 double progress = System.currentTimeMillis() - playerReviveBeginning;
                 String progressBar = UIManager.getBar(progress, Death.REVIVE_TIME, 30);
                 reviver.sendTitle("Reviving " + player.getDisplayName() + "...", progressBar, 0, 10, 0);
@@ -191,7 +194,7 @@ class CorpseRunnable extends BukkitRunnable {
                     reviver.resetTitle();
                     game.broadcast("§a❤ §l" + player.getDisplayName() + " was revived by " + reviver.getDisplayName() + "!");
 
-                    PlayerManager.revive(player, reviver, deathLocation);
+                    gamePlayer.revive(reviver, deathLocation);
                     player.getInventory().setContents(inventory);
                     corpse.remove();
                     this.cancel();
@@ -209,7 +212,7 @@ class CorpseRunnable extends BukkitRunnable {
         if (remainingTime < 0) {
             corpse.remove();
             game.broadcast("§c☠§l " + player.getDisplayName() + " died!");
-            PlayerManager.onDeath(player);
+            gamePlayer.onDeath();
             this.cancel();
         }
     }

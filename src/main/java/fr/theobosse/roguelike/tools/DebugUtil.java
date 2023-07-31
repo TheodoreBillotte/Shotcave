@@ -3,12 +3,16 @@ package fr.theobosse.roguelike.tools;
 import fr.theobosse.roguelike.RogueLike;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 
 import java.util.logging.Level;
 
 public class DebugUtil {
     public static void sendToAllPlayers(String msg) {
-        Bukkit.broadcastMessage(msg);
+        for (Player player: Bukkit.getOnlinePlayers()) {
+            player.sendMessage(msg);
+        }
+        //Bukkit.broadcastMessage(msg);
     }
 
     public static void warning(String msg) {

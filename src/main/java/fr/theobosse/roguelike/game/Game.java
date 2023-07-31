@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -13,6 +14,7 @@ import org.bukkit.entity.Player;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 public class Game {
@@ -196,10 +198,9 @@ public class Game {
 
     public void end() {
         setState(GameState.ENDING);
-        players.forEach(gamePlayer -> gamePlayer.getPlayer().sendTitle("§aVictory !", "§7You just finished the dungeon !", 10, 70, 20));
-
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
             players.forEach(gamePlayer -> {
+                gamePlayer.reset();
                 Player player = gamePlayer.getPlayer();
                 player.teleport(structure.getLobby());
                 player.setGlowing(false);
@@ -207,6 +208,16 @@ public class Game {
             GameManager.removeGame(this);
         }, 20 * 10);
         runnable.cancel();
+    }
+
+    public void victory() {
+        players.forEach(gamePlayer -> gamePlayer.getPlayer().sendTitle("§aVictory!", "§7You just finished the dungeon!", 10, 70, 20));
+        end();
+    }
+
+    public void fail() {
+        players.forEach(gamePlayer -> gamePlayer.getPlayer().sendTitle("§cFailure!", "§7Better luck next time!", 10, 70, 20));
+        end();
     }
 
     public void levelCleared() {
@@ -240,7 +251,7 @@ public class Game {
     public void nextLevel() {
         currentLevel++;
         if (currentLevel >= structure.getLevels().size()) {
-            end();
+            victory();
             return;
         }
 
@@ -268,6 +279,16 @@ public class Game {
         players.forEach(gamePlayer -> {
             gamePlayer.getPlayer().sendMessage(message);
         });
+    }
+
+    public List<GamePlayer> getAlivePlayers() {
+        List<GamePlayer> list = new ArrayList<>();
+        for (GamePlayer player: players) {
+            if (player.getState().equals("alive")) {
+                list.add(player);
+            }
+        }
+        return list;
     }
 
     public enum GameState {

@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.objects.PlayerManager;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -50,7 +50,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
         }
         if (args[0].equals("reset")) {
             if (args.length == 1) {
-                PlayerManager.reset(player);
+                (new GamePlayer(player, null)).reset(); // this is ugly
                 return true;
             }
             if (args.length == 2) {
@@ -58,7 +58,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                 if (p == null) {
                     player.sendMessage("§cInvalid player. Usage: /player <reset> [player]");
                 }
-                PlayerManager.reset(p);
+                (new GamePlayer(player, null)).reset(); // this is ugly
             }
         }
 

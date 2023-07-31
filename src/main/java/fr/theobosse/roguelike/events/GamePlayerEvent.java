@@ -4,7 +4,6 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.objects.PlayerManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Bukkit;
@@ -32,9 +31,9 @@ public class GamePlayerEvent implements Listener {
         event.setDeathMessage(null);
 
         Location deathLocation = event.getEntity().getLocation();
-        PlayerManager.onFaint(player);
+        gamePlayer.onFaint();
+        player.spigot().respawn();
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
-            player.spigot().respawn();
             player.teleport(deathLocation);
         }, 4);
     }

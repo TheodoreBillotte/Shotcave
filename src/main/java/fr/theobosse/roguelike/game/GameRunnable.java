@@ -27,6 +27,11 @@ public class GameRunnable extends BukkitRunnable {
             return;
         }
 
+        if (game.getAlivePlayers().isEmpty()) {
+            game.fail();
+            return;
+        }
+
         if (state == GameState.CLEARING) {
             if (justCleared && !isCleared()) {
                 justCleared = false;

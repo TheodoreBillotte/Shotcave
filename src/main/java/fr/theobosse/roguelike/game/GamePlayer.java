@@ -1,15 +1,23 @@
 package fr.theobosse.roguelike.game;
 
+import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.death.Death;
+import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.PlayerUtil;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public class GamePlayer {
 
     public final Player player;
     public final Game game;
+    public String state;
 
     public GamePlayer(Player player, Game game) {
         this.player = player;
         this.game = game;
+        this.state = "alive";
     }
 
     public Game getGame() {
@@ -18,5 +26,81 @@ public class GamePlayer {
 
     public Player getPlayer() {
         return player;
+    }
+
+    public void onFaint() {
+        this.state = "fainted";
+        Death.onFaint(player);
+    }
+
+    public void onDeath() {
+        this.state = "dead";
+        DataManager dataManager = new DataManager(player);
+        dataManager.setString("state", "dead");
+
+        enableGhostMode();
+
+        player.hidePlayer(RogueLike.instance, player);
+    }
+
+    public void revive(Player reviver, Location reviveLocation) {
+        DataManager dataManager = new DataManager(player);
+        this.state = "alive";
+
+        disableGhostMode();
+        reset();
+
+        player.setHealth(PlayerUtil.getPlayerMaxHeath(player));
+        player.teleport(reviveLocation);
+    }
+
+    public void reset() {
+        player.setWalkSpeed(0.2f);
+        player.setInvisible(false);
+        player.setGlowing(false);
+
+        DataManager dataManager = new DataManager(player);
+        dataManager.setBoolean("is-ghost", false);
+    }
+
+    public void enableGhostMode() {
+        player.setInvisible(true);
+        player.setGlowing(false);
+
+        DataManager dataManager = new DataManager(player);
+        dataManager.setBoolean("is-ghost", true);
+    }
+
+    public void disableGhostMode() {
+        player.setInvisible(false);
+        player.setGlowing(true);
+
+        DataManager dataManager = new DataManager(player);
+        dataManager.setBoolean("is-ghost", false);
+    }
+
+    public void hideToAllPlayers() {
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            onlinePlayer.hidePlayer(RogueLike.instance, player);
+        }
+    }
+
+    public void showToAllPlayers() {
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            onlinePlayer.showPlayer(RogueLike.instance, player);
+        }
+    }
+
+    public boolean isGhost() {
+        DataManager dataManager = new DataManager(player);
+        return dataManager.containsBoolean("is-ghost") && dataManager.getBoolean("is-ghost");
+    }
+
+    public String getState() {
+        return this.state;
+//        DataManager dataManager = new DataManager(player);
+//        if (!dataManager.containsString("state"))
+//            return "";
+//        return dataManager.getString("state");
     }
 }

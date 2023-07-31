@@ -41,7 +41,7 @@ public class PurgeCommand implements CommandExecutor {
                 }
             }
         }
-        DebugUtil.sendToAllPlayers("§6Removed " + numEntities + " entities.");
+        DebugUtil.broadcast("§6Removed " + numEntities + " entities.");
         return true;
     }
 

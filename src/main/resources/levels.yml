@@ -18,7 +18,7 @@ dungeon:
     Skeleton: 30
     Spider: 50
     MotherSpider: 20
-    Rookie: 5
+    Rookie: 2
   rooms:
     ENTRY:
       start:

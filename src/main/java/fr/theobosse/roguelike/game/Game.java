@@ -4,17 +4,12 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 public class Game {
@@ -211,12 +206,12 @@ public class Game {
     }
 
     public void victory() {
-        players.forEach(gamePlayer -> gamePlayer.getPlayer().sendTitle("§aVictory!", "§7You just finished the dungeon!", 10, 70, 20));
+        sendTitle("§aVictory!", "§7You just finished the dungeon!", 10, 70, 20);
         end();
     }
 
     public void fail() {
-        players.forEach(gamePlayer -> gamePlayer.getPlayer().sendTitle("§cFailure!", "§7Better luck next time!", 10, 70, 20));
+        sendTitle("§cFailure!", "§7Better luck next time!", 10, 70, 20);
         end();
     }
 
@@ -245,6 +240,11 @@ public class Game {
                 0,
                 info.endPos().z * level.getRoomSize() - 1 + level.getRoomSize() / 2D);
         endPos.setY(info.endPos().y);
+        broadcast("§c⚔ §l" + level.getBoss().getName() + " has appeared!");
+        players.forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
+        });
         boss = level.getBoss().spawn(endPos, this, true, null);
     }
 
@@ -279,6 +279,16 @@ public class Game {
         players.forEach(gamePlayer -> {
             gamePlayer.getPlayer().sendMessage(message);
         });
+    }
+
+    public void sendTitle(String title, String subtitle) {
+        sendTitle(title, subtitle, 10, 70, 20);
+    }
+
+    public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
+        players.forEach(gamePlayer ->
+                gamePlayer.getPlayer().sendTitle(title, subtitle, fadeIn, stay, fadeOut)
+        );
     }
 
     public List<GamePlayer> getAlivePlayers() {

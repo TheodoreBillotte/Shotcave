@@ -47,7 +47,7 @@ public class EnemiesEvent implements Listener {
             return;
 
         if (event instanceof EntityDamageByEntityEvent entityEvent){
-            // Damaged by player
+            // Damaged by player in melee combat
             Entity damager = entityEvent.getDamager();
 
             if (damager instanceof Player player) {
@@ -75,13 +75,13 @@ public class EnemiesEvent implements Listener {
                 weapon.onMeleeAttack(player, victim);
                 //event.setDamage(event.getDamage()*(1+(Armor.getPlayerMeleeDamage(player)/100)));
                 //damage = event.getFinalDamage();
-                damage = event.getDamage()*(1+(Armor.getPlayerMeleeDamage(player)/100));
+                damage = event.getDamage() * (1 + (Armor.getPlayerMeleeDamage(player)/100));
             }
 
             enemy.onHurt(damageable, damager, damage);
 
-
         } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
+            // Called when a raycast gun shoots a player
             // Do nothing for now
         } else {
             // Natural damage causes

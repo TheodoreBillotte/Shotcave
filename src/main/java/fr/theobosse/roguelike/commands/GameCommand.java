@@ -3,14 +3,23 @@ package fr.theobosse.roguelike.commands;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.tools.Configs;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-public class GameCommand implements CommandExecutor {
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class GameCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
@@ -19,7 +28,7 @@ public class GameCommand implements CommandExecutor {
         }
 
         if (args.length == 0) {
-            sender.sendMessage("§cUsage: /game <create|join|leave>");
+            sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info>");
             return true;
         }
 
@@ -30,9 +39,35 @@ public class GameCommand implements CommandExecutor {
             case "start" -> startGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
-            default -> sender.sendMessage("§cUsage: /game <create|join|leave>");
+            default -> sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info>");
         }
         return true;
+    }
+
+    @Override
+    public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        ArrayList<String> completions = new ArrayList<>();
+
+        if (args.length == 1) {
+            ArrayList<String> options = new ArrayList<>();
+            Collections.addAll(options, "create", "join", "leave", "start", "clear", "info");
+
+            StringUtil.copyPartialMatches(args[0], options, completions);
+            Collections.sort(completions);
+            return completions;
+        } else if (args.length == 2) {
+            switch (args[0]) {
+                case "create" -> {
+                    YamlConfiguration config = Configs.getConfig("games");
+                    if (config == null) return null;
+
+                    StringUtil.copyPartialMatches(args[0], new ArrayList<>(config.getKeys(false)), completions);
+                    Collections.sort(completions);
+                    return completions;
+                }
+            }
+        }
+        return null;
     }
 
     private void infoGame(Player player) {
@@ -120,7 +155,12 @@ public class GameCommand implements CommandExecutor {
         }
 
         game.join(player);
-        player.sendMessage("§aYou joined the game of " + target.getName());
+        game.getPlayers().forEach(gamePlayer -> {
+            if (gamePlayer.getPlayer() == player)
+                gamePlayer.getPlayer().sendMessage("§aYou joined " + target.getName() + "'s game.");
+            else
+                gamePlayer.getPlayer().sendMessage("§a" + player.getName() + " joined the game.");
+        });
     }
 
     private void leaveGame(Player player) {
@@ -131,6 +171,15 @@ public class GameCommand implements CommandExecutor {
         }
 
         game.leave(player);
-        player.sendMessage("§aYou left the game.");
+
+
+        game.getPlayers().forEach(gamePlayer -> {
+            Player host = game.getHost().getPlayer();
+            if (host != null)
+                if (gamePlayer.getPlayer() == player)
+                    gamePlayer.getPlayer().sendMessage("§aYou left " + host.getName() + "'s game.");
+                else
+                    gamePlayer.getPlayer().sendMessage("§a" + player.getName() + " left the game.");
+        });
     }
 }

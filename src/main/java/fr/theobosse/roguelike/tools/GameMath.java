@@ -15,6 +15,10 @@ public class GameMath {
         return r.nextInt((max - min) + 1) + min;
     }
 
+    public static double randomDouble() {
+        return Math.random() * 2 - 1;
+    }
+
     public static int clamp(int val, int min, int max) {
         return Math.max(Math.min(val, max), min);
     }

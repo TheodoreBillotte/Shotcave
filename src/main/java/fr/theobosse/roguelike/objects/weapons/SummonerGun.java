@@ -4,10 +4,7 @@ import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.DisplayText;
-import org.bukkit.FluidCollisionMode;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.World;
+import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
@@ -80,12 +77,17 @@ public class SummonerGun extends Gun {
         } else if (subCategory.equals("projectile")) {
 
             Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, EntityType.SNOWBALL);
-            projectileEntity.setVelocity(shootDirection.multiply(projectileSpeed));
+            projectileEntity.setVelocity(shootDirection.clone().multiply(projectileSpeed));
             projectileEntity.setVisibleByDefault(false);
 
             DataManager dataManager = new DataManager(projectileEntity);
             dataManager.set("summon-mob", PersistentDataType.STRING, mobName);
             dataManager.set("player-id", PersistentDataType.STRING, player.getUniqueId().toString());
+
+            // Snowballs and items have the same hitboxes (0.25*0.25) so this should give the illusion that the projectile is the item
+//            Item item = world.dropItem(eyeLocation.add(new Vector(2, 0, 0)), projectileSprite);
+//            item.setVelocity(shootDirection.clone().multiply(projectileSpeed));
+//            item.setPickupDelay(50000);
 
             DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
             {

@@ -27,6 +27,10 @@ public class GameManager {
         return null;
     }
 
+    public static boolean isGamePlayer(Player player) {
+        return getGamePlayer(player) != null;
+    }
+
     public static Game getGame(Player player) {
         GamePlayer gamePlayer = getGamePlayer(player);
         if (gamePlayer == null)

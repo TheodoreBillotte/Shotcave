@@ -117,7 +117,6 @@ public class Death {
 
 class CorpseRunnable extends BukkitRunnable {
     private final Player player;
-    private final GamePlayer gamePlayer;
     private final UUID playerUUID;
     private final Entity corpse;
     private final double deathTime;
@@ -129,7 +128,6 @@ class CorpseRunnable extends BukkitRunnable {
 
     public CorpseRunnable(Player player, Entity corpse, double deathTime, Location deathLocation) {
         this.player = player;
-        this.gamePlayer = GameManager.getGamePlayer(player);
         this.game = GameManager.getGame(player);
         this.playerUUID = player.getUniqueId();
         this.corpse = corpse;
@@ -147,6 +145,12 @@ class CorpseRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null) {
+            corpse.remove();
+            this.cancel();
+        }
+
         double remainingTime = Death.FAINT_TIME - (System.currentTimeMillis() - deathTime);
 
         // Get nearby sneaking players
@@ -202,8 +206,8 @@ class CorpseRunnable extends BukkitRunnable {
             }
         }
 
-        // Modify custom name
-        corpse.setCustomName("Remaining time: " + String.format("%.2f", remainingTime / 1000) + " " +
+        // Modify armor stand custom name
+        corpse.setCustomName("⌛ " + String.format("%.2f", remainingTime / 1000) + " s " +
                 UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME * 5), 20,
                         (remainingTime <= Death.FAINT_TIME * 0.2) ? "§c" : "§f")
         );

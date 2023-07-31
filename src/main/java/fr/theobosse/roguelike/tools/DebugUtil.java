@@ -8,7 +8,7 @@ import org.bukkit.entity.Player;
 import java.util.logging.Level;
 
 public class DebugUtil {
-    public static void sendToAllPlayers(String msg) {
+    public static void broadcast(String msg) {
         for (Player player: Bukkit.getOnlinePlayers()) {
             player.sendMessage(msg);
         }

@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.objects.enemies.DynamiteStick;
 import fr.theobosse.roguelike.objects.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
@@ -117,6 +118,7 @@ public class Enemy {
             switch (enemyConfig.getString("enemy-class", "Enemy")) {
                 case "Enemy" -> enemies.add(new Enemy(enemyConfig));
                 case "SpiderEnemy" -> enemies.add(new SpiderEnemy(enemyConfig));
+                case "DynamiteStick" -> enemies.add(new DynamiteStick(enemyConfig));
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
@@ -169,9 +171,13 @@ public class Enemy {
         if (loc.getWorld() == null)
             return null;
 
-        Mob mob = (Mob) loc.getWorld().spawnEntity(loc, entityType);
+        Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
 
-        DataManager dataManager = new DataManager(mob);
+        // Custom name
+        updateName(spawnedEntity);
+        spawnedEntity.setCustomNameVisible(true);
+
+        DataManager dataManager = new DataManager(spawnedEntity);
         dataManager.set("type", PersistentDataType.STRING, "enemy");
         dataManager.set("id", PersistentDataType.STRING, id);
         dataManager.set("life", PersistentDataType.DOUBLE, life);
@@ -179,6 +185,11 @@ public class Enemy {
         dataManager.set("is-boss", PersistentDataType.BOOLEAN, isBoss);
         if (game != null)
             dataManager.set("game", PersistentDataType.STRING, game.getHost().getName());
+
+        // From this point on, only properties of mobs
+        if (!(spawnedEntity instanceof Mob mob)) {
+            return spawnedEntity;
+        }
 
         AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
@@ -257,10 +268,6 @@ public class Enemy {
             mob.getEquipment().setItemInOffHand(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
             );
-
-        // Custom name
-        updateName(mob);
-        mob.setCustomNameVisible(true);
 
         return mob;
     }

@@ -1,22 +1,16 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.*;
-import org.bukkit.inventory.ItemStack;
 
 public class GamePlayerEvent implements Listener {
     @EventHandler
@@ -36,6 +30,18 @@ public class GamePlayerEvent implements Listener {
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
             player.teleport(deathLocation);
         }, 4);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void playerDamaged(EntityDamageByEntityEvent event) {
+        if (! (event.getDamager() instanceof Player damager && event.getEntity() instanceof Player victim))
+            return;
+        if (GameManager.getGame(damager) == null || GameManager.getGame(victim) == null)
+            return;
+        if (GameManager.getGame(damager) == GameManager.getGame(victim)) {
+            event.setCancelled(true);
+        }
+
     }
 
     @EventHandler
@@ -58,6 +64,27 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
         event.setCancelled(!gamePlayer.getGame().getStructure().canRegen());
+    }
+
+    @EventHandler
+    public void onInteractWorld(PlayerInteractEvent event) {
+        GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
+        if (gamePlayer == null)
+            return;
+
+
+    }
+
+    @EventHandler
+    public void disableOffHand(PlayerSwapHandItemsEvent event) {
+        if (GameManager.isGamePlayer(event.getPlayer()))
+            event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void disableArmorStandInteractions(PlayerArmorStandManipulateEvent event) {
+        if (GameManager.isGamePlayer(event.getPlayer()))
+            event.setCancelled(true);
     }
 
     /*

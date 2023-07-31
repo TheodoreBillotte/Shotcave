@@ -60,14 +60,4 @@ public class GhostEvent implements Listener {
             event.setCancelled(true);
         }
     }
-
-    @EventHandler
-    public void disableOffHand(PlayerSwapHandItemsEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void disableArmorStandInteractions(PlayerArmorStandManipulateEvent event) {
-        event.setCancelled(true);
-    }
 }

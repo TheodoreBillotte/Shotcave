@@ -301,3 +301,29 @@ WandOfTheSilverfish:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
+
+
+Dynamite:
+  category: summoner
+  sub-category: projectile
+  projectile: RED_CANDLE
+  projectile-speed: .75
+  max-ammo: 20
+  ammo-per-shot: 1
+  damage: 4
+  cooldown: 20
+  attack-speed: 0.1
+  durability: 100
+  summon-mob: DynamiteStick
+  item:
+    material: "RED_CANDLE"
+    name: "§eDynamite Stick"
+    lore: ["§7Boom!"]
+  sound:
+    shoot:
+      name: "ENTITY_SNOWBALL_THROW"
+      pitch: 0.5
+    no-ammo:
+      name: "ENTITY_SNOWBALL_THROW"
+      pitch: 1.9
+      random-offset: 0.1

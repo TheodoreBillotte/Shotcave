@@ -1,5 +1,7 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
@@ -7,18 +9,20 @@ import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 
 public class LootCrateEvent implements Listener {
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGH)
     public void opened(PlayerInteractEvent event) {
         if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK)) return;
         if (event.getClickedBlock() == null) return;
 
-        Player player = event.getPlayer();
+        GamePlayer player = GameManager.getGamePlayer(event.getPlayer());
+        if (player != null && player.isGhost()) return;
 
         Block clickedBlock = event.getClickedBlock();
 

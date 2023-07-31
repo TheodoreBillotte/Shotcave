@@ -1,5 +1,7 @@
 # Minecraft Roguelike Documentation: `loot.yml` File
 
+Documentation generated using [ChatGPT](https://chat.openai.com/), then reworked by hand.
+
 The `loot.yml` file stores loot tables for generating random items and rewards in a game. The structure consists of different loot tables, each containing entries with specific types and probabilities.
 
 ## Table of contents

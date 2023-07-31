@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

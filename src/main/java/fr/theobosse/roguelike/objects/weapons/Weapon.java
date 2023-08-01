@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Weapon {
-    public static final int DEFAULT_MELEE_COOLDOWN = 20;
+    public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static final List<Weapon> weapons = new ArrayList<>();
     public static double LOW_AMMO_PERCENTAGE = 0.2;
     private final ConfigurationSection configSection;

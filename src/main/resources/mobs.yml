@@ -106,8 +106,10 @@ DynamiteStick:
   is-enemy: false
   damage: 20
   range: 5
+  fuse-time: 2000
+  fuse-randomness: 500
   speed: 0
-  entity-type: DROPPED_ITEM
+  entity-type: ARMOR_STAND
   loot-id: loot-spider
 
 CaveWarden:

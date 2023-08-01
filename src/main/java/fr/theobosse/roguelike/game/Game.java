@@ -172,15 +172,30 @@ public class Game {
 //        }
 
         if (state != GameState.WAITING) {
-            host.sendMessage("§cLa partie a déjà commencé !");
+            host.sendMessage("§cThe game has already started!");
             return;
         }
+
         setState(GameState.IN_GAME);
+
         Level level = structure.getLevels().get(0);
         DungeonGenerator.GenerationInfo info = generationInfos.get(0);
         level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 
+        // Game rules & options
+        World world = dungeonLoc.getWorld();
+        assert world != null;
+        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+        world.setGameRule(GameRule.DO_MOB_LOOT, false);
+        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+        world.setTime(level.getWorldTime());
+
+        // Setup players
+        sendTitle("§lLevel " + (currentLevel+1), "");
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             player.teleport(dungeonStart);
@@ -273,6 +288,7 @@ public class Game {
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.startPos().x * level.getRoomSize(), 0, info.startPos().z * level.getRoomSize());
         players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(newStart));
+        sendTitle("§lLevel " + (currentLevel+1), "");
     }
 
     public void broadcast(String message) {

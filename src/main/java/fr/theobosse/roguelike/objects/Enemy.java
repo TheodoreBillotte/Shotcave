@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.enemies.DynamiteStick;
+import fr.theobosse.roguelike.objects.enemies.DynamiteStickEntity;
 import fr.theobosse.roguelike.objects.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
@@ -118,7 +118,7 @@ public class Enemy {
             switch (enemyConfig.getString("enemy-class", "Enemy")) {
                 case "Enemy" -> enemies.add(new Enemy(enemyConfig));
                 case "SpiderEnemy" -> enemies.add(new SpiderEnemy(enemyConfig));
-                case "DynamiteStick" -> enemies.add(new DynamiteStick(enemyConfig));
+                case "DynamiteStick" -> enemies.add(new DynamiteStickEntity(enemyConfig));
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
@@ -173,10 +173,6 @@ public class Enemy {
 
         Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
 
-        // Custom name
-        updateName(spawnedEntity);
-        spawnedEntity.setCustomNameVisible(true);
-
         DataManager dataManager = new DataManager(spawnedEntity);
         dataManager.set("type", PersistentDataType.STRING, "enemy");
         dataManager.set("id", PersistentDataType.STRING, id);
@@ -186,7 +182,8 @@ public class Enemy {
         if (game != null)
             dataManager.set("game", PersistentDataType.STRING, game.getHost().getName());
 
-        // From this point on, only properties of mobs
+        ///////////////////////////////////////////////
+        // From this point on, only properties of Mob
         if (!(spawnedEntity instanceof Mob mob)) {
             return spawnedEntity;
         }
@@ -268,6 +265,10 @@ public class Enemy {
             mob.getEquipment().setItemInOffHand(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
             );
+
+        // Custom name
+        updateName(spawnedEntity);
+        spawnedEntity.setCustomNameVisible(true);
 
         return mob;
     }

@@ -4,8 +4,12 @@ import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.DisplayText;
+import net.minecraft.world.entity.projectile.EntityProjectileThrowable;
 import org.bukkit.*;
+import org.bukkit.block.data.type.Snow;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.craftbukkit.v1_20_R1.entity.CraftSnowball;
+import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
@@ -77,8 +81,15 @@ public class SummonerGun extends Gun {
         } else if (subCategory.equals("projectile")) {
 
             Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, EntityType.SNOWBALL);
-            projectileEntity.setVelocity(shootDirection.clone().multiply(projectileSpeed));
-            projectileEntity.setVisibleByDefault(false);
+            assert projectileEntity instanceof Snowball;
+            Snowball snowball = (Snowball) projectileEntity;
+            snowball.setVelocity(shootDirection.clone().multiply(projectileSpeed));
+            //snowball.setVisibleByDefault(false);
+
+            // NMS begin
+            CraftSnowball craftSnowball = (CraftSnowball) snowball;
+            craftSnowball.getHandle().a(CraftItemStack.asNMSCopy(new ItemStack(projectileSprite)));
+            // NMS end
 
             DataManager dataManager = new DataManager(projectileEntity);
             dataManager.set("summon-mob", PersistentDataType.STRING, mobName);
@@ -89,12 +100,12 @@ public class SummonerGun extends Gun {
 //            item.setVelocity(shootDirection.clone().multiply(projectileSpeed));
 //            item.setPickupDelay(50000);
 
-            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
-            {
-                armorStand.getEquipment().setHelmet(projectileSprite);
-                armorStand.setRotation(player.getLocation().getYaw(), player.getLocation().getPitch());
-
-            });
+//            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
+//            {
+//                armorStand.getEquipment().setHelmet(projectileSprite);
+//                armorStand.setRotation(player.getLocation().getYaw(), player.getLocation().getPitch());
+//
+//            });
 
         }
 

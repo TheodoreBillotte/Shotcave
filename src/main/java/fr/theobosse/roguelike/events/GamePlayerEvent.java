@@ -3,12 +3,16 @@ package fr.theobosse.roguelike.events;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.tools.ActionUtil;
+import org.apache.commons.lang3.event.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.*;
 
@@ -66,13 +70,16 @@ public class GamePlayerEvent implements Listener {
         event.setCancelled(!gamePlayer.getGame().getStructure().canRegen());
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onInteractWorld(PlayerInteractEvent event) {
         GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
         if (gamePlayer == null)
             return;
 
-
+        if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK)) {
+            event.setCancelled(true);
+            return;
+        }
     }
 
     @EventHandler

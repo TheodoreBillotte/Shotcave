@@ -25,6 +25,7 @@ public class Level {
     private final int branchSpawnChance;
     private final int branchRotationChance;
     private final int mainRotationChance;
+    private final long worldTime;
     private final Material[] dungeonBlocks;
     private final List<Room>[] rooms = new List[Room.RoomType.values().length];
     private NaturalSpawn naturalSpawn;
@@ -38,6 +39,7 @@ public class Level {
         branchSize = section.getInt("branch-size", 4);
         mainRotationChance = section.getInt("main-rotation-chance", 25);
         branchRotationChance = section.getInt("branch-rotation-chance", 25);
+        worldTime = (long) section.getDouble("world-time", 1000);
         this.boss = Enemy.getEnemy(section.getString("boss", ""));
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
@@ -132,5 +134,9 @@ public class Level {
 
     public Enemy getBoss() {
         return boss;
+    }
+
+    public long getWorldTime() {
+        return worldTime;
     }
 }

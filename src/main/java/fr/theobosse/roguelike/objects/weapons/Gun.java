@@ -2,9 +2,12 @@ package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
+import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -17,12 +20,15 @@ import org.bukkit.util.Vector;
  * Weapon that is capable of shooting and holding ammo.
  */
 public abstract class Gun extends Weapon {
+    private int burstCount;
+    private int burstDelay;
+
     private final int maxAmmo;
     private final int ammoPerShot;
 
     // Projectiles
     private final double spread;
-    private final double numberBullets;
+    private final int numberBullets;
 
     // SFX
     private final SoundPlayer soundShoot;
@@ -31,6 +37,8 @@ public abstract class Gun extends Weapon {
     public Gun(ConfigurationSection section) {
         super(section);
 
+        this.burstCount = section.getInt("burst-count", 1);
+        this.burstDelay = section.getInt("burst-delay", 5);
         this.maxAmmo = section.getInt("max-ammo", 100);
         this.ammoPerShot = section.getInt("ammo-per-shot", 1);
         this.spread = section.getDouble("spread", 0.0d);
@@ -45,6 +53,8 @@ public abstract class Gun extends Weapon {
             this.soundShoot = new SoundPlayer(soundSection.getConfigurationSection("shoot"));
             this.soundNoAmmo = new SoundPlayer(soundSection.getConfigurationSection("no-ammo"));
         }
+
+        this.itemLore = new ItemLore();
     }
 
     public static boolean shoot(Player player) {
@@ -101,7 +111,7 @@ public abstract class Gun extends Weapon {
 
     public abstract void shootBullet(Player player, Vector direction);
 
-
+    @Override
     public ItemStack build() {
         ItemStack itemStack = super.build();
 
@@ -110,7 +120,45 @@ public abstract class Gun extends Weapon {
         dataManager.setDouble("last-collected-ammo-time", 0.0);
         dataManager.setInt("last-collected-ammo-amount", 0);
 
+//        this.initLore();
+//        itemLore.applyLore(itemStack);
+
         return itemStack;
+    }
+
+    @Override
+    public void initLore() {
+        this.itemLore = new ItemLore();
+
+        if (getDamage() != 0) {
+            if (this.numberBullets == 1)
+                itemLore.add("§4☠ Damage: §a" + getDamage() + " ❤", 2);
+            else
+                itemLore.add("§4☠ Damage per shot: §a" + getDamage() * this.numberBullets + " ❤§7 ("+ this.numberBullets + " × "+ getDamage() + " ❤)", 2);
+        }
+//        if (this.numberBullets > 1) {
+//            itemLore.add("§c☃ Bullets per shot: §a" + (int) this.numberBullets);
+//        }
+        if (this.burstCount > 1) {
+            itemLore.add("§c☄ Burst: §a" + this.burstCount + " §7×§a " + ((double) this.burstDelay / 20) + "s", 3);
+        }
+        if (this.spread != 0) {
+            itemLore.add("§9◎ Bullet spread: §a" + this.spread, 4);
+        }
+        if (getCooldown() != 0) {
+            itemLore.add("§d\uD83E\uDDEA Cooldown: §a" + ((double) getCooldown() /20) + "s", 5);
+        }
+        itemLore.add("§6⛄§r§6 Max ammo: §a" + this.maxAmmo, 6);
+        if (isFire()) {
+            itemLore.add("§e\uD83D\uDD25 Fire duration: §a" + ((double) getFireLen() /20) + "s", 7);
+        }
+        if (isIce()) {
+            itemLore.add("§b❄ Freeze duration: §a" + ((double) getIceLen() /20) + "s", 7);
+        }
+        if (getSpeed() != 0) {
+            itemLore.add("§b☄ Speed: §a+" + getSpeed(), 8);
+        }
+
     }
 
     public void onHit(Player player, Damageable hitEntity) {
@@ -118,10 +166,8 @@ public abstract class Gun extends Weapon {
         if (enemy != null) {
             double armorDamageBoost = Armor.getPlayerBulletDamage(player);
             double damage = getDamage() * (1 + ((armorDamageBoost / 100)));
-            enemy.hurt(hitEntity, player, damage);
-            if (getIsFire()) {
-                hitEntity.setFireTicks(getFireLen());
-            }
+            enemy.damage(hitEntity, player, damage, DamageReason.RAYCAST);
+            this.applyEffects(enemy, hitEntity);
         }
     }
 
@@ -135,5 +181,13 @@ public abstract class Gun extends Weapon {
 
     public int getAmmoPerShot() {
         return ammoPerShot;
+    }
+
+    public int getBurstCount() {
+        return burstCount;
+    }
+
+    public int getBurstDelay() {
+        return burstDelay;
     }
 }

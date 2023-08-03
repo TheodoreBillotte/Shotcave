@@ -3,11 +3,13 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
@@ -25,6 +27,15 @@ public class RaycastGun extends Gun {
         this.range = section.getDouble("range");
         this.rangeRandomness = section.getDouble("range-randomness");
         this.rayParticle = Particle.valueOf(section.getString("ray-particle", "REDSTONE"));
+    }
+
+    @Override
+    public void initLore() {
+        super.initLore();
+        if (this.rangeRandomness == 0)
+            itemLore.add("§9\uD83C\uDFF9 Range: §a" + this.range + "m", 4);
+        else
+            itemLore.add("§9\uD83C\uDFF9 Range: §a" + (this.range-this.rangeRandomness) + "m §7-§a " + (this.range+this.rangeRandomness) + "m", 4);
     }
 
     public void shootBullet(Player player, Vector shootDirection) {
@@ -64,12 +75,8 @@ public class RaycastGun extends Gun {
             } else if (rayTraceResult.getHitEntity() != null) {
                 // Hit entity
                 Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
-                onHit(player, hitEntity);
+                this.onHit(player, hitEntity);
 
-            } else {
-                for (Player p : Bukkit.getOnlinePlayers()) {
-                    //p.sendMessage("WOW");
-                }
             }
         }
 

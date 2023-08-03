@@ -5,7 +5,6 @@ import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
-import org.bukkit.block.Skull;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
@@ -15,8 +14,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
-import org.bukkit.inventory.meta.trim.TrimMaterial;
-import org.bukkit.inventory.meta.trim.TrimPattern;
 
 import java.util.*;
 
@@ -29,8 +26,8 @@ public class ItemBuilder {
     private Material material;
     private String name;
     private int amount;
-    private double defence;
-    private double defenceToughness;
+    private double defense;
+    private double defenseToughness;
     private double maxHealth;
     private short dura;
     private double damage;
@@ -58,11 +55,11 @@ public class ItemBuilder {
         if (section.contains("amount"))
             amount = section.getInt("amount");
 
-        if (section.contains("defence"))
-            defence = section.getDouble("defence");
+        if (section.contains("defense"))
+            defense = section.getDouble("defense");
 
-        if (section.contains("defence-toughness"))
-            defenceToughness = section.getDouble("defence-toughness");
+        if (section.contains("defense-toughness"))
+            defenseToughness = section.getDouble("defense-toughness");
 
         if (section.contains("max-health"))
             maxHealth = section.getDouble("max-health");
@@ -116,13 +113,13 @@ public class ItemBuilder {
             meta.addAttributeModifier(Attribute.GENERIC_MOVEMENT_SPEED, modifier);
         }
 
-        if (defence > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defence", defence, AttributeModifier.Operation.ADD_NUMBER);
+        if (defense > 0) {
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defense", defense, AttributeModifier.Operation.ADD_NUMBER);
             meta.addAttributeModifier(Attribute.GENERIC_ARMOR, modifier);
         }
 
-        if (defenceToughness > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defence Toughness", defenceToughness, AttributeModifier.Operation.ADD_NUMBER);
+        if (defenseToughness > 0) {
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defense Toughness", defenseToughness, AttributeModifier.Operation.ADD_NUMBER);
             meta.addAttributeModifier(Attribute.GENERIC_ARMOR_TOUGHNESS, modifier);
         }
 
@@ -267,13 +264,13 @@ public class ItemBuilder {
         return this;
     }
 
-    public ItemBuilder setDefence(double defence) {
-        this.defence = defence;
+    public ItemBuilder setDefense(double defense) {
+        this.defense = defense;
         return this;
     }
 
-    public ItemBuilder setDefenceToughness(double defenceToughness) {
-        this.defenceToughness = defenceToughness;
+    public ItemBuilder setDefenseToughness(double defenseToughness) {
+        this.defenseToughness = defenseToughness;
         return this;
     }
 

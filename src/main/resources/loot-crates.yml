@@ -7,3 +7,16 @@ pot:
       volume: 0.8
       pitch: 0.5
       random-offset: 0.1
+
+barrel:
+  block: BARREL
+  loot-id: barrel
+  sound:
+    break:
+      name: ENTITY_ZOMBIE_BREAK_WOODEN_DOOR
+      volume: 1
+      pitch: 1
+      random-offset: 0.1
+
+# ENTITY_ZOMBIE_ATTACK_WOODEN_DOOR
+# ENTITY_ZOMBIE_BREAK_WOODEN_DOOR

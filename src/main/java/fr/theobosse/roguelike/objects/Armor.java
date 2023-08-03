@@ -22,8 +22,8 @@ public class Armor extends ItemStack {
     public static final List<Armor> armors = new ArrayList<>();
     private final ConfigurationSection configSection;
     private final double speed;
-    private final double defence;
-    private final double defenceToughness;
+    private final double defense;
+    private final double defenseToughness;
     private final double maxHealth;
     private final double bulletDamage;
     private final double meleeDamage;
@@ -38,8 +38,8 @@ public class Armor extends ItemStack {
     public Armor(ConfigurationSection config) {
         this.configSection = config;
         this.id = config.getCurrentPath();
-        this.defence = config.getDouble("defence", 1);
-        this.defenceToughness = config.getDouble("defence-toughness", 0);
+        this.defense = config.getDouble("defense", 1);
+        this.defenseToughness = config.getDouble("defense-toughness", 0);
         this.speed = config.getDouble("speed", 0);
         this.maxHealth = config.getDouble("max-health", 0);
 
@@ -211,7 +211,7 @@ public class Armor extends ItemStack {
         return cooldownReduction;
     }
 
-    public static double getPlayerAttaqueSpeedIncrease(Player player) {
+    public static double getPlayerAttackSpeedIncrease(Player player) {
         double attackSpeedIncrease = 0;
         if (getHelmet(player) != null) {
             attackSpeedIncrease += getHelmet(player).getAttackSpeed();
@@ -252,46 +252,45 @@ public class Armor extends ItemStack {
 
         itemBuilder.setName(itemBuilder.getName());
         itemBuilder.setUnbreakable(true);
-        lore = new ArrayList<>();
-        lore.add("§a");
 
-        if (defence != 0) {
-            lore.add("§e\uD83D\uDEE1 Defence : §a" + defence);
-            itemBuilder.setDefence(defence);
+        ItemLore itemLore = new ItemLore();
+        if (defense != 0) {
+            itemLore.add("§e\uD83D\uDEE1 Defense: §a" + defense, 2);
+            itemBuilder.setDefense(defense);
         }
-        if (defenceToughness != 0) {
-            lore.add("§e⛨ Defence Toughness: §a" + defenceToughness);
-            itemBuilder.setDefenceToughness(defenceToughness);
+        if (defenseToughness != 0) {
+            itemLore.add("§e⛨ Defense Toughness: §a" + defenseToughness, 2);
+            itemBuilder.setDefenseToughness(defenseToughness);
         }
         if (maxHealth != 0) {
-            lore.add("§c❤ Max Health: §a" + maxHealth);
+            itemLore.add("§c❤ Max Health: §a" + maxHealth + " ❤", 3);
             itemBuilder.setmaxHealth(maxHealth);
         }
         if (bulletDamage != 0) {
-            lore.add("§4\uD83C\uDFF9 Bullet Damage: §a +" + bulletDamage + "%");
+            itemLore.add("§4\uD83C\uDFF9 Bullet Damage: §a +" + bulletDamage + "%", 4);
         }
         if (meleeDamage != 0) {
-            lore.add("§4\uD83D\uDDE1 Melee Damage: §a +" + meleeDamage + "%");
+            itemLore.add("§4\uD83D\uDDE1 Melee Damage: §a +" + meleeDamage + "%", 4);
         }
         if (cooldownReduction != 0) {
-            lore.add("§d\uD83E\uDDEA Cooldown Reduction: §a +" + cooldownReduction + "%");
+            itemLore.add("§d\uD83E\uDDEA Cooldown Reduction: §a +" + cooldownReduction + "%", 4);
         }
         if (attackSpeed != 0) {
-            lore.add("§d\uD83D\uDDE1 Attack Speed: §a +" + attackSpeed + "%");
+            itemLore.add("§d\uD83D\uDDE1 Attack Speed: §a +" + attackSpeed + "%", 4);
         }
         if  (summonLifeDuration != 0){
-            lore.add("§d⏳ Summon Duration: §a +" + summonLifeDuration + "%");
+            itemLore.add("§d⌚ Ally Lifespan: §a +" + summonLifeDuration + "%", 4);
         }
         if (speed != 0) {
-            lore.add("§b☄ Speed : §a +" + speed + "%");
+            itemLore.add("§b☄ Speed: §a +" + speed + "%", 5);
             itemBuilder.setSpeed((speed / 100) * 0.2);
         }
 
-
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
         itemBuilder.getFlags().add(ItemFlag.HIDE_UNBREAKABLE);
-        itemBuilder.getLore().addAll(lore);
         ItemStack itemStack = itemBuilder.getItem();
+
+        itemLore.applyLore(itemStack);
 
         DataManager dataManager = new DataManager(itemStack);
         dataManager.setString("type", "armor");
@@ -300,12 +299,12 @@ public class Armor extends ItemStack {
         return itemStack;
     }
 
-    private double getDefence() {
-        return defence;
+    private double getDefense() {
+        return defense;
     }
 
-    public double getDefenceToughness() {
-        return defenceToughness;
+    public double getDefenseToughness() {
+        return defenseToughness;
     }
 
     public double getBulletDamage() {

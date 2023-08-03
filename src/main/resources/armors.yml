@@ -7,7 +7,7 @@ MinerHead:
     skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
 
 MinerHelmet:
-  defence: 2
+  defense: 2
   item:
     material: LEATHER_HELMET
     color:
@@ -19,7 +19,7 @@ MinerHelmet:
       material: GOLD
 
 MinerChestplate:
-  defence: 3
+  defense: 3
   item:
     material: LEATHER_CHESTPLATE
     color:
@@ -28,7 +28,7 @@ MinerChestplate:
       b: 46
 
 MinerLeggings:
-  defence: 2
+  defense: 2
   item:
     material: LEATHER_LEGGINGS
     color:
@@ -37,7 +37,7 @@ MinerLeggings:
       b: 88
 
 MinerBoots:
-  defence: 1
+  defense: 1
   item:
     material: LEATHER_BOOTS
     color:
@@ -51,25 +51,25 @@ AdventurerHelmet:
   item:
     material: CHAINMAIL_HELMET
     name: "§6Adventurer Helmet"
-  defence: 2
+  defense: 2
 
 AdventurerChestplate:
   item:
     material: CHAINMAIL_CHESTPLATE
     name: "§6Adventurer Chestplate"
-  defence: 5
+  defense: 5
 
 AdventurerLeggings:
   item:
     material: CHAINMAIL_LEGGINGS
     name: "§6Adventurer Leggings"
-  defence: 4
+  defense: 4
 
 AdventurerBoots:
   item:
     material: CHAINMAIL_BOOTS
     name: "§6Adventurer Boots"
-  defence: 1
+  defense: 1
 
 ########################### Rookie Armor ################################
 
@@ -81,7 +81,7 @@ RookieHelmet:
       r: 0
       g: 0
       b: 0
-  defence: 3
+  defense: 3
 
 RookieChestplate:
   item:
@@ -92,7 +92,7 @@ RookieChestplate:
       g: 0
       b: 0
   max-health: 4
-  defence: 7
+  defense: 7
 
 RookieLeggings:
   item:
@@ -102,7 +102,7 @@ RookieLeggings:
       r: 0
       g: 0
       b: 0
-  defence: 5
+  defense: 5
   speed: 5
 
 RookieBoots:
@@ -113,7 +113,7 @@ RookieBoots:
       r: 0
       g: 0
       b: 0
-  defence: 2
+  defense: 2
 
 ########################### Gunner Armor ################################
 
@@ -121,28 +121,28 @@ GunnerHelmet:
   item:
     material: GOLDEN_HELMET
     name: "§6Gunner Helmet"
-  defence: 2
+  defense: 2
   bullet-damage: 5
 
 GunnerChestplate:
   item:
     material: GOLDEN_CHESTPLATE
     name: "§6Gunner Chestplate"
-  defence: 5
+  defense: 5
   bullet-damage: 15
 
 GunnerLeggings:
   item:
     material: GOLDEN_LEGGINGS
     name: "§6Gunner Leggings"
-  defence: 4
+  defense: 4
   bullet-damage: 10
 
 GunnerBoots:
   item:
     material: GOLDEN_BOOTS
     name: "§6Gunner Boots"
-  defence: 1
+  defense: 1
   bullet-damage: 5
 
 ########################### Tactician Armor ################################
@@ -151,21 +151,21 @@ TacticianHelmet:
   item:
     material: IRON_HELMET
     name: "§6Tactician Helmet"
-  defence: 2
+  defense: 2
   cooldown-reduction: 5
 
 TacticianChestplate:
   item:
     material: IRON_CHESTPLATE
     name: "§6Tactician Chestplate"
-  defence: 5
+  defense: 5
   attack-speed: 10
 
 TacticianLeggings:
   item:
     material: IRON_LEGGINGS
     name: "§6Tactician Leggings"
-  defence: 4
+  defense: 4
   speed: 10
   cooldown-reduction: 7
 
@@ -173,7 +173,7 @@ TacticianBoots:
   item:
     material: IRON_BOOTS
     name: "§6Tactician Boots"
-  defence: 1
+  defense: 1
   speed: 5
   attack-speed: 5
 
@@ -186,8 +186,8 @@ BerserkerHelmet:
     trim:
       pattern: DUNE
       material: QUARTZ
-  defence: 3
-  defence-toughness: 1
+  defense: 3
+  defense-toughness: 1
   max-health: 2
 
 BerserkerChestplate:
@@ -197,8 +197,8 @@ BerserkerChestplate:
     trim:
       pattern: DUNE
       material: QUARTZ
-  defence: 8
-  defence-toughness: 1
+  defense: 8
+  defense-toughness: 1
   max-health: 4
 
 BerserkerLeggings:
@@ -208,7 +208,7 @@ BerserkerLeggings:
     trim:
       pattern: DUNE
       material: QUARTZ
-  defence: 5
+  defense: 5
   melee-damage: 10
 
 BerserkerBoots:
@@ -218,7 +218,7 @@ BerserkerBoots:
     trim:
       pattern: DUNE
       material: QUARTZ
-  defence: 2
+  defense: 2
   melee-damage: 5
 
 ########################### Wizard Armor ################################
@@ -230,7 +230,7 @@ WizardHelmet:
     trim:
       pattern: VEX
       material: LAPIS
-  defence: 1
+  defense: 1
   cooldown-reduction: 5
 
 WizardChestplate:
@@ -240,7 +240,7 @@ WizardChestplate:
     trim:
       pattern: VEX
       material: LAPIS
-  defence: 3
+  defense: 3
   cooldown-reduction: 10
 
 WizardLeggings:
@@ -250,7 +250,7 @@ WizardLeggings:
     trim:
       pattern: VEX
       material: LAPIS
-  defence: 2
+  defense: 2
   speed: 10
   summon-life-duration: 12
 
@@ -261,7 +261,7 @@ WizardBoots:
     trim:
       pattern: VEX
       material: LAPIS
-  defence: 1
+  defense: 1
   speed: 5
   summon-life-duration: 7
 
@@ -278,8 +278,8 @@ DebugChestplate:
     trim:
       pattern: EYE
       material: DIAMOND
-  defence: 100
-  defence-toughness: 100
+  defense: 100
+  defense-toughness: 100
   max-health: 40
   bullet-damage: 1000
   speed: 100

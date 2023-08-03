@@ -21,38 +21,41 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
-        if (!(commandSender instanceof Player)) {
-            commandSender.sendMessage("§cYou cant give this item to the console");
+        if (!(commandSender instanceof Player player)) {
+            commandSender.sendMessage("§cYou can't give an item to the console!");
             return false;
         }
 
+        Player target = player;
+        Weapon weapon = null;
+
         if (args.length >= 2) {
-            Weapon wp = Weapon.getWeapon(args[0]);
-            Player p = Bukkit.getPlayer(args[1]);
-
-            if (wp == null) {
-                commandSender.sendMessage("§cWeapon not found !");
-                return false;
-            }
-
-            if (p == null) {
-                commandSender.sendMessage("§cPlayer not found !");
-                return false;
-            }
-
-            p.getInventory().addItem(wp.build());
-        } else if (args.length == 1) {
-            Weapon wp = Weapon.getWeapon(args[0]);
-
-            if (wp == null) {
-                commandSender.sendMessage("§cWeapon not found !");
-                return false;
-            }
-
-            ((Player) commandSender).getInventory().addItem(wp.build());
-        } else {
+            target = Bukkit.getPlayer(args[1]);
+        }
+        if (args.length >= 1) {
+            weapon = Weapon.getWeapon(args[0]);
+        }
+        if (args.length == 0) {
             commandSender.sendMessage("§cFormat: /weapon <weapon> [player]");
         }
+
+        // Give items
+        if (target == null) {
+            commandSender.sendMessage("§cPlayer not found.");
+            return false;
+        }
+        if (args[0].equals("*")) {
+            for (Weapon w: Weapon.weapons) {
+                target.getInventory().addItem(w.build());
+            }
+            return true;
+        }
+
+        if (weapon == null) {
+            commandSender.sendMessage("§cWeapon not found.");
+            return false;
+        }
+        target.getInventory().addItem(weapon.build());
         return true;
     }
 
@@ -62,6 +65,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             YamlConfiguration config = Configs.getConfig("weapons");
             if (config == null) return null;
             ArrayList<String> weapons = new ArrayList<>(config.getKeys(false));
+            weapons.add("*");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], weapons, completions);

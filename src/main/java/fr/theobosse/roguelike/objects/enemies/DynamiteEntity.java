@@ -2,8 +2,8 @@ package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Enemy;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
@@ -13,16 +13,16 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
-public class DynamiteStickEntity extends Enemy {
-    private long fuseTime;
-    private long fuseRandomness;
-    private double range;
+public class DynamiteEntity extends Enemy {
+    private final long fuseTimeMillis;
+    private final long fuseRandomnessMillis;
+    private final double range;
 
-    public DynamiteStickEntity(ConfigurationSection config) {
+    public DynamiteEntity(ConfigurationSection config) {
         super(config);
 
-        this.fuseTime = (long) config.getDouble("fuse-time", 3000);
-        this.fuseRandomness = (long) config.getDouble("fuse-randomness", 500);
+        this.fuseTimeMillis = (long) config.getDouble("fuse-time", 3000);
+        this.fuseRandomnessMillis = (long) config.getDouble("fuse-randomness", 500);
         this.range = config.getDouble("range", 5.0);
     }
 
@@ -44,7 +44,7 @@ public class DynamiteStickEntity extends Enemy {
         armorStand.teleport(armorStand.getLocation().add(armorStand.getLocation().getDirection().clone().multiply(0.25)));
 
         long startTime = System.currentTimeMillis();
-        long fuseTime = (long) (this.fuseTime + GameMath.randomDouble() * fuseRandomness);
+        long fuseTime = (long) (this.fuseTimeMillis + GameMath.randomDouble() * fuseRandomnessMillis);
 
         World world = armorStand.getLocation().getWorld();
         if (world == null)
@@ -53,9 +53,22 @@ public class DynamiteStickEntity extends Enemy {
 
         Location particleLoc = sourceLoc.clone().add(new Vector(0, 0.8, 0));
 
+
         BukkitTask runnable = new BukkitRunnable() {
+            boolean isWhite = false;
+            int flashTimer = 0;
             @Override
             public void run() {
+                flashTimer++;
+                if (flashTimer >= 1) {
+                    flashTimer = 0;
+                    isWhite = !isWhite;
+                    if (isWhite)
+                        armorStand.getEquipment().setHelmet(new ItemStack(Material.WHITE_CANDLE));
+                    else
+                        armorStand.getEquipment().setHelmet(new ItemStack(Material.RED_CANDLE));
+                }
+
                 world.spawnParticle(Particle.LAVA, particleLoc, 1, 0.1, 0.1, 0.1);
                 world.spawnParticle(Particle.CRIT, particleLoc, 2, 0, 0, 0);
                 world.spawnParticle(Particle.SMOKE_NORMAL, particleLoc, 2, 0, 0, 0, 0);
@@ -66,11 +79,11 @@ public class DynamiteStickEntity extends Enemy {
                     world.spawnParticle(Particle.EXPLOSION_HUGE, sourceLoc, 1);
                     world.playSound(sourceLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
-                    for (Entity ent: armorStand.getNearbyEntities(range, range, range)) {
+                    for (Entity ent: armorStand.getNearbyEntities(range+1, range+1, range+1)) {
                         double dmg = getRangeDamage(sourceLoc, ent.getLocation());
-                        if (Enemy.isEnemy(ent)) {
-                            Enemy enemy = Enemy.getEnemy(ent);
-                            enemy.hurt((Damageable) ent, armorStand, dmg);
+                        Enemy enemy = Enemy.getEnemy(ent);
+                        if (enemy != null) {
+                            enemy.damage((Damageable) ent, armorStand, dmg, DamageReason.EXPLOSION);
 
                         } else if (ent instanceof Player victim) {
                             victim.damage(dmg, armorStand);
@@ -101,5 +114,17 @@ public class DynamiteStickEntity extends Enemy {
         double distFac = 1 - (source.distance(victim) / range);
         distFac = GameMath.clamp(distFac * 2, 0.0, 1.0);
         return getDamage() * distFac;
+    }
+
+    public double getRange() {
+        return range;
+    }
+
+    public long getFuseRandomnessMillis() {
+        return fuseRandomnessMillis;
+    }
+
+    public long getFuseTimeMillis() {
+        return fuseTimeMillis;
     }
 }

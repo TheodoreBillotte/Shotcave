@@ -18,7 +18,7 @@ import org.bukkit.util.Vector;
 import org.joml.Vector3d;
 
 public class SummonerGun extends Gun {
-    private final Enemy mob;
+    public final Enemy mob;
     private final String subCategory;
     private final String mobName;
     private double range;
@@ -28,7 +28,7 @@ public class SummonerGun extends Gun {
 
     public SummonerGun(ConfigurationSection section) {
         super(section);
-        this.mobName = section.getString("summon-mob", "GrosZombie");
+        this.mobName = section.getString("summon-mob", "Zombie");
         this.mob = Enemy.getEnemy(mobName);
         this.subCategory = section.getString("sub-category");
         if (subCategory == null) return;
@@ -43,9 +43,19 @@ public class SummonerGun extends Gun {
         }
 
         if (mob == null) {
-            DebugUtil.warning("SummonerGun.init: Invalid Mob name " + mobName);
+            DebugUtil.warning("SummonerGun.<init>: Invalid Mob name " + mobName);
         }
 
+    }
+
+    @Override
+    public void initLore() {
+        super.initLore();
+
+        itemLore.add("§b☻ Summoned ally:", 12); // 4cd
+        itemLore.add("  §b☠ Damage: §a" + this.mob.getDamage() + " ❤", 12);
+        itemLore.add("  §b❤ Health: §a" + (int) this.mob.getLife() + " ❤", 12);
+        itemLore.add("  §b⌚ Lifespan: §a" + ((double) this.mob.getLifespan()/20) + "s", 12);
     }
 
     @Override
@@ -88,12 +98,13 @@ public class SummonerGun extends Gun {
 
             // NMS begin
             CraftSnowball craftSnowball = (CraftSnowball) snowball;
+                // 'a' is NSM for setItem here
             craftSnowball.getHandle().a(CraftItemStack.asNMSCopy(new ItemStack(projectileSprite)));
             // NMS end
 
             DataManager dataManager = new DataManager(projectileEntity);
-            dataManager.set("summon-mob", PersistentDataType.STRING, mobName);
-            dataManager.set("player-id", PersistentDataType.STRING, player.getUniqueId().toString());
+            dataManager.setString("summon-mob", mobName);
+            dataManager.setString("player-id", player.getUniqueId().toString());
 
             // Snowballs and items have the same hitboxes (0.25*0.25) so this should give the illusion that the projectile is the item
 //            Item item = world.dropItem(eyeLocation.add(new Vector(2, 0, 0)), projectileSprite);

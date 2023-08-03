@@ -9,6 +9,7 @@ import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
+import org.joml.Vector2i;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,18 +22,14 @@ class LootEntry {
     private final int minAmount;
     private final int maxAmount;
 
+
     public LootEntry(ConfigurationSection config) {
         this.probability = config.getDouble("probability", 0.0) / 100.0;
         this.weight = config.getInt("weight", 0);
 
-        List<Integer> amounts = config.getIntegerList("amount");
-        if (amounts.size() == 2) {
-            this.minAmount = amounts.get(0);
-            this.maxAmount = amounts.get(1);
-        } else {
-            this.minAmount = 1;
-            this.maxAmount = 1;
-        }
+        Vector2i amounts = ConfigUtils.getRange(config, "amount", 1);
+        this.minAmount = amounts.x;
+        this.maxAmount = amounts.y;
     }
 
     public ItemStack getItemStack() {
@@ -182,9 +179,15 @@ class LootEntryHealth extends LootEntry {
 
 class LootEntryLootTable extends LootEntry {
     private LootTableManager lootTable;
+    private final int minAmount;
+    private final int maxAmount;
 
     public LootEntryLootTable(ConfigurationSection config) {
         super(config);
+
+        Vector2i amounts = ConfigUtils.getRange(config, "amount", 1);
+        this.minAmount = amounts.x;
+        this.maxAmount = amounts.y;
 
         String lootTableId = config.getString("loot-id");
         if (lootTableId == null) {
@@ -210,15 +213,23 @@ class LootEntryLootTable extends LootEntry {
 
     public ItemStack getItemStack() {
         // TODO: make getItemStack return a List instead of this madness
-        DebugUtil.warning("LootEntryLootTable.getItemStack called; returning null, please call getRandomItemStackList instead.");
+        DebugUtil.warning("LootEntryLootTable.getItemStack called; returning null, please call getItemStackList instead.");
         return null;
     }
 
     public ArrayList<ItemStack> getItemStackList() {
-        return this.lootTable.getRandomItems();
+        ArrayList<ItemStack> list = new ArrayList<>();
+        int amount = GameMath.randint(this.minAmount, this.maxAmount);
+        for (int i=0; i<amount; i++) {
+            list.addAll(this.lootTable.getRandomItems());
+        }
+        return list;
     }
 
     public void dropItem(Location location) {
-        this.lootTable.dropRandomItems(location);
+        int amount = GameMath.randint(this.minAmount, this.maxAmount);
+        for (int i=0; i<amount; i++) {
+            this.lootTable.dropRandomItems(location);
+        }
     }
 }

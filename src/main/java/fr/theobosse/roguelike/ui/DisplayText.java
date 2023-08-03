@@ -103,6 +103,11 @@ public class DisplayText {
                     i--;
                     followingTexts.remove(followValues);
                 }
+
+                if (as.isDead()) {
+                    as.remove();
+                    followingTexts.remove(followValues);
+                }
             }
 
             if (followingTexts.size() == 0)

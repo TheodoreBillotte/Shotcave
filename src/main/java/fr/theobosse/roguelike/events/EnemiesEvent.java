@@ -1,10 +1,12 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.objects.Armor;
+import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
+import org.bukkit.Sound;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -46,8 +48,8 @@ public class EnemiesEvent implements Listener {
         if (enemy == null)
             return;
 
+        // MELEE ATTACKS
         if (event instanceof EntityDamageByEntityEvent entityEvent){
-            // Damaged by player in melee combat
             Entity damager = entityEvent.getDamager();
 
             if (damager instanceof Player player) {
@@ -57,7 +59,7 @@ public class EnemiesEvent implements Listener {
                     return;
                 }
 
-                // Victim damaged by player
+                // Disable melee attacks from non-weapons
                 ItemStack itemStack = player.getInventory().getItemInMainHand();
                 Weapon weapon = Weapon.getWeapon(player);
                 DataManager weaponData = Weapon.getWeaponData(player);
@@ -66,26 +68,32 @@ public class EnemiesEvent implements Listener {
                     return;
                 }
 
-                // Don't damage if cooldown still active
+                // Cancel damage event if cooldown still active
                 if (player.getCooldown(itemStack.getType()) > 0) {
                     event.setCancelled(true);
                     return;
                 }
-
                 weapon.onMeleeAttack(player, victim);
-                //event.setDamage(event.getDamage()*(1+(Armor.getPlayerMeleeDamage(player)/100)));
-                //damage = event.getFinalDamage();
                 damage = event.getDamage() * (1 + (Armor.getPlayerMeleeDamage(player)/100));
+
+                if (weapon instanceof MeleeWeapon)
+                    enemy.onDamage(damageable, damager, damage, DamageReason.MELEE);
+                else
+                    enemy.onDamage(damageable, damager, damage, DamageReason.MELEE_WEAK);
+
+            } else {
+
+                enemy.onDamage(damageable, damager, damage, DamageReason.NONPLAYER);
             }
 
-            enemy.onHurt(damageable, damager, damage);
 
         } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
             // Called when a raycast gun shoots a player
             // Do nothing for now
+            // For the call of onDamage, see RaycastGun.shoot (which calls Enemy.damage)
         } else {
             // Natural damage causes
-            enemy.onHurt(damageable, null, damage);
+            enemy.onDamage(damageable, null, damage, DamageReason.NATURAL);
         }
         event.setDamage(0);
     }

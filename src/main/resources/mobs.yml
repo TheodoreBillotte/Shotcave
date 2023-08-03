@@ -98,20 +98,6 @@ MotherSpider:
     enemy-id: Spider
     amount: 3~5
 
-
-DynamiteStick:
-  hp: 5
-  enemy-class: DynamiteStick
-  name: "§4Dynamite Stick"
-  is-enemy: false
-  damage: 20
-  range: 5
-  fuse-time: 2000
-  fuse-randomness: 500
-  speed: 0
-  entity-type: ARMOR_STAND
-  loot-id: loot-spider
-
 CaveWarden:
   hp: 500
   name: "§4Cave Warden"
@@ -155,3 +141,23 @@ SuperSilverfish:
   entity-type: SILVERFISH
   is-enemy: false
   mob-life-duration: 200
+
+
+DynamiteStick:
+  hp: 5
+  enemy-class: DynamiteStick
+  name: "§4Dynamite Stick"
+  is-enemy: false
+  damage: 20
+  range: 5
+  fuse-time: 2000
+  fuse-randomness: 500
+  speed: 0
+  entity-type: ARMOR_STAND
+  loot-id: loot-spider
+
+Explosion:
+  hp: 1
+  enemy-class: Explosion
+  name: "§4Explosion"
+  is-enemy: false

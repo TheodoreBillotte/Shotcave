@@ -1,7 +1,8 @@
 package fr.theobosse.roguelike.objects;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.enemies.DynamiteStickEntity;
+import fr.theobosse.roguelike.objects.enemies.DynamiteEntity;
 import fr.theobosse.roguelike.objects.enemies.SpiderEnemy;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
@@ -9,15 +10,21 @@ import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.Location;
+import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
@@ -40,7 +47,7 @@ public class Enemy {
     private final EntityType entityType;
     private final ConfigurationSection section;
     private final Boolean isEnemy;
-    private final int enemyLifeDuration;
+    private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
 
@@ -62,7 +69,7 @@ public class Enemy {
         this.xp = config.getInt("xp", 0);
         this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
         this.isEnemy = config.getBoolean("is-enemy", true);
-        this.enemyLifeDuration = config.getInt("mob-life-duration", -1);
+        this.lifespan = config.getInt("mob-life-duration", -1);
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 60.0);
 
@@ -72,7 +79,7 @@ public class Enemy {
             this.lootTableManager = new LootTableManager(lootConfig);
 
         } else {
-            DebugUtil.warning("Enemy.<inti>: enemy '" + this.id + "' doesn't have loot-id property, defaulting " +
+            DebugUtil.warning("Enemy.<init>: enemy '" + this.id + "' doesn't have loot-id property, defaulting " +
                     "to empty loot table. Please provide a loot table in mobs.yml");
             this.lootTableManager = new LootTableManager();
         }
@@ -118,7 +125,7 @@ public class Enemy {
             switch (enemyConfig.getString("enemy-class", "Enemy")) {
                 case "Enemy" -> enemies.add(new Enemy(enemyConfig));
                 case "SpiderEnemy" -> enemies.add(new SpiderEnemy(enemyConfig));
-                case "DynamiteStick" -> enemies.add(new DynamiteStickEntity(enemyConfig));
+                case "DynamiteStick" -> enemies.add(new DynamiteEntity(enemyConfig));
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
@@ -129,7 +136,7 @@ public class Enemy {
         }
     }
 
-    public static void knockback(Entity attacker, Entity attacked) {
+    public static void knockback(@NotNull Entity attacker, @NotNull Entity attacked) {
         double knockback = .4;
         Enemy enemy = Enemy.getEnemy(attacked);
         if (enemy != null){
@@ -147,6 +154,8 @@ public class Enemy {
     }
 
     public static boolean isEnemy(Entity entity) {
+        if (entity == null)
+            return false;
         DataManager dataManager = new DataManager(entity);
         return dataManager.containsBoolean("is-enemy") &&
                 dataManager.getBoolean("is-enemy");
@@ -174,11 +183,13 @@ public class Enemy {
         Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
 
         DataManager dataManager = new DataManager(spawnedEntity);
-        dataManager.set("type", PersistentDataType.STRING, "enemy");
-        dataManager.set("id", PersistentDataType.STRING, id);
-        dataManager.set("life", PersistentDataType.DOUBLE, life);
-        dataManager.set("is-enemy", PersistentDataType.BOOLEAN, isEnemy);
-        dataManager.set("is-boss", PersistentDataType.BOOLEAN, isBoss);
+        dataManager.setString("type", "enemy");
+        dataManager.setString("id", id);
+        dataManager.setDouble("life", life);
+        dataManager.setBoolean("is-enemy", isEnemy);
+        dataManager.setBoolean("is-boss", isBoss);
+        dataManager.setBoolean("is-frozen", false);
+        dataManager.setBoolean("is-petrolled", false);
         if (game != null)
             dataManager.set("game", PersistentDataType.STRING, game.getHost().getName());
 
@@ -202,13 +213,13 @@ public class Enemy {
         mob.setRemoveWhenFarAway(false);
         mob.getAttribute(Attribute.GENERIC_FOLLOW_RANGE).setBaseValue(range);
 
-        int lifeDuration = enemyLifeDuration;
+        int lifeDuration = lifespan;
 
         if (summoner != null) {
-            lifeDuration = (int) (enemyLifeDuration*(1 + Armor.getPlayerSummonLifeDuration(summoner)/100));
+            lifeDuration = (int) (lifespan *(1 + Armor.getPlayerSummonLifeDuration(summoner)/100));
         }
 
-        if (!isEnemy && enemyLifeDuration != -1) {
+        if (!isEnemy && lifespan != -1) {
             final int[] mobLifeDurationLeft = {lifeDuration};
             DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
@@ -313,7 +324,7 @@ public class Enemy {
         }
     }
 
-    public void hurt(Damageable hitEntity, Entity damager, double amount) {
+    public void damage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
         if (damager instanceof Player player) {
             Weapon weapon = Weapon.getWeapon(player);
             if (weapon == null)
@@ -322,11 +333,12 @@ public class Enemy {
 
         hitEntity.damage(amount);
         hitEntity.setLastDamageCause(new EntityDamageEvent(hitEntity, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        Enemy.knockback(damager, hitEntity);
-        onHurt(hitEntity, damager, amount);
+        if (damager != null)
+            Enemy.knockback(damager, hitEntity);
+        onDamage(hitEntity, damager, amount, reason);
     }
 
-    public void onHurt(Damageable hitEntity, Entity damager, double amount) {
+    public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
         Location loc = hitEntity.getLocation();
 
         DataManager entDataManager = new DataManager(hitEntity);
@@ -335,17 +347,42 @@ public class Enemy {
             return;
         }
 
+        // Subtract life
         double life = entDataManager.getDouble("life");
         entDataManager.sub("life", amount);
         entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
 
-        // Summon Armor Stand with damage quantity
+        // Summon invisible Armor Stand with damage quantity
         DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0, 10);
 
         // Kill
         this.updateName(hitEntity);
         if (life - amount <= 0) {
             this.die(hitEntity);
+        }
+
+        // Effect interactions
+        if (hitEntity.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
+            // TODO: move this to a proper class
+            // FIXME: THIS IS COPYPASTED FROM DYNAMITE
+            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble()*2, 4, GameMath.randomDouble()*2)));
+            entDataManager.setBoolean("is-petrolled", false);
+            World world = hitEntity.getWorld();
+            world.spawnParticle(Particle.EXPLOSION_HUGE, loc, 1);
+            world.playSound(loc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
+
+            this.damage((Damageable) hitEntity, null, 20, DamageReason.EXPLOSION);
+            for (Entity ent: hitEntity.getNearbyEntities(range+1, range+1, range+1)) {
+                double dmg = 20;//getRangeDamage(sourceLoc, ent.getLocation());
+                Enemy enemy = Enemy.getEnemy(ent);
+                if (enemy != null) {
+                    enemy.damage((Damageable) ent, hitEntity, dmg, DamageReason.EXPLOSION);
+
+                }
+//                else if (ent instanceof Player victim) {
+//                    victim.damage(dmg, hitEntity);
+//                }
+            }
         }
     }
 
@@ -362,6 +399,92 @@ public class Enemy {
                         GameMath.clamp((int) (this.life / 4), 5, 50),
                         (life <= this.life * 0.2) ? "§c" : (isEnemy ? "§r" : "§a")
                 ));
+    }
+
+    public void applyIceEffect(Entity victim, Weapon weapon) {
+        if (! (victim instanceof LivingEntity entity))
+            return;
+
+        long startTime = System.currentTimeMillis();
+        int iceLenTicks = weapon.getIceLen();
+        long iceLenMillis = (long) weapon.getIceLen() * 50; // 50 == 1000 / 20
+
+        entity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, iceLenTicks, 3, true, false));
+
+        DataManager victimData = new DataManager(victim);
+        if (victimData.getBoolean("is-frozen")) {
+            return;
+        }
+        victimData.setBoolean("is-frozen", true);
+
+        ArmorStand armorStand = DisplayText.spawnFollowingText(victim, new Vector3d(0, 2 - victim.getHeight() + 0.1, 0), "", (stand) -> {
+            stand.setGravity(false);
+            stand.getEquipment().setHelmet(new ItemStack(Material.ICE));
+            stand.setRotation(entity.getLocation().getYaw(), entity.getLocation().getPitch());
+        });
+        assert armorStand != null;
+
+        Enemy enemy = this;
+
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+            if (entity.isDead()) {
+                this.cancel();
+                return;
+            }
+            long timeRun = System.currentTimeMillis() - startTime;
+            if (timeRun >= iceLenMillis) {
+                this.cancel();
+                victimData.setBoolean("is-frozen", false);
+                armorStand.remove();
+                entity.removePotionEffect(PotionEffectType.SLOW);
+                return;
+            }
+
+            enemy.damage(entity, null, 1, DamageReason.FROST);
+            entity.getWorld().spawnParticle(Particle.SNOWFLAKE, entity.getLocation().add(0, entity.getHeight()/2, 0), 7, 0.25, entity.getHeight()/2, 0.25, 0);
+            }
+        }.runTaskTimer(RogueLike.instance, 0, 10);
+    }
+
+
+    public void applyPetrolEffect(Entity victim, Weapon weapon) {
+        if (! (victim instanceof LivingEntity entity))
+            return;
+
+        long startTime = System.currentTimeMillis();
+        int iceLenTicks = weapon.getPetrolLen();
+        long iceLenMillis = (long) weapon.getPetrolLen() * 50; // 50 == 1000 / 20
+
+        entity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, iceLenTicks, 1, true, false));
+
+        DataManager victimData = new DataManager(victim);
+        if (victimData.getBoolean("is-petrolled")) {
+            return;
+        }
+        victimData.setBoolean("is-petrolled", true);
+
+        Enemy enemy = this;
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+                if (entity.isDead()) {
+                    this.cancel();
+                    return;
+                }
+                long timeRun = System.currentTimeMillis() - startTime;
+                if (timeRun >= iceLenMillis || !victimData.getBoolean("is-petrolled")) {
+                    this.cancel();
+                    victimData.setBoolean("is-petrolled", false);
+                    entity.removePotionEffect(PotionEffectType.SLOW);
+                    return;
+                }
+
+                //enemy.damage(entity, null, 1, DamageReason.FROST);
+                entity.getWorld().spawnParticle(Particle.SQUID_INK, entity.getLocation().add(0, entity.getHeight()/2, 0), 7, 0.25, entity.getHeight()/2, 0.25, 0);
+            }
+        }.runTaskTimer(RogueLike.instance, 0, 5);
     }
 
     public ConfigurationSection getSection() {
@@ -384,8 +507,8 @@ public class Enemy {
         return damage;
     }
 
-    public int getMobLifeDuration() {
-        return enemyLifeDuration;
+    public int getLifespan() {
+        return lifespan;
     }
 
     public double getLife() {

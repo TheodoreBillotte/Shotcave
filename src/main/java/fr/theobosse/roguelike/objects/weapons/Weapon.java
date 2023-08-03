@@ -1,6 +1,9 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.ItemLore;
+import fr.theobosse.roguelike.objects.weapons.summoner_guns.DynamiteWeapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -29,15 +32,18 @@ public class Weapon {
     private String description;
     private double damage;
     private int cooldown;
-    private int burstCount;
-
-    private int burstDelay;
     private double speed;
     private double attackSpeed;
     private ArrayList<String> lore;
 
     private boolean isFire;
     private int fireLen;
+    private boolean isIce;
+    private int iceLen;
+    private boolean isPetrol;
+    private int petrolLen;
+
+    public ItemLore itemLore;
 
     public Weapon(ConfigurationSection section) {
         this.configSection = section;
@@ -61,18 +67,23 @@ public class Weapon {
             );
             return;
         }
-        this.burstCount = section.getInt("burstCount", 1);
-        this.burstDelay = section.getInt("burstDelay", 5);
         this.category = section.getString("category");
         this.description = section.getString("description", "");
+
         this.damage = section.getDouble("damage", 5);
         this.cooldown = section.getInt("cooldown", 1);
         this.speed = section.getDouble("speed", 0.0d);
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
 
-        // Fire
+        // Effects
         this.isFire = section.getBoolean("is-fire", false);
         this.fireLen = section.getInt("fire-len", 1);
+        this.isIce = section.getBoolean("is-ice", false);
+        this.iceLen = section.getInt("ice-len", 1);
+        this.isPetrol = section.getBoolean("is-petrol", false);
+        this.petrolLen = section.getInt("petrol-len", 1);
+
+        this.itemLore = new ItemLore();
     }
 
     @Nullable
@@ -123,6 +134,7 @@ public class Weapon {
                 case "projectile" -> new ProjectileGun(configSection);
                 case "summoner" -> new SummonerGun(configSection);
                 case "melee" -> new MeleeWeapon(configSection);
+                case "dynamite" -> new DynamiteWeapon(configSection);
                 default -> new Weapon(configSection);
             };
             weapons.add(weapon);
@@ -157,16 +169,8 @@ public class Weapon {
 
         itemBuilder.setName(itemBuilder.getName());
         itemBuilder.setUnbreakable(true);
-        lore = new ArrayList<>();
-        lore.add("§a");
-
         itemBuilder.setDamage(1);
-
-        if (damage != 0) {
-            lore.add("§c☠ Damage : §a" + damage);
-        }
         if (speed != 0) {
-            lore.add("§b☄ Speed : §a" + speed);
             itemBuilder.setSpeed(speed * 0.2);
         }
 
@@ -178,7 +182,7 @@ public class Weapon {
                     itemBuilder.setDamage(this.getDamage()); // Uniquement pour armes melee
                 }
                 if (this.getAttackSpeed() != 0) {
-                    itemBuilder.getLore().add("§6\uD83D\uDDE1 Attack speed : §a" + this.getAttackSpeed());
+                    //itemBuilder.getLore().add("§6\uD83D\uDDE1 Attack speed : §a" + this.getAttackSpeed());
                     itemBuilder.setAttackSpeed(this.getAttackSpeed());
                 }
             }
@@ -186,14 +190,36 @@ public class Weapon {
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
         itemBuilder.getFlags().add(ItemFlag.HIDE_UNBREAKABLE);
-        itemBuilder.getLore().addAll(lore);
         ItemStack itemStack = itemBuilder.getItem();
+
+        this.initLore();
+        itemLore.applyLore(itemStack);
 
         DataManager dataManager = new DataManager(itemStack);
         dataManager.setString("type", "weapon");
         dataManager.setString("id", id);
 
         return itemStack;
+    }
+
+    public void initLore() {
+        this.itemLore = new ItemLore();
+
+        if (getDamage() != 0) {
+            this.itemLore.add("§4☠ Damage: §a" + getDamage(), 2);
+        }
+        if (getCooldown() != 0) {
+            itemLore.add("§d\uD83E\uDDEA Cooldown: §a" + ((double) getCooldown() /20) + "s", 5);
+        }
+        if (isFire()) {
+            itemLore.add("§e\uD83D\uDD25 Fire duration: §a" + ((double) getFireLen() /20) + "s", 7);
+        }
+        if (isIce()) {
+            itemLore.add("§b❄ Freeze duration: §a" + ((double) getIceLen() /20) + "s", 7);
+        }
+        if (getSpeed() != 0) {
+            itemLore.add("§b☄ Speed: §a+" + getSpeed(), 20);
+        }
     }
 
     public void onMeleeAttack(Player player, Entity attacked) {
@@ -203,6 +229,18 @@ public class Weapon {
             return;
         }
         player.setCooldown(itemStack.getType(), Weapon.DEFAULT_MELEE_COOLDOWN);
+    }
+
+    public void applyEffects(Enemy enemy, Entity victim) {
+        if (this.isFire()) {
+            victim.setFireTicks(getFireLen());
+        }
+        if (this.isIce()) {
+            enemy.applyIceEffect(victim, this);
+        }
+        if (this.isPetrol()) {
+            enemy.applyPetrolEffect(victim, this);
+        }
     }
 
     public String getDescription() {
@@ -233,20 +271,12 @@ public class Weapon {
         return fireLen;
     }
 
-    public boolean getIsFire() {
+    public boolean isFire() {
         return isFire;
     }
 
     public double getDamage() {
         return damage;
-    }
-
-    public int getBurstCount() {
-        return burstCount;
-    }
-
-    public int getBurstDelay() {
-        return burstDelay;
     }
 
     public ConfigurationSection getConfigSection() {
@@ -255,5 +285,21 @@ public class Weapon {
 
     public int getCooldown() {
         return cooldown;
+    }
+
+    public boolean isIce() {
+        return isIce;
+    }
+
+    public int getIceLen() {
+        return iceLen;
+    }
+
+    public boolean isPetrol() {
+        return isPetrol;
+    }
+
+    public int getPetrolLen() {
+        return petrolLen;
     }
 }

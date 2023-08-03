@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.objects.Armor;
+import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.configuration.ConfigurationSection;
@@ -31,19 +32,19 @@ public class MeleeWeapon extends Weapon {
         return itemStack;
     }
 
-    public void onMeleeAttack(@NotNull Player player, @Nullable Entity attacked) {
+    public void onMeleeAttack(@NotNull Player player, @Nullable Entity victim) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
 
         if (player.getCooldown(itemStack.getType()) > 0) {
             return;
         }
 
-        player.setCooldown(itemStack.getType(), (int) Math.max(getCooldown() * (1 - Armor.getPlayerAttaqueSpeedIncrease(player) / 100), 0));
+        player.setCooldown(itemStack.getType(), (int) Math.max(getCooldown() * (1 - Armor.getPlayerAttackSpeedIncrease(player) / 100), 0));
 
-        if (attacked != null) {
-            if (getIsFire()) {
-                attacked.setFireTicks(getFireLen());
-            }
+        // Apply effects
+        Enemy enemy = Enemy.getEnemy(victim);
+        if (enemy != null) {
+            applyEffects(enemy, victim);
         }
     }
 }

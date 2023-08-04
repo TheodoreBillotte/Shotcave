@@ -155,9 +155,3 @@ DynamiteStick:
   speed: 0
   entity-type: ARMOR_STAND
   loot-id: loot-spider
-
-Explosion:
-  hp: 1
-  enemy-class: Explosion
-  name: "§4Explosion"
-  is-enemy: false

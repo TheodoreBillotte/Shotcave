@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.objects;
+package fr.theobosse.roguelike.tools;
 
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.inventory.ItemStack;

@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.objects.weapons;
 
-import fr.theobosse.roguelike.objects.ItemLore;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;

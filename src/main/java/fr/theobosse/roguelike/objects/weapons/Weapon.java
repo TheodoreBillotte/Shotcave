@@ -2,7 +2,7 @@ package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Enemy;
-import fr.theobosse.roguelike.objects.ItemLore;
+import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.objects.weapons.summoner_guns.DynamiteWeapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DataManager;

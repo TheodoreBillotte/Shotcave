@@ -149,7 +149,7 @@ FlameThrower:
 IceCannon:
   category: raycast
   max-ammo: 100
-  damage: 4
+  damage: 8
   is-ice: true
   ice-len: 60
   spread: 1
@@ -164,8 +164,8 @@ IceCannon:
   sound:
     shoot:
       name: "ENTITY_ZOMBIE_VILLAGER_CURE"
-      pitch: 1.9
-      random-offset: 0.1
+      pitch: 1.5
+      random-offset: 0.5
     no-ammo:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
@@ -448,6 +448,6 @@ Dynamite:
       name: "ENTITY_SNOWBALL_THROW"
       pitch: 0.5
     no-ammo:
-      name: "ENTITY_SNOWBALL_THROW"
+      name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 1.9
       random-offset: 0.1

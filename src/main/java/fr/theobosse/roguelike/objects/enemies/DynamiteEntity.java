@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.Explosion;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
@@ -76,19 +77,8 @@ public class DynamiteEntity extends Enemy {
 
                 long currentTime = System.currentTimeMillis();
                 if (currentTime - startTime > fuseTime) {
-                    world.spawnParticle(Particle.EXPLOSION_HUGE, sourceLoc, 1);
-                    world.playSound(sourceLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
-
-                    for (Entity ent: armorStand.getNearbyEntities(range+1, range+1, range+1)) {
-                        double dmg = getRangeDamage(sourceLoc, ent.getLocation());
-                        Enemy enemy = Enemy.getEnemy(ent);
-                        if (enemy != null) {
-                            enemy.damage((Damageable) ent, armorStand, dmg, DamageReason.EXPLOSION);
-
-                        } else if (ent instanceof Player victim) {
-                            victim.damage(dmg, armorStand);
-                        }
-                    }
+                    // Note: since we teleported the armorStand down into the ground, the knockback will not be exact, it's good enough for now
+                    Explosion.spawn(entity, range, damage, false);
 
                     armorStand.remove();
                     this.cancel();
@@ -103,18 +93,6 @@ public class DynamiteEntity extends Enemy {
         return armorStand;
     }
 
-    /**
-     * Returns the damage an entity should take when hit by the explosion. Full damage is applied if victim is within
-     * half the range; otherwise it linearly decreases.
-     * @param source The explosion source's location
-     * @param victim The victim's location
-     * @return The damage that should be applied to the victim
-     */
-    private double getRangeDamage(Location source, Location victim) {
-        double distFac = 1 - (source.distance(victim) / range);
-        distFac = GameMath.clamp(distFac * 2, 0.0, 1.0);
-        return getDamage() * distFac;
-    }
 
     public double getRange() {
         return range;

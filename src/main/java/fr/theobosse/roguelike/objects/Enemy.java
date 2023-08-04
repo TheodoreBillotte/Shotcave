@@ -39,7 +39,7 @@ public class Enemy {
     public static ArrayList<Enemy> enemies = new ArrayList<>();
 
     private final double life;
-    private final int damage;
+    public final int damage;
     private final double speed;
     private final String name;
     private final int xp;
@@ -79,8 +79,8 @@ public class Enemy {
             this.lootTableManager = new LootTableManager(lootConfig);
 
         } else {
-            DebugUtil.warning("Enemy.<init>: enemy '" + this.id + "' doesn't have loot-id property, defaulting " +
-                    "to empty loot table. Please provide a loot table in mobs.yml");
+//            DebugUtil.warning("Enemy.<init>: enemy '" + this.id + "' doesn't have loot-id property, defaulting " +
+//                    "to empty loot table. Please provide a loot table in mobs.yml");
             this.lootTableManager = new LootTableManager();
         }
 
@@ -365,24 +365,9 @@ public class Enemy {
         if (hitEntity.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
             // TODO: move this to a proper class
             // FIXME: THIS IS COPYPASTED FROM DYNAMITE
-            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble()*2, 4, GameMath.randomDouble()*2)));
             entDataManager.setBoolean("is-petrolled", false);
-            World world = hitEntity.getWorld();
-            world.spawnParticle(Particle.EXPLOSION_HUGE, loc, 1);
-            world.playSound(loc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
-
-            this.damage((Damageable) hitEntity, null, 20, DamageReason.EXPLOSION);
-            for (Entity ent: hitEntity.getNearbyEntities(range+1, range+1, range+1)) {
-                double dmg = 20;//getRangeDamage(sourceLoc, ent.getLocation());
-                Enemy enemy = Enemy.getEnemy(ent);
-                if (enemy != null) {
-                    enemy.damage((Damageable) ent, hitEntity, dmg, DamageReason.EXPLOSION);
-
-                }
-//                else if (ent instanceof Player victim) {
-//                    victim.damage(dmg, hitEntity);
-//                }
-            }
+            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble()*2, 4, GameMath.randomDouble()*2)));
+            Explosion.spawn(hitEntity, 5, 20, true);
         }
     }
 
@@ -417,7 +402,7 @@ public class Enemy {
         }
         victimData.setBoolean("is-frozen", true);
 
-        ArmorStand armorStand = DisplayText.spawnFollowingText(victim, new Vector3d(0, 2 - victim.getHeight() + 0.1, 0), "", (stand) -> {
+        ArmorStand armorStand = DisplayText.spawnFollowingText(victim, new Vector3d(0, victim.getHeight() - 1.9, 0), "", (stand) -> {
             stand.setGravity(false);
             stand.getEquipment().setHelmet(new ItemStack(Material.ICE));
             stand.setRotation(entity.getLocation().getYaw(), entity.getLocation().getPitch());

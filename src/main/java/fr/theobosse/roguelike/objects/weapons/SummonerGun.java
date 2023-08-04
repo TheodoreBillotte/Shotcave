@@ -4,7 +4,6 @@ import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.ui.DisplayText;
-import net.minecraft.world.entity.projectile.EntityProjectileThrowable;
 import org.bukkit.*;
 import org.bukkit.block.data.type.Snow;
 import org.bukkit.configuration.ConfigurationSection;
@@ -98,8 +97,7 @@ public class SummonerGun extends Gun {
 
             // NMS begin
             CraftSnowball craftSnowball = (CraftSnowball) snowball;
-                // 'a' is NSM for setItem here
-            craftSnowball.getHandle().a(CraftItemStack.asNMSCopy(new ItemStack(projectileSprite)));
+            craftSnowball.getHandle().setItem(CraftItemStack.asNMSCopy(new ItemStack(projectileSprite)));
             // NMS end
 
             DataManager dataManager = new DataManager(projectileEntity);

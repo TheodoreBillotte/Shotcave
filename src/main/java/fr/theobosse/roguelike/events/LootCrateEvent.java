@@ -18,31 +18,34 @@ import org.bukkit.event.player.PlayerInteractEvent;
 
 public class LootCrateEvent implements Listener {
 
-    @EventHandler(priority = EventPriority.HIGH)
-    public void opened(PlayerInteractEvent event) {
-        if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK)) return;
+  @EventHandler(priority = EventPriority.HIGH)
+  public void opened(PlayerInteractEvent event) {
+    if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK))
+      return;
 
-//        Block clickedBlock = event.getClickedBlock(); // For some reason this causes problems (figure out why?)
-        Block clickedBlock = event.getPlayer().getTargetBlockExact(5, FluidCollisionMode.NEVER);
-        if (clickedBlock == null) {
-            return;
-        }
-
-        GamePlayer player = GameManager.getGamePlayer(event.getPlayer());
-        if (player != null && player.isGhost())
-            return;
-
-        if (!LootCrate.isLootCrate(clickedBlock))
-            return;
-
-        TileState tileState = (TileState) clickedBlock.getState();
-        LootCrate lootCrate = LootCrate.getLootCrate(tileState);
-        if (lootCrate == null) {
-            DebugUtil.warning("LootCrateEvent.opened: lootCrate is null");
-            return;
-        }
-
-        Location location = tileState.getLocation();
-        lootCrate.open(location.getBlock());
+    //        Block clickedBlock = event.getClickedBlock(); // For some reason
+    //        this causes problems (figure out why?)
+    Block clickedBlock =
+        event.getPlayer().getTargetBlockExact(5, FluidCollisionMode.NEVER);
+    if (clickedBlock == null) {
+      return;
     }
+
+    GamePlayer player = GameManager.getGamePlayer(event.getPlayer());
+    if (player != null && player.isGhost())
+      return;
+
+    if (!LootCrate.isLootCrate(clickedBlock))
+      return;
+
+    TileState tileState = (TileState)clickedBlock.getState();
+    LootCrate lootCrate = LootCrate.getLootCrate(tileState);
+    if (lootCrate == null) {
+      DebugUtil.warning("LootCrateEvent.opened: lootCrate is null");
+      return;
+    }
+
+    Location location = tileState.getLocation();
+    lootCrate.open(location.getBlock());
+  }
 }

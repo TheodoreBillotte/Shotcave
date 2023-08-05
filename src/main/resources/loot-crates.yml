@@ -6,7 +6,7 @@ pot:
       name: BLOCK_GLASS_BREAK
       volume: 0.8
       pitch: 0.8
-      random-offset: 0.1
+      random-offset: 0.2
 
 barrel:
   block: BARREL
@@ -16,5 +16,5 @@ barrel:
       name: ENTITY_ZOMBIE_BREAK_WOODEN_DOOR
       volume: 1
       pitch: 1
-      random-offset: 0.1
+      random-offset: 0.2
 

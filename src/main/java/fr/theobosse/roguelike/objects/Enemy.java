@@ -309,7 +309,7 @@ public class Enemy {
         if (enemy.isDoDeathSpawn()) {
             int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(), enemy.getMaxEnemyDeathSpawn());
             for (int i = 0; i < spawnAmount; i++) {
-                enemy.getEnemyDeathSpawn().spawn(loc);
+                enemy.getEnemyDeathSpawn().spawn(loc.clone().add(GameMath.randomDouble()*0.1, 0, GameMath.randomDouble()*0.1));
             }
         }
 

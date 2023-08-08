@@ -1,9 +1,10 @@
-package fr.theobosse.roguelike.objects;
+package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.enemies.DynamiteEntity;
-import fr.theobosse.roguelike.objects.enemies.SpiderEnemy;
+import fr.theobosse.roguelike.objects.Armor;
+import fr.theobosse.roguelike.objects.DamageReason;
+import fr.theobosse.roguelike.objects.Explosion;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
@@ -182,7 +183,11 @@ public class Enemy {
 
         Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
 
-        DataManager dataManager = new DataManager(spawnedEntity);
+        return assignProperties(spawnedEntity, game, isBoss, summoner);
+    }
+
+    public Entity assignProperties(Entity entity, Game game, boolean isBoss, Player summoner) {
+        DataManager dataManager = new DataManager(entity);
         dataManager.setString("type", "enemy");
         dataManager.setString("id", id);
         dataManager.setDouble("life", life);
@@ -191,12 +196,13 @@ public class Enemy {
         dataManager.setBoolean("is-frozen", false);
         dataManager.setBoolean("is-petrolled", false);
         if (game != null)
-            dataManager.set("game", PersistentDataType.STRING, game.getHost().getName());
+            dataManager.setString("game", game.getHost().getName());
 
-        ///////////////////////////////////////////////
-        // From this point on, only properties of Mob
-        if (!(spawnedEntity instanceof Mob mob)) {
-            return spawnedEntity;
+        ////////////////////////////////////////////////
+        // From this point on, only properties of Mob //
+        ////////////////////////////////////////////////
+        if (!(entity instanceof Mob mob)) {
+            return entity;
         }
 
         AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
@@ -238,11 +244,11 @@ public class Enemy {
                     Entity clossestEnemy = null;
                     double distMin = 100;
 
-                    for (Entity entity : mob.getNearbyEntities(10, 2, 10)) {
-                        double newdist = entity.getLocation().distance(mob.getLocation());
-                        if (newdist <= distMin && entity instanceof LivingEntity && entity != mob && isEnemy(entity) && !(entity instanceof Player)) {
+                    for (Entity nearbyEntity : mob.getNearbyEntities(10, 2, 10)) {
+                        double newdist = nearbyEntity.getLocation().distance(mob.getLocation());
+                        if (newdist <= distMin && nearbyEntity instanceof LivingEntity && nearbyEntity != mob && isEnemy(nearbyEntity) && !(nearbyEntity instanceof Player)) {
                             distMin = newdist;
-                            clossestEnemy = entity;
+                            clossestEnemy = nearbyEntity;
                         }
                         mob.setTarget((LivingEntity) clossestEnemy);
                     }
@@ -278,8 +284,8 @@ public class Enemy {
             );
 
         // Custom name
-        updateName(spawnedEntity);
-        spawnedEntity.setCustomNameVisible(true);
+        updateName(entity);
+        entity.setCustomNameVisible(true);
 
         return mob;
     }

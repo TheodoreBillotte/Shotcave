@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.objects;
 
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.Particle;

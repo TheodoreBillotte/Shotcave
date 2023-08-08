@@ -1,11 +1,9 @@
 package fr.theobosse.roguelike.objects.weapons;
 
-import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.*;
-import org.bukkit.block.data.type.Snow;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.craftbukkit.v1_20_R1.entity.CraftSnowball;
 import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
@@ -14,7 +12,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
-import org.joml.Vector3d;
 
 public class SummonerGun extends Gun {
     public final Enemy mob;

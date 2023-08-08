@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Material;
 import org.bukkit.block.Block;

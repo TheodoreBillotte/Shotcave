@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.objects.weapons.summoner_guns.DynamiteWeapon;
 import fr.theobosse.roguelike.tools.Configs;
@@ -42,7 +42,6 @@ public class Weapon {
     private int iceLen;
     private boolean isPetrol;
     private int petrolLen;
-
     public ItemLore itemLore;
 
     public Weapon(ConfigurationSection section) {
@@ -205,8 +204,13 @@ public class Weapon {
     public void initLore() {
         this.itemLore = new ItemLore();
 
+        this.itemLore.add(this.description, 0);
+        this.itemLore.add(" ", 0);
+
+        // Bucket 1 is for ammo counters
+
         if (getDamage() != 0) {
-            this.itemLore.add("§4☠ Damage: §a" + getDamage(), 2);
+            this.itemLore.add("§4☠ Damage: §a" + getDamage() + " ❤", 2);
         }
         if (getCooldown() != 0) {
             itemLore.add("§d\uD83E\uDDEA Cooldown: §a" + ((double) getCooldown() /20) + "s", 5);
@@ -241,10 +245,6 @@ public class Weapon {
         if (this.isPetrol()) {
             enemy.applyPetrolEffect(victim, this);
         }
-    }
-
-    public String getDescription() {
-        return description;
     }
 
     public String getName() {
@@ -301,5 +301,21 @@ public class Weapon {
 
     public int getPetrolLen() {
         return petrolLen;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public ItemLore getItemLore() {
+        return itemLore;
+    }
+
+    public static double getLowAmmoPercentage() {
+        return LOW_AMMO_PERCENTAGE;
+    }
+
+    public String getCategory() {
+        return category;
     }
 }

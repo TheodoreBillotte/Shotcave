@@ -1,29 +1,22 @@
 package fr.theobosse.roguelike.objects.enemies;
 
-import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.objects.enemies.custom_entities.ClimblessCaveSpider;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.CaveSpider;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.potion.PotionEffectType;
+import org.bukkit.entity.Player;
 
 public class SpiderEnemy extends Enemy {
     public SpiderEnemy(ConfigurationSection config) {
         super(config);
-
-        if (!(
-                this.getEntityType().equals(EntityType.SPIDER) || this.getEntityType().equals(EntityType.CAVE_SPIDER)
-        )) {
-
-        }
     }
 
     @Override
-    public Entity spawn(Location loc) {
-        Entity entity = super.spawn(loc);
-        if (!(entity instanceof CaveSpider spider))
-            return entity;
+    public Entity spawn(Location loc, Game game, boolean isBoss, Player summoner) {
+        Entity spider = ClimblessCaveSpider.spawn(loc);
+        assignProperties(spider, game, isBoss, summoner);
+
         return spider;
     }
 }

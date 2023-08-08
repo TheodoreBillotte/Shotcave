@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

@@ -46,9 +46,39 @@ random-weapon:
       weapon-type: Knife
       weight: 50
       amount: 1~1
+    4_1:
+      type: WEAPON
+      weapon-type: IceCannon
+      weight: 50
+      amount: 1~1
+    4_2:
+      type: WEAPON
+      weapon-type: PetrolHose
+      weight: 50
+      amount: 1~1
+    4_3:
+      type: WEAPON
+      weapon-type: DoubleBarreledShotgun
+      weight: 50
+      amount: 1~1
     5:
       type: WEAPON
       weapon-type: FireSaber
+      weight: 50
+      amount: 1~1
+    5_1:
+      type: WEAPON
+      weapon-type: IceSaber
+      weight: 50
+      amount: 1~1
+    5_2:
+      type: WEAPON
+      weapon-type: MinerPickaxe
+      weight: 50
+      amount: 1~1
+    5_3:
+      type: WEAPON
+      weapon-type: Dynamite
       weight: 50
       amount: 1~1
     6:

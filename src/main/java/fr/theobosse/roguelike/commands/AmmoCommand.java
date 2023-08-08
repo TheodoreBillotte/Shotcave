@@ -30,6 +30,7 @@ public class AmmoCommand implements CommandExecutor {
             }
             commandSender.sendMessage("§aWeapon charged to max.");
             weaponData.setInt("ammo", gun.getMaxAmmo());
+            ((Gun) weapon).update(player.getInventory().getItemInMainHand());
             return true;
         }
 

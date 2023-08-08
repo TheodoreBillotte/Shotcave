@@ -61,6 +61,8 @@ public class Ammo extends Collectible {
         weaponDataManager.setDouble("last-collected-ammo-time", System.currentTimeMillis());
         weaponDataManager.setInt("last-collected-ammo-amount", collectedAmount);
 
+        gun.update(player.getInventory().getItemInMainHand());
+
         // Particles & Sound
         Location itemLocation = event.getItem().getLocation();
         player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);

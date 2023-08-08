@@ -19,7 +19,7 @@ public class DynamiteWeapon extends SummonerGun {
             return;
         }
 
-        itemLore.clear(12);
+        itemLore.clearBucket(12);
         itemLore.add("§c☀ Explosion:", 12); //4d9
         itemLore.add("  §c☠ Damage: §a" + dyn.getDamage() + " ❤", 12);
         itemLore.add("  §c⌚ Fuse Time: §a" + (dyn.getFuseTimeMillis() - dyn.getFuseRandomnessMillis())/1000 + "s §7-§a " + (dyn.getFuseTimeMillis() + dyn.getFuseRandomnessMillis())/1000 + "s", 12);

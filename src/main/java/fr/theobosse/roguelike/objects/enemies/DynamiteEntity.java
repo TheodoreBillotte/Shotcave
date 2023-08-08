@@ -2,8 +2,6 @@ package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.DamageReason;
-import fr.theobosse.roguelike.objects.Enemy;
 import fr.theobosse.roguelike.objects.Explosion;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.*;

@@ -135,7 +135,7 @@ public class LootCrate {
         }
 
         block.setType(Material.AIR);
-        block.getWorld().spawnParticle(Particle.BLOCK_CRACK, block.getLocation().add(.5, .5, .5), 16,
+        block.getWorld().spawnParticle(Particle.BLOCK_DUST, block.getLocation().add(.5, .5, .5), 64, .5, .5, .5,
                 this.getBlockMaterial().createBlockData());
         lootTable.dropRandomItems(block.getLocation());
         this.breakSoundPlayer.play(block.getLocation());

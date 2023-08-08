@@ -9,7 +9,7 @@ Pistol:
   item:
     material: "STONE_HOE"
     name: "§ePistol"
-    lore: ["§7Pew pew pew"]
+  description: "§7Pew pew pew"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -34,7 +34,7 @@ Rifle:
   item:
     material: "NETHERITE_HOE"
     name: "§eRifle"
-    lore: [ "§7Pew pew pew" ]
+  description:  "§7Pew pew pew"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -58,7 +58,7 @@ Shotgun:
   item:
     material: "IRON_HOE"
     name: "§eShotgun"
-    lore: ["§7Bang!!!"]
+  description: "§7Bang!!!"
   sound:
     shoot:
       name: "ENTITY_GENERIC_EXPLODE"
@@ -84,7 +84,7 @@ DoubleBarreledShotgun:
   item:
     material: "SHEARS"
     name: "§eDouble-Barreled Shotgun:"
-    lore: ["§7Bang Bang!!!"]
+  description: "§7Bang Bang!!!"
   sound:
     shoot:
       name: "ENTITY_GENERIC_EXPLODE"
@@ -106,7 +106,7 @@ Sniper:
   item:
     material: "IRON_AXE"
     name: "§eSniper"
-    lore: ["§7Peeewww"]
+  description: "§7Peeewww"
   sound:
     shoot:
       name: ENTITY_GENERIC_EXPLODE
@@ -131,10 +131,11 @@ FlameThrower:
   range-randomness: 1.0
   ammo-per-shot: 1
   ray-particle: FLAME
+  particle-spacing: 0.4
   item:
     material: "GOLDEN_AXE"
     name: "§eFlamethrower"
-    lore: ["§Pshiooooshhhoooo"]
+  description: "§Pshiooooshhhoooo"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -158,9 +159,9 @@ IceCannon:
   range-randomness: 1.0
   ray-particle: SNOWFLAKE
   item:
-    material: "DIAMOND_HORSE_ARMOR"
-    name: "§eIce Cannon"
-    lore: ["§Pshiooooshhhoooo"]
+    material: "DIAMOND_AXE"
+    name: "§eFreezinator"
+  description: "§Pshiooooshhhoooo"
   sound:
     shoot:
       name: "ENTITY_ZOMBIE_VILLAGER_CURE"
@@ -184,7 +185,7 @@ PetrolHose:
   item:
     material: "BLACK_DYE"
     name: "§ePetrol Hose"
-    lore: ["Blublblblublublubl"]
+  description: "Blublblblublublubl"
   sound:
     shoot:
       name: "ENTITY_GENERIC_EXPLODE"
@@ -197,7 +198,6 @@ PetrolHose:
 
 DebugGun:
   category: raycast
-  description: "h4ck3r"
   damage: 500
   cooldown: 1
   speed: 0.1
@@ -216,7 +216,7 @@ DebugGun:
   item:
     material: "WOODEN_HOE"
     name: "§eDebug Gun"
-    lore: ["You're a h4ck3r"]
+  description: "You're a h4ck3r"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -237,7 +237,7 @@ Knife:
   item:
     material: "STONE_SWORD"
     name: "§eKnife"
-    lore: ["§7Slash!"]
+  description: "§7Slash!"
 
 
 IceSaber:
@@ -250,7 +250,7 @@ IceSaber:
   item:
     material: "DIAMOND_SWORD"
     name: "§eIce Saber"
-    lore: ["§7Slash!"]
+  description: "§7Slash!"
 
 FireSaber:
   category: melee
@@ -261,7 +261,7 @@ FireSaber:
   item:
     material: "GOLDEN_SWORD"
     name: "§eFire Saber"
-    lore: ["Pshiooo"]
+  description: "Pshiooo"
 
 MinerPickaxe:
   category: melee
@@ -270,7 +270,7 @@ MinerPickaxe:
   item:
     material: "STONE_PICKAXE"
     name: "§eMiner's Pickaxe"
-    lore: ["Ouch."]
+  description: "Ouch."
 
 ShardDagger:
   category: melee
@@ -279,7 +279,7 @@ ShardDagger:
   item:
     material: "AMETHYST_CLUSTER"
     name: "§eShard Dagger"
-    lore: ["§7Les piques, ça pique."]
+  description: "§7Les piques, ça pique."
 
 Hammer:
   category: melee
@@ -289,7 +289,7 @@ Hammer:
   item:
     material: "NETHERITE_SHOVEL"
     name: "§eHammer"
-    lore: ["§7BONG !"]
+  description: "§7BONG !"
 
 SpeedItem:
   category: melee
@@ -300,7 +300,7 @@ SpeedItem:
   item:
     material: "HONEYCOMB"
     name: "§eFast boi"
-    lore: ["§7Gotta go fast"]
+  description: "§7Gotta go fast"
 
 #SnowCannon:
 #  category: projectile
@@ -315,7 +315,7 @@ SpeedItem:
 #  item:
 #    material: "IRON_HORSE_ARMOR"
 #    name: "§eArrow Gun"
-#    lore: ["§7RP Snow battle"]
+#  description: "§7RP Snow battle"
 
 ShamanWand:
   category: summoner
@@ -332,7 +332,7 @@ ShamanWand:
   item:
     material: "BONE"
     name: "§eShaman Wand"
-    lore: ["§7TRO BO"]
+  description: "§7TRO BO"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -359,7 +359,7 @@ WandOfTheHusk:
   item:
     material: "GREEN_CANDLE"
     name: "§eWand Of The Husk"
-    lore: ["§7TRO BO"]
+  description: "§7TRO BO"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -386,7 +386,7 @@ WandOfTheSilverfish:
   item:
     material: "END_ROD"
     name: "§eWand Of The Silverfish"
-    lore: ["§7TRO BO"]
+  description: "§7TRO BO"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -414,7 +414,7 @@ TestWand:
   item:
     material: "WHEAT"
     name: "§eWand Of The Test"
-    lore: ["§7TRO BO"]
+  description: "§7TRO BO"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -432,7 +432,7 @@ Dynamite:
   sub-category: projectile
   projectile: RED_CANDLE
   projectile-speed: .75
-  max-ammo: 20
+  max-ammo: 30
   ammo-per-shot: 1
   damage: 4
   cooldown: 20
@@ -442,7 +442,7 @@ Dynamite:
   item:
     material: "RED_CANDLE"
     name: "§eDynamite Stick"
-    lore: ["§7Boom!"]
+  description: "§7Boom!"
   sound:
     shoot:
       name: "ENTITY_SNOWBALL_THROW"

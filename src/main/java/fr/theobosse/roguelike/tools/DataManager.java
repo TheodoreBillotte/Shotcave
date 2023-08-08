@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.tools;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import org.bukkit.NamespacedKey;

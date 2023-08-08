@@ -1,15 +1,12 @@
 package fr.theobosse.roguelike.objects.weapons;
 
-import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
@@ -19,7 +16,7 @@ public class RaycastGun extends Gun {
     private final double rangeRandomness;
     private final Particle rayParticle;
 
-    private final double SHOOT_PARTICLE_SPACING = 0.1f;
+    private final double particleSpacing;
 
     public RaycastGun(ConfigurationSection section) {
         super(section);
@@ -27,6 +24,8 @@ public class RaycastGun extends Gun {
         this.range = section.getDouble("range");
         this.rangeRandomness = section.getDouble("range-randomness");
         this.rayParticle = Particle.valueOf(section.getString("ray-particle", "REDSTONE"));
+
+        this.particleSpacing = section.getDouble("particle-spacing", 0.1f);
     }
 
     @Override
@@ -63,14 +62,15 @@ public class RaycastGun extends Gun {
                 }
 
                 // Particles
-                world.spawnParticle(Particle.REDSTONE, hitLocation, 1, 0, 0, 0, 0.1,
-                        new Particle.DustOptions(Color.GRAY, 3F));
+                world.spawnParticle(Particle.BLOCK_DUST, hitLocation, 8, 0, 0, 0,
+                        hitBlock.getType().createBlockData());
                 Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
+                world.playSound(hitLocation, hitSound, 0.5f, 1f);
 
                 // Sounds
                 // Offset sound in time to give the feeling that it travelled
-                Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
-                        world.playSound(hitLocation, hitSound, 0.5f, 1f), Math.min(3, (int) hitDistance));
+//                Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
+//                        world.playSound(hitLocation, hitSound, 0.5f, 1f), Math.min(3, (int) hitDistance));
 
             } else if (rayTraceResult.getHitEntity() != null) {
                 // Hit entity
@@ -82,10 +82,10 @@ public class RaycastGun extends Gun {
 
         // Particles
         Location loc = player.getEyeLocation().clone();
-        Vector directionToAdd = shootDirection.clone().multiply(SHOOT_PARTICLE_SPACING);
+        Vector directionToAdd = shootDirection.clone().multiply(particleSpacing);
         double maxDist = (rayTraceResult == null) ?
                 localRange : eyeLocation.distance(rayTraceResult.getHitPosition().toLocation(world));
-        for (double m = 0.0f; m <= maxDist; m += SHOOT_PARTICLE_SPACING) {
+        for (double m = 0.0f; m <= maxDist; m += particleSpacing) {
             loc.add(directionToAdd);
             if (rayParticle.equals(Particle.REDSTONE)) {
                 world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1,

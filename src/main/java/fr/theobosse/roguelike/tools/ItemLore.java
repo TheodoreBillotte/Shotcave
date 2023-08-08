@@ -1,11 +1,10 @@
 package fr.theobosse.roguelike.tools;
 
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class ItemLore {
     private ArrayList<ArrayList<String>> loreBuckets;
@@ -27,11 +26,36 @@ public class ItemLore {
         this.loreBuckets.get(bucket).add(text);
     }
 
-    public void clear(int bucket) {
+    public void clearBucket(int bucket) {
         this.loreBuckets.get(bucket).clear();
     }
 
-    public void applyLore(ItemStack itemStack) {
+    public void applyLore(@NotNull ItemStack itemStack) {
+        applyLore(itemStack, false);
+    }
+
+    public void applyLore(ItemStack itemStack, boolean clearLore) {
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta == null) {
+            DebugUtil.warning("ItemLore.applyLore: attempt to get null ItemMeta of ItemStack '" + itemStack + "'");
+            return;
+        }
+
+        ArrayList<String> lore;
+        if (clearLore)
+            lore = new ArrayList<>();
+        else
+            lore = getItemStackLore(itemStack);
+
+        for (int i=0; i < capacity; i++) {
+            lore.addAll(loreBuckets.get(i));
+        }
+
+        itemMeta.setLore(lore);
+        itemStack.setItemMeta(itemMeta);
+    }
+
+    public ArrayList<String> getItemStackLore(ItemStack itemStack) {
         ItemMeta itemMeta = itemStack.getItemMeta();
         assert itemMeta != null;
 
@@ -40,12 +64,8 @@ public class ItemLore {
             lore = (ArrayList<String>) itemMeta.getLore(); //new ArrayList<>();
         else
             lore = new ArrayList<>();
+        assert lore != null;
 
-        for (int i=0; i < capacity; i++) {
-            lore.addAll(loreBuckets.get(i));
-        }
-
-        itemMeta.setLore(lore);
-        itemStack.setItemMeta(itemMeta);
+        return lore;
     }
 }

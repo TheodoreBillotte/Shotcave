@@ -3,10 +3,11 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
-import fr.theobosse.roguelike.objects.Enemy;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -56,7 +57,7 @@ public abstract class Gun extends Weapon {
         this.itemLore = new ItemLore();
     }
 
-    public static boolean shoot(Player player) {
+    public boolean shoot(Player player) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
         DataManager container = getWeaponData(player);
         if (container == null) {
@@ -83,8 +84,10 @@ public abstract class Gun extends Weapon {
         // Remove ammo
         weaponDataManager.sub("ammo", weapon.getAmmoPerShot());
 
-        // Shoot bullet(s) (i.e. raycast, projectile, ...)
+        // Update lore
+        this.update(itemStack);
 
+        // Shoot bullet(s) (i.e. raycast, projectile, ...)
         for (int j = 0; j < weapon.getBurstCount(); j++) {
             Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
 
@@ -95,9 +98,9 @@ public abstract class Gun extends Weapon {
                     weapon.shootBullet(player, location.getDirection());
 
                     if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
-                        weapon.soundNoAmmo.play(playerLocation);
+                        weapon.soundNoAmmo.play(location);
                     }
-                    weapon.soundShoot.play(playerLocation);
+                    weapon.soundShoot.play(location);
                 }
 
             }, (long) j * weapon.getBurstDelay());
@@ -106,6 +109,18 @@ public abstract class Gun extends Weapon {
         // Reset cooldown
         player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player)/100)), 0));
         return true;
+    }
+
+    public void update(ItemStack itemStack) {
+        DataManager weaponDataManager = new DataManager(itemStack);
+
+        // Update lore
+        this.getItemLore().clearBucket(1);
+        this.getItemLore().add(
+                "§6⛄ Ammo: §f" + weaponDataManager.getInt("ammo") + "/" + getMaxAmmo() + " " +
+                        UIManager.getBar(weaponDataManager.getInt("ammo"), getMaxAmmo(), 25)
+                , 1);
+        this.getItemLore().applyLore(itemStack, true);
     }
 
     public abstract void shootBullet(Player player, Vector direction);
@@ -119,6 +134,8 @@ public abstract class Gun extends Weapon {
         dataManager.setDouble("last-collected-ammo-time", 0.0);
         dataManager.setInt("last-collected-ammo-amount", 0);
 
+        update(itemStack);
+
 //        this.initLore();
 //        itemLore.applyLore(itemStack);
 
@@ -127,13 +144,11 @@ public abstract class Gun extends Weapon {
 
     @Override
     public void initLore() {
-        this.itemLore = new ItemLore();
+        super.initLore();
 
-        if (getDamage() != 0) {
-            if (this.numberBullets == 1)
-                itemLore.add("§4☠ Damage: §a" + getDamage() + " ❤", 2);
-            else
-                itemLore.add("§4☠ Damage per shot: §a" + getDamage() * this.numberBullets + " ❤§7 ("+ this.numberBullets + " × "+ getDamage() + " ❤)", 2);
+        if (getDamage() != 0 && this.numberBullets != 1) {
+            itemLore.clearBucket(2);
+            itemLore.add("§4☠ Damage per shot: §a" + getDamage() * this.numberBullets + " ❤§7 ("+ this.numberBullets + " × "+ getDamage() + " ❤)", 2);
         }
 //        if (this.numberBullets > 1) {
 //            itemLore.add("§c☃ Bullets per shot: §a" + (int) this.numberBullets);
@@ -143,16 +158,6 @@ public abstract class Gun extends Weapon {
         }
         if (this.spread != 0) {
             itemLore.add("§9◎ Bullet spread: §a" + this.spread, 4);
-        }
-        if (getCooldown() != 0) {
-            itemLore.add("§d\uD83E\uDDEA Cooldown: §a" + ((double) getCooldown() /20) + "s", 5);
-        }
-        itemLore.add("§6⛄§r§6 Max ammo: §a" + this.maxAmmo, 6);
-        if (isFire()) {
-            itemLore.add("§e\uD83D\uDD25 Fire duration: §a" + ((double) getFireLen() /20) + "s", 7);
-        }
-        if (isIce()) {
-            itemLore.add("§b❄ Freeze duration: §a" + ((double) getIceLen() /20) + "s", 7);
         }
         if (getSpeed() != 0) {
             itemLore.add("§b☄ Speed: §a+" + getSpeed(), 8);

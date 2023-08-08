@@ -33,8 +33,8 @@ public class WeaponEvent implements Listener {
         Weapon weapon = Weapon.getWeapon(player);
         if (weapon == null)
             return;
-        if (weapon instanceof Gun)
-            Gun.shoot(player);
+        if (weapon instanceof Gun gun)
+            gun.shoot(player);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

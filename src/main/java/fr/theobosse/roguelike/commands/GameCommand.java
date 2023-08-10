@@ -124,7 +124,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        player.sendMessage("§a★ Creating game..." + player.getName());
+        player.sendMessage("§2★ Creating game...");
 
         new Game(structure, player);
         player.sendMessage("§a★ You created a game.");

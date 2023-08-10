@@ -67,6 +67,11 @@ class CorpseRunnable extends BukkitRunnable {
             this.cancel();
             return;
         }
+        if (game == null) {
+            armorStand.remove();
+            this.cancel();
+            return;
+        }
 
         double remainingTime = Death.FAINT_TIME - (System.currentTimeMillis() - deathTime);
 
@@ -80,21 +85,22 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Update crouch timers
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if (nearbySneakingPlayers.contains(onlinePlayer)) {
-                if (onlinePlayer.isSneaking()) {
+        for (GamePlayer iGamePlayer : GameManager.getGame(player).getPlayers()) {
+            Player iPlayer = iGamePlayer.getPlayer();
+            if (nearbySneakingPlayers.contains(iPlayer)) {
+                if (iPlayer.isSneaking()) {
                     // New sneaking player
-                    if (this.revivingPlayers.get(onlinePlayer) == -1L) {
-                        game.broadcast("§6❤ " + onlinePlayer.getDisplayName() + " is reviving " + player.getDisplayName() + "...");
-                        this.revivingPlayers.put(onlinePlayer, System.currentTimeMillis());
+                    if (this.revivingPlayers.get(iPlayer) == -1L) {
+                        game.broadcast("§6❤ " + iPlayer.getDisplayName() + " is reviving " + player.getDisplayName() + "...");
+                        this.revivingPlayers.put(iPlayer, System.currentTimeMillis());
                     }
                 } else {
                     // Non-sneaking player marked as sneaking
-                    if (this.revivingPlayers.get(onlinePlayer) != -1L)
-                        this.revivingPlayers.put(onlinePlayer, -1L);
+                    if (this.revivingPlayers.get(iPlayer) != -1L)
+                        this.revivingPlayers.put(iPlayer, -1L);
                 }
             } else {
-                this.revivingPlayers.put(onlinePlayer, -1L);
+                this.revivingPlayers.put(iPlayer, -1L);
             }
         }
 

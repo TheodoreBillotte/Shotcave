@@ -20,7 +20,7 @@ import java.util.function.Predicate;
 public class RaycastGun extends Gun {
     private final double range;
     private final double rangeRandomness;
-    private final Particle rayParticle;
+    public final Particle rayParticle;
     private final double particleSpacing;
 
     private final double bulletSpeed; // In meters per second

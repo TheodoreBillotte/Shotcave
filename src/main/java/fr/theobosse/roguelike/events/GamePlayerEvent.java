@@ -75,10 +75,11 @@ public class GamePlayerEvent implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onInteractWorld(PlayerInteractEvent event) {
         GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
-        if (gamePlayer == null)
+        if (gamePlayer == null || event.getClickedBlock() == null)
             return;
 
-        if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK)) {
+        Material blockType = event.getClickedBlock().getType();
+        if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && blockType.equals(Material.GLOW_BERRIES)) {
             event.setCancelled(true);
             return;
         }

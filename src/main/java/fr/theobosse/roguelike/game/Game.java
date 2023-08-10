@@ -236,7 +236,8 @@ public class Game {
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
             players.forEach(gamePlayer -> {
                 gamePlayer.reset();
-                gamePlayer.corpse.cancel();
+                if (gamePlayer.corpse != null)
+                    gamePlayer.corpse.cancel();
                 Player player = gamePlayer.getPlayer();
                 player.teleport(structure.getLobby());
                 player.setGlowing(false);

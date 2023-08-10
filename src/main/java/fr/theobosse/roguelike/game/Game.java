@@ -6,7 +6,6 @@ import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
-import org.bukkit.boss.BarFlag;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Entity;
@@ -60,6 +59,8 @@ public class Game {
             DungeonGenerator.GenerationInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
 
             if (i == 0) startPos = size / 2 * level.getRoomSize();
+            if (info == null)
+                continue;
 
             generationInfos.add(info);
             previous.x = info.endPos().x;
@@ -319,9 +320,7 @@ public class Game {
     }
 
     public void broadcast(String message) {
-        players.forEach(gamePlayer -> {
-            gamePlayer.getPlayer().sendMessage(message);
-        });
+        players.forEach(gamePlayer -> gamePlayer.getPlayer().sendMessage(message));
     }
 
     public void sendTitle(String title, String subtitle) {

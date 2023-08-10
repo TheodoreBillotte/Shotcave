@@ -7,6 +7,9 @@ dungeon:
   main-rotation-chance: 10 #25
   branch-rotation-chance: 5 #50
   mob-spawn-chance: 3
+  main-width: 2
+  branch-width: 1
+  generator-type: SNAKE
   boss: CaveWarden
   
   wall-blocks:

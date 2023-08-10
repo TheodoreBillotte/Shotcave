@@ -26,6 +26,9 @@ public class Level {
     private final int branchRotationChance;
     private final int mainRotationChance;
     private final long worldTime;
+    private final int mainWidth;
+    private final int branchWidth;
+    private final String generatorType;
     private final Material[] dungeonBlocks;
     private final List<Room>[] rooms = new List[Room.RoomType.values().length];
     private NaturalSpawn naturalSpawn;
@@ -40,6 +43,9 @@ public class Level {
         mainRotationChance = section.getInt("main-rotation-chance", 25);
         branchRotationChance = section.getInt("branch-rotation-chance", 25);
         worldTime = (long) section.getDouble("world-time", 1000);
+        mainWidth = section.getInt("main-width", 2);
+        branchWidth = section.getInt("branch-width", 1);
+        generatorType = section.getString("generator-type", "TRAVELER");
         this.boss = Enemy.getEnemy(section.getString("boss", ""));
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
@@ -138,5 +144,21 @@ public class Level {
 
     public long getWorldTime() {
         return worldTime;
+    }
+
+    public int getBranchWidth() {
+        return branchWidth;
+    }
+
+    public int getMainWidth() {
+        return mainWidth;
+    }
+
+    public int getPathWidth(boolean isMain) {
+        return isMain ? mainWidth : branchWidth;
+    }
+
+    public String getGeneratorType() {
+        return generatorType;
     }
 }

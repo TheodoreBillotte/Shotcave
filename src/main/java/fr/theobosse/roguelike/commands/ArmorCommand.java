@@ -22,7 +22,7 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
 
         if (!(commandSender instanceof Player)) {
-            commandSender.sendMessage("§cYou cant give this item to the console");
+            commandSender.sendMessage("§cYou cannot give this item to the console");
             return false;
         }
 
@@ -31,12 +31,12 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
             Player p = Bukkit.getPlayer(args[1]);
 
             if (am == null) {
-                commandSender.sendMessage("§cArmor not found !");
+                commandSender.sendMessage("§cArmor not found!");
                 return false;
             }
 
             if (p == null) {
-                commandSender.sendMessage("§cPlayer not found !");
+                commandSender.sendMessage("§cPlayer not found!");
                 return false;
             }
 
@@ -45,7 +45,7 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
             Armor am = Armor.getArmor(args[0]);
 
             if (am == null) {
-                commandSender.sendMessage("§cArmor not found !");
+                commandSender.sendMessage("§cArmor not found!");
                 return false;
             }
 

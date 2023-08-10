@@ -21,7 +21,6 @@ public class SummonerGun extends Gun {
     private ItemStack projectileSprite;
     private double projectileSpeed;
 
-
     public SummonerGun(ConfigurationSection section) {
         super(section);
         this.mobName = section.getString("summon-mob", "Zombie");

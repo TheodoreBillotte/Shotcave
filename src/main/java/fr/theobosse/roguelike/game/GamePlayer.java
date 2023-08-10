@@ -1,23 +1,30 @@
 package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.death.Corpse;
 import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
 
 public class GamePlayer {
 
     public final Player player;
     public final Game game;
     public String state;
+    public Corpse corpse;
 
     public GamePlayer(Player player, Game game) {
         this.player = player;
         this.game = game;
         this.state = "alive";
+        this.corpse = null;
+
+        DataManager dataManager = new DataManager(player);
+        dataManager.setString("state", "alive");
     }
 
     public Game getGame() {
@@ -30,11 +37,12 @@ public class GamePlayer {
 
     public void onFaint() {
         this.state = "fainted";
-        Death.onFaint(player);
+        this.corpse = Death.onFaint(player);
     }
 
     public void onDeath() {
         this.state = "dead";
+        this.corpse = null;
         DataManager dataManager = new DataManager(player);
         dataManager.setString("state", "dead");
 
@@ -46,18 +54,26 @@ public class GamePlayer {
     public void revive(Player reviver, Location reviveLocation) {
         DataManager dataManager = new DataManager(player);
         this.state = "alive";
+        this.corpse = null;
 
         disableGhostMode();
         reset();
 
-        player.setHealth(PlayerUtil.getPlayerMaxHeath(player));
+        refillHealth();
         player.teleport(reviveLocation);
+    }
+
+    public void refillHealth() {
+        player.setHealth(PlayerUtil.getPlayerMaxHeath(player));
     }
 
     public void reset() {
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
+        for (PotionEffect effect: player.getActivePotionEffects()) {
+            player.removePotionEffect(effect.getType());
+        }
 
         DataManager dataManager = new DataManager(player);
         dataManager.setBoolean("is-ghost", false);

@@ -23,6 +23,8 @@ public class GamePlayerEvent implements Listener {
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null)
             return;
+
+        player.setBedSpawnLocation(player.getLocation(), true);
         event.setKeepInventory(true);
         event.setKeepLevel(true);
         event.getDrops().clear();

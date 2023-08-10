@@ -19,7 +19,7 @@ public class SpawnerCommand implements CommandExecutor {
         if (args.length != 1) return false;
         Enemy enemy = Enemy.getEnemy(args[0]);
         if (enemy == null) {
-            player.sendMessage("§cInvalid enemy id");
+            player.sendMessage("§cInvalid enemy id.");
             return true;
         }
 

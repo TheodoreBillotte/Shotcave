@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
+import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class GameRunnable extends BukkitRunnable {
@@ -20,7 +21,14 @@ public class GameRunnable extends BukkitRunnable {
     public void run() {
         if (game.getLevelSpawnedMobs() == 0)
             game.setLevelSpawnedMobs(game.getMobs().size());
-        game.getPlayers().forEach(gamePlayer -> gamePlayer.getPlayer().setLevel((int) ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs() * 100)));
+
+        game.getPlayers().forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            double percentageKilled = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
+            game.getProgressBossBar().setProgress(percentageKilled);
+            game.getProgressBossBar().setTitle(game.getMobs().size() + " enemies left");
+            player.setLevel((int) (percentageKilled * 100));
+        });
 
         if (game.getPlayers().isEmpty()) {
             game.end();

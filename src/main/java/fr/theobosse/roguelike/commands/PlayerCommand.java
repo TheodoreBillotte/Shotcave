@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -16,7 +17,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class PlayerCommand implements CommandExecutor, TabCompleter {
-
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (!(commandSender instanceof Player player)) {
@@ -28,17 +28,24 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
             player.sendMessage("§cInvalid number of arguments. Type /help player for help");
             return false;
         }
-        if (args[0].equals("reset")) {
-            if (args.length == 1) {
-                (new GamePlayer(player, null)).reset(); // this is ugly
-                return true;
-            }
-            if (args.length == 2) {
-                Player p = Bukkit.getPlayer(args[1]);
-                if (p == null) {
-                    player.sendMessage("§cInvalid player. Usage: /player <reset> [player]");
+        switch (args[0]) {
+            case "reset" -> {
+                if (args.length == 1) {
+                    (new GamePlayer(player, null)).reset(); // this is ugly
+                    return true;
                 }
-                (new GamePlayer(player, null)).reset(); // this is ugly
+                if (args.length == 2) {
+                    Player p = Bukkit.getPlayer(args[1]);
+                    if (p == null) {
+                        player.sendMessage("§cInvalid player. Usage: /player <reset> [player]");
+                    }
+                    (new GamePlayer(player, null)).reset(); // this is ugly
+                }
+            }
+            case "info" -> {
+                DataManager playerDataManager = new DataManager(player);
+                player.sendMessage("is ghost: " + playerDataManager.getBoolean("is-ghost"));
+                player.sendMessage("state: " + playerDataManager.getString("state"));
             }
         }
 
@@ -52,6 +59,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
             ArrayList<String> completions = new ArrayList<>();
             ArrayList<String> options = new ArrayList<>();
             options.add("reset");
+            options.add("info");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);

@@ -105,7 +105,7 @@ public abstract class Collectible {
     }
 
     public ItemStack getItem(int amount) {
-        ItemStack itemStack = new ItemStack(this.material);
+        ItemStack itemStack = getItemStack();
         ItemMeta itemMeta = itemStack.getItemMeta();
         DataManager dataManager = new DataManager(itemStack);
 
@@ -121,6 +121,10 @@ public abstract class Collectible {
         dataManager.setInt("amount", amount);
 
         return itemStack;
+    }
+
+    public ItemStack getItemStack() {
+        return new ItemStack(this.material);
     }
 
     public void spawnItem(Location location, int amount) {

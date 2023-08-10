@@ -10,6 +10,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Player;
@@ -45,14 +46,16 @@ public abstract class Gun extends Weapon {
         this.numberBullets = section.getInt("number-bullets", 1);
 
         // SFX
-        ConfigurationSection soundSection = section.getConfigurationSection("sound");
-        if (soundSection == null) {
-            this.soundShoot = new SoundPlayer();
-            this.soundNoAmmo = new SoundPlayer();
-        } else {
-            this.soundShoot = new SoundPlayer(soundSection.getConfigurationSection("shoot"));
-            this.soundNoAmmo = new SoundPlayer(soundSection.getConfigurationSection("no-ammo"));
-        }
+        if (section.getConfigurationSection("sound.shoot") == null)
+            this.soundShoot = new SoundPlayer(Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.0, 1.2, 0.2);
+        else
+            this.soundShoot = new SoundPlayer(section.getConfigurationSection("sound.shoot"));
+
+        if (section.getConfigurationSection("sound.no-ammo") == null)
+            this.soundNoAmmo = new SoundPlayer(Sound.BLOCK_IRON_DOOR_OPEN, 1.0, 1.8, 0.2);
+        else
+            this.soundNoAmmo = new SoundPlayer(section.getConfigurationSection("sound.no-ammo"));
+
 
         this.itemLore = new ItemLore();
     }

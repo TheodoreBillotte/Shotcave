@@ -56,15 +56,13 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             Collections.sort(completions);
             return completions;
         } else if (args.length == 2) {
-            switch (args[0]) {
-                case "create" -> {
-                    YamlConfiguration config = Configs.getConfig("games");
-                    if (config == null) return null;
+            if (args[0].equals("create")) {
+                YamlConfiguration config = Configs.getConfig("games");
+                if (config == null) return null;
 
-                    StringUtil.copyPartialMatches(args[0], new ArrayList<>(config.getKeys(false)), completions);
-                    Collections.sort(completions);
-                    return completions;
-                }
+                StringUtil.copyPartialMatches(args[1], config.getKeys(false), completions);
+                Collections.sort(completions);
+                return completions;
             }
         }
         return null;
@@ -126,8 +124,12 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
+        player.sendMessage("§a★ Creating game..." + player.getName());
+
         new Game(structure, player);
-        player.sendMessage("§aYou created a game.");
+        player.sendMessage("§a★ You created a game.");
+        player.sendMessage("§a★ Other players can join using §2/game join " + player.getName());
+        player.sendMessage("§a★ Start the game using §2/game start.");
     }
 
     private void joinGame(Player player, String[] args) {

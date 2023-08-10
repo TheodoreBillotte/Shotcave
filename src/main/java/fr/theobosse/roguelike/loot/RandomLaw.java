@@ -54,6 +54,9 @@ class RandomLawWeighted extends RandomLaw {
     private final int maxQuantity;
 
     public RandomLawWeighted(int minQuantity, int maxQuantity) {
+        if (minQuantity == 0 && maxQuantity == 0) {
+            DebugUtil.warning("RandomLawWeighted.<init>: called with quantity of 0");
+        }
         this.minQuantity = minQuantity;
         this.maxQuantity = maxQuantity;
     }

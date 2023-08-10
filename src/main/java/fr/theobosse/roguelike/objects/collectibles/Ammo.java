@@ -3,11 +3,13 @@ package fr.theobosse.roguelike.objects.collectibles;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.SkullCreator;
 import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.block.Skull;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
@@ -25,7 +27,8 @@ public class Ammo extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return "§6" + amount + "% §l⛄";
+        return "§6§l⛄ §r§6Ammo";
+        //return "§6" + amount + "% §l⛄";
     }
 
     @Override
@@ -74,5 +77,10 @@ public class Ammo extends Collectible {
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
         DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§6+" + collectedAmount + "§l ⛄", 0.0, 30);
+    }
+
+    @Override
+    public ItemStack getItemStack() {
+        return SkullCreator.itemFromUrl("http://textures.minecraft.net/texture/601018c11df6c3de73ca99cd181fcb5ae09a7d0af73cb5c10f9e6831433751e");
     }
 }

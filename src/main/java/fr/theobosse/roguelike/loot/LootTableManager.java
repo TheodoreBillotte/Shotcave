@@ -4,6 +4,8 @@ import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Warning;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
@@ -23,10 +25,13 @@ public class LootTableManager {
     private final RandomLaw randomLaw;
 
     public LootTableManager(String lootId) {
-        this(Objects.requireNonNull(LootTableManager.getLootTableConfigById(lootId)));
+        this(LootTableManager.getLootTableConfigById(lootId));
     }
 
     public LootTableManager(ConfigurationSection configSection) {
+        if (configSection == null) {
+            DebugUtil.warning("LootTableManager.<init>: null configuration section");
+        }
         assert configSection != null;
         ConfigurationSection entriesConfig = configSection.getConfigurationSection("entries");
         assert entriesConfig != null;
@@ -38,7 +43,7 @@ public class LootTableManager {
         for (String entryName : entriesConfig.getKeys(false)) {
             ConfigurationSection lootConfig = entriesConfig.getConfigurationSection(entryName);
             if (lootConfig == null) {
-                DebugUtil.warning("LootTableManager: loot entry '" + entryName + "' is null");
+                DebugUtil.warning("LootTableManager.<init>: loot entry '" + entryName + "' is null");
                 continue;
             }
             lootEntries.add(getLootEntry(lootConfig));
@@ -46,11 +51,19 @@ public class LootTableManager {
 
         // Load randomness law
         RandomType randomType;
+        String randomTypeName = "[null]";
         if (configSection.contains("random-type")) {
             randomType = RandomType.valueOf(configSection.getString("random-type"));
+            randomTypeName = configSection.getString("random-type");
         } else {
             randomType = RandomType.DROP;
+            randomTypeName = "DROP (defaulted)";
         }
+
+        if (configSection.contains("type")) {
+            DebugUtil.warning("Loot table '" + this.name + "' contains 'name' field, did you mean random-type ?");
+        }
+
 
         RandomLaw law = null;
         switch (randomType) {
@@ -60,13 +73,14 @@ public class LootTableManager {
                 law = new RandomLawWeighted(quantity.x, quantity.y);
             }
             default -> {
-                DebugUtil.warning("LootTableManager.<init>: random type not found for '" + configSection.getName() + "', defaulting to null");
+                DebugUtil.warning("LootTableManager.<init>: random type '"+ randomTypeName +"' not found for '" + configSection.getName() + "', defaulting to null");
             }
         }
         randomLaw = law;
     }
 
     public LootTableManager() {
+        DebugUtil.warning("LootTableManager.<init>: empty LootTableManager created");
         this.name = "";
         this.lootEntries = new ArrayList<>();
         this.randomLaw = new RandomLawDrop();
@@ -74,6 +88,9 @@ public class LootTableManager {
 
     public static LootEntry getLootEntry(ConfigurationSection lootConfig) {
         // Load loot entry
+        if (!lootConfig.contains("type")) {
+            DebugUtil.warning("LootEntry.getLootEntry: no type found, defaulting to item");
+        }
         LootType lootType = LootType.valueOf(lootConfig.getString("type", "item"));
 
         switch (lootType) {

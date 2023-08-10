@@ -6,6 +6,11 @@ Pistol:
   range: 20.0
   attack-speed: 0.1
   spread: 3
+  particle-color:
+    r: 40
+    g: 40
+    b: 40
+  particle-size: 0.6
   item:
     material: "STONE_HOE"
     name: "§ePistol"
@@ -130,7 +135,9 @@ FlameThrower:
   range: 10.0
   range-randomness: 1.0
   ammo-per-shot: 1
+  bullet-speed: 6.0
   ray-particle: FLAME
+
   particle-spacing: 0.4
   item:
     material: "GOLDEN_AXE"
@@ -145,6 +152,36 @@ FlameThrower:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
+
+Keytar:
+  category: instrument
+  max-ammo: 100
+  damage: 5
+  cooldown: 6
+  range: 20.0
+  bullet-speed: 8.0
+  attack-speed: 0.1
+  spread: 3
+  ray-particle: NOTE
+  particle-spacing: 0.2
+#  particle-color:
+#    r: 40
+#    g: 40
+#    b: 40
+#  particle-size: 0.6
+  item:
+    material: LEATHER_HORSE_ARMOR
+    name: "§eKeytar"
+    color:
+      r: 255
+      g: 0
+      b: 0
+  description: "§7Toot toot"
+  sound:
+    shoot:
+      name: "BLOCK_NOTE_BLOCK_GUITAR"
+      pitch: 1.2
+      random-offset: 0.7
 
 
 IceCannon:
@@ -167,10 +204,6 @@ IceCannon:
       name: "ENTITY_ZOMBIE_VILLAGER_CURE"
       pitch: 1.5
       random-offset: 0.5
-    no-ammo:
-      name: "BLOCK_IRON_DOOR_OPEN"
-      pitch: 2.0
-      random-offset: 0.2
 
 PetrolHose:
   category: raycast
@@ -191,10 +224,6 @@ PetrolHose:
       name: "ENTITY_GENERIC_EXPLODE"
       pitch: 1.9
       random-offset: 0.1
-    no-ammo:
-      name: "BLOCK_IRON_DOOR_OPEN"
-      pitch: 2.0
-      random-offset: 0.2
 
 DebugGun:
   category: raycast
@@ -440,8 +469,9 @@ Dynamite:
   durability: 100
   summon-mob: DynamiteStick
   item:
-    material: "RED_CANDLE"
-    name: "§eDynamite Stick"
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+    name: §eDynamite Sticks"
   description: "§7Boom!"
   sound:
     shoot:

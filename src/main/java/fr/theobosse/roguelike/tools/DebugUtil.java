@@ -9,6 +9,7 @@ import java.util.logging.Level;
 
 public class DebugUtil {
     public static void broadcast(String msg) {
+        info("[Broadcast] " + msg);
         for (Player player: Bukkit.getOnlinePlayers()) {
             player.sendMessage(msg);
         }

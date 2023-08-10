@@ -37,6 +37,30 @@ MinerZombie:
       type: ARMOR
       armor-type: MinerBoots
 
+TNTZombie:
+  hp: 20
+  name: "TNT Zombie"
+  damage: 1
+  speed: 1
+  xp: 10
+  entity-type: ZOMBIE
+  is-enemy: true
+  loot-id: loot-minerzombie
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: TNTHead
+    chestplate:
+      type: ARMOR
+      armor-type: MinerChestplate
+    leggings:
+      type: ARMOR
+      armor-type: MinerLeggings
+    boots:
+      type: ARMOR
+      armor-type: MinerBoots
+
+
 Skeleton:
   hp: 40
   name: "Skeleton"

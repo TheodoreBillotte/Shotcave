@@ -5,8 +5,15 @@ import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
 import org.bukkit.*;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarFlag;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.Objective;
+import org.bukkit.scoreboard.Scoreboard;
+import org.bukkit.scoreboard.ScoreboardManager;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
@@ -25,6 +32,7 @@ public class Game {
     private int currentLevel;
     private GameState state;
     private Entity boss = null;
+    private final BossBar progressBossBar;
     private int levelSpawnedMobs = 0;
 
     public Game(GameStructure structure, Player host) {
@@ -34,6 +42,7 @@ public class Game {
         this.state = GameState.WAITING;
         this.currentLevel = 0;
         this.runnable = new GameRunnable(this);
+        this.progressBossBar = Bukkit.createBossBar("Remaining enemies", BarColor.RED, BarStyle.SEGMENTED_20);
         GameManager.addGame(this);
 
         this.dungeonLoc = new Location(structure.getWorld(), 0, 200, 0);
@@ -134,6 +143,10 @@ public class Game {
         players.add(new GamePlayer(player, this));
     }
 
+    public BossBar getProgressBossBar() {
+        return progressBossBar;
+    }
+
     public void removePlayer(Player player) {
         players.removeIf(gamePlayer -> gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()));
     }
@@ -154,7 +167,8 @@ public class Game {
 
     public void leave(Player player) {
         if (state == GameState.IN_GAME) {
-            player.sendMessage("§cVous ne pouvez pas quitter la partie en cours !");
+//            player.sendMessage("§cVous ne pouvez pas quitter la partie en cours !");
+            player.sendMessage("§cYou cannot leave the current game!");
             return;
         }
 
@@ -188,19 +202,29 @@ public class Game {
         assert world != null;
         world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
         world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
         world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
         world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
         world.setGameRule(GameRule.DO_MOB_LOOT, false);
         world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
         world.setTime(level.getWorldTime());
 
+        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
+        assert scoreboardManager != null;
+        Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
+        Objective objective = scoreboard.registerNewObjective("health-display", "health");
+
         // Setup players
-        sendTitle("§lLevel " + (currentLevel+1), "");
+        sendTitle("§l§6Level " + (currentLevel+1), "");
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             player.teleport(dungeonStart);
             player.setGlowing(true);
             player.getInventory().clear();
+            gamePlayer.reset();
+            gamePlayer.refillHealth();
+
+            progressBossBar.addPlayer(player);
             structure.getEquipments().giveItems(player);
         });
         runnable.runTaskTimer(RogueLike.instance, 20, 20);
@@ -211,10 +235,12 @@ public class Game {
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
             players.forEach(gamePlayer -> {
                 gamePlayer.reset();
+                gamePlayer.corpse.cancel();
                 Player player = gamePlayer.getPlayer();
                 player.teleport(structure.getLobby());
                 player.setGlowing(false);
             });
+            this.progressBossBar.removeAll();
             GameManager.removeGame(this);
         }, 20 * 10);
         runnable.cancel();
@@ -227,6 +253,7 @@ public class Game {
 
     public void fail() {
         sendTitle("§cFailure!", "§7Better luck next time!", 10, 70, 20);
+        broadcast("☠ §cYou lost! Better luck next time!");
         end();
     }
 
@@ -298,7 +325,7 @@ public class Game {
     }
 
     public void sendTitle(String title, String subtitle) {
-        sendTitle(title, subtitle, 10, 70, 20);
+        sendTitle(title, subtitle, 10, 20*5, 20);
     }
 
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {

@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.weapons.raycast_guns.InstrumentWeapon;
 import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.objects.weapons.summoner_guns.DynamiteWeapon;
 import fr.theobosse.roguelike.tools.Configs;
@@ -134,6 +135,7 @@ public class Weapon {
                 case "summoner" -> new SummonerGun(configSection);
                 case "melee" -> new MeleeWeapon(configSection);
                 case "dynamite" -> new DynamiteWeapon(configSection);
+                case "instrument" -> new InstrumentWeapon(configSection);
                 default -> new Weapon(configSection);
             };
             weapons.add(weapon);

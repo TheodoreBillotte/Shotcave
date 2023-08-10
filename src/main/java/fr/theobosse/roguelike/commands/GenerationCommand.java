@@ -14,7 +14,7 @@ public class GenerationCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("§cCommand must be run by aa player!");
+            sender.sendMessage("§cCommand must be run by a player!");
             return true;
         }
 

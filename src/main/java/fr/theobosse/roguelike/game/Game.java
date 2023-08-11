@@ -46,7 +46,7 @@ public class Game {
         GameManager.addGame(this);
 
         Level startLevel = structure.getLevels().get(0);
-        this.dungeonLoc = new Location(structure.getWorld(), 0, 200, 0);
+        this.dungeonLoc = new Location(structure.getWorld(), 0, structure.getDungeonHeight(), 0);
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, 1 - startLevel.getRoomHeight(), 1);
         Location dungeonSpawn = this.dungeonSpawn.clone();
         this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);

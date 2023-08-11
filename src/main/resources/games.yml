@@ -1,5 +1,6 @@
 name:
   world: world
+  dungeon-height: 120
   lobby:
     world: world
     x: 0

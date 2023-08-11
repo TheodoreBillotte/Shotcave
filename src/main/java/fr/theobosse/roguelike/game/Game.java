@@ -28,6 +28,7 @@ public class Game {
     private final Location dungeonLoc;
     private final GameRunnable runnable;
     private final Player host;
+    private final Location dungeonSpawn;
     private int currentLevel;
     private GameState state;
     private Entity boss = null;
@@ -44,8 +45,11 @@ public class Game {
         this.progressBossBar = Bukkit.createBossBar("Remaining enemies", BarColor.RED, BarStyle.SEGMENTED_20);
         GameManager.addGame(this);
 
+        Level startLevel = structure.getLevels().get(0);
         this.dungeonLoc = new Location(structure.getWorld(), 0, 200, 0);
-        Location dungeonSpawn = dungeonLoc.clone().subtract(1, 1 - structure.getLevels().get(0).getRoomHeight(), 1);
+        this.dungeonSpawn = dungeonLoc.clone().subtract(1, 1 - startLevel.getRoomHeight(), 1);
+        Location dungeonSpawn = this.dungeonSpawn.clone();
+        this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
 
         int i = 0;
         int startPos = 0;
@@ -58,7 +62,12 @@ public class Game {
             dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
             DungeonGenerator.GenerationInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
 
-            if (i == 0) startPos = size / 2 * level.getRoomSize();
+            if (i == 0) {
+                startPos = size / 2 * level.getRoomSize();
+                if (info == null)
+                    continue;
+                level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.startPos().x, info.startPos().z, Material.AIR, Material.GREEN_STAINED_GLASS);
+            }
             if (info == null)
                 continue;
 
@@ -195,6 +204,7 @@ public class Game {
 
         Level level = structure.getLevels().get(0);
         DungeonGenerator.GenerationInfo info = generationInfos.get(0);
+        level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.startPos().x, info.startPos().z, Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 

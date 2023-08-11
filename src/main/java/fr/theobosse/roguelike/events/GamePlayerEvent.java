@@ -117,4 +117,12 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
         }
     } */
+
+    @EventHandler
+    public void playerFallDamageEvent(EntityDamageEvent event) {
+        if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL) || !(event.getEntity() instanceof Player player)) return;
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null) return;
+        event.setCancelled(true);
+    }
 }

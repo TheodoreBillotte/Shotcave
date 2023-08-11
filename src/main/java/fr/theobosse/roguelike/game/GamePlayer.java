@@ -7,7 +7,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.potion.PotionEffect;
 
 public class GamePlayer {
@@ -85,6 +85,11 @@ public class GamePlayer {
 
         DataManager dataManager = new DataManager(player);
         dataManager.setBoolean("is-ghost", true);
+
+        for (Entity entity: player.getWorld().getEntities()) {
+            if (entity instanceof Mob mob && mob.getTarget() == player)
+                mob.setTarget(null);
+        }
     }
 
     public void disableGhostMode() {

@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.TextUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -17,6 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 public class GameCommand implements CommandExecutor, TabCompleter {
@@ -28,7 +30,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length == 0) {
-            sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info>");
+            sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info|stop>");
             return true;
         }
 
@@ -39,18 +41,30 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "start" -> startGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
-            default -> sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info>");
+            case "stop" -> stopGame(player);
+            default -> sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info|stop>");
         }
         return true;
     }
 
+    /**
+     * Tab completion for the /game command
+     * @param sender  Source of the command.  For players tab-completing a
+     *                command inside of a command block, this will be the player, not
+     *                the command block.
+     * @param command Command which was executed
+     * @param label   Alias of the command which was used
+     * @param args    The arguments passed to the command, including final
+     *                partial argument to be completed
+     * @return
+     */
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         ArrayList<String> completions = new ArrayList<>();
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "start", "clear", "info");
+            Collections.addAll(options, "create", "join", "leave", "start", "clear", "info", "stop");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);
@@ -61,6 +75,12 @@ public class GameCommand implements CommandExecutor, TabCompleter {
                 if (config == null) return null;
 
                 StringUtil.copyPartialMatches(args[1], config.getKeys(false), completions);
+                Collections.sort(completions);
+                return completions;
+
+            } else if (args[0].equals("join") || args[0].equals("info")) {
+                HashMap<String, Game> games = GameManager.getGames();
+                StringUtil.copyPartialMatches(args[1], games.keySet(), completions);
                 Collections.sort(completions);
                 return completions;
             }
@@ -76,12 +96,12 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         player.sendMessage("§aGame info:");
-        player.sendMessage("§a- Name: " + game.getHost().getName());
-        player.sendMessage("§a- Structure: " + game.getStructure().getName());
-        player.sendMessage("§a- Players: " + game.getPlayers().size());
-        player.sendMessage("§a- Mobs: " + game.getMobs().size());
+        player.sendMessage("§a- Name: §2" + game.getHost().getName());
+        player.sendMessage("§a- Structure: §2" + game.getStructure().getName());
+        player.sendMessage("§a- Players (§2" + game.getPlayers().size() + "§a): §2" + TextUtil.formatGamePlayerList(game.getPlayers()));
+        player.sendMessage("§a- Mobs (§2" + game.getMobs().size() + "§a):");
 
-        game.getMobs().forEach(mob -> player.sendMessage("§a    - Mob: " + mob.getName()));
+        game.getMobs().forEach(mob -> player.sendMessage("§a    - Mob: §2" + mob.getName()));
     }
 
     private void clearGame(Player player) {
@@ -159,9 +179,9 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         game.join(player);
         game.getPlayers().forEach(gamePlayer -> {
             if (gamePlayer.getPlayer() == player)
-                gamePlayer.getPlayer().sendMessage("§aYou joined " + target.getName() + "'s game.");
+                gamePlayer.getPlayer().sendMessage("§a★ You joined " + target.getName() + "'s game.");
             else
-                gamePlayer.getPlayer().sendMessage("§a" + player.getName() + " joined the game.");
+                gamePlayer.getPlayer().sendMessage("§a★ " + player.getName() + " joined the game.");
         });
     }
 
@@ -179,9 +199,19 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             Player host = game.getHost().getPlayer();
             if (host != null)
                 if (gamePlayer.getPlayer() == player)
-                    gamePlayer.getPlayer().sendMessage("§aYou left " + host.getName() + "'s game.");
+                    gamePlayer.getPlayer().sendMessage("§a★ You left " + host.getName() + "'s game.");
                 else
-                    gamePlayer.getPlayer().sendMessage("§a" + player.getName() + " left the game.");
+                    gamePlayer.getPlayer().sendMessage("§a★ " + player.getName() + " left the game.");
         });
+    }
+
+    private void stopGame(Player player) {
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage("§cYou are not in a game.");
+            return;
+        }
+
+        game.stop();
     }
 }

@@ -371,7 +371,7 @@ public class Enemy {
 
         // Effect interactions
         if (hitEntity.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
-            // TODO: move this to a proper class
+            // TODO: this is stupid, move this to a proper class
             // FIXME: THIS IS COPYPASTED FROM DYNAMITE
             entDataManager.setBoolean("is-petrolled", false);
             hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble()*2, 4, GameMath.randomDouble()*2)));

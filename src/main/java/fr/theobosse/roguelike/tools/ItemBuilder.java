@@ -90,6 +90,10 @@ public class ItemBuilder {
     public ItemStack getItem() {
         ItemStack item;
         item = new ItemStack(Objects.requireNonNullElse(material, Material.BARRIER));
+        if (material == Material.PLAYER_HEAD && section.contains("skull-url")) {
+            item = SkullCreator.itemFromUrl(section.getString("skull-url"));
+        }
+
         item.setDurability(dura);
         item.setAmount(amount);
         ItemMeta meta = item.getItemMeta();
@@ -140,9 +144,6 @@ public class ItemBuilder {
         if (material == Material.PLAYER_HEAD && meta instanceof SkullMeta) {
             if (section.contains("skull-owner")) {
                 ((SkullMeta) meta).setOwner(section.getString("skull-owner"));
-            }
-            if (section.contains("skull-url")) {
-                return SkullCreator.itemFromUrl(section.getString("skull-url"));
             }
         }
 

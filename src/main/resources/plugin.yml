@@ -38,11 +38,11 @@ commands:
     description: Remove or kill all non-player entities.
     usage: "/purge: delete all entities; /purge kill: kill all entities"
   spawner:
-    description: set dungeon spawner where you are looking at
+    description: Sets a dungeon spawner where you are looking at
     usage: /spawner <enemy>
   game:
-    description: Manage game
-    usage: /game <create|join|leave|start>
+    description: Manages a game
+    usage: /game <create|join|leave|start|clear|info|stop>
   player:
     description: Manage players
     usage: /player [reset]

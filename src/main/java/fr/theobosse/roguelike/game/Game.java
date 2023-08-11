@@ -216,7 +216,7 @@ public class Game {
         Objective objective = scoreboard.registerNewObjective("health-display", "health");
 
         // Setup players
-        sendTitle("§l§6Level " + (currentLevel+1), "");
+        sendLevelTitle();
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             player.teleport(dungeonStart);
@@ -265,7 +265,13 @@ public class Game {
 
     public void fail() {
         sendTitle("§cFailure!", "§7Better luck next time!", 10, 70, 20);
-        broadcast("☠ §cYou lost! Better luck next time!");
+        broadcast("☠ §c§lYou lost!§r§c Better luck next time!");
+        end();
+    }
+
+    public void stop() {
+        sendTitle("§cEnd", "§7The game was stopped!", 10, 70, 20);
+        broadcast("§c★ The game was stopped.");
         end();
     }
 
@@ -327,7 +333,7 @@ public class Game {
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.startPos().x * level.getRoomSize(), 0, info.startPos().z * level.getRoomSize());
         players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(newStart));
-        sendTitle("§lLevel " + (currentLevel+1), "");
+        sendLevelTitle();
     }
 
     public void broadcast(String message) {
@@ -342,6 +348,10 @@ public class Game {
         players.forEach(gamePlayer ->
                 gamePlayer.getPlayer().sendTitle(title, subtitle, fadeIn, stay, fadeOut)
         );
+    }
+
+    private void sendLevelTitle() {
+        sendTitle("§l§6Level " + (currentLevel+1), "");
     }
 
     public List<GamePlayer> getAlivePlayers() {

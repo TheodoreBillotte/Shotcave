@@ -21,11 +21,12 @@ public class Explosion {
         for (Entity ent: explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
             double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
             Enemy enemy = Enemy.getEnemy(ent);
-            if (enemy != null) {
-                enemy.damage((Damageable) ent, sourceEntity, dmg, DamageReason.EXPLOSION);
-            }
-            else if (ent instanceof Player victim && !playerFriendly) {
-                victim.damage(dmg, sourceEntity);
+            if (ent != sourceEntity) {
+                if (enemy != null) {
+                    enemy.damage((Damageable) ent, sourceEntity, dmg, DamageReason.EXPLOSION);
+                } else if (ent instanceof Player victim && !playerFriendly) {
+                    victim.damage(dmg, sourceEntity);
+                }
             }
         }
     }

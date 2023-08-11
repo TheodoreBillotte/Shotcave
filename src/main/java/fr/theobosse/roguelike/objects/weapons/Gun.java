@@ -32,8 +32,8 @@ public abstract class Gun extends Weapon {
     private final int numberBullets;
 
     // SFX
-    private final SoundPlayer soundShoot;
-    private final SoundPlayer soundNoAmmo;
+    private final SoundPlayer shootSound;
+    private final SoundPlayer noAmmoSound;
 
     public Gun(ConfigurationSection section) {
         super(section);
@@ -47,14 +47,14 @@ public abstract class Gun extends Weapon {
 
         // SFX
         if (section.getConfigurationSection("sound.shoot") == null)
-            this.soundShoot = new SoundPlayer(Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.0, 1.2, 0.2);
+            this.shootSound = new SoundPlayer(Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.0, 1.2, 0.2);
         else
-            this.soundShoot = new SoundPlayer(section.getConfigurationSection("sound.shoot"));
+            this.shootSound = new SoundPlayer(section.getConfigurationSection("sound.shoot"));
 
         if (section.getConfigurationSection("sound.no-ammo") == null)
-            this.soundNoAmmo = new SoundPlayer(Sound.BLOCK_IRON_DOOR_OPEN, 1.0, 1.8, 0.2);
+            this.noAmmoSound = new SoundPlayer(Sound.BLOCK_IRON_DOOR_OPEN, 1.0, 1.8, 0.2);
         else
-            this.soundNoAmmo = new SoundPlayer(section.getConfigurationSection("sound.no-ammo"));
+            this.noAmmoSound = new SoundPlayer(section.getConfigurationSection("sound.no-ammo"));
 
 
         this.itemLore = new ItemLore();
@@ -80,7 +80,7 @@ public abstract class Gun extends Weapon {
 
         int ammo = weaponDataManager.getInt("ammo");
         if (ammo < weapon.getAmmoPerShot()) {
-            weapon.soundNoAmmo.play(playerLocation);
+            weapon.noAmmoSound.play(playerLocation);
             return false;
         }
 
@@ -101,9 +101,9 @@ public abstract class Gun extends Weapon {
                     weapon.shootBullet(player, location.getDirection());
 
                     if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
-                        weapon.soundNoAmmo.play(location);
+                        weapon.noAmmoSound.play(location);
                     }
-                    weapon.soundShoot.play(location);
+                    weapon.playShootSound(location);
                 }
 
             }, (long) j * weapon.getBurstDelay());
@@ -112,6 +112,10 @@ public abstract class Gun extends Weapon {
         // Reset cooldown
         player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player)/100)), 0));
         return true;
+    }
+
+    public void playShootSound(Location location) {
+        shootSound.play(location);
     }
 
     public void update(ItemStack itemStack) {
@@ -196,5 +200,13 @@ public abstract class Gun extends Weapon {
 
     public int getBurstDelay() {
         return burstDelay;
+    }
+
+    public SoundPlayer getShootSound() {
+        return shootSound;
+    }
+
+    public SoundPlayer getNoAmmoSound() {
+        return noAmmoSound;
     }
 }

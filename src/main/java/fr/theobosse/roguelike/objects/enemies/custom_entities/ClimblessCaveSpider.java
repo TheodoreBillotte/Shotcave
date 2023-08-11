@@ -14,12 +14,13 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
 // NMS begin
 public class ClimblessCaveSpider extends CaveSpider
 {
+    // https://www.spigotmc.org/threads/preventing-spiders-from-climbing-walls.614759/#post-4625811
     public ClimblessCaveSpider(EntityType<? extends CaveSpider> entityType, Level world)
     {
         super(entityType, world);
     }
 
-    public static org.bukkit.entity.Spider spawn(Location location) {
+    public static org.bukkit.entity.CaveSpider spawn(Location location) {
         assert ((CraftWorld) location.getWorld()) != null;
         Level world = ((CraftWorld) location.getWorld()).getHandle();
 
@@ -27,7 +28,7 @@ public class ClimblessCaveSpider extends CaveSpider
         spider.moveTo(location.getX(), location.getY(), location.getZ(), location.getYaw(), location.getPitch());
         world.addFreshEntity(spider, CreatureSpawnEvent.SpawnReason.CUSTOM);
 
-        return (org.bukkit.entity.Spider) spider.getBukkitEntity();
+        return (org.bukkit.entity.CaveSpider) spider.getBukkitEntity();
     }
 
     @Override

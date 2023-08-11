@@ -1,21 +1,39 @@
 package fr.theobosse.roguelike.objects.weapons.raycast_guns;
 
 import fr.theobosse.roguelike.objects.weapons.RaycastGun;
+import fr.theobosse.roguelike.sound.MusicPlayer;
+import net.minecraft.sounds.Music;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.util.Vector;
 import org.joml.Matrix2d;
 import org.joml.Matrix3d;
 
+import javax.annotation.meta.Exclusive;
+
 public class InstrumentWeapon extends RaycastGun {
-    private double particleAngle = 0.0;
-    private double particleRotationSpeed = Math.PI*0.1; // Radians per meter
-    private double particleRotationRadius = 0.5; // Meters
+    private Particle spinParticle;
+    private double particleRotationSpeed; // Radians per meter
+    private double particleRotationRadius; // Meters
     private double particle = Math.PI; // Radians per meter
+    private String melody;
+    private MusicPlayer musicPlayer;
+
+
+    private int note = 0;
+    private double particleAngle = 0.0;
 
     public InstrumentWeapon(ConfigurationSection section) {
         super(section);
+
+        this.spinParticle = Particle.valueOf(section.getString("spin-particle", "REDSTONE"));
+        this.particleRotationRadius = section.getDouble("particle-rotation-radius", 0.5); // In meters
+        this.particleRotationSpeed = 2 * Math.PI * section.getDouble("particle-rotation-speed", 0.1); // In turns per meter
+
+        this.melody = section.getString("melody", ".");
+        this.musicPlayer = new MusicPlayer(melody, this.getShootSound().getSound());
     }
 
     @Override
@@ -27,15 +45,19 @@ public class InstrumentWeapon extends RaycastGun {
             loc.add(directionToAdd);
             Vector originParticlePos = perpendicularVector.clone().rotateAroundAxis(direction, particleAngle);
 
-            spawnParticle(loc.clone().add(originParticlePos));
+            spawnRayParticle(loc);
+            spawnSpinParticle(loc.clone().add(originParticlePos));
             particleAngle += getParticleSpacing() * particleRotationSpeed;
         }
     }
 
-    @Override
-    public void spawnParticle(Location loc) {
+    public void spawnRayParticle(Location loc) {
         assert loc.getWorld() != null;
-        loc.getWorld().spawnParticle(rayParticle, loc, 1, 0, 0, 0, .01);
+        loc.getWorld().spawnParticle(rayParticle, loc, 1, 0, 0, 0, .1);
+    }
+    public void spawnSpinParticle(Location loc) {
+        assert loc.getWorld() != null;
+        loc.getWorld().spawnParticle(spinParticle, loc, 1, 0, 0, 0, .01);
     }
 
     private Vector getPerpendicularVector(Vector v) {
@@ -49,15 +71,12 @@ public class InstrumentWeapon extends RaycastGun {
         return res;
     }
 
-    private void rotatePointToAxis(Vector point, Vector axis) {
-        // https://math.stackexchange.com/questions/61547/rotation-of-a-vector-distribution-to-align-with-a-normal-vector
-//        double kx = axis.getX();
-//        double ky = axis.getY();
-//        double kz = axis.getZ();
-//        Matrix3d axisCross = new Matrix3d(
-//            0, -kz, ky,
-//            kz, 0, -kx,
-//            -ky, kx, 0
-//        );
+    @Override
+    public void playShootSound(Location location) {
+        assert location.getWorld() != null;
+        this.musicPlayer.playNote(note, location);
+        note = (note + 1) % musicPlayer.musicLength;
+        //location.getWorld().playSound(location, this.getShootSound().getSound(), 1, 1);
+        //soundShoot.play(location);
     }
 }

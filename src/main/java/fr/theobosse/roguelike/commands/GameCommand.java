@@ -180,10 +180,13 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         game.join(target);
         game.getPlayers().forEach(gamePlayer -> {
-            if (gamePlayer.getPlayer() == target)
-                gamePlayer.getPlayer().sendMessage("§a★ You joined " + player.getName() + "'s game.");
+            if (!gamePlayer.getPlayer().isOnline()) return;
+            Player receiver = gamePlayer.getPlayer().getPlayer();
+            if (receiver == null) return;
+            if (gamePlayer.getPlayer().getUniqueId().equals(target.getUniqueId()))
+                player.sendMessage("§a★ You joined " + player.getName() + "'s game.");
             else
-                gamePlayer.getPlayer().sendMessage("§a★ " + target.getName() + " joined the game.");
+                player.sendMessage("§a★ " + target.getName() + " joined the game.");
         });
     }
 

@@ -352,8 +352,8 @@ public class Game {
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
-            if (!player.isAlive())
-                player.revive(null, newStart);
+            if (!gamePlayer.isAlive())
+                gamePlayer.revive(null, newStart);
             player.teleport(newStart);
         });
         sendLevelTitle();

@@ -55,12 +55,12 @@ public class GameStructure {
     }
 
     public static void load() {
-        structures.clear();
         YamlConfiguration gameConfig = Configs.getConfig("games");
         if (gameConfig == null) {
             DebugUtil.warning("GameStructure.load: Unable to load game config");
             return;
         }
+        structures.clear();
         for (String game : gameConfig.getKeys(false)) {
             ConfigurationSection gameSection = gameConfig.getConfigurationSection(game);
             if (gameSection == null) continue;

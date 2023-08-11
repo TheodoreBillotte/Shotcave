@@ -75,7 +75,9 @@ public class GameRunnable extends BukkitRunnable {
         if (state == GameState.CLEARED) {
             DungeonGenerator.GenerationInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
             for (GamePlayer gamePlayer : game.getPlayers()) {
-                if (gamePlayer.getPlayer().getLocation().getBlockY() < info.endPos().y) {
+                Player player = gamePlayer.getPlayer().getPlayer();
+                if (player == null) return;
+                if (player.getLocation().getBlockY() < info.endPos().y) {
                     state = GameState.CLEARING;
                     game.nextLevel();
                     break;

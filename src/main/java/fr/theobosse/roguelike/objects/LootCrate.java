@@ -52,6 +52,7 @@ public class LootCrate {
             DebugUtil.warning("LootCrate.load: loot-crates.yml not found");
             return;
         }
+        lootCrates.clear();
         for (String id : config.getKeys(false))
             lootCrates.add(new LootCrate(Objects.requireNonNull(config.getConfigurationSection(id))));
     }

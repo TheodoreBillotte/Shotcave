@@ -86,7 +86,8 @@ class CorpseRunnable extends BukkitRunnable {
 
         // Update crouch timers
         for (GamePlayer iGamePlayer : GameManager.getGame(faintedPlayer).getPlayers()) {
-            Player iPlayer = iGamePlayer.getPlayer();
+            Player iPlayer = iGamePlayer.getPlayer().getPlayer();
+            if (iPlayer == null) continue;
             if (nearbySneakingPlayers.contains(iPlayer)) {
                 if (iPlayer.isSneaking()) {
                     // New sneaking player

@@ -79,6 +79,7 @@ public class Level {
     public static void load() {
         YamlConfiguration config = Configs.getConfig("levels");
         if (config == null) return;
+        levels.clear();
         for (String levelName : config.getKeys(false)) {
             ConfigurationSection section = config.getConfigurationSection(levelName);
             if (section == null) continue;

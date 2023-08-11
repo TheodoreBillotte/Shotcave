@@ -26,6 +26,7 @@ public abstract class Collectible {
     }
 
     public static void load() {
+        collectibles.clear();
         collectibles.put("ammo", new Ammo());
         collectibles.put("health", new Health());
     }

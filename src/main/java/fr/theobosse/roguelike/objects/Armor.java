@@ -74,14 +74,13 @@ public class Armor extends ItemStack {
             DebugUtil.warning("Armor.load: no armors.yml file found. Aborting loading of armors.");
             return;
         }
+        armors.clear();
         for (String id : config.getKeys(false)) {
             ConfigurationSection configSection = config.getConfigurationSection(id);
-            Armor armor;
             if (configSection == null)
                 continue;
 
-            armor = new Armor(configSection);
-
+            Armor armor = new Armor(configSection);
             armors.add(armor);
         }
     }

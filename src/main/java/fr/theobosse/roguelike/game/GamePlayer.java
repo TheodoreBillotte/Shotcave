@@ -7,12 +7,15 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 
+import java.util.Objects;
+
 public class GamePlayer {
 
-    public final Player player;
+    public final OfflinePlayer player;
     public final Game game;
     public String state;
     public Corpse corpse;
@@ -31,16 +34,20 @@ public class GamePlayer {
         return game;
     }
 
-    public Player getPlayer() {
+    public OfflinePlayer getPlayer() {
         return player;
     }
 
     public void onFaint() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         this.state = "fainted";
         this.corpse = Death.onFaint(player);
     }
 
     public void onDeath() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         this.state = "dead";
         this.corpse = null;
         DataManager dataManager = new DataManager(player);
@@ -52,7 +59,6 @@ public class GamePlayer {
     }
 
     public void revive(Player reviver, Location reviveLocation) {
-        DataManager dataManager = new DataManager(player);
         this.state = "alive";
         this.corpse = null;
 
@@ -60,14 +66,20 @@ public class GamePlayer {
         reset();
 
         refillHealth();
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         player.teleport(reviveLocation);
     }
 
     public void refillHealth() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         player.setHealth(PlayerUtil.getPlayerMaxHeath(player));
     }
 
     public void reset() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
@@ -80,6 +92,8 @@ public class GamePlayer {
     }
 
     public void enableGhostMode() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         player.setInvisible(true);
         player.setGlowing(false);
 
@@ -88,6 +102,8 @@ public class GamePlayer {
     }
 
     public void disableGhostMode() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         player.setInvisible(false);
         player.setGlowing(true);
 
@@ -96,18 +112,24 @@ public class GamePlayer {
     }
 
     public void hideToAllPlayers() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             onlinePlayer.hidePlayer(RogueLike.instance, player);
         }
     }
 
     public void showToAllPlayers() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             onlinePlayer.showPlayer(RogueLike.instance, player);
         }
     }
 
     public boolean isGhost() {
+        Player player = this.player.getPlayer();
+        if (player == null) return false;
         DataManager dataManager = new DataManager(player);
         return dataManager.containsBoolean("is-ghost") && dataManager.getBoolean("is-ghost");
     }

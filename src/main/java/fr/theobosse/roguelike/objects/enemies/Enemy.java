@@ -120,6 +120,7 @@ public class Enemy {
             DebugUtil.warning("Enemy.load: mobs.yml not found");
             return;
         }
+        enemies.clear();
         for (String id : config.getKeys(false)) {
             ConfigurationSection enemyConfig = Objects.requireNonNull(config.getConfigurationSection(id));
             switch (enemyConfig.getString("enemy-class", "Enemy")) {

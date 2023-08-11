@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -18,6 +19,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class GameCommand implements CommandExecutor, TabCompleter {
     @Override
@@ -158,10 +160,10 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         game.join(player);
         game.getPlayers().forEach(gamePlayer -> {
-            if (gamePlayer.getPlayer() == player)
-                gamePlayer.getPlayer().sendMessage("§aYou joined " + target.getName() + "'s game.");
-            else
-                gamePlayer.getPlayer().sendMessage("§a" + player.getName() + " joined the game.");
+            if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
+                player.sendMessage("§aYou joined " + target.getName() + "'s game.");
+            else if (gamePlayer.getPlayer().isOnline())
+                Objects.requireNonNull(gamePlayer.getPlayer().getPlayer()).sendMessage("§a" + player.getName() + " joined the game.");
         });
     }
 
@@ -173,15 +175,16 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         game.leave(player);
-
-
         game.getPlayers().forEach(gamePlayer -> {
             Player host = game.getHost().getPlayer();
+            if (!gamePlayer.getPlayer().isOnline()) return;
+            Player receiver = gamePlayer.getPlayer().getPlayer();
+            if (receiver == null) return;
             if (host != null)
-                if (gamePlayer.getPlayer() == player)
-                    gamePlayer.getPlayer().sendMessage("§aYou left " + host.getName() + "'s game.");
+                if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
+                    receiver.sendMessage("§aYou left " + host.getName() + "'s game.");
                 else
-                    gamePlayer.getPlayer().sendMessage("§a" + player.getName() + " left the game.");
+                    receiver.sendMessage("§a" + player.getName() + " left the game.");
         });
     }
 }

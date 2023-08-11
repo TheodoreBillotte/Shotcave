@@ -123,6 +123,7 @@ public class Weapon {
             RogueLike.instance.getLogger().warning("WARNING: no weapons.yml file found. Aborting loading of weapons.");
             return;
         }
+        weapons.clear();
         for (String id : config.getKeys(false)) {
             ConfigurationSection configSection = config.getConfigurationSection(id);
             Weapon weapon;

@@ -10,6 +10,7 @@ import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
@@ -223,12 +224,13 @@ public class Game {
         ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
         assert scoreboardManager != null;
         Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
-        Objective objective = scoreboard.registerNewObjective("health-display", "health");
+        scoreboard.registerNewObjective("health-display", Criteria.HEALTH, "health");
 
         // Setup players
         sendTitle("§l§6Level " + (currentLevel+1), "");
         players.forEach(gamePlayer -> {
-            Player player = gamePlayer.getPlayer();
+            Player player = gamePlayer.getPlayer().getPlayer();
+            if (player == null) return;
             player.teleport(dungeonStart);
             player.setGlowing(true);
             player.getInventory().clear();
@@ -255,7 +257,8 @@ public class Game {
                 gamePlayer.reset();
                 if (gamePlayer.corpse != null)
                     gamePlayer.corpse.cancel();
-                Player player = gamePlayer.getPlayer();
+                Player player = gamePlayer.getPlayer().getPlayer();
+                if (player == null) return;
                 player.teleport(structure.getLobby());
                 player.setGlowing(false);
                 player.getActivePotionEffects().clear();
@@ -309,7 +312,8 @@ public class Game {
         endPos.setY(info.endPos().y);
         broadcast("§c⚔ §l" + level.getBoss().getName() + " has appeared!");
         players.forEach(gamePlayer -> {
-            Player player = gamePlayer.getPlayer();
+            Player player = gamePlayer.getPlayer().getPlayer();
+            if (player == null) return;
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
         });
         boss = level.getBoss().spawn(endPos, this, true, null);
@@ -339,12 +343,20 @@ public class Game {
 
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.startPos().x * level.getRoomSize(), 0, info.startPos().z * level.getRoomSize());
-        players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(newStart));
+        players.forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer().getPlayer();
+            if (player == null) return;
+            player.teleport(newStart);
+        });
         sendTitle("§lLevel " + (currentLevel+1), "");
     }
 
     public void broadcast(String message) {
-        players.forEach(gamePlayer -> gamePlayer.getPlayer().sendMessage(message));
+        players.forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer().getPlayer();
+            if (player == null) return;
+            player.sendMessage(message);
+        });
     }
 
     public void sendTitle(String title, String subtitle) {
@@ -352,8 +364,11 @@ public class Game {
     }
 
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
-        players.forEach(gamePlayer ->
-                gamePlayer.getPlayer().sendTitle(title, subtitle, fadeIn, stay, fadeOut)
+        players.forEach(gamePlayer -> {
+                    Player player = gamePlayer.getPlayer().getPlayer();
+                    if (player == null) return;
+                    player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
+                }
         );
     }
 

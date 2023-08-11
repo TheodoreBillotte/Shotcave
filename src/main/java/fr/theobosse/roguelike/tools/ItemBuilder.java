@@ -147,7 +147,7 @@ public class ItemBuilder {
         }
 
         if (section.contains("color")) {
-            if (material == Material.LEATHER_BOOTS || material == Material.LEATHER_CHESTPLATE || material == Material.LEATHER_HELMET || material == Material.LEATHER_LEGGINGS) {
+            if (material == Material.LEATHER_BOOTS || material == Material.LEATHER_CHESTPLATE || material == Material.LEATHER_HELMET || material == Material.LEATHER_LEGGINGS || material == Material.LEATHER_HORSE_ARMOR) {
                 if (section.contains("color.r") && section.contains("color.g") && section.contains("color.b")) {
                     ((LeatherArmorMeta) meta).setColor(Color.fromBGR(section.getInt("color.b"), section.getInt("color.g"), section.getInt("color.r")));
                 }

@@ -339,8 +339,9 @@ public class Enemy {
 
         hitEntity.damage(amount);
         hitEntity.setLastDamageCause(new EntityDamageEvent(hitEntity, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        if (damager != null)
-            Enemy.knockback(damager, hitEntity);
+//        if (damager != null)
+//            Enemy.knockback(damager, hitEntity);
+        // PIN
         onDamage(hitEntity, damager, amount, reason);
     }
 

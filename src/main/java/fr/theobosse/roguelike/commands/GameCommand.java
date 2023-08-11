@@ -104,7 +104,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         player.sendMessage("§a- Players (§2" + game.getPlayers().size() + "§a): §2" + TextUtil.formatGamePlayerList(game.getPlayers()));
         player.sendMessage("§a- Mobs (§2" + game.getMobs().size() + "§a):");
 
-        game.getMobs().forEach(mob -> player.sendMessage("§a    - Mob: §2" + mob.getName()));
+        //game.getMobs().forEach(mob -> player.sendMessage("§a    - Mob: §2" + mob.getName()));
     }
 
     private void clearGame(Player player) {

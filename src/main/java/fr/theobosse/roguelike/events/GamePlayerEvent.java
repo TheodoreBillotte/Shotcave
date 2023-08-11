@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.GamePlayer;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

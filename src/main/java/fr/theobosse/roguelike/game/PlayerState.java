@@ -1,0 +1,5 @@
+package fr.theobosse.roguelike.game;
+
+public enum PlayerState {
+    ALIVE, FAINTED, DEAD
+}

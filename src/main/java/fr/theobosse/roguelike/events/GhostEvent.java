@@ -1,6 +1,9 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -14,8 +17,8 @@ import org.bukkit.event.player.PlayerInteractEvent;
 
 public class GhostEvent implements Listener {
     private static boolean isGhost(Player player) {
-        DataManager dataManager = new DataManager(player);
-        return dataManager.containsBoolean("is-ghost") && dataManager.getBoolean("is-ghost");
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        return gamePlayer != null && gamePlayer.isGhost();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

@@ -40,7 +40,6 @@ public class Snake implements Generator {
                 }
             }
 
-            System.out.println("KEEP RUNNING with " + stack.size() + " elements !");
             if (!findValidMove(traveledMap, maze, mov, x, z, false)) {
                 if (stack.empty()) {
                     break;

@@ -88,13 +88,11 @@ public class DungeonGenerator {
 
         for (int i = 0; i < maze.length; i++) {
             for (int j = 0; j < maze.length; j++) {
-                System.out.print((new char[]{'.', 'S', 'E', 'X', 'B'})[maze[i][j].ordinal()]);
                 if (maze[i][j] != GenerationRoomType.VOID) {
                     spawnWalls(maze, location, i, j);
                     spawnRoom(maze, location, i, j);
                 }
             }
-            System.out.println();
         }
         return new GenerationInfo(start, end, maze);
     }
@@ -274,25 +272,21 @@ public class DungeonGenerator {
             for (int m = 0; m < roomHeight; m++) {
                 if (!(i == 0 || maze[i - 1][j] == GenerationRoomType.VOID)) {
                     Block block = world.getBlockAt(x + i * roomSize - 2, y + m, z + j * roomSize + k - 1);
-                    System.out.println(block.getType().name());
                     if (block.getType().equals(toReplace))
                         block.setType(material, false);
                 }
                 if (!(i == gridSize - 1 || maze[i + 1][j] == GenerationRoomType.VOID)) {
                     Block block = world.getBlockAt(x + (i + 1) * roomSize - 1, y + m, z + j * roomSize + k - 1);
-                    System.out.println(block.getType().name());
                     if (block.getType().equals(toReplace))
                         block.setType(material, false);
                 }
                 if (!(j == 0 || maze[i][j - 1] == GenerationRoomType.VOID)) {
                     Block block = world.getBlockAt(x + i * roomSize + k - 1, y + m, z + j * roomSize - 2);
-                    System.out.println(block.getType().name());
                     if (block.getType().equals(toReplace))
                         block.setType(material, false);
                 }
                 if (!(j == gridSize - 1 || maze[i][j + 1] == GenerationRoomType.VOID)) {
                     Block block = world.getBlockAt(x + i * roomSize + k - 1, y + m, z + (j + 1) * roomSize - 1);
-                    System.out.println(block.getType().name());
                     if (block.getType().equals(toReplace))
                         block.setType(material, false);
                 }

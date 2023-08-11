@@ -38,7 +38,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             String id = args[0];
             Enemy enemy = Enemy.getEnemy(id);
             if (enemy == null) {
-                player.sendMessage("§cEnemy '"+id+"' not found.");
+                player.sendMessage("§cEnemy '" + id + "' not found.");
             }
 
             for (int i = 1; i <= nbMobSpawned; i++) {

@@ -4,9 +4,9 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
-import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -110,7 +110,7 @@ public abstract class Gun extends Weapon {
         }
 
         // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player)/100)), 0));
+        player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player) / 100)), 0));
         return true;
     }
 
@@ -155,7 +155,7 @@ public abstract class Gun extends Weapon {
 
         if (getDamage() != 0 && this.numberBullets != 1) {
             itemLore.clearBucket(2);
-            itemLore.add("§4☠ Damage per shot: §a" + getDamage() * this.numberBullets + " ❤§7 ("+ this.numberBullets + " × "+ getDamage() + " ❤)", 2);
+            itemLore.add("§4☠ Damage per shot: §a" + getDamage() * this.numberBullets + " ❤§7 (" + this.numberBullets + " × " + getDamage() + " ❤)", 2);
         }
 //        if (this.numberBullets > 1) {
 //            itemLore.add("§c☃ Bullets per shot: §a" + (int) this.numberBullets);

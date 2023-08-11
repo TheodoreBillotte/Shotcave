@@ -6,7 +6,9 @@ import fr.theobosse.roguelike.objects.Explosion;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.*;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
@@ -56,6 +58,7 @@ public class DynamiteEntity extends Enemy {
         BukkitTask runnable = new BukkitRunnable() {
             boolean isWhite = false;
             int flashTimer = 0;
+
             @Override
             public void run() {
                 flashTimer++;

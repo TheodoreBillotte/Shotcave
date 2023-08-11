@@ -21,7 +21,7 @@ public class MusicPlayer {
         String[] noteArray = melody.split(" ");
 
         this.pitchList = new ArrayList<>();
-        for (String note: noteArray) {
+        for (String note : noteArray) {
             this.pitchList.add(getPitchFromNote(note));
         }
 
@@ -75,6 +75,6 @@ public class MusicPlayer {
     }
 
     public static float getPitchFromNote(int i) {
-        return (float) Math.pow(2.0, (double)(i - 12) / 12.0);
+        return (float) Math.pow(2.0, (double) (i - 12) / 12.0);
     }
 }

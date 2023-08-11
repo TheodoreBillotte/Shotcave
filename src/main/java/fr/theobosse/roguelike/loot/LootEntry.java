@@ -12,7 +12,6 @@ import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 class LootEntry {
@@ -220,7 +219,7 @@ class LootEntryLootTable extends LootEntry {
     public ArrayList<ItemStack> getItemStackList() {
         ArrayList<ItemStack> list = new ArrayList<>();
         int amount = GameMath.randint(this.minAmount, this.maxAmount);
-        for (int i=0; i<amount; i++) {
+        for (int i = 0; i < amount; i++) {
             list.addAll(this.lootTable.getRandomItems());
         }
         return list;
@@ -228,7 +227,7 @@ class LootEntryLootTable extends LootEntry {
 
     public void dropItem(Location location) {
         int amount = GameMath.randint(this.minAmount, this.maxAmount);
-        for (int i=0; i<amount; i++) {
+        for (int i = 0; i < amount; i++) {
             this.lootTable.dropRandomItems(location);
         }
     }

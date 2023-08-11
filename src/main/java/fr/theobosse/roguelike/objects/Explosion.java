@@ -18,7 +18,7 @@ public class Explosion {
         world.spawnParticle(Particle.EXPLOSION_HUGE, explosionLoc, 1);
         world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
-        for (Entity ent: explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
+        for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
             double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
             Enemy enemy = Enemy.getEnemy(ent);
             if (ent != sourceEntity) {
@@ -37,13 +37,12 @@ public class Explosion {
         world.spawnParticle(Particle.EXPLOSION_HUGE, explosionLoc, 1);
         world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
-        for (Entity ent: explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
+        for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
             double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
             Enemy enemy = Enemy.getEnemy(ent);
             if (enemy != null) {
                 enemy.damage((Damageable) ent, null, dmg, DamageReason.EXPLOSION);
-            }
-            else if (ent instanceof Player victim && !playerFriendly) {
+            } else if (ent instanceof Player victim && !playerFriendly) {
                 victim.damage(dmg, null);
             }
         }
@@ -53,6 +52,7 @@ public class Explosion {
     /**
      * Returns the damage an entity should take when hit by the explosion. Full damage is applied if victim is within
      * half the range; otherwise it linearly decreases.
+     *
      * @param source The explosion source's location
      * @param victim The victim's location
      * @return The damage that should be applied to the victim

@@ -39,7 +39,7 @@ Rifle:
   item:
     material: "NETHERITE_HOE"
     name: "§eRifle"
-  description:  "§7Pew pew pew"
+  description: "§7Pew pew pew"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -166,13 +166,13 @@ Keytar:
   spin-particle: NOTE
   particle-spacing: 0.4
   particle-rotation-radius: 0.3
-#  melody: "c3 c3 c3 . . . b2 c3 d3 d3 d3 . . . c3 d3 d#3 d#3 d#3 . . . d3 c3 a#2 a#2 a#2 f3 a#2 . c4 c4 g3 g3 g3 g3 g3 g3 . . . . . . . . g3 f3 d#3 . . . . . . . d3 d3 . d#3 d#3 . d3 d3"
+  #  melody: "c3 c3 c3 . . . b2 c3 d3 d3 d3 . . . c3 d3 d#3 d#3 d#3 . . . d3 c3 a#2 a#2 a#2 f3 a#2 . c4 c4 g3 g3 g3 g3 g3 g3 . . . . . . . . g3 f3 d#3 . . . . . . . d3 d3 . d#3 d#3 . d3 d3"
   melody: "c3 b2 c3 d3 c3 d3 d#3 d3 c3 a#2 f3 c4 g3 g3 f3 d#3 d3 d#3 d3"
-#  particle-color:
-#    r: 40
-#    g: 40
-#    b: 40
-#  particle-size: 0.6
+  #  particle-color:
+  #    r: 40
+  #    g: 40
+  #    b: 40
+  #  particle-size: 0.6
   item:
     material: LEATHER_HORSE_ARMOR
     name: "§eKeytar"

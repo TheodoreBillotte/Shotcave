@@ -48,7 +48,7 @@ public class EnemiesEvent implements Listener {
             return;
 
         // MELEE ATTACKS
-        if (event instanceof EntityDamageByEntityEvent entityEvent){
+        if (event instanceof EntityDamageByEntityEvent entityEvent) {
             Entity damager = entityEvent.getDamager();
 
             if (damager instanceof Player player) {
@@ -73,7 +73,7 @@ public class EnemiesEvent implements Listener {
                     return;
                 }
                 weapon.onMeleeAttack(player, victim);
-                damage = event.getDamage() * (1 + (Armor.getPlayerMeleeDamage(player)/100));
+                damage = event.getDamage() * (1 + (Armor.getPlayerMeleeDamage(player) / 100));
 
                 if (weapon instanceof MeleeWeapon)
                     enemy.onDamage(damageable, damager, damage, DamageReason.MELEE);

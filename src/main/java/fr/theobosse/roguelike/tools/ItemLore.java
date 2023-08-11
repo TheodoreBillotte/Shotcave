@@ -47,7 +47,7 @@ public class ItemLore {
         else
             lore = getItemStackLore(itemStack);
 
-        for (int i=0; i < capacity; i++) {
+        for (int i = 0; i < capacity; i++) {
             lore.addAll(loreBuckets.get(i));
         }
 

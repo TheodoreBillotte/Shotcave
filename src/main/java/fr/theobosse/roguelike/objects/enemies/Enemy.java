@@ -2,16 +2,18 @@ package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.loot.LootTableManager;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
-import fr.theobosse.roguelike.loot.LootTableManager;
-import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.*;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
@@ -142,7 +144,7 @@ public class Enemy {
     public static void knockback(@NotNull Entity attacker, @NotNull Entity attacked) {
         double knockback = .4;
         Enemy enemy = Enemy.getEnemy(attacked);
-        if (enemy != null){
+        if (enemy != null) {
             knockback = enemy.getKnockback();
         }
         knockback(attacker, attacked, knockback);
@@ -175,6 +177,7 @@ public class Enemy {
     public Entity spawn(Location loc, Game game) {
         return spawn(loc, game, false, null);
     }
+
     public Entity spawn(Location loc, Player player) {
         return spawn(loc, null, false, player);
     }
@@ -224,7 +227,7 @@ public class Enemy {
         int lifeDuration = lifespan;
 
         if (summoner != null) {
-            lifeDuration = (int) (lifespan *(1 + Armor.getPlayerSummonLifeDuration(summoner)/100));
+            lifeDuration = (int) (lifespan * (1 + Armor.getPlayerSummonLifeDuration(summoner) / 100));
         }
 
         if (!isEnemy && lifespan != -1) {
@@ -317,7 +320,7 @@ public class Enemy {
         if (enemy.isDoDeathSpawn()) {
             int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(), enemy.getMaxEnemyDeathSpawn());
             for (int i = 0; i < spawnAmount; i++) {
-                enemy.getEnemyDeathSpawn().spawn(loc.clone().add(GameMath.randomDouble()*0.1, 0, GameMath.randomDouble()*0.1));
+                enemy.getEnemyDeathSpawn().spawn(loc.clone().add(GameMath.randomDouble() * 0.1, 0, GameMath.randomDouble() * 0.1));
             }
         }
 
@@ -375,7 +378,7 @@ public class Enemy {
             // TODO: move this to a proper class
             // FIXME: THIS IS COPYPASTED FROM DYNAMITE
             entDataManager.setBoolean("is-petrolled", false);
-            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble()*2, 4, GameMath.randomDouble()*2)));
+            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 4, GameMath.randomDouble() * 2)));
             Explosion.spawn(hitEntity, 5, 20, true);
         }
     }
@@ -396,7 +399,7 @@ public class Enemy {
     }
 
     public void applyIceEffect(Entity victim, Weapon weapon) {
-        if (! (victim instanceof LivingEntity entity))
+        if (!(victim instanceof LivingEntity entity))
             return;
 
         long startTime = System.currentTimeMillis();
@@ -423,28 +426,28 @@ public class Enemy {
         new BukkitRunnable() {
             @Override
             public void run() {
-            if (entity.isDead()) {
-                this.cancel();
-                return;
-            }
-            long timeRun = System.currentTimeMillis() - startTime;
-            if (timeRun >= iceLenMillis) {
-                this.cancel();
-                victimData.setBoolean("is-frozen", false);
-                armorStand.remove();
-                entity.removePotionEffect(PotionEffectType.SLOW);
-                return;
-            }
+                if (entity.isDead()) {
+                    this.cancel();
+                    return;
+                }
+                long timeRun = System.currentTimeMillis() - startTime;
+                if (timeRun >= iceLenMillis) {
+                    this.cancel();
+                    victimData.setBoolean("is-frozen", false);
+                    armorStand.remove();
+                    entity.removePotionEffect(PotionEffectType.SLOW);
+                    return;
+                }
 
-            enemy.damage(entity, null, 1, DamageReason.FROST);
-            entity.getWorld().spawnParticle(Particle.SNOWFLAKE, entity.getLocation().add(0, entity.getHeight()/2, 0), 7, 0.25, entity.getHeight()/2, 0.25, 0);
+                enemy.damage(entity, null, 1, DamageReason.FROST);
+                entity.getWorld().spawnParticle(Particle.SNOWFLAKE, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
             }
         }.runTaskTimer(RogueLike.instance, 0, 10);
     }
 
 
     public void applyPetrolEffect(Entity victim, Weapon weapon) {
-        if (! (victim instanceof LivingEntity entity))
+        if (!(victim instanceof LivingEntity entity))
             return;
 
         long startTime = System.currentTimeMillis();
@@ -476,7 +479,7 @@ public class Enemy {
                 }
 
                 //enemy.damage(entity, null, 1, DamageReason.FROST);
-                entity.getWorld().spawnParticle(Particle.SQUID_INK, entity.getLocation().add(0, entity.getHeight()/2, 0), 7, 0.25, entity.getHeight()/2, 0.25, 0);
+                entity.getWorld().spawnParticle(Particle.SQUID_INK, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
             }
         }.runTaskTimer(RogueLike.instance, 0, 5);
     }

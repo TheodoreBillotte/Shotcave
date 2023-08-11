@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.tools;
 
-import fr.theobosse.roguelike.objects.weapons.*;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -40,8 +39,9 @@ public class ConfigUtils {
     public static Vector2i getRange(ConfigurationSection section, String path) {
         return getRange(section, path, 0);
     }
+
     public static Vector2i getRange(ConfigurationSection section, String path, int defaultValue) {
-        String[] range = section.getString(path, ""+defaultValue).split("~");
+        String[] range = section.getString(path, "" + defaultValue).split("~");
         if (range.length == 1)
             return new Vector2i(Integer.parseInt(range[0]), Integer.parseInt(range[0]));
         return new Vector2i(Integer.parseInt(range[0]), Integer.parseInt(range[1]));

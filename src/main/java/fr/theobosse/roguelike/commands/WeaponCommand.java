@@ -45,7 +45,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             return false;
         }
         if (args[0].equals("*")) {
-            for (Weapon w: Weapon.weapons) {
+            for (Weapon w : Weapon.weapons) {
                 target.getInventory().addItem(w.build());
             }
             return true;

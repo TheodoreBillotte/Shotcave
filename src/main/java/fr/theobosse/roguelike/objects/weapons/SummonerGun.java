@@ -3,7 +3,10 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
-import org.bukkit.*;
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.craftbukkit.v1_20_R1.entity.CraftSnowball;
 import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
@@ -50,7 +53,7 @@ public class SummonerGun extends Gun {
         itemLore.add("§b☻ Summoned ally:", 12); // 4cd
         itemLore.add("  §b☠ Damage: §a" + this.mob.getDamage() + " ❤", 12);
         itemLore.add("  §b❤ Health: §a" + (int) this.mob.getLife() + " ❤", 12);
-        itemLore.add("  §b⌚ Lifespan: §a" + ((double) this.mob.getLifespan()/20) + "s", 12);
+        itemLore.add("  §b⌚ Lifespan: §a" + ((double) this.mob.getLifespan() / 20) + "s", 12);
     }
 
     @Override

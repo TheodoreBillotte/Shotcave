@@ -20,6 +20,7 @@ import java.util.UUID;
 
 public class Corpse {
     private final CorpseRunnable runnable;
+
     public Corpse(Player player, ArmorStand armorStand, double deathTime, Location deathLocation) {
         this.runnable = new CorpseRunnable(player, armorStand, deathTime, deathLocation);
         this.runnable.runTaskTimer(RogueLike.instance, 0, 1);

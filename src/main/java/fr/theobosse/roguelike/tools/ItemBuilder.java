@@ -288,7 +288,7 @@ public class ItemBuilder {
 //        if (lore == null)
 //            lore = new ArrayList<>();
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-        head = Bukkit.getUnsafe().modifyItemStack(head, "{display:{Name:\"{\\\"text\\\":\\\"" + name + "\\\"}\"},SkullOwner:{" + skullOwnerData +"}");
+        head = Bukkit.getUnsafe().modifyItemStack(head, "{display:{Name:\"{\\\"text\\\":\\\"" + name + "\\\"}\"},SkullOwner:{" + skullOwnerData + "}");
         ItemMeta meta = head.getItemMeta();
         if (meta == null)
             return null;

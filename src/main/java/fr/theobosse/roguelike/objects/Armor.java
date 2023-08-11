@@ -274,7 +274,7 @@ public class Armor extends ItemStack {
         if (attackSpeed != 0) {
             itemLore.add("§d\uD83D\uDDE1 Attack Speed: §a +" + attackSpeed + "%", 4);
         }
-        if  (summonLifeDuration != 0){
+        if (summonLifeDuration != 0) {
             itemLore.add("§d⌚ Ally Lifespan: §a +" + summonLifeDuration + "%", 4);
         }
         if (speed != 0) {

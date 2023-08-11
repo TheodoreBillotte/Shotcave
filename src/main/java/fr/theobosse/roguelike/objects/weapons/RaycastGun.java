@@ -3,7 +3,6 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -56,7 +55,7 @@ public class RaycastGun extends Gun {
         if (this.rangeRandomness == 0)
             itemLore.add("§9\uD83C\uDFF9 Range: §a" + this.range + "m", 4);
         else
-            itemLore.add("§9\uD83C\uDFF9 Range: §a" + (this.range-this.rangeRandomness) + "m §7-§a " + (this.range+this.rangeRandomness) + "m", 4);
+            itemLore.add("§9\uD83C\uDFF9 Range: §a" + (this.range - this.rangeRandomness) + "m §7-§a " + (this.range + this.rangeRandomness) + "m", 4);
 
         itemLore.add("§9\uD83C\uDFF9 TEST Bullet speed: §a" + this.bulletSpeed + "m/s", 4);
     }
@@ -70,7 +69,8 @@ public class RaycastGun extends Gun {
 
     /**
      * Emulates a bullet that travels gradually through time to its destination.
-     * @param player The player that is shooting
+     *
+     * @param player         The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
     private void shootTravellingBullet(Player player, Vector shootDirection) {
@@ -86,6 +86,7 @@ public class RaycastGun extends Gun {
         BukkitRunnable runnable = new BukkitRunnable() {
             double distanceTravelled = 0.0;
             double particleProgress = 0.0;
+
             @Override
             public void run() {
                 double tickVelAmount = weapon.getBulletSpeed() / 20; // Amount to travel during this iteration
@@ -100,7 +101,7 @@ public class RaycastGun extends Gun {
                     this.cancel();
                 }
                 // Disable particles if they're too close to the eyes
-                if (bulletLoc.distanceSquared(eyeLocation) >= 0.25*0.25)
+                if (bulletLoc.distanceSquared(eyeLocation) >= 0.25 * 0.25)
                     spawnParticlesLine(bulletLoc, bulletDir, tickVelAmount, particleProgress);
 
                 bulletLoc.add(tickVelocity);
@@ -117,7 +118,8 @@ public class RaycastGun extends Gun {
 
     /**
      * Emulates a bullet that travels instantly to its destination.
-     * @param player The player that is shooting
+     *
+     * @param player         The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
     // TODO: shootDirection is useless, remove it

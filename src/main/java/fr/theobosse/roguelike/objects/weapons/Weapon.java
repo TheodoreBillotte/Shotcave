@@ -3,12 +3,8 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.raycast_guns.InstrumentWeapon;
-import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.objects.weapons.summoner_guns.DynamiteWeapon;
-import fr.theobosse.roguelike.tools.Configs;
-import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.ItemBuilder;
+import fr.theobosse.roguelike.tools.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
@@ -216,13 +212,13 @@ public class Weapon {
             this.itemLore.add("§4☠ Damage: §a" + getDamage() + " ❤", 2);
         }
         if (getCooldown() != 0) {
-            itemLore.add("§d\uD83E\uDDEA Cooldown: §a" + ((double) getCooldown() /20) + "s", 5);
+            itemLore.add("§d\uD83E\uDDEA Cooldown: §a" + ((double) getCooldown() / 20) + "s", 5);
         }
         if (isFire()) {
-            itemLore.add("§e\uD83D\uDD25 Fire duration: §a" + ((double) getFireLen() /20) + "s", 7);
+            itemLore.add("§e\uD83D\uDD25 Fire duration: §a" + ((double) getFireLen() / 20) + "s", 7);
         }
         if (isIce()) {
-            itemLore.add("§b❄ Freeze duration: §a" + ((double) getIceLen() /20) + "s", 7);
+            itemLore.add("§b❄ Freeze duration: §a" + ((double) getIceLen() / 20) + "s", 7);
         }
         if (getSpeed() != 0) {
             itemLore.add("§b☄ Speed: §a+" + getSpeed(), 20);

@@ -11,8 +11,6 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 
-import java.util.Objects;
-
 public class GamePlayer {
 
     public final OfflinePlayer player;
@@ -83,7 +81,7 @@ public class GamePlayer {
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
-        for (PotionEffect effect: player.getActivePotionEffects()) {
+        for (PotionEffect effect : player.getActivePotionEffects()) {
             player.removePotionEffect(effect.getType());
         }
 

@@ -2,16 +2,10 @@ package fr.theobosse.roguelike.objects.weapons.raycast_guns;
 
 import fr.theobosse.roguelike.objects.weapons.RaycastGun;
 import fr.theobosse.roguelike.sound.MusicPlayer;
-import net.minecraft.sounds.Music;
 import org.bukkit.Location;
 import org.bukkit.Particle;
-import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.util.Vector;
-import org.joml.Matrix2d;
-import org.joml.Matrix3d;
-
-import javax.annotation.meta.Exclusive;
 
 public class InstrumentWeapon extends RaycastGun {
     private Particle spinParticle;
@@ -55,6 +49,7 @@ public class InstrumentWeapon extends RaycastGun {
         assert loc.getWorld() != null;
         loc.getWorld().spawnParticle(rayParticle, loc, 1, 0, 0, 0, .1);
     }
+
     public void spawnSpinParticle(Location loc) {
         assert loc.getWorld() != null;
         loc.getWorld().spawnParticle(spinParticle, loc, 1, 0, 0, 0, .01);
@@ -65,9 +60,9 @@ public class InstrumentWeapon extends RaycastGun {
         double x = v.getX();
         double y = v.getY();
         double z = v.getZ();
-        Vector res = new Vector(z, z,-x-y);
+        Vector res = new Vector(z, z, -x - y);
         if (res.isZero())
-            return new Vector(-y-z, x, x);
+            return new Vector(-y - z, x, x);
         return res;
     }
 

@@ -145,6 +145,7 @@ public abstract class Collectible {
 
     /**
      * Returns the string representing the floating text above the dropped item.
+     *
      * @param amount The amount stored in the item.
      * @return The string that should be displayed above the item.
      */

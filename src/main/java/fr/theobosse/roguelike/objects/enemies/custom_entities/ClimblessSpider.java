@@ -4,7 +4,6 @@ package fr.theobosse.roguelike.objects.enemies.custom_entities;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.level.Level;
 import org.bukkit.Location;
@@ -12,11 +11,9 @@ import org.bukkit.craftbukkit.v1_20_R1.CraftWorld;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 
 // NMS begin
-public class ClimblessSpider extends Spider
-{
+public class ClimblessSpider extends Spider {
     // https://www.spigotmc.org/threads/preventing-spiders-from-climbing-walls.614759/#post-4625811
-    public ClimblessSpider(EntityType<? extends Spider> entityType, Level world)
-    {
+    public ClimblessSpider(EntityType<? extends Spider> entityType, Level world) {
         super(entityType, world);
     }
 
@@ -32,8 +29,7 @@ public class ClimblessSpider extends Spider
     }
 
     @Override
-    public PathNavigation createNavigation(Level world)
-    {
+    public PathNavigation createNavigation(Level world) {
         return new GroundPathNavigation(this, world);
     }
 }

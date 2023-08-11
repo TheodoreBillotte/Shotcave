@@ -11,7 +11,6 @@ import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
-import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
 import org.joml.Vector3i;
@@ -227,7 +226,7 @@ public class Game {
         scoreboard.registerNewObjective("health-display", Criteria.HEALTH, "health");
 
         // Setup players
-        sendTitle("§l§6Level " + (currentLevel+1), "");
+        sendTitle("§l§6Level " + (currentLevel + 1), "");
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
@@ -348,7 +347,7 @@ public class Game {
             if (player == null) return;
             player.teleport(newStart);
         });
-        sendTitle("§lLevel " + (currentLevel+1), "");
+        sendTitle("§lLevel " + (currentLevel + 1), "");
     }
 
     public void broadcast(String message) {
@@ -360,7 +359,7 @@ public class Game {
     }
 
     public void sendTitle(String title, String subtitle) {
-        sendTitle(title, subtitle, 10, 20*5, 20);
+        sendTitle(title, subtitle, 10, 20 * 5, 20);
     }
 
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
@@ -374,7 +373,7 @@ public class Game {
 
     public List<GamePlayer> getAlivePlayers() {
         List<GamePlayer> list = new ArrayList<>();
-        for (GamePlayer player: players) {
+        for (GamePlayer player : players) {
             if (player.getState().equals("alive")) {
                 list.add(player);
             }

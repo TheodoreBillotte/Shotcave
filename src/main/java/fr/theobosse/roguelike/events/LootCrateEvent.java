@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -8,8 +8,6 @@ import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
-import org.bukkit.craftbukkit.v1_20_R1.block.impl.CraftInfestedRotatedPillar;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;

@@ -1,11 +1,8 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.tools.ActionUtil;
-import net.minecraft.world.level.block.CaveVinesBlock;
-import org.apache.commons.lang3.event.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -72,19 +69,19 @@ public class GamePlayerEvent implements Listener {
         event.setCancelled(!gamePlayer.getGame().getStructure().canRegen());
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onInteractWorld(PlayerInteractEvent event) {
         GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
         if (gamePlayer == null || event.getClickedBlock() == null)
             return;
 
-//        Material blockType = event.getClickedBlock().getType();
-//        if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && (
-//                blockType.equals(Material.CAVE_VINES) || blockType.equals(Material.CAVE_VINES_PLANT)
-//        )) {
-//            event.setCancelled(true);
-//            return;
-//        }
+        Material blockType = event.getClickedBlock().getType();
+        if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && (
+                blockType.equals(Material.CAVE_VINES) || blockType.equals(Material.CAVE_VINES_PLANT)
+        )) {
+            event.setCancelled(true);
+            return;
+        }
     }
 
     @EventHandler

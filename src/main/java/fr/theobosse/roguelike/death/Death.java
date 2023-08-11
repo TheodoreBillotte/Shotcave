@@ -1,35 +1,24 @@
 package fr.theobosse.roguelike.death;
 
-import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
-import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.SkullMeta;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
 
 public class Death {
-    public static double FAINT_TIME = 40_000.0;
-    public static double REVIVE_TIME = 1000;
+    public static double FAINT_TIME_MILLIS = 30_000.0;
+    public static double REVIVE_TIME_MILLIS = 1000;
 
     public static Corpse onFaint(Player player) {
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
@@ -38,7 +27,7 @@ public class Death {
             return null;
         }
         gamePlayer.getGame().broadcast("§c⚠ §l" + player.getDisplayName() + " fainted!§r§c You have " +
-                Death.FAINT_TIME / 1000 + " seconds to revive them!");
+                Death.FAINT_TIME_MILLIS / 1000 + " seconds to revive them!");
 
         (new DataManager(player)).setString("state", "fainted");
         gamePlayer.enableGhostMode();

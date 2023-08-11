@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.ui;
 
-import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;

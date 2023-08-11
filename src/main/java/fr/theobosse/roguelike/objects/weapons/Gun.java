@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -26,6 +27,7 @@ public abstract class Gun extends Weapon {
 
     private final int maxAmmo;
     private final int ammoPerShot;
+    private final boolean displayDamagePerSec;
 
     // Projectiles
     private final double spread;
@@ -44,6 +46,7 @@ public abstract class Gun extends Weapon {
         this.ammoPerShot = section.getInt("ammo-per-shot", 1);
         this.spread = section.getDouble("spread", 0.0d);
         this.numberBullets = section.getInt("number-bullets", 1);
+        this.displayDamagePerSec = section.getBoolean("display-damage-per-sec", false);
 
         // SFX
         if (section.getConfigurationSection("sound.shoot") == null)
@@ -55,7 +58,6 @@ public abstract class Gun extends Weapon {
             this.noAmmoSound = new SoundPlayer(Sound.BLOCK_IRON_DOOR_OPEN, 1.0, 1.8, 0.2);
         else
             this.noAmmoSound = new SoundPlayer(section.getConfigurationSection("sound.no-ammo"));
-
 
         this.itemLore = new ItemLore();
     }
@@ -143,9 +145,6 @@ public abstract class Gun extends Weapon {
 
         update(itemStack);
 
-//        this.initLore();
-//        itemLore.applyLore(itemStack);
-
         return itemStack;
     }
 
@@ -153,14 +152,21 @@ public abstract class Gun extends Weapon {
     public void initLore() {
         super.initLore();
 
-        if (getDamage() != 0 && this.numberBullets != 1) {
-            itemLore.clearBucket(2);
-            itemLore.add("§4☠ Damage per shot: §a" + getDamage() * this.numberBullets + " ❤§7 ("+ this.numberBullets + " × "+ getDamage() + " ❤)", 2);
+        if (getDamage() != 0) {
+            if (this.displayDamagePerSec) {
+                itemLore.clearBucket(2);
+                double damagePerSec = (getDamage() * this.numberBullets * this.burstCount) / (this.burstCount * ((double) this.burstDelay/20));
+                itemLore.add("§4☠ Damage: §a" + damagePerSec + " ❤/s§7", 2);
+
+            } else if (this.numberBullets != 1) {
+                itemLore.clearBucket(2);
+                itemLore.add("§4☠ Damage per shot: §a" + getDamage() * this.numberBullets + " ❤§7 (" + this.numberBullets + " × " + getDamage() + " ❤)", 2);
+            }
         }
 //        if (this.numberBullets > 1) {
 //            itemLore.add("§c☃ Bullets per shot: §a" + (int) this.numberBullets);
 //        }
-        if (this.burstCount > 1) {
+        if (this.burstCount > 1 && !this.displayDamagePerSec) {
             itemLore.add("§c☄ Burst: §a" + this.burstCount + " §7×§a " + ((double) this.burstDelay / 20) + "s", 3);
         }
         if (this.spread != 0) {

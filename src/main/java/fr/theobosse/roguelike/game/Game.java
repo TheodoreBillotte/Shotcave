@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -342,7 +343,11 @@ public class Game {
 
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.startPos().x * level.getRoomSize(), 0, info.startPos().z * level.getRoomSize());
-        players.forEach(gamePlayer -> gamePlayer.getPlayer().teleport(newStart));
+        players.forEach(gamePlayer -> {
+            if (!gamePlayer.isAlive())
+                gamePlayer.revive(null, newStart);
+            gamePlayer.getPlayer().teleport(newStart);
+        });
         sendLevelTitle();
     }
 

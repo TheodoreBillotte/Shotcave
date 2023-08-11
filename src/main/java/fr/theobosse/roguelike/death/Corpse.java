@@ -2,7 +2,7 @@ package fr.theobosse.roguelike.death;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
@@ -73,7 +73,7 @@ class CorpseRunnable extends BukkitRunnable {
             return;
         }
 
-        double remainingTime = Death.FAINT_TIME - (System.currentTimeMillis() - deathTime);
+        double remainingTime = Death.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
 
         // Get nearby sneaking players
         ArrayList<Entity> nearbySneakingPlayers = new ArrayList<>();
@@ -112,12 +112,12 @@ class CorpseRunnable extends BukkitRunnable {
 
             if (playerReviveBeginning != -1L && reviverGamePlayer != null && !reviverGamePlayer.isGhost()) {
                 double progress = System.currentTimeMillis() - playerReviveBeginning;
-                String progressBar = UIManager.getBar(progress, Death.REVIVE_TIME, 30);
+                String progressBar = UIManager.getBar(progress, Death.REVIVE_TIME_MILLIS, 30);
                 reviver.sendTitle("Reviving " + faintedPlayer.getDisplayName() + "...", progressBar, 0, 10, 0);
                 faintedPlayer.sendTitle(reviver.getDisplayName() + " is reviving you...", progressBar, 0, 10, 0);
 
                 // Revive player
-                if (progress >= Death.REVIVE_TIME) {
+                if (progress >= Death.REVIVE_TIME_MILLIS) {
                     reviver.resetTitle();
                     game.broadcast("§a❤ §l" + faintedPlayer.getDisplayName() + " was revived by " + reviver.getDisplayName() + "!");
 
@@ -130,9 +130,9 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Modify armor stand custom name
-        armorStand.setCustomName("⌛ " + String.format("%.2f", remainingTime / 1000) + " s " +
-                UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME * 5), 20,
-                        (remainingTime <= Death.FAINT_TIME * 0.2) ? "§c" : "§f")
+        armorStand.setCustomName("⌚ " + String.format("%.2f", remainingTime / 1000) + " s " +
+                UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME_MILLIS * 5), 20,
+                        (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f")
         );
 
         // Remove corpse after delay is over

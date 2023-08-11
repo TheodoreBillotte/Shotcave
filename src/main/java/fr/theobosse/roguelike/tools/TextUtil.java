@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.tools;
 
-import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.objects.GamePlayer;
 
 import java.util.List;
 

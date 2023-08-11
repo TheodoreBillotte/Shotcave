@@ -30,7 +30,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length == 0) {
-            sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info|stop>");
+            sender.sendMessage("§cUsage: /game <create|join|leave|add|start|clear|info|stop>");
             return true;
         }
 
@@ -38,11 +38,12 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "create" -> createGame(player, args);
             case "join" -> joinGame(player, args);
             case "leave" -> leaveGame(player);
+            case "add" -> addGame(player, args);
             case "start" -> startGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
             case "stop" -> stopGame(player);
-            default -> sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info|stop>");
+            default -> sender.sendMessage("§cUsage: /game <create|join|leave|add|start|clear|info|stop>");
         }
         return true;
     }
@@ -64,11 +65,12 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "start", "clear", "info", "stop");
+            Collections.addAll(options, "create", "join", "leave", "add", "start", "clear", "info", "stop");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);
             return completions;
+
         } else if (args.length == 2) {
             if (args[0].equals("create")) {
                 YamlConfiguration config = Configs.getConfig("games");
@@ -150,6 +152,38 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         player.sendMessage("§a★ You created a game.");
         player.sendMessage("§a★ Other players can join using §2/game join " + player.getName());
         player.sendMessage("§a★ Start the game using §2/game start.");
+    }
+
+    private void addGame(Player player, String[] args) {
+        if (args.length < 2) {
+            player.sendMessage("§cUsage: /game add <player>");
+            return;
+        }
+
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage("§cYou are not in a game.");
+            return;
+        }
+
+        Player target = player.getServer().getPlayer(args[1]);
+        if (target == null) {
+            player.sendMessage("§cThis player doesn't exist.");
+            return;
+        }
+
+        if (GameManager.getGame(target) != null) {
+            player.sendMessage("§cThis player is already in a game.");
+            return;
+        }
+
+        game.join(target);
+        game.getPlayers().forEach(gamePlayer -> {
+            if (gamePlayer.getPlayer() == target)
+                gamePlayer.getPlayer().sendMessage("§a★ You joined " + player.getName() + "'s game.");
+            else
+                gamePlayer.getPlayer().sendMessage("§a★ " + target.getName() + " joined the game.");
+        });
     }
 
     private void joinGame(Player player, String[] args) {

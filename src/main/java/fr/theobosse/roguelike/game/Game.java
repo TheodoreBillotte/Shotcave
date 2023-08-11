@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -226,7 +227,7 @@ public class Game {
         scoreboard.registerNewObjective("health-display", Criteria.HEALTH, "health");
 
         // Setup players
-        sendTitle("§l§6Level " + (currentLevel + 1), "");
+        sendLevelTitle();
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
@@ -280,7 +281,13 @@ public class Game {
 
     public void fail() {
         sendTitle("§cFailure!", "§7Better luck next time!", 10, 70, 20);
-        broadcast("☠ §cYou lost! Better luck next time!");
+        broadcast("☠ §c§lYou lost!§r§c Better luck next time!");
+        end();
+    }
+
+    public void stop() {
+        sendTitle("§cEnd", "§7The game was stopped!", 10, 70, 20);
+        broadcast("§c★ The game was stopped.");
         end();
     }
 
@@ -345,9 +352,11 @@ public class Game {
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
+            if (!player.isAlive())
+                player.revive(null, newStart);
             player.teleport(newStart);
         });
-        sendTitle("§lLevel " + (currentLevel + 1), "");
+        sendLevelTitle();
     }
 
     public void broadcast(String message) {
@@ -369,6 +378,10 @@ public class Game {
                     player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
                 }
         );
+    }
+
+    private void sendLevelTitle() {
+        sendTitle("§l§6Level " + (currentLevel+1), "");
     }
 
     public List<GamePlayer> getAlivePlayers() {

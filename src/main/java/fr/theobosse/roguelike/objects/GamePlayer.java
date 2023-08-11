@@ -1,15 +1,19 @@
-package fr.theobosse.roguelike.game;
+package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.death.Corpse;
 import fr.theobosse.roguelike.death.Death;
+import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.*;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
+
+import javax.annotation.Nullable;
 
 public class GamePlayer {
 
@@ -17,12 +21,14 @@ public class GamePlayer {
     public final Game game;
     public String state;
     public Corpse corpse;
+    private DataManager dataManager;
 
     public GamePlayer(Player player, Game game) {
         this.player = player;
         this.game = game;
         this.state = "alive";
         this.corpse = null;
+        this.dataManager = new DataManager(player);
 
         DataManager dataManager = new DataManager(player);
         dataManager.setString("state", "alive");
@@ -56,7 +62,7 @@ public class GamePlayer {
         player.hidePlayer(RogueLike.instance, player);
     }
 
-    public void revive(Player reviver, Location reviveLocation) {
+    public void revive(@Nullable Player reviver, Location reviveLocation) {
         this.state = "alive";
         this.corpse = null;
 
@@ -73,6 +79,10 @@ public class GamePlayer {
         Player player = this.player.getPlayer();
         if (player == null) return;
         player.setHealth(PlayerUtil.getPlayerMaxHeath(player));
+    }
+
+    public boolean isAlive() {
+        return this.state.equals("alive");
     }
 
     public void reset() {
@@ -97,6 +107,11 @@ public class GamePlayer {
 
         DataManager dataManager = new DataManager(player);
         dataManager.setBoolean("is-ghost", true);
+
+        for (Entity entity: player.getWorld().getEntities()) {
+            if (entity instanceof Mob mob && mob.getTarget() == player)
+                mob.setTarget(null);
+        }
     }
 
     public void disableGhostMode() {

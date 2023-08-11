@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.TextUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -17,6 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -29,7 +31,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length == 0) {
-            sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info>");
+            sender.sendMessage("§cUsage: /game <create|join|leave|add|start|clear|info|stop>");
             return true;
         }
 
@@ -37,31 +39,51 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "create" -> createGame(player, args);
             case "join" -> joinGame(player, args);
             case "leave" -> leaveGame(player);
+            case "add" -> addGame(player, args);
             case "start" -> startGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
-            default -> sender.sendMessage("§cUsage: /game <create|join|leave|start|clear|info>");
+            case "stop" -> stopGame(player);
+            default -> sender.sendMessage("§cUsage: /game <create|join|leave|add|start|clear|info|stop>");
         }
         return true;
     }
 
+    /**
+     * Tab completion for the /game command
+     * @param sender  Source of the command.  For players tab-completing a
+     *                command inside of a command block, this will be the player, not
+     *                the command block.
+     * @param command Command which was executed
+     * @param label   Alias of the command which was used
+     * @param args    The arguments passed to the command, including final
+     *                partial argument to be completed
+     * @return
+     */
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         ArrayList<String> completions = new ArrayList<>();
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "start", "clear", "info");
+            Collections.addAll(options, "create", "join", "leave", "add", "start", "clear", "info", "stop");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);
             return completions;
+
         } else if (args.length == 2) {
             if (args[0].equals("create")) {
                 YamlConfiguration config = Configs.getConfig("games");
                 if (config == null) return null;
 
                 StringUtil.copyPartialMatches(args[1], config.getKeys(false), completions);
+                Collections.sort(completions);
+                return completions;
+
+            } else if (args[0].equals("join") || args[0].equals("info")) {
+                HashMap<String, Game> games = GameManager.getGames();
+                StringUtil.copyPartialMatches(args[1], games.keySet(), completions);
                 Collections.sort(completions);
                 return completions;
             }
@@ -77,12 +99,12 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         player.sendMessage("§aGame info:");
-        player.sendMessage("§a- Name: " + game.getHost().getName());
-        player.sendMessage("§a- Structure: " + game.getStructure().getName());
-        player.sendMessage("§a- Players: " + game.getPlayers().size());
-        player.sendMessage("§a- Mobs: " + game.getMobs().size());
+        player.sendMessage("§a- Name: §2" + game.getHost().getName());
+        player.sendMessage("§a- Structure: §2" + game.getStructure().getName());
+        player.sendMessage("§a- Players (§2" + game.getPlayers().size() + "§a): §2" + TextUtil.formatGamePlayerList(game.getPlayers()));
+        player.sendMessage("§a- Mobs (§2" + game.getMobs().size() + "§a):");
 
-        game.getMobs().forEach(mob -> player.sendMessage("§a    - Mob: " + mob.getName()));
+        game.getMobs().forEach(mob -> player.sendMessage("§a    - Mob: §2" + mob.getName()));
     }
 
     private void clearGame(Player player) {
@@ -131,6 +153,38 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         player.sendMessage("§a★ You created a game.");
         player.sendMessage("§a★ Other players can join using §2/game join " + player.getName());
         player.sendMessage("§a★ Start the game using §2/game start.");
+    }
+
+    private void addGame(Player player, String[] args) {
+        if (args.length < 2) {
+            player.sendMessage("§cUsage: /game add <player>");
+            return;
+        }
+
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage("§cYou are not in a game.");
+            return;
+        }
+
+        Player target = player.getServer().getPlayer(args[1]);
+        if (target == null) {
+            player.sendMessage("§cThis player doesn't exist.");
+            return;
+        }
+
+        if (GameManager.getGame(target) != null) {
+            player.sendMessage("§cThis player is already in a game.");
+            return;
+        }
+
+        game.join(target);
+        game.getPlayers().forEach(gamePlayer -> {
+            if (gamePlayer.getPlayer() == target)
+                gamePlayer.getPlayer().sendMessage("§a★ You joined " + player.getName() + "'s game.");
+            else
+                gamePlayer.getPlayer().sendMessage("§a★ " + target.getName() + " joined the game.");
+        });
     }
 
     private void joinGame(Player player, String[] args) {
@@ -185,5 +239,15 @@ public class GameCommand implements CommandExecutor, TabCompleter {
                 else
                     receiver.sendMessage("§a" + player.getName() + " left the game.");
         });
+    }
+
+    private void stopGame(Player player) {
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage("§cYou are not in a game.");
+            return;
+        }
+
+        game.stop();
     }
 }

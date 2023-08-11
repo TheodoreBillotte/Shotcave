@@ -2,7 +2,7 @@ package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
-import org.bukkit.entity.Player;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class GameRunnable extends BukkitRunnable {

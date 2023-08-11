@@ -57,7 +57,7 @@ public class RaycastGun extends Gun {
         else
             itemLore.add("§9\uD83C\uDFF9 Range: §a" + (this.range - this.rangeRandomness) + "m §7-§a " + (this.range + this.rangeRandomness) + "m", 4);
 
-        itemLore.add("§9\uD83C\uDFF9 TEST Bullet speed: §a" + this.bulletSpeed + "m/s", 4);
+        itemLore.add("§9☄ Bullet speed: §a" + this.bulletSpeed + "m/s", 4);
     }
 
     public void shootBullet(Player player, Vector shootDirection) {

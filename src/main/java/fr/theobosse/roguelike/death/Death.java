@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.death;
 
-import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.objects.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -17,8 +17,8 @@ import org.bukkit.util.Vector;
 
 
 public class Death {
-    public static double FAINT_TIME = 40_000.0;
-    public static double REVIVE_TIME = 3000;
+    public static double FAINT_TIME_MILLIS = 30_000.0;
+    public static double REVIVE_TIME_MILLIS = 1000;
 
     public static Corpse onFaint(Player player) {
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
@@ -27,7 +27,7 @@ public class Death {
             return null;
         }
         gamePlayer.getGame().broadcast("§c⚠ §l" + player.getDisplayName() + " fainted!§r§c You have " +
-                Death.FAINT_TIME / 1000 + " seconds to revive them!");
+                Death.FAINT_TIME_MILLIS / 1000 + " seconds to revive them!");
 
         (new DataManager(player)).setString("state", "fainted");
         gamePlayer.enableGhostMode();

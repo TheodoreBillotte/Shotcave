@@ -79,7 +79,7 @@ public class DynamiteEntity extends Enemy {
                 long currentTime = System.currentTimeMillis();
                 if (currentTime - startTime > fuseTime) {
                     // Note: since we teleported the armorStand down into the ground, the knockback will not be exact, it's good enough for now
-                    Explosion.spawn(entity, range, damage, false);
+                    Explosion.spawn(entity, range, damage, true);
 
                     armorStand.remove();
                     this.cancel();

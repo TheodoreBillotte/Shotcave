@@ -5,7 +5,6 @@ import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;

@@ -3,19 +3,16 @@ package fr.theobosse.roguelike.events;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.tools.ActionUtil;
-import net.minecraft.world.level.block.CaveVinesBlock;
-import org.apache.commons.lang3.event.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
-import org.bukkit.event.player.*;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 
 public class GamePlayerEvent implements Listener {
     @EventHandler
@@ -34,9 +31,7 @@ public class GamePlayerEvent implements Listener {
         Location deathLocation = event.getEntity().getLocation();
         gamePlayer.onFaint();
         player.spigot().respawn();
-        Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
-            player.teleport(deathLocation);
-        }, 4);
+        Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> player.teleport(deathLocation), 4);
     }
 
     @EventHandler(priority = EventPriority.LOW)

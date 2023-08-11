@@ -8,12 +8,12 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.util.Vector;
 
 public class InstrumentWeapon extends RaycastGun {
-    private Particle spinParticle;
-    private double particleRotationSpeed; // Radians per meter
-    private double particleRotationRadius; // Meters
-    private double particle = Math.PI; // Radians per meter
-    private String melody;
-    private MusicPlayer musicPlayer;
+    private final Particle spinParticle;
+    private final double particleRotationSpeed; // Radians per meter
+    private final double particleRotationRadius; // Meters
+    private final double particle = Math.PI; // Radians per meter
+    private final String melody;
+    private final MusicPlayer musicPlayer;
 
 
     private int note = 0;

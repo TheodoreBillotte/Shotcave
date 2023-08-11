@@ -23,6 +23,7 @@ public class Weapon {
     public static final List<Weapon> weapons = new ArrayList<>();
     public static double LOW_AMMO_PERCENTAGE = 0.2;
     private final ConfigurationSection configSection;
+    public ItemLore itemLore;
     private String category;
     private String id;
     private String name; // This doesn't seem to be used, remove?
@@ -32,14 +33,12 @@ public class Weapon {
     private double speed;
     private double attackSpeed;
     private ArrayList<String> lore;
-
     private boolean isFire;
     private int fireLen;
     private boolean isIce;
     private int iceLen;
     private boolean isPetrol;
     private int petrolLen;
-    public ItemLore itemLore;
 
     public Weapon(ConfigurationSection section) {
         this.configSection = section;
@@ -158,6 +157,10 @@ public class Weapon {
         if (itemMeta == null || !isWeapon(itemStack))
             return null;
         return new DataManager(itemStack);
+    }
+
+    public static double getLowAmmoPercentage() {
+        return LOW_AMMO_PERCENTAGE;
     }
 
     public ItemStack build() {
@@ -308,10 +311,6 @@ public class Weapon {
 
     public ItemLore getItemLore() {
         return itemLore;
-    }
-
-    public static double getLowAmmoPercentage() {
-        return LOW_AMMO_PERCENTAGE;
     }
 
     public String getCategory() {

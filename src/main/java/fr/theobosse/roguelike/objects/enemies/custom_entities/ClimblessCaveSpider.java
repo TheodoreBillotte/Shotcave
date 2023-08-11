@@ -18,7 +18,7 @@ public class ClimblessCaveSpider extends CaveSpider {
     }
 
     public static org.bukkit.entity.CaveSpider spawn(Location location) {
-        assert ((CraftWorld) location.getWorld()) != null;
+        assert location.getWorld() != null;
         Level world = ((CraftWorld) location.getWorld()).getHandle();
 
         ClimblessCaveSpider spider = new ClimblessCaveSpider(EntityType.CAVE_SPIDER, world);

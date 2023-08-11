@@ -18,9 +18,9 @@ import org.bukkit.util.Vector;
 import java.util.function.Predicate;
 
 public class RaycastGun extends Gun {
+    public final Particle rayParticle;
     private final double range;
     private final double rangeRandomness;
-    public final Particle rayParticle;
     private final double particleSpacing;
 
     private final double bulletSpeed; // In meters per second

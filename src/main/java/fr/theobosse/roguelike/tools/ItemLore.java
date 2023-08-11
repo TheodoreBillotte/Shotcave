@@ -7,8 +7,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 
 public class ItemLore {
-    private ArrayList<ArrayList<String>> loreBuckets;
-    private int capacity;
+    private final ArrayList<ArrayList<String>> loreBuckets;
+    private final int capacity;
 
     public ItemLore() {
         this(32);

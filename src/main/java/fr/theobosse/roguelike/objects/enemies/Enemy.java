@@ -39,9 +39,8 @@ import java.util.Objects;
 public class Enemy {
 
     public static ArrayList<Enemy> enemies = new ArrayList<>();
-
-    private final double life;
     public final int damage;
+    private final double life;
     private final double speed;
     private final String name;
     private final int xp;
@@ -58,7 +57,7 @@ public class Enemy {
     private Enemy enemyDeathSpawn;
     private int minEnemyDeathSpawn;
     private int maxEnemyDeathSpawn;
-    private double range;
+    private final double range;
 
     public Enemy(ConfigurationSection config) {
         this.section = config;

@@ -86,6 +86,25 @@ public class ItemBuilder {
             dura = (short) section.getInt("durability");
     }
 
+    public static ItemStack getCustomHead(String skullOwnerData) {
+        return getCustomHead(skullOwnerData, "Player Head");
+    }
+
+    public static ItemStack getCustomHead(String skullOwnerData, String name) {//}, List<String> lore) {
+        // https://www.spigotmc.org/threads/custom-player-heads.553341/
+//        if (lore == null)
+//            lore = new ArrayList<>();
+        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+        head = Bukkit.getUnsafe().modifyItemStack(head, "{display:{Name:\"{\\\"text\\\":\\\"" + name + "\\\"}\"},SkullOwner:{" + skullOwnerData + "}");
+        ItemMeta meta = head.getItemMeta();
+        if (meta == null)
+            return null;
+        meta.setDisplayName(name);
+//        meta.setLore(lore);
+        head.setItemMeta(meta);
+        return head;
+    }
+
     @SuppressWarnings("deprecated")
     public ItemStack getItem() {
         ItemStack item;
@@ -277,24 +296,5 @@ public class ItemBuilder {
     public ItemBuilder setmaxHealth(double maxHealth) {
         this.maxHealth = maxHealth;
         return this;
-    }
-
-    public static ItemStack getCustomHead(String skullOwnerData) {
-        return getCustomHead(skullOwnerData, "Player Head");
-    }
-
-    public static ItemStack getCustomHead(String skullOwnerData, String name) {//}, List<String> lore) {
-        // https://www.spigotmc.org/threads/custom-player-heads.553341/
-//        if (lore == null)
-//            lore = new ArrayList<>();
-        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-        head = Bukkit.getUnsafe().modifyItemStack(head, "{display:{Name:\"{\\\"text\\\":\\\"" + name + "\\\"}\"},SkullOwner:{" + skullOwnerData + "}");
-        ItemMeta meta = head.getItemMeta();
-        if (meta == null)
-            return null;
-        meta.setDisplayName(name);
-//        meta.setLore(lore);
-        head.setItemMeta(meta);
-        return head;
     }
 }

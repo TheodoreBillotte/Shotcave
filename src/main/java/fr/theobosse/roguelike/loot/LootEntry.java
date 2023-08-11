@@ -177,9 +177,9 @@ class LootEntryHealth extends LootEntry {
 }
 
 class LootEntryLootTable extends LootEntry {
-    private LootTableManager lootTable;
     private final int minAmount;
     private final int maxAmount;
+    private LootTableManager lootTable;
 
     public LootEntryLootTable(ConfigurationSection config) {
         super(config);

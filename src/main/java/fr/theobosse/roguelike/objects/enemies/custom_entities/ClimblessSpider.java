@@ -18,7 +18,7 @@ public class ClimblessSpider extends Spider {
     }
 
     public static org.bukkit.entity.Spider spawn(Location location) {
-        assert ((CraftWorld) location.getWorld()) != null;
+        assert location.getWorld() != null;
         Level world = ((CraftWorld) location.getWorld()).getHandle();
 
         ClimblessSpider spider = new ClimblessSpider(EntityType.SPIDER, world);

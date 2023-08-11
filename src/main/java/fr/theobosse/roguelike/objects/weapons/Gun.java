@@ -21,19 +21,16 @@ import org.bukkit.util.Vector;
  * Weapon that is capable of shooting and holding ammo.
  */
 public abstract class Gun extends Weapon {
-    private int burstCount;
-    private int burstDelay;
-
     private final int maxAmmo;
     private final int ammoPerShot;
-
     // Projectiles
     private final double spread;
     private final int numberBullets;
-
     // SFX
     private final SoundPlayer shootSound;
     private final SoundPlayer noAmmoSound;
+    private final int burstCount;
+    private final int burstDelay;
 
     public Gun(ConfigurationSection section) {
         super(section);

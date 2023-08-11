@@ -29,10 +29,10 @@ public class Game {
     private final GameRunnable runnable;
     private final Player host;
     private final Location dungeonSpawn;
+    private final BossBar progressBossBar;
     private int currentLevel;
     private GameState state;
     private Entity boss = null;
-    private final BossBar progressBossBar;
     private int levelSpawnedMobs = 0;
 
     public Game(GameStructure structure, Player host) {

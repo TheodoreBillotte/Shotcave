@@ -28,6 +28,10 @@ public class MusicPlayer {
         this.musicLength = noteArray.length;
     }
 
+    public static float getPitchFromNote(int i) {
+        return (float) Math.pow(2.0, (double) (i - 12) / 12.0);
+    }
+
     public void playNote(int i, Location location) {
         location.getWorld().playSound(location, sound, 1.0f, getPitch(i));
     }
@@ -72,9 +76,5 @@ public class MusicPlayer {
             return 1.0f;
         }
         return (float) pitch;
-    }
-
-    public static float getPitchFromNote(int i) {
-        return (float) Math.pow(2.0, (double) (i - 12) / 12.0);
     }
 }

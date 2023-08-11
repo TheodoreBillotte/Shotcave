@@ -168,7 +168,6 @@ public class Game {
 
     public void leave(Player player) {
         if (state == GameState.IN_GAME) {
-//            player.sendMessage("§cVous ne pouvez pas quitter la partie en cours !");
             player.sendMessage("§cYou cannot leave the current game!");
             return;
         }
@@ -232,7 +231,7 @@ public class Game {
     }
 
     public void end() {
-        setState(GameState.ENDING);
+        state = GameState.ENDING;
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
             players.forEach(gamePlayer -> {
                 gamePlayer.reset();
@@ -241,7 +240,10 @@ public class Game {
                 Player player = gamePlayer.getPlayer();
                 player.teleport(structure.getLobby());
                 player.setGlowing(false);
+                player.getActivePotionEffects().clear();
+                player.getInventory().clear();
             });
+            players.clear();
             this.progressBossBar.removeAll();
             GameManager.removeGame(this);
         }, 20 * 10);

@@ -22,13 +22,9 @@ public class GameRunnable extends BukkitRunnable {
         if (game.getLevelSpawnedMobs() == 0)
             game.setLevelSpawnedMobs(game.getMobs().size());
 
-        game.getPlayers().forEach(gamePlayer -> {
-            Player player = gamePlayer.getPlayer();
-            double percentageKilled = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
-            game.getProgressBossBar().setProgress(percentageKilled);
-            game.getProgressBossBar().setTitle(game.getMobs().size() + " enemies left");
-            player.setLevel((int) (percentageKilled * 100));
-        });
+        double percentageKilled = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
+        game.getProgressBossBar().setProgress(percentageKilled);
+        game.getProgressBossBar().setTitle(game.getMobs().size() + " enemies left (" + Math.round(percentageKilled * 100) + "%)");
 
         if (game.getPlayers().isEmpty()) {
             game.end();
@@ -41,17 +37,22 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         if (state == GameState.CLEARING) {
-            if (justCleared && !isCleared()) {
+            if (justCleared && !isCleared(percentageKilled)) {
                 justCleared = false;
                 return;
             }
 
-            if (isCleared() && !justCleared) {
+            if (isCleared(percentageKilled) && !justCleared) {
                 Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
                 if (level.getBoss() != null) {
                     state = GameState.BOSS;
                     game.spawnBoss();
                 } else {
+                    if (game.getCurrentLevel() >= game.getStructure().getLevels().size() - 1) {
+                        state = GameState.ENDED;
+                        game.nextLevel();
+                        return;
+                    }
                     state = GameState.CLEARED;
                     game.levelCleared();
                 }
@@ -61,6 +62,11 @@ public class GameRunnable extends BukkitRunnable {
 
         if (state == GameState.BOSS) {
             if (game.getBoss() == null) {
+                if (game.getCurrentLevel() >= game.getStructure().getLevels().size() - 1) {
+                    state = GameState.ENDED;
+                    game.nextLevel();
+                    return;
+                }
                 state = GameState.CLEARED;
                 game.levelCleared();
             }
@@ -78,13 +84,14 @@ public class GameRunnable extends BukkitRunnable {
         }
     }
 
-    private boolean isCleared() {
-        return (double) game.getMobs().size() / (double) game.getLevelSpawnedMobs() * 100 <= 100 - game.getStructure().getEndKillPercentage();
+    private boolean isCleared(double percentageKilled) {
+        return percentageKilled * 100 <= 100 - game.getStructure().getEndKillPercentage();
     }
 
     private enum GameState {
         CLEARING,
         CLEARED,
-        BOSS
+        BOSS,
+        ENDED
     }
 }

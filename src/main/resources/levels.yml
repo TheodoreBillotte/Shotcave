@@ -1062,7 +1062,7 @@ dungeon:
           1,0,3: minecraft:sponge
           1,5,1: minecraft:cave_vines[age=6,berries=false]
           1,6,0: minecraft:cobblestone_slab[type=top,waterlogged=false]
-          1,6,1: [facing=down,open=false]
+          1,6,1: lootcrate:barrel
           1,6,2: minecraft:cobblestone_slab[type=top,waterlogged=false]
           1,7,0: minecraft:sponge
           1,7,1: minecraft:sponge

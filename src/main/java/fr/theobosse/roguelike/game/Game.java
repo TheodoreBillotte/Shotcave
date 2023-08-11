@@ -263,6 +263,9 @@ public class Game {
             });
             players.clear();
             this.progressBossBar.removeAll();
+            mobs.forEach(Entity::remove);
+            if (boss != null)
+                boss.remove();
             GameManager.removeGame(this);
         }, 20 * 10);
         runnable.cancel();

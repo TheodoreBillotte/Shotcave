@@ -1,3 +1,8 @@
+empty:
+  entries:
+    1:
+      type: EMPTY
+
 random-collectible:
   random-type: WEIGHTED
   entries:
@@ -139,32 +144,32 @@ loot-zombie:
     1:
       type: LOOT_TABLE
       loot-id: random-collectible
-      probability: 15
+      probability: 10
 
 loot-skeleton:
   entries:
     2:
       type: LOOT_TABLE
       loot-id: random-collectible
-      probability: 15
+      probability: 10
 
 loot-spider:
   entries:
     1:
       type: LOOT_TABLE
       loot-id: random-collectible
-      probability: 15
+      probability: 10
 
 loot-minerzombie:
   entries:
-#    1:
-#      type: LOOT_TABLE
-#      loot-id: random-collectible
-#      probability: 15
+    1:
+      type: LOOT_TABLE
+      loot-id: random-collectible
+      probability: 10
     2:
       type: LOOT_TABLE
       loot-id: random-miner-armor
-      probability: 100
+      probability: 20
 
 loot-cavewarden:
   entries:

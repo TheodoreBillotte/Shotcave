@@ -10,6 +10,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.MainHand;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
@@ -33,15 +34,15 @@ public class RaycastGun extends Gun {
 
         this.range = section.getDouble("range");
         this.rangeRandomness = section.getDouble("range-randomness");
-        this.rayParticle = Particle.valueOf(section.getString("ray-particle", "REDSTONE"));
         this.bulletSpeed = section.getDouble("bullet-speed", 0f);
 
+        this.rayParticle = Particle.valueOf(section.getString("ray-particle", "REDSTONE"));
         this.particleSpacing = section.getDouble("particle-spacing", 0.1f);
         this.particleSize = section.getDouble("particle-size", 0.3f);
         this.particleColor = Color.fromRGB(
-                section.getInt("particle-color.r", 128),
-                section.getInt("particle-color.g", 128),
-                section.getInt("particle-color.b", 128)
+                section.getInt("particle-color.r", 50),
+                section.getInt("particle-color.g", 50),
+                section.getInt("particle-color.b", 50)
         );
 
         this.hitCondition = (e) -> (
@@ -98,7 +99,9 @@ public class RaycastGun extends Gun {
                     onRaytraceHit(rayTraceResult, bulletLoc, player);
                     this.cancel();
                 }
-                spawnParticlesLine(bulletLoc, bulletDir, tickVelAmount, particleProgress);
+                // Disable particles if they're too close to the eyes
+                if (bulletLoc.distanceSquared(eyeLocation) >= 0.25*0.25)
+                    spawnParticlesLine(bulletLoc, bulletDir, tickVelAmount, particleProgress);
 
                 bulletLoc.add(tickVelocity);
                 particleProgress = (particleProgress + tickVelAmount) % particleSpacing;
@@ -117,6 +120,7 @@ public class RaycastGun extends Gun {
      * @param player The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
+    // TODO: shootDirection is useless, remove it
     public void shootInstantBullet(Player player, Vector shootDirection) {
         RaycastGun weapon = this;
         World world = player.getWorld();
@@ -131,9 +135,31 @@ public class RaycastGun extends Gun {
             onRaytraceHit(rayTraceResult, eyeLocation, player);
 
         // Particles
-        double maxDist = (rayTraceResult == null) ?
-                localRange : eyeLocation.distance(rayTraceResult.getHitPosition().toLocation(world));
-        spawnParticlesLine(player.getEyeLocation(), shootDirection, maxDist);
+        Location endLocation = getBulletEndLocation(rayTraceResult, eyeLocation, shootDirection, localRange);
+        double maxDist = (rayTraceResult == null) ? localRange : eyeLocation.distance(endLocation);
+
+        Location startLocation = getBulletStartLocation(eyeLocation, shootDirection, player.getMainHand());
+        Vector particleDirection = endLocation.toVector().subtract(startLocation.toVector()).normalize();
+
+        spawnParticlesLine(startLocation, particleDirection, maxDist);
+    }
+
+    public Location getBulletStartLocation(Location eyeLocation, Vector shootDirection, MainHand hand) {
+        Location upDirection = eyeLocation.clone();
+        upDirection.setPitch(eyeLocation.getPitch() - 90);
+        // Slightly offset the start position to the right so that it's not in the middle of the view
+        Vector rightVector = shootDirection.getCrossProduct(upDirection.getDirection());
+
+        Location startLocation = eyeLocation.clone().add(rightVector.multiply(0.25 * (hand == MainHand.RIGHT ? 1 : -1)));
+
+        return startLocation;
+    }
+
+    public Location getBulletEndLocation(RayTraceResult rayTraceResult, Location eyeLocation, Vector shootDirection, double localRange) {
+        return (rayTraceResult == null) ?
+                eyeLocation.clone().add(shootDirection.clone().multiply(localRange)) :
+                rayTraceResult.getHitPosition().toLocation(eyeLocation.getWorld());
+
     }
 
     public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist) {

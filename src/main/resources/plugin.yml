@@ -26,6 +26,9 @@ commands:
     aliases: [ hp ]
     description: Give health collectibles to a player
     usage: /health <quantity> [player|@drop]
+  feed:
+    description: Give full hunger to a player
+    usage: /feed [player]
   generate:
     aliases: [ gen ]
     description: Generate a dungeon

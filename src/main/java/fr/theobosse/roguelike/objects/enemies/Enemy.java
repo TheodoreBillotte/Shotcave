@@ -19,7 +19,6 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -125,8 +124,10 @@ public class Enemy {
             ConfigurationSection enemyConfig = Objects.requireNonNull(config.getConfigurationSection(id));
             switch (enemyConfig.getString("enemy-class", "Enemy")) {
                 case "Enemy" -> enemies.add(new Enemy(enemyConfig));
-                case "SpiderEnemy" -> enemies.add(new SpiderEnemy(enemyConfig));
-                case "DynamiteStick" -> enemies.add(new DynamiteEntity(enemyConfig));
+                case "BabySpider" -> enemies.add(new BabySpider(enemyConfig));
+                case "MotherSpider" -> enemies.add(new MotherSpider(enemyConfig));
+                case "DynamiteEntity" -> enemies.add(new DynamiteEntity(enemyConfig));
+                case "TNTZombie" -> enemies.add(new TNTZombie(enemyConfig));
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
@@ -291,7 +292,7 @@ public class Enemy {
     }
 
     public void die(Entity entity) {
-        if (entity.isDead()){return;}
+        if (entity.isDead()) return;
 
         if (entity instanceof Tameable tameable) {
             tameable.setOwner(null);

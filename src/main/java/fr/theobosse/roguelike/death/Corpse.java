@@ -32,7 +32,7 @@ public class Corpse {
 }
 
 class CorpseRunnable extends BukkitRunnable {
-    private final Player player;
+    private final Player faintedPlayer;
     private final UUID playerUUID;
     private final ArmorStand armorStand;
     private final double deathTime;
@@ -43,7 +43,7 @@ class CorpseRunnable extends BukkitRunnable {
     private final Game game;
 
     public CorpseRunnable(Player player, ArmorStand armorStand, double deathTime, Location deathLocation) {
-        this.player = player;
+        this.faintedPlayer = player;
         this.game = GameManager.getGame(player);
         this.playerUUID = player.getUniqueId();
         this.armorStand = armorStand;
@@ -61,7 +61,7 @@ class CorpseRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        GamePlayer gamePlayer = GameManager.getGamePlayer(faintedPlayer);
         if (gamePlayer == null) {
             armorStand.remove();
             this.cancel();
@@ -85,17 +85,17 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Update crouch timers
-        for (GamePlayer iGamePlayer : GameManager.getGame(player).getPlayers()) {
+        for (GamePlayer iGamePlayer : GameManager.getGame(faintedPlayer).getPlayers()) {
             Player iPlayer = iGamePlayer.getPlayer();
             if (nearbySneakingPlayers.contains(iPlayer)) {
                 if (iPlayer.isSneaking()) {
                     // New sneaking player
                     if (this.revivingPlayers.get(iPlayer) == -1L) {
-                        game.broadcast("§6❤ " + iPlayer.getDisplayName() + " is reviving " + player.getDisplayName() + "...");
+                        game.broadcast("§6❤ " + iPlayer.getDisplayName() + " is reviving " + faintedPlayer.getDisplayName() + "...");
                         this.revivingPlayers.put(iPlayer, System.currentTimeMillis());
                     }
                 } else {
-                    // Non-sneaking player marked as sneaking
+                    // Remove non-sneaking player marked as sneaking
                     if (this.revivingPlayers.get(iPlayer) != -1L)
                         this.revivingPlayers.put(iPlayer, -1L);
                 }
@@ -108,21 +108,21 @@ class CorpseRunnable extends BukkitRunnable {
         for (Map.Entry<Player, Long> entry : this.revivingPlayers.entrySet()) {
             double playerReviveBeginning = entry.getValue();
             Player reviver = entry.getKey();
-            GamePlayer revivorGamePlayer = GameManager.getGamePlayer(player);
+            GamePlayer reviverGamePlayer = GameManager.getGamePlayer(reviver);
 
-            if (playerReviveBeginning != -1L && revivorGamePlayer != null && !revivorGamePlayer.isGhost()) {
+            if (playerReviveBeginning != -1L && reviverGamePlayer != null && !reviverGamePlayer.isGhost()) {
                 double progress = System.currentTimeMillis() - playerReviveBeginning;
                 String progressBar = UIManager.getBar(progress, Death.REVIVE_TIME, 30);
-                reviver.sendTitle("Reviving " + player.getDisplayName() + "...", progressBar, 0, 10, 0);
-                player.sendTitle(reviver.getDisplayName() + " is reviving you...", progressBar, 0, 10, 0);
+                reviver.sendTitle("Reviving " + faintedPlayer.getDisplayName() + "...", progressBar, 0, 10, 0);
+                faintedPlayer.sendTitle(reviver.getDisplayName() + " is reviving you...", progressBar, 0, 10, 0);
 
                 // Revive player
                 if (progress >= Death.REVIVE_TIME) {
                     reviver.resetTitle();
-                    game.broadcast("§a❤ §l" + player.getDisplayName() + " was revived by " + reviver.getDisplayName() + "!");
+                    game.broadcast("§a❤ §l" + faintedPlayer.getDisplayName() + " was revived by " + reviver.getDisplayName() + "!");
 
                     gamePlayer.revive(reviver, deathLocation);
-                    player.getInventory().setContents(inventory);
+                    faintedPlayer.getInventory().setContents(inventory);
                     armorStand.remove();
                     this.cancel();
                 }
@@ -138,7 +138,7 @@ class CorpseRunnable extends BukkitRunnable {
         // Remove corpse after delay is over
         if (remainingTime < 0) {
             armorStand.remove();
-            game.broadcast("§c☠§l " + player.getDisplayName() + " died!");
+            game.broadcast("§c☠§l " + faintedPlayer.getDisplayName() + " died!");
             gamePlayer.onDeath();
             this.cancel();
         }

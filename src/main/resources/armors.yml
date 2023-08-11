@@ -3,21 +3,21 @@
 #    material: PLAYER_HEAD
 #    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
 
+
+########################### TNT Armor ################################
 TNTHead:
   item:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/cc568a152db570593cc89fabc031becdb9bdbddd1ebb9037ebae48da98f0e7c7
-
-########################### TNT Armor ################################
 
 TNTChestplate:
   defense: 3
   item:
     material: LEATHER_CHESTPLATE
     color:
-      r: 255
-      g: 0
-      b: 0
+      r: 193
+      g: 60
+      b: 20
 
 TNTLeggings:
   defense: 2
@@ -34,8 +34,8 @@ TNTBoots:
     material: LEATHER_BOOTS
     color:
       r: 128
-      g: 128
-      b: 128
+      g: 0
+      b: 0
 
 ########################### Miner Armor ################################
 

@@ -168,6 +168,7 @@ public class Game {
 
     public void leave(Player player) {
         if (state == GameState.IN_GAME) {
+//            player.sendMessage("§cVous ne pouvez pas quitter la partie en cours !");
             player.sendMessage("§cYou cannot leave the current game!");
             return;
         }
@@ -232,6 +233,13 @@ public class Game {
 
     public void end() {
         state = GameState.ENDING;
+
+        players.forEach(gamePlayer -> {
+            gamePlayer.reset();
+            if (gamePlayer.corpse != null)
+                gamePlayer.corpse.cancel();
+        });
+
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
             players.forEach(gamePlayer -> {
                 gamePlayer.reset();

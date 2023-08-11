@@ -40,25 +40,26 @@ MinerZombie:
 TNTZombie:
   hp: 20
   name: "TNT Zombie"
-  damage: 1
-  speed: 1
-  xp: 10
+  enemy-class: TNTZombie
+  damage: 4
+  explosion-damage: 15
+  range: 5
+
   entity-type: ZOMBIE
-  is-enemy: true
-  loot-id: loot-minerzombie
+  loot-id: empty
   equipment:
     helmet:
       type: ARMOR
       armor-type: TNTHead
     chestplate:
       type: ARMOR
-      armor-type: MinerChestplate
+      armor-type: TNTChestplate
     leggings:
       type: ARMOR
-      armor-type: MinerLeggings
+      armor-type: TNTLeggings
     boots:
       type: ARMOR
-      armor-type: MinerBoots
+      armor-type: TNTBoots
 
 
 Skeleton:
@@ -100,10 +101,10 @@ Rookie:
       armor-type: RookieBoots
 
 
-Spider:
+BabySpider:
   hp: 5
-  enemy-class: SpiderEnemy
-  name: "§4Spider"
+  enemy-class: BabySpider
+  name: "§4Baby Spider"
   damage: 1
   speed: 1
   entity-type: CAVE_SPIDER
@@ -113,13 +114,14 @@ Spider:
 MotherSpider:
   hp: 30
   name: "§4Mother Spider"
+  enemy-class: MotherSpider
   damage: 4
   speed: 1
   entity-type: SPIDER
   is-enemy: true
   loot-id: loot-spider
   death-spawn:
-    enemy-id: Spider
+    enemy-id: BabySpider
     amount: 3~5
 
 CaveWarden:
@@ -167,9 +169,9 @@ SuperSilverfish:
   mob-life-duration: 200
 
 
-DynamiteStick:
+DynamiteEntity:
   hp: 5
-  enemy-class: DynamiteStick
+  enemy-class: DynamiteEntity
   name: "§4Dynamite Stick"
   is-enemy: false
   damage: 20

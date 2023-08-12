@@ -4,7 +4,6 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.objects.GamePlayer;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -395,7 +394,7 @@ public class Game {
     public List<GamePlayer> getAlivePlayers() {
         List<GamePlayer> list = new ArrayList<>();
         for (GamePlayer player : players) {
-            if (player.getState().equals("alive")) {
+            if (player.getState() == PlayerState.ALIVE) {
                 list.add(player);
             }
         }

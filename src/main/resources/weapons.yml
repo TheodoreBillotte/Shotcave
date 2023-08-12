@@ -88,7 +88,7 @@ DoubleBarreledShotgun:
   number-bullets: 6
   item:
     material: "SHEARS"
-    name: "§eDouble-Barreled Shotgun:"
+    name: "§eDouble-Barreled Shotgun"
   description: "§7Bang Bang!!!"
   sound:
     shoot:

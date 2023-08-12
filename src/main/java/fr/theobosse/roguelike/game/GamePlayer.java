@@ -1,10 +1,11 @@
-package fr.theobosse.roguelike.objects;
+package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.death.Corpse;
 import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -20,17 +21,15 @@ public class GamePlayer {
 
     public final OfflinePlayer player;
     public final Game game;
-    public String state;
+    public PlayerState state;
     public Corpse corpse;
-    private final DataManager dataManager;
+    public boolean isGhost;
 
     public GamePlayer(Player player, Game game) {
         this.player = player;
         this.game = game;
-        this.state = "alive";
+        this.state = PlayerState.ALIVE;
         this.corpse = null;
-        this.dataManager = new DataManager(player);
-        dataManager.setString("state", "alive");
     }
 
     public Game getGame() {
@@ -44,17 +43,20 @@ public class GamePlayer {
     public void onFaint() {
         Player player = this.player.getPlayer();
         if (player == null) return;
-        this.state = "fainted";
+        this.state = PlayerState.FAINTED;
         this.corpse = Death.onFaint(player);
+
+        this.game.broadcast("§c⚠ §l" + player.getDisplayName() + " fainted!§r§c You have " +
+                Death.FAINT_TIME_MILLIS / 1000 + " seconds to revive them!");
+
+        this.enableGhostMode();
     }
 
     public void onDeath() {
         Player player = this.player.getPlayer();
         if (player == null) return;
-        this.state = "dead";
+        this.state = PlayerState.DEAD;
         this.corpse = null;
-        DataManager dataManager = new DataManager(player);
-        dataManager.setString("state", "dead");
 
         enableGhostMode();
 
@@ -62,15 +64,26 @@ public class GamePlayer {
     }
 
     public void revive(@Nullable Player reviver, Location reviveLocation) {
-        this.state = "alive";
-        this.corpse = null;
+        this.state = PlayerState.ALIVE;
+
+        if (reviver != null)
+            game.broadcast("§a❤ §l" + player.getName() + " was revived by " + reviver.getName() + "!");
+
+        Player player = this.player.getPlayer();
+        if (player == null) {
+            DebugUtil.warning("GamePlayer.revive: attempt to revive offline player");
+            return;
+        }
+
+        if (this.corpse != null) {
+            player.getInventory().setContents(this.corpse.getInventory());
+            this.corpse.cancel();
+            this.corpse = null;
+        }
 
         disableGhostMode();
         reset();
-
         refillHealth();
-        Player player = this.player.getPlayer();
-        if (player == null) return;
         player.teleport(reviveLocation);
     }
 
@@ -81,7 +94,7 @@ public class GamePlayer {
     }
 
     public boolean isAlive() {
-        return this.state.equals("alive");
+        return this.state == PlayerState.ALIVE;
     }
 
     public void reset() {
@@ -94,8 +107,7 @@ public class GamePlayer {
             player.removePotionEffect(effect.getType());
         }
 
-        DataManager dataManager = new DataManager(player);
-        dataManager.setBoolean("is-ghost", false);
+        isGhost = false;
     }
 
     public void enableGhostMode() {
@@ -104,11 +116,10 @@ public class GamePlayer {
         player.setInvisible(true);
         player.setGlowing(false);
 
-        DataManager dataManager = new DataManager(player);
-        dataManager.setBoolean("is-ghost", true);
+        isGhost = true;
 
         for (Entity entity: player.getWorld().getEntities()) {
-            if (entity instanceof Mob mob && mob.getTarget() == player)
+            if (entity instanceof Mob mob && mob.getTarget() != null && mob.getTarget().getUniqueId() == player.getUniqueId())
                 mob.setTarget(null);
         }
     }
@@ -119,8 +130,7 @@ public class GamePlayer {
         player.setInvisible(false);
         player.setGlowing(true);
 
-        DataManager dataManager = new DataManager(player);
-        dataManager.setBoolean("is-ghost", false);
+        isGhost = false;
     }
 
     public void hideToAllPlayers() {
@@ -140,17 +150,10 @@ public class GamePlayer {
     }
 
     public boolean isGhost() {
-        Player player = this.player.getPlayer();
-        if (player == null) return false;
-        DataManager dataManager = new DataManager(player);
-        return dataManager.containsBoolean("is-ghost") && dataManager.getBoolean("is-ghost");
+        return this.isGhost;
     }
 
-    public String getState() {
+    public PlayerState getState() {
         return this.state;
-//        DataManager dataManager = new DataManager(player);
-//        if (!dataManager.containsString("state"))
-//            return "";
-//        return dataManager.getString("state");
     }
 }

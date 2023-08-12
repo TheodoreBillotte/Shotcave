@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.manager;
 
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.GamePlayer;
+import fr.theobosse.roguelike.game.GamePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;

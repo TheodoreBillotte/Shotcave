@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.objects.GamePlayer;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DebugUtil;

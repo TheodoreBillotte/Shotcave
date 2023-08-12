@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.death;
 
-import fr.theobosse.roguelike.objects.GamePlayer;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -26,11 +26,6 @@ public class Death {
             DebugUtil.warning("Death.onFaint: function called on player that is not in a game");
             return null;
         }
-        gamePlayer.getGame().broadcast("§c⚠ §l" + player.getDisplayName() + " fainted!§r§c You have " +
-                Death.FAINT_TIME_MILLIS / 1000 + " seconds to revive them!");
-
-        (new DataManager(player)).setString("state", "fainted");
-        gamePlayer.enableGhostMode();
 
         Location location = player.getLocation();
 

@@ -6,8 +6,6 @@ prefix: RogueLike
 authors: [ Theobosse, Yolwoocle, Gouspourd ]
 description: Plugin de RogueLike sur Minecraft par des gens cons :))))
 website: yolwoocle.github.io
-log-villager-deaths: false
-log-named-deaths: false
 commands:
   weapon:
     aliases: [ wp ]

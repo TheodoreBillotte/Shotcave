@@ -2,7 +2,7 @@ package fr.theobosse.roguelike.death;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.GamePlayer;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
@@ -29,6 +29,10 @@ public class Corpse {
     public void cancel() {
         this.runnable.getArmorStand().remove();
         this.runnable.cancel();
+    }
+
+    public ItemStack[] getInventory() {
+        return runnable.getInventory();
     }
 }
 
@@ -62,8 +66,8 @@ class CorpseRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        GamePlayer gamePlayer = GameManager.getGamePlayer(faintedPlayer);
-        if (gamePlayer == null) {
+        GamePlayer faintedGamePlayer = GameManager.getGamePlayer(faintedPlayer);
+        if (faintedGamePlayer == null) {
             armorStand.remove();
             this.cancel();
             return;
@@ -120,13 +124,10 @@ class CorpseRunnable extends BukkitRunnable {
 
                 // Revive player
                 if (progress >= Death.REVIVE_TIME_MILLIS) {
-                    reviver.resetTitle();
-                    game.broadcast("§a❤ §l" + faintedPlayer.getDisplayName() + " was revived by " + reviver.getDisplayName() + "!");
 
-                    gamePlayer.revive(reviver, deathLocation);
-                    faintedPlayer.getInventory().setContents(inventory);
-                    armorStand.remove();
-                    this.cancel();
+                    reviver.resetTitle();
+                    faintedPlayer.resetTitle();
+                    faintedGamePlayer.revive(reviver, deathLocation);
                 }
             }
         }
@@ -141,12 +142,17 @@ class CorpseRunnable extends BukkitRunnable {
         if (remainingTime < 0) {
             armorStand.remove();
             game.broadcast("§c☠§l " + faintedPlayer.getDisplayName() + " died!");
-            gamePlayer.onDeath();
+            faintedGamePlayer.onDeath();
             this.cancel();
         }
     }
 
+
     public ArmorStand getArmorStand() {
         return armorStand;
+    }
+
+    public ItemStack[] getInventory() {
+        return inventory;
     }
 }

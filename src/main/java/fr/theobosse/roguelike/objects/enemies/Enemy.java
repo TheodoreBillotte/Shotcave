@@ -313,7 +313,7 @@ public class Enemy {
         Location loc = entity.getLocation();
         if (section == null) return;
 
-        ((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
+        //((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
         enemy.getLootTableManager().dropRandomItems(entity.getLocation());
 
         if (enemy.isDoDeathSpawn()) {

@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.objects.GamePlayer;
+import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -43,9 +44,13 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                 }
             }
             case "info" -> {
-                DataManager playerDataManager = new DataManager(player);
-                player.sendMessage("is ghost: " + playerDataManager.getBoolean("is-ghost"));
-                player.sendMessage("state: " + playerDataManager.getString("state"));
+                GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+                if (gamePlayer == null) {
+                    player.sendMessage("§cYou are not in a game!");
+                    return false;
+                }
+                player.sendMessage("is ghost: " + gamePlayer.isGhost());
+                player.sendMessage("state: " + gamePlayer.getState());
             }
         }
 

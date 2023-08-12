@@ -30,7 +30,7 @@ weapon:
     damage: "§4☠ Dégâts : §a{0} ❤"
     damage-per-sec: "§4☠ Dégâts : §a{0} ❤/s§7"
     damage-per-shot: "§4☠ Dégâts par tir : §a{0} ❤§7 ({1} × {2} ❤)"
-    cooldown: "§d\uD83E\uDDEA Temps de recharge : §a{0}s"
+    cooldown: "§d\uD83E\uDDEA Recharge : §a{0}s"
     burst: "§c☄ Rafale : §a{0} §7×§a {1}s"
     spread: "§9◎ Écart des balles : §a{0}"
     speed: "§b☄ Vitesse : §a+{0}"

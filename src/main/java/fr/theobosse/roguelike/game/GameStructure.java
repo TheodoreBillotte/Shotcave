@@ -31,6 +31,7 @@ public class GameStructure {
     private final int dungeonSize;
     private final double endKillPercentage;
     private final int dungeonHeight;
+    private final int mobSpawnProtection;
 
     public GameStructure(ConfigurationSection section) {
         this.name = section.getName();
@@ -42,6 +43,7 @@ public class GameStructure {
         this.dungeonSize = section.getInt("dungeon-size", 500);
         this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.dungeonHeight = section.getInt("dungeon-height", 120);
+        this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         String worldName = section.getString("world");
 
         if (worldName == null)
@@ -122,6 +124,10 @@ public class GameStructure {
 
     public int getDungeonHeight() {
         return dungeonHeight;
+    }
+
+    public int getMobSpawnProtection() {
+        return mobSpawnProtection;
     }
 
     public static class GameDifficulty {

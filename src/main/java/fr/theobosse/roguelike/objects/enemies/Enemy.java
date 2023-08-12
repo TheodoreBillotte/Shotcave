@@ -186,7 +186,6 @@ public class Enemy {
             return null;
 
         Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
-
         return assignProperties(spawnedEntity, game, isBoss, summoner);
     }
 

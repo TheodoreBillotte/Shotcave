@@ -29,7 +29,8 @@ public class GameManager {
     }
 
     public static Game getGame(Player player) {
-        return players.get(player.getUniqueId()).getGame();
+        GamePlayer gamePlayer = getGamePlayer(player);
+        return gamePlayer == null ? null : gamePlayer.getGame();
     }
 
     public static Game getGame(String name) {

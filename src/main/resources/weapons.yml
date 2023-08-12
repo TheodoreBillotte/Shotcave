@@ -434,34 +434,6 @@ WandOfTheSilverfish:
       random-offset: 0.2
 
 
-TestWand:
-  category: summoner
-  sub-category: raycast
-  projectile: STONE_BUTTON
-  projectile-speed: .75
-  max-ammo: 50
-  ammo-per-shot: 1
-  damage: 0
-  cooldown: 10
-  #  attack-speed: 0.1
-  durability: 100
-  summon-mob: SuperSilverfish
-  item:
-    material: "WHEAT"
-    name: "§eWand Of The Test"
-  description: "§7TRO BO"
-  sound:
-    shoot:
-      name: "ENTITY_FIREWORK_ROCKET_BLAST"
-      volume: 1.0
-      pitch: 1.2
-      random-offset: 0.2
-    no-ammo:
-      name: "BLOCK_IRON_DOOR_OPEN"
-      pitch: 2.0
-      random-offset: 0.2
-
-
 Dynamite:
   category: dynamite
   sub-category: projectile

@@ -17,6 +17,8 @@ import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.translation.Language;
+import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -42,6 +44,8 @@ public final class RogueLike extends JavaPlugin {
         Generators.addGenerator("SNAKE", Snake.class);
 
         // CONFIGS
+        Text.registerTranslationFile("en");
+        Text.registerTranslationFile("fr");
         Configs.register("weapons");
         Configs.register("armors");
         Configs.register("mobs");
@@ -52,11 +56,11 @@ public final class RogueLike extends JavaPlugin {
         Configs.load();
 
         // LOAD CLASSES
+        Text.load("en");
         Collectible.load();
         Armor.load();
         Enemy.load();
         Weapon.load();
-
         LootCrate.load();
         Level.load();
         GameStructure.load();

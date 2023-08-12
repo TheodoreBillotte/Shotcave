@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -22,7 +23,7 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
 
         if (!(commandSender instanceof Player)) {
-            commandSender.sendMessage("§cYou cannot give this item to the console");
+            commandSender.sendMessage(Text.get("command.generic.run-by-console"));
             return false;
         }
 
@@ -31,12 +32,12 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
             Player p = Bukkit.getPlayer(args[1]);
 
             if (am == null) {
-                commandSender.sendMessage("§cArmor not found!");
+                commandSender.sendMessage(Text.format("command.armor.not-found", args[0]));
                 return false;
             }
 
             if (p == null) {
-                commandSender.sendMessage("§cPlayer not found!");
+                commandSender.sendMessage(Text.format("command.generic.invalid-player", args[1]));
                 return false;
             }
 
@@ -45,13 +46,13 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
             Armor am = Armor.getArmor(args[0]);
 
             if (am == null) {
-                commandSender.sendMessage("§cArmor not found!");
+                commandSender.sendMessage(Text.format("command.armor.not-found", args[0]));
                 return false;
             }
 
             ((Player) commandSender).getInventory().addItem(am.build());
         } else {
-            commandSender.sendMessage("§cFormat: /armor <armor> [player]");
+            commandSender.sendMessage(Text.format("command.generic.usage", "/armor <armor> [player]"));
         }
         return true;
     }

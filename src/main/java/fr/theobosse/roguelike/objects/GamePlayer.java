@@ -8,8 +8,9 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.PlayerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.*;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 
@@ -21,7 +22,7 @@ public class GamePlayer {
     public final Game game;
     public String state;
     public Corpse corpse;
-    private DataManager dataManager;
+    private final DataManager dataManager;
 
     public GamePlayer(Player player, Game game) {
         this.player = player;
@@ -29,8 +30,6 @@ public class GamePlayer {
         this.state = "alive";
         this.corpse = null;
         this.dataManager = new DataManager(player);
-
-        DataManager dataManager = new DataManager(player);
         dataManager.setString("state", "alive");
     }
 

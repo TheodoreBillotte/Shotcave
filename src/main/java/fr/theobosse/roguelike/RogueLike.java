@@ -66,6 +66,7 @@ public final class RogueLike extends JavaPlugin {
         GameStructure.load();
 
         // COMMANDS
+        Objects.requireNonNull(getCommand("language")).setExecutor(new LanguageCommand());
         Objects.requireNonNull(getCommand("lootcrate")).setExecutor(new LootCrateCommand());
         Objects.requireNonNull(getCommand("weapon")).setExecutor(new WeaponCommand());
         Objects.requireNonNull(getCommand("armor")).setExecutor(new ArmorCommand());

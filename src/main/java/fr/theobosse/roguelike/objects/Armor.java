@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.tools.*;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -251,34 +252,38 @@ public class Armor extends ItemStack {
 
         ItemLore itemLore = new ItemLore();
         if (defense != 0) {
-            itemLore.add("§e\uD83D\uDEE1 Defense: §a" + defense, 2);
+//            itemLore.add("§e\uD83D\uDEE1 Defense: §a" + defense, 2);
+            itemLore.add(Text.format("armor.lore.defense", defense), 2);
             itemBuilder.setDefense(defense);
         }
         if (defenseToughness != 0) {
-            itemLore.add("§e⛨ Defense Toughness: §a" + defenseToughness, 2);
+//            itemLore.add("§e⛨ Defense Toughness: §a" + defenseToughness, 2);
+            itemLore.add(Text.format("armor.lore.defense-toughness", defenseToughness), 2);
             itemBuilder.setDefenseToughness(defenseToughness);
         }
         if (maxHealth != 0) {
-            itemLore.add("§c❤ Max Health: §a" + maxHealth + " ❤", 3);
+//            itemLore.add("§c❤ Max Health: §a" + maxHealth + " ❤", 3);
+            itemLore.add(Text.format("armor.lore.max-health", maxHealth), 3);
             itemBuilder.setmaxHealth(maxHealth);
         }
         if (bulletDamage != 0) {
-            itemLore.add("§4\uD83C\uDFF9 Bullet Damage: §a +" + bulletDamage + "%", 4);
+//            itemLore.add("§4\uD83C\uDFF9 Bullet Damage: §a +" + bulletDamage + "%", 4);
+            itemLore.add(Text.format("armor.lore.bullet-damage", bulletDamage), 4);
         }
         if (meleeDamage != 0) {
-            itemLore.add("§4\uD83D\uDDE1 Melee Damage: §a +" + meleeDamage + "%", 4);
+            itemLore.add(Text.format("armor.lore.melee-damage", meleeDamage), 4);
         }
         if (cooldownReduction != 0) {
-            itemLore.add("§d\uD83E\uDDEA Cooldown Reduction: §a +" + cooldownReduction + "%", 4);
+            itemLore.add(Text.format("armor.lore.cooldown-reduction", cooldownReduction), 4);
         }
         if (attackSpeed != 0) {
-            itemLore.add("§d\uD83D\uDDE1 Attack Speed: §a +" + attackSpeed + "%", 4);
+            itemLore.add(Text.format("armor.lore.attack-speed", attackSpeed), 4);
         }
         if (summonLifeDuration != 0) {
-            itemLore.add("§d⌚ Ally Lifespan: §a +" + summonLifeDuration + "%", 4);
+            itemLore.add(Text.format("armor.lore.ally-lifespan", summonLifeDuration), 4);
         }
         if (speed != 0) {
-            itemLore.add("§b☄ Speed: §a +" + speed + "%", 5);
+            itemLore.add(Text.format("armor.lore.speed", speed), 5);
             itemBuilder.setSpeed((speed / 100) * 0.2);
         }
 

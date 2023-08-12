@@ -23,7 +23,7 @@ public class MeleeWeapon extends Weapon {
         ItemStack itemStack = super.build();
         ConfigurationSection itemSection = this.getConfigSection().getConfigurationSection("item");
         if (itemSection == null) {
-            DebugUtil.warning("Melee.build: config section for '" + this.getId() + "' has null item section, please create it or verify if it is valid");
+            DebugUtil.warning("MeleeWeapon.build: config section for '" + this.getId() + "' has null item section, please create it or verify if it is valid");
             return null;
         }
 

@@ -7,6 +7,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
 import java.io.File;
+import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -48,7 +49,7 @@ public class Text {
         String text = currentLanguage.get(textId);
         if (text == null) {
             DebugUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "'.");
-            return "[MISSING TRANSLATION]"; // TODO: default to defaultLanguage
+            return textId; // TODO: default to defaultLanguage
         }
 
         return text;
@@ -57,7 +58,7 @@ public class Text {
     public static String format(String textId, Object... args) {
         String placeholderText = get(textId);
 
-        return String.format(placeholderText, args);
+        return MessageFormat.format(placeholderText, args);
     }
 
     public static void sendMessage(Player player, String textId) {

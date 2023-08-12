@@ -1,16 +1,13 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
-import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -19,17 +16,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class TextCommand implements CommandExecutor, TabCompleter {
+public class LanguageCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (args.length == 1) {
-            String textId = args[0];
-            String text = Text.get(textId);
-            DebugUtil.info(text);
-            commandSender.sendMessage(text);
+            String langId = args[0];
+            Text.setLanguage(langId);
+            commandSender.sendMessage("§cLanguage set.");
             return true;
         } else {
-            commandSender.sendMessage("§cFormat: /text <text-id>");
+            commandSender.sendMessage("§cFormat: /language <language-id>");
             return false;
         }
         //return false;

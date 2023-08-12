@@ -25,7 +25,7 @@ public class MinecraftBlock implements RoomBlock {
                 loc.getBlock().setBlockData(blockData, false);
             }
         } catch (Exception e) {
-            DebugUtil.warning("Can't spawn block " + data + " !");
+            DebugUtil.warning("MinecraftBlock.spawnBlock: Can't spawn block " + data + "!");
         }
     }
 

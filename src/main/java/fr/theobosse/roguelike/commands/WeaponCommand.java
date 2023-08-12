@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -22,7 +23,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (!(commandSender instanceof Player player)) {
-            commandSender.sendMessage("§cYou can't give an item to the console!");
+            commandSender.sendMessage(Text.get("command.generic.run-by-console"));
             return false;
         }
 
@@ -33,6 +34,12 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             target = Bukkit.getPlayer(args[1]);
         }
         if (args.length >= 1) {
+            if (args[0].equals("*")) {
+                for (Weapon w : Weapon.weapons) {
+                    target.getInventory().addItem(w.build());
+                }
+                return true;
+            }
             weapon = Weapon.getWeapon(args[0]);
         }
         if (args.length == 0) {
@@ -43,12 +50,6 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
         if (target == null) {
             commandSender.sendMessage("§cPlayer not found.");
             return false;
-        }
-        if (args[0].equals("*")) {
-            for (Weapon w : Weapon.weapons) {
-                target.getInventory().addItem(w.build());
-            }
-            return true;
         }
 
         if (weapon == null) {

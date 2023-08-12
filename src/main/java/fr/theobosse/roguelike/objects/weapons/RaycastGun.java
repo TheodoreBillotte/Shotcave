@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.objects.weapons;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -53,11 +54,12 @@ public class RaycastGun extends Gun {
     public void initLore() {
         super.initLore();
         if (this.rangeRandomness == 0)
-            itemLore.add("§9\uD83C\uDFF9 Range: §a" + this.range + "m", 4);
+            itemLore.add(Text.format("weapon.lore.range-single", this.range), 4);
         else
-            itemLore.add("§9\uD83C\uDFF9 Range: §a" + (this.range - this.rangeRandomness) + "m §7-§a " + (this.range + this.rangeRandomness) + "m", 4);
+            itemLore.add(Text.format("weapon.lore.range-double", (this.range - this.rangeRandomness), (this.range + this.rangeRandomness)), 4);
 
-        itemLore.add("§9☄ Bullet speed: §a" + this.bulletSpeed + "m/s", 4);
+        if (this.bulletSpeed != 0.0)
+            itemLore.add(Text.format("weapon.lore.bullet-speed", this.bulletSpeed), 4);
     }
 
     public void shootBullet(Player player, Vector shootDirection) {

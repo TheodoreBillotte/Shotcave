@@ -7,6 +7,7 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.PlayerUtil;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.*;
@@ -45,8 +46,7 @@ public class GamePlayer {
         this.state = PlayerState.FAINTED;
         this.corpse = Death.onFaint(player);
 
-        this.game.broadcast("§c⚠ §l" + player.getDisplayName() + " fainted!§r§c You have " +
-                Death.FAINT_TIME_MILLIS / 1000 + " seconds to revive them!");
+        this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), Death.FAINT_TIME_MILLIS / 1000));
 
         this.enableGhostMode();
     }
@@ -66,7 +66,8 @@ public class GamePlayer {
         this.state = PlayerState.ALIVE;
 
         if (reviver != null)
-            game.broadcast("§a❤ §l" + player.getName() + " was revived by " + reviver.getName() + "!");
+//            game.broadcast("§a❤ §l" + player.getName() + " was revived by " + reviver.getName() + "!");
+            game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
 
         Player player = this.player.getPlayer();
         if (player == null) {

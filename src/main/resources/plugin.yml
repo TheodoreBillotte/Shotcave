@@ -49,6 +49,6 @@ commands:
   rlrl:
     usage: /rlrl
     description: Reload all the configurations
-  text:
-    usage: /text
-    description: Display text
+  language:
+    usage: /language
+    description: Manage languages

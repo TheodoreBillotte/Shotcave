@@ -70,10 +70,6 @@ public class GameStructure {
         }
     }
 
-    public static HashMap<String, GameStructure> getStructures() {
-        return structures;
-    }
-
     public static void addStructure(GameStructure structure) {
         structures.put(structure.name, structure);
     }

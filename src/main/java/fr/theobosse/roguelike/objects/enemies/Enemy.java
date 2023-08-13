@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
@@ -189,11 +190,12 @@ public class Enemy {
         return assignProperties(spawnedEntity, game, isBoss, summoner);
     }
 
-    public Entity assignProperties(Entity entity, Game game, boolean isBoss, Player summoner) {
+    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable Player summoner) {
         DataManager dataManager = new DataManager(entity);
+        GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
         dataManager.setString("type", "enemy");
         dataManager.setString("id", id);
-        dataManager.setDouble("life", life);
+        dataManager.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
         dataManager.setBoolean("is-enemy", isEnemy);
         dataManager.setBoolean("is-boss", isBoss);
         dataManager.setBoolean("is-frozen", false);
@@ -210,28 +212,30 @@ public class Enemy {
 
         AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
-            attribute.setBaseValue(damage);
+            attribute.setBaseValue(damage + (difficulty == null ? 0 : (damage * difficulty.getDamageMultiplier() * game.getCurrentLevel())));
 
         attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
         if (attribute != null)
-            attribute.setBaseValue(speed * 0.2);
+            attribute.setBaseValue((speed * 0.2) + (difficulty == null ? 0 : (speed * 0.2 * difficulty.getSpeedMultiplier() * game.getCurrentLevel())));
+
+        attribute = mob.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
+        if (attribute != null)
+            attribute.setBaseValue(range);
 
         mob.setNoDamageTicks(0);
         mob.setMaximumNoDamageTicks(0);
         mob.setNoActionTicks(0);
         mob.setRemoveWhenFarAway(false);
-        mob.getAttribute(Attribute.GENERIC_FOLLOW_RANGE).setBaseValue(range);
 
         int lifeDuration = lifespan;
 
-        if (summoner != null) {
+        if (summoner != null)
             lifeDuration = (int) (lifespan * (1 + Armor.getPlayerSummonLifeDuration(summoner) / 100));
-        }
 
         if (!isEnemy && lifespan != -1) {
             final int[] mobLifeDurationLeft = {lifeDuration};
             DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), "§cREMAINING TIME", (as) -> {
-                as.setCustomName(String.format("%03.2f", (float) mobLifeDurationLeft[0] / 20));
+                as.setCustomName(String.format("%.2f", (float) mobLifeDurationLeft[0] / 20));
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
                     as.remove();

@@ -18,6 +18,7 @@ import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class Game {
 
@@ -151,7 +152,9 @@ public class Game {
     }
 
     public void addPlayer(Player player) {
-        players.add(new GamePlayer(player, this));
+        GamePlayer gamePlayer = new GamePlayer(player, this);
+        GameManager.addPlayer(gamePlayer);
+        players.add(gamePlayer);
     }
 
     public BossBar getProgressBossBar() {
@@ -159,7 +162,12 @@ public class Game {
     }
 
     public void removePlayer(Player player) {
-        players.removeIf(gamePlayer -> gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()));
+        Optional<GamePlayer> optionalGamePlayer = players.stream().filter(filter -> filter.getPlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
+        if (optionalGamePlayer.isEmpty()) return;
+        GamePlayer gamePlayer = optionalGamePlayer.get();
+        GameManager.removePlayer(gamePlayer);
+        players.remove(gamePlayer);
+
     }
 
     public GamePlayer getGamePlayer(Player player) {
@@ -178,8 +186,6 @@ public class Game {
 
     public void leave(Player player) {
         if (state == GameState.IN_GAME) {
-//            player.sendMessage("§cVous ne pouvez pas quitter la partie en cours !");
-//            player.sendMessage("§cYou cannot leave the current game!");
             Text.sendMessage(player, "game.cannot-leave");
             return;
         }
@@ -203,7 +209,6 @@ public class Game {
         }
 
         setState(GameState.IN_GAME);
-
         Level level = structure.getLevels().get(0);
         DungeonGenerator.GenerationInfo info = generationInfos.get(0);
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.startPos().x, info.startPos().z, Material.GREEN_STAINED_GLASS, Material.AIR);

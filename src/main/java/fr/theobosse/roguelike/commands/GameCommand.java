@@ -217,6 +217,11 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
+        if (!game.getState().equals(Game.GameState.WAITING)) {
+            player.sendMessage("§cThis game has already started !");
+            return;
+        }
+
         game.join(player);
         game.getPlayers().forEach(gamePlayer -> {
             if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))

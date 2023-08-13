@@ -31,6 +31,7 @@ public class GameStructure {
     private final int dungeonSize;
     private final double endKillPercentage;
     private final int dungeonHeight;
+    private final int mobSpawnProtection;
 
     public GameStructure(ConfigurationSection section) {
         this.name = section.getName();
@@ -42,6 +43,7 @@ public class GameStructure {
         this.dungeonSize = section.getInt("dungeon-size", 500);
         this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.dungeonHeight = section.getInt("dungeon-height", 120);
+        this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         String worldName = section.getString("world");
 
         if (worldName == null)
@@ -66,10 +68,6 @@ public class GameStructure {
             if (gameSection == null) continue;
             addStructure(new GameStructure(gameSection));
         }
-    }
-
-    public static HashMap<String, GameStructure> getStructures() {
-        return structures;
     }
 
     public static void addStructure(GameStructure structure) {
@@ -124,6 +122,10 @@ public class GameStructure {
         return dungeonHeight;
     }
 
+    public int getMobSpawnProtection() {
+        return mobSpawnProtection;
+    }
+
     public static class GameDifficulty {
         private final double healthMultiplier;
         private final double damageMultiplier;
@@ -136,9 +138,9 @@ public class GameStructure {
                 this.speedMultiplier = 1.0;
                 return;
             }
-            this.healthMultiplier = section.getDouble("health-multiplier", 1.0);
-            this.damageMultiplier = section.getDouble("damage-multiplier", 1.0);
-            this.speedMultiplier = section.getDouble("speed-multiplier", 1.0);
+            this.healthMultiplier = section.getDouble("health-multiplier", 0.0);
+            this.damageMultiplier = section.getDouble("damage-multiplier", 0.0);
+            this.speedMultiplier = section.getDouble("speed-multiplier", 0.0);
         }
 
         public double getDamageMultiplier() {

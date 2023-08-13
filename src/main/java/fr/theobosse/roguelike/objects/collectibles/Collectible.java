@@ -113,8 +113,8 @@ public abstract class Collectible {
         // CUSTOMIZE AMMO
         // FIXME: this doesn't work
         assert itemMeta != null;
-        itemMeta.setDisplayName("§5Munitions §e(§a§l" + amount + "§e)");
-        itemMeta.setLore(List.of("Permet de recharger les armes."));
+        itemMeta.setDisplayName("§5Ammo §e(§a§l" + amount + "§e)");
+        itemMeta.setLore(List.of("Charches weapons."));
         itemStack.setItemMeta(itemMeta);
 
         dataManager.setString("type", "collectible");

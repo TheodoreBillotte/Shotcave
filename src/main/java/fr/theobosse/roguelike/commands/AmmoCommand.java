@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -17,7 +18,7 @@ public class AmmoCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (!(commandSender instanceof Player player)) {
-            commandSender.sendMessage("§cCommand must run by a player!");
+            commandSender.sendMessage(Text.get("command.generic.run-by-console"));
             return false;
         }
 
@@ -25,17 +26,17 @@ public class AmmoCommand implements CommandExecutor {
             Weapon weapon = Weapon.getWeapon(player);
             DataManager weaponData = Weapon.getWeaponData(player);
             if (weaponData == null || !(weapon instanceof Gun gun)) {
-                commandSender.sendMessage("§cNo weapon or invalid weapon held in hand. Please hold a valid weapon.");
+                commandSender.sendMessage(Text.get("command.ammo.invalid-weapon-held"));
                 return false;
             }
-            commandSender.sendMessage("§aWeapon charged to max.");
+            commandSender.sendMessage(Text.get("command.ammo.weapon-charged-max"));
             weaponData.setInt("ammo", gun.getMaxAmmo());
             ((Gun) weapon).update(player.getInventory().getItemInMainHand());
             return true;
         }
 
         if (args.length > 2) {
-            commandSender.sendMessage("§cInvalid number of arguments. Type /help ammo for usage.");
+            commandSender.sendMessage(Text.format("command.generic.invalid-number-args-help", "ammo"));
             return false;
         }
 
@@ -44,7 +45,7 @@ public class AmmoCommand implements CommandExecutor {
         try {
             Integer.parseInt(args[0]);
         } catch (NumberFormatException e) {
-            commandSender.sendMessage(String.format("§cInvalid number: '%s'", args[0]));
+            commandSender.sendMessage(Text.format("command.generic.invalid-number", args[0]));
             return false;
         }
         int amount = Integer.parseInt(args[0]);
@@ -59,7 +60,7 @@ public class AmmoCommand implements CommandExecutor {
             target = (Player) commandSender;
 
         if (target == null) {
-            commandSender.sendMessage(String.format("§cInvalid target: '%s'", args[1]));
+            commandSender.sendMessage(Text.format("command.generic.invalid-player", args[1]));
             return false;
         }
 

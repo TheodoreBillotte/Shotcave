@@ -1,0 +1,237 @@
+language-id: en
+language-name: English
+language-name-english: English
+
+weapon:
+  Pistol:
+    name: "§ePistol"
+    description: "Pew pew pew"
+  Rifle:
+    name: "§eAssault Rifle"
+    description: "Pew pew pew"
+  Shotgun:
+    name: "§eShotgun"
+    description: "Bang!!!"
+  DoubleBarreledShotgun:
+    name: "§eDouble-Barreled Shotgun"
+    description: "Bang Bang!!!"
+  Sniper:
+    name: "§eSniper"
+    description: "Peeewww"
+  FlameThrower:
+    name: "§eFlamethrower"
+    description: "Pshiooooshhhoooo"
+  Keytar:
+    name: "§eKeytar"
+    description: "Toot toot"
+  IceCannon:
+    name: "§eFreezinator"
+    description: "Pshiooooshhhoooo"
+  PetrolHose:
+    name: "§ePetrol Hose"
+    description: "Blublblblublublubl"
+  DebugGun:
+    name: "§eDebug Gun"
+    description: "You're a h4ck3r"
+  Knife:
+    name: "§eKnife"
+    description: "Slash!"
+  IceSaber:
+    name: "§eIce Saber"
+    description: "Slashkrkrkrr!"
+  FireSaber:
+    name: "§eFire Saber"
+    description: "Fshiooo"
+  MinerPickaxe:
+    name: "§eMiner Pickaxe"
+    description: "Ouch."
+  ShardDagger:
+    name: "§eShard Dagger"
+    description: "§7Les piques, ça pique."
+  Hammer:
+    name: "§eHammer"
+    description: "§7BONG !"
+  SpeedItem:
+    name: "§eFast boi"
+    description: "§7Gotta go fast"
+  ShamanWand:
+    name: "§eShaman Wand"
+    description: "§7TRO BO"
+  WandOfTheHusk:
+    name: "§eMummified Wand"
+    description: "§7TRO BO"
+  WandOfTheSilverfish:
+    name: "§eWand Of The Silverfish"
+    description: "§7TRO BO"
+  Dynamite:
+    name: "§eDynamite Sticks"
+    description: "§7Boom!"
+
+
+  lore:
+    ammo: "§6⛄ Ammo: §f{0}/{1} {2}"
+    damage: "§4☠ Damage: §a{0} ❤"
+    damage-per-sec: "§4☠ Damage: §a{0} ❤/s§7"
+    damage-per-shot: "§4☠ Damage per shot: §a{0} ❤§7 ({1} × {2} ❤)"
+    cooldown: "§d\uD83E\uDDEA Cooldown: §a{0}s"
+    burst: "§c☄ Burst: §a{0} §7×§a {1}s"
+    spread: "§9◎ Bullet spread: §a{0}"
+    speed: "§b☄ Speed: §a+{0}"
+    range-single: "§9\uD83C\uDFF9 Range: §a{0}m"
+    range-double: "§9\uD83C\uDFF9 Range: §a{0}m §7-§a {1}m"
+    bullet-speed: "§9☄ Bullet speed: §a{0}m/s"
+    fire-duration: "§e\uD83D\uDD25 Fire duration: §a{0}s"
+    freeze-duration: "§b❄ Freeze duration: §a{0}s"
+    explosion:
+      title:     "§c☀ Explosion:"
+      damage:    "  §c☠ Damage: §a{0} ❤"
+      fuse-time: "  §c⌚ Fuse Time: §a{0}s §7-§a {1}s"
+      range:     "  §c\uD83C\uDFF9 Range: §a{0}m"
+    ally:
+      title:    "§b☻ Summoned ally:"
+      damage:   "  §b☠ Damage: §a{0} ❤"
+      health:   "  §b❤ Health: §a{0} ❤"
+      lifespan: "  §b⌚ Lifespan: §a{0}s"
+
+armor:
+  TNTChestplate: "§6TNT Chestplate"
+  TNTLeggings: "§6TNT Leggings"
+  TNTBoots: "§6TNT Boots"
+  MinerHelmet: "§6Miner Helmet"
+  MinerChestplate: "§6Miner Chestplate"
+  MinerLeggings: "§6Miner Leggings"
+  MinerBoots: "§6Miner Boots"
+  AdventurerHelmet: "§6Adventurer Helmet"
+  AdventurerChestplate: "§6Adventurer Chestplate"
+  AdventurerLeggings: "§6Adventurer Leggings"
+  AdventurerBoots: "§6Adventurer Boots"
+  RookieHelmet: "§6Rookie Helmet"
+  RookieChestplate: "§6Rookie Chestplate"
+  RookieLeggings: "§6Rookie Leggings"
+  RookieBoots: "§6Rookie Boots"
+  GunnerHelmet: "§6Gunner Helmet"
+  GunnerChestplate: "§6Gunner Chestplate"
+  GunnerLeggings: "§6Gunner Leggings"
+  GunnerBoots: "§6Gunner Boots"
+  TacticianHelmet: "§6Tactician Helmet"
+  TacticianChestplate: "§6Tactician Chestplate"
+  TacticianLeggings: "§6Tactician Leggings"
+  TacticianBoots: "§6Tactician Boots"
+  BerserkerHelmet: "§6Berserker Helmet"
+  BerserkerChestplate: "§6Berserker Chestplate"
+  BerserkerLeggings: "§6Berserker Leggings"
+  BerserkerBoots: "§6Berserker Boots"
+  WizardHelmet: "§6Wizard Helmet"
+  WizardChestplate: "§6Wizard Chestplate"
+  WizardLeggings: "§6Wizard Leggings"
+  WizardBoots: "§6Wizard Boots"
+  DebugChestplate: "§6Debug Chestplate"
+
+  lore:
+    defense: "§e\uD83D\uDEE1 Defense: §a{0}"
+    defense-toughness: "§e⛨ Defense Toughness: §a{0}"
+    max-health: "§c❤ Max Health: §a{0} ❤"
+    bullet-damage: "§4\uD83C\uDFF9 Bullet Damage: §a +{0}%"
+    melee-damage: "§4\uD83D\uDDE1 Melee Damage: §a +{0}%"
+    cooldown-reduction: "§d\uD83E\uDDEA Cooldown Reduction: §a +{0}%"
+    attack-speed: "§d\uD83D\uDDE1 Attack Speed: §a +{0}%"
+    ally-lifespan: "§d⌚ Ally Lifespan: §a +{0}%"
+    speed: "§b☄ Speed: §a +{0}%"
+
+enemy:
+  Zombie: "Zombie"
+  MinerZombie: "Miner Zombie"
+  TNTZombie: "TNT Zombie"
+  Skeleton: "Skeleton"
+  Rookie: "Rookie"
+  BabySpider: "Baby Spider"
+  MotherSpider: "Mother Spider"
+  CaveWarden: "Cave Warden"
+  SuperWolf: "Super Wolf"
+  SuperHusk: "Super Husk"
+  SuperSilverfish: "Super Silverfish"
+  DynamiteEntity: "Dynamite Stick"
+
+command:
+  generic:
+    usage: "§cUsage: {0}" # Displays how to use a command. Example: "Usage: /game create <structure>"
+    run-by-console: "§cCommand must run by a player!"
+
+    invalid-number-args: "§cInvalid number of arguments."
+    invalid-number-args-help: "§cInvalid number of arguments. Type /help {0} for usage." # {0} is the name of the command
+    invalid-number: "§cInvalid number: '{0}'"
+    invalid-player: "§cInvalid player: '{0}'"
+    invalid-target: "§cInvalid target: '{0}'"
+  ammo:
+    invalid-weapon-held: "§cNo weapon or invalid weapon held in hand. Please hold a valid weapon."
+    weapon-charged-max: "§aWeapon charged to max."
+  armor:
+    not-found: "§cArmor not found: '{0}'"
+  game:
+    not-in-game: "§cYou are not in a game."
+    not-in-game-other: "§cThis player is not in a game."
+    already-in-game: "§cYou are already in a game."
+    already-in-game-other: "§cThis player is already in a game."
+
+    # Game info display
+    info:           "§aGame info:"
+    info-name:      "§a- Name: §2{0}"
+    info-structure: "§a- Structure: §2{0}"
+    info-players:   "§a- Players (§2{0}§a): §2{1}"
+    info-mobs:      "§a- Mobs (§2{0}§a)"
+
+    cleared: "§aYou cleared the game."
+    structure-does-not-exist: "§cThis game structure doesn't exist."
+
+    creating: "§2★ Creating game..."
+    created-confirm: "§a★ You created a game."
+    created-join: "§a★ Other players can join using §2/game join {0}"
+    created-start: "§a★ Start the game using §2/game start"
+
+    join-game-you: "§a★ You joined {0}'s game."
+    join-game-other: "§a★ {0} joined the game."
+    leave-game-you: "§a★ You left {0}'s game."
+    leave-game-other: "§a★ {0} left the game."
+    
+game:
+  cannot-leave: "§cYou cannot leave the current game!"
+  already-started: "§cThe game has already started!"
+
+  level-title: "§l§6Level {0}" # New level title
+
+  progress-death-seconds: "⌚ {0}s {1}" # Name tag above a fainted player displaying how much time left before death (i.e., ⌚ 13.4s ||||||||.........)
+  player-reviving-other: "§6❤ {0} is reviving {1}..." # Chat message
+  reviving: "Reviving {0}..." # Title
+  reviving-you: "{0} is reviving you..." # Title
+  player-revived: "§a❤ §l{0} was revived by {1}!"
+  player-fainted: "§c⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
+  player-died: "§c☠§l {0} died!"
+
+  bossbar-enemies-left: "{0} enemies left"
+
+  you-are-ghost: "You are currently a ghost!"
+
+  victory:
+    title: "§aVictory!"
+    subtitle: "§7You just finished the dungeon!"
+  failure:
+    title: "§cFailure!"
+    subtitle: "§7Better luck next time!"
+    broadcast: "☠ §c§lYou lost!§r§c Better luck next time!"
+  stop:
+    title: "§cEnd"
+    subtitle: "§7The game was stopped!"
+    broadcast: "§c★ The game was stopped."
+  boss:
+    spawn: "§c⚔ §l{0} has appeared!"
+
+ammo:
+  collectible-label: "§6§l⛄ §r§6Ammo" # Name tag label above the dropped ammo item
+  collected-popup: "§6+{0} §l⛄" # Floating text spawning in front of the player after picking up an ammo collectible (i.e., "+30 ammo")
+
+health:
+  collectible-label: "§c{0} ❤"
+  collected-popup: "§c+{0} ❤"
+
+ui:
+  health-bar: "§c❤ {0} {1}" # Example: "❤ 6 ||||||...."

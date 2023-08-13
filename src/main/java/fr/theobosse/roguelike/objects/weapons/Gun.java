@@ -9,6 +9,7 @@ import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.ItemLore;
+import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -125,9 +126,12 @@ public abstract class Gun extends Weapon {
         // Update lore
         this.getItemLore().clearBucket(1);
         this.getItemLore().add(
-                "§6⛄ Ammo: §f" + weaponDataManager.getInt("ammo") + "/" + getMaxAmmo() + " " +
+                Text.format("weapon.lore.ammo",
+                        weaponDataManager.getInt("ammo"),
+                        getMaxAmmo(),
                         UIManager.getBar(weaponDataManager.getInt("ammo"), getMaxAmmo(), 25)
-                , 1);
+                ), 1);
+
         this.getItemLore().applyLore(itemStack, true);
     }
 
@@ -155,24 +159,24 @@ public abstract class Gun extends Weapon {
             if (this.displayDamagePerSec) {
                 itemLore.clearBucket(2);
                 double damagePerSec = (getDamage() * this.numberBullets * this.burstCount) / (this.burstCount * ((double) this.burstDelay/20));
-                itemLore.add("§4☠ Damage: §a" + damagePerSec + " ❤/s§7", 2);
+                itemLore.add(Text.format("weapon.lore.damage-per-sec", damagePerSec), 2);
 
             } else if (this.numberBullets != 1) {
                 itemLore.clearBucket(2);
-                itemLore.add("§4☠ Damage per shot: §a" + getDamage() * this.numberBullets + " ❤§7 (" + this.numberBullets + " × " + getDamage() + " ❤)", 2);
+                itemLore.add(Text.format("weapon.lore.damage-per-shot", getDamage() * this.numberBullets, this.numberBullets, getDamage()), 2);
             }
         }
 //        if (this.numberBullets > 1) {
 //            itemLore.add("§c☃ Bullets per shot: §a" + (int) this.numberBullets);
 //        }
         if (this.burstCount > 1 && !this.displayDamagePerSec) {
-            itemLore.add("§c☄ Burst: §a" + this.burstCount + " §7×§a " + ((double) this.burstDelay / 20) + "s", 3);
+            itemLore.add(Text.format("weapon.lore.burst", this.burstCount, ((double) this.burstDelay / 20)), 3);
         }
         if (this.spread != 0) {
-            itemLore.add("§9◎ Bullet spread: §a" + this.spread, 4);
+            itemLore.add(Text.format("weapon.lore.spread", this.spread), 4);
         }
         if (getSpeed() != 0) {
-            itemLore.add("§b☄ Speed: §a+" + getSpeed(), 8);
+            itemLore.add(Text.format("weapon.lore.speed", getSpeed()), 8);
         }
 
     }

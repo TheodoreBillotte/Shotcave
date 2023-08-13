@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -97,7 +98,8 @@ class CorpseRunnable extends BukkitRunnable {
                 if (iPlayer.isSneaking()) {
                     // New sneaking player
                     if (this.revivingPlayers.get(iPlayer) == -1L) {
-                        game.broadcast("§6❤ " + iPlayer.getDisplayName() + " is reviving " + faintedPlayer.getDisplayName() + "...");
+//                        game.broadcast("§6❤ " +  + " is reviving " +  + "...");
+                        game.broadcast(Text.format("game.player-reviving-other", iPlayer.getDisplayName(), faintedPlayer.getDisplayName()));
                         this.revivingPlayers.put(iPlayer, System.currentTimeMillis());
                     }
                 } else {
@@ -119,8 +121,8 @@ class CorpseRunnable extends BukkitRunnable {
             if (playerReviveBeginning != -1L && reviverGamePlayer != null && !reviverGamePlayer.isGhost()) {
                 double progress = System.currentTimeMillis() - playerReviveBeginning;
                 String progressBar = UIManager.getBar(progress, Death.REVIVE_TIME_MILLIS, 30);
-                reviver.sendTitle("Reviving " + faintedPlayer.getDisplayName() + "...", progressBar, 0, 10, 0);
-                faintedPlayer.sendTitle(reviver.getDisplayName() + " is reviving you...", progressBar, 0, 10, 0);
+                reviver.sendTitle(Text.format("game.reviving", faintedPlayer.getDisplayName()), progressBar, 0, 10, 0);
+                faintedPlayer.sendTitle(Text.format("game.reviving-you", reviver.getDisplayName()), progressBar, 0, 10, 0);
 
                 // Revive player
                 if (progress >= Death.REVIVE_TIME_MILLIS) {
@@ -133,15 +135,23 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Modify armor stand custom name
-        armorStand.setCustomName("⌚ " + String.format("%.2f", remainingTime / 1000) + " s " +
-                UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME_MILLIS * 5), 20,
+//        armorStand.setCustomName(
+//                "⌚ " + String.format("%.2f", remainingTime / 1000) + " s " +
+//                UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME_MILLIS * 5), 20,
+//                        (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f")
+//        );
+        armorStand.setCustomName(
+                Text.format("progress-death-seconds", String.format("%.2f", remainingTime / 1000),
+                        UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME_MILLIS * 5), 20,
                         (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f")
+                )
         );
 
         // Remove corpse after delay is over
         if (remainingTime < 0) {
             armorStand.remove();
-            game.broadcast("§c☠§l " + faintedPlayer.getDisplayName() + " died!");
+            game.broadcast(Text.format("game.player-died", faintedPlayer.getDisplayName()));
+//            game.broadcast("§c☠§l " + faintedPlayer.getDisplayName() + " died!");
             faintedGamePlayer.onDeath();
             this.cancel();
         }

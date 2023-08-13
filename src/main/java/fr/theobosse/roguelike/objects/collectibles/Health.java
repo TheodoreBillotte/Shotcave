@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.objects.collectibles;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.tools.PlayerUtil;
+import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -22,7 +23,7 @@ public class Health extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return "§c" + amount + " ❤";
+        return Text.format("health.collectible-label", amount);
     }
 
     @Override
@@ -59,6 +60,6 @@ public class Health extends Collectible {
 //        String amountDisplayed = amountHearts == ((int) amountHearts) ?
 //                String.valueOf((int) amountHearts) :
 //                String.valueOf(amountHearts);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§c+" + collectedHealth + " ❤", 0.0, 30);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format("health.collected-popup", collectedHealth), 0.0, 30);
     }
 }

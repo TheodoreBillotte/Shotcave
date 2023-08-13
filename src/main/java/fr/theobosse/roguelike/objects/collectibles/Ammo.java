@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.SkullCreator;
+import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -26,8 +27,9 @@ public class Ammo extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return "§6§l⛄ §r§6Ammo";
-        //return "§6" + amount + "% §l⛄";
+        return Text.get("ammo.collectible-label");
+//        return "§6§l⛄ §r§6Ammo";
+//        return "§6" + amount + "% §l⛄";
     }
 
     @Override
@@ -75,7 +77,7 @@ public class Ammo extends Collectible {
         Vector playerDirection = player.getLocation().getDirection();
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§6+" + collectedAmount + "§l ⛄", 0.0, 30);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format("ammo.collected-popup", collectedAmount), 0.0, 30);
     }
 
     @Override

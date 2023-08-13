@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.raycast_guns.InstrumentWeapon;
 import fr.theobosse.roguelike.objects.weapons.summoner_guns.DynamiteWeapon;
 import fr.theobosse.roguelike.tools.*;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
@@ -54,16 +55,16 @@ public class Weapon {
 
         this.id = section.getCurrentPath();
 
-        this.name = itemSection.getString("name"); // Doesn't seem to be used, remove?
+        this.name = Text.get("weapon." + section.getName() + ".name"); // Doesn't seem to be used, remove?
+        this.description = Text.get("weapon." + section.getName() + ".description");
         if (!section.contains("category")) {
-            RogueLike.instance.getLogger().warning("WARNING: no category provided for '" +
+            DebugUtil.warning("Weapon.<init>: no category provided for '" +
                     ((section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath())
                     + "' weapon. Aborting constructor of Weapon."
             );
             return;
         }
         this.category = section.getString("category");
-        this.description = section.getString("description", "");
 
         this.damage = section.getDouble("damage", 5);
         this.cooldown = section.getInt("cooldown", 1);
@@ -115,7 +116,7 @@ public class Weapon {
     public static void load() {
         YamlConfiguration config = Configs.getConfig("weapons");
         if (config == null) {
-            RogueLike.instance.getLogger().warning("WARNING: no weapons.yml file found. Aborting loading of weapons.");
+            DebugUtil.warning("Weapon.load: no weapons.yml file found. Aborting loading of weapons.");
             return;
         }
         weapons.clear();
@@ -168,7 +169,7 @@ public class Weapon {
 
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
 
-        itemBuilder.setName(itemBuilder.getName());
+        itemBuilder.setName(this.name);
         itemBuilder.setUnbreakable(true);
         itemBuilder.setDamage(1);
         if (speed != 0) {
@@ -212,19 +213,16 @@ public class Weapon {
         // Bucket 1 is for ammo counters
 
         if (getDamage() != 0) {
-            this.itemLore.add("§4☠ Damage: §a" + getDamage() + " ❤", 2);
+            itemLore.add(Text.format("weapon.lore.damage", getDamage()), 2);
         }
         if (getCooldown() != 0) {
-            itemLore.add("§d\uD83E\uDDEA Cooldown: §a" + ((double) getCooldown() / 20) + "s", 5);
+            itemLore.add(Text.format("weapon.lore.cooldown", ((double) getCooldown() / 20)), 5);
         }
         if (isFire()) {
-            itemLore.add("§e\uD83D\uDD25 Fire duration: §a" + ((double) getFireLen() / 20) + "s", 7);
+            itemLore.add(Text.format("weapon.lore.fire-duration", (double) getFireLen() / 20), 7);
         }
         if (isIce()) {
-            itemLore.add("§b❄ Freeze duration: §a" + ((double) getIceLen() / 20) + "s", 7);
-        }
-        if (getSpeed() != 0) {
-            itemLore.add("§b☄ Speed: §a+" + getSpeed(), 20);
+            itemLore.add(Text.format("weapon.lore.freeze-duration", (double) getIceLen() / 20), 7);
         }
     }
 

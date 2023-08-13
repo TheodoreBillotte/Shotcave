@@ -17,7 +17,7 @@ public class DebugUtil {
     }
 
     public static void warning(String msg) {
-        RogueLike.instance.getLogger().warning("WARNING: " + msg);
+        RogueLike.instance.getLogger().warning("/!\\: " + msg);
     }
 
     public static void warnSenderAndLogger(CommandSender sender, String msg) {

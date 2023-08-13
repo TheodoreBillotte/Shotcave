@@ -12,6 +12,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.jetbrains.annotations.Debug;
 import org.joml.Vector3i;
 
 import java.util.HashMap;
@@ -43,13 +44,13 @@ public class Room {
                 y = Integer.parseInt(coords[1]);
                 z = Integer.parseInt(coords[2]);
             } catch (NumberFormatException e) {
-                RogueLike.instance.getLogger().warning("Invalid vector in room " + name + " of type " + type.name() + ": " + vector);
+                DebugUtil.warning("Room.<init>: Invalid vector in room " + name + " of type " + type.name() + ": " + vector);
                 continue;
             }
 
             String data = blocksSection.getString(vector);
             if (data == null) {
-                RogueLike.instance.getLogger().warning("Invalid vector to load data in room " + name + " of type " + type.name());
+                DebugUtil.warning("Room.<init>: Invalid vector to load data in room " + name + " of type " + type.name());
                 continue;
             }
 
@@ -69,7 +70,7 @@ public class Room {
 
         YamlConfiguration levels = Configs.getConfig("levels");
         if (levels == null) {
-            DebugUtil.warning("Unable to load levels config");
+            DebugUtil.warning("Room.<init>: Unable to load levels config");
             return;
         }
         ConfigurationSection section = levels.getConfigurationSection(level.getName());

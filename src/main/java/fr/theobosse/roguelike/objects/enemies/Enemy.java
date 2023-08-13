@@ -10,6 +10,7 @@ import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
+import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
@@ -390,12 +391,14 @@ public class Enemy {
 
         double life = dataManager.getDouble("life");
         int lifeInt = (int) Math.ceil(life);
-        entity.setCustomName("§c❤ " + (isEnemy ? "§r" : "§a") + lifeInt + " " +
+        entity.setCustomName(Text.format("ui.health-bar",
+                (isEnemy ? "§r" : "§a") + lifeInt,
                 UIManager.getBar(
                         (int) Math.round(life), (int) this.life,
                         GameMath.clamp((int) (this.life / 4), 5, 50),
                         (life <= this.life * 0.2) ? "§c" : (isEnemy ? "§r" : "§a")
-                ));
+                )
+        ));
     }
 
     public void applyIceEffect(Entity victim, Weapon weapon) {

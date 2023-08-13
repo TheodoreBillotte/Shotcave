@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.TextUtil;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -26,12 +27,14 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("§cYou must be a player to execute this command.");
+            sender.sendMessage(Text.get("command.generic.run-by-console"));
             return true;
         }
 
+        String usage = "/game <create|join|leave|add|start|clear|info|stop>";
+
         if (args.length == 0) {
-            sender.sendMessage("§cUsage: /game <create|join|leave|add|start|clear|info|stop>");
+            sender.sendMessage(Text.format("command.generic.usage", usage));
             return true;
         }
 
@@ -44,7 +47,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
             case "stop" -> stopGame(player);
-            default -> sender.sendMessage("§cUsage: /game <create|join|leave|add|start|clear|info|stop>");
+            default -> sender.sendMessage(Text.format("command.generic.usage", usage));
         }
         return true;
     }
@@ -94,15 +97,15 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     private void infoGame(Player player) {
         Game game = GameManager.getGame(player);
         if (game == null) {
-            player.sendMessage("§cYou are not in a game.");
+            player.sendMessage(Text.get("command.game.not-in-game"));
             return;
         }
 
-        player.sendMessage("§aGame info:");
-        player.sendMessage("§a- Name: §2" + game.getHost().getName());
-        player.sendMessage("§a- Structure: §2" + game.getStructure().getName());
-        player.sendMessage("§a- Players (§2" + game.getPlayers().size() + "§a): §2" + TextUtil.formatGamePlayerList(game.getPlayers()));
-        player.sendMessage("§a- Mobs (§2" + game.getMobs().size() + "§a):");
+        player.sendMessage(Text.get("command.game.info"));
+        player.sendMessage(Text.format("command.game.info-name", game.getHost().getName()));
+        player.sendMessage(Text.format("command.game.info-structure", game.getStructure().getName()));
+        player.sendMessage(Text.format("command.game.info-players" ,game.getPlayers().size(), TextUtil.formatGamePlayerList(game.getPlayers())));
+        player.sendMessage(Text.format("command.game.info-mobs", game.getMobs().size()));
 
         //game.getMobs().forEach(mob -> player.sendMessage("§a    - Mob: §2" + mob.getName()));
     }
@@ -110,19 +113,19 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     private void clearGame(Player player) {
         Game game = GameManager.getGame(player);
         if (game == null) {
-            player.sendMessage("§cYou are not in a game.");
+            player.sendMessage(Text.get("command.game.not-in-game"));
             return;
         }
 
         game.getMobs().forEach(Entity::remove);
         game.getMobs().clear();
-        player.sendMessage("§aYou cleared the game.");
+        player.sendMessage(Text.get("command.game.cleared"));
     }
 
     private void startGame(Player player) {
         Game game = GameManager.getGame(player);
         if (game == null) {
-            player.sendMessage("§cYou are not in a game.");
+            player.sendMessage(Text.get("command.game.not-in-game"));
             return;
         }
 
@@ -131,50 +134,50 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
     private void createGame(Player player, String[] args) {
         if (args.length < 2) {
-            player.sendMessage("§cUsage: /game create <game>");
+            player.sendMessage(Text.format("command.generic.usage", "/game create <game>"));
             return;
         }
 
         Game game = GameManager.getGame(player);
         if (game != null) {
-            player.sendMessage("§cYou are already in a game.");
+            player.sendMessage(Text.get("command.game.already-in-game"));
             return;
         }
 
         GameStructure structure = GameStructure.getStructure(args[1]);
         if (structure == null) {
-            player.sendMessage("§cThis game structure doesn't exist.");
+            player.sendMessage(Text.get("command.game.structure-does-not-exist"));
             return;
         }
 
-        player.sendMessage("§2★ Creating game...");
+        player.sendMessage(Text.get("command.game.creating"));
 
         new Game(structure, player);
-        player.sendMessage("§a★ You created a game.");
-        player.sendMessage("§a★ Other players can join using §2/game join " + player.getName());
-        player.sendMessage("§a★ Start the game using §2/game start.");
+        player.sendMessage(Text.get("command.game.created-confirm"));
+        player.sendMessage(Text.format("command.game.created-join", player.getName()));
+        player.sendMessage(Text.get("command.game.created-start"));
     }
 
     private void addGame(Player player, String[] args) {
         if (args.length < 2) {
-            player.sendMessage("§cUsage: /game add <player>");
+            Text.sendMessageFormat(player, "command.generic.usage", "/game add <player>");
             return;
         }
 
         Game game = GameManager.getGame(player);
         if (game == null) {
-            player.sendMessage("§cYou are not in a game.");
+            Text.sendMessage(player, "command.game.not-in-game");
             return;
         }
 
         Player target = player.getServer().getPlayer(args[1]);
         if (target == null) {
-            player.sendMessage("§cThis player doesn't exist.");
+            Text.sendMessageFormat(player, "command.generic.invalid-player", args[1]);
             return;
         }
 
         if (GameManager.getGame(target) != null) {
-            player.sendMessage("§cThis player is already in a game.");
+            Text.sendMessage(player, "command.game.already-in-game-other");
             return;
         }
 
@@ -184,33 +187,33 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             Player receiver = gamePlayer.getPlayer().getPlayer();
             if (receiver == null) return;
             if (gamePlayer.getPlayer().getUniqueId().equals(target.getUniqueId()))
-                player.sendMessage("§a★ You joined " + player.getName() + "'s game.");
+                Text.sendMessageFormat(player, "command.game.join-game-you", player.getName());
             else
-                player.sendMessage("§a★ " + target.getName() + " joined the game.");
+                Text.sendMessageFormat(player, "command.game.join-game-other", target.getName());
         });
     }
 
     private void joinGame(Player player, String[] args) {
         if (args.length < 2) {
-            player.sendMessage("§cUsage: /game join <player>");
+            Text.sendMessageFormat(player, "command.generic.usage", "/game join <player>");
             return;
         }
 
         Game game = GameManager.getGame(player);
         if (game != null) {
-            player.sendMessage("§cYou are already in a game.");
+            Text.sendMessage(player, "command.game.already-in-game");
             return;
         }
 
         Player target = player.getServer().getPlayer(args[1]);
         if (target == null) {
-            player.sendMessage("§cThis player doesn't exist.");
+            Text.sendMessageFormat(player, "command.generic.invalid-player", args[1]);
             return;
         }
 
         game = GameManager.getGame(target);
         if (game == null) {
-            player.sendMessage("§cThis player is not in a game.");
+            Text.sendMessage(player, "command.game.not-in-game-other");
             return;
         }
 
@@ -222,16 +225,16 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         game.join(player);
         game.getPlayers().forEach(gamePlayer -> {
             if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
-                player.sendMessage("§aYou joined " + target.getName() + "'s game.");
+                Text.sendMessageFormat(player, "command.game.join-game-you", target.getName());
             else if (gamePlayer.getPlayer().isOnline())
-                Objects.requireNonNull(gamePlayer.getPlayer().getPlayer()).sendMessage("§a" + player.getName() + " joined the game.");
+                Text.sendMessageFormat(Objects.requireNonNull(gamePlayer.getPlayer().getPlayer()), "command.game.join-game-other", player.getName());
         });
     }
 
     private void leaveGame(Player player) {
         Game game = GameManager.getGame(player);
         if (game == null) {
-            player.sendMessage("§cYou are not in a game.");
+            Text.sendMessage(player, "command.game.not-in-game");
             return;
         }
 
@@ -243,16 +246,19 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             if (receiver == null) return;
             if (host != null)
                 if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
-                    receiver.sendMessage("§aYou left " + host.getName() + "'s game.");
+                    Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
+//                    receiver.sendMessage("§aYou left " + host.getName() + "'s game.");
                 else
-                    receiver.sendMessage("§a" + player.getName() + " left the game.");
+                    Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
+//                    receiver.sendMessage("§a" + player.getName() + " left the game.");
         });
     }
 
     private void stopGame(Player player) {
         Game game = GameManager.getGame(player);
         if (game == null) {
-            player.sendMessage("§cYou are not in a game.");
+            Text.sendMessage(player, "command.game.not-in-game");
+//            player.sendMessage("§cYou are not in a game.");
             return;
         }
 

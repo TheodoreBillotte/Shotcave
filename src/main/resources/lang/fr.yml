@@ -1,0 +1,236 @@
+language-id: fr
+language-name: Français
+language-name-english: French
+
+weapon:
+  Pistol:
+    name: "§ePistolet"
+    description: "Pan pan !"
+  Rifle:
+    name: "§eFusil d'assaut"
+    description: "Pan pan pan !"
+  Shotgun:
+    name: "§eFusil à pompe"
+    description: "PAN !"
+  DoubleBarreledShotgun:
+    name: "§eFusil à double canon"
+    description: "PAN PAN !!"
+  Sniper:
+    name: "§eFusil de sniper"
+    description: "Piiiioouuuuuuu"
+  FlameThrower:
+    name: "§eLance-flammes"
+    description: "Brrrrrfrfrfrrr"
+  Keytar:
+    name: "§eKeytar"
+    description: "Bling bling"
+  IceCannon:
+    name: "§eGlaglanator"
+    description: "Pshioouushoouuuuuu"
+  PetrolHose:
+    name: "§eTuyau d'essence"
+    description: "Blublblblublublub"
+  DebugGun:
+    name: "§ePistolet de débogage"
+    description: "T'es un h4ck3r"
+  Knife:
+    name: "§eCouteau"
+    description: "Shlac !"
+  IceSaber:
+    name: "§eSabre de glace"
+    description: "Shlackrkrkr !"
+  FireSaber:
+    name: "§eSabre de feu"
+    description: "Shiiaaa"
+  MinerPickaxe:
+    name: "§ePioche de mineur"
+    description: "Aille."
+  ShardDagger:
+    name: "§eDague d'éclats"
+    description: "Les piques, ça pique."
+  Hammer:
+    name: "§eMarteau"
+    description: "BONG !"
+  SpeedItem:
+    name: "§eFast boi"
+    description: "Gotta go fast"
+  ShamanWand:
+    name: "§eBaguette de chaman"
+    description: "TRO BO"
+  WandOfTheHusk:
+    name: "§eBaguette momifiée"
+    description: "TRO BO"
+  WandOfTheSilverfish:
+    name: "§eBaguette du poisson d'argent"
+    description: "TRO BO"
+  Dynamite:
+    name: "§eBâtons de dynamite"
+    description: "Boum !"
+
+  lore:
+    ammo: "§6⛄ Munitions : §f{0}/{1} {2}"
+    damage: "§4☠ Dégâts : §a{0} ❤"
+    damage-per-sec: "§4☠ Dégâts : §a{0} ❤/s§7"
+    damage-per-shot: "§4☠ Dégâts par tir : §a{0} ❤§7 ({1} × {2} ❤)"
+    cooldown: "§d\uD83E\uDDEA Recharge : §a{0}s"
+    burst: "§c☄ Rafale : §a{0} §7×§a {1}s"
+    spread: "§9◎ Écart des balles : §a{0}"
+    speed: "§b☄ Vitesse : §a+{0}"
+    range-single: "§9\uD83C\uDFF9 Portée : §a{0}m"
+    range-double: "§9\uD83C\uDFF9 Portée : §a{0}m §7-§a {1}m"
+    bullet-speed: "§9☄ Vitesse des balles : §a{0}m/s"
+    fire-duration: "§e\uD83D\uDD25 Durée du feu : §a{0}s"
+    freeze-duration: "§b❄ Durée du gel : §a{0}s"
+    explosion:
+      title: "§c☀ Explosion :"
+      damage: "  §c☠ Dégâts : §a{0} ❤"
+      fuse-time: "  §c⌚ Temps de détonation : §a{0}s §7-§a {1}s"
+      range: "  §c\uD83C\uDFF9 Portée : §a{0}m"
+    ally:
+      title: "§b☻ Allié invoqué :"
+      damage: "  §b☠ Dégâts : §a{0} ❤"
+      health: "  §b❤ Vie : §a{0} ❤"
+      lifespan: "  §b⌚ Durée de vie : §a{0}s"
+
+armor:
+  TNTChestplate: "§6Plastron de TNT"
+  TNTLeggings: "§6Jambières de TNT"
+  TNTBoots: "§6Bottes de TNT"
+  MinerHelmet: "§6Casque de mineur"
+  MinerChestplate: "§6Plastron de mineur"
+  MinerLeggings: "§6Jambières de mineur"
+  MinerBoots: "§6Bottes de mineur"
+  AdventurerHelmet: "§6Casque d'aventurier"
+  AdventurerChestplate: "§6Plastron d'aventurier"
+  AdventurerLeggings: "§6Jambières d'aventurier"
+  AdventurerBoots: "§6Bottes d'aventurier"
+  RookieHelmet: "§6Casque de novice"
+  RookieChestplate: "§6Plastron de novice"
+  RookieLeggings: "§6Jambières de novice"
+  RookieBoots: "§6Bottes de novice"
+  GunnerHelmet: "§6Casque d'artilleur"
+  GunnerChestplate: "§6Plastron d'artilleur"
+  GunnerLeggings: "§6Jambières d'artilleur"
+  GunnerBoots: "§6Bottes d'artilleur"
+  TacticianHelmet: "§6Casque de tacticien"
+  TacticianChestplate: "§6Plastron de tacticien"
+  TacticianLeggings: "§6Jambières de tacticien"
+  TacticianBoots: "§6Bottes de tacticien"
+  BerserkerHelmet: "§6Casque de berserker"
+  BerserkerChestplate: "§6Plastron de berserker"
+  BerserkerLeggings: "§6Jambières de berserker"
+  BerserkerBoots: "§6Bottes de berserker"
+  WizardHelmet: "§6Casque de sorcier"
+  WizardChestplate: "§6Plastron de sorcier"
+  WizardLeggings: "§6Jambières de sorcier"
+  WizardBoots: "§6Bottes de sorcier"
+  DebugChestplate: "§6Plastron de débogage"
+
+  lore:
+    defense: "§e\uD83D\uDEE1 Défense : §a{0}"
+    defense-toughness: "§e⛨ Résistance à la défense : §a{0}"
+    max-health: "§c❤ Vie max : §a{0} ❤"
+    bullet-damage: "§4\uD83C\uDFF9 Dégâts par balle : §a +{0}%"
+    melee-damage: "§4\uD83D\uDDE1 Dégâts au corps à corps : §a +{0}%"
+    cooldown-reduction: "§d\uD83E\uDDEA Réduction du temps de recharge : §a +{0}%"
+    attack-speed: "§d\uD83D\uDDE1 Vitesse d'attaque : §a +{0}%"
+    ally-lifespan: "§d⌚ Durée de vie des alliés : §a +{0}%"
+    speed: "§b☄ Vitesse : §a +{0}%"
+
+enemy:
+  Zombie: "Zombie"
+  MinerZombie: "Zombie Mineur"
+  TNTZombie: "Zombie TNT"
+  Skeleton: "Squelette"
+  Rookie: "Débutant"
+  BabySpider: "Araignée Bébé"
+  MotherSpider: "Araignée Mère"
+  CaveWarden: "Gardien des Cavernes"
+  SuperWolf: "Super Loup"
+  SuperHusk: "Super Momie"
+  SuperSilverfish: "Super Poisson d'Argent"
+  DynamiteEntity: "Bâton de Dynamite"
+
+command:
+  generic:
+    usage: "§cUtilisation : {0}" # Affiche comment utiliser une commande. Exemple : "Utilisation : /game create <structure>"
+    run-by-console: "§cLa commande doit être exécutée par un joueur !"
+
+    invalid-number-args: "§cNombre d'arguments invalide."
+    invalid-number-args-help: "§cNombre d'arguments invalide. Tapez /help {0} pour l'utilisation." # {0} est le nom de la commande
+    invalid-number: "§cNombre invalide : '{0}'"
+    invalid-player: "§cJoueur invalide : '{0}'"
+    invalid-target: "§cCible invalide : '{0}'"
+  ammo:
+    invalid-weapon-held: "§cAucune arme ou arme invalide tenue en main. Veuillez tenir une arme valide."
+    weapon-charged-max: "§aArme chargée au maximum."
+  armor:
+    not-found: "§cArmure introuvable : '{0}'"
+  game:
+    not-in-game: "§cVous n'êtes pas dans une partie."
+    not-in-game-other: "§cCe joueur n'est pas dans une partie."
+    already-in-game: "§cVous êtes déjà dans une partie."
+    already-in-game-other: "§cCe joueur est déjà dans une partie."
+
+    # Affichage des informations sur la partie
+    info:           "§aInformations sur la partie :"
+    info-name:      "§a- Nom : §2{0}"
+    info-structure: "§a- Structure : §2{0}"
+    info-players:   "§a- Joueurs (§2{0}§a) : §2{1}"
+    info-mobs:      "§a- Monstres (§2{0}§a)"
+
+    cleared: "§aVous avez vidé la partie."
+    structure-does-not-exist: "§cCette structure de partie n'existe pas."
+
+    creating: "§2★ Création de la partie en cours..."
+    created-confirm: "§a★ Vous avez créé une partie."
+    created-join: "§a★ D'autres joueurs peuvent rejoindre en utilisant §2/game join {0} "
+    created-start: "§a★ Démarrez la partie en utilisant §2/game start"
+
+    join-game-you: "§a★ Vous avez rejoint la partie de {0}."
+    join-game-other: "§a★ {0} a rejoint la partie."
+    leave-game-you: "§a★ Vous avez quitté la partie de {0}."
+    leave-game-other: "§a★ {0} a quitté la partie."
+
+game:
+  cannot-leave: "§cVous ne pouvez pas quitter la partie en cours !"
+  already-started: "§cLa partie a déjà commencé !"
+
+  level-title: "§l§6Niveau {0}" # Titre de nouveau niveau
+
+  progress-death-seconds: "⌚ {0}s {1}" # Étiquette de nom au-dessus d'un joueur évanoui affichant le temps restant avant la mort (par exemple, ⌚ 13.4s ||||||||.........)
+  player-reviving-other: "§6❤ {0} est en train de réanimer {1}..." # Message de discussion
+  reviving: "Réanimation de {0} en cours..." # Titre
+  reviving-you: "{0} est en train de vous réanimer..." # Titre
+  player-revived: "§a❤ §l{0} a été réanimé par {1} !"
+  player-fainted: "§c⚠ §l{0} est évanoui !§r§c Vous avez {1} secondes pour le réanimer !"
+  player-died: "§c☠§l {0} est mort !"
+
+  bossbar-enemies-left: "{0} ennemis restants"
+
+  you-are-ghost: "Vous êtes actuellement un fantôme !"
+
+  victory:
+    title: "§aVictoire !"
+    subtitle: "§7Vous avez terminé le donjon !"
+  failure:
+    title: "§cÉchec !"
+    subtitle: "§7Vous ferez mieux la prochaine fois !"
+    broadcast: "☠ §c§lVous avez perdu !§r§c Vous ferez mieux la prochaine fois !"
+  stop:
+    title: "§cFin"
+    subtitle: "§7La partie a été arrêtée !"
+    broadcast: "§c★ La partie a été arrêtée."
+  boss:
+    spawn: "§c⚔ §l{0} est apparu !"
+
+ammo:
+  collectible-label: "§6§l⛄ §r§6Munitions" # Étiquette au-dessus de l'objet de munition collectible
+  collected-popup: "§6+{0} §l⛄" # Texte flottant apparaissant devant le joueur après avoir ramassé une munition collectible (par exemple, "+30 munitions")
+
+health:
+  collectible-label: "§c{0} ❤"
+  collected-popup: "§c+{0} ❤"
+
+ui:
+  health-bar: "§c❤ {0} {1}" # Exemple : "❤ 6 ||||||...."

@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -185,7 +186,7 @@ public class Game {
 
     public void leave(Player player) {
         if (state == GameState.IN_GAME) {
-            player.sendMessage("§cYou cannot leave the current game!");
+            Text.sendMessage(player, "game.cannot-leave");
             return;
         }
 
@@ -203,7 +204,7 @@ public class Game {
 //        }
 
         if (state != GameState.WAITING) {
-            host.sendMessage("§cThe game has already started!");
+            host.sendMessage(Text.get("game.already-started"));
             return;
         }
 
@@ -280,19 +281,20 @@ public class Game {
     }
 
     public void victory() {
-        sendTitle("§aVictory!", "§7You just finished the dungeon!", 10, 70, 20);
+//        sendTitle("§aVictory!", "§7You just finished the dungeon!", 10, 70, 20);
+        sendTitle(Text.get("game.victory.title"), Text.get("game.victory.subtitle"), 10, 70, 20);
         end();
     }
 
     public void fail() {
-        sendTitle("§cFailure!", "§7Better luck next time!", 10, 70, 20);
-        broadcast("☠ §c§lYou lost!§r§c Better luck next time!");
+        sendTitle(Text.get("game.failure.title"), Text.get("game.failure.subtitle"), 10, 70, 20);
+        broadcast(Text.get("game.failure.broadcast"));
         end();
     }
 
     public void stop() {
-        sendTitle("§cEnd", "§7The game was stopped!", 10, 70, 20);
-        broadcast("§c★ The game was stopped.");
+        sendTitle(Text.get("game.stop.title"), Text.get("game.stop.subtitle"), 10, 70, 20);
+        broadcast(Text.get("game.stop.broadcast"));
         end();
     }
 
@@ -321,7 +323,7 @@ public class Game {
                 0,
                 info.endPos().z * level.getRoomSize() - 1 + level.getRoomSize() / 2D);
         endPos.setY(info.endPos().y);
-        broadcast("§c⚔ §l" + level.getBoss().getName() + " has appeared!");
+        broadcast(Text.format("game.boss.spawn", level.getBoss().getName()));
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
@@ -386,7 +388,7 @@ public class Game {
     }
 
     private void sendLevelTitle() {
-        sendTitle("§l§6Level " + (currentLevel+1), "");
+        sendTitle(Text.format("game.level-title", currentLevel+1), "");
     }
 
     public List<GamePlayer> getAlivePlayers() {

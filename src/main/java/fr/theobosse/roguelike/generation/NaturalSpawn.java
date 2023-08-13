@@ -8,6 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
+import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,15 +69,21 @@ public class NaturalSpawn {
 
         Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
             DungeonGenerator.GenerationRoomType roomType;
+            DungeonGenerator.GenerationInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
+            Vector3i start = info.startPos();
+            int protection = game.getStructure().getMobSpawnProtection();
+
             for (int ix = 0; ix < generation.maze().length; ix++) {
                 for (int iz = 0; iz < generation.maze().length; iz++) {
-
+                    if (ix >= start.x - protection && ix <= start.x + protection && iz >= start.z - protection && iz <= start.z + protection)
+                        continue;
                     roomType = generation.maze()[ix][iz];
                     if (!(roomType == DungeonGenerator.GenerationRoomType.ROOM || roomType == DungeonGenerator.GenerationRoomType.BRANCH))
                         continue;
 
                     for (int x = 0; x < level.getRoomSize(); x++) {
                         for (int z = 0; z < level.getRoomSize(); z++) {
+
                             Location blockLoc = spawnLoc.clone().add(ix * level.getRoomSize() + x, 0, iz * level.getRoomSize() + z);
                             Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
                                 Entity mob = spawnMob(game, blockLoc);

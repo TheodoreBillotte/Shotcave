@@ -11,13 +11,14 @@ normal:
     - dungeon
     - dungeon
     - dungeon
+  mob-spawn-protection: 2
   end-kill-percent: 90
   regeneration: false
   friendly-fire: false
   difficulty:
-    health-multiplier: 1.0
-    damage-multiplier: 1.0
-    speed-multiplier: 1.0
+    health-multiplier: 0.2
+    damage-multiplier: 0.5
+    speed-multiplier: 0.4
   equipment:
     helmet:
       type: ARMOR

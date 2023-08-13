@@ -12,6 +12,8 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
+import java.util.ArrayList;
+import java.util.Objects;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -31,101 +33,109 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
-import java.util.ArrayList;
-import java.util.Objects;
-
 /**
- * Classe abstraite pour un enemi. Stoque des propriétés générales à tous les enemis. Pour
+ * Classe abstraite pour un enemi. Stoque des propriétés générales à tous les
+ * enemis. Pour
  */
 public class Enemy {
 
-    public static ArrayList<Enemy> enemies = new ArrayList<>();
-    public final int damage;
-    private final double life;
-    private final double speed;
-    private final String name;
-    private final int xp;
-    private final String id;
-    private final EntityType entityType;
-    private final ConfigurationSection section;
-    private final Boolean isEnemy;
-    private final int lifespan;
-    private final LootTableManager lootTableManager;
-    private final double knockback;
+  public static ArrayList<Enemy> enemies = new ArrayList<>();
+  public final int damage;
+  private final double life;
+  private final double speed;
+  private final String name;
+  private final int xp;
+  private final String id;
+  private final EntityType entityType;
+  private final ConfigurationSection section;
+  private final Boolean isEnemy;
+  private final int lifespan;
+  private final LootTableManager lootTableManager;
+  private final double knockback;
 
-    // Spawn entities after death
-    private boolean doDeathSpawn;
-    private Enemy enemyDeathSpawn;
-    private int minEnemyDeathSpawn;
-    private int maxEnemyDeathSpawn;
-    private final double range;
+  // Spawn entities after death
+  private boolean doDeathSpawn;
+  private Enemy enemyDeathSpawn;
+  private int minEnemyDeathSpawn;
+  private int maxEnemyDeathSpawn;
+  private final double range;
 
-    public Enemy(ConfigurationSection config) {
-        this.section = config;
+  public Enemy(ConfigurationSection config) {
+    this.section = config;
 
-        this.id = config.getCurrentPath();
-        this.life = config.getInt("hp", 10);
-        this.damage = config.getInt("damage", 1);
-        this.speed = config.getDouble("speed", 1.0);
-        this.name = config.getString("name", "Enemy");
-        this.xp = config.getInt("xp", 0);
-        this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
-        this.isEnemy = config.getBoolean("is-enemy", true);
-        this.lifespan = config.getInt("mob-life-duration", -1);
-        this.knockback = config.getDouble("knockback", .4);
-        this.range = config.getDouble("range", 60.0);
+    this.id = config.getCurrentPath();
+    this.life = config.getInt("hp", 10);
+    this.damage = config.getInt("damage", 1);
+    this.speed = config.getDouble("speed", 1.0);
+    this.name = config.getString("name", "Enemy");
+    this.xp = config.getInt("xp", 0);
+    this.entityType =
+        EntityType.valueOf(config.getString("entity-type", "PIG"));
+    this.isEnemy = config.getBoolean("is-enemy", true);
+    this.lifespan = config.getInt("mob-life-duration", -1);
+    this.knockback = config.getDouble("knockback", .4);
+    this.range = config.getDouble("range", 60.0);
 
-        if (config.contains("loot-id")) {
-            ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
-            assert lootConfig != null;
-            this.lootTableManager = new LootTableManager(lootConfig);
+    if (config.contains("loot-id")) {
+      ConfigurationSection lootConfig =
+          LootTableManager.getLootTableConfigById(config.getString("loot-id"));
+      assert lootConfig != null;
+      this.lootTableManager = new LootTableManager(lootConfig);
 
-        } else {
-//            DebugUtil.warning("Enemy.<init>: enemy '" + this.id + "' doesn't have loot-id property, defaulting " +
-//                    "to empty loot table. Please provide a loot table in mobs.yml");
-            this.lootTableManager = new LootTableManager();
-        }
-
-        this.doDeathSpawn = false;
-        ConfigurationSection deathSpawnConfig = config.getConfigurationSection("death-spawn");
-        if (config.contains("death-spawn") && deathSpawnConfig != null) {
-            this.enemyDeathSpawn = Enemy.getEnemy(deathSpawnConfig.getString("enemy-id"));
-            if (this.enemyDeathSpawn == null) {
-                DebugUtil.warning("Enemy.<init>: no enemy with id '" + deathSpawnConfig.getString("enemy-id") + "' in death-spawn.enemy-id for enemy '" + this.id + "'");
-            }
-            Vector2i amountRange = ConfigUtils.getRange(deathSpawnConfig, "amount");
-            this.minEnemyDeathSpawn = amountRange.x;
-            this.maxEnemyDeathSpawn = amountRange.y;
-            this.doDeathSpawn = true;
-        }
+    } else {
+      //            DebugUtil.warning("Enemy.<init>: enemy '" + this.id + "'
+      //            doesn't have loot-id property, defaulting " +
+      //                    "to empty loot table. Please provide a loot table in
+      //                    mobs.yml");
+      this.lootTableManager = new LootTableManager();
     }
 
-    public static Enemy getEnemy(String id) {
-        // TODO: use a hash map instead, for now this is good enough
-        for (Enemy e : enemies)
-            if (e.id.equals(id))
-                return e;
-        return null;
+    this.doDeathSpawn = false;
+    ConfigurationSection deathSpawnConfig =
+        config.getConfigurationSection("death-spawn");
+    if (config.contains("death-spawn") && deathSpawnConfig != null) {
+      this.enemyDeathSpawn =
+          Enemy.getEnemy(deathSpawnConfig.getString("enemy-id"));
+      if (this.enemyDeathSpawn == null) {
+        DebugUtil.warning("Enemy.<init>: no enemy with id '" +
+                          deathSpawnConfig.getString("enemy-id") +
+                          "' in death-spawn.enemy-id for enemy '" + this.id +
+                          "'");
+      }
+      Vector2i amountRange = ConfigUtils.getRange(deathSpawnConfig, "amount");
+      this.minEnemyDeathSpawn = amountRange.x;
+      this.maxEnemyDeathSpawn = amountRange.y;
+      this.doDeathSpawn = true;
     }
+  }
 
-    public static Enemy getEnemy(Entity entity) {
-        if (!Enemy.isEnemy(entity)) {
-            return null;
-        }
-        DataManager dataManager = new DataManager(entity);
-        return getEnemy(dataManager.getString("id"));
+  public static Enemy getEnemy(String id) {
+    // TODO: use a hash map instead, for now this is good enough
+    for (Enemy e : enemies)
+      if (e.id.equals(id))
+        return e;
+    return null;
+  }
+
+  public static Enemy getEnemy(Entity entity) {
+    if (!Enemy.isEnemy(entity)) {
+      return null;
     }
+    DataManager dataManager = new DataManager(entity);
+    return getEnemy(dataManager.getString("id"));
+  }
 
-    public static void load() {
-        YamlConfiguration config = Configs.getConfig("mobs");
-        if (config == null) {
-            DebugUtil.warning("Enemy.load: mobs.yml not found");
-            return;
-        }
-        enemies.clear();
-        for (String id : config.getKeys(false)) {
-            ConfigurationSection enemyConfig = Objects.requireNonNull(config.getConfigurationSection(id));
-            switch (enemyConfig.getString("enemy-class", "Enemy")) {
+  public static void load() {
+    YamlConfiguration config = Configs.getConfig("mobs");
+    if (config == null) {
+      DebugUtil.warning("Enemy.load: mobs.yml not found");
+      return;
+    }
+    enemies.clear();
+    for (String id : config.getKeys(false)) {
+      ConfigurationSection enemyConfig =
+          Objects.requireNonNull(config.getConfigurationSection(id));
+      switch (enemyConfig.getString("enemy-class", "Enemy")) {
                 case "Enemy" -> enemies.add(new Enemy(enemyConfig));
                 case "BabySpider" -> enemies.add(new BabySpider(enemyConfig));
                 case "MotherSpider" -> enemies.add(new MotherSpider(enemyConfig));
@@ -250,297 +260,287 @@ public class Enemy {
                     double distMin = 100;
 
                     for (Entity nearbyEntity : mob.getNearbyEntities(10, 2, 10)) {
-                        double newdist = nearbyEntity.getLocation().distance(mob.getLocation());
-                        if (newdist <= distMin && nearbyEntity instanceof LivingEntity && nearbyEntity != mob && isEnemy(nearbyEntity) && !(nearbyEntity instanceof Player)) {
-                            distMin = newdist;
-                            clossestEnemy = nearbyEntity;
-                        }
-                        mob.setTarget((LivingEntity) clossestEnemy);
+                    double newdist =
+                        nearbyEntity.getLocation().distance(mob.getLocation());
+                    if (newdist <= distMin &&
+                        nearbyEntity instanceof LivingEntity &&
+                        nearbyEntity != mob && isEnemy(nearbyEntity) &&
+                        !(nearbyEntity instanceof Player)) {
+                      distMin = newdist;
+                      clossestEnemy = nearbyEntity;
                     }
+                    mob.setTarget((LivingEntity)clossestEnemy);
+                  }
                 }
-            });
-        }
+    });
+  }
 
-        if (mob.getEquipment() == null)
-            return mob;
-        if (section.contains("equipment.helmet"))
-            mob.getEquipment().setHelmet(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.helmet"))
-            );
-        if (section.contains("equipment.chestplate"))
-            mob.getEquipment().setChestplate(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.chestplate"))
-            );
-        if (section.contains("equipment.leggings"))
-            mob.getEquipment().setLeggings(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.leggings"))
-            );
-        if (section.contains("equipment.boots"))
-            mob.getEquipment().setBoots(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.boots"))
-            );
-        if (section.contains("equipment.main"))
-            mob.getEquipment().setItemInMainHand(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.main"))
-            );
-        if (section.contains("equipment.offhand"))
-            mob.getEquipment().setItemInOffHand(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
-            );
+  if (mob.getEquipment() == null)
+    return mob;
+  if (section.contains("equipment.helmet"))
+    mob.getEquipment().setHelmet(LootTableManager.getItemFromLootEntry(
+        section.getConfigurationSection("equipment.helmet")));
+  if (section.contains("equipment.chestplate"))
+    mob.getEquipment().setChestplate(LootTableManager.getItemFromLootEntry(
+        section.getConfigurationSection("equipment.chestplate")));
+  if (section.contains("equipment.leggings"))
+    mob.getEquipment().setLeggings(LootTableManager.getItemFromLootEntry(
+        section.getConfigurationSection("equipment.leggings")));
+  if (section.contains("equipment.boots"))
+    mob.getEquipment().setBoots(LootTableManager.getItemFromLootEntry(
+        section.getConfigurationSection("equipment.boots")));
+  if (section.contains("equipment.main"))
+    mob.getEquipment().setItemInMainHand(LootTableManager.getItemFromLootEntry(
+        section.getConfigurationSection("equipment.main")));
+  if (section.contains("equipment.offhand"))
+    mob.getEquipment().setItemInOffHand(LootTableManager.getItemFromLootEntry(
+        section.getConfigurationSection("equipment.offhand")));
 
-        // Custom name
-        updateName(entity);
-        entity.setCustomNameVisible(true);
+  // Custom name
+  updateName(entity);
+  entity.setCustomNameVisible(true);
 
-        return mob;
+  return mob;
+}
+
+public void die(Entity entity) {
+  if (entity.isDead())
+    return;
+
+  if (entity instanceof Tameable tameable) {
+    tameable.setOwner(null);
+  }
+
+  if (entity instanceof Damageable) {
+    ((Damageable)entity).setHealth(0.0);
+  } else {
+    entity.remove();
+  }
+
+  DataManager data = new DataManager(entity);
+  Enemy enemy = data.getEnemy();
+  ConfigurationSection section =
+      Objects.requireNonNull(Configs.getConfig("mobs"))
+          .getConfigurationSection(enemy.getId());
+  Location loc = entity.getLocation();
+  if (section == null)
+    return;
+
+  //((ExperienceOrb) entity.getWorld().spawn(loc,
+  //Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
+  enemy.getLootTableManager().dropRandomItems(entity.getLocation());
+
+  if (enemy.isDoDeathSpawn()) {
+    int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(),
+                                       enemy.getMaxEnemyDeathSpawn());
+    for (int i = 0; i < spawnAmount; i++) {
+                enemy.getEnemyDeathSpawn().spawn(
+                    loc.clone().add(GameMath.randomDouble() * 0.1, 0,
+                                    GameMath.randomDouble() * 0.1));
     }
+  }
 
-    public void die(Entity entity) {
-        if (entity.isDead()) return;
-
-        if (entity instanceof Tameable tameable) {
-            tameable.setOwner(null);
-        }
-
-        if (entity instanceof Damageable) {
-            ((Damageable) entity).setHealth(0.0);
-        } else {
-            entity.remove();
-        }
-
-        DataManager data = new DataManager(entity);
-        Enemy enemy = data.getEnemy();
-        ConfigurationSection section = Objects.requireNonNull(Configs.getConfig("mobs")).getConfigurationSection(enemy.getId());
-        Location loc = entity.getLocation();
-        if (section == null) return;
-
-        //((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
-        enemy.getLootTableManager().dropRandomItems(entity.getLocation());
-
-        if (enemy.isDoDeathSpawn()) {
-            int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(), enemy.getMaxEnemyDeathSpawn());
-            for (int i = 0; i < spawnAmount; i++) {
-                enemy.getEnemyDeathSpawn().spawn(loc.clone().add(GameMath.randomDouble() * 0.1, 0, GameMath.randomDouble() * 0.1));
-            }
-        }
-
-        if (data.containsString("game")) {
-            Game game = GameManager.getGame(data.getString("game"));
-            if (data.containsBoolean("is-boss") && data.getBoolean("is-boss")) {
+  if (data.containsString("game")) {
+    Game game = GameManager.getGame(data.getString("game"));
+    if (data.containsBoolean("is-boss") && data.getBoolean("is-boss")) {
                 if (game != null)
-                    game.setBoss(null);
-            }
-            if (game != null)
+                  game.setBoss(null);
+    }
+    if (game != null)
                 game.getMobs().remove(entity);
-        }
-    }
+  }
+}
 
-    public void damage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
-        if (damager instanceof Player player) {
-            Weapon weapon = Weapon.getWeapon(player);
-            if (weapon == null)
+public void damage(@NotNull Damageable hitEntity, @Nullable Entity damager,
+                   double amount, DamageReason reason) {
+  if (damager instanceof Player player) {
+    Weapon weapon = Weapon.getWeapon(player);
+    if (weapon == null)
                 return;
-        }
+  }
 
-        hitEntity.damage(amount);
-        hitEntity.setLastDamageCause(new EntityDamageEvent(hitEntity, EntityDamageEvent.DamageCause.CUSTOM, amount));
-//        if (damager != null)
-//            Enemy.knockback(damager, hitEntity);
-        // PIN
-        onDamage(hitEntity, damager, amount, reason);
+  hitEntity.damage(amount);
+  hitEntity.setLastDamageCause(new EntityDamageEvent(
+      hitEntity, EntityDamageEvent.DamageCause.CUSTOM, amount));
+  //        if (damager != null)
+  //            Enemy.knockback(damager, hitEntity);
+  // PIN
+  onDamage(hitEntity, damager, amount, reason);
+}
+
+public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager,
+                     double amount, DamageReason reason) {
+  Location loc = hitEntity.getLocation();
+
+  DataManager entDataManager = new DataManager(hitEntity);
+  if (!entDataManager.containsDouble("life")) {
+    DebugUtil.warning(
+        "Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
+    return;
+  }
+
+  // Subtract life
+  double life = entDataManager.getDouble("life");
+  entDataManager.sub("life", amount);
+  entDataManager.setDouble("life",
+                           Math.max(0.0, entDataManager.getDouble("life")));
+
+  // Summon invisible Armor Stand with damage quantity
+  DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0, 10);
+
+  // Kill
+  this.updateName(hitEntity);
+  if (life - amount <= 0) {
+    this.die(hitEntity);
+  }
+
+  // Effect interactions
+  if (hitEntity.getFireTicks() > 0 &&
+      entDataManager.getBoolean("is-petrolled")) {
+    entDataManager.setBoolean("is-petrolled", false);
+    hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(
+        GameMath.randomDouble() * 2, 4, GameMath.randomDouble() * 2)));
+    Explosion.spawn(hitEntity, 5, 20, true);
+  }
+}
+
+public void updateName(Entity entity) {
+  DataManager dataManager = new DataManager(entity);
+  if (!dataManager.containsDouble("life"))
+    return;
+
+  double life = dataManager.getDouble("life");
+  int lifeInt = (int)Math.ceil(life);
+  entity.setCustomName(Text.format(
+      "ui.health-bar", (isEnemy ? "§r" : "§a") + lifeInt,
+      UIManager.getBar((int)Math.round(life), (int)this.life,
+                       GameMath.clamp((int)(this.life / 4), 5, 50),
+                       (life <= this.life * 0.2) ? "§c"
+                                                 : (isEnemy ? "§r" : "§a"))));
+}
+
+public void applyIceEffect(Entity victim, Weapon weapon) {
+  if (!(victim instanceof LivingEntity entity))
+    return;
+
+  long startTime = System.currentTimeMillis();
+  int iceLenTicks = weapon.getIceLen();
+  long iceLenMillis = (long)weapon.getIceLen() * 50; // 50 == 1000 / 20
+
+  entity.addPotionEffect(
+      new PotionEffect(PotionEffectType.SLOW, iceLenTicks, 3, true, false));
+
+  DataManager victimData = new DataManager(victim);
+  if (victimData.getBoolean("is-frozen")) {
+    return;
+  }
+  victimData.setBoolean("is-frozen", true);
+
+  ArmorStand armorStand = DisplayText.spawnFollowingText(
+      victim, new Vector3d(0, victim.getHeight() - 1.9, 0), "", (stand) -> {
+        stand.setGravity(false);
+        stand.getEquipment().setHelmet(new ItemStack(Material.ICE));
+        stand.setRotation(entity.getLocation().getYaw(),
+                          entity.getLocation().getPitch());
+      });
+  assert armorStand != null;
+
+  Enemy enemy = this;
+
+  new BukkitRunnable() {
+    @Override
+    public void run() {
+      if (entity.isDead()) {
+        this.cancel();
+        return;
+      }
+      long timeRun = System.currentTimeMillis() - startTime;
+      if (timeRun >= iceLenMillis) {
+        this.cancel();
+        victimData.setBoolean("is-frozen", false);
+        armorStand.remove();
+        entity.removePotionEffect(PotionEffectType.SLOW);
+        return;
+      }
+
+      enemy.damage(entity, null, 1, DamageReason.FROST);
+      entity.getWorld().spawnParticle(
+          Particle.SNOWFLAKE,
+          entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25,
+          entity.getHeight() / 2, 0.25, 0);
     }
+  }.runTaskTimer(RogueLike.instance, 0, 10);
+}
 
-    public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
-        Location loc = hitEntity.getLocation();
+public void applyPetrolEffect(Entity victim, Weapon weapon) {
+  if (!(victim instanceof LivingEntity entity))
+    return;
 
-        DataManager entDataManager = new DataManager(hitEntity);
-        if (!entDataManager.containsDouble("life")) {
-            DebugUtil.warning("Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
-            return;
-        }
+  long startTime = System.currentTimeMillis();
+  int iceLenTicks = weapon.getPetrolLen();
+  long iceLenMillis = (long)weapon.getPetrolLen() * 50; // 50 == 1000 / 20
 
-        // Subtract life
-        double life = entDataManager.getDouble("life");
-        entDataManager.sub("life", amount);
-        entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
+  entity.addPotionEffect(
+      new PotionEffect(PotionEffectType.SLOW, iceLenTicks, 1, true, false));
 
-        // Summon invisible Armor Stand with damage quantity
-        DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0, 10);
+  DataManager victimData = new DataManager(victim);
+  if (victimData.getBoolean("is-petrolled")) {
+    return;
+  }
+  victimData.setBoolean("is-petrolled", true);
 
-        // Kill
-        this.updateName(hitEntity);
-        if (life - amount <= 0) {
-            this.die(hitEntity);
-        }
+  Enemy enemy = this;
+  new BukkitRunnable() {
+    @Override
+    public void run() {
+      if (entity.isDead()) {
+        this.cancel();
+        return;
+      }
+      long timeRun = System.currentTimeMillis() - startTime;
+      if (timeRun >= iceLenMillis || !victimData.getBoolean("is-petrolled")) {
+        this.cancel();
+        victimData.setBoolean("is-petrolled", false);
+        entity.removePotionEffect(PotionEffectType.SLOW);
+        return;
+      }
 
-        // Effect interactions
-        if (hitEntity.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
-            entDataManager.setBoolean("is-petrolled", false);
-            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 4, GameMath.randomDouble() * 2)));
-            Explosion.spawn(hitEntity, 5, 20, true);
-        }
+      // enemy.damage(entity, null, 1, DamageReason.FROST);
+      entity.getWorld().spawnParticle(
+          Particle.SQUID_INK,
+          entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25,
+          entity.getHeight() / 2, 0.25, 0);
     }
+  }.runTaskTimer(RogueLike.instance, 0, 5);
+}
 
-    public void updateName(Entity entity) {
-        DataManager dataManager = new DataManager(entity);
-        if (!dataManager.containsDouble("life"))
-            return;
+public ConfigurationSection getSection() { return section; }
 
-        double life = dataManager.getDouble("life");
-        int lifeInt = (int) Math.ceil(life);
-        entity.setCustomName(Text.format("ui.health-bar",
-                (isEnemy ? "§r" : "§a") + lifeInt,
-                UIManager.getBar(
-                        (int) Math.round(life), (int) this.life,
-                        GameMath.clamp((int) (this.life / 4), 5, 50),
-                        (life <= this.life * 0.2) ? "§c" : (isEnemy ? "§r" : "§a")
-                )
-        ));
-    }
+public String getName() { return name; }
 
-    public void applyIceEffect(Entity victim, Weapon weapon) {
-        if (!(victim instanceof LivingEntity entity))
-            return;
+public String getId() { return id; }
 
-        long startTime = System.currentTimeMillis();
-        int iceLenTicks = weapon.getIceLen();
-        long iceLenMillis = (long) weapon.getIceLen() * 50; // 50 == 1000 / 20
+public double getSpeed() { return speed; }
 
-        entity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, iceLenTicks, 3, true, false));
+public int getDamage() { return damage; }
 
-        DataManager victimData = new DataManager(victim);
-        if (victimData.getBoolean("is-frozen")) {
-            return;
-        }
-        victimData.setBoolean("is-frozen", true);
+public int getLifespan() { return lifespan; }
 
-        ArmorStand armorStand = DisplayText.spawnFollowingText(victim, new Vector3d(0, victim.getHeight() - 1.9, 0), "", (stand) -> {
-            stand.setGravity(false);
-            stand.getEquipment().setHelmet(new ItemStack(Material.ICE));
-            stand.setRotation(entity.getLocation().getYaw(), entity.getLocation().getPitch());
-        });
-        assert armorStand != null;
+public double getLife() { return life; }
 
-        Enemy enemy = this;
+public int getXp() { return xp; }
 
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                if (entity.isDead()) {
-                    this.cancel();
-                    return;
-                }
-                long timeRun = System.currentTimeMillis() - startTime;
-                if (timeRun >= iceLenMillis) {
-                    this.cancel();
-                    victimData.setBoolean("is-frozen", false);
-                    armorStand.remove();
-                    entity.removePotionEffect(PotionEffectType.SLOW);
-                    return;
-                }
+public double getKnockback() { return knockback; }
 
-                enemy.damage(entity, null, 1, DamageReason.FROST);
-                entity.getWorld().spawnParticle(Particle.SNOWFLAKE, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
-            }
-        }.runTaskTimer(RogueLike.instance, 0, 10);
-    }
+public EntityType getEntityType() { return entityType; }
 
+public LootTableManager getLootTableManager() { return lootTableManager; }
 
-    public void applyPetrolEffect(Entity victim, Weapon weapon) {
-        if (!(victim instanceof LivingEntity entity))
-            return;
+public Enemy getEnemyDeathSpawn() { return enemyDeathSpawn; }
 
-        long startTime = System.currentTimeMillis();
-        int iceLenTicks = weapon.getPetrolLen();
-        long iceLenMillis = (long) weapon.getPetrolLen() * 50; // 50 == 1000 / 20
+public int getMinEnemyDeathSpawn() { return minEnemyDeathSpawn; }
 
-        entity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, iceLenTicks, 1, true, false));
+public int getMaxEnemyDeathSpawn() { return maxEnemyDeathSpawn; }
 
-        DataManager victimData = new DataManager(victim);
-        if (victimData.getBoolean("is-petrolled")) {
-            return;
-        }
-        victimData.setBoolean("is-petrolled", true);
-
-        Enemy enemy = this;
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                if (entity.isDead()) {
-                    this.cancel();
-                    return;
-                }
-                long timeRun = System.currentTimeMillis() - startTime;
-                if (timeRun >= iceLenMillis || !victimData.getBoolean("is-petrolled")) {
-                    this.cancel();
-                    victimData.setBoolean("is-petrolled", false);
-                    entity.removePotionEffect(PotionEffectType.SLOW);
-                    return;
-                }
-
-                //enemy.damage(entity, null, 1, DamageReason.FROST);
-                entity.getWorld().spawnParticle(Particle.SQUID_INK, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
-            }
-        }.runTaskTimer(RogueLike.instance, 0, 5);
-    }
-
-    public ConfigurationSection getSection() {
-        return section;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public double getSpeed() {
-        return speed;
-    }
-
-    public int getDamage() {
-        return damage;
-    }
-
-    public int getLifespan() {
-        return lifespan;
-    }
-
-    public double getLife() {
-        return life;
-    }
-
-    public int getXp() {
-        return xp;
-    }
-
-    public double getKnockback() {
-        return knockback;
-    }
-
-    public EntityType getEntityType() {
-        return entityType;
-    }
-
-    public LootTableManager getLootTableManager() {
-        return lootTableManager;
-    }
-
-    public Enemy getEnemyDeathSpawn() {
-        return enemyDeathSpawn;
-    }
-
-    public int getMinEnemyDeathSpawn() {
-        return minEnemyDeathSpawn;
-    }
-
-    public int getMaxEnemyDeathSpawn() {
-        return maxEnemyDeathSpawn;
-    }
-
-    public boolean isDoDeathSpawn() {
-        return doDeathSpawn;
-    }
+public boolean isDoDeathSpawn() { return doDeathSpawn; }
 }

@@ -4,10 +4,9 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
@@ -24,198 +23,202 @@ import org.bukkit.util.Vector;
  * Weapon that is capable of shooting and holding ammo.
  */
 public abstract class Gun extends Weapon {
-    private final int maxAmmo;
-    private final int ammoPerShot;
-    private final boolean displayDamagePerSec;
+  private final int maxAmmo;
+  private final int ammoPerShot;
+  private final boolean displayDamagePerSec;
 
-    // Projectiles
-    private final double spread;
-    private final int numberBullets;
+  // Projectiles
+  private final double spread;
+  private final int numberBullets;
+  // SFX
+  private final SoundPlayer shootSound;
+  private final SoundPlayer noAmmoSound;
+  private final int burstCount;
+  private final int burstDelay;
+
+  public Gun(ConfigurationSection section) {
+    super(section);
+
+    this.burstCount = section.getInt("burst-count", 1);
+    this.burstDelay = section.getInt("burst-delay", 5);
+    this.maxAmmo = section.getInt("max-ammo", 100);
+    this.ammoPerShot = section.getInt("ammo-per-shot", 1);
+    this.spread = section.getDouble("spread", 0.0d);
+    this.numberBullets = section.getInt("number-bullets", 1);
+    this.displayDamagePerSec =
+        section.getBoolean("display-damage-per-sec", false);
+
     // SFX
-    private final SoundPlayer shootSound;
-    private final SoundPlayer noAmmoSound;
-    private final int burstCount;
-    private final int burstDelay;
+    if (section.getConfigurationSection("sound.shoot") == null)
+      this.shootSound =
+          new SoundPlayer(Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.0, 1.2, 0.2);
+    else
+      this.shootSound =
+          new SoundPlayer(section.getConfigurationSection("sound.shoot"));
 
-    public Gun(ConfigurationSection section) {
-        super(section);
+    if (section.getConfigurationSection("sound.no-ammo") == null)
+      this.noAmmoSound =
+          new SoundPlayer(Sound.BLOCK_IRON_DOOR_OPEN, 1.0, 1.8, 0.2);
+    else
+      this.noAmmoSound =
+          new SoundPlayer(section.getConfigurationSection("sound.no-ammo"));
 
-        this.burstCount = section.getInt("burst-count", 1);
-        this.burstDelay = section.getInt("burst-delay", 5);
-        this.maxAmmo = section.getInt("max-ammo", 100);
-        this.ammoPerShot = section.getInt("ammo-per-shot", 1);
-        this.spread = section.getDouble("spread", 0.0d);
-        this.numberBullets = section.getInt("number-bullets", 1);
-        this.displayDamagePerSec = section.getBoolean("display-damage-per-sec", false);
+    this.itemLore = new ItemLore();
+  }
 
-        // SFX
-        if (section.getConfigurationSection("sound.shoot") == null)
-            this.shootSound = new SoundPlayer(Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.0, 1.2, 0.2);
-        else
-            this.shootSound = new SoundPlayer(section.getConfigurationSection("sound.shoot"));
-
-        if (section.getConfigurationSection("sound.no-ammo") == null)
-            this.noAmmoSound = new SoundPlayer(Sound.BLOCK_IRON_DOOR_OPEN, 1.0, 1.8, 0.2);
-        else
-            this.noAmmoSound = new SoundPlayer(section.getConfigurationSection("sound.no-ammo"));
-
-        this.itemLore = new ItemLore();
+  public boolean shoot(Player player) {
+    ItemStack itemStack = player.getInventory().getItemInMainHand();
+    DataManager container = getWeaponData(player);
+    if (container == null) {
+      return false;
     }
 
-    public boolean shoot(Player player) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        DataManager container = getWeaponData(player);
-        if (container == null) {
-            return false;
+    String id = container.getString("id");
+    if (!(Weapon.getWeapon(id) instanceof Gun weapon))
+      return false;
+
+    DataManager weaponDataManager = Weapon.getWeaponData(player);
+    Location playerLocation = player.getLocation();
+
+    // check for Cooldown and Ammo
+    if (player.getCooldown(itemStack.getType()) > 0 ||
+        weaponDataManager == null)
+      return false;
+
+    int ammo = weaponDataManager.getInt("ammo");
+    if (ammo < weapon.getAmmoPerShot()) {
+      weapon.noAmmoSound.play(playerLocation);
+      return false;
+    }
+
+    // Remove ammo
+    weaponDataManager.sub("ammo", weapon.getAmmoPerShot());
+
+    // Update lore
+    this.update(itemStack);
+
+    // Shoot bullet(s) (i.e. raycast, projectile, ...)
+    for (int j = 0; j < weapon.getBurstCount(); j++) {
+      Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
+        for (int i = 0; i < weapon.numberBullets; i++) {
+          Location location = player.getLocation().clone();
+          location.setPitch(
+              location.getPitch() +
+              (float)((Math.random() * 2 - 1) * weapon.getSpread()));
+          location.setYaw(location.getYaw() + (float)((Math.random() * 2 - 1) *
+                                                      weapon.getSpread()));
+          weapon.shootBullet(player, location.getDirection());
+
+          if (((double)ammo) / ((double)weapon.getMaxAmmo()) <=
+              LOW_AMMO_PERCENTAGE) {
+            weapon.noAmmoSound.play(location);
+          }
+          weapon.playShootSound(location);
         }
-
-        String id = container.getString("id");
-        if (!(Weapon.getWeapon(id) instanceof Gun weapon))
-            return false;
-
-        DataManager weaponDataManager = Weapon.getWeaponData(player);
-        Location playerLocation = player.getLocation();
-
-        // check for Cooldown and Ammo
-        if (player.getCooldown(itemStack.getType()) > 0 || weaponDataManager == null)
-            return false;
-
-        int ammo = weaponDataManager.getInt("ammo");
-        if (ammo < weapon.getAmmoPerShot()) {
-            weapon.noAmmoSound.play(playerLocation);
-            return false;
-        }
-
-        // Remove ammo
-        weaponDataManager.sub("ammo", weapon.getAmmoPerShot());
-
-        // Update lore
-        this.update(itemStack);
-
-        // Shoot bullet(s) (i.e. raycast, projectile, ...)
-        for (int j = 0; j < weapon.getBurstCount(); j++) {
-            Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
-
-                for (int i = 0; i < weapon.numberBullets; i++) {
-                    Location location = player.getLocation().clone();
-                    location.setPitch(location.getPitch() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
-                    location.setYaw(location.getYaw() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
-                    weapon.shootBullet(player, location.getDirection());
-
-                    if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
-                        weapon.noAmmoSound.play(location);
-                    }
-                    weapon.playShootSound(location);
-                }
-
-            }, (long) j * weapon.getBurstDelay());
-        }
-
-        // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player) / 100)), 0));
-        return true;
+      }, (long)j * weapon.getBurstDelay());
     }
 
-    public void playShootSound(Location location) {
-        shootSound.play(location);
+    // Reset cooldown
+    player.setCooldown(
+        itemStack.getType(),
+        (int)Math.max((weapon.getCooldown() *
+                       (1 - Armor.getPlayerCooldownReduction(player) / 100)),
+                      0));
+    return true;
+  }
+
+  public void playShootSound(Location location) { shootSound.play(location); }
+
+  public void update(ItemStack itemStack) {
+    DataManager weaponDataManager = new DataManager(itemStack);
+
+    // Update lore
+    this.getItemLore().clearBucket(1);
+    this.getItemLore().add(
+        Text.format("weapon.lore.ammo", weaponDataManager.getInt("ammo"),
+                    getMaxAmmo(),
+                    UIManager.getBar(weaponDataManager.getInt("ammo"),
+                                     getMaxAmmo(), 25)),
+        1);
+
+    this.getItemLore().applyLore(itemStack, true);
+  }
+
+  public abstract void shootBullet(Player player, Vector direction);
+
+  @Override
+  public ItemStack build() {
+    ItemStack itemStack = super.build();
+
+    DataManager dataManager = new DataManager(itemStack);
+    dataManager.setInt("ammo", this.getMaxAmmo());
+    dataManager.setDouble("last-collected-ammo-time", 0.0);
+    dataManager.setInt("last-collected-ammo-amount", 0);
+
+    update(itemStack);
+
+    return itemStack;
+  }
+
+  @Override
+  public void initLore() {
+    super.initLore();
+
+    if (getDamage() != 0) {
+      if (this.displayDamagePerSec) {
+        itemLore.clearBucket(2);
+        double damagePerSec =
+            (getDamage() * this.numberBullets * this.burstCount) /
+            (this.burstCount * ((double)this.burstDelay / 20));
+        itemLore.add(Text.format("weapon.lore.damage-per-sec", damagePerSec),
+                     2);
+
+      } else if (this.numberBullets != 1) {
+        itemLore.clearBucket(2);
+        itemLore.add(Text.format("weapon.lore.damage-per-shot",
+                                 getDamage() * this.numberBullets,
+                                 this.numberBullets, getDamage()),
+                     2);
+      }
     }
-
-    public void update(ItemStack itemStack) {
-        DataManager weaponDataManager = new DataManager(itemStack);
-
-        // Update lore
-        this.getItemLore().clearBucket(1);
-        this.getItemLore().add(
-                Text.format("weapon.lore.ammo",
-                        weaponDataManager.getInt("ammo"),
-                        getMaxAmmo(),
-                        UIManager.getBar(weaponDataManager.getInt("ammo"), getMaxAmmo(), 25)
-                ), 1);
-
-        this.getItemLore().applyLore(itemStack, true);
+    //        if (this.numberBullets > 1) {
+    //            itemLore.add("§c☃ Bullets per shot: §a" + (int)
+    //            this.numberBullets);
+    //        }
+    if (this.burstCount > 1 && !this.displayDamagePerSec) {
+      itemLore.add(Text.format("weapon.lore.burst", this.burstCount,
+                               ((double)this.burstDelay / 20)),
+                   3);
     }
-
-    public abstract void shootBullet(Player player, Vector direction);
-
-    @Override
-    public ItemStack build() {
-        ItemStack itemStack = super.build();
-
-        DataManager dataManager = new DataManager(itemStack);
-        dataManager.setInt("ammo", this.getMaxAmmo());
-        dataManager.setDouble("last-collected-ammo-time", 0.0);
-        dataManager.setInt("last-collected-ammo-amount", 0);
-
-        update(itemStack);
-
-        return itemStack;
+    if (this.spread != 0) {
+      itemLore.add(Text.format("weapon.lore.spread", this.spread), 4);
     }
-
-    @Override
-    public void initLore() {
-        super.initLore();
-
-        if (getDamage() != 0) {
-            if (this.displayDamagePerSec) {
-                itemLore.clearBucket(2);
-                double damagePerSec = (getDamage() * this.numberBullets * this.burstCount) / (this.burstCount * ((double) this.burstDelay/20));
-                itemLore.add(Text.format("weapon.lore.damage-per-sec", damagePerSec), 2);
-
-            } else if (this.numberBullets != 1) {
-                itemLore.clearBucket(2);
-                itemLore.add(Text.format("weapon.lore.damage-per-shot", getDamage() * this.numberBullets, this.numberBullets, getDamage()), 2);
-            }
-        }
-//        if (this.numberBullets > 1) {
-//            itemLore.add("§c☃ Bullets per shot: §a" + (int) this.numberBullets);
-//        }
-        if (this.burstCount > 1 && !this.displayDamagePerSec) {
-            itemLore.add(Text.format("weapon.lore.burst", this.burstCount, ((double) this.burstDelay / 20)), 3);
-        }
-        if (this.spread != 0) {
-            itemLore.add(Text.format("weapon.lore.spread", this.spread), 4);
-        }
-        if (getSpeed() != 0) {
-            itemLore.add(Text.format("weapon.lore.speed", getSpeed()), 8);
-        }
-
+    if (getSpeed() != 0) {
+      itemLore.add(Text.format("weapon.lore.speed", getSpeed()), 8);
     }
+  }
 
-    public void onHit(Player player, Damageable hitEntity) {
-        Enemy enemy = Enemy.getEnemy(hitEntity);
-        if (enemy != null) {
-            double armorDamageBoost = Armor.getPlayerBulletDamage(player);
-            double damage = getDamage() * (1 + ((armorDamageBoost / 100)));
-            enemy.damage(hitEntity, player, damage, DamageReason.RAYCAST);
-            this.applyEffects(enemy, hitEntity);
-        }
+  public void onHit(Player player, Damageable hitEntity) {
+    Enemy enemy = Enemy.getEnemy(hitEntity);
+    if (enemy != null) {
+      double armorDamageBoost = Armor.getPlayerBulletDamage(player);
+      double damage = getDamage() * (1 + ((armorDamageBoost / 100)));
+      enemy.damage(hitEntity, player, damage, DamageReason.RAYCAST);
+      this.applyEffects(enemy, hitEntity);
     }
+  }
 
-    public int getMaxAmmo() {
-        return maxAmmo;
-    }
+  public int getMaxAmmo() { return maxAmmo; }
 
-    public double getSpread() {
-        return spread;
-    }
+  public double getSpread() { return spread; }
 
-    public int getAmmoPerShot() {
-        return ammoPerShot;
-    }
+  public int getAmmoPerShot() { return ammoPerShot; }
 
-    public int getBurstCount() {
-        return burstCount;
-    }
+  public int getBurstCount() { return burstCount; }
 
-    public int getBurstDelay() {
-        return burstDelay;
-    }
+  public int getBurstDelay() { return burstDelay; }
 
-    public SoundPlayer getShootSound() {
-        return shootSound;
-    }
+  public SoundPlayer getShootSound() { return shootSound; }
 
-    public SoundPlayer getNoAmmoSound() {
-        return noAmmoSound;
-    }
+  public SoundPlayer getNoAmmoSound() { return noAmmoSound; }
 }

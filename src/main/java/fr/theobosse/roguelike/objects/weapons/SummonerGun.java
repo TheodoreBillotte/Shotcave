@@ -18,110 +18,120 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
 public class SummonerGun extends Gun {
-    public final Enemy mob;
-    private final String subCategory;
-    private final String mobName;
-    private double range;
-    private ItemStack projectileSprite;
-    private double projectileSpeed;
+  public final Enemy mob;
+  private final String subCategory;
+  private final String mobName;
+  private double range;
+  private ItemStack projectileSprite;
+  private double projectileSpeed;
 
-    public SummonerGun(ConfigurationSection section) {
-        super(section);
-        this.mobName = section.getString("summon-mob", "Zombie");
-        this.mob = Enemy.getEnemy(mobName);
-        this.subCategory = section.getString("sub-category");
-        if (subCategory == null) return;
+  public SummonerGun(ConfigurationSection section) {
+    super(section);
+    this.mobName = section.getString("summon-mob", "Zombie");
+    this.mob = Enemy.getEnemy(mobName);
+    this.subCategory = section.getString("sub-category");
+    if (subCategory == null)
+      return;
 
-        if (subCategory.equals("projectile")) {
+    if (subCategory.equals("projectile")) {
 
-            this.projectileSprite = new ItemStack(Material.valueOf(section.getString("projectile", "SNOWBALL")));
-            this.projectileSpeed = section.getDouble("projectile-speed", 2);
+      this.projectileSprite = new ItemStack(
+          Material.valueOf(section.getString("projectile", "SNOWBALL")));
+      this.projectileSpeed = section.getDouble("projectile-speed", 2);
 
-        } else if (subCategory.equals("raycast")) {
-            this.range = section.getDouble("range", 10);
-        }
-
-        if (mob == null) {
-            DebugUtil.warning("SummonerGun.<init>: Invalid Mob name " + mobName);
-        }
-
+    } else if (subCategory.equals("raycast")) {
+      this.range = section.getDouble("range", 10);
     }
 
-    @Override
-    public void initLore() {
-        super.initLore();
-
-        itemLore.add(Text.get("weapon.lore.ally.title"), 12); // 4cd
-        itemLore.add(Text.format("weapon.lore.ally.damage", this.mob.getDamage()), 12);
-        itemLore.add(Text.format("weapon.lore.ally.health", (int) this.mob.getLife()), 12);
-        itemLore.add(Text.format("weapon.lore.ally.lifespan", ((double) this.mob.getLifespan() / 20)), 12);
+    if (mob == null) {
+      DebugUtil.warning("SummonerGun.<init>: Invalid Mob name " + mobName);
     }
+  }
 
-    @Override
-    public void shootBullet(Player player, Vector shootDirection) {
-        Location eyeLocation = player.getEyeLocation();
-        World world = player.getWorld();
+  @Override
+  public void initLore() {
+    super.initLore();
 
-        if (subCategory.equals("raycast")) {
+    itemLore.add(Text.get("weapon.lore.ally.title"), 12); // 4cd
+    itemLore.add(Text.format("weapon.lore.ally.damage", this.mob.getDamage()),
+                 12);
+    itemLore.add(
+        Text.format("weapon.lore.ally.health", (int)this.mob.getLife()), 12);
+    itemLore.add(Text.format("weapon.lore.ally.lifespan",
+                             ((double)this.mob.getLifespan() / 20)),
+                 12);
+  }
 
-            SummonerGun weapon = this;
-            double range = weapon.getRange();
+  @Override
+  public void shootBullet(Player player, Vector shootDirection) {
+    Location eyeLocation = player.getEyeLocation();
+    World world = player.getWorld();
 
-            RayTraceResult rayTraceResult = world.rayTrace(eyeLocation, shootDirection, range,
-                    FluidCollisionMode.NEVER, true, 0.2, (e) -> (
-                            (new DataManager(e)).get("type", PersistentDataType.STRING) != null
-                    )
-            );
+    if (subCategory.equals("raycast")) {
 
-            Location spawnLocation;
+      SummonerGun weapon = this;
+      double range = weapon.getRange();
 
-            if (rayTraceResult != null && rayTraceResult.getHitBlockFace() != null) {
-                Vector faceNormal = rayTraceResult.getHitBlockFace().getDirection();
-                spawnLocation = rayTraceResult.getHitBlock().getLocation().add(faceNormal).add(new Vector(.5, 0, .5));
-            } else {
-                spawnLocation = eyeLocation.add(shootDirection.multiply(range));
-            }
+      RayTraceResult rayTraceResult = world.rayTrace(
+          eyeLocation, shootDirection, range, FluidCollisionMode.NEVER, true,
+          0.2,
+          (e)
+              -> ((new DataManager(e)).get("type", PersistentDataType.STRING) !=
+                  null));
 
-            Entity ally = mob.spawn(spawnLocation, player);
-            if (ally instanceof Tameable tameable) {
-                tameable.setOwner(player);
-            }
+      Location spawnLocation;
 
-        } else if (subCategory.equals("projectile")) {
+      if (rayTraceResult != null && rayTraceResult.getHitBlockFace() != null) {
+        Vector faceNormal = rayTraceResult.getHitBlockFace().getDirection();
+        spawnLocation = rayTraceResult.getHitBlock()
+                            .getLocation()
+                            .add(faceNormal)
+                            .add(new Vector(.5, 0, .5));
+      } else {
+        spawnLocation = eyeLocation.add(shootDirection.multiply(range));
+      }
 
-            Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, EntityType.SNOWBALL);
-            assert projectileEntity instanceof Snowball;
-            Snowball snowball = (Snowball) projectileEntity;
-            snowball.setVelocity(shootDirection.clone().multiply(projectileSpeed));
-            //snowball.setVisibleByDefault(false);
+      Entity ally = mob.spawn(spawnLocation, player);
+      if (ally instanceof Tameable tameable) {
+        tameable.setOwner(player);
+      }
 
-            // NMS begin
-            CraftSnowball craftSnowball = (CraftSnowball) snowball;
-            craftSnowball.getHandle().setItem(CraftItemStack.asNMSCopy(new ItemStack(projectileSprite)));
-            // NMS end
+    } else if (subCategory.equals("projectile")) {
 
-            DataManager dataManager = new DataManager(projectileEntity);
-            dataManager.setString("summon-mob", mobName);
-            dataManager.setString("player-id", player.getUniqueId().toString());
+      Projectile projectileEntity =
+          (Projectile)world.spawnEntity(eyeLocation, EntityType.SNOWBALL);
+      assert projectileEntity instanceof Snowball;
+      Snowball snowball = (Snowball)projectileEntity;
+      snowball.setVelocity(shootDirection.clone().multiply(projectileSpeed));
+      // snowball.setVisibleByDefault(false);
 
-            // Snowballs and items have the same hitboxes (0.25*0.25) so this should give the illusion that the projectile is the item
-//            Item item = world.dropItem(eyeLocation.add(new Vector(2, 0, 0)), projectileSprite);
-//            item.setVelocity(shootDirection.clone().multiply(projectileSpeed));
-//            item.setPickupDelay(50000);
+      // NMS begin
+      CraftSnowball craftSnowball = (CraftSnowball)snowball;
+      craftSnowball.getHandle().setItem(
+          CraftItemStack.asNMSCopy(new ItemStack(projectileSprite)));
+      // NMS end
 
-//            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
-//            {
-//                armorStand.getEquipment().setHelmet(projectileSprite);
-//                armorStand.setRotation(player.getLocation().getYaw(), player.getLocation().getPitch());
-//
-//            });
+      DataManager dataManager = new DataManager(projectileEntity);
+      dataManager.setString("summon-mob", mobName);
+      dataManager.setString("player-id", player.getUniqueId().toString());
 
-        }
+      // Snowballs and items have the same hitboxes (0.25*0.25) so this should
+      // give the illusion that the projectile is the item
+      //            Item item = world.dropItem(eyeLocation.add(new Vector(2, 0,
+      //            0)), projectileSprite);
+      //            item.setVelocity(shootDirection.clone().multiply(projectileSpeed));
+      //            item.setPickupDelay(50000);
 
+      //            DisplayText.spawnFollowingText(projectileEntity, new
+      //            Vector3d(0, -2, 0), "", (armorStand) ->
+      //            {
+      //                armorStand.getEquipment().setHelmet(projectileSprite);
+      //                armorStand.setRotation(player.getLocation().getYaw(),
+      //                player.getLocation().getPitch());
+      //
+      //            });
     }
+  }
 
-    public double getRange() {
-        return range;
-    }
-
+  public double getRange() { return range; }
 }

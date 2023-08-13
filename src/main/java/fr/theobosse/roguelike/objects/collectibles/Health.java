@@ -16,50 +16,53 @@ import org.bukkit.util.Vector;
 
 public class Health extends Collectible {
 
-    public Health() {
-        super("health", Material.APPLE);
-    }
+  public Health() { super("health", Material.APPLE); }
 
+  @Override
+  public String getDroppedName(int amount) {
+    return Text.format("health.collectible-label", amount);
+  }
 
-    @Override
-    public String getDroppedName(int amount) {
-        return Text.format("health.collectible-label", amount);
-    }
+  @Override
+  public void onPickup(EntityPickupItemEvent event) {
+    event.setCancelled(true);
 
-    @Override
-    public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(true);
+    Player player = (Player)event.getEntity();
 
-        Player player = (Player) event.getEntity();
+    ItemStack itemStack = event.getItem().getItemStack();
+    if (!Collectible.isValidCollectible(itemStack, "health"))
+      return;
 
-        ItemStack itemStack = event.getItem().getItemStack();
-        if (!Collectible.isValidCollectible(itemStack, "health"))
-            return;
+    DataManager itemDataManager = new DataManager(itemStack);
 
-        DataManager itemDataManager = new DataManager(itemStack);
+    int amount = itemDataManager.getInt("amount");
 
-        int amount = itemDataManager.getInt("amount");
+    double maxHealth = PlayerUtil.getPlayerMaxHeath(player);
+    int collectedHealth = this.pickupItem(
+        event.getItem(), (int)Math.round(player.getHealth()), (int)maxHealth);
+    if (collectedHealth == 0)
+      return;
+    player.setHealth(
+        GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
 
-        double maxHealth = PlayerUtil.getPlayerMaxHeath(player);
-        int collectedHealth = this.pickupItem(event.getItem(), (int) Math.round(player.getHealth()), (int) maxHealth);
-        if (collectedHealth == 0)
-            return;
-        player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
+    // Particles & Sound
+    Location itemLocation = event.getItem().getLocation();
+    player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
+    player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f,
+                                1.0f);
 
-        // Particles & Sound
-        Location itemLocation = event.getItem().getLocation();
-        player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
-        player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+    // Spawn floating text
+    Vector playerDirection = player.getLocation().getDirection();
+    Vector forward =
+        new Vector(playerDirection.getX(), 0, playerDirection.getZ());
+    forward.normalize().multiply(1.5);
 
-        // Spawn floating text
-        Vector playerDirection = player.getLocation().getDirection();
-        Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
-        forward.normalize().multiply(1.5);
-
-//        double amountHearts = ((double) collectedHealth) / 2;
-//        String amountDisplayed = amountHearts == ((int) amountHearts) ?
-//                String.valueOf((int) amountHearts) :
-//                String.valueOf(amountHearts);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format("health.collected-popup", collectedHealth), 0.0, 30);
-    }
+    //        double amountHearts = ((double) collectedHealth) / 2;
+    //        String amountDisplayed = amountHearts == ((int) amountHearts) ?
+    //                String.valueOf((int) amountHearts) :
+    //                String.valueOf(amountHearts);
+    DisplayText.spawnFloatingText(
+        itemLocation.clone().add(forward),
+        Text.format("health.collected-popup", collectedHealth), 0.0, 30);
+  }
 }

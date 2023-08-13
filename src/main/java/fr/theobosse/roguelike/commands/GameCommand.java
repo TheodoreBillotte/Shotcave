@@ -6,6 +6,11 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.TextUtil;
 import fr.theobosse.roguelike.translation.Text;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Objects;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -17,28 +22,24 @@ import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
-
 public class GameCommand implements CommandExecutor, TabCompleter {
-    @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if (!(sender instanceof Player player)) {
-            sender.sendMessage(Text.get("command.generic.run-by-console"));
-            return true;
-        }
+  @Override
+  public boolean onCommand(@NotNull CommandSender sender,
+                           @NotNull Command command, @NotNull String label,
+                           @NotNull String[] args) {
+    if (!(sender instanceof Player player)) {
+      sender.sendMessage(Text.get("command.generic.run-by-console"));
+      return true;
+    }
 
-        String usage = "/game <create|join|leave|add|start|clear|info|stop>";
+    String usage = "/game <create|join|leave|add|start|clear|info|stop>";
 
-        if (args.length == 0) {
-            sender.sendMessage(Text.format("command.generic.usage", usage));
-            return true;
-        }
+    if (args.length == 0) {
+      sender.sendMessage(Text.format("command.generic.usage", usage));
+      return true;
+    }
 
-        switch (args[0]) {
+    switch (args[0]) {
             case "create" -> createGame(player, args);
             case "join" -> joinGame(player, args);
             case "leave" -> leaveGame(player);

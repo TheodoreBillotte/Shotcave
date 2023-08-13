@@ -6,6 +6,10 @@ import fr.theobosse.roguelike.objects.weapons.raycast_guns.InstrumentWeapon;
 import fr.theobosse.roguelike.objects.weapons.summoner_guns.DynamiteWeapon;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import javax.annotation.Nullable;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
@@ -14,119 +18,121 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-
 public class Weapon {
-    public static final int DEFAULT_MELEE_COOLDOWN = 10;
-    public static final List<Weapon> weapons = new ArrayList<>();
-    public static double LOW_AMMO_PERCENTAGE = 0.2;
-    private final ConfigurationSection configSection;
-    public ItemLore itemLore;
-    private String category;
-    private String id;
-    private String name; // This doesn't seem to be used, remove?
-    private String description;
-    private double damage;
-    private int cooldown;
-    private double speed;
-    private double attackSpeed;
-    private ArrayList<String> lore;
-    private boolean isFire;
-    private int fireLen;
-    private boolean isIce;
-    private int iceLen;
-    private boolean isPetrol;
-    private int petrolLen;
+  public static final int DEFAULT_MELEE_COOLDOWN = 10;
+  public static final List<Weapon> weapons = new ArrayList<>();
+  public static double LOW_AMMO_PERCENTAGE = 0.2;
+  private final ConfigurationSection configSection;
+  public ItemLore itemLore;
+  private String category;
+  private String id;
+  private String name; // This doesn't seem to be used, remove?
+  private String description;
+  private double damage;
+  private int cooldown;
+  private double speed;
+  private double attackSpeed;
+  private ArrayList<String> lore;
+  private boolean isFire;
+  private int fireLen;
+  private boolean isIce;
+  private int iceLen;
+  private boolean isPetrol;
+  private int petrolLen;
 
-    public Weapon(ConfigurationSection section) {
-        this.configSection = section;
+  public Weapon(ConfigurationSection section) {
+    this.configSection = section;
 
-        ConfigurationSection itemSection = section.getConfigurationSection("item");
-        if (itemSection == null) {
-            String name = (section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath();
-            RogueLike.instance.getLogger().warning("WARNING: no item section found for '" +
-                    name + "' weapon. Aborting constructor of Weapon."
-            );
-            return;
-        }
-
-        this.id = section.getCurrentPath();
-
-        this.name = Text.get("weapon." + section.getName() + ".name"); // Doesn't seem to be used, remove?
-        this.description = Text.get("weapon." + section.getName() + ".description");
-        if (!section.contains("category")) {
-            DebugUtil.warning("Weapon.<init>: no category provided for '" +
-                    ((section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath())
-                    + "' weapon. Aborting constructor of Weapon."
-            );
-            return;
-        }
-        this.category = section.getString("category");
-
-        this.damage = section.getDouble("damage", 5);
-        this.cooldown = section.getInt("cooldown", 1);
-        this.speed = section.getDouble("speed", 0.0d);
-        this.attackSpeed = section.getDouble("attack-speed", -1.0d);
-
-        // Effects
-        this.isFire = section.getBoolean("is-fire", false);
-        this.fireLen = section.getInt("fire-len", 1);
-        this.isIce = section.getBoolean("is-ice", false);
-        this.iceLen = section.getInt("ice-len", 1);
-        this.isPetrol = section.getBoolean("is-petrol", false);
-        this.petrolLen = section.getInt("petrol-len", 1);
-
-        this.itemLore = new ItemLore();
+    ConfigurationSection itemSection = section.getConfigurationSection("item");
+    if (itemSection == null) {
+      String name = (section.getCurrentPath() == null)
+                        ? "[NULL]"
+                        : section.getCurrentPath();
+      RogueLike.instance.getLogger().warning(
+          "WARNING: no item section found for '" + name +
+          "' weapon. Aborting constructor of Weapon.");
+      return;
     }
 
-    @Nullable
-    public static Weapon getWeapon(String id) {
-        if (id == null) return null;
-        for (Weapon wp : weapons)
-            if (wp.id.equals(id))
-                return wp;
-        DebugUtil.warning("Weapon.getWeapon: cannot find weapon with id '" + id + "', returning null");
-        return null;
+    this.id = section.getCurrentPath();
+
+    this.name = Text.get("weapon." + section.getName() +
+                         ".name"); // Doesn't seem to be used, remove?
+    this.description = Text.get("weapon." + section.getName() + ".description");
+    if (!section.contains("category")) {
+      DebugUtil.warning("Weapon.<init>: no category provided for '" +
+                        ((section.getCurrentPath() == null)
+                             ? "[NULL]"
+                             : section.getCurrentPath()) +
+                        "' weapon. Aborting constructor of Weapon.");
+      return;
     }
+    this.category = section.getString("category");
 
-    @Nullable
-    public static Weapon getWeapon(Player player) {
-        return getWeapon(player.getInventory().getItemInMainHand());
+    this.damage = section.getDouble("damage", 5);
+    this.cooldown = section.getInt("cooldown", 1);
+    this.speed = section.getDouble("speed", 0.0d);
+    this.attackSpeed = section.getDouble("attack-speed", -1.0d);
+
+    // Effects
+    this.isFire = section.getBoolean("is-fire", false);
+    this.fireLen = section.getInt("fire-len", 1);
+    this.isIce = section.getBoolean("is-ice", false);
+    this.iceLen = section.getInt("ice-len", 1);
+    this.isPetrol = section.getBoolean("is-petrol", false);
+    this.petrolLen = section.getInt("petrol-len", 1);
+
+    this.itemLore = new ItemLore();
+  }
+
+  @Nullable
+  public static Weapon getWeapon(String id) {
+    if (id == null)
+      return null;
+    for (Weapon wp : weapons)
+      if (wp.id.equals(id))
+        return wp;
+    DebugUtil.warning("Weapon.getWeapon: cannot find weapon with id '" + id +
+                      "', returning null");
+    return null;
+  }
+
+  @Nullable
+  public static Weapon getWeapon(Player player) {
+    return getWeapon(player.getInventory().getItemInMainHand());
+  }
+
+  @Nullable
+  public static Weapon getWeapon(ItemStack itemStack) {
+    if (itemStack == null) {
+      return null;
     }
-
-    @Nullable
-    public static Weapon getWeapon(ItemStack itemStack) {
-        if (itemStack == null) {
-            return null;
-        }
-        if (!Weapon.isWeapon(itemStack)) {
-            return null;
-        }
-        DataManager dataManager = new DataManager(itemStack);
-        String id = dataManager.getString("id");
-        if (id == null) {
-            return null;
-        }
-        return getWeapon(id);
+    if (!Weapon.isWeapon(itemStack)) {
+      return null;
     }
+    DataManager dataManager = new DataManager(itemStack);
+    String id = dataManager.getString("id");
+    if (id == null) {
+      return null;
+    }
+    return getWeapon(id);
+  }
 
-    public static void load() {
-        YamlConfiguration config = Configs.getConfig("weapons");
-        if (config == null) {
-            DebugUtil.warning("Weapon.load: no weapons.yml file found. Aborting loading of weapons.");
-            return;
-        }
-        weapons.clear();
-        for (String id : config.getKeys(false)) {
-            ConfigurationSection configSection = config.getConfigurationSection(id);
-            Weapon weapon;
-            if (configSection == null)
-                continue;
+  public static void load() {
+    YamlConfiguration config = Configs.getConfig("weapons");
+    if (config == null) {
+      DebugUtil.warning(
+          "Weapon.load: no weapons.yml file found. Aborting loading of weapons.");
+      return;
+    }
+    weapons.clear();
+    for (String id : config.getKeys(false)) {
+      ConfigurationSection configSection = config.getConfigurationSection(id);
+      Weapon weapon;
+      if (configSection == null)
+        continue;
 
-            weapon = switch (configSection.getString("category", "")) {
+      weapon = switch (configSection.getString("category", "")) {
                 case "raycast" -> new RaycastGun(configSection);
                 case "projectile" -> new ProjectileGun(configSection);
                 case "summoner" -> new SummonerGun(configSection);

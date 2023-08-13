@@ -15,36 +15,42 @@ import org.jetbrains.annotations.Nullable;
  * Close-range weapon that can deals damage through direct
  */
 public class MeleeWeapon extends Weapon {
-    public MeleeWeapon(ConfigurationSection config) {
-        super(config);
+  public MeleeWeapon(ConfigurationSection config) { super(config); }
+
+  public ItemStack build() {
+    ItemStack itemStack = super.build();
+    ConfigurationSection itemSection =
+        this.getConfigSection().getConfigurationSection("item");
+    if (itemSection == null) {
+      DebugUtil.warning(
+          "MeleeWeapon.build: config section for '" + this.getId() +
+          "' has null item section, please create it or verify if it is valid");
+      return null;
     }
 
-    public ItemStack build() {
-        ItemStack itemStack = super.build();
-        ConfigurationSection itemSection = this.getConfigSection().getConfigurationSection("item");
-        if (itemSection == null) {
-            DebugUtil.warning("MeleeWeapon.build: config section for '" + this.getId() + "' has null item section, please create it or verify if it is valid");
-            return null;
-        }
+    ItemBuilder itemBuilder = new ItemBuilder(itemSection);
 
-        ItemBuilder itemBuilder = new ItemBuilder(itemSection);
+    return itemStack;
+  }
 
-        return itemStack;
+  public void onMeleeAttack(@NotNull Player player, @Nullable Entity victim) {
+    ItemStack itemStack = player.getInventory().getItemInMainHand();
+
+    if (player.getCooldown(itemStack.getType()) > 0) {
+      return;
     }
 
-    public void onMeleeAttack(@NotNull Player player, @Nullable Entity victim) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
+    player.setCooldown(
+        itemStack.getType(),
+        (int)Math.max(
+            getCooldown() *
+                (1 - Armor.getPlayerAttackSpeedIncrease(player) / 100),
+            0));
 
-        if (player.getCooldown(itemStack.getType()) > 0) {
-            return;
-        }
-
-        player.setCooldown(itemStack.getType(), (int) Math.max(getCooldown() * (1 - Armor.getPlayerAttackSpeedIncrease(player) / 100), 0));
-
-        // Apply effects
-        Enemy enemy = Enemy.getEnemy(victim);
-        if (enemy != null) {
-            applyEffects(enemy, victim);
-        }
+    // Apply effects
+    Enemy enemy = Enemy.getEnemy(victim);
+    if (enemy != null) {
+      applyEffects(enemy, victim);
     }
+  }
 }

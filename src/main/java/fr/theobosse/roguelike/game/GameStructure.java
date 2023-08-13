@@ -142,9 +142,9 @@ public class GameStructure {
                 this.speedMultiplier = 1.0;
                 return;
             }
-            this.healthMultiplier = section.getDouble("health-multiplier", 1.0);
-            this.damageMultiplier = section.getDouble("damage-multiplier", 1.0);
-            this.speedMultiplier = section.getDouble("speed-multiplier", 1.0);
+            this.healthMultiplier = section.getDouble("health-multiplier", 0.0);
+            this.damageMultiplier = section.getDouble("damage-multiplier", 0.0);
+            this.speedMultiplier = section.getDouble("speed-multiplier", 0.0);
         }
 
         public double getDamageMultiplier() {

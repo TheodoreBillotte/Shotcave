@@ -74,7 +74,7 @@ weapon:
     damage-per-shot: "§4☠ Dégâts par tir : §a{0} ❤§7 ({1} × {2} ❤)"
     cooldown: "§d\uD83E\uDDEA Recharge : §a{0}s"
     burst: "§c☄ Rafale : §a{0} §7×§a {1}s"
-    spread: "§9◎ Écart des balles : §a{0}"
+    spread: "§9◎ Imprécision : §a{0}"
     speed: "§b☄ Vitesse : §a+{0}"
     range-single: "§9\uD83C\uDFF9 Portée : §a{0}m"
     range-double: "§9\uD83C\uDFF9 Portée : §a{0}m §7-§a {1}m"

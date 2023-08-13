@@ -59,7 +59,7 @@ public class UIManager extends BukkitRunnable {
         for (Player player : playerList) {
             GamePlayer gamePlayer = GameManager.getGamePlayer(player);
             if (gamePlayer != null && gamePlayer.isGhost()) {
-                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("ui.you-are-ghost")));
+                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.you-are-ghost")));
                 continue;
             }
 

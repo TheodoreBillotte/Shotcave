@@ -206,10 +206,9 @@ game:
   player-revived: "§a❤ §l{0} was revived by {1}!"
   player-fainted: "§c⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
   player-died: "§c☠§l {0} died!"
+  you-are-ghost: "You are currently a ghost!"
 
   bossbar-enemies-left: "{0} enemies left"
-
-  you-are-ghost: "You are currently a ghost!"
 
   victory:
     title: "§aVictory!"

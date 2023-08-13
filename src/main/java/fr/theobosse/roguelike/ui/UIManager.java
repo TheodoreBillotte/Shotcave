@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.translation.Text;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
@@ -58,7 +59,7 @@ public class UIManager extends BukkitRunnable {
         for (Player player : playerList) {
             GamePlayer gamePlayer = GameManager.getGamePlayer(player);
             if (gamePlayer != null && gamePlayer.isGhost()) {
-                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText("You are currently a ghost!"));
+                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("ui.you-are-ghost")));
                 continue;
             }
 

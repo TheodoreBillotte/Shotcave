@@ -3,27 +3,69 @@ language-name: Français
 language-name-english: French
 
 weapon:
-  Pistol: "§ePistolet"
-  Rifle: "§eFusil d'assaut"
-  Shotgun: "§eFusil à pompe"
-  DoubleBarreledShotgun: "§eFusil à double canon"
-  Sniper: "§eFusil de sniper"
-  FlameThrower: "§eLance-flammes"
-  Keytar: "§eKeytar"
-  IceCannon: "§eFreezinator"
-  PetrolHose: "§eTuyau d'essence"
-  DebugGun: "§ePistolet de débogage"
-  Knife: "§eCouteau"
-  IceSaber: "§eSabre de glace"
-  FireSaber: "§eSabre de feu"
-  MinerPickaxe: "§ePioche de mineur"
-  ShardDagger: "§eDague d'éclats"
-  Hammer: "§eMarteau"
-  SpeedItem: "§eFast boi"
-  ShamanWand: "§eBaguette de chaman"
-  WandOfTheHusk: "§eBaguette momifiée"
-  WandOfTheSilverfish: "§eBaguette du poisson d'argent"
-  Dynamite: "§eBâtons de dynamite"
+  Pistol:
+    name: "§ePistolet"
+    description: "Pan pan !"
+  Rifle:
+    name: "§eFusil d'assaut"
+    description: "Pan pan pan !"
+  Shotgun:
+    name: "§eFusil à pompe"
+    description: "PAN !"
+  DoubleBarreledShotgun:
+    name: "§eFusil à double canon"
+    description: "PAN PAN !!"
+  Sniper:
+    name: "§eFusil de sniper"
+    description: "Piiiioouuuuuuu"
+  FlameThrower:
+    name: "§eLance-flammes"
+    description: "Brrrrrfrfrfrrr"
+  Keytar:
+    name: "§eKeytar"
+    description: "Bling bling"
+  IceCannon:
+    name: "§eGlaglanator"
+    description: "Pshioouushoouuuuuu"
+  PetrolHose:
+    name: "§eTuyau d'essence"
+    description: "Blublblblublublub"
+  DebugGun:
+    name: "§ePistolet de débogage"
+    description: "T'es un h4ck3r"
+  Knife:
+    name: "§eCouteau"
+    description: "Shlac !"
+  IceSaber:
+    name: "§eSabre de glace"
+    description: "Shlackrkrkr !"
+  FireSaber:
+    name: "§eSabre de feu"
+    description: "Shiiaaa"
+  MinerPickaxe:
+    name: "§ePioche de mineur"
+    description: "Aille."
+  ShardDagger:
+    name: "§eDague d'éclats"
+    description: "Les piques, ça pique."
+  Hammer:
+    name: "§eMarteau"
+    description: "BONG !"
+  SpeedItem:
+    name: "§eFast boi"
+    description: "Gotta go fast"
+  ShamanWand:
+    name: "§eBaguette de chaman"
+    description: "TRO BO"
+  WandOfTheHusk:
+    name: "§eBaguette momifiée"
+    description: "TRO BO"
+  WandOfTheSilverfish:
+    name: "§eBaguette du poisson d'argent"
+    description: "TRO BO"
+  Dynamite:
+    name: "§eBâtons de dynamite"
+    description: "Boum !"
 
   lore:
     ammo: "§6⛄ Munitions : §f{0}/{1} {2}"
@@ -142,7 +184,7 @@ command:
 
     creating: "§2★ Création de la partie en cours..."
     created-confirm: "§a★ Vous avez créé une partie."
-    created-join: "§a★ D'autres joueurs peuvent rejoindre en utilisant §2/game join {0}"
+    created-join: "§a★ D'autres joueurs peuvent rejoindre en utilisant §2/game join {0} "
     created-start: "§a★ Démarrez la partie en utilisant §2/game start"
 
     join-game-you: "§a★ Vous avez rejoint la partie de {0}."
@@ -165,6 +207,8 @@ game:
   player-died: "§c☠§l {0} est mort !"
 
   bossbar-enemies-left: "{0} ennemis restants"
+
+  you-are-ghost: "Vous êtes actuellement un fantôme !"
 
   victory:
     title: "§aVictoire !"

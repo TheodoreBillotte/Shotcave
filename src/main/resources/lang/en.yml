@@ -3,27 +3,70 @@ language-name: English
 language-name-english: English
 
 weapon:
-  Pistol: "§ePistol"
-  Rifle: "§eAssault Rifle"
-  Shotgun: "§eShotgun"
-  DoubleBarreledShotgun: "§eDouble-Barreled Shotgun"
-  Sniper: "§eSniper"
-  FlameThrower: "§eFlamethrower"
-  Keytar: "§eKeytar"
-  IceCannon: "§eFreezinator"
-  PetrolHose: "§ePetrol Hose"
-  DebugGun: "§eDebug Gun"
-  Knife: "§eKnife"
-  IceSaber: "§eIce Saber"
-  FireSaber: "§eFire Saber"
-  MinerPickaxe: "§eMiner Pickaxe"
-  ShardDagger: "§eShard Dagger"
-  Hammer: "§eHammer"
-  SpeedItem: "§eFast boi"
-  ShamanWand: "§eShaman Wand"
-  WandOfTheHusk: "§eMummified Wand"
-  WandOfTheSilverfish: "§eWand Of The Silverfish"
-  Dynamite: "§eDynamite Sticks"
+  Pistol:
+    name: "§ePistol"
+    description: "Pew pew pew"
+  Rifle:
+    name: "§eAssault Rifle"
+    description: "Pew pew pew"
+  Shotgun:
+    name: "§eShotgun"
+    description: "Bang!!!"
+  DoubleBarreledShotgun:
+    name: "§eDouble-Barreled Shotgun"
+    description: "Bang Bang!!!"
+  Sniper:
+    name: "§eSniper"
+    description: "Peeewww"
+  FlameThrower:
+    name: "§eFlamethrower"
+    description: "Pshiooooshhhoooo"
+  Keytar:
+    name: "§eKeytar"
+    description: "Toot toot"
+  IceCannon:
+    name: "§eFreezinator"
+    description: "Pshiooooshhhoooo"
+  PetrolHose:
+    name: "§ePetrol Hose"
+    description: "Blublblblublublubl"
+  DebugGun:
+    name: "§eDebug Gun"
+    description: "You're a h4ck3r"
+  Knife:
+    name: "§eKnife"
+    description: "Slash!"
+  IceSaber:
+    name: "§eIce Saber"
+    description: "Slashkrkrkrr!"
+  FireSaber:
+    name: "§eFire Saber"
+    description: "Fshiooo"
+  MinerPickaxe:
+    name: "§eMiner Pickaxe"
+    description: "Ouch."
+  ShardDagger:
+    name: "§eShard Dagger"
+    description: "§7Les piques, ça pique."
+  Hammer:
+    name: "§eHammer"
+    description: "§7BONG !"
+  SpeedItem:
+    name: "§eFast boi"
+    description: "§7Gotta go fast"
+  ShamanWand:
+    name: "§eShaman Wand"
+    description: "§7TRO BO"
+  WandOfTheHusk:
+    name: "§eMummified Wand"
+    description: "§7TRO BO"
+  WandOfTheSilverfish:
+    name: "§eWand Of The Silverfish"
+    description: "§7TRO BO"
+  Dynamite:
+    name: "§eDynamite Sticks"
+    description: "§7Boom!"
+
 
   lore:
     ammo: "§6⛄ Ammo: §f{0}/{1} {2}"
@@ -165,6 +208,8 @@ game:
   player-died: "§c☠§l {0} died!"
 
   bossbar-enemies-left: "{0} enemies left"
+
+  you-are-ghost: "You are currently a ghost!"
 
   victory:
     title: "§aVictory!"

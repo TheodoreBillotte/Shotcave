@@ -55,7 +55,8 @@ public class Weapon {
 
         this.id = section.getCurrentPath();
 
-        this.name = itemSection.getString("name"); // Doesn't seem to be used, remove?
+        this.name = Text.get("weapon." + section.getName() + ".name"); // Doesn't seem to be used, remove?
+        this.description = Text.get("weapon." + section.getName() + ".description");
         if (!section.contains("category")) {
             DebugUtil.warning("Weapon.<init>: no category provided for '" +
                     ((section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath())
@@ -64,7 +65,6 @@ public class Weapon {
             return;
         }
         this.category = section.getString("category");
-        this.description = section.getString("description", "");
 
         this.damage = section.getDouble("damage", 5);
         this.cooldown = section.getInt("cooldown", 1);
@@ -169,7 +169,7 @@ public class Weapon {
 
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
 
-        itemBuilder.setName(itemBuilder.getName());
+        itemBuilder.setName(this.name);
         itemBuilder.setUnbreakable(true);
         itemBuilder.setDamage(1);
         if (speed != 0) {

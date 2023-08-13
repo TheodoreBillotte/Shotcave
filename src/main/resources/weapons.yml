@@ -23,7 +23,6 @@ Pistol:
       pitch: 2.0
       random-offset: 0.2
 
-
 Rifle:
   category: raycast
   max-ammo: 100
@@ -175,7 +174,6 @@ Keytar:
       pitch: 1.2
       random-offset: 0.7
 
-
 IceCannon:
   category: raycast
   max-ammo: 30
@@ -251,7 +249,6 @@ Knife:
   cooldown: 8
   item:
     material: "STONE_SWORD"
-
 
 IceSaber:
   category: melee
@@ -391,7 +388,6 @@ WandOfTheSilverfish:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
-
 
 Dynamite:
   category: dynamite

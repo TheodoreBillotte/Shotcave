@@ -3,7 +3,6 @@
 #    material: PLAYER_HEAD
 #    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
 
-
 ########################### TNT Armor ################################
 TNTHead:
   item:
@@ -332,5 +331,3 @@ DebugChestplate:
   melee-damage: 1000
   cooldown-reduction: 100
   summon-life-duration: 500
-
-

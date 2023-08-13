@@ -67,7 +67,6 @@ weapon:
     name: "§eDynamite Sticks"
     description: "§7Boom!"
 
-
   lore:
     ammo: "§6⛄ Ammo: §f{0}/{1} {2}"
     damage: "§4☠ Damage: §a{0} ❤"
@@ -83,14 +82,14 @@ weapon:
     fire-duration: "§e\uD83D\uDD25 Fire duration: §a{0}s"
     freeze-duration: "§b❄ Freeze duration: §a{0}s"
     explosion:
-      title:     "§c☀ Explosion:"
-      damage:    "  §c☠ Damage: §a{0} ❤"
+      title: "§c☀ Explosion:"
+      damage: "  §c☠ Damage: §a{0} ❤"
       fuse-time: "  §c⌚ Fuse Time: §a{0}s §7-§a {1}s"
-      range:     "  §c\uD83C\uDFF9 Range: §a{0}m"
+      range: "  §c\uD83C\uDFF9 Range: §a{0}m"
     ally:
-      title:    "§b☻ Summoned ally:"
-      damage:   "  §b☠ Damage: §a{0} ❤"
-      health:   "  §b❤ Health: §a{0} ❤"
+      title: "§b☻ Summoned ally:"
+      damage: "  §b☠ Damage: §a{0} ❤"
+      health: "  §b❤ Health: §a{0} ❤"
       lifespan: "  §b⌚ Lifespan: §a{0}s"
 
 armor:
@@ -174,11 +173,11 @@ command:
     already-in-game-other: "§cThis player is already in a game."
 
     # Game info display
-    info:           "§aGame info:"
-    info-name:      "§a- Name: §2{0}"
+    info: "§aGame info:"
+    info-name: "§a- Name: §2{0}"
     info-structure: "§a- Structure: §2{0}"
-    info-players:   "§a- Players (§2{0}§a): §2{1}"
-    info-mobs:      "§a- Mobs (§2{0}§a)"
+    info-players: "§a- Players (§2{0}§a): §2{1}"
+    info-mobs: "§a- Mobs (§2{0}§a)"
 
     cleared: "§aYou cleared the game."
     structure-does-not-exist: "§cThis game structure doesn't exist."
@@ -192,7 +191,7 @@ command:
     join-game-other: "§a★ {0} joined the game."
     leave-game-you: "§a★ You left {0}'s game."
     leave-game-other: "§a★ {0} left the game."
-    
+
 game:
   cannot-leave: "§cYou cannot leave the current game!"
   already-started: "§cThe game has already started!"

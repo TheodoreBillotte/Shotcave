@@ -2,7 +2,6 @@ package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
-import net.minecraft.world.level.block.SpawnerBlock;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.CreatureSpawner;

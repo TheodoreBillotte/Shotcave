@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.generation;
 
-import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.roomblocks.RoomBlock;
 import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
 import fr.theobosse.roguelike.tools.Configs;
@@ -12,7 +11,6 @@ import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.jetbrains.annotations.Debug;
 import org.joml.Vector3i;
 
 import java.util.HashMap;
@@ -141,7 +139,7 @@ public class Room {
         ONE_WALL,
         TUNNEL,
         CORNER,
-        DEAD_END;
+        DEAD_END
     }
 
     public record RoomBlockData(RoomBlock block, String data) {

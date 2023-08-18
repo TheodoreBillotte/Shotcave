@@ -21,11 +21,16 @@ public class LanguageCommand implements CommandExecutor, TabCompleter {
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (args.length == 1) {
             String langId = args[0];
-            Text.setLanguage(langId);
-            commandSender.sendMessage("§cLanguage set.");
-            return true;
+            if (Text.hasLanguage(langId)) {
+                Text.setLanguage(langId);
+                commandSender.sendMessage(Text.format("command.language.confirm", Text.get("language-name")));
+                return true;
+            } else {
+                commandSender.sendMessage(Text.get("command.language.invalid-language"));
+                return false;
+            }
         } else {
-            commandSender.sendMessage("§cFormat: /language <language-id>");
+            commandSender.sendMessage(Text.format("command.generic.usage", "/language <language-id>"));
             return false;
         }
         //return false;
@@ -34,12 +39,10 @@ public class LanguageCommand implements CommandExecutor, TabCompleter {
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
-            YamlConfiguration config = Configs.getConfig("armors");
-            if (config == null) return null;
-            ArrayList<String> armors = new ArrayList<>(config.getKeys(false));
+            ArrayList<String> languages = Text.languageIds;
             ArrayList<String> completions = new ArrayList<>();
 
-            StringUtil.copyPartialMatches(args[0], armors, completions);
+            StringUtil.copyPartialMatches(args[0], languages, completions);
             Collections.sort(completions);
             return completions;
         }

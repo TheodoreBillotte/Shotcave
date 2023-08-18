@@ -76,7 +76,7 @@ public class LootTableManager {
     }
 
     public LootTableManager() {
-        DebugUtil.warning("LootTableManager.<init>: empty LootTableManager created");
+        //DebugUtil.warning("LootTableManager.<init>: empty LootTableManager created");
         this.name = "";
         this.lootEntries = new ArrayList<>();
         this.randomLaw = new RandomLawDrop();

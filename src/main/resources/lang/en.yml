@@ -33,6 +33,9 @@ weapon:
   DebugGun:
     name: "§eDebug Gun"
     description: "You're a h4ck3r"
+  PotatoCannon:
+    name: "§ePotato Cannon"
+    description: "Bang! Splat!"
   Knife:
     name: "§eKnife"
     description: "Slash!"
@@ -192,7 +195,10 @@ command:
     join-game-other: "§a★ {0} joined the game."
     leave-game-you: "§a★ You left {0}'s game."
     leave-game-other: "§a★ {0} left the game."
-    
+  language:
+    confirm: "§aLanguage set to {0}."
+    invalid-language: "§cInvalid language id."
+
 game:
   cannot-leave: "§cYou cannot leave the current game!"
   already-started: "§cThe game has already started!"

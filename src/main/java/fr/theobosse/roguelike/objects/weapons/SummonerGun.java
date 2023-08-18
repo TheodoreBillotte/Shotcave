@@ -101,13 +101,9 @@ public class SummonerGun extends Gun {
             // NMS end
 
             DataManager dataManager = new DataManager(projectileEntity);
+            dataManager.setDouble("damage", getDamage());
             dataManager.setString("summon-mob", mobName);
             dataManager.setString("player-id", player.getUniqueId().toString());
-
-            // Snowballs and items have the same hitboxes (0.25*0.25) so this should give the illusion that the projectile is the item
-//            Item item = world.dropItem(eyeLocation.add(new Vector(2, 0, 0)), projectileSprite);
-//            item.setVelocity(shootDirection.clone().multiply(projectileSpeed));
-//            item.setPickupDelay(50000);
 
 //            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
 //            {

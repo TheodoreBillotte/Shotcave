@@ -33,6 +33,7 @@ commands:
     description: Generate a dungeon
   room:
     description: Manage rooms
+    usage: /room <dungeon> <room_type> <room_name> or /room <dungeon> ALL <x_offset> <z_offset>
   purge:
     description: Remove or kill all non-player entities.
     usage: "/purge: delete all entities; /purge kill: kill all entities"

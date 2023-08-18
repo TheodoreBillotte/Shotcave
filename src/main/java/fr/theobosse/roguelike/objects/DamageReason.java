@@ -14,7 +14,7 @@ public enum DamageReason {
     NATURAL,
     FROST,
     NONPLAYER,
-    UNKNOWN
+    PROJECTILE, UNKNOWN
 }
 
 

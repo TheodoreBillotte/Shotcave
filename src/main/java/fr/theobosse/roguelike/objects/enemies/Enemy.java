@@ -338,19 +338,20 @@ public class Enemy {
         }
     }
 
-    public void damage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
+    public void damage(@NotNull Entity hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
+        if (!(hitEntity instanceof Damageable damageable))
+            return;
         if (damager instanceof Player player) {
             Weapon weapon = Weapon.getWeapon(player);
             if (weapon == null)
                 return;
         }
 
-        hitEntity.damage(amount);
-        hitEntity.setLastDamageCause(new EntityDamageEvent(hitEntity, EntityDamageEvent.DamageCause.CUSTOM, amount));
+        damageable.damage(amount);
+        damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
 //        if (damager != null)
 //            Enemy.knockback(damager, hitEntity);
-        // PIN
-        onDamage(hitEntity, damager, amount, reason);
+        onDamage(damageable, damager, amount, reason);
     }
 
     public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
@@ -380,7 +381,7 @@ public class Enemy {
         if (hitEntity.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
             entDataManager.setBoolean("is-petrolled", false);
             hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 4, GameMath.randomDouble() * 2)));
-            Explosion.spawn(hitEntity, 5, 20, true);
+            Explosion.spawn(hitEntity.getLocation(), 5, 20, true);
         }
     }
 

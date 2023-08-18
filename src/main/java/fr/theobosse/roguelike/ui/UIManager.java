@@ -70,7 +70,7 @@ public class UIManager extends BukkitRunnable {
 
             // Remove all hotbar text if non-applicable item held in hand
             if (weaponData == null || !(weapon instanceof Gun gun)) {
-                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(""));
+                //player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(""));
                 continue;
             }
 

@@ -19,7 +19,8 @@ public class TNTZombie extends Enemy {
     public void die(Entity entity) {
         super.die(entity);
 
-        Explosion.spawn(entity, range, explosionDamage, false);
+        if (!entity.isDead())
+            Explosion.spawnFromEntity(entity, range, explosionDamage, false);
     }
 
 

@@ -184,13 +184,16 @@ command:
 
     creating: "§2★ Création de la partie en cours..."
     created-confirm: "§a★ Vous avez créé une partie."
-    created-join: "§a★ D'autres joueurs peuvent rejoindre en utilisant §2/game join {0} "
+    created-join: "§a★ D'autres joueurs peuvent rejoindre en utilisant §2/game join {0}"
     created-start: "§a★ Démarrez la partie en utilisant §2/game start"
 
     join-game-you: "§a★ Vous avez rejoint la partie de {0}."
     join-game-other: "§a★ {0} a rejoint la partie."
     leave-game-you: "§a★ Vous avez quitté la partie de {0}."
     leave-game-other: "§a★ {0} a quitté la partie."
+  language:
+    confirm: "§aLa langue a été changée à {0}."
+    invalid-language: "§cCode de langue invalide."
 
 game:
   cannot-leave: "§cVous ne pouvez pas quitter la partie en cours !"

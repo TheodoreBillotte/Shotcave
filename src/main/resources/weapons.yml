@@ -1,6 +1,6 @@
 Pistol:
   category: raycast
-  max-ammo: 100
+  max-ammo: 150
   damage: 5
   cooldown: 6
   range: 20.0
@@ -240,6 +240,24 @@ DebugGun:
     no-ammo:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
+      random-offset: 0.2
+
+
+PotatoCannon:
+  category: projectile
+  projectile: SNOWBALL
+  projectile-material: POTATO
+  projectile-speed: 1.25
+  max-ammo: 120
+  damage: 4
+  cooldown: 6
+  item:
+    material: "GOLDEN_SHOVEL"
+  sound:
+    shoot:
+      name: ENTITY_GENERIC_EXPLODE
+      volume: 1.0
+      pitch: 1.5
       random-offset: 0.2
 
 # Melee weapons

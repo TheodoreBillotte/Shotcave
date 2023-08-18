@@ -24,7 +24,7 @@ public class RoomCommand implements CommandExecutor {
         }
 
         if (args.length < 3 || args.length > 4) {
-            sender.sendMessage("§cFormat: /room <dungeon> <room_type> <room_name> ou /room <dungeon> ALL <x_offset> <z_offset>");
+            sender.sendMessage("§cFormat: /room <dungeon> <room_type> <room_name> or /room <dungeon> ALL <x_offset> <z_offset>");
             return true;
         }
 

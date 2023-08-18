@@ -285,17 +285,27 @@ public class DungeonGenerator {
 
         for (int k = 0; k < roomSize; k++) {
             for (int m = 0; m < roomHeight; m++) {
-                Block block = null;
-                if (!(i == 0 || maze[i - 1][j] == GenerationRoomType.VOID))
-                    block = world.getBlockAt(x + i * roomSize - 2, y + m, z + j * roomSize + k - 1);
-                if (!(i == gridSize - 1 || maze[i + 1][j] == GenerationRoomType.VOID))
-                    block = world.getBlockAt(x + (i + 1) * roomSize - 1, y + m, z + j * roomSize + k - 1);
-                if (!(j == 0 || maze[i][j - 1] == GenerationRoomType.VOID))
-                    block = world.getBlockAt(x + i * roomSize + k - 1, y + m, z + j * roomSize - 2);
-                if (!(j == gridSize - 1 || maze[i][j + 1] == GenerationRoomType.VOID))
-                    block = world.getBlockAt(x + i * roomSize + k - 1, y + m, z + (j + 1) * roomSize - 1);
-                if (block != null && block.getType().equals(toReplace))
-                    block.setType(material, false);
+                Block block;
+                if (!(i == 0 || maze[i - 1][j] == GenerationRoomType.VOID)) {
+                    block = world.getBlockAt(x + i * roomSize - 1, y + m, z + j * roomSize + k);
+                    if (block.getType().equals(toReplace))
+                        block.setType(material, false);
+                }
+                if (!(i == gridSize - 1 || maze[i + 1][j] == GenerationRoomType.VOID)) {
+                    block = world.getBlockAt(x + (i + 1) * roomSize, y + m, z + j * roomSize + k);
+                    if (block.getType().equals(toReplace))
+                        block.setType(material, false);
+                }
+                if (!(j == 0 || maze[i][j - 1] == GenerationRoomType.VOID)) {
+                    block = world.getBlockAt(x + i * roomSize + k, y + m, z + j * roomSize - 1);
+                    if (block.getType().equals(toReplace))
+                        block.setType(material, false);
+                }
+                if (!(j == gridSize - 1 || maze[i][j + 1] == GenerationRoomType.VOID)) {
+                    block = world.getBlockAt(x + i * roomSize + k, y + m, z + (j + 1) * roomSize);
+                    if (block.getType().equals(toReplace))
+                        block.setType(material, false);
+                }
             }
         }
     }

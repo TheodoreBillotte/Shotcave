@@ -7,6 +7,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
+import org.joml.Vector3i;
 
 public class SpawnerBlock implements RoomBlock {
 
@@ -16,7 +17,7 @@ public class SpawnerBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(DungeonGenerator generator, Location loc, String data) {
+    public void spawnBlock(DungeonGenerator generator, Location loc, String data, Vector3i pos) {
         Enemy enemy = Enemy.getEnemy(data);
         if (enemy == null) return;
         enemy.spawn(loc);

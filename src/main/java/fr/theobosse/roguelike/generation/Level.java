@@ -31,6 +31,7 @@ public class Level {
     private final String generatorType;
     private final Material[] dungeonBlocks;
     private final List<Room>[] rooms = new List[Room.RoomType.values().length];
+    private final WallPattern wallPattern;
     private NaturalSpawn naturalSpawn;
 
     public Level(ConfigurationSection section) {
@@ -47,6 +48,7 @@ public class Level {
         branchWidth = section.getInt("branch-width", 1);
         generatorType = section.getString("generator-type", "TRAVELER");
         this.boss = Enemy.getEnemy(section.getString("boss", ""));
+        this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
 
@@ -147,6 +149,14 @@ public class Level {
         return worldTime;
     }
 
+    public WallPattern getWallPattern() {
+        return wallPattern;
+    }
+
+    public static HashMap<String, Level> getLevels() {
+        return levels;
+    }
+
     public int getBranchWidth() {
         return branchWidth;
     }
@@ -161,5 +171,12 @@ public class Level {
 
     public String getGeneratorType() {
         return generatorType;
+    }
+
+    public enum WallPattern {
+        PERLIN_NOISE,
+        RANDOM,
+        LINEAR,
+        STRIPES,
     }
 }

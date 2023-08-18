@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.objects.LootCrate;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
+import org.joml.Vector3i;
 
 public class LootcrateBlock implements RoomBlock {
 
@@ -13,7 +14,7 @@ public class LootcrateBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(DungeonGenerator generator, Location loc, String data) {
+    public void spawnBlock(DungeonGenerator generator, Location loc, String data, Vector3i pos) {
         LootCrate lootCrate = LootCrate.getLootCrate(data);
         if (lootCrate == null) return;
         lootCrate.create(loc);

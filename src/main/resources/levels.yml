@@ -12,7 +12,8 @@ dungeon:
 
   mob-spawn-chance: 6 # 3
   boss: CaveWarden
-  
+
+  wall-pattern: LINEAR
   wall-blocks:
     - COBBLESTONE
     - MOSSY_COBBLESTONE

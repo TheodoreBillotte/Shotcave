@@ -15,6 +15,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import javax.annotation.Nullable;
 
@@ -66,14 +67,18 @@ public class GamePlayer {
     public void revive(@Nullable Player reviver, Location reviveLocation) {
         this.state = PlayerState.ALIVE;
 
-        if (reviver != null)
-//            game.broadcast("§a❤ §l" + player.getName() + " was revived by " + reviver.getName() + "!");
-            game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
-
         Player player = this.player.getPlayer();
         if (player == null) {
             DebugUtil.warning("GamePlayer.revive: attempt to revive offline player");
             return;
+        }
+
+        if (reviver != null) {
+            game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
+            player.setHealth(reviver.getHealth() / 2.0);
+            reviver.setHealth(reviver.getHealth() / 2.0);
+            player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20 * 3, 4, false, false));
+            reviver.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));
         }
 
         if (this.corpse != null) {
@@ -84,7 +89,6 @@ public class GamePlayer {
 
         disableGhostMode();
         reset();
-        refillHealth();
         player.teleport(reviveLocation);
     }
 
@@ -104,10 +108,8 @@ public class GamePlayer {
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
-        for (PotionEffect effect : player.getActivePotionEffects()) {
+        for (PotionEffect effect : player.getActivePotionEffects())
             player.removePotionEffect(effect.getType());
-        }
-
         isGhost = false;
     }
 

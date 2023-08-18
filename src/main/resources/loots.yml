@@ -138,8 +138,6 @@ barrel:
       loot-id: random-armor
       probability: 100
 
-
-
 ########################### Enemy loot ################################
 
 loot-zombie:

@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.objects.Explosion;
 import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.tools.GameUtil;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.ArmorStand;
@@ -28,7 +29,9 @@ public class DynamiteEntity extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location sourceLoc, Game game, boolean isBoss, Player summoner) {
+    public Entity spawn(Location baseLoc, Game game, boolean isBoss, Player summoner) {
+        Location sourceLoc = GameUtil.findLowestSolidBlock(baseLoc);
+
         Entity entity = super.spawn(sourceLoc, game, isBoss, summoner);
         if (!(entity instanceof ArmorStand armorStand))
             return entity;

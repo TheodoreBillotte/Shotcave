@@ -141,7 +141,7 @@ class CorpseRunnable extends BukkitRunnable {
 //                        (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f")
 //        );
         armorStand.setCustomName(
-                Text.format("progress-death-seconds", String.format("%.2f", remainingTime / 1000),
+                Text.format("game.progress-death-seconds", String.format("%.2f", remainingTime / 1000),
                         UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME_MILLIS * 5), 20,
                         (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f")
                 )

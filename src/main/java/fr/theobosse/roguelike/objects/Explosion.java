@@ -13,28 +13,53 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.function.Predicate;
+
 public class Explosion {
+    public static void spawn(Entity sourceEntity, double range, double damage, Predicate<Entity> filter) {
+        spawnGeneric(sourceEntity.getLocation(), sourceEntity, range, damage, filter);
+    }
+
+    public static void spawn(Location explosionLoc, double range, double damage, Predicate<Entity> filter) {
+        spawnGeneric(explosionLoc, null, range, damage, filter);
+    }
+
     public static void spawn(Entity sourceEntity, double range, double damage, boolean playerFriendly) {
-        spawnGeneric(sourceEntity.getLocation(), sourceEntity, range, damage, playerFriendly);
+        if (playerFriendly)
+            spawnGeneric(sourceEntity.getLocation(), sourceEntity, range, damage, (e) -> (!(e instanceof Player)));
+        else
+            spawnGeneric(sourceEntity.getLocation(), sourceEntity, range, damage, (e) -> true);
     }
 
     public static void spawn(Location explosionLoc, double range, double damage, boolean playerFriendly) {
-        spawnGeneric(explosionLoc, null, range, damage, playerFriendly);
+        if (playerFriendly)
+            spawnGeneric(explosionLoc, null, range, damage, (e) -> (!(e instanceof Player)));
+        else
+            spawnGeneric(explosionLoc, null, range, damage, (e) -> true);
     }
 
-    private static void spawnGeneric(@NotNull Location explosionLoc, @Nullable Entity sourceEntity, double range, double damage, boolean playerFriendly) {
+    public static void spawnFromEntity(Entity entity, double range, double damage, boolean playerFriendly) {
+        if (playerFriendly)
+            spawnGeneric(entity.getLocation(), null, range, damage, (e) -> (!(e instanceof Player || e == entity)));
+        else
+            spawnGeneric(entity.getLocation(), null, range, damage, (e) -> (!(e == entity)));
+    }
+
+    private static void spawnGeneric(@NotNull Location explosionLoc, @Nullable Entity sourceEntity, double range, double damage, Predicate<Entity> filter) {
         World world = explosionLoc.getWorld();
         assert world != null;
         world.spawnParticle(Particle.EXPLOSION_HUGE, explosionLoc, 1);
         world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
-            double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
-            Enemy enemy = Enemy.getEnemy(ent);
-            if (enemy != null) {
-                enemy.damage((Damageable) ent, null, dmg, DamageReason.EXPLOSION);
-            } else if (ent instanceof Player victim && !playerFriendly) {
-                victim.damage(dmg, sourceEntity);
+            if (filter.test(ent)) {
+                double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
+                Enemy enemy = Enemy.getEnemy(ent);
+                if (enemy != null) {
+                    enemy.damage((Damageable) ent, null, dmg, DamageReason.EXPLOSION);
+                } else if (ent instanceof Player victim) {
+                    victim.damage(dmg, sourceEntity);
+                }
             }
         }
 

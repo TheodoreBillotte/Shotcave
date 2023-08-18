@@ -33,6 +33,9 @@ weapon:
   DebugGun:
     name: "§eDebug Gun"
     description: "You're a h4ck3r"
+  PotatoCannon:
+    name: "§ePotato Cannon"
+    description: "Bang! Splat!"
   Knife:
     name: "§eKnife"
     description: "Slash!"
@@ -192,7 +195,10 @@ command:
     join-game-other: "§a★ {0} joined the game."
     leave-game-you: "§a★ You left {0}'s game."
     leave-game-other: "§a★ {0} left the game."
-    
+  language:
+    confirm: "§aLanguage set to {0}."
+    invalid-language: "§cInvalid language id."
+
 game:
   cannot-leave: "§cYou cannot leave the current game!"
   already-started: "§cThe game has already started!"
@@ -206,10 +212,9 @@ game:
   player-revived: "§a❤ §l{0} was revived by {1}!"
   player-fainted: "§c⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
   player-died: "§c☠§l {0} died!"
+  you-are-ghost: "You are currently a ghost!"
 
   bossbar-enemies-left: "{0} enemies left"
-
-  you-are-ghost: "You are currently a ghost!"
 
   victory:
     title: "§aVictory!"

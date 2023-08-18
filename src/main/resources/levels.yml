@@ -15,9 +15,18 @@ dungeon:
 
   wall-pattern: LINEAR
   wall-blocks:
-    - COBBLESTONE
-    - MOSSY_COBBLESTONE
-    - MOSS_BLOCK
+    - AMETHYST_BLOCK
+    - CALCITE
+    - SMOOTH_BASALT
+    - DEEPSLATE
+#  wall-blocks:
+#    - PACKED_MUD
+#    - COARSE_DIRT
+#    - BROWN_TERRACOTTA
+#  wall-blocks:
+#    - COBBLESTONE
+#    - MOSSY_COBBLESTONE
+#    - MOSS_BLOCK
   mobs:
     MinerZombie: 40
     Skeleton: 30

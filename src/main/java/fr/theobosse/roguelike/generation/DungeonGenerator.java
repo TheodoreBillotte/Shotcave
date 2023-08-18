@@ -93,7 +93,7 @@ public class DungeonGenerator {
         try {
             generator = Generators.getGenerator(level.getGeneratorType()).getConstructor(DungeonGenerator.class).newInstance(this);
         } catch (Exception ignored) {
-            DebugUtil.warning("§cDungeonGenerator.generate: An error occurred loading the Generator of type: " + level.getGeneratorType() + " !");
+            DebugUtil.warning("§cDungeonGenerator.generate: An error occurred loading the Generator of type: " + level.getGeneratorType() + "!");
             return null;
         }
         Vector3i end = generator.generateMaze(maze, start);
@@ -313,7 +313,8 @@ public class DungeonGenerator {
         START,
         END,
         ROOM,
-        BRANCH
+        BRANCH,
+        TUNNEL
     }
 
     public static class MazeMove {

@@ -18,6 +18,8 @@ public class Text {
 
     public static String currentLanguageId;
     public static Language currentLanguage;
+    public static String defaultLanguageId;
+    public static Language defaultLanguage;
 
     public static void registerTranslationFile(String languageId) {
         RogueLike.instance.saveResource("lang/" + languageId + ".yml", true);
@@ -25,7 +27,7 @@ public class Text {
         Configs.register("lang/" + languageId);
     }
 
-    public static void load(String defaultLanguageId) {
+    public static void load(String defLanguageId) {
         languages = new HashMap<>();
         for (String languageId: languageIds) {
             ConfigurationSection langConfig = Configs.getConfig("lang/" + languageId);
@@ -36,29 +38,48 @@ public class Text {
             languages.put(languageId, new Language(languageId, langConfig));
         }
 
-        currentLanguageId = defaultLanguageId;
-        currentLanguage = languages.get(defaultLanguageId);
+        defaultLanguageId = defLanguageId;
+        defaultLanguage = languages.get(defLanguageId);
+        currentLanguageId = defLanguageId;
+        currentLanguage = languages.get(defLanguageId);
         if (currentLanguage == null) {
             DebugUtil.warning("Text.load: no file provided for default language '" + currentLanguageId + "'. Please create a file as lang/" + currentLanguageId + ".yml");
         }
 
+        verifyMissingTranslations(defaultLanguageId);
         // TODO: check for missing translations, warn the console & default to defaultLanguage
+    }
+
+    private static void verifyMissingTranslations(String defaultLangId) {
+        Language defLang = languages.get(defaultLangId);
+        for (String textId: defLang.getFields().keySet()) {
+            for (Language lang: languages.values()) {
+                if (lang != defLang && !lang.getFields().containsKey(textId)) {
+                    DebugUtil.warning("Text.verifyMissingTranslations: Missing translation for '" + lang.getId() + "/" + textId + "'");
+                }
+            }
+        }
     }
 
     public static String get(String textId) {
         String text = currentLanguage.get(textId);
-        if (text == null) {
-            DebugUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "'.");
-            return textId; // TODO: default to defaultLanguage
+        if (text != null) {
+            return text;
         }
 
-        return text;
+        text = defaultLanguage.get(textId);
+        if (text != null) {
+            DebugUtil.warning("Text.get: failed getting translation '" + currentLanguageId +"/"+ textId + "'. Defaulting to '" + defaultLanguageId + "' language.");
+            return text;
+        }
+
+        DebugUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "' OR default language (" + defaultLanguageId + ").");
+        return textId;
     }
 
     public static String format(String textId, Object... args) {
         String placeholderText = get(textId);
-
-        return MessageFormat.format(placeholderText, args);
+        return MessageFormat.format(placeholderText.replaceAll("'", "''"), args);
     }
 
     public static void sendMessage(Player player, String textId) {
@@ -77,5 +98,13 @@ public class Text {
         }
         currentLanguageId = languageId;
         currentLanguage = language;
+    }
+
+    public static Language getLanguage(String languageId) {
+        return languages.get(languageId);
+    }
+
+    public static boolean hasLanguage(String languageId) {
+        return languages.containsKey(languageId);
     }
 }

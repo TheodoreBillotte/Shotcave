@@ -59,7 +59,7 @@ public class UIManager extends BukkitRunnable {
         for (Player player : playerList) {
             GamePlayer gamePlayer = GameManager.getGamePlayer(player);
             if (gamePlayer != null && gamePlayer.isGhost()) {
-                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("ui.you-are-ghost")));
+                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.you-are-ghost")));
                 continue;
             }
 
@@ -70,7 +70,7 @@ public class UIManager extends BukkitRunnable {
 
             // Remove all hotbar text if non-applicable item held in hand
             if (weaponData == null || !(weapon instanceof Gun gun)) {
-                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(""));
+                //player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(""));
                 continue;
             }
 

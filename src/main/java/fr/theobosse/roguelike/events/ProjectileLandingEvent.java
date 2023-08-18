@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
@@ -26,14 +27,24 @@ public class ProjectileLandingEvent implements Listener {
 
         Location location = projectileEntity.getLocation();
 
-        if (!(event.getHitBlock() == null)) {
+        if (event.getHitBlock() != null) {
             location = event.getHitBlock().getLocation().add(event.getHitBlockFace().getDirection()).add(new Vector(.5, 0, .5));
         }
 
         DataManager projectileDataManager = new DataManager(projectileEntity);
 
-        if (!projectileDataManager.containsString("summon-mob")) return;
         if (!projectileDataManager.containsString("player-id")) return;
+        if (projectileDataManager.containsDouble("damage")) {
+            Entity hitEntity = event.getHitEntity();
+            if (Enemy.isEnemy(hitEntity)) {
+                Enemy hitEnemy = Enemy.getEnemy(hitEntity);
+                Player attacker = Bukkit.getPlayer(UUID.fromString(projectileDataManager.getString("player-id")));
+
+                hitEnemy.damage(hitEntity, attacker, projectileDataManager.getDouble("damage"), DamageReason.PROJECTILE);
+            }
+        }
+
+        if (!projectileDataManager.containsString("summon-mob")) return;
 
         Enemy mob = Enemy.getEnemy(projectileDataManager.getString("summon-mob"));
         Player player = Bukkit.getPlayer(UUID.fromString(projectileDataManager.getString("player-id")));

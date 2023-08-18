@@ -3,108 +3,119 @@ package fr.theobosse.roguelike.translation;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
-import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Player;
-
 import java.io.File;
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Player;
 
 public class Text {
 
-    public static ArrayList<String> languageIds = new ArrayList<>();
-    public static HashMap<String, Language> languages = new HashMap<>();
+  public static ArrayList<String> languageIds = new ArrayList<>();
+  public static HashMap<String, Language> languages = new HashMap<>();
 
-    public static String currentLanguageId;
-    public static Language currentLanguage;
-    public static String defaultLanguageId;
-    public static Language defaultLanguage;
+  public static String currentLanguageId;
+  public static Language currentLanguage;
+  public static String defaultLanguageId;
+  public static Language defaultLanguage;
 
-    public static void registerTranslationFile(String languageId) {
-        RogueLike.instance.saveResource("lang/" + languageId + ".yml", true);
-        languageIds.add(languageId);
-        Configs.register("lang/" + languageId);
+  public static void registerTranslationFile(String languageId) {
+    RogueLike.instance.saveResource("lang/" + languageId + ".yml", true);
+    languageIds.add(languageId);
+    Configs.register("lang/" + languageId);
+  }
+
+  public static void load(String defLanguageId) {
+    languages = new HashMap<>();
+    for (String languageId : languageIds) {
+      ConfigurationSection langConfig = Configs.getConfig("lang/" + languageId);
+      if (langConfig == null) {
+        DebugUtil.warning("Text.load: config file for '" + languageId +
+                          "' doesn't exist.");
+        continue;
+      }
+      languages.put(languageId, new Language(languageId, langConfig));
     }
 
-    public static void load(String defLanguageId) {
-        languages = new HashMap<>();
-        for (String languageId: languageIds) {
-            ConfigurationSection langConfig = Configs.getConfig("lang/" + languageId);
-            if (langConfig == null) {
-                DebugUtil.warning("Text.load: config file for '" + languageId + "' doesn't exist.");
-                continue;
-            }
-            languages.put(languageId, new Language(languageId, langConfig));
+    defaultLanguageId = defLanguageId;
+    defaultLanguage = languages.get(defLanguageId);
+    currentLanguageId = defLanguageId;
+    currentLanguage = languages.get(defLanguageId);
+    if (currentLanguage == null) {
+      DebugUtil.warning("Text.load: no file provided for default language '" +
+                        currentLanguageId + "'. Please create a file as lang/" +
+                        currentLanguageId + ".yml");
+    }
+
+    verifyMissingTranslations(defaultLanguageId);
+    // TODO: check for missing translations, warn the console & default to
+    // defaultLanguage
+  }
+
+  private static void verifyMissingTranslations(String defaultLangId) {
+    Language defLang = languages.get(defaultLangId);
+    for (String textId : defLang.getFields().keySet()) {
+      for (Language lang : languages.values()) {
+        if (lang != defLang && !lang.getFields().containsKey(textId)) {
+          DebugUtil.warning(
+              "Text.verifyMissingTranslations: Missing translation for '" +
+              lang.getId() + "/" + textId + "'");
         }
+      }
+    }
+  }
 
-        defaultLanguageId = defLanguageId;
-        defaultLanguage = languages.get(defLanguageId);
-        currentLanguageId = defLanguageId;
-        currentLanguage = languages.get(defLanguageId);
-        if (currentLanguage == null) {
-            DebugUtil.warning("Text.load: no file provided for default language '" + currentLanguageId + "'. Please create a file as lang/" + currentLanguageId + ".yml");
-        }
-
-        verifyMissingTranslations(defaultLanguageId);
-        // TODO: check for missing translations, warn the console & default to defaultLanguage
+  public static String get(String textId) {
+    String text = currentLanguage.get(textId);
+    if (text != null) {
+      return text;
     }
 
-    private static void verifyMissingTranslations(String defaultLangId) {
-        Language defLang = languages.get(defaultLangId);
-        for (String textId: defLang.getFields().keySet()) {
-            for (Language lang: languages.values()) {
-                if (lang != defLang && !lang.getFields().containsKey(textId)) {
-                    DebugUtil.warning("Text.verifyMissingTranslations: Missing translation for '" + lang.getId() + "/" + textId + "'");
-                }
-            }
-        }
+    text = defaultLanguage.get(textId);
+    if (text != null) {
+      DebugUtil.warning(
+          "Text.get: failed getting translation '" + currentLanguageId + "/" +
+          textId + "'. Defaulting to '" + defaultLanguageId + "' language.");
+      return text;
     }
 
-    public static String get(String textId) {
-        String text = currentLanguage.get(textId);
-        if (text != null) {
-            return text;
-        }
+    DebugUtil.warning("Text.get: failed getting translation id '" + textId +
+                      "' for language '" + currentLanguageId +
+                      "' OR default language (" + defaultLanguageId + ").");
+    return textId;
+  }
 
-        text = defaultLanguage.get(textId);
-        if (text != null) {
-            DebugUtil.warning("Text.get: failed getting translation '" + currentLanguageId +"/"+ textId + "'. Defaulting to '" + defaultLanguageId + "' language.");
-            return text;
-        }
+  public static String format(String textId, Object... args) {
+    String placeholderText = get(textId);
+    return MessageFormat.format(placeholderText.replaceAll("'", "''"), args);
+  }
 
-        DebugUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "' OR default language (" + defaultLanguageId + ").");
-        return textId;
+  public static void sendMessage(Player player, String textId) {
+    player.sendMessage(get(textId));
+  }
+
+  public static void sendMessageFormat(Player player, String textId,
+                                       Object... args) {
+    player.sendMessage(format(textId, args));
+  }
+
+  public static void setLanguage(String languageId) {
+    Language language = languages.get(languageId);
+    if (language == null) {
+      DebugUtil.warning("Text.setLanguage: no language called '" + languageId +
+                        "' exists.");
+      return;
     }
+    currentLanguageId = languageId;
+    currentLanguage = language;
+  }
 
-    public static String format(String textId, Object... args) {
-        String placeholderText = get(textId);
-        return MessageFormat.format(placeholderText.replaceAll("'", "''"), args);
-    }
+  public static Language getLanguage(String languageId) {
+    return languages.get(languageId);
+  }
 
-    public static void sendMessage(Player player, String textId) {
-        player.sendMessage(get(textId));
-    }
-
-    public static void sendMessageFormat(Player player, String textId, Object... args) {
-        player.sendMessage(format(textId, args));
-    }
-
-    public static void setLanguage(String languageId) {
-        Language language = languages.get(languageId);
-        if (language == null) {
-            DebugUtil.warning("Text.setLanguage: no language called '" + languageId + "' exists.");
-            return;
-        }
-        currentLanguageId = languageId;
-        currentLanguage = language;
-    }
-
-    public static Language getLanguage(String languageId) {
-        return languages.get(languageId);
-    }
-
-    public static boolean hasLanguage(String languageId) {
-        return languages.containsKey(languageId);
-    }
+  public static boolean hasLanguage(String languageId) {
+    return languages.containsKey(languageId);
+  }
 }

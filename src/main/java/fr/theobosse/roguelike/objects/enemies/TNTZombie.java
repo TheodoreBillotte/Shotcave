@@ -5,26 +5,23 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 
 public class TNTZombie extends Enemy {
-    private final double range;
-    private final double explosionDamage;
+  private final double range;
+  private final double explosionDamage;
 
-    public TNTZombie(ConfigurationSection config) {
-        super(config);
+  public TNTZombie(ConfigurationSection config) {
+    super(config);
 
-        this.range = config.getDouble("range", 5.0);
-        this.explosionDamage = config.getDouble("explosion-damage", 15.0);
-    }
+    this.range = config.getDouble("range", 5.0);
+    this.explosionDamage = config.getDouble("explosion-damage", 15.0);
+  }
 
-    @Override
-    public void die(Entity entity) {
-        super.die(entity);
+  @Override
+  public void die(Entity entity) {
+    super.die(entity);
 
-        if (!entity.isDead())
-            Explosion.spawnFromEntity(entity, range, explosionDamage, false);
-    }
+    if (!entity.isDead())
+      Explosion.spawnFromEntity(entity, range, explosionDamage, false);
+  }
 
-
-    public double getRange() {
-        return range;
-    }
+  public double getRange() { return range; }
 }

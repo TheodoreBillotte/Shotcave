@@ -172,7 +172,7 @@ public class DungeonGenerator {
     }
 
     private Room getRoomToSpawn(Room.RoomType type) {
-        List<Room> rooms = level.getRooms()[type.id];
+        List<Room> rooms = level.getRooms()[type.ordinal()];
         int weightSum = 0;
         for (Room room : rooms)
             weightSum += room.getWeight();

@@ -135,19 +135,13 @@ public class Room {
     }
 
     public enum RoomType {
-        ENTRY(0),
-        BOSS(1),
-        OPEN_SPACE(2),
-        ONE_WALL(3),
-        TUNNEL(4),
-        CORNER(5),
-        DEAD_END(6);
-
-        public final int id;
-
-        RoomType(int id) {
-            this.id = id;
-        }
+        ENTRY,
+        BOSS,
+        OPEN_SPACE,
+        ONE_WALL,
+        TUNNEL,
+        CORNER,
+        DEAD_END;
     }
 
     public record RoomBlockData(RoomBlock block, String data) {

@@ -69,7 +69,7 @@ public class Level {
                 ConfigurationSection roomSection = roomTypeSection.getConfigurationSection(roomName);
                 if (roomSection == null) continue;
                 Room room = new Room(roomSection);
-                rooms[room.getType().id].add(room);
+                rooms[room.getType().ordinal()].add(room);
             }
         }
 

@@ -32,7 +32,8 @@ public class GameRunnable extends BukkitRunnable {
             game.getProgressBossBar().setProgress(percentageKilled);
             game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
 
-        } else if (state.equals(LevelState.BOSS) && game.getBoss() != null && game.getBoss() instanceof Mob mob) {
+        }
+        if (state.equals(LevelState.BOSS) && game.getBoss() != null && game.getBoss() instanceof Mob mob) {
             game.getProgressBossBar().setProgress(mob.getHealth() / EntityUtil.getMaxHeath(mob));
             Enemy enemy = Enemy.getEnemy(mob);
             if (enemy != null)

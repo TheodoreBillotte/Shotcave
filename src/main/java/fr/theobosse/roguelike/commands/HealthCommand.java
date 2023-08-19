@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
-import fr.theobosse.roguelike.tools.PlayerUtil;
+import fr.theobosse.roguelike.tools.EntityUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -29,7 +29,7 @@ public class HealthCommand implements CommandExecutor {
         if (args.length == 0) {
             // Set to max health
             Player player = ((Player) commandSender);
-            player.setHealth(PlayerUtil.getPlayerMaxHeath(player));
+            player.setHealth(EntityUtil.getMaxHeath(player));
             return true;
         }
 

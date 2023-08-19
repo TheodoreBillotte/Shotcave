@@ -207,6 +207,8 @@ class LootEntryLootTable extends LootEntry {
             DebugUtil.warning("LootEntryLootTable.<init>: config section '" + lootTableId + "' returns null in '" + config.getName() + "'. Aborting.");
             return;
         }
+
+        DebugUtil.broadcast(lootTableId);
         this.lootTable = new LootTableManager(Objects.requireNonNull(yamlConfig.getConfigurationSection(lootTableId)));
     }
 

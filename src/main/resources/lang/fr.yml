@@ -33,6 +33,9 @@ weapon:
   DebugGun:
     name: "§ePistolet de débogage"
     description: "T'es un h4ck3r"
+  PotatoCannon:
+    name: "§ePatator"
+    description: "Pan ! Splat !"
   Knife:
     name: "§eCouteau"
     description: "Shlac !"

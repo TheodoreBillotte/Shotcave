@@ -1,5 +1,5 @@
 normal:
-  world: world
+  world: prefabs
   dungeon-height: 120
   lobby:
     world: world

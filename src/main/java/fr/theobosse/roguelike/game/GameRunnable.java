@@ -2,7 +2,12 @@ package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -24,9 +29,18 @@ public class GameRunnable extends BukkitRunnable {
             game.setLevelSpawnedMobs(game.getMobs().size());
 
         double percentageKilled = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
-        game.getProgressBossBar().setProgress(percentageKilled);
-        //game.getProgressBossBar().setTitle(game.getMobs().size() + " enemies left");// (" + Math.round(percentageKilled * 100) + "%)");
-        game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
+        if (state.equals(GameState.CLEARING)) {
+            game.getProgressBossBar().setProgress(percentageKilled);
+            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
+
+        } else if (state.equals(GameState.BOSS) && game.getBoss() != null && game.getBoss() instanceof Mob mob) {
+            game.getProgressBossBar().setProgress(mob.getHealth() / EntityUtil.getMaxHeath(mob));
+            Enemy enemy = Enemy.getEnemy(mob);
+            if (enemy != null)
+                game.getProgressBossBar().setTitle(enemy.getName() + " - " + (int) mob.getHealth() + " ❤"); // TODO: put in Text
+            else
+                DebugUtil.warning("GameRunnable.run: level boss is not a registered enemy");
+        }
 
         if (game.getPlayers().isEmpty()) {
             game.end();
@@ -94,8 +108,8 @@ public class GameRunnable extends BukkitRunnable {
 
     private enum GameState {
         CLEARING,
-        CLEARED,
         BOSS,
+        CLEARED,
         ENDED
     }
 }

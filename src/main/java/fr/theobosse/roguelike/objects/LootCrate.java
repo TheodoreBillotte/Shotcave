@@ -82,7 +82,7 @@ public class LootCrate {
     @Nullable
     public static LootCrate getLootCrate(Block block) {
         if (!(block.getState() instanceof TileState)) {
-            DebugUtil.warning("LootCrate.getLootCrate: block state is not instance of TileState. Returning null.");
+            //DebugUtil.warning("LootCrate.getLootCrate: block state is not instance of TileState. Returning null.");
             return null;
         }
         return getLootCrate((TileState) block.getState());

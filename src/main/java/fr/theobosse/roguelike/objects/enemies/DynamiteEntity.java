@@ -31,6 +31,7 @@ public class DynamiteEntity extends Enemy {
     @Override
     public Entity spawn(Location baseLoc, Game game, boolean isBoss, Player summoner) {
         Location sourceLoc = GameUtil.findLowestSolidBlock(baseLoc);
+        sourceLoc = sourceLoc.clone().add(0, 0.1, 0);
 
         Entity entity = super.spawn(sourceLoc, game, isBoss, summoner);
         if (!(entity instanceof ArmorStand armorStand))

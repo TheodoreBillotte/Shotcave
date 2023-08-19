@@ -331,6 +331,12 @@ public class Game {
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
         });
         boss = level.getBoss().spawn(endPos, this, true, null);
+
+        this.updateBossLifebar();
+    }
+
+    public void updateBossLifebar() {
+        Level level = structure.getLevels().get(currentLevel);
     }
 
     public void nextLevel() {

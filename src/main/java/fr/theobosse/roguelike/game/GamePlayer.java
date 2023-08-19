@@ -3,10 +3,8 @@ package fr.theobosse.roguelike.game;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.death.Corpse;
 import fr.theobosse.roguelike.death.Death;
-import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.PlayerUtil;
+import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -75,8 +73,8 @@ public class GamePlayer {
 
         if (reviver != null) {
             game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
-            player.setHealth(reviver.getHealth() / 2.0);
-            reviver.setHealth(reviver.getHealth() / 2.0);
+            player.setHealth(4.0);
+            //reviver.setHealth(reviver.getHealth() / 2.0);
             player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20 * 3, 4, false, false));
             reviver.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));
         }
@@ -95,7 +93,7 @@ public class GamePlayer {
     public void refillHealth() {
         Player player = this.player.getPlayer();
         if (player == null) return;
-        player.setHealth(PlayerUtil.getPlayerMaxHeath(player));
+        player.setHealth(EntityUtil.getMaxHeath(player));
     }
 
     public boolean isAlive() {
@@ -105,6 +103,10 @@ public class GamePlayer {
     public void reset() {
         Player player = this.player.getPlayer();
         if (player == null) return;
+
+        this.state = PlayerState.ALIVE;
+
+        disableGhostMode();
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
@@ -121,10 +123,12 @@ public class GamePlayer {
 
         isGhost = true;
 
-        for (Entity entity: player.getWorld().getEntities()) {
-            if (entity instanceof Mob mob && mob.getTarget() != null && mob.getTarget().getUniqueId() == player.getUniqueId())
-                mob.setTarget(null);
-        }
+        Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
+            for (Entity entity : player.getWorld().getEntities()) {
+                if (entity instanceof Mob mob && mob.getTarget() != null && mob.getTarget().getUniqueId() == player.getUniqueId())
+                    mob.setTarget(null);
+            }
+        }, 3);
     }
 
     public void disableGhostMode() {

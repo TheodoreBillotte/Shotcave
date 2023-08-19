@@ -52,9 +52,13 @@ public class Ammo extends Collectible {
         if (!Collectible.isValidCollectible(itemStack, "ammo"))
             return;
 
-        // Collect item
         Item item = event.getItem();
         int weaponAmmo = weaponDataManager.getInt("ammo");
+        if (weaponAmmo == gun.getMaxAmmo()) {
+            return;
+        }
+
+        // Collect item
         item.remove();
         int collectedAmount = (int) Math.ceil(gun.getMaxAmmo() * ((double) itemDataManager.getInt("amount") / 100));
         if (weaponAmmo + collectedAmount > gun.getMaxAmmo()) {

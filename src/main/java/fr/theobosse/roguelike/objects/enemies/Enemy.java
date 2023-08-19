@@ -32,6 +32,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -201,6 +202,8 @@ public class Enemy {
         dataManager.setBoolean("is-boss", isBoss);
         dataManager.setBoolean("is-frozen", false);
         dataManager.setBoolean("is-petrolled", false);
+
+        dataManager.setBoolean("is-alive", true);
         if (game != null)
             dataManager.setString("game", game.getHost().getName());
 
@@ -298,8 +301,15 @@ public class Enemy {
         return mob;
     }
 
-    public void die(Entity entity) {
-        if (entity.isDead()) return;
+    public boolean die(Entity entity) {
+        if (entity.isDead()) return false;
+
+        DataManager data = new DataManager(entity);
+        if (!data.containsBoolean("is-alive"))
+            return false;
+
+        if (!data.getBoolean("is-alive"))
+            return false;
 
         if (entity instanceof Tameable tameable) {
             tameable.setOwner(null);
@@ -311,11 +321,15 @@ public class Enemy {
             entity.remove();
         }
 
-        DataManager data = new DataManager(entity);
+        data.setBoolean("is-alive", false);
+
         Enemy enemy = data.getEnemy();
         ConfigurationSection section = Objects.requireNonNull(Configs.getConfig("mobs")).getConfigurationSection(enemy.getId());
         Location loc = entity.getLocation();
-        if (section == null) return;
+        if (section == null) {
+            DebugUtil.warning("Enemy.die: attempt to kill enemy with no config section");
+            return false;
+        }
 
         //((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
         enemy.getLootTableManager().dropRandomItems(entity.getLocation());
@@ -336,11 +350,19 @@ public class Enemy {
             if (game != null)
                 game.getMobs().remove(entity);
         }
+
+        return true;
     }
 
     public void damage(@NotNull Entity hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
         if (!(hitEntity instanceof Damageable damageable))
             return;
+        DataManager dataManager = new DataManager(hitEntity);
+        if (!dataManager.containsBoolean("is-alive"))
+            return;
+        if (!dataManager.getBoolean("is-alive"))
+            return;
+
         if (damager instanceof Player player) {
             Weapon weapon = Weapon.getWeapon(player);
             if (weapon == null)
@@ -465,6 +487,10 @@ public class Enemy {
             return;
         }
         victimData.setBoolean("is-petrolled", true);
+
+        // Remove target
+        if (entity instanceof Mob mob && mob.getTarget() != null)
+            mob.setTarget(null);
 
         Enemy enemy = this;
         new BukkitRunnable() {

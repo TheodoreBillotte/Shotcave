@@ -2,7 +2,7 @@ package fr.theobosse.roguelike.objects.collectibles;
 
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameMath;
-import fr.theobosse.roguelike.tools.PlayerUtil;
+import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.Location;
@@ -40,7 +40,7 @@ public class Health extends Collectible {
 
         int amount = itemDataManager.getInt("amount");
 
-        double maxHealth = PlayerUtil.getPlayerMaxHeath(player);
+        double maxHealth = EntityUtil.getMaxHeath(player);
         int collectedHealth = this.pickupItem(event.getItem(), (int) Math.round(player.getHealth()), (int) maxHealth);
         if (collectedHealth == 0)
             return;

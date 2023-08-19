@@ -75,7 +75,7 @@ public class Enemy {
         this.isEnemy = config.getBoolean("is-enemy", true);
         this.lifespan = config.getInt("mob-life-duration", -1);
         this.knockback = config.getDouble("knockback", .4);
-        this.range = config.getDouble("range", 60.0);
+        this.range = config.getDouble("range", 30.0);
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));

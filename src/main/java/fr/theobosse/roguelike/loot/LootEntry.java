@@ -208,7 +208,6 @@ class LootEntryLootTable extends LootEntry {
             return;
         }
 
-        DebugUtil.broadcast(lootTableId);
         this.lootTable = new LootTableManager(Objects.requireNonNull(yamlConfig.getConfigurationSection(lootTableId)));
     }
 

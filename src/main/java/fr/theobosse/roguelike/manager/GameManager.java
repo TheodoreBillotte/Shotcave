@@ -46,6 +46,6 @@ public class GameManager {
     }
 
     public static void removePlayer(GamePlayer player) {
-        players.put(player.player.getUniqueId(), player);
+        players.remove(player.player.getUniqueId());
     }
 }

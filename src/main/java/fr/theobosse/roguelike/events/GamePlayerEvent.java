@@ -3,18 +3,26 @@ package fr.theobosse.roguelike.events;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.sound.SoundPlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryInteractEvent;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
+import org.bukkit.inventory.ItemStack;
 
 public class GamePlayerEvent implements Listener {
     @EventHandler
@@ -96,24 +104,44 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
     }
 
-    /*
+
     @EventHandler
     public void limitWeaponSlots(EntityPickupItemEvent event) {
         if (!(event.getEntity() instanceof Player player))
             return;
 
-        // Check if player item is weapon
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
         ItemStack itemStack = event.getItem().getItemStack();
-        if (!Weapon.isWeapon(itemStack))
+
+        // Check if player item is weapon
+        if (gamePlayer == null || !Weapon.isWeapon(itemStack))
             return;
 
-        if (player.getInventory().getHeldItemSlot() >= 3) {
-            event.setCancelled(true);
+        event.setCancelled(true);
+        int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
+        for (int i = 0; i < maxWeapons; i++) {
+            ItemStack item = player.getInventory().getItem(i);
+            if (item == null || item.getType().equals(Material.AIR)) {
+                player.getInventory().setItem(i, itemStack);
+                event.getItem().remove();
+                return;
+            }
         }
-        if (!player.getInventory().getItemInMainHand().getType().equals(Material.AIR)) {
-            event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player))
+            return;
+        int slot = event.getSlot();
+        ItemStack itemStack = event.getCursor();
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null || !Weapon.isWeapon(itemStack))
+            return;
+        if (slot < 0 || slot >= gamePlayer.getGame().getStructure().getMaxWeapons()) {
+            new SoundPlayer(Sound.ENTITY_VILLAGER_NO, 10, 1, 0).play(player, player.getLocation());
         }
-    } */
+    }
 
     @EventHandler
     public void playerFallDamageEvent(EntityDamageEvent event) {

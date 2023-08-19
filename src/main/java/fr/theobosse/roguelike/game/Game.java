@@ -269,6 +269,7 @@ public class Game {
                 player.setGlowing(false);
                 player.getActivePotionEffects().clear();
                 player.getInventory().clear();
+                GameManager.removePlayer(gamePlayer);
             });
             players.clear();
             this.progressBossBar.removeAll();

@@ -1,11 +1,11 @@
 normal:
-  world: prefabs
+  world: flat
   dungeon-height: 120
   lobby:
-    world: world
-    x: 0
-    y: 200
-    z: 0
+    world: flat
+    x: 10003.5
+    y: -35
+    z: 9999.5
   dungeon-size: 200
   levels:
     - dungeon
@@ -18,8 +18,8 @@ normal:
   friendly-fire: false
   difficulty:
     health-multiplier: 0.2
-    damage-multiplier: 0.5
-    speed-multiplier: 0.4
+    damage-multiplier: 0.2
+    speed-multiplier: 0.1
   equipment:
     helmet:
       type: ARMOR

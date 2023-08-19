@@ -8,10 +8,7 @@ import fr.theobosse.roguelike.generation.generators.Generators;
 import fr.theobosse.roguelike.generation.generators.Snake;
 import fr.theobosse.roguelike.generation.generators.Traveler;
 import fr.theobosse.roguelike.generation.generators.Tunneler;
-import fr.theobosse.roguelike.generation.roomblocks.LootcrateBlock;
-import fr.theobosse.roguelike.generation.roomblocks.MinecraftBlock;
-import fr.theobosse.roguelike.generation.roomblocks.RoomBlocks;
-import fr.theobosse.roguelike.generation.roomblocks.SpawnerBlock;
+import fr.theobosse.roguelike.generation.roomblocks.*;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
@@ -39,6 +36,7 @@ public final class RogueLike extends JavaPlugin {
         RoomBlocks.register(new SpawnerBlock());
         RoomBlocks.register(new LootcrateBlock());
         RoomBlocks.register(new MinecraftBlock());
+        RoomBlocks.register(new SkullBlock());
 
         // GENERATORS
         Generators.addGenerator("TRAVELER", Traveler.class);

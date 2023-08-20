@@ -258,7 +258,7 @@ public class Game {
 
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
-            gamePlayer.enableGhostMode();
+            gamePlayer.refillHealth();
             if (gamePlayer.corpse != null)
                 gamePlayer.corpse.cancel();
         });

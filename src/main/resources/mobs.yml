@@ -5,7 +5,7 @@ Zombie:
   speed: 1
   xp: 10
   entity-type: ZOMBIE
-  is-enemy: true
+  is-mean: true
   loot-id: loot-zombie
 
 MinerZombie:
@@ -15,7 +15,7 @@ MinerZombie:
   speed: 1
   xp: 10
   entity-type: ZOMBIE
-  is-enemy: true
+  is-mean: true
   loot-id: loot-minerzombie
   equipment:
     main:
@@ -44,7 +44,7 @@ AngryMinerZombie:
   speed: 1.2
   xp: 15
   entity-type: ZOMBIE
-  is-enemy: true
+  is-mean: true
   loot-id: loot-minerzombie
   equipment:
     main:
@@ -97,7 +97,7 @@ MinerSkeleton:
   speed: 1
   xp: 20
   entity-type: SKELETON
-  is-enemy: true
+  is-mean: true
   loot-id: loot-skeleton
   equipment:
     main:
@@ -124,7 +124,7 @@ AngryMinerSkeleton:
   speed: 1
   xp: 20
   entity-type: STRAY
-  is-enemy: true
+  is-mean: true
   loot-id: loot-skeleton
   equipment:
     main:
@@ -151,7 +151,7 @@ Rookie:
   xp: 30
   knockback: 0
   entity-type: ZOMBIE
-  is-enemy: true
+  is-mean: true
   loot-id: random-low-tier-armor
   equipment:
     helmet:
@@ -175,7 +175,7 @@ BabySpider:
   damage: 1
   speed: 1
   entity-type: CAVE_SPIDER
-  is-enemy: true
+  is-mean: true
   loot-id: loot-spider
 
 MotherSpider:
@@ -185,7 +185,7 @@ MotherSpider:
   damage: 4
   speed: 1
   entity-type: SPIDER
-  is-enemy: true
+  is-mean: true
   loot-id: loot-spider
   death-spawn:
     enemy-id: BabySpider
@@ -198,7 +198,7 @@ CaveWarden:
   speed: 1.40
   entity-type: WARDEN
   knockback: 0
-  is-enemy: true
+  is-mean: true
   loot-id: loot-cavewarden
 
 SuperWolf:
@@ -207,7 +207,7 @@ SuperWolf:
   damage: 1
   speed: 1.75
   entity-type: WOLF
-  is-enemy: false
+  is-mean: false
   mob-life-duration: 200
 
 SuperHusk:
@@ -216,7 +216,7 @@ SuperHusk:
   damage: 3
   speed: 2
   entity-type: HUSK
-  is-enemy: false
+  is-mean: false
   mob-life-duration: 1000
   main:
     type: WEAPON
@@ -232,7 +232,7 @@ SuperSilverfish:
   damage: 1
   speed: 1.5
   entity-type: SILVERFISH
-  is-enemy: false
+  is-mean: false
   mob-life-duration: 200
 
 
@@ -240,7 +240,7 @@ DynamiteEntity:
   hp: 5
   enemy-class: DynamiteEntity
   name: "§4Dynamite Stick"
-  is-enemy: false
+  is-mean: false
   damage: 20
   range: 5
   fuse-time: 1000

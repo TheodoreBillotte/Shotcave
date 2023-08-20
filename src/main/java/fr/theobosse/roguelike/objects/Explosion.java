@@ -56,7 +56,7 @@ public class Explosion {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
                 Enemy enemy = Enemy.getEnemy(ent);
                 if (enemy != null) {
-                    enemy.damage((Damageable) ent, null, dmg, DamageReason.EXPLOSION);
+                    enemy.damage(ent, null, dmg, DamageReason.EXPLOSION);
                 } else if (ent instanceof Player victim) {
                     victim.damage(dmg, sourceEntity);
                 }

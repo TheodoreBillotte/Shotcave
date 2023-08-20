@@ -8,9 +8,9 @@ normal:
     z: 9999.5
   dungeon-size: 200
   levels:
-    - dungeon_1
-    - dungeon_2
-    - dungeon_3
+    - coalmine_1
+    - coalmine_2
+    - coalmine_3
   mob-spawn-protection: 2
   max-weapons: 3
   end-kill-percent: 90

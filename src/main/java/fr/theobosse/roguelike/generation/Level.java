@@ -59,19 +59,21 @@ public class Level {
             rooms[i] = new ArrayList<>();
 
         this.generator = new DungeonGenerator(this);
-
         if (!section.contains("rooms")) return;
-        ConfigurationSection roomsSection = section.getConfigurationSection("rooms");
-        if (roomsSection == null) return;
 
-        for (String roomType : roomsSection.getKeys(false)) {
-            ConfigurationSection roomTypeSection = roomsSection.getConfigurationSection(roomType);
-            if (roomTypeSection == null) continue;
-            for (String roomName : roomTypeSection.getKeys(false)) {
-                ConfigurationSection roomSection = roomTypeSection.getConfigurationSection(roomName);
-                if (roomSection == null) continue;
-                Room room = new Room(roomSection);
-                rooms[room.getType().ordinal()].add(room);
+        for (String roomGroup : section.getStringList("rooms")) {
+            Configs.loadConfig("rooms/" + roomGroup, false);
+            ConfigurationSection groupConfig = Configs.getConfig("rooms/" + roomGroup);
+            if (groupConfig == null) continue;
+            for (String roomType : groupConfig.getKeys(false)) {
+                ConfigurationSection roomTypeSection = groupConfig.getConfigurationSection(roomType);
+                if (roomTypeSection == null) continue;
+                for (String roomName : roomTypeSection.getKeys(false)) {
+                    ConfigurationSection roomSection = roomTypeSection.getConfigurationSection(roomName);
+                    if (roomSection == null) continue;
+                    Room room = new Room(roomSection);
+                    rooms[room.getType().ordinal()].add(room);
+                }
             }
         }
 

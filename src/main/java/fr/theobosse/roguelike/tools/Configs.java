@@ -19,13 +19,17 @@ public class Configs {
     public static void load() {
         configsFile.clear();
         configs.clear();
-        for (String config : configsName) {
-            File file = new File(RogueLike.instance.getDataFolder() + "/" + config + ".yml");
-            if (!file.isFile()) RogueLike.instance.saveResource(config + ".yml", true);
+        for (String config : configsName)
+            loadConfig(config, true);
+    }
 
-            configsFile.put(config, file);
-            configs.put(config, YamlConfiguration.loadConfiguration(file));
-        }
+    public static void loadConfig(String config, boolean exists) {
+        if (configsFile.containsKey(config)) return;
+        File file = new File(RogueLike.instance.getDataFolder() + "/" + config + ".yml");
+        if (exists && !file.isFile()) RogueLike.instance.saveResource(config + ".yml", true);
+
+        configsFile.put(config, file);
+        configs.put(config, YamlConfiguration.loadConfiguration(file));
     }
 
     public static void register(String config) {

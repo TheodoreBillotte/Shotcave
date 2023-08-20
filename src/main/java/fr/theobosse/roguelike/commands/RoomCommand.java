@@ -23,8 +23,8 @@ public class RoomCommand implements CommandExecutor {
             return true;
         }
 
-        if (args.length < 3 || args.length > 4) {
-            sender.sendMessage("§cFormat: /room <dungeon> <room_type> <room_name> or /room <dungeon> ALL <x_offset> <z_offset>");
+        if (args.length < 4 || args.length > 5) {
+            sender.sendMessage("§cFormat: /room <dungeon> <group_name> <room_type> <room_name> or /room <dungeon> <group_name> ALL <x_offset> <z_offset>");
             return true;
         }
 
@@ -34,7 +34,7 @@ public class RoomCommand implements CommandExecutor {
             return true;
         }
 
-        if (args.length == 3)
+        if (args.length == 4)
             saveRoom(player, level, args);
         else saveAllRooms(player, level, args);
         return true;
@@ -42,15 +42,15 @@ public class RoomCommand implements CommandExecutor {
 
     public void saveRoom(Player player, Level level, String[] args) {
         Room.RoomType type;
+        String groupName = args[1];
         try {
-            type = Room.RoomType.valueOf(args[1].toUpperCase());
+            type = Room.RoomType.valueOf(args[2].toUpperCase());
         } catch (IllegalArgumentException e) {
             player.sendMessage("§cThe entered room type was not found."); // Le type de salle entré n'a pas été trouvé
             return;
         }
 
-        String roomName = args[2];
-
+        String roomName = args[3];
         WorldEdit worldEdit = WorldEdit.getInstance();
         LocalSession session = worldEdit.getSessionManager().findByName(player.getName());
         if (session == null) {
@@ -72,18 +72,17 @@ public class RoomCommand implements CommandExecutor {
                     region.getMinimumPoint().getBlockY(),
                     region.getMinimumPoint().getBlockZ());
 
-            new Room(level, roomName, minPos, type);
+            new Room(level, groupName, roomName, minPos, type);
             player.sendMessage("§aThe room was created!");
         } catch (IncompleteRegionException e) {
-//            player.sendMessage("§cUne erreur est survenue lors de la récupération de la sélection !");
             player.sendMessage("§cAn error has occured while obtaining the selection:");
             player.sendMessage("§c" + e.getMessage());
         }
     }
 
     private void saveAllRooms(Player player, Level level, String[] args) {
-        if (!args[1].equalsIgnoreCase("ALL")) {
-//            player.sendMessage("§cLe type de salle entré n'est pas ALL !");
+        String groupName = args[1];
+        if (!args[2].equalsIgnoreCase("ALL")) {
             player.sendMessage("§cThe entered room type is not ALL!");
             return;
         }
@@ -94,18 +93,16 @@ public class RoomCommand implements CommandExecutor {
         int z_offset;
 
         try {
-            x_offset = Integer.parseInt(args[2]);
-            z_offset = Integer.parseInt(args[3]);
+            x_offset = Integer.parseInt(args[3]);
+            z_offset = Integer.parseInt(args[4]);
         } catch (NumberFormatException e) {
             player.sendMessage("§cThe entered offsets are not numbers!");
-//            player.sendMessage("§cLes offsets entrés ne sont pas des nombres !");
             return;
         }
 
         WorldEdit worldEdit = WorldEdit.getInstance();
         LocalSession session = worldEdit.getSessionManager().findByName(player.getName());
         if (session == null) {
-//            player.sendMessage("§cVous n'avez pas de session WorldEdit !");
             player.sendMessage("§cYou do not have a WorldEdit session!");
             return;
         }
@@ -118,12 +115,10 @@ public class RoomCommand implements CommandExecutor {
             if (dist.getBlockY() != level.getRoomHeight() ||
                     dist.getBlockZ() % (level.getRoomSize() + z_offset) != 0 ||
                     dist.getBlockX() % (level.getRoomSize() + x_offset) != 0) {
-//                player.sendMessage("§cChaque sélection de salle doit faire du " + level.getRoomSize() + "x" + level.getRoomHeight() + "x" + level.getRoomSize() + " !");
                 player.sendMessage("§cThe room selection size must be " + level.getRoomSize() + "x" + level.getRoomHeight() + "x" + level.getRoomSize() + " !");
                 return;
             }
         } catch (IncompleteRegionException e) {
-//            player.sendMessage("§cUne erreur est survenue lors de la récupération de la sélection !");
             player.sendMessage("§cAn error has occured while obtaining the selection:");
             player.sendMessage("§c" + e.getMessage());
             return;
@@ -134,7 +129,6 @@ public class RoomCommand implements CommandExecutor {
         int moveSide = xRooms == types.length ? 1 : zRooms == types.length ? 2 : 0;
 
         if (moveSide == 0) {
-//            player.sendMessage("§cLe nombre de salles ne correspond pas au nombre de types de salles !");
             player.sendMessage("§cThe number of rooms does not correspond to the number of room types!");
             return;
         }
@@ -148,11 +142,10 @@ public class RoomCommand implements CommandExecutor {
                 Location minPos = new Location(player.getWorld(),
                         min.getBlockX() + x, min.getBlockY(), min.getBlockZ() + z);
                 String name = "room_" + type.name().toLowerCase() + "_" + Math.abs(roomIndex);
-                new Room(level, name, minPos, type);
+                new Room(level, groupName, name, minPos, type);
             }
         }
 
-//        player.sendMessage("§aLes salles ont été créées !");
         player.sendMessage("§aThe rooms have been created!");
     }
 

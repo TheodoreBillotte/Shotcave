@@ -30,10 +30,8 @@ public class Room {
         ConfigurationSection parent = section.getParent();
         if (parent == null) return;
         this.type = RoomType.valueOf(parent.getName().toUpperCase());
-        ConfigurationSection blocksSection = section.getConfigurationSection("blocks");
-        if (blocksSection == null) return;
 
-        for (String vector : blocksSection.getKeys(false)) {
+        for (String vector : section.getKeys(false)) {
             String[] coords = vector.split(",");
             int x, y, z;
 
@@ -46,7 +44,7 @@ public class Room {
                 continue;
             }
 
-            String data = blocksSection.getString(vector);
+            String data = section.getString(vector);
             if (data == null) {
                 DebugUtil.warning("Room.<init>: Invalid vector to load data in room " + name + " of type " + type.name());
                 continue;
@@ -57,27 +55,22 @@ public class Room {
         }
     }
 
-    public Room(Level level, String name, Location loc, RoomType type) {
+    public Room(Level level, String groupName, String name, Location loc, RoomType type) {
         this.name = name;
         this.type = type;
         this.blocks = new HashMap<>();
         this.weight = 1;
+        String configPath = "rooms/" + groupName;
 
         World world = loc.getWorld();
         if (world == null) return;
 
-        YamlConfiguration levels = Configs.getConfig("levels");
-        if (levels == null) {
+        Configs.loadConfig(configPath, false);
+        ConfigurationSection section = Configs.getConfig(configPath);
+        if (section == null) {
             DebugUtil.warning("Room.<init>: Unable to load levels config");
             return;
         }
-        ConfigurationSection section = levels.getConfigurationSection(level.getName());
-        if (section == null) return;
-
-        if (!section.contains("rooms"))
-            section.createSection("rooms");
-        section = section.getConfigurationSection("rooms");
-        if (section == null) return;
 
         if (!section.contains(type.name()))
             section.createSection(type.name());
@@ -88,10 +81,6 @@ public class Room {
             section.createSection(name);
         section = section.getConfigurationSection(name);
         if (section == null) return;
-        section.createSection("blocks");
-
-        ConfigurationSection blockSection = section.getConfigurationSection("blocks");
-        if (blockSection == null) return;
         Vector3i vector = new Vector3i();
 
         for (int ix = 0; ix < level.getRoomSize(); ix++) {
@@ -109,11 +98,11 @@ public class Room {
                     if (roomBlock == null) continue;
                     RoomBlockData roomBlockData = new RoomBlockData(roomBlock, roomBlock.getData(block));
                     blocks.put(vector, roomBlockData);
-                    blockSection.set(vector.x + "," + vector.y + "," + vector.z, roomBlock.getNamespace() + ":" + roomBlockData.data);
+                    section.set(vector.x + "," + vector.y + "," + vector.z, roomBlock.getNamespace() + ":" + roomBlockData.data);
                 }
             }
         }
-        Configs.save("levels");
+        Configs.save(configPath);
     }
 
     public String getName() {

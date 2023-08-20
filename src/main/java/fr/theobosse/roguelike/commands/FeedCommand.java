@@ -18,17 +18,15 @@ public class FeedCommand implements CommandExecutor {
 
         Player target = player;
 
-        if (args.length == 1) {
-            // Set to max health
+        if (args.length == 1)
             target = Bukkit.getPlayer(args[0]);
-        }
 
         if (target == null) {
             player.sendMessage("§cInvalid player.");
             return false;
         }
         target.setFoodLevel(20);
-        //.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, 1, 255));
+        target.setSaturation(20);
 
         return true;
     }

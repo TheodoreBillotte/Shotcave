@@ -22,9 +22,9 @@ coalmine_1:
   mobs:
     MinerZombie: 40     #40 # 20 # 0
     AngryMinerZombie: 0 #0  # 20 # 40
-    TNTZombie: 5        #0  # 5  # 10
-    Skeleton: 25        #25 # 13 # 0
-    AngrySkeleton: 0    #0  # 12 # 25
+    TNTZombie: 0        #0  # 5  # 10
+    MinerSkeleton: 20        #20 # 10 # 0
+    AngryMinerSkeleton: 0    #0  # 10 # 20
     Spider: 35          #35 # 50 # 50
     MotherSpider: 0     #0  # 20 # 25
     Rookie: 0           #0  # 1  # 2
@@ -56,8 +56,8 @@ coalmine_2:
     MinerZombie: 20     #40 # 20 # 0
     AngryMinerZombie: 20 #0  # 20 # 40
     TNTZombie: 5       #0  # 5  # 10
-    Skeleton: 13        #25 # 13 # 0
-    AngrySkeleton: 12    #0  # 12 # 25
+    MinerSkeleton: 10        #20 # 10 # 0
+    AngryMinerSkeleton: 10    #0  # 10 # 20
     Spider: 50          #35 # 50 # 50
     MotherSpider: 20    #0  # 20 # 25
     Rookie: 1           #0  # 1  # 2
@@ -89,8 +89,8 @@ coalmine_3:
     MinerZombie: 0     #40 # 20 # 0
     AngryMinerZombie: 40 #0  # 20 # 40
     TNTZombie: 10       #0  # 5  # 10
-    Skeleton: 0        #25 # 13 # 0
-    AngrySkeleton: 25    #0  # 12 # 25
+    MinerSkeleton: 0        #20 # 10 # 0
+    AngryMinerSkeleton: 20    #0  # 10 # 20
     Spider: 50          #35 # 50 # 50
     MotherSpider: 25    #0  # 20 # 25
     Rookie: 2           #0  # 1  # 2

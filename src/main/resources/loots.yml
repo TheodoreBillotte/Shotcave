@@ -143,10 +143,10 @@ barrel:
       type: LOOT_TABLE
       loot-id: random-weapon
       probability: 50
-#    3:
-#      type: LOOT_TABLE
-#      loot-id: random-armor
-#      probability: 100
+    3:
+      type: LOOT_TABLE
+      loot-id: random-low-tier-armor
+      probability: 50
 
 
 
@@ -223,8 +223,8 @@ random-low-tier-armor:
       weight: 50
     4:
       type: ARMOR
-        armor-type: HighVisChestplate
-        weight: 12
+      armor-type: HighVisChestplate
+      weight: 12
 
 random-medium-tier-armor:
   random-type: WEIGHTED

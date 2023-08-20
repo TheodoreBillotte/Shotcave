@@ -10,7 +10,7 @@ coalmine_1:
   branch-width: 1
   generator-type: SNAKE
   
-  mob-spawn-chance: 6 # 3
+  mob-spawn-chance: 2 # 3
   boss: CaveWarden
   
   wall-pattern: PERLIN_NOISE
@@ -43,7 +43,7 @@ coalmine_2:
   branch-width: 1
   generator-type: SNAKE
 
-  mob-spawn-chance: 6 # 3
+  mob-spawn-chance: 2 # 3
   boss: CaveWarden
 
   wall-pattern: PERLIN_NOISE
@@ -76,7 +76,7 @@ coalmine_3:
   branch-width: 1
   generator-type: SNAKE
 
-  mob-spawn-chance: 6 # 3
+  mob-spawn-chance: 2 # 3
   boss: CaveWarden
 
   wall-pattern: PERLIN_NOISE

@@ -1,4 +1,4 @@
-dungeon_1:
+coalmine_1:
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -29,9 +29,9 @@ dungeon_1:
     MotherSpider: 0     #0  # 20 # 25
     Rookie: 0           #0  # 1  # 2
   rooms:
-    - test
+    - coalmine
 
-dungeon_2:
+coalmine_2:
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -62,9 +62,9 @@ dungeon_2:
     MotherSpider: 20    #0  # 20 # 25
     Rookie: 1           #0  # 1  # 2
   rooms:
-    - test
+    - coalmine
 
-dungeon_3:
+coalmine_3:
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -95,4 +95,4 @@ dungeon_3:
     MotherSpider: 25    #0  # 20 # 25
     Rookie: 2           #0  # 1  # 2
   rooms:
-    - test
+    - coalmine

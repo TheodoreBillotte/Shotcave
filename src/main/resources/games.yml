@@ -8,18 +8,18 @@ normal:
     z: 9999.5
   dungeon-size: 200
   levels:
-    - dungeon
-    - dungeon
-    - dungeon
+    - dungeon_1
+    - dungeon_2
+    - dungeon_3
   mob-spawn-protection: 2
   max-weapons: 3
   end-kill-percent: 90
   regeneration: false
   friendly-fire: false
   difficulty:
-    health-multiplier: 0.2
-    damage-multiplier: 0.2
-    speed-multiplier: 0.1
+    health-multiplier: 0
+    damage-multiplier: 0
+    speed-multiplier: 0
   equipment:
     helmet:
       type: ARMOR

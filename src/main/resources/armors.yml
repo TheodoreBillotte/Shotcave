@@ -1,10 +1,21 @@
+########################### Heads ################################
+ZombieMinerHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
+
+AngryZombieMinerHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: https://textures.minecraft.net/texture/4896f97c0ed0d4ace72b321136890de3d166520f4824265e497d3eea1261353b
+
 #TNTHead:
 #  item:
 #    material: PLAYER_HEAD
 #    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
 
-
 ########################### TNT Armor ################################
+
 TNTHead:
   item:
     material: PLAYER_HEAD
@@ -39,6 +50,48 @@ TNTBoots:
       r: 128
       g: 0
       b: 0
+########################### High Vis Armor ################################
+
+HighVisChestplate:
+  defense: 5
+  speed: 20
+  item:
+    material: LEATHER_CHESTPLATE
+    name: "§6Miner chestplate"
+    color:
+      r: 185
+      g: 100
+      b: 25
+    trim:
+      pattern: COAST
+      material: IRON
+
+HighVisLeggings:
+  defense: 2
+  item:
+    material: LEATHER_LEGGINGS
+    name: "§6Miner leggings"
+    color:
+      r: 185
+      g: 100
+      b: 25
+    trim:
+      pattern: COAST
+      material: IRON
+
+
+HighVisBoots:
+  defense: 1
+  item:
+    material: LEATHER_BOOTS
+    name: "§6Miner boots"
+    color:
+      r: 185
+      g: 100
+      b: 25
+    trim:
+      pattern: COAST
+      material: IRON
 
 ########################### Miner Armor ################################
 
@@ -61,7 +114,7 @@ MinerHelmet:
       material: GOLD
 
 MinerChestplate:
-  defense: 3
+  defense: 4
   item:
     material: LEATHER_CHESTPLATE
     name: "§6Miner chestplate"
@@ -71,7 +124,7 @@ MinerChestplate:
       b: 46
 
 MinerLeggings:
-  defense: 2
+  defense: 3
   item:
     material: LEATHER_LEGGINGS
     name: "§6Miner leggings"
@@ -81,7 +134,7 @@ MinerLeggings:
       b: 88
 
 MinerBoots:
-  defense: 1
+  defense: 2
   item:
     material: LEATHER_BOOTS
     name: "§6Miner boots"
@@ -96,19 +149,19 @@ AdventurerHelmet:
   item:
     material: CHAINMAIL_HELMET
     name: "§6Adventurer Helmet"
-  defense: 2
+  defense: 1
 
 AdventurerChestplate:
   item:
     material: CHAINMAIL_CHESTPLATE
     name: "§6Adventurer Chestplate"
-  defense: 5
+  defense: 3
 
 AdventurerLeggings:
   item:
     material: CHAINMAIL_LEGGINGS
     name: "§6Adventurer Leggings"
-  defense: 4
+  defense: 2
 
 AdventurerBoots:
   item:
@@ -204,7 +257,7 @@ TacticianChestplate:
     material: IRON_CHESTPLATE
     name: "§6Tactician Chestplate"
   defense: 5
-  attack-speed: 10
+  attack-speed: 15
 
 TacticianLeggings:
   item:
@@ -220,7 +273,7 @@ TacticianBoots:
     name: "§6Tactician Boots"
   defense: 1
   speed: 5
-  attack-speed: 5
+  attack-speed: 10
 
 ########################### Berserker Armor ################################
 
@@ -254,7 +307,7 @@ BerserkerLeggings:
       pattern: DUNE
       material: QUARTZ
   defense: 5
-  melee-damage: 10
+  melee-damage: 20
 
 BerserkerBoots:
   item:
@@ -264,7 +317,7 @@ BerserkerBoots:
       pattern: DUNE
       material: QUARTZ
   defense: 2
-  melee-damage: 5
+  melee-damage: 15
 
 ########################### Wizard Armor ################################
 
@@ -276,7 +329,7 @@ WizardHelmet:
       pattern: VEX
       material: LAPIS
   defense: 1
-  cooldown-reduction: 5
+  cooldown-reduction: 10
 
 WizardChestplate:
   item:
@@ -286,7 +339,7 @@ WizardChestplate:
       pattern: VEX
       material: LAPIS
   defense: 3
-  cooldown-reduction: 10
+  cooldown-reduction: 15
 
 WizardLeggings:
   item:

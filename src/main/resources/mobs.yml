@@ -26,7 +26,36 @@ MinerZombie:
       material: TORCH
     helmet:
       type: ARMOR
-      armor-type: MinerHead
+      armor-type: ZombieMinerHead
+    chestplate:
+      type: ARMOR
+      armor-type: MinerChestplate
+    leggings:
+      type: ARMOR
+      armor-type: MinerLeggings
+    boots:
+      type: ARMOR
+      armor-type: MinerBoots
+
+AngryMinerZombie:
+  hp: 15
+  name: "Angry Miner Zombie"
+  damage: 1.5
+  speed: 1.2
+  xp: 15
+  entity-type: ZOMBIE
+  is-enemy: true
+  loot-id: loot-minerzombie
+  equipment:
+    main:
+      type: ITEM
+      material: IRON_PICKAXE
+    offhand:
+      type: ITEM
+      material: REDSTONE_TORCH
+    helmet:
+      type: ARMOR
+      armor-type: AngryZombieMinerHead
     chestplate:
       type: ARMOR
       armor-type: MinerChestplate
@@ -61,11 +90,10 @@ TNTZombie:
       type: ARMOR
       armor-type: TNTBoots
 
-
-Skeleton:
-  hp: 40
+MinerSkeleton:
+  hp: 35
   name: "Skeleton"
-  damage: 1
+  damage: 5
   speed: 1
   xp: 20
   entity-type: SKELETON
@@ -73,8 +101,47 @@ Skeleton:
   loot-id: loot-skeleton
   equipment:
     main:
-      type: WEAPON
-      weapon-type: Knife
+      type: ITEM
+      material: STONE_SHOVEL
+    offhand:
+      type: ITEM
+      material: BRICK
+    chestplate:
+      type: ARMOR
+      armor-type: HighVisChestplate
+    leggings:
+      type: ARMOR
+      armor-type: HighVisLeggings
+    boots:
+      type: ARMOR
+      armor-type: HighVisBoots
+
+
+AngryMinerSkeleton:
+  hp: 55
+  name: "Skeleton"
+  damage: 7
+  speed: 1
+  xp: 20
+  entity-type: STRAY
+  is-enemy: true
+  loot-id: loot-skeleton
+  equipment:
+    main:
+      type: ITEM
+      material: IRON_SHOVEL
+    offhand:
+      type: ITEM
+      material: NETHER_BRICK
+    chestplate:
+      type: ARMOR
+      armor-type: HighVisChestplate
+    leggings:
+      type: ARMOR
+      armor-type: HighVisLeggings
+    boots:
+      type: ARMOR
+      armor-type: HighVisBoots
 
 Rookie:
   hp: 300

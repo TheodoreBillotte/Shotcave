@@ -12,6 +12,7 @@ import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class NaturalSpawn {
 
@@ -52,7 +53,7 @@ public class NaturalSpawn {
     }
 
     public Entity spawnMob(Game game, Location loc) {
-        if (Math.random() * 100 > mobSpawnChance) return null;
+        if (new Random().nextInt(100) > mobSpawnChance * game.getPlayers().size()) return null;
         World world = loc.getWorld();
         if (world == null) return null;
 

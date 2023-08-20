@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.game;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.death.Corpse;
 import fr.theobosse.roguelike.death.Death;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
@@ -38,6 +39,13 @@ public class GamePlayer {
 
     public OfflinePlayer getPlayer() {
         return player;
+    }
+
+    public static boolean isPlayerGhost(Entity entity) {
+        if (!(entity instanceof Player player))
+            return false;
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        return gamePlayer != null && gamePlayer.isGhost();
     }
 
     public void onFaint() {

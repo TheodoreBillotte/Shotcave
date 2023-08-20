@@ -145,9 +145,9 @@ FlameThrower:
 
 Keytar:
   category: instrument
-  max-ammo: 1000
+  max-ammo: 400
   damage: 5
-  cooldown: 6
+  cooldown: 4
   range: 20.0
   bullet-speed: 8.0
   attack-speed: 0.1

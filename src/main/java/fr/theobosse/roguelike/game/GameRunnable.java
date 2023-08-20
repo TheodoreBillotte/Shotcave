@@ -3,9 +3,11 @@ package fr.theobosse.roguelike.game;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -34,10 +36,13 @@ public class GameRunnable extends BukkitRunnable {
 
         }
         if (state.equals(LevelState.BOSS) && game.getBoss() != null && game.getBoss() instanceof Mob mob) {
-            game.getProgressBossBar().setProgress(mob.getHealth() / EntityUtil.getMaxHeath(mob));
             Enemy enemy = Enemy.getEnemy(mob);
-            if (enemy != null)
-                game.getProgressBossBar().setTitle(enemy.getName() + " - " + (int) mob.getHealth() + " ❤"); // TODO: put in Text
+            DataManager dataManager = Enemy.getData(mob);
+
+            if (enemy != null) {
+                game.getProgressBossBar().setProgress(dataManager.getDouble("life") / dataManager.getDouble("max-life"));
+                game.getProgressBossBar().setTitle(enemy.getName() + " - " + (int) dataManager.getDouble("life") + " ❤"); // TODO: put in Text
+            }
             else
                 DebugUtil.warning("GameRunnable.run: level boss is not a registered enemy");
         }

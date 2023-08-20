@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.ui;
 
+import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Gun;
@@ -18,7 +19,7 @@ import java.util.Collection;
 
 public class UIManager extends BukkitRunnable {
     // TODO: finir PlayerUI pour avoir un système robuste d'UI (hashmap player -> UI ?)
-    private final double ammoNotificationTime = 1500.0;
+    private final long notificationTime = 1500;
 
     public UIManager() {
         super();
@@ -63,38 +64,57 @@ public class UIManager extends BukkitRunnable {
                 continue;
             }
 
+            StringBuilder message = new StringBuilder();
+            boolean separator = false;
+
             // Display weapon info
             ItemStack itemStack = player.getInventory().getItemInMainHand();
+            Weapon weapon          = Weapon.getWeapon(itemStack);
             DataManager weaponData = Weapon.getWeaponData(itemStack);
-            Weapon weapon = Weapon.getWeapon(itemStack);
-
-            // Remove all hotbar text if non-applicable item held in hand
-            if (weaponData == null || !(weapon instanceof Gun gun)) {
-                //player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(""));
-                continue;
+            if (weaponData != null && weapon instanceof Gun gun) {
+                appendGunAmmoBar(message, weaponData, gun);
+                separator = true;
             }
 
-            StringBuilder message = new StringBuilder();
-
-            int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
-            int maxAmmo = gun.getMaxAmmo();
-            double ratio = ((double) ammo) / ((double) maxAmmo);
-            String color = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
-            message.append("§6§l⛄ §r" + color + ammo + " ");
-
-            // Little "(+42)" text when ammo collected
-            if (weaponData.containsDouble("last-collected-ammo-time") && weaponData.containsInt("last-collected-ammo-amount")) {
-                if (((double) System.currentTimeMillis()) - weaponData.getDouble("last-collected-ammo-time") <= this.ammoNotificationTime) {
-                    message.append("§6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
-                }
+            Game game = GameManager.getGame(player);
+            if (game != null) {
+                appendMoneyInfo(message, game, separator);
+                separator = true;
             }
-            message.append(getBar(ammo, maxAmmo, Math.min(maxAmmo / 5, 30), color));
 
             // Print hotbar text
             player.spigot().sendMessage(
                     ChatMessageType.ACTION_BAR,
                     TextComponent.fromLegacyText(message.toString())
             );
+        }
+    }
+
+    private void appendGunAmmoBar(StringBuilder message, DataManager weaponData, Gun gun) {
+        int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
+        int maxAmmo = gun.getMaxAmmo();
+        double ratio = ((double) ammo) / ((double) maxAmmo);
+        String color = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
+        message.append("§6§l⛄ §r§6");
+        message.append(Text.get("ammo.name"));
+        message.append(" " + color + ammo + " ");
+
+        // Little "(+42)" text when ammo collected
+        if (weaponData.containsDouble("last-collected-ammo-time") && weaponData.containsInt("last-collected-ammo-amount")) {
+            if (((double) System.currentTimeMillis()) - weaponData.getDouble("last-collected-ammo-time") <= this.notificationTime) {
+                message.append("§6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
+            }
+        }
+        message.append(getBar(ammo, maxAmmo, Math.min(maxAmmo / 5, 30), color));
+    }
+
+    private void appendMoneyInfo(StringBuilder message, Game game, boolean separator) {
+        if (separator)
+            message.append(" §r· ");
+        message.append("§a" + game.getMoney() + " $");
+
+        if (System.currentTimeMillis() - game.getLastCollectedMoneyTimeMillis() <= this.notificationTime) {
+            message.append(" §2(+" + game.getLastCollectedMoneyAmount() + ")");
         }
     }
 }

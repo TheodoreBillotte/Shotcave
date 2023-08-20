@@ -1,7 +1,6 @@
-package fr.theobosse.roguelike.objects.weapons.summoner_guns;
+package fr.theobosse.roguelike.objects.weapons.summoner_gun;
 
 import fr.theobosse.roguelike.objects.enemies.DynamiteEntity;
-import fr.theobosse.roguelike.objects.weapons.SummonerGun;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;

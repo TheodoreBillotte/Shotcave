@@ -1,0 +1,56 @@
+package fr.theobosse.roguelike.objects.weapons.raycast_gun;
+
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.Vector;
+
+public class RaycastTravellingBullet extends BukkitRunnable {
+    double distanceTravelled = 0.0;
+    double particleProgress = 0.0;
+
+    World world;
+    Location bulletLoc;
+    Vector bulletDir;
+    double range;
+    RaycastGun weapon;
+    Player player;
+
+    public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, Player player) {
+        this.weapon = weapon;
+        this.world = bulletLoc.getWorld();
+        this.player = player;
+
+        this.bulletLoc = bulletLoc.clone();
+        this.bulletDir = bulletDir.clone();
+        this.range = range;
+    }
+    
+    @Override
+    public void run() {
+        double tickVelAmount = weapon.getBulletSpeed() / 20; // Amount to travel during this iteration
+        Vector tickVelocity = bulletDir.clone().multiply(tickVelAmount); // Amount to travel during this iteration
+    
+        RayTraceResult rayTraceResult = this.world.rayTrace(bulletLoc, bulletDir, tickVelAmount,
+            FluidCollisionMode.NEVER, true, 0.2, weapon.getHitCondition()
+        );
+    
+        if (rayTraceResult != null) {
+            weapon.onRaytraceHit(rayTraceResult, bulletLoc, player);
+            this.cancel();
+        }
+        // Disable particles if they're too close to the eyes
+        if (bulletLoc.distanceSquared(player.getEyeLocation()) >= 0.25 * 0.25)
+            weapon.spawnParticlesLine(bulletLoc, bulletDir, tickVelAmount, particleProgress);
+    
+        bulletLoc.add(tickVelocity);
+        particleProgress = (particleProgress + tickVelAmount) % weapon.getParticleSpacing();
+        distanceTravelled += tickVelAmount;
+        if (distanceTravelled > range) {
+            this.cancel();
+        }
+    }
+}

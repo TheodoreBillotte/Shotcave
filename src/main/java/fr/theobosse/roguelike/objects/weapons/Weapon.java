@@ -2,8 +2,10 @@ package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
-import fr.theobosse.roguelike.objects.weapons.raycast_guns.InstrumentWeapon;
-import fr.theobosse.roguelike.objects.weapons.summoner_guns.DynamiteWeapon;
+import fr.theobosse.roguelike.objects.weapons.raycast_gun.InstrumentWeapon;
+import fr.theobosse.roguelike.objects.weapons.raycast_gun.RaycastGun;
+import fr.theobosse.roguelike.objects.weapons.summoner_gun.DynamiteWeapon;
+import fr.theobosse.roguelike.objects.weapons.summoner_gun.SummonerGun;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;

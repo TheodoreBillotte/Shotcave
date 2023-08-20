@@ -1,10 +1,12 @@
-package fr.theobosse.roguelike.objects.weapons.raycast_guns;
+package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 
-import fr.theobosse.roguelike.objects.weapons.RaycastGun;
 import fr.theobosse.roguelike.sound.MusicPlayer;
+import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 public class InstrumentWeapon extends RaycastGun {
@@ -16,7 +18,6 @@ public class InstrumentWeapon extends RaycastGun {
     private final MusicPlayer musicPlayer;
 
 
-    private int note = 0;
     private double particleAngle = 0.0;
 
     public InstrumentWeapon(ConfigurationSection section) {
@@ -31,6 +32,16 @@ public class InstrumentWeapon extends RaycastGun {
     }
 
     @Override
+    public ItemStack build() {
+        ItemStack itemStack = super.build();
+
+        DataManager dataManager = new DataManager(itemStack);
+        dataManager.setInt("note", 0);
+
+        return itemStack;
+    }
+
+    @Override
     public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist, double startDist) {
         Location loc = startLoc.clone();
         Vector directionToAdd = direction.clone().multiply(getParticleSpacing());
@@ -40,7 +51,7 @@ public class InstrumentWeapon extends RaycastGun {
             Vector originParticlePos = perpendicularVector.clone().rotateAroundAxis(direction, particleAngle);
 
             spawnRayParticle(loc);
-            spawnSpinParticle(loc.clone().add(originParticlePos));
+            spawnSpinParticle(loc.clone().add(originParticlePos), 0.5);
             particleAngle += getParticleSpacing() * particleRotationSpeed;
         }
     }
@@ -50,9 +61,9 @@ public class InstrumentWeapon extends RaycastGun {
         loc.getWorld().spawnParticle(rayParticle, loc, 1, 0, 0, 0, .1);
     }
 
-    public void spawnSpinParticle(Location loc) {
+    public void spawnSpinParticle(Location loc, double color) {
         assert loc.getWorld() != null;
-        loc.getWorld().spawnParticle(spinParticle, loc, 1, 0, 0, 0, .01);
+        loc.getWorld().spawnParticle(spinParticle, loc, 1, 0, 0, 0, color);
     }
 
     private Vector getPerpendicularVector(Vector v) {
@@ -67,11 +78,15 @@ public class InstrumentWeapon extends RaycastGun {
     }
 
     @Override
-    public void playShootSound(Location location) {
+    public void playShootSound(Location location, ItemStack itemStack) {
         assert location.getWorld() != null;
-        this.musicPlayer.playNote(note, location);
-        note = (note + 1) % musicPlayer.musicLength;
-        //location.getWorld().playSound(location, this.getShootSound().getSound(), 1, 1);
-        //soundShoot.play(location);
+
+        DataManager data = new DataManager(itemStack);
+        if (data.containsInt("note")) {
+            this.musicPlayer.playNote(data.getInt("note"), location);
+            data.setInt("note", (data.getInt("note") + 1) % musicPlayer.musicLength);
+        } else {
+            DebugUtil.warning("InstrumentWeapon.playShootSound: attempt to play sound while no 'note' attribute is defined ");
+        }
     }
 }

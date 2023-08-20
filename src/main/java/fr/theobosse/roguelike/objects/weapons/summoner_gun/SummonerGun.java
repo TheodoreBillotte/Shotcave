@@ -1,6 +1,7 @@
-package fr.theobosse.roguelike.objects.weapons;
+package fr.theobosse.roguelike.objects.weapons.summoner_gun;
 
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;

@@ -7,14 +7,24 @@ import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.Region;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.Room;
+import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-public class RoomCommand implements CommandExecutor {
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class RoomCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
@@ -149,4 +159,19 @@ public class RoomCommand implements CommandExecutor {
         player.sendMessage("§aThe rooms have been created!");
     }
 
+    @Nullable
+    @Override
+    public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        if (args.length == 1) {
+            YamlConfiguration config = Configs.getConfig("levels");
+            assert config != null;
+            ArrayList<String> possibilities = new ArrayList<>(config.getKeys(false));
+            ArrayList<String> completions = new ArrayList<>();
+
+            StringUtil.copyPartialMatches(args[0], possibilities, completions);
+            Collections.sort(completions);
+            return completions;
+        }
+        return null;
+    }
 }

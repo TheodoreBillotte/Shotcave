@@ -14,19 +14,11 @@ dungeon:
   boss: CaveWarden
   
   wall-pattern: PERLIN_NOISE
-  #  wall-blocks:
-  #    - AMETHYST_BLOCK
-  #    - CALCITE
-  #    - SMOOTH_BASALT
-  #    - DEEPSLATE
   wall-blocks:
   - PACKED_MUD
   - COARSE_DIRT
   - BROWN_TERRACOTTA
-  #  wall-blocks:
-  #    - COBBLESTONE
-  #    - MOSSY_COBBLESTONE
-  #    - MOSS_BLOCK
+
   mobs:
     MinerZombie: 40
     TNTZombie: 10

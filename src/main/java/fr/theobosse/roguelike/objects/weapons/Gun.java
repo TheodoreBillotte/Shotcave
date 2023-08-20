@@ -105,7 +105,7 @@ public abstract class Gun extends Weapon {
                     if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
                         weapon.noAmmoSound.play(location);
                     }
-                    weapon.playShootSound(location);
+                    weapon.playShootSound(location, itemStack);
                 }
 
             }, (long) j * weapon.getBurstDelay());
@@ -116,7 +116,7 @@ public abstract class Gun extends Weapon {
         return true;
     }
 
-    public void playShootSound(Location location) {
+    public void playShootSound(Location location, ItemStack itemStack) {
         shootSound.play(location);
     }
 

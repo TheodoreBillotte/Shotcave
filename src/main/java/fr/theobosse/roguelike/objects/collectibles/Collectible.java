@@ -2,10 +2,12 @@ package fr.theobosse.roguelike.objects.collectibles;
 
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -29,6 +31,7 @@ public abstract class Collectible {
         collectibles.clear();
         collectibles.put("ammo", new Ammo());
         collectibles.put("health", new Health());
+        collectibles.put("money", new Money());
     }
 
     public static boolean collectibleExists(String collectibleId) {
@@ -105,6 +108,21 @@ public abstract class Collectible {
         collectibles.get("health").dropItem(location, amount);
     }
 
+    public static ItemStack getMoneyItem(int amount) {
+        assert collectibles.containsKey("money");
+        return collectibles.get("money").getItem(amount);
+    }
+
+    public static void spawnMoneyItem(Location location, int amount) {
+        assert collectibles.containsKey("money");
+        collectibles.get("money").spawnItem(location, amount);
+    }
+
+    public static void dropMoneyItem(Location location, int amount) {
+        assert collectibles.containsKey("money");
+        collectibles.get("money").dropItem(location, amount);
+    }
+
     public ItemStack getItem(int amount) {
         ItemStack itemStack = getItemStack();
         ItemMeta itemMeta = itemStack.getItemMeta();
@@ -114,7 +132,7 @@ public abstract class Collectible {
         // FIXME: this doesn't work
         assert itemMeta != null;
         itemMeta.setDisplayName("§5Ammo §e(§a§l" + amount + "§e)");
-        itemMeta.setLore(List.of("Charches weapons."));
+        itemMeta.setLore(List.of("Charges weapons."));
         itemStack.setItemMeta(itemMeta);
 
         dataManager.setString("type", "collectible");
@@ -197,6 +215,13 @@ public abstract class Collectible {
             return collectorMissingAmount;
         }
     }
+
+    public static void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
+        Vector playerDirection = player.getLocation().getDirection();
+        Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
+        forward.normalize().multiply(1.5);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format(textId, collectedAmount), 0.0, 30);
+    } //
 
     public abstract void onPickup(EntityPickupItemEvent event);
 

@@ -92,7 +92,7 @@ TNTZombie:
 
 MinerSkeleton:
   hp: 35
-  name: "Skeleton"
+  name: "Miner Skeleton"
   damage: 5
   speed: 1
   xp: 20
@@ -119,7 +119,7 @@ MinerSkeleton:
 
 AngryMinerSkeleton:
   hp: 55
-  name: "Skeleton"
+  name: "Angry Miner Skeleton"
   damage: 7
   speed: 1
   xp: 20

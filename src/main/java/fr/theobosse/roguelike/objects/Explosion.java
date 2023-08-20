@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.objects;
 
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
@@ -52,7 +53,7 @@ public class Explosion {
         world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
-            if (filter.test(ent)) {
+            if (filter.test(ent) && !GamePlayer.isPlayerGhost(ent)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
                 Enemy enemy = Enemy.getEnemy(ent);
                 if (enemy != null) {

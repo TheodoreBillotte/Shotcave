@@ -4,7 +4,7 @@ main: fr.theobosse.roguelike.RogueLike
 api-version: 1.20
 prefix: RogueLike
 authors: [ Theobosse, Yolwoocle, Gouspourd ]
-description: Plugin de RogueLike sur Minecraft par des gens cons :))))
+description: Roguelike Minecraft plugin by a bunch of dumb people :))))
 website: yolwoocle.github.io
 commands:
   weapon:
@@ -25,6 +25,9 @@ commands:
     aliases: [ hp ]
     description: Give health collectibles to a player
     usage: /health <quantity> [player|@drop]
+  money:
+    description: Give money collectibles to a player
+    usage: /money <quantity> [player|@drop]
   feed:
     description: Give full hunger to a player
     usage: /feed [player]

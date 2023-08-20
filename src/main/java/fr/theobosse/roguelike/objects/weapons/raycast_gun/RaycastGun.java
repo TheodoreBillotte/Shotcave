@@ -1,7 +1,8 @@
-package fr.theobosse.roguelike.objects.weapons;
+package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
@@ -75,46 +76,10 @@ public class RaycastGun extends Gun {
      * @param player         The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
-    private void shootTravellingBullet(Player player, Vector shootDirection) {
-        RaycastGun weapon = this;
-        World world = player.getWorld();
-
+    public void shootTravellingBullet(Player player, Vector shootDirection) {
         Location eyeLocation = player.getEyeLocation();
 
-        Location bulletLoc = eyeLocation.clone();
-        Vector bulletDir = shootDirection.clone();
-        double localRange = getRandomRange();
-
-        BukkitRunnable runnable = new BukkitRunnable() {
-            double distanceTravelled = 0.0;
-            double particleProgress = 0.0;
-
-            @Override
-            public void run() {
-                double tickVelAmount = weapon.getBulletSpeed() / 20; // Amount to travel during this iteration
-                Vector tickVelocity = bulletDir.clone().multiply(tickVelAmount); // Amount to travel during this iteration
-
-                RayTraceResult rayTraceResult = world.rayTrace(bulletLoc, bulletDir, tickVelAmount,
-                        FluidCollisionMode.NEVER, true, 0.2, weapon.hitCondition
-                );
-
-                if (rayTraceResult != null) {
-                    onRaytraceHit(rayTraceResult, bulletLoc, player);
-                    this.cancel();
-                }
-                // Disable particles if they're too close to the eyes
-                if (bulletLoc.distanceSquared(eyeLocation) >= 0.25 * 0.25)
-                    spawnParticlesLine(bulletLoc, bulletDir, tickVelAmount, particleProgress);
-
-                bulletLoc.add(tickVelocity);
-                particleProgress = (particleProgress + tickVelAmount) % particleSpacing;
-                distanceTravelled += tickVelAmount;
-                if (distanceTravelled > localRange) {
-                    this.cancel();
-                }
-            }
-        };
-
+        BukkitRunnable runnable = new RaycastTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, player);
         runnable.runTaskTimer(RogueLike.instance, 0, 1);
     }
 
@@ -193,7 +158,7 @@ public class RaycastGun extends Gun {
         }
     }
 
-    private void onRaytraceHit(RayTraceResult rayTraceResult, Location startLoc, Player player) {
+    public void onRaytraceHit(RayTraceResult rayTraceResult, Location startLoc, Player player) {
         World world = startLoc.getWorld();
         assert world != null;
         Block hitBlock = rayTraceResult.getHitBlock();
@@ -255,6 +220,10 @@ public class RaycastGun extends Gun {
 
     public double getParticleSpacing() {
         return particleSpacing;
+    }
+
+    public Predicate<Entity> getHitCondition() {
+        return hitCondition;
     }
 }
 

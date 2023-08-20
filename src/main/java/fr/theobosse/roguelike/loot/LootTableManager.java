@@ -108,6 +108,9 @@ public class LootTableManager {
             case HEALTH -> {
                 return new LootEntryHealth(lootConfig);
             }
+            case MONEY -> {
+                return new LootEntryMoney(lootConfig);
+            }
             case LOOT_TABLE -> {
                 return new LootEntryLootTable(lootConfig);
             }

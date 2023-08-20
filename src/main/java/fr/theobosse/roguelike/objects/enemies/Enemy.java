@@ -168,6 +168,10 @@ public class Enemy {
                 dataManager.getBoolean("is-enemy");
     }
 
+    public static DataManager getData(Entity entity) {
+        return new DataManager(entity);
+    }
+
     public Entity spawn(Location loc) {
         return spawn(loc, null, false, null);
     }
@@ -198,6 +202,7 @@ public class Enemy {
         dataManager.setString("type", "enemy");
         dataManager.setString("id", id);
         dataManager.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
+        dataManager.setDouble("max-life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
         dataManager.setBoolean("is-enemy", isEnemy);
         dataManager.setBoolean("is-boss", isBoss);
         dataManager.setBoolean("is-frozen", false);

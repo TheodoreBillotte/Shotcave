@@ -36,6 +36,9 @@ public class Game {
     private GameState state;
     private Entity boss = null;
     private int levelSpawnedMobs = 0;
+    private int money;
+    private long lastCollectedMoneyTimeMillis;
+    private int lastCollectedMoneyAmount;
 
     public Game(GameStructure structure, Player host) {
         this.structure = structure;
@@ -45,6 +48,7 @@ public class Game {
         this.currentLevel = 0;
         this.runnable = new GameRunnable(this);
         this.progressBossBar = Bukkit.createBossBar("Remaining enemies", BarColor.RED, BarStyle.SEGMENTED_20);
+        this.money = 0;
         GameManager.addGame(this);
 
         Level startLevel = structure.getLevels().get(0);
@@ -254,6 +258,7 @@ public class Game {
 
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
+            gamePlayer.enableGhostMode();
             if (gamePlayer.corpse != null)
                 gamePlayer.corpse.cancel();
         });
@@ -331,12 +336,6 @@ public class Game {
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
         });
         boss = level.getBoss().spawn(endPos, this, true, null);
-
-        this.updateBossLifebar();
-    }
-
-    public void updateBossLifebar() {
-        Level level = structure.getLevels().get(currentLevel);
     }
 
     public void nextLevel() {
@@ -408,6 +407,29 @@ public class Game {
             }
         }
         return list;
+    }
+
+    public void addMoney(int amount) {
+        this.money += amount;
+        this.lastCollectedMoneyAmount = amount;
+        this.lastCollectedMoneyTimeMillis = System.currentTimeMillis();
+    }
+    public void subMoney(int amount) {
+        this.money -= amount;
+    }
+    public void setMoney(int amount) {
+        this.money = amount;
+    }
+    public int getMoney() {
+        return this.money;
+    }
+
+    public int getLastCollectedMoneyAmount() {
+        return lastCollectedMoneyAmount;
+    }
+
+    public long getLastCollectedMoneyTimeMillis() {
+        return lastCollectedMoneyTimeMillis;
     }
 
     public enum GameState {

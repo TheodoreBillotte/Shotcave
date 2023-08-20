@@ -176,6 +176,28 @@ class LootEntryHealth extends LootEntry {
     }
 }
 
+class LootEntryMoney extends LootEntry {
+    private final int valuePerItem;
+
+    public LootEntryMoney(ConfigurationSection config) {
+        super(config);
+        this.valuePerItem = config.getInt("value-per-item", 1);
+    }
+
+    public ItemStack getItemStack() {
+        int amount = this.getRandomAmount();
+        return Collectible.getMoneyItem(amount);
+    }
+
+    public void dropItem(Location location) {
+        Collectible.dropMoneyItem(location, this.getRandomAmount());
+    }
+
+    public int getValuePerItem() {
+        return valuePerItem;
+    }
+}
+
 class LootEntryLootTable extends LootEntry {
     private final int minAmount;
     private final int maxAmount;

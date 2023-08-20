@@ -28,8 +28,6 @@ public class Ammo extends Collectible {
     @Override
     public String getDroppedName(int amount) {
         return Text.get("ammo.collectible-label");
-//        return "§6§l⛄ §r§6Ammo";
-//        return "§6" + amount + "% §l⛄";
     }
 
     @Override
@@ -47,16 +45,15 @@ public class Ammo extends Collectible {
             return;
 
         // Add ammo
+        Item item = event.getItem();
         ItemStack itemStack = event.getItem().getItemStack();
         DataManager itemDataManager = new DataManager(itemStack);
-        if (!Collectible.isValidCollectible(itemStack, "ammo"))
-            return;
 
-        Item item = event.getItem();
+        if (!Collectible.isValidCollectible(itemStack, "ammo")) return;
+        if (!weaponDataManager.containsInt("ammo")) return;
+
         int weaponAmmo = weaponDataManager.getInt("ammo");
-        if (weaponAmmo == gun.getMaxAmmo()) {
-            return;
-        }
+        if (weaponAmmo == gun.getMaxAmmo()) return;
 
         // Collect item
         item.remove();
@@ -78,10 +75,7 @@ public class Ammo extends Collectible {
         player.getWorld().playSound(itemLocation, Sound.ITEM_ARMOR_EQUIP_IRON, 1.0f, 1.0f);
 
         // Spawn floating text
-        Vector playerDirection = player.getLocation().getDirection();
-        Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
-        forward.normalize().multiply(1.5);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format("ammo.collected-popup", collectedAmount), 0.0, 30);
+        spawnFloatingText(player, "ammo.collected-popup", collectedAmount, itemLocation);
     }
 
     @Override

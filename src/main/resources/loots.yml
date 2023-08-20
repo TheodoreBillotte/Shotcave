@@ -6,6 +6,10 @@ empty:
 random-collectible:
   random-type: WEIGHTED
   entries:
+    3:
+      type: MONEY
+      weight: 40
+      amount: 1~3
     1:
       type: AMMO
       weight: 30
@@ -14,11 +18,7 @@ random-collectible:
       type: HEALTH
       weight: 15
       amount: 4
-    3:
-      type: ITEM
-      material: EMERALD
-      weight: 30
-      amount: 1~3
+
 #    4:
 #      type: LOOT_TABLE
 #      loot-id: random-weapon
@@ -76,6 +76,21 @@ random-weapon:
       weapon-type: IceSaber
       weight: 50
       amount: 1~1
+    5_11:
+      type: WEAPON
+      weapon-type: PotatoCannon
+      weight: 50
+      amount: 1~1
+    5_12:
+      type: WEAPON
+      weapon-type: Keytar
+      weight: 50
+      amount: 1~1
+    5_13:
+      type: WEAPON
+      weapon-type: FlameThrower
+      weight: 50
+      amount: 1~1
     5_2:
       type: WEAPON
       weapon-type: MinerPickaxe
@@ -107,15 +122,10 @@ random-weapon:
 pot:
   random-type: DROP
   entries:
-    1:
-      type: ITEM
-      material: EMERALD
-      probability: 20
-      amount: 1~3
     2:
       type: LOOT_TABLE
       loot-id: random-collectible
-      probability: 15
+      probability: 20
     3:
       type: LOOT_TABLE
       loot-id: random-weapon
@@ -132,7 +142,7 @@ barrel:
     2:
       type: LOOT_TABLE
       loot-id: random-weapon
-      probability: 100
+      probability: 50
 #    3:
 #      type: LOOT_TABLE
 #      loot-id: random-armor
@@ -186,8 +196,7 @@ loot-cavewarden:
       loot-id: random-medium-tier-armor
       probability: 100
     3:
-      type: ITEM
-      material: EMERALD
+      type: MONEY
       amount: 15~20
       probability: 100
     4:

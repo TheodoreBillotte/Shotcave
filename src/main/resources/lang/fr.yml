@@ -231,8 +231,8 @@ game:
     spawn: "§c⚔ §l{0} est apparu !"
 
 ammo:
-  collectible-label: "§6§l⛄ §r§6Munitions" # Étiquette au-dessus de l'objet de munition collectible
-  collected-popup: "§6+{0} §l⛄" # Texte flottant apparaissant devant le joueur après avoir ramassé une munition collectible (par exemple, "+30 munitions")
+  collectible-label: "§6⛄ §r§6Munitions" # Étiquette au-dessus de l'objet de munition collectible
+  collected-popup: "§6+{0} ⛄" # Texte flottant apparaissant devant le joueur après avoir ramassé une munition collectible (par exemple, "+30 munitions")
 
 health:
   collectible-label: "§c{0} ❤"

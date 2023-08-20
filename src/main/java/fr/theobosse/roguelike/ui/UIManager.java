@@ -95,7 +95,7 @@ public class UIManager extends BukkitRunnable {
         int maxAmmo = gun.getMaxAmmo();
         double ratio = ((double) ammo) / ((double) maxAmmo);
         String color = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
-        message.append("§6§l⛄ §r§6");
+        message.append("§6⛄ §r§6");
         message.append(Text.get("ammo.name"));
         message.append(" " + color + ammo + " ");
 
@@ -111,7 +111,7 @@ public class UIManager extends BukkitRunnable {
     private void appendMoneyInfo(StringBuilder message, Game game, boolean separator) {
         if (separator)
             message.append(" §r· ");
-        message.append("§a" + game.getMoney() + " $");
+        message.append("§a" + game.getMoney() + " ♦");
 
         if (System.currentTimeMillis() - game.getLastCollectedMoneyTimeMillis() <= this.notificationTime) {
             message.append(" §2(+" + game.getLastCollectedMoneyAmount() + ")");

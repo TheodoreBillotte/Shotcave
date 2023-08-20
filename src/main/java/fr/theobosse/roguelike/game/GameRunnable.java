@@ -40,7 +40,7 @@ public class GameRunnable extends BukkitRunnable {
 
             if (enemy != null) {
                 game.getProgressBossBar().setProgress(dataManager.getDouble("life") / dataManager.getDouble("max-life"));
-                game.getProgressBossBar().setTitle(enemy.getName() + " - " + (int) dataManager.getDouble("life") + " ❤"); // TODO: put in Text
+                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤"); // TODO: put in Text
             }
             else
                 DebugUtil.warning("GameRunnable.run: level boss is not a registered enemy");

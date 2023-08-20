@@ -32,7 +32,6 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -50,7 +49,7 @@ public class Enemy {
     private final String id;
     private final EntityType entityType;
     private final ConfigurationSection section;
-    private final Boolean isEnemy;
+    private final Boolean isMean;
     private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
@@ -72,7 +71,7 @@ public class Enemy {
         this.name = config.getString("name", "Enemy");
         this.xp = config.getInt("xp", 0);
         this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
-        this.isEnemy = config.getBoolean("is-enemy", true);
+        this.isMean = config.getBoolean("is-mean", true);
         this.lifespan = config.getInt("mob-life-duration", -1);
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
@@ -164,8 +163,8 @@ public class Enemy {
         if (entity == null)
             return false;
         DataManager dataManager = new DataManager(entity);
-        return dataManager.containsBoolean("is-enemy") &&
-                dataManager.getBoolean("is-enemy");
+        return dataManager.containsString("type") &&
+                dataManager.getString("type").equals("enemy");
     }
 
     public static DataManager getData(Entity entity) {
@@ -203,7 +202,7 @@ public class Enemy {
         dataManager.setString("id", id);
         dataManager.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
         dataManager.setDouble("max-life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
-        dataManager.setBoolean("is-enemy", isEnemy);
+        dataManager.setBoolean("is-mean", isMean);
         dataManager.setBoolean("is-boss", isBoss);
         dataManager.setBoolean("is-frozen", false);
         dataManager.setBoolean("is-petrolled", false);
@@ -241,10 +240,10 @@ public class Enemy {
         if (summoner != null)
             lifeDuration = (int) (lifespan * (1 + Armor.getPlayerSummonLifeDuration(summoner) / 100));
 
-        if (!isEnemy && lifespan != -1) {
+        if (!isMean && lifespan != -1) {
             final int[] mobLifeDurationLeft = {lifeDuration};
             DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), "§cREMAINING TIME", (as) -> {
-                as.setCustomName(String.format("%.2f", (float) mobLifeDurationLeft[0] / 20));
+                as.setCustomName(String.format("⌚ %.2f", (float) mobLifeDurationLeft[0] / 20));
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
                     as.remove();
@@ -257,16 +256,16 @@ public class Enemy {
 
                 if (mob.getTarget() == null || mob.getTarget().isDead()) {
 
-                    Entity clossestEnemy = null;
+                    Entity closestEnemy = null;
                     double distMin = 100;
 
                     for (Entity nearbyEntity : mob.getNearbyEntities(10, 2, 10)) {
                         double newdist = nearbyEntity.getLocation().distance(mob.getLocation());
                         if (newdist <= distMin && nearbyEntity instanceof LivingEntity && nearbyEntity != mob && isEnemy(nearbyEntity) && !(nearbyEntity instanceof Player)) {
                             distMin = newdist;
-                            clossestEnemy = nearbyEntity;
+                            closestEnemy = nearbyEntity;
                         }
-                        mob.setTarget((LivingEntity) clossestEnemy);
+                        mob.setTarget((LivingEntity) closestEnemy);
                     }
                 }
             });
@@ -382,6 +381,8 @@ public class Enemy {
     }
 
     public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
+        DataManager dataManager = new DataManager(hitEntity);
+
         Location loc = hitEntity.getLocation();
 
         DataManager entDataManager = new DataManager(hitEntity);
@@ -420,11 +421,11 @@ public class Enemy {
         double life = dataManager.getDouble("life");
         int lifeInt = (int) Math.ceil(life);
         entity.setCustomName(Text.format("ui.health-bar",
-                (isEnemy ? "§r" : "§a") + lifeInt,
+                (isMean ? "§r" : "§a") + lifeInt,
                 UIManager.getBar(
                         (int) Math.round(life), (int) this.life,
                         GameMath.clamp((int) (this.life / 4), 5, 50),
-                        (life <= this.life * 0.2) ? "§c" : (isEnemy ? "§r" : "§a")
+                        (life <= this.life * 0.2) ? "§c" : (isMean ? "§r" : "§a")
                 )
         ));
     }

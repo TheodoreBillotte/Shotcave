@@ -25,7 +25,7 @@ public class AmmoStack extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return "§6" + amount + " §l⛄";
+        return "§6" + amount + " ⛄";
     }
 
     @Override
@@ -70,6 +70,6 @@ public class AmmoStack extends Collectible {
         Vector playerDirection = player.getLocation().getDirection();
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§6+" + collectedAmount + "§l ⛄", 0.0, 30);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), "§6+" + collectedAmount + " ⛄", 0.0, 30);
     }
 }

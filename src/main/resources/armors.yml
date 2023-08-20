@@ -57,7 +57,7 @@ HighVisChestplate:
   speed: 20
   item:
     material: LEATHER_CHESTPLATE
-    name: "§6Miner chestplate"
+    name: "§6High Visibility chestplate"
     color:
       r: 185
       g: 100
@@ -70,7 +70,7 @@ HighVisLeggings:
   defense: 2
   item:
     material: LEATHER_LEGGINGS
-    name: "§6Miner leggings"
+    name: "§6High Visibility leggings"
     color:
       r: 185
       g: 100
@@ -84,7 +84,7 @@ HighVisBoots:
   defense: 1
   item:
     material: LEATHER_BOOTS
-    name: "§6Miner boots"
+    name: "§6High Visibility boots"
     color:
       r: 185
       g: 100

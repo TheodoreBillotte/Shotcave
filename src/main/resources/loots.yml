@@ -221,6 +221,10 @@ random-low-tier-armor:
       type: LOOT_TABLE
       loot-id: random-rookie-armor
       weight: 50
+    4:
+      type: ARMOR
+        armor-type: HighVisChestplate
+        weight: 12
 
 random-medium-tier-armor:
   random-type: WEIGHTED

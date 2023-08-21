@@ -15,6 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import javax.xml.crypto.Data;
 import java.util.Collection;
 
 public class UIManager extends BukkitRunnable {
@@ -72,6 +73,8 @@ public class UIManager extends BukkitRunnable {
             Weapon weapon          = Weapon.getWeapon(itemStack);
             DataManager weaponData = Weapon.getWeaponData(itemStack);
             if (weaponData != null && weapon instanceof Gun gun) {
+                showAmmoInXpBar(player, gun, weaponData);
+
                 appendGunAmmoBar(message, weaponData, gun);
                 separator = true;
             }
@@ -88,6 +91,15 @@ public class UIManager extends BukkitRunnable {
                     TextComponent.fromLegacyText(message.toString())
             );
         }
+    }
+
+    private void showAmmoInXpBar(Player player, Gun weapon, DataManager weaponData) {
+        int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
+        int maxAmmo = weapon.getMaxAmmo();
+        double ratio = ((double) ammo) / ((double) maxAmmo);
+
+        player.setExp((float) ratio);
+        player.setLevel(ammo);
     }
 
     private void appendGunAmmoBar(StringBuilder message, DataManager weaponData, Gun gun) {

@@ -57,6 +57,17 @@ public class Game {
         Location dungeonSpawn = this.dungeonSpawn.clone();
         this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
 
+        // Game rules & options
+        World world = dungeonLoc.getWorld();
+        assert world != null;
+        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+        world.setGameRule(GameRule.DO_MOB_LOOT, false);
+        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+
         int i = 0;
         int startPos = 0;
         Vector3i previous = null;
@@ -218,18 +229,6 @@ public class Game {
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.startPos().x, info.startPos().z, Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
-
-        // Game rules & options
-        World world = dungeonLoc.getWorld();
-        assert world != null;
-        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
-        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
-        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
-        world.setGameRule(GameRule.DO_MOB_LOOT, false);
-        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
-        world.setTime(level.getWorldTime());
 
         ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
         assert scoreboardManager != null;

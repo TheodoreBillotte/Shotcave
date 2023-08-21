@@ -329,7 +329,7 @@ WizardHelmet:
       pattern: VEX
       material: LAPIS
   defense: 1
-  cooldown-reduction: 10
+  cooldown-reduction: 5
 
 WizardChestplate:
   item:
@@ -339,7 +339,7 @@ WizardChestplate:
       pattern: VEX
       material: LAPIS
   defense: 3
-  cooldown-reduction: 15
+  cooldown-reduction: 10
 
 WizardLeggings:
   item:

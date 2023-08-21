@@ -25,7 +25,7 @@ public class Room {
     public Room(ConfigurationSection section) {
         this.blocks = new HashMap<>();
         this.name = section.getName();
-        this.weight = section.getInt("weight", 1);
+        this.weight = section.getInt("weight", 100);
 
         ConfigurationSection parent = section.getParent();
         if (parent == null) return;

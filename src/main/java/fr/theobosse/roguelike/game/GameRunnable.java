@@ -34,16 +34,18 @@ public class GameRunnable extends BukkitRunnable {
             game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
 
         }
-        if (state.equals(LevelState.BOSS) && game.getBoss() != null && game.getBoss() instanceof Mob mob) {
-            Enemy enemy = Enemy.getEnemy(mob);
-            DataManager dataManager = Enemy.getData(mob);
+        if (state.equals(LevelState.BOSS)) {
+            Enemy enemy = Enemy.getEnemy(game.getBoss());
 
-            if (enemy != null) {
+            if (enemy != null && game.getBoss() instanceof Mob mob) {
+                DataManager dataManager = Enemy.getData(mob);
+
                 game.getProgressBossBar().setProgress(dataManager.getDouble("life") / dataManager.getDouble("max-life"));
                 game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤"); // TODO: put in Text
+            } else {
+                game.getProgressBossBar().setProgress(0);
+                game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));
             }
-            else
-                DebugUtil.warning("GameRunnable.run: level boss is not a registered enemy");
         }
 
         if (game.getPlayers().isEmpty()) {

@@ -17,8 +17,8 @@ import org.bukkit.util.Vector;
 
 
 public class Death {
-    public static double FAINT_TIME_MILLIS = 30_000.0;
-    public static double REVIVE_TIME_MILLIS = 1000;
+    public static double FAINT_TIME_MILLIS = 30_000;
+    public static double REVIVE_TIME_MILLIS = 5_000;
 
     public static Corpse onFaint(Player player) {
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);

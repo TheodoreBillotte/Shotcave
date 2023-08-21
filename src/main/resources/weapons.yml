@@ -202,9 +202,10 @@ PetrolHose:
   is-petrol: true
   petrol-len: 900 #45 sec
   spread: 1
-  cooldown: 20
+  cooldown: 12
   range: 10.0
   range-randomness: 1.0
+  bullet-speed: 7.0
   item:
     material: "BLACK_DYE"
   sound:

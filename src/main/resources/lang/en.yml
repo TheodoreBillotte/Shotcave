@@ -199,6 +199,7 @@ command:
     confirm: "§aLanguage set to {0}."
     invalid-language: "§cInvalid language id."
 
+
 game:
   cannot-leave: "§cYou cannot leave the current game!"
   already-started: "§cThe game has already started!"
@@ -206,6 +207,8 @@ game:
   level-title: "§l§6Level {0}" # New level title
 
   progress-death-seconds: "⌚ {0}s {1}" # Name tag above a fainted player displaying how much time left before death (i.e., ⌚ 13.4s ||||||||.........)
+  progress-nametag-reviving: "Reviving... {0}" # Name tab above a fainted player showing the revive progress
+
   player-reviving-other: "§6❤ {0} is reviving {1}..." # Chat message
   reviving: "Reviving {0}..." # Title
   reviving-you: "{0} is reviving you..." # Title
@@ -215,6 +218,7 @@ game:
   you-are-ghost: "You are currently a ghost!"
 
   bossbar-enemies-left: "{0} enemies left"
+  dungeon-cleared: "Level cleared. Head to the exit!"
 
   victory:
     title: "§aVictory!"
@@ -229,6 +233,7 @@ game:
     broadcast: "§c★ The game was stopped."
   boss:
     spawn: "§c⚔ §l{0} has appeared!"
+    defeat: "§c⚔ §lThe boss was defeated! §r§cHead to the exit!"
 
 ammo:
   name: "Ammo"
@@ -240,8 +245,10 @@ health:
   collected-popup: "§c+{0} ❤"
 
 money:
+  name: "Money"
   collectible-label: "§a{0} ♦"
   collected-popup: "§a+{0} ♦"
 
 ui:
   health-bar: "§c❤ {0} {1}" # Example: "❤ 6 ||||||...."
+  prompt-sneak-collect: "§7Sneak to collect" # Button prompt above ammo items

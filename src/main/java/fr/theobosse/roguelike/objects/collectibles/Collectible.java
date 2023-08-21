@@ -21,10 +21,16 @@ public abstract class Collectible {
     public static HashMap<String, Collectible> collectibles = new HashMap<>();
     private final Material material;
     private final String collectibleId;
+    private final boolean sneakToCollect;
 
-    protected Collectible(String collectibleId, Material material) {
+    protected Collectible(String collectibleId, Material material, boolean sneakToCollect) {
         this.collectibleId = collectibleId;
         this.material = material;
+        this.sneakToCollect = sneakToCollect;
+    }
+
+    protected Collectible(String collectibleId, Material material) {
+        this(collectibleId, material, false);
     }
 
     public static void load() {
@@ -155,7 +161,8 @@ public abstract class Collectible {
     public Item dropItem(Location location, int amount) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, getItem(amount));
-        //item.setGlowing(true);
+        item.setGlowing(true);
+        item.teleport(location.clone().add(0.5, 0.5, 0.5));
         DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
                 armorStand.setCustomName(this.getDroppedName(amount)));
         return item;
@@ -216,7 +223,7 @@ public abstract class Collectible {
         }
     }
 
-    public static void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
+    public void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
         Vector playerDirection = player.getLocation().getDirection();
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);

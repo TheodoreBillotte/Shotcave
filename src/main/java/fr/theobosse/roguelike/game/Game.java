@@ -310,6 +310,8 @@ public class Game {
         Location endPos = dungeonLoc.clone().add(info.endPos().x * level.getRoomSize() - 1, 0, info.endPos().z * level.getRoomSize() - 1);
         endPos.setY(info.endPos().y);
 
+        this.broadcast(Text.get("game.boss.defeat"));
+
         // remove the 4 center room blocks
         endPos.add(level.getRoomSize() / 2D, -1, level.getRoomSize() / 2D);
         for (int x = 0; x < 2; x++) {

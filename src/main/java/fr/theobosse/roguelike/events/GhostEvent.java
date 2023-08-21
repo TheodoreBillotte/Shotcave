@@ -9,6 +9,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
@@ -24,6 +25,14 @@ public class GhostEvent implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerInteractions(PlayerInteractEvent event) {
         if (isGhost(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableGhostPlayerDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Player player && isGhost(player)) {
             event.setCancelled(true);
         }
     }

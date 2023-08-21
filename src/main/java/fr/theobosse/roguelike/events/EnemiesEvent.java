@@ -57,12 +57,13 @@ public class EnemiesEvent implements Listener {
 
             Entity damager = entityEvent.getDamager();
 
+            // Friendly fire
+            if (!Enemy.isDamageInteractionLegal(damager, victim) ) {
+                event.setCancelled(true);
+                return;
+            }
+
             if (damager instanceof Player player) {
-                // Friendly fire
-                if (victim instanceof Player) {
-                    event.setCancelled(true);
-                    return;
-                }
 
                 // Disable melee attacks from non-weapons
                 ItemStack itemStack = player.getInventory().getItemInMainHand();

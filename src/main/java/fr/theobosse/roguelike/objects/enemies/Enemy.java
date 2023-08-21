@@ -27,16 +27,19 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
+import javax.xml.crypto.Data;
 import java.util.ArrayList;
 import java.util.Objects;
 
 /**
- * Classe abstraite pour un enemi. Stoque des propriétés générales à tous les enemis. Pour
+ * "Abstract" class for an enemy. Does not store value for a specific entity, but rather generic data about a
+ * type of enemy. For data specific to an entity, use a DataManager.
  */
 public class Enemy {
 
@@ -110,10 +113,12 @@ public class Enemy {
     }
 
     public static Enemy getEnemy(Entity entity) {
-        if (!Enemy.isEnemy(entity)) {
+        if (entity == null)
+            return null;
+        DataManager dataManager = new DataManager(entity);
+        if (!(dataManager.containsString("type") && dataManager.getString("type").equals("enemy"))) {
             return null;
         }
-        DataManager dataManager = new DataManager(entity);
         return getEnemy(dataManager.getString("id"));
     }
 
@@ -160,6 +165,14 @@ public class Enemy {
     }
 
     public static boolean isEnemy(Entity entity) {
+        if (entity == null)
+            return false;
+        DataManager dataManager = new DataManager(entity);
+        return dataManager.containsBoolean("is-mean") &&
+                dataManager.getBoolean("is-mean");
+    }
+
+    public static boolean isEnemyTypeClassToPleaseGaspard(Entity entity) {
         if (entity == null)
             return false;
         DataManager dataManager = new DataManager(entity);
@@ -408,7 +421,7 @@ public class Enemy {
         // Effect interactions
         if (hitEntity.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
             entDataManager.setBoolean("is-petrolled", false);
-            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 4, GameMath.randomDouble() * 2)));
+            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 2, GameMath.randomDouble() * 2)));
             Explosion.spawn(hitEntity.getLocation(), 5, 20, true);
         }
     }
@@ -518,6 +531,19 @@ public class Enemy {
                 entity.getWorld().spawnParticle(Particle.SQUID_INK, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
             }
         }.runTaskTimer(RogueLike.instance, 0, 5);
+    }
+
+    public static boolean isDamageInteractionLegal(Entity attacker, Entity victim) {
+        DataManager attackerData = new DataManager(attacker);
+        if (!(victim instanceof Damageable)) {
+            return false;
+        }
+        return !(isAlly(attacker) && isAlly(victim));
+    }
+
+    private static boolean isAlly(Entity entity) {
+        DataManager data = new DataManager(entity);
+        return (entity instanceof Player || !isEnemy(entity));
     }
 
     public ConfigurationSection getSection() {

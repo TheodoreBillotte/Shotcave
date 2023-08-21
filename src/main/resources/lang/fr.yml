@@ -213,6 +213,7 @@ game:
   player-died: "§c☠§l {0} est mort !"
 
   bossbar-enemies-left: "{0} ennemis restants"
+  dungeon-cleared: "Niveau terminé. Dirigez vous vers la sortie !"
 
   you-are-ghost: "Vous êtes actuellement un fantôme !"
 
@@ -229,8 +230,10 @@ game:
     broadcast: "§c★ La partie a été arrêtée."
   boss:
     spawn: "§c⚔ §l{0} est apparu !"
+    defeat: "§c⚔ §lLe boss a été vaincu ! §r§cDirigez vous vers la sortie !""
 
 ammo:
+  name: "Munitions"
   collectible-label: "§6⛄ §r§6Munitions" # Étiquette au-dessus de l'objet de munition collectible
   collected-popup: "§6+{0} ⛄" # Texte flottant apparaissant devant le joueur après avoir ramassé une munition collectible (par exemple, "+30 munitions")
 
@@ -238,5 +241,11 @@ health:
   collectible-label: "§c{0} ❤"
   collected-popup: "§c+{0} ❤"
 
+money:
+  name: "Argent"
+  collectible-label: "§a{0} ♦"
+  collected-popup: "§a+{0} ♦"
+
 ui:
   health-bar: "§c❤ {0} {1}" # Exemple : "❤ 6 ||||||...."
+  sneak-to-collect: "§7S'accroupir pour collecter"

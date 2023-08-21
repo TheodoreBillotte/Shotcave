@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
+import org.joml.Vector3d;
 
 /**
  * Class that manages abstract Ammo (rather than individual items).
@@ -22,7 +23,7 @@ import org.bukkit.util.Vector;
 public class Ammo extends Collectible {
 
     public Ammo() {
-        super("ammo", Material.IRON_NUGGET);
+        super("ammo", Material.IRON_NUGGET, true);
     }
 
     @Override
@@ -34,6 +35,8 @@ public class Ammo extends Collectible {
     public void onPickup(EntityPickupItemEvent event) {
         event.setCancelled(true);
         if (!(event.getEntity() instanceof Player player))
+            return;
+        if (!player.isSneaking())
             return;
 
         // Check if player item is a valid weapon
@@ -56,7 +59,9 @@ public class Ammo extends Collectible {
         if (weaponAmmo == gun.getMaxAmmo()) return;
 
         // Collect item
-        item.remove();
+        itemStack.setAmount(itemStack.getAmount() - 1);
+        if (itemStack.getAmount() <= 0)
+            item.remove();
         int collectedAmount = (int) Math.ceil(gun.getMaxAmmo() * ((double) itemDataManager.getInt("amount") / 100));
         if (weaponAmmo + collectedAmount > gun.getMaxAmmo()) {
             collectedAmount = gun.getMaxAmmo() - weaponAmmo;
@@ -77,6 +82,15 @@ public class Ammo extends Collectible {
         // Spawn floating text
         spawnFloatingText(player, "ammo.collected-popup", collectedAmount, itemLocation);
     }
+
+    @Override
+    public Item dropItem(Location location, int amount) {
+        Item item = super.dropItem(location, amount);
+
+        DisplayText.spawnFollowingText(item, new Vector3d(0, .2, 0), Text.format("ui.prompt-sneak-collect"));
+        return item;
+    }
+
 
     @Override
     public ItemStack getItemStack() {

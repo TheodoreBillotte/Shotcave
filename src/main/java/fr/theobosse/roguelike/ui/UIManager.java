@@ -111,7 +111,7 @@ public class UIManager extends BukkitRunnable {
     private void appendMoneyInfo(StringBuilder message, Game game, boolean separator) {
         if (separator)
             message.append(" §r· ");
-        message.append("§a" + game.getMoney() + " ♦");
+        message.append("§a♦ " + Text.get("money.name") + " §r" + game.getMoney());
 
         if (System.currentTimeMillis() - game.getLastCollectedMoneyTimeMillis() <= this.notificationTime) {
             message.append(" §2(+" + game.getLastCollectedMoneyAmount() + ")");

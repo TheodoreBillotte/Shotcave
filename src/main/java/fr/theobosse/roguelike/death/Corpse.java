@@ -98,8 +98,7 @@ class CorpseRunnable extends BukkitRunnable {
                 if (iPlayer.isSneaking()) {
                     // New sneaking player
                     if (this.revivingPlayers.get(iPlayer) == -1L) {
-//                        game.broadcast("§6❤ " +  + " is reviving " +  + "...");
-                        game.broadcast(Text.format("game.player-reviving-other", iPlayer.getDisplayName(), faintedPlayer.getDisplayName()));
+//                        game.broadcast(Text.format("game.player-reviving-other", iPlayer.getDisplayName(), faintedPlayer.getDisplayName()));
                         this.revivingPlayers.put(iPlayer, System.currentTimeMillis());
                     }
                 } else {
@@ -113,19 +112,29 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Revive player after nearby player has crouched for long enough
+        boolean hasPlayerReviving = false;
+        double bestReviveProgress = 999_999_999;
+        String bestReviveProgressBar = "";
         for (Map.Entry<Player, Long> entry : this.revivingPlayers.entrySet()) {
             double playerReviveBeginning = entry.getValue();
             Player reviver = entry.getKey();
             GamePlayer reviverGamePlayer = GameManager.getGamePlayer(reviver);
 
             if (playerReviveBeginning != -1L && reviverGamePlayer != null && !reviverGamePlayer.isGhost()) {
-                double progress = System.currentTimeMillis() - playerReviveBeginning;
-                String progressBar = UIManager.getBar(progress, Death.REVIVE_TIME_MILLIS, 30);
-                reviver.sendTitle(Text.format("game.reviving", faintedPlayer.getDisplayName()), progressBar, 0, 10, 0);
-                faintedPlayer.sendTitle(Text.format("game.reviving-you", reviver.getDisplayName()), progressBar, 0, 10, 0);
+                hasPlayerReviving = true;
+
+                double reviveProgress = System.currentTimeMillis() - playerReviveBeginning;
+                String reviveProgressBar = UIManager.getBar(reviveProgress, Death.REVIVE_TIME_MILLIS, 30);
+                reviver.sendTitle(Text.format("game.reviving", faintedPlayer.getDisplayName()), reviveProgressBar, 0, 10, 0);
+                faintedPlayer.sendTitle(Text.format("game.reviving-you", reviver.getDisplayName()), reviveProgressBar, 0, 10, 0);
+
+                if (reviveProgress < bestReviveProgress) {
+                    bestReviveProgress = reviveProgress;
+                    bestReviveProgressBar = reviveProgressBar;
+                }
 
                 // Revive player
-                if (progress >= Death.REVIVE_TIME_MILLIS) {
+                if (reviveProgress >= Death.REVIVE_TIME_MILLIS) {
 
                     reviver.resetTitle();
                     faintedPlayer.resetTitle();
@@ -134,24 +143,30 @@ class CorpseRunnable extends BukkitRunnable {
             }
         }
 
-        // Modify armor stand custom name
-//        armorStand.setCustomName(
-//                "⌚ " + String.format("%.2f", remainingTime / 1000) + " s " +
-//                UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME_MILLIS * 5), 20,
-//                        (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f")
-//        );
-        armorStand.setCustomName(
-                Text.format("game.progress-death-seconds", String.format("%.2f", remainingTime / 1000),
-                        UIManager.getBar((int) (remainingTime * 5), (int) (Death.FAINT_TIME_MILLIS * 5), 20,
-                        (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f")
-                )
-        );
+        if (hasPlayerReviving) {
+            armorStand.setCustomName(Text.format(
+                    "game.progress-nametag-reviving",
+                    bestReviveProgressBar
+            ));
+        } else {
+            armorStand.setCustomName(
+                    Text.format(
+                            "game.progress-death-seconds",
+                            String.format("%.2f", Math.max(0, remainingTime / 1000)),
+                            UIManager.getBar(
+                                    (int) Math.max(0, remainingTime * 5),
+                                    (int) (Death.FAINT_TIME_MILLIS * 5),
+                                    20,
+                                    (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
+                            )
+                    )
+            );
+        }
 
-        // Remove corpse after delay is over
-        if (remainingTime < 0) {
+        // Kill player after delay is over AND no player is reviving
+        if (remainingTime < 0 && !hasPlayerReviving) {
             armorStand.remove();
             game.broadcast(Text.format("game.player-died", faintedPlayer.getDisplayName()));
-//            game.broadcast("§c☠§l " + faintedPlayer.getDisplayName() + " died!");
             faintedGamePlayer.onDeath();
             this.cancel();
         }

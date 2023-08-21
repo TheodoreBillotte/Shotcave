@@ -8,6 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
@@ -38,7 +39,9 @@ class LootEntry {
 
     public void dropItem(Location location) {
         assert location.getWorld() != null;
-        location.getWorld().dropItem(location, this.getItemStack());//.setGlowing(true);
+        Item item = location.getWorld().dropItem(location, this.getItemStack());
+        item.setGlowing(true);
+        item.teleport(location.clone().add(0.5, 0.5, 0.5));
     }
 
     public int getRandomAmount() {

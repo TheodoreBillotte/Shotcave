@@ -7,6 +7,7 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ArmorMeta;
@@ -132,22 +133,22 @@ public class ItemBuilder {
         }
 
         if (speed > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Speed", speed, AttributeModifier.Operation.ADD_NUMBER);
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Speed", speed, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot());
             meta.addAttributeModifier(Attribute.GENERIC_MOVEMENT_SPEED, modifier);
         }
 
         if (defense > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defense", defense, AttributeModifier.Operation.ADD_NUMBER);
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defense", defense, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot());
             meta.addAttributeModifier(Attribute.GENERIC_ARMOR, modifier);
         }
 
         if (defenseToughness > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defense Toughness", defenseToughness, AttributeModifier.Operation.ADD_NUMBER);
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defense Toughness", defenseToughness, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot());
             meta.addAttributeModifier(Attribute.GENERIC_ARMOR_TOUGHNESS, modifier);
         }
 
         if (maxHealth > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Max Health", maxHealth, AttributeModifier.Operation.ADD_NUMBER);
+            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Max Health", maxHealth, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot());
             meta.addAttributeModifier(Attribute.GENERIC_MAX_HEALTH, modifier);
         }
 

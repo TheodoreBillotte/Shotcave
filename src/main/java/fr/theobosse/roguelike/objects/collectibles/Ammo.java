@@ -60,6 +60,7 @@ public class Ammo extends Collectible {
 
         // Collect item
         itemStack.setAmount(itemStack.getAmount() - 1);
+        item.setItemStack(itemStack);
         if (itemStack.getAmount() <= 0)
             item.remove();
         int collectedAmount = (int) Math.ceil(gun.getMaxAmmo() * ((double) itemDataManager.getInt("amount") / 100));
@@ -81,14 +82,6 @@ public class Ammo extends Collectible {
 
         // Spawn floating text
         spawnFloatingText(player, "ammo.collected-popup", collectedAmount, itemLocation);
-    }
-
-    @Override
-    public Item dropItem(Location location, int amount) {
-        Item item = super.dropItem(location, amount);
-
-        DisplayText.spawnFollowingText(item, new Vector3d(0, .2, 0), Text.format("ui.prompt-sneak-collect"));
-        return item;
     }
 
 

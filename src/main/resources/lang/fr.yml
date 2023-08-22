@@ -230,7 +230,7 @@ game:
     broadcast: "§c★ La partie a été arrêtée."
   boss:
     spawn: "§c⚔ §l{0} est apparu !"
-    defeat: "§c⚔ §lLe boss a été vaincu ! §r§cDirigez vous vers la sortie !""
+    defeat: "§c⚔ §lLe boss a été vaincu ! §r§cDirigez vous vers la sortie !"
 
 ammo:
   name: "Munitions"

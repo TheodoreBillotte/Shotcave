@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.generation;
 import fr.theobosse.roguelike.generation.generators.Generator;
 import fr.theobosse.roguelike.generation.generators.Generators;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -66,7 +67,7 @@ public class DungeonGenerator {
                 double scaleBig = 0.05;
                 double r = noiseGenerator.noise(globalPos.x * scale, globalPos.y * scale, globalPos.z * scale);
                 double rBig = noiseGenerator.noise(globalPos.x * scaleBig + 4269, globalPos.y * scaleBig + 4269, globalPos.z * scaleBig + 4269);
-                r = Math.min(Math.max(-1.0f, r * 2.0f + rBig), 1.0f);
+                r = GameMath.clamp(r * 2.0f + rBig, -1.0f, 1.0f);
                 r = r / 2 + 0.5f;
                 return level.getDungeonBlocks()[(int) Math.floor(r * level.getDungeonBlocks().length * 0.99)];
             }

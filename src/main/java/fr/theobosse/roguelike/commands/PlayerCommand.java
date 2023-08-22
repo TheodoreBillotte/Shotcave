@@ -49,6 +49,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                     player.sendMessage("§cYou are not in a game!");
                     return false;
                 }
+                player.sendMessage("game: " + gamePlayer.getGame().getHost().getName());
                 player.sendMessage("is ghost: " + gamePlayer.isGhost());
                 player.sendMessage("state: " + gamePlayer.getState());
             }

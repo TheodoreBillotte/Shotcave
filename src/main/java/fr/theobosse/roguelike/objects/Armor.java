@@ -296,6 +296,7 @@ public class Armor extends ItemStack {
         DataManager dataManager = new DataManager(itemStack);
         dataManager.setString("type", "armor");
         dataManager.setString("id", id);
+        dataManager.setBoolean("picked-up", false);
 
         return itemStack;
     }

@@ -16,12 +16,16 @@ public class GameScoreboardManager {
 
         board = manager.getMainScoreboard();
 
-        Objective objBelowName = board.registerNewObjective("roguelike-health-belowname", Criteria.HEALTH, "❤");
-        objBelowName.setDisplaySlot(DisplaySlot.BELOW_NAME);
+        if (board.getObjective("roguelike-health-belowname") == null) {
+            Objective objBelowName = board.registerNewObjective("roguelike-health-belowname", Criteria.HEALTH, "❤");
+            objBelowName.setDisplaySlot(DisplaySlot.BELOW_NAME);
+        }
 
-        Objective objTabBar = board.registerNewObjective("roguelike-health-tabbar", Criteria.HEALTH, "❤");
-        objTabBar.setDisplaySlot(DisplaySlot.PLAYER_LIST);
-        objTabBar.setRenderType(RenderType.HEARTS);
+        if (board.getObjective("roguelike-health-tabbar") == null) {
+            Objective objTabBar = board.registerNewObjective("roguelike-health-tabbar", Criteria.HEALTH, "❤bar");
+            objTabBar.setDisplaySlot(DisplaySlot.PLAYER_LIST);
+            objTabBar.setRenderType(RenderType.HEARTS);
+        }
 
         for (Player online : Bukkit.getOnlinePlayers()){
             addPlayer(online);

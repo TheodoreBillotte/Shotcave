@@ -205,6 +205,8 @@ game:
   level-title: "§l§6Niveau {0}" # Titre de nouveau niveau
 
   progress-death-seconds: "⌚ {0}s {1}" # Étiquette de nom au-dessus d'un joueur évanoui affichant le temps restant avant la mort (par exemple, ⌚ 13.4s ||||||||.........)
+  progress-nametag-reviving: "Réanimation... {0}" # Name tab above a fainted player showing the revive progress
+
   player-reviving-other: "§6❤ {0} est en train de réanimer {1}..." # Message de discussion
   reviving: "Réanimation de {0} en cours..." # Titre
   reviving-you: "{0} est en train de vous réanimer..." # Titre
@@ -248,4 +250,5 @@ money:
 
 ui:
   health-bar: "§c❤ {0} {1}" # Exemple : "❤ 6 ||||||...."
-  sneak-to-collect: "§7S'accroupir pour collecter"
+  prompt-sneak-collect: "§7S'accroupir pour collecter" # Button prompt above ammo items
+  prompt-sneak-revive: "§7S'accroupir pour réanimer" # Button prompt above fainted players

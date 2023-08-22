@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.enemies.TNTZombie;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -56,10 +57,15 @@ public class Explosion {
             if (filter.test(ent) && !GamePlayer.isPlayerGhost(ent)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
                 Enemy enemy = Enemy.getEnemy(ent);
+
                 if (enemy != null) {
                     enemy.damage(ent, null, dmg, DamageReason.EXPLOSION);
                 } else if (ent instanceof Player victim) {
                     victim.damage(dmg, sourceEntity);
+                }
+
+                if (enemy instanceof TNTZombie) {
+                    enemy.die(ent);
                 }
             }
         }

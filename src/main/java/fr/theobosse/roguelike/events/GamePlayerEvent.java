@@ -5,10 +5,7 @@ import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.sound.SoundPlayer;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -21,6 +18,7 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryInteractEvent;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -150,5 +148,14 @@ public class GamePlayerEvent implements Listener {
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null) return;
         event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void gamePlayerJoinEvent(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null) return;
+        player.setGameMode(GameMode.ADVENTURE);
+        gamePlayer.onDeath();
     }
 }

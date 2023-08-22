@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
@@ -36,10 +37,17 @@ public class CollectibleEvent implements Listener {
 
         // Check if player item is collectible
         ItemStack itemStack = event.getItem().getItemStack();
+
+        DataManager itemDataManager = new DataManager(itemStack);
+
+        if (Armor.isArmor(itemStack) && !itemDataManager.getBoolean("picked-up")){
+            player.sendMessage("§aRare Drop : §e"+ itemStack.getItemMeta().getDisplayName());
+            itemDataManager.setBoolean("picked-up", true);
+        }
+
         if (!Collectible.isValidCollectible(itemStack))
             return;
 
-        DataManager itemDataManager = new DataManager(itemStack);
         Collectible collectible = Collectible.getCollectible(itemDataManager.getString("collectible-id"));
         assert collectible != null;
 

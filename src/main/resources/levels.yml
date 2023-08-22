@@ -107,6 +107,7 @@ mushroomcave_1:
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
+    - MOSS_BLOCK
     - DRIPSTONE_BLOCK
     - SOUL_SOIL
 

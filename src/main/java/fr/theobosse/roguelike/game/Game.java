@@ -11,9 +11,7 @@ import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.Criteria;
-import org.bukkit.scoreboard.Scoreboard;
-import org.bukkit.scoreboard.ScoreboardManager;
+import org.bukkit.scoreboard.*;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
@@ -57,17 +55,6 @@ public class Game {
         Location dungeonSpawn = this.dungeonSpawn.clone();
         this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
 
-        // Game rules & options
-        World world = dungeonLoc.getWorld();
-        assert world != null;
-        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
-        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
-        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
-        world.setGameRule(GameRule.DO_MOB_LOOT, false);
-        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
-
         int i = 0;
         int startPos = 0;
         Vector3i previous = null;
@@ -95,6 +82,18 @@ public class Game {
             i++;
         }
         this.dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
+
+        // Game rules & options
+        World world = dungeonSpawn.getWorld();
+        assert world != null;
+        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+        world.setGameRule(GameRule.DO_MOB_LOOT, false);
+        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+
         join(host);
     }
 
@@ -240,11 +239,13 @@ public class Game {
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
+
             player.teleport(dungeonStart);
             player.setGlowing(true);
             player.getInventory().clear();
             gamePlayer.reset();
             gamePlayer.refillHealth();
+            GameScoreboardManager.addPlayer(player);
 
             progressBossBar.addPlayer(player);
             structure.getEquipments().giveItems(player);

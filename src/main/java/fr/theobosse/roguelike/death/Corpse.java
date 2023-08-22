@@ -4,7 +4,9 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
+import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -28,8 +30,7 @@ public class Corpse {
     }
 
     public void cancel() {
-        this.runnable.getArmorStand().remove();
-        this.runnable.cancel();
+        this.runnable.stop();
     }
 
     public ItemStack[] getInventory() {
@@ -41,6 +42,7 @@ class CorpseRunnable extends BukkitRunnable {
     private final Player faintedPlayer;
     private final UUID playerUUID;
     private final ArmorStand armorStand;
+    private final ArmorStand progressBar;
     private final double deathTime;
     private final Location deathLocation;
     private final HashMap<Player, Long> revivingPlayers;
@@ -52,7 +54,10 @@ class CorpseRunnable extends BukkitRunnable {
         this.faintedPlayer = player;
         this.game = GameManager.getGame(player);
         this.playerUUID = player.getUniqueId();
+
         this.armorStand = armorStand;
+        this.progressBar = DisplayText.spawnFloatingText(deathLocation.clone().add(0, -0.1, 0), " ");
+
         this.deathTime = deathTime;
         this.deathLocation = deathLocation;
 
@@ -65,17 +70,21 @@ class CorpseRunnable extends BukkitRunnable {
         }
     }
 
+    public void stop() {
+        this.armorStand.remove();
+        this.progressBar.remove();
+        this.cancel();
+    }
+
     @Override
     public void run() {
         GamePlayer faintedGamePlayer = GameManager.getGamePlayer(faintedPlayer);
         if (faintedGamePlayer == null) {
-            armorStand.remove();
-            this.cancel();
+            this.stop();
             return;
         }
         if (game == null) {
-            armorStand.remove();
-            this.cancel();
+            this.stop();
             return;
         }
 
@@ -144,37 +153,41 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         if (hasPlayerReviving) {
-            armorStand.setCustomName(Text.format(
+            progressBar.setCustomName(Text.format(
                     "game.progress-nametag-reviving",
                     bestReviveProgressBar
             ));
         } else {
-            armorStand.setCustomName(
-                    Text.format(
-                            "game.progress-death-seconds",
-                            String.format("%.2f", Math.max(0, remainingTime / 1000)),
-                            UIManager.getBar(
-                                    (int) Math.max(0, remainingTime * 5),
-                                    (int) (Death.FAINT_TIME_MILLIS * 5),
-                                    20,
-                                    (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
-                            )
+            progressBar.setCustomName(
+                Text.format(
+                    "game.progress-death-seconds",
+                    String.format("%.2f", Math.max(0, remainingTime / 1000)),
+                    UIManager.getBar(
+                        (int) Math.max(0, remainingTime * 5),
+                        (int) (Death.FAINT_TIME_MILLIS * 5),
+                        20,
+                        (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
                     )
+                )
             );
         }
 
         // Kill player after delay is over AND no player is reviving
         if (remainingTime < 0 && !hasPlayerReviving) {
-            armorStand.remove();
             game.broadcast(Text.format("game.player-died", faintedPlayer.getDisplayName()));
             faintedGamePlayer.onDeath();
-            this.cancel();
+
+            this.stop();
         }
     }
 
 
     public ArmorStand getArmorStand() {
         return armorStand;
+    }
+
+    public ArmorStand getProgressBar() {
+        return progressBar;
     }
 
     public ItemStack[] getInventory() {

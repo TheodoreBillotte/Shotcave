@@ -5,6 +5,8 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.tools.GameUtil;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -27,18 +29,18 @@ public class Death {
             return null;
         }
 
-        Location location = player.getLocation();
+        Location deathLocation = GameUtil.findLowestSolidBlock(player.getLocation()).clone().add(0, 0.1, 0);
 
         double deathTime = System.currentTimeMillis();
         String playerName = player.getDisplayName();
 
-        ArmorStand corpse = summonArmorStand(location, player);
+        ArmorStand corpse = summonArmorStand(deathLocation, player);
         DataManager dataManager = new DataManager(corpse);
         dataManager.setString("type", "corpse");
         dataManager.setString("player", player.getUniqueId().toString());
         dataManager.setDouble("death-time", System.currentTimeMillis());
 
-        return new Corpse(player, corpse, deathTime, location);
+        return new Corpse(player, corpse, deathTime, deathLocation);
     }
 
     private static ArmorStand summonArmorStand(Location location, Player player) {
@@ -53,6 +55,8 @@ public class Death {
         corpse.setGravity(false);
         corpse.setGravity(false);
         corpse.setGlowing(true);
+
+        corpse.setCustomName(Text.get("ui.prompt-sneak-revive"));
 
         // Pose
         corpse.setRotation(player.getLocation().getYaw(), corpse.getLocation().getPitch());

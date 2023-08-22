@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
@@ -104,8 +105,20 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         player.sendMessage(Text.get("command.game.info"));
         player.sendMessage(Text.format("command.game.info-name", game.getHost().getName()));
         player.sendMessage(Text.format("command.game.info-structure", game.getStructure().getName()));
-        player.sendMessage(Text.format("command.game.info-players" ,game.getPlayers().size(), TextUtil.formatGamePlayerList(game.getPlayers())));
+        player.sendMessage(Text.format("command.game.info-players" ,game.getPlayers().size(), formatGamePlayers(game.getPlayers())));
         player.sendMessage(Text.format("command.game.info-mobs", game.getMobs().size()));
+    }
+
+    private static String formatGamePlayers(List<GamePlayer> gamePlayers) {
+        //TOAD
+        StringBuilder stringBuilder = new StringBuilder();
+        for (int i = 0; i < gamePlayers.size()-1; i++) {
+            GamePlayer gamePlayer = gamePlayers.get(i);
+            stringBuilder.append(gamePlayer.getPlayer().getName());
+            stringBuilder.append(", ");
+        }
+        stringBuilder.append(gamePlayers.get(gamePlayers.size()-1).getPlayer().getName());
+        return stringBuilder.toString();
     }
 
     private void clearGame(Player player) {

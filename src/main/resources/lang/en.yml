@@ -252,3 +252,4 @@ money:
 ui:
   health-bar: "§c❤ {0} {1}" # Example: "❤ 6 ||||||...."
   prompt-sneak-collect: "§7Sneak to collect" # Button prompt above ammo items
+  prompt-sneak-revive: "§7Sneak to revive" # Button prompt above ammo items

@@ -103,7 +103,7 @@ public class GamePlayerEvent implements Listener {
     }
 
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOW)
     public void limitWeaponSlots(EntityPickupItemEvent event) {
         if (!(event.getEntity() instanceof Player player))
             return;
@@ -114,6 +114,10 @@ public class GamePlayerEvent implements Listener {
         // Check if player item is weapon
         if (gamePlayer == null || !Weapon.isWeapon(itemStack))
             return;
+        if (gamePlayer.isGhost()) {
+            event.setCancelled(true);
+            return;
+        }
 
         event.setCancelled(true);
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();

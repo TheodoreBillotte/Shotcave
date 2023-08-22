@@ -98,7 +98,7 @@ public class UIManager extends BukkitRunnable {
         int maxAmmo = weapon.getMaxAmmo();
         double ratio = ((double) ammo) / ((double) maxAmmo);
 
-        player.setExp((float) ratio);
+        player.setExp((float) (ratio * 0.555555556)); // 0.555 = 10/18
         player.setLevel(ammo);
     }
 

@@ -10,6 +10,7 @@ import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 
 public class GameRunnable extends BukkitRunnable {
 
@@ -98,7 +99,8 @@ public class GameRunnable extends BukkitRunnable {
             DungeonGenerator.GenerationInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
             for (GamePlayer gamePlayer : game.getPlayers()) {
                 Player player = gamePlayer.getPlayer().getPlayer();
-                if (player == null) return;
+                if (player == null)
+                    break;
                 if (player.getLocation().getBlockY() < info.endPos().y - 1) {
                     state = LevelState.CLEARING;
                     game.nextLevel();

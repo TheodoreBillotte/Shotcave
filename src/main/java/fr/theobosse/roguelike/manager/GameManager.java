@@ -21,6 +21,8 @@ public class GameManager {
     }
 
     public static GamePlayer getGamePlayer(Player player) {
+        if (player == null)
+            return null;
         return players.get(player.getUniqueId());
     }
 

@@ -37,12 +37,7 @@ public class GhostEvent implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void disableGhostPlayerPickup(EntityPickupItemEvent event) {
-        if (event.getEntity() instanceof Player player && isGhost(player)) {
-            event.setCancelled(true);
-        }
-    }
+    // disableGhostPlayerPickup(EntityPickupItemEvent event) -> Moved to other even functions
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerDrop(PlayerDropItemEvent event) {

@@ -9,6 +9,21 @@ AngryZombieMinerHead:
     material: PLAYER_HEAD
     skull-url: https://textures.minecraft.net/texture/4896f97c0ed0d4ace72b321136890de3d166520f4824265e497d3eea1261353b
 
+TNTHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/cc568a152db570593cc89fabc031becdb9bdbddd1ebb9037ebae48da98f0e7c7
+
+MushroomStriderHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/c6fab4ae2c87ea8657f5fc95e0ca727d33cd0528b4be8780fdd2355c18dd7c46
+
+MushroomHood:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/c6fab4ae2c87ea8657f5fc95e0ca727d33cd0528b4be8780fdd2355c18dd7c46
+
 #TNTHead:
 #  item:
 #    material: PLAYER_HEAD
@@ -16,10 +31,6 @@ AngryZombieMinerHead:
 
 ########################### TNT Armor ################################
 
-TNTHead:
-  item:
-    material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/cc568a152db570593cc89fabc031becdb9bdbddd1ebb9037ebae48da98f0e7c7
 
 TNTChestplate:
   defense: 3

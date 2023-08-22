@@ -10,6 +10,7 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -20,6 +21,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 public class Weapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
@@ -247,6 +249,14 @@ public class Weapon {
         if (this.isPetrol()) {
             enemy.applyPetrolEffect(victim, this);
         }
+    }
+
+    public Predicate<Entity> getHitCondition(Entity attacker) {
+//        (e instanceof Damageable) && (new DataManager(e)).get("type", PersistentDataType.STRING) != null
+        Predicate<Entity> predicate = (victim) -> (
+            (victim instanceof Damageable) && Enemy.isDamageInteractionLegal(attacker, victim)
+        );
+        return predicate;
     }
 
     public String getName() {

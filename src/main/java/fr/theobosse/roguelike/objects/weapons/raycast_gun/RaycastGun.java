@@ -2,8 +2,10 @@ package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -26,7 +28,6 @@ public class RaycastGun extends Gun {
     private final double particleSpacing;
 
     private final double bulletSpeed; // In meters per second
-    private final Predicate<Entity> hitCondition;
     private final double particleSize;
     private final Color particleColor;
 
@@ -44,10 +45,6 @@ public class RaycastGun extends Gun {
                 section.getInt("particle-color.r", 50),
                 section.getInt("particle-color.g", 50),
                 section.getInt("particle-color.b", 50)
-        );
-
-        this.hitCondition = (e) -> (
-                (e instanceof Damageable) && (new DataManager(e)).get("type", PersistentDataType.STRING) != null
         );
     }
 
@@ -97,8 +94,10 @@ public class RaycastGun extends Gun {
 
         Location eyeLocation = player.getEyeLocation();
 
+        Predicate<Entity> hitCondition = getHitCondition(player);
+
         RayTraceResult rayTraceResult = world.rayTrace(eyeLocation, shootDirection, localRange,
-                FluidCollisionMode.NEVER, true, 0.2, this.hitCondition
+                FluidCollisionMode.NEVER, true, 0.2, hitCondition
         );
         if (rayTraceResult != null)
             onRaytraceHit(rayTraceResult, eyeLocation, player);
@@ -185,6 +184,8 @@ public class RaycastGun extends Gun {
         } else if (rayTraceResult.getHitEntity() != null) {
             // Hit entity
             Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
+
+            DataManager data = new DataManager(hitEntity);
             this.onHit(player, hitEntity);
 
         }
@@ -220,10 +221,6 @@ public class RaycastGun extends Gun {
 
     public double getParticleSpacing() {
         return particleSpacing;
-    }
-
-    public Predicate<Entity> getHitCondition() {
-        return hitCondition;
     }
 }
 

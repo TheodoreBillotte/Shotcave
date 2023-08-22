@@ -58,7 +58,7 @@ OPEN_SPACE:
     1,1,1: minecraft:dark_oak_slab[type=top,waterlogged=false]
     1,1,2: minecraft:dark_oak_slab[type=top,waterlogged=false]
     1,1,3: minecraft:dark_oak_stairs[facing=south,half=top,shape=straight,waterlogged=false]
-    1,2,0: skull:skull;WEST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    1,2,0: skull:skull;WEST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -72,7 +72,7 @@ OPEN_SPACE:
     2,1,2: minecraft:dark_oak_slab[type=top,waterlogged=false]
     2,1,3: minecraft:dark_oak_stairs[facing=south,half=top,shape=straight,waterlogged=false]
     2,2,1: minecraft:lantern[hanging=false,waterlogged=false]
-    2,2,3: skull:skull;SOUTH_WEST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    2,2,3: skull:skull;SOUTH_WEST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge
@@ -181,7 +181,7 @@ OPEN_SPACE:
     2,3,1: minecraft:dark_oak_slab[type=top,waterlogged=false]
     2,4,0: minecraft:coal_block
     2,4,1: minecraft:chain[axis=y,waterlogged=false]
-    2,5,0: skull:skull;NORTH_EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    2,5,0: skull:skull;NORTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     2,5,1: minecraft:chain[axis=y,waterlogged=false]
     2,6,1: minecraft:dark_oak_log[axis=y]
     2,7,0: minecraft:sponge
@@ -319,7 +319,7 @@ OPEN_SPACE:
     0,0,1: minecraft:coal_block
     0,0,2: minecraft:coal_block
     0,0,3: minecraft:sponge
-    0,1,3: skull:skull;NORTH_NORTH_EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    0,1,3: skull:skull;NORTH_NORTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     0,7,0: minecraft:sponge
     0,7,1: minecraft:sponge
     0,7,2: minecraft:sponge
@@ -344,7 +344,7 @@ OPEN_SPACE:
     2,1,1: minecraft:coal_block
     2,1,2: minecraft:coal_block
     2,2,1: minecraft:coal_block
-    2,2,2: skull:skull;NORTH_WEST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    2,2,2: skull:skull;NORTH_WEST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge
@@ -663,7 +663,7 @@ OPEN_SPACE:
     1,0,1: minecraft:coal_block
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,1: skull:skull;EAST_NORTH_EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    1,1,1: skull:skull;EAST_NORTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     1,4,0: minecraft:dark_oak_slab[type=top,waterlogged=false]
     1,4,1: minecraft:dark_oak_slab[type=top,waterlogged=false]
     1,4,2: minecraft:dark_oak_slab[type=top,waterlogged=false]
@@ -1173,7 +1173,7 @@ ONE_WALL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,0: skull:skull;EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    3,1,0: skull:skull;EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     3,1,1: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
     3,1,2: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
     3,6,1: minecraft:mossy_cobblestone_slab[type=top,waterlogged=false]
@@ -1438,7 +1438,7 @@ ONE_WALL:
     3,2,2: minecraft:coal_block
     3,2,3: minecraft:dark_oak_fence[east=false,north=true,south=false,waterlogged=false,west=false]
     3,3,0: minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]
-    3,3,2: skull:skull;SOUTH_SOUTH_WEST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    3,3,2: skull:skull;SOUTH_SOUTH_WEST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     3,3,3: minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     3,4,0: minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     3,4,3: minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]
@@ -1827,7 +1827,7 @@ ONE_WALL:
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
     3,1,1: lootcrate:pot
-    3,1,2: skull:skull;EAST_NORTH_EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    3,1,2: skull:skull;EAST_NORTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     3,3,1: minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]
     3,4,0: minecraft:spruce_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]
     3,4,1: minecraft:campfire[facing=east,lit=true,signal_fire=false,waterlogged=false]
@@ -1885,7 +1885,7 @@ ONE_WALL:
     3,1,2: minecraft:coal_block
     3,1,3: minecraft:lantern[hanging=false,waterlogged=false]
     3,2,1: minecraft:coal_block
-    3,2,2: skull:skull;EAST_NORTH_EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    3,2,2: skull:skull;EAST_NORTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     3,3,1: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     3,5,1: minecraft:mossy_cobblestone_slab[type=double,waterlogged=false]
     3,5,2: minecraft:mossy_cobblestone_slab[type=top,waterlogged=false]
@@ -1923,7 +1923,7 @@ ONE_WALL:
     2,0,3: minecraft:sponge
     2,1,1: minecraft:stone_button[face=floor,facing=east,powered=false]
     2,1,2: minecraft:coal_block
-    2,1,3: skull:skull;EAST_NORTH_EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    2,1,3: skull:skull;EAST_NORTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     2,5,2: minecraft:spruce_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]
     2,6,1: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     2,7,0: minecraft:sponge
@@ -1937,7 +1937,7 @@ ONE_WALL:
     3,1,1: minecraft:coal_block
     3,1,2: minecraft:coal_block
     3,1,3: minecraft:coal_block
-    3,2,2: skull:skull;EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    3,2,2: skull:skull;EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     3,4,2: minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]
     3,5,1: minecraft:spruce_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]
     3,5,2: minecraft:campfire[facing=east,lit=true,signal_fire=false,waterlogged=false]
@@ -2017,7 +2017,7 @@ ONE_WALL:
     2,0,1: minecraft:sponge
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
-    2,1,1: skull:skull;EAST_SOUTH_EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    2,1,1: skull:skull;EAST_SOUTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     2,1,2: minecraft:coal_block
     2,1,3: minecraft:coal_block
     2,6,1: minecraft:cobblestone_slab[type=top,waterlogged=false]
@@ -2034,7 +2034,7 @@ ONE_WALL:
     3,1,2: minecraft:coal_block
     3,1,3: minecraft:coal_block
     3,2,2: minecraft:coal_block
-    3,2,3: skull:skull;EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    3,2,3: skull:skull;EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     3,6,0: minecraft:sponge
     3,6,1: minecraft:sponge
     3,6,2: minecraft:sponge
@@ -3062,7 +3062,7 @@ CORNER:
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
     1,1,0: minecraft:coal_block
-    1,1,1: skull:skull;NORTH_NORTH_EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    1,1,1: skull:skull;NORTH_NORTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     1,4,2: minecraft:lantern[hanging=true,waterlogged=false]
     1,5,2: minecraft:chain[axis=y,waterlogged=false]
     1,6,2: minecraft:chain[axis=y,waterlogged=false]
@@ -3194,7 +3194,7 @@ TUNNEL:
     0,2,1: minecraft:coal_block
     0,2,2: minecraft:dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
     0,2,3: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    0,3,1: skull:skull;SOUTH_WEST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    0,3,1: skull:skull;SOUTH_WEST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     0,3,2: minecraft:chain[axis=y,waterlogged=false]
     0,4,2: minecraft:chain[axis=y,waterlogged=false]
     0,5,2: minecraft:chain[axis=y,waterlogged=false]
@@ -3264,7 +3264,7 @@ TUNNEL:
     0,1,2: minecraft:coal_block
     0,1,3: minecraft:coal_block
     0,2,2: minecraft:coal_block
-    0,3,2: skull:skull;SOUTH_SOUTH_WEST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    0,3,2: skull:skull;SOUTH_SOUTH_WEST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     0,4,3: minecraft:dark_oak_stairs[facing=west,half=top,shape=straight,waterlogged=false]
     0,5,3: minecraft:dark_oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
     0,7,0: minecraft:sponge
@@ -4722,7 +4722,7 @@ DEAD_END:
     0,0,2: minecraft:coal_block
     0,0,3: minecraft:sponge
     0,1,0: minecraft:dark_oak_log[axis=y]
-    0,1,2: skull:skull;SOUTH;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    0,1,2: skull:skull;SOUTH;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     0,1,3: minecraft:coal_block
     0,2,0: minecraft:dark_oak_log[axis=y]
     0,2,3: lootcrate:barrel
@@ -4783,7 +4783,7 @@ DEAD_END:
     3,4,0: minecraft:dark_oak_log[axis=y]
     3,4,3: minecraft:coal_block
     3,5,0: minecraft:sponge
-    3,5,3: skull:skull;EAST;http://textures.minecraft.net/texture/a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
+    3,5,3: skull:skull;EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     3,6,0: minecraft:sponge
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
@@ -4806,7 +4806,7 @@ DEAD_END:
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,3: skull:skull;SOUTH_SOUTH_EAST;http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+    1,1,3: skull:skull;SOUTH_SOUTH_EAST;9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -4816,9 +4816,9 @@ DEAD_END:
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
     2,1,0: spawner:TNTZombie
-    2,1,1: skull:skull;SOUTH;http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+    2,1,1: skull:skull;SOUTH;9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
     2,1,2: spawner:TNTZombie
-    2,1,3: skull:skull;SOUTH;http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+    2,1,3: skull:skull;SOUTH;9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge

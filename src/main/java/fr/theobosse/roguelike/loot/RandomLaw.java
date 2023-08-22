@@ -17,7 +17,7 @@ public class RandomLaw {
     }
 }
 
-// Some code is repeated at times, but I can't find a better way to make this; for now this is good enough. -Leo
+// Some code is repeated at times, but I can't find a better way to make this; for now this is good enough
 // If this needs to be refactored, then probably make a "getRandomEntries" function.
 
 class RandomLawDrop extends RandomLaw {

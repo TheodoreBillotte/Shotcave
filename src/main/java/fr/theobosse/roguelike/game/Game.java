@@ -57,6 +57,17 @@ public class Game {
         Location dungeonSpawn = this.dungeonSpawn.clone();
         this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
 
+        // Game rules & options
+        World world = dungeonLoc.getWorld();
+        assert world != null;
+        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+        world.setGameRule(GameRule.DO_MOB_LOOT, false);
+        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+
         int i = 0;
         int startPos = 0;
         Vector3i previous = null;
@@ -219,18 +230,6 @@ public class Game {
         level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 
-        // Game rules & options
-        World world = dungeonLoc.getWorld();
-        assert world != null;
-        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
-        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
-        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
-        world.setGameRule(GameRule.DO_MOB_LOOT, false);
-        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
-        world.setTime(level.getWorldTime());
-
         ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
         assert scoreboardManager != null;
         Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
@@ -309,6 +308,8 @@ public class Game {
         DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
         Location endPos = dungeonLoc.clone().add(info.endPos().x * level.getRoomSize() - 1, 0, info.endPos().z * level.getRoomSize() - 1);
         endPos.setY(info.endPos().y);
+
+        this.broadcast(Text.get("game.boss.defeat"));
 
         // remove the 4 center room blocks
         endPos.add(level.getRoomSize() / 2D, -1, level.getRoomSize() / 2D);

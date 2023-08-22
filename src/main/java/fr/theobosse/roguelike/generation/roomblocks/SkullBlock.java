@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.generation.roomblocks;
 
 import fr.theobosse.roguelike.generation.DungeonGenerator;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.SkullCreator;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -31,7 +32,7 @@ public class SkullBlock implements RoomBlock {
         if (split.length == 2)
             return;
 
-        SkullCreator.blockWithUrl(block, split[2]);
+        SkullCreator.blockWithUrl(block, "http://textures.minecraft.net/texture/" + split[2]);
     }
 
     @Override
@@ -52,6 +53,7 @@ public class SkullBlock implements RoomBlock {
         URL url = profile.getTextures().getSkin();
         if (url == null)
             return type + ";" + rotation;
-        return type + ";" + rotation + ";" + url;
+        String[] urlSplit = url.toString().split("/");
+        return type + ";" + rotation + ";" + urlSplit[urlSplit.length - 1];
     }
 }

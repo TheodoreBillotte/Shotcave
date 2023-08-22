@@ -61,6 +61,39 @@ TNTBoots:
       r: 128
       g: 0
       b: 0
+
+########################### Red Mushroom Armor ################################
+
+RedMushroomChestplate:
+  defense: 3
+  item:
+    material: LEATHER_CHESTPLATE
+    name: "§6Red Mushroom Chestplate"
+    color:
+      r: 134
+      g: 55
+      b: 59
+
+RedMushroomLeggings:
+  defense: 2
+  item:
+    material: LEATHER_LEGGINGS
+    name: "§6Red Mushroom Leggings"
+    color:
+      r: 72
+      g: 60
+      b: 64
+
+RedMushroomBoots:
+  defense: 1
+  item:
+    material: LEATHER_BOOTS
+    name: "§6Red Mushroom Boots"
+    color:
+      r: 72
+      g: 60
+      b: 64
+
 ########################### High Vis Armor ################################
 
 HighVisChestplate:

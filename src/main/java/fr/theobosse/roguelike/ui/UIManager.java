@@ -74,9 +74,9 @@ public class UIManager extends BukkitRunnable {
             DataManager weaponData = Weapon.getWeaponData(itemStack);
             if (weaponData != null && weapon instanceof Gun gun) {
                 showAmmoInXpBar(player, gun, weaponData);
-
-                appendGunAmmoBar(message, weaponData, gun);
-                separator = true;
+            } else {
+                player.setExp(0);
+                player.setLevel(0);
             }
 
             Game game = GameManager.getGame(player);
@@ -98,7 +98,7 @@ public class UIManager extends BukkitRunnable {
         int maxAmmo = weapon.getMaxAmmo();
         double ratio = ((double) ammo) / ((double) maxAmmo);
 
-        player.setExp((float) (ratio * 0.555555556)); // 0.555 = 10/18
+        player.setExp((float) ratio);
         player.setLevel(ammo);
     }
 

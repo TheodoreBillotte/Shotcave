@@ -5,12 +5,13 @@
 The `mobs.yml` file is used in the context of a Minecraft Roguelike plugin to define various types of mobs (entities) that can appear in the game. Each mob has specific attributes like health, damage, speed, and loot drops. This documentation will explain the format and available options in the `mobs.yml` file.
 
 ## Table of contents
+
 - [`mobs.yml` Documentation](#-mobsyml--documentation)
-    * [General Structure](#general-structure)
-        + [Example](#example)
-    * [Attributes](#attributes)
-    * [Equipment](#equipment)
-    * [Example:](#example--1)
+  - [General Structure](#general-structure)
+    - [Example](#example)
+  - [Attributes](#attributes)
+  - [Equipment](#equipment)
+  - [Example:](#example--1)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -60,13 +61,15 @@ The following attributes can be defined for each mob:
 The `equipment` section allows mobs to spawn with specific items equipped. It contains various slots for equipment like `main`, `offhand`, `helmet`, `chestplate`, `leggings`, and `boots`. Each slot can hold an item of different types:
 
 - `type: ITEM`: Represents an item the mob will hold, like a weapon or a torch.
-    - `material`: (String) Specifies the material of the item, e.g., "STONE_PICKAXE" or "TORCH".
+
+  - `material`: (String) Specifies the material of the item, e.g., "STONE_PICKAXE" or "TORCH".
 
 - `type: ARMOR`: Represents a piece of armor the mob will wear.
-    - `armor-type`: (String) Specifies the type of armor, e.g., "MinerHead" or "RookieBoots".
+
+  - `armor-type`: (String) Specifies the type of armor, e.g., "MinerHead" or "RookieBoots".
 
 - `type: WEAPON`: Represents a weapon the mob will use in combat.
-    - `weapon-type`: (String) Specifies the type of weapon, e.g., "Knife".
+  - `weapon-type`: (String) Specifies the type of weapon, e.g., "Knife".
 
 For a complete list of all the types of equipment, see Loot Entry in [lootYml.md](lootYml.md).
 

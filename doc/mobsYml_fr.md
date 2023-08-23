@@ -5,13 +5,14 @@
 Le fichier `mobs.yml` est utilisé dans le contexte d'un plugin Minecraft Roguelike pour définir différents types de mobs (entités) qui peuvent apparaître dans le jeu. Chaque mob a des attributs spécifiques tels que la santé, les dégâts, la vitesse et les objets lâchés en récompense. Cette documentation expliquera le format et les options disponibles dans le fichier `mobs.yml`.
 
 ## Table des matières
+
 - [Documentation pour `mobs.yml`](#documentation-pour--mobsyml-)
-  * [Table des matières](#table-des-mati-res)
-  * [Structure Générale](#structure-g-n-rale)
-    + [Exemple](#exemple)
-  * [Attributs](#attributs)
-  * [Équipement](#-quipement)
-  * [Exemple :](#exemple--)
+  - [Table des matières](#table-des-mati-res)
+  - [Structure Générale](#structure-g-n-rale)
+    - [Exemple](#exemple)
+  - [Attributs](#attributs)
+  - [Équipement](#-quipement)
+  - [Exemple :](#exemple--)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table des matières générée avec markdown-toc</a></i></small>
 
@@ -61,9 +62,11 @@ Les attributs suivants peuvent être définis pour chaque mob :
 La section `equipment` permet aux mobs d'apparaître avec des objets spécifiques équipés. Elle contient différents emplacements pour les équipements tels que `main`, `offhand`, `helmet`, `chestplate`, `leggings` et `boots`. Chaque emplacement peut contenir un objet de types différents :
 
 - `type: ITEM` : Représente un objet que le mob tiendra, comme une arme ou une torche.
+
   - `material` : (Chaîne de caractères) Spécifie le matériau de l'objet, par exemple "STONE_PICKAXE" ou "TORCH".
 
 - `type: ARMOR` : Représente une pièce d'armure que le mob portera.
+
   - `armor-type` : (Chaîne de caractères) Spécifie le type d'armure, par exemple "MinerHead" ou "RookieBoots".
 
 - `type: WEAPON` : Représente une arme que le mob utilisera en combat.

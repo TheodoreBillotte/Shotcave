@@ -5,18 +5,19 @@
 Le fichier `loot.yml` stocke les tables de butin pour générer des objets et des récompenses aléatoires dans un jeu. La structure se compose de différentes tables de butin, chacune contenant des entrées avec des types et des probabilités spécifiques.
 
 ## Table des matières
+
 - [Documentation Minecraft Roguelike: Fichier `loot.yml`](#documentation-minecraft-roguelike--fichier-lootyml)
-    * [Structure des tables de butin](#structure-des-tables-de-butin)
-    * [Type de randomisation](#type-de-randomisation)
-        + [Type "Drop"](#type-drop)
-        + [Type "Weighted"](#type-weighted)
-    * [Entrées](#entrées)
-        + [Entrée vide](#entrée-vide)
-        + [Entrée d'objet](#entrée-dobjet)
-        + [Entrée d'arme](#entrée-darme)
-        + [Entrée de collectible (munitions / santé)](#entrée-de-collectible-munitions--santé)
-        + [Entrée de table de butin](#entrée-de-table-de-butin)
-    * [Exemple](#exemple)
+  - [Structure des tables de butin](#structure-des-tables-de-butin)
+  - [Type de randomisation](#type-de-randomisation)
+    - [Type "Drop"](#type-drop)
+    - [Type "Weighted"](#type-weighted)
+  - [Entrées](#entrées)
+    - [Entrée vide](#entrée-vide)
+    - [Entrée d'objet](#entrée-dobjet)
+    - [Entrée d'arme](#entrée-darme)
+    - [Entrée de collectible (munitions / santé)](#entrée-de-collectible-munitions--santé)
+    - [Entrée de table de butin](#entrée-de-table-de-butin)
+  - [Exemple](#exemple)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table des matières générée avec markdown-toc</a></i></small>
 
@@ -42,6 +43,7 @@ nom-table-de-butin:
 ## Type de randomisation
 
 ### Type "Drop"
+
 ```yaml
 nom-table-de-butin:
   random-type: "DROP"
@@ -52,6 +54,7 @@ nom-table-de-butin:
       propriétés...
     ...
 ```
+
 Le type de randomisation "DROP" est basé sur des probabilités de chute. Chaque entrée a une chance d'être sélectionnée individuellement. Cela signifie que plusieurs entrées, ou aucune, peuvent être sélectionnées.
 Chaque entrée doit avoir une propriété `probability` qui par défaut est à 0,0. Ce sont des nombres décimaux de 0,0 à 100,0.
 
@@ -87,18 +90,21 @@ identifiant_entree:
 - `identifiant_entree` : Un identifiant unique pour l'entrée dans la table de butin.
 - `type` : Le type de l'entrée, qui peut être : `EMPTY` (vide), `ITEM` (objet), `WEAPON` (arme), `AMMO` (munitions), `HEALTH` (santé) ou `LOOT_TABLE` (table de butin).
 - `probability/weight` :
-    - `probability` : Utilisé si `random-type` est `DROP`. La probabilité que cette table de butin soit sélectionnée comme chute (plage : 0,0 à 100,0). Par défaut, c'est 0,0.
-    - `weight` : Utilisé si `random-type` est `WEIGHTED`. La probabilité relative qu'une entrée soit sélectionnée de manière aléatoire, avec des poids plus élevés augmentant ses chances d'être choisie dans la table de butin. Par défaut, c'est 0.
+  - `probability` : Utilisé si `random-type` est `DROP`. La probabilité que cette table de butin soit sélectionnée comme chute (plage : 0,0 à 100,0). Par défaut, c'est 0,0.
+  - `weight` : Utilisé si `random-type` est `WEIGHTED`. La probabilité relative qu'une entrée soit sélectionnée de manière aléatoire, avec des poids plus élevés augmentant ses chances d'être choisie dans la table de butin. Par défaut, c'est 0.
 - `propriétés` : Propriétés spécifiques liées au type d'entrée.
 
 ### Entrée vide
+
 Décrit une entrée qui ne fait rien tomber.
+
 ```yaml
 type: "EMPTY"
 probability/weight: VALEUR
-``` 
+```
 
 ### Entrée d'objet
+
 Décrit une entrée pour un objet lâché sans propriétés particulières.
 
 ```yaml
@@ -121,21 +127,23 @@ weapon-type: NOM_ARMED
 probability/weight: VALEUR
 amount: [QUANTITÉ_MIN, QUANTITÉ_MAX]
 ```
+
 - `weapon-type` : Le type d'arme à inclure dans le butin, tel que `Pistol`, `Shotgun`, `Sniper` ou `Knife`.
 - `probability/weight` : La valeur utilisée pour déterminer la probabilité que l'entrée soit sélectionnée. Voir ci-dessus pour plus de détails.
 - `amount` : La plage de la quantité de l'objet pouvant être obtenue, sélectionnée à l'aide d'une probabilité uniforme. Par défaut, c'est `[1, 1]`.
 
-
 ### Entrée de collectible (munitions / santé)
+
 Décrit une entrée pour un
 
- objet de collection, telles que des munitions ou de la santé.
+objet de collection, telles que des munitions ou de la santé.
 
 ```yaml
 type: "AMMO"/"HEALTH"
 probability/weight: VALEUR
 amount: [QUANTITÉ_MIN, QUANTITÉ_MAX]
 ```
+
 - `probability/weight` : La valeur utilisée pour déterminer la probabilité que l'entrée soit sélectionnée. Voir ci-dessus pour plus de détails.
 - `amount` : La plage de la quantité de l'objet pouvant être obtenue, sélectionnée à l'aide d'une probabilité uniforme. Par défaut, c'est `[1, 1]`.
 
@@ -189,5 +197,4 @@ pot:
       type: LOOT_TABLE
       loot-id: random-collectible
       probability: 2
-
 ```

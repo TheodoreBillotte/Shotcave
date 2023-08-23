@@ -245,7 +245,7 @@ DebugGun:
 
 
 PotatoCannon:
-  category: projectile
+  category: potato-cannon
   projectile: SNOWBALL
   projectile-material: POTATO
   projectile-speed: 1.25

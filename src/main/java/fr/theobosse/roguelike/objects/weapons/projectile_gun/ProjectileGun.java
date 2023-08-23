@@ -1,5 +1,6 @@
-package fr.theobosse.roguelike.objects.weapons;
+package fr.theobosse.roguelike.objects.weapons.projectile_gun;
 
+import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -29,7 +30,10 @@ public class ProjectileGun extends Gun {
         this.projectileMaterial = Material.valueOf(section.getString("projectile-material", "SNOWBALL"));
     }
 
-    public void shootBullet(Player player, Vector direction) {
+
+    public void shootBullet(Player player, Vector direction) { shootBullet(player, direction, projectileMaterial , projectileDamage);}
+
+    public void shootBullet(Player player, Vector direction, Material projectileMaterial , Double projectileDamage) {
         Location eyeLocation = player.getEyeLocation();
         World world = player.getWorld();
 
@@ -45,7 +49,7 @@ public class ProjectileGun extends Gun {
 
         DataManager dataManager = new DataManager(projectileEntity);
         dataManager.setString("player-id", player.getUniqueId().toString());
-        dataManager.setDouble("damage", this.projectileDamage);
+        dataManager.setDouble("damage", projectileDamage);
     }
 
     public double getProjectileSpeed() {

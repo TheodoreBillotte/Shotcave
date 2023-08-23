@@ -3,14 +3,15 @@ package fr.theobosse.roguelike.game;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.weapons.Gun;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.util.Vector;
 
 public class GameRunnable extends BukkitRunnable {
 
@@ -29,25 +30,9 @@ public class GameRunnable extends BukkitRunnable {
         if (game.getLevelSpawnedMobs() == 0)
             game.setLevelSpawnedMobs(game.getMobs().size());
 
+        // Update boss bar
         double percentageKilled = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
-        if (state.equals(LevelState.CLEARING)) {
-            game.getProgressBossBar().setProgress(percentageKilled);
-            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
-
-        }
-        if (state.equals(LevelState.BOSS)) {
-            Enemy enemy = Enemy.getEnemy(game.getBoss());
-
-            if (enemy != null && game.getBoss() instanceof Mob mob) {
-                DataManager dataManager = Enemy.getData(mob);
-
-                game.getProgressBossBar().setProgress(dataManager.getDouble("life") / dataManager.getDouble("max-life"));
-                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤"); // TODO: put in Text
-            } else {
-                game.getProgressBossBar().setProgress(0);
-                game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));
-            }
-        }
+        updateBossBar(percentageKilled);
 
         if (game.getPlayers().isEmpty()) {
             game.end();
@@ -57,6 +42,16 @@ public class GameRunnable extends BukkitRunnable {
         if (game.getAlivePlayers().isEmpty()) {
             game.fail();
             return;
+        }
+
+        // Make mobs shoot
+        for (Entity entity: game.getMobs()) {
+            if (entity instanceof Mob mob && mob.getTarget() != null) {
+                Weapon weapon = Weapon.getWeapon(mob.getTarget());
+                if (weapon instanceof Gun gun) {
+                    gun.shoot(mob);
+                }
+            }
         }
 
         if (state == LevelState.CLEARING) {
@@ -106,6 +101,28 @@ public class GameRunnable extends BukkitRunnable {
                     game.nextLevel();
                     break;
                 }
+            }
+        }
+    }
+
+    private void updateBossBar(double percentageKilled) {
+
+        if (state.equals(LevelState.CLEARING)) {
+            game.getProgressBossBar().setProgress(percentageKilled);
+            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
+
+        }
+        if (state.equals(LevelState.BOSS)) {
+            Enemy enemy = Enemy.getEnemy(game.getBoss());
+
+            if (enemy != null && game.getBoss() instanceof Mob mob) {
+                DataManager dataManager = Enemy.getData(mob);
+
+                game.getProgressBossBar().setProgress(dataManager.getDouble("life") / dataManager.getDouble("max-life"));
+                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤"); // TODO: put in Text
+            } else {
+                game.getProgressBossBar().setProgress(0);
+                game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));
             }
         }
     }

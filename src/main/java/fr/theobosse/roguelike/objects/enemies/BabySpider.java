@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.objects.enemies.custom_entities.ClimblessCaveSpide
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
 public class BabySpider extends Enemy {
@@ -13,7 +14,7 @@ public class BabySpider extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, Player summoner) {
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
         Entity spider = ClimblessCaveSpider.spawn(loc);
         assignProperties(spider, game, isBoss, summoner);
 

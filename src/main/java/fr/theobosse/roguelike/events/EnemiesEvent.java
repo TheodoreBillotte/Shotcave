@@ -6,8 +6,6 @@ import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import org.bukkit.Material;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -80,7 +78,7 @@ public class EnemiesEvent implements Listener {
                     return;
                 }
                 weapon.onMeleeAttack(player, victim);
-                damage = event.getDamage() * (1 + (Armor.getPlayerMeleeDamage(player) / 100));
+                damage = event.getDamage() * (1 + (Armor.getMeleeDamage(player) / 100));
 
 
                 if (weapon instanceof MeleeWeapon)

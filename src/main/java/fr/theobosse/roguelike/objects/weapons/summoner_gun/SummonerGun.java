@@ -59,9 +59,9 @@ public class SummonerGun extends Gun {
     }
 
     @Override
-    public void shootBullet(Player player, Vector shootDirection) {
-        Location eyeLocation = player.getEyeLocation();
-        World world = player.getWorld();
+    public void shootBullet(LivingEntity shooter, Vector shootDirection) {
+        Location eyeLocation = shooter.getEyeLocation();
+        World world = shooter.getWorld();
 
         if (subCategory.equals("raycast")) {
 
@@ -83,9 +83,9 @@ public class SummonerGun extends Gun {
                 spawnLocation = eyeLocation.add(shootDirection.multiply(range));
             }
 
-            Entity ally = mob.spawn(spawnLocation, player);
-            if (ally instanceof Tameable tameable) {
-                tameable.setOwner(player);
+            Entity ally = mob.spawn(spawnLocation, shooter);
+            if (ally instanceof Tameable tameable && shooter instanceof AnimalTamer tamer) {
+                tameable.setOwner(tamer);
             }
 
         } else if (subCategory.equals("projectile")) {
@@ -104,7 +104,7 @@ public class SummonerGun extends Gun {
             DataManager dataManager = new DataManager(projectileEntity);
             dataManager.setDouble("damage", getDamage());
             dataManager.setString("summon-mob", mobName);
-            dataManager.setString("player-id", player.getUniqueId().toString());
+            dataManager.setString("player-id", shooter.getUniqueId().toString());
 
 //            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
 //            {

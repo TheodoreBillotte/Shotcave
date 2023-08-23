@@ -12,6 +12,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
@@ -97,8 +98,9 @@ public class Weapon {
     }
 
     @Nullable
-    public static Weapon getWeapon(Player player) {
-        return getWeapon(player.getInventory().getItemInMainHand());
+    public static Weapon getWeapon(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        return getWeapon(entity.getEquipment().getItemInMainHand());
     }
 
     @Nullable
@@ -151,8 +153,8 @@ public class Weapon {
     }
 
     @Nullable
-    public static DataManager getWeaponData(Player player) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
+    public static DataManager getWeaponData(LivingEntity shooter) {
+        ItemStack itemStack = shooter.getEquipment().getItemInMainHand();
         return getWeaponData(itemStack);
     }
 
@@ -254,7 +256,8 @@ public class Weapon {
     public Predicate<Entity> getHitCondition(Entity attacker) {
 //        (e instanceof Damageable) && (new DataManager(e)).get("type", PersistentDataType.STRING) != null
         Predicate<Entity> predicate = (victim) -> (
-            (victim instanceof Damageable) && Enemy.isDamageInteractionLegal(attacker, victim)
+            victim != attacker &&
+            Enemy.isDamageInteractionLegal(attacker, victim)
         );
         return predicate;
     }

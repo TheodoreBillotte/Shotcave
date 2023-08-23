@@ -425,8 +425,9 @@ Dynamite:
   durability: 100
   summon-mob: DynamiteEntity
   item:
-    material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+    material: WOODEN_SHOVEL
+#    material: PLAYER_HEAD
+#    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
   sound:
     shoot:
       name: "ENTITY_SNOWBALL_THROW"

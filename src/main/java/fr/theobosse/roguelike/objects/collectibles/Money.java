@@ -8,6 +8,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.SkullCreator;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
+import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -53,6 +54,7 @@ public class Money extends Collectible {
         item.remove();
         int collectedAmount = itemDataManager.getInt("amount");
         game.addMoney(collectedAmount);
+        UIManager.newNotification(player, Text.format("money.collected-notif", collectedAmount));
 
         // Particles & Sound
         Location itemLocation = event.getItem().getLocation();

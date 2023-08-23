@@ -23,6 +23,7 @@ coalmine_1:
     MinerZombie: 40     #40 # 20 # 0
     MinerSkeleton: 10        #20 # 10 # 0
     Spider: 35          #35 # 50 # 50
+    TestRaycast: 50
   rooms:
     - coalmine
 

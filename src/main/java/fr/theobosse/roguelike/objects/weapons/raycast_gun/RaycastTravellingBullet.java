@@ -9,48 +9,54 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
 public class RaycastTravellingBullet extends BukkitRunnable {
-    double distanceTravelled = 0.0;
-    double particleProgress = 0.0;
+  double distanceTravelled = 0.0;
+  double particleProgress = 0.0;
 
-    World world;
-    Location bulletLoc;
-    Vector bulletDir;
-    double range;
-    RaycastGun weapon;
-    LivingEntity shooter;
+  World world;
+  Location bulletLoc;
+  Vector bulletDir;
+  double range;
+  RaycastGun weapon;
+  LivingEntity shooter;
 
-    public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, LivingEntity shooter) {
-        this.weapon = weapon;
-        this.world = bulletLoc.getWorld();
-        this.shooter = shooter;
+  public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir,
+                                 double range, RaycastGun weapon,
+                                 LivingEntity shooter) {
+    this.weapon = weapon;
+    this.world = bulletLoc.getWorld();
+    this.shooter = shooter;
 
-        this.bulletLoc = bulletLoc.clone();
-        this.bulletDir = bulletDir.clone();
-        this.range = range;
+    this.bulletLoc = bulletLoc.clone();
+    this.bulletDir = bulletDir.clone();
+    this.range = range;
+  }
+
+  @Override
+  public void run() {
+    double tickVelAmount =
+        weapon.getBulletSpeed() / 20; // Amount to travel during this iteration
+    Vector tickVelocity = bulletDir.clone().multiply(
+        tickVelAmount); // Amount to travel during this iteration
+
+    RayTraceResult rayTraceResult = this.world.rayTrace(
+        bulletLoc, bulletDir, tickVelAmount, FluidCollisionMode.NEVER, true,
+        0.2, weapon.getHitCondition(this.shooter));
+
+    if (rayTraceResult != null) {
+      weapon.onRaytraceHit(rayTraceResult, bulletLoc, shooter);
+      this.cancel();
     }
-    
-    @Override
-    public void run() {
-        double tickVelAmount = weapon.getBulletSpeed() / 20; // Amount to travel during this iteration
-        Vector tickVelocity = bulletDir.clone().multiply(tickVelAmount); // Amount to travel during this iteration
-    
-        RayTraceResult rayTraceResult = this.world.rayTrace(bulletLoc, bulletDir, tickVelAmount,
-            FluidCollisionMode.NEVER, true, 0.2, weapon.getHitCondition(this.shooter)
-        );
-    
-        if (rayTraceResult != null) {
-            weapon.onRaytraceHit(rayTraceResult, bulletLoc, shooter);
-            this.cancel();
-        }
-        // Disable particles if they're too close to the eyes
-        if (bulletLoc.distanceSquared(shooter.getEyeLocation()) >= 0.25 * 0.25)
-            weapon.spawnParticlesLine(bulletLoc, bulletDir, tickVelAmount, particleProgress);
-    
-        bulletLoc.add(tickVelocity);
-        particleProgress = (particleProgress + tickVelAmount) % weapon.getParticleSpacing();
-        distanceTravelled += tickVelAmount;
-        if (distanceTravelled > range) {
-            this.cancel();
-        }
+    // Disable particles if they're too close to the eyes
+    if (bulletLoc.distanceSquared(shooter.getEyeLocation()) >= 0.25 * 0.25)
+      weapon.spawnParticlesLine(bulletLoc, bulletDir, tickVelAmount,
+                                particleProgress);
+
+    bulletLoc.add(tickVelocity);
+    particleProgress =
+        (particleProgress + tickVelAmount) % weapon.getParticleSpacing();
+    distanceTravelled += tickVelAmount;
+    if (distanceTravelled > range) {
+      this.cancel();
     }
+  }
 }

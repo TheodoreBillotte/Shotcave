@@ -197,7 +197,6 @@ MushroomGuy:
       type: ARMOR
       armor-type: RedMushroomBoots
 
-
 AngryMinerSkeleton:
   hp: 55
   name: "Angry Miner Skeleton"
@@ -247,7 +246,6 @@ Rookie:
     boots:
       type: ARMOR
       armor-type: RookieBoots
-
 
 BabySpider:
   hp: 5
@@ -315,7 +313,6 @@ SuperSilverfish:
   entity-type: SILVERFISH
   is-mean: false
   mob-life-duration: 200
-
 
 DynamiteEntity:
   hp: 5

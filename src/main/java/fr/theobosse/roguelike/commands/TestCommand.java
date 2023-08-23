@@ -18,16 +18,14 @@ import org.jetbrains.annotations.NotNull;
 
 public class TestCommand implements CommandExecutor {
 
-  @Override
-  public boolean onCommand(@NotNull CommandSender commandSender,
-                           @NotNull Command command, @NotNull String cmd,
-                           @NotNull String[] args) {
-    if (!(commandSender instanceof Player player)) {
-      commandSender.sendMessage(Text.get("command.generic.run-by-console"));
-      return false;
-    }
+    @Override
+    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
+        if (!(commandSender instanceof Player player)) {
+            commandSender.sendMessage(Text.get("command.generic.run-by-console"));
+            return false;
+        }
 
-    switch (args[0]) {
+        switch (args[0]) {
             case "shoot" -> cmdShoot(player, args);
             case "notif" -> cmdNotif(player, args);
         }
@@ -42,11 +40,12 @@ public class TestCommand implements CommandExecutor {
 
     private void cmdShoot(Player player, String[] args) {
         for (Entity entity: player.getWorld().getEntities()) {
-                if (entity instanceof LivingEntity livingEntity) {
-                  Weapon weapon = Weapon.getWeapon(livingEntity);
-                  if (weapon instanceof Gun gun)
+            if (entity instanceof LivingEntity livingEntity) {
+                Weapon weapon = Weapon.getWeapon(livingEntity);
+                if (weapon instanceof Gun gun)
                     gun.shoot(livingEntity);
-                }
-              }
             }
-  }
+        }
+    }
+
+}

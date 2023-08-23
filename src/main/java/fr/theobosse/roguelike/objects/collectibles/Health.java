@@ -1,8 +1,8 @@
 package fr.theobosse.roguelike.objects.collectibles;
 
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
@@ -17,55 +17,51 @@ import org.bukkit.util.Vector;
 
 public class Health extends Collectible {
 
-  public Health() { super("health", Material.APPLE, true); }
+    public Health() {
+        super("health", Material.APPLE, true);
+    }
 
-  @Override
-  public String getDroppedName(int amount) {
-    return Text.format("health.collectible-label", amount);
-  }
 
-  @Override
-  public void onPickup(EntityPickupItemEvent event) {
-    event.setCancelled(true);
+    @Override
+    public String getDroppedName(int amount) {
+        return Text.format("health.collectible-label", amount);
+    }
 
-    Player player = (Player)event.getEntity();
+    @Override
+    public void onPickup(EntityPickupItemEvent event) {
+        event.setCancelled(true);
 
-    ItemStack itemStack = event.getItem().getItemStack();
-    if (!Collectible.isValidCollectible(itemStack, "health"))
-      return;
+        Player player = (Player) event.getEntity();
 
-    DataManager itemDataManager = new DataManager(itemStack);
+        ItemStack itemStack = event.getItem().getItemStack();
+        if (!Collectible.isValidCollectible(itemStack, "health"))
+            return;
 
-    int amount = itemDataManager.getInt("amount");
+        DataManager itemDataManager = new DataManager(itemStack);
 
-    double maxHealth = EntityUtil.getMaxHeath(player);
-    int collectedHealth = this.pickupItem(
-        event.getItem(), (int)Math.round(player.getHealth()), (int)maxHealth);
-    if (collectedHealth == 0)
-      return;
-    player.setHealth(
-        GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
-    UIManager.newNotification(
-        player, Text.format("health.collected-notif", collectedHealth));
+        int amount = itemDataManager.getInt("amount");
 
-    // Particles & Sound
-    Location itemLocation = event.getItem().getLocation();
-    player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
-    player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f,
-                                1.0f);
+        double maxHealth = EntityUtil.getMaxHeath(player);
+        int collectedHealth = this.pickupItem(event.getItem(), (int) Math.round(player.getHealth()), (int) maxHealth);
+        if (collectedHealth == 0)
+            return;
+        player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
+        UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
 
-    // Spawn floating text
-    Vector playerDirection = player.getLocation().getDirection();
-    Vector forward =
-        new Vector(playerDirection.getX(), 0, playerDirection.getZ());
-    forward.normalize().multiply(1.5);
+        // Particles & Sound
+        Location itemLocation = event.getItem().getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
+        player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
 
-    //        double amountHearts = ((double) collectedHealth) / 2;
-    //        String amountDisplayed = amountHearts == ((int) amountHearts) ?
-    //                String.valueOf((int) amountHearts) :
-    //                String.valueOf(amountHearts);
-    DisplayText.spawnFloatingText(
-        itemLocation.clone().add(forward),
-        Text.format("health.collected-popup", collectedHealth), 0.0, 30);
-  }
+        // Spawn floating text
+        Vector playerDirection = player.getLocation().getDirection();
+        Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
+        forward.normalize().multiply(1.5);
+
+//        double amountHearts = ((double) collectedHealth) / 2;
+//        String amountDisplayed = amountHearts == ((int) amountHearts) ?
+//                String.valueOf((int) amountHearts) :
+//                String.valueOf(amountHearts);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format("health.collected-popup", collectedHealth), 0.0, 30);
+    }
 }

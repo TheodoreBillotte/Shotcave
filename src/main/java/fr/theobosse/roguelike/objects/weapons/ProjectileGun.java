@@ -12,46 +12,44 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 public class ProjectileGun extends Gun {
-  private final EntityType projectile;
-  private final double projectileSpeed;
-  private final double projectileDamage;
-  private final Material projectileMaterial;
+    private final EntityType projectile;
+    private final double projectileSpeed;
+    private final double projectileDamage;
+    private final Material projectileMaterial;
 
-  public ProjectileGun(ConfigurationSection section) {
-    super(section);
+    public ProjectileGun(ConfigurationSection section) {
+        super(section);
 
-    this.projectile =
-        EntityType.valueOf(section.getString("projectile", "SNOWBALL"));
-    this.projectileSpeed = section.getDouble("projectile-speed", 2);
-    this.projectileDamage = section.getDouble("damage", 0);
-    this.projectileMaterial =
-        Material.valueOf(section.getString("projectile-material", "SNOWBALL"));
-  }
-
-  public void shootBullet(LivingEntity shooter, Vector direction) {
-    Location eyeLocation = shooter.getEyeLocation();
-    World world = shooter.getWorld();
-
-    Projectile projectileEntity =
-        (Projectile)world.spawnEntity(eyeLocation, this.getProjectile());
-    projectileEntity.setVelocity(
-        direction.clone().multiply(this.getProjectileSpeed()));
-
-    // NMS begin
-    if (projectileEntity instanceof ThrowableProjectile) {
-      CraftThrowableProjectile craftProjectile =
-          (CraftThrowableProjectile)projectileEntity;
-      craftProjectile.getHandle().setItem(
-          CraftItemStack.asNMSCopy(new ItemStack(projectileMaterial)));
+        this.projectile = EntityType.valueOf(section.getString("projectile", "SNOWBALL"));
+        this.projectileSpeed = section.getDouble("projectile-speed", 2);
+        this.projectileDamage = section.getDouble("damage", 0);
+        this.projectileMaterial = Material.valueOf(section.getString("projectile-material", "SNOWBALL"));
     }
-    // NMS end
 
-    DataManager dataManager = new DataManager(projectileEntity);
-    dataManager.setString("player-id", shooter.getUniqueId().toString());
-    dataManager.setDouble("damage", this.projectileDamage);
-  }
+    public void shootBullet(LivingEntity shooter, Vector direction) {
+        Location eyeLocation = shooter.getEyeLocation();
+        World world = shooter.getWorld();
 
-  public double getProjectileSpeed() { return projectileSpeed; }
+        Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, this.getProjectile());
+        projectileEntity.setVelocity(direction.clone().multiply(this.getProjectileSpeed()));
 
-  public EntityType getProjectile() { return projectile; }
+        // NMS begin
+        if (projectileEntity instanceof ThrowableProjectile) {
+            CraftThrowableProjectile craftProjectile = (CraftThrowableProjectile) projectileEntity;
+            craftProjectile.getHandle().setItem(CraftItemStack.asNMSCopy(new ItemStack(projectileMaterial)));
+        }
+        // NMS end
+
+        DataManager dataManager = new DataManager(projectileEntity);
+        dataManager.setString("player-id", shooter.getUniqueId().toString());
+        dataManager.setDouble("damage", this.projectileDamage);
+    }
+
+    public double getProjectileSpeed() {
+        return projectileSpeed;
+    }
+
+    public EntityType getProjectile() {
+        return projectile;
+    }
 }

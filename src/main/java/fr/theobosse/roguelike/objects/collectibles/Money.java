@@ -24,47 +24,45 @@ import org.bukkit.util.Vector;
  */
 public class Money extends Collectible {
 
-  public Money() { super("money", Material.EMERALD); }
+    public Money() {
+        super("money", Material.EMERALD);
+    }
 
-  @Override
-  public String getDroppedName(int amount) {
-    return Text.format("money.collectible-label", amount);
-  }
+    @Override
+    public String getDroppedName(int amount) {
+        return Text.format("money.collectible-label", amount);
+    }
 
-  @Override
-  public void onPickup(EntityPickupItemEvent event) {
-    event.setCancelled(true);
-    if (!(event.getEntity() instanceof Player player))
-      return;
+    @Override
+    public void onPickup(EntityPickupItemEvent event) {
+        event.setCancelled(true);
+        if (!(event.getEntity() instanceof Player player))
+            return;
 
-    // Sanity checks
-    Item item = event.getItem();
-    ItemStack itemStack = event.getItem().getItemStack();
-    DataManager itemDataManager = new DataManager(itemStack);
-    if (!Collectible.isValidCollectible(itemStack, "ammo"))
-      return;
+        // Sanity checks
+        Item item = event.getItem();
+        ItemStack itemStack = event.getItem().getItemStack();
+        DataManager itemDataManager = new DataManager(itemStack);
+        if (!Collectible.isValidCollectible(itemStack, "ammo"))
+            return;
 
-    Game game = GameManager.getGame(player);
-    if (game == null)
-      return;
+        Game game = GameManager.getGame(player);
+        if (game == null)
+            return;
 
-    // Collect item
-    item.remove();
-    int collectedAmount = itemDataManager.getInt("amount");
-    game.addMoney(collectedAmount);
-    UIManager.newNotification(
-        player, Text.format("money.collected-notif", collectedAmount));
+        // Collect item
+        item.remove();
+        int collectedAmount = itemDataManager.getInt("amount");
+        game.addMoney(collectedAmount);
+        UIManager.newNotification(player, Text.format("money.collected-notif", collectedAmount));
 
-    // Particles & Sound
-    Location itemLocation = event.getItem().getLocation();
-    player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
-    player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f,
-                                1.0f);
-    player.getWorld().playSound(itemLocation, Sound.ITEM_ARMOR_EQUIP_IRON, 1.0f,
-                                1.0f);
+        // Particles & Sound
+        Location itemLocation = event.getItem().getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
+        player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        player.getWorld().playSound(itemLocation, Sound.ITEM_ARMOR_EQUIP_IRON, 1.0f, 1.0f);
 
-    // Spawn floating text
-    spawnFloatingText(player, "money.collected-popup", collectedAmount,
-                      itemLocation);
-  }
+        // Spawn floating text
+        spawnFloatingText(player, "money.collected-popup", collectedAmount, itemLocation);
+    }
 }

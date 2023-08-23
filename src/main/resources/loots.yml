@@ -144,8 +144,6 @@ barrel:
       loot-id: random-low-tier-armor
       probability: 50
 
-
-
 ########################### Enemy loot ################################
 
 loot-zombie:

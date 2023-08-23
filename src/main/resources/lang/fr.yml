@@ -176,11 +176,11 @@ command:
     already-in-game-other: "§cCe joueur est déjà dans une partie."
 
     # Affichage des informations sur la partie
-    info:           "§aInformations sur la partie :"
-    info-name:      "§a- Nom : §2{0}"
+    info: "§aInformations sur la partie :"
+    info-name: "§a- Nom : §2{0}"
     info-structure: "§a- Structure : §2{0}"
-    info-players:   "§a- Joueurs (§2{0}§a) : §2{1}"
-    info-mobs:      "§a- Monstres (§2{0}§a)"
+    info-players: "§a- Joueurs (§2{0}§a) : §2{1}"
+    info-mobs: "§a- Monstres (§2{0}§a)"
 
     cleared: "§aVous avez vidé la partie."
     structure-does-not-exist: "§cCette structure de partie n'existe pas."

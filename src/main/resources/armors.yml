@@ -31,7 +31,6 @@ MushroomHood:
 
 ########################### TNT Armor ################################
 
-
 TNTChestplate:
   defense: 3
   item:
@@ -122,7 +121,6 @@ HighVisLeggings:
     trim:
       pattern: COAST
       material: IRON
-
 
 HighVisBoots:
   defense: 1
@@ -429,5 +427,3 @@ DebugChestplate:
   melee-damage: 1000
   cooldown-reduction: 100
   summon-life-duration: 500
-
-

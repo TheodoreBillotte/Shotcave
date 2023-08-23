@@ -39,7 +39,7 @@ public class MeleeWeapon extends Weapon {
             return;
         }
 
-        player.setCooldown(itemStack.getType(), (int) Math.max(getCooldown() * (1 - Armor.getPlayerAttackSpeedIncrease(player) / 100), 0));
+        player.setCooldown(itemStack.getType(), (int) Math.max(getCooldown() * (1 - Armor.getAttackSpeedIncrease(player) / 100), 0));
 
         // Apply effects
         Enemy enemy = Enemy.getEnemy(victim);

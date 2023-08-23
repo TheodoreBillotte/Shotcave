@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
+import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -45,6 +46,7 @@ public class Health extends Collectible {
         if (collectedHealth == 0)
             return;
         player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
+        UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
 
         // Particles & Sound
         Location itemLocation = event.getItem().getLocation();

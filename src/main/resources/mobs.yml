@@ -8,6 +8,48 @@ Zombie:
   is-mean: true
   loot-id: loot-zombie
 
+TestRaycast:
+  hp: 10
+  name: "Gunner Zombie"
+  damage: 1
+  speed: 1
+  xp: 10
+  entity-type: ZOMBIE
+  is-mean: true
+  loot-id: loot-minerzombie
+  equipment:
+    main:
+      type: WEAPON
+      weapon-type: Pistol
+
+TestRaycastTravelling:
+  hp: 10
+  name: "Gunner Zombie"
+  damage: 1
+  speed: 1
+  xp: 10
+  entity-type: ZOMBIE
+  is-mean: true
+  loot-id: loot-minerzombie
+  equipment:
+    main:
+      type: WEAPON
+      weapon-type: Keytar
+
+TestProjectile:
+  hp: 10
+  name: "Gunner Zombie"
+  damage: 1
+  speed: 1
+  xp: 10
+  entity-type: ZOMBIE
+  is-mean: true
+  loot-id: loot-minerzombie
+  equipment:
+    main:
+      type: WEAPON
+      weapon-type: PotatoCannon
+
 MinerZombie:
   hp: 10
   name: "Miner Zombie"

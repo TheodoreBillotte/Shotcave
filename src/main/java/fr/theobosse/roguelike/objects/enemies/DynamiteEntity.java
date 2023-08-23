@@ -9,6 +9,7 @@ import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -29,7 +30,7 @@ public class DynamiteEntity extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location baseLoc, Game game, boolean isBoss, Player summoner) {
+    public Entity spawn(Location baseLoc, Game game, boolean isBoss, LivingEntity summoner) {
         Location sourceLoc = GameUtil.findLowestSolidBlock(baseLoc);
         sourceLoc = sourceLoc.clone().add(0, 0.1, 0);
 

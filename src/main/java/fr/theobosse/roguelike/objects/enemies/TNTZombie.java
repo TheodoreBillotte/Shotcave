@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
 public class TNTZombie extends Enemy {
@@ -20,7 +21,7 @@ public class TNTZombie extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, Player summoner) {
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
         Entity entity = super.spawn(loc, game, isBoss, summoner);
 
         DataManager data = new DataManager(entity);

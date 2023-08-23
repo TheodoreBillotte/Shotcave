@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.SkullCreator;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
+import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -71,6 +72,7 @@ public class Ammo extends Collectible {
         weaponDataManager.add("ammo", collectedAmount);
         weaponDataManager.setDouble("last-collected-ammo-time", System.currentTimeMillis());
         weaponDataManager.setInt("last-collected-ammo-amount", collectedAmount);
+        UIManager.newNotification(player, Text.format("ammo.collected-notif", collectedAmount));
 
         gun.update(player.getInventory().getItemInMainHand());
 

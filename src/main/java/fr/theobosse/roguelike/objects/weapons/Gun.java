@@ -4,19 +4,16 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
@@ -62,9 +59,12 @@ public abstract class Gun extends Weapon {
         this.itemLore = new ItemLore();
     }
 
-    public boolean shoot(Player player) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        DataManager container = getWeaponData(player);
+    public boolean shoot(LivingEntity shooter) {
+        if (shooter.getEquipment() == null)
+            return false;
+
+        ItemStack itemStack = shooter.getEquipment().getItemInMainHand();
+        DataManager container = getWeaponData(shooter);
         if (container == null) {
             return false;
         }
@@ -73,12 +73,14 @@ public abstract class Gun extends Weapon {
         if (!(Weapon.getWeapon(id) instanceof Gun weapon))
             return false;
 
-        DataManager weaponDataManager = Weapon.getWeaponData(player);
-        Location playerLocation = player.getLocation();
+        DataManager weaponDataManager = Weapon.getWeaponData(shooter);
+        Location playerLocation = shooter.getLocation();
 
         // check for Cooldown and Ammo
-        if (player.getCooldown(itemStack.getType()) > 0 || weaponDataManager == null)
-            return false;
+        if (shooter instanceof Player player) {
+            if (player.getCooldown(itemStack.getType()) > 0 || weaponDataManager == null)
+                return false;
+        }
 
         int ammo = weaponDataManager.getInt("ammo");
         if (ammo < weapon.getAmmoPerShot()) {
@@ -97,10 +99,10 @@ public abstract class Gun extends Weapon {
             Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
 
                 for (int i = 0; i < weapon.numberBullets; i++) {
-                    Location location = player.getLocation().clone();
+                    Location location = shooter.getLocation().clone();
                     location.setPitch(location.getPitch() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
                     location.setYaw(location.getYaw() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
-                    weapon.shootBullet(player, location.getDirection());
+                    weapon.shootBullet(shooter, location.getDirection());
 
                     if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
                         weapon.noAmmoSound.play(location);
@@ -112,7 +114,8 @@ public abstract class Gun extends Weapon {
         }
 
         // Reset cooldown
-        player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getPlayerCooldownReduction(player) / 100)), 0));
+        if (shooter instanceof Player player)
+            player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getCooldownReduction(shooter) / 100)), 0));
         return true;
     }
 
@@ -135,7 +138,7 @@ public abstract class Gun extends Weapon {
         this.getItemLore().applyLore(itemStack, true);
     }
 
-    public abstract void shootBullet(Player player, Vector direction);
+    public abstract void shootBullet(LivingEntity shooter, Vector direction);
 
     @Override
     public ItemStack build() {
@@ -181,13 +184,15 @@ public abstract class Gun extends Weapon {
 
     }
 
-    public void onHit(Player player, Damageable hitEntity) {
+    public void onHit(LivingEntity shooter, Damageable hitEntity) {
         Enemy enemy = Enemy.getEnemy(hitEntity);
         if (enemy != null) {
-            double armorDamageBoost = Armor.getPlayerBulletDamage(player);
+            double armorDamageBoost = Armor.getBulletDamage(shooter);
             double damage = getDamage() * (1 + ((armorDamageBoost / 100)));
-            enemy.damage(hitEntity, player, damage, DamageReason.RAYCAST);
+            enemy.damage(hitEntity, shooter, damage, DamageReason.RAYCAST);
             this.applyEffects(enemy, hitEntity);
+        } else {
+            hitEntity.damage(getDamage());
         }
     }
 

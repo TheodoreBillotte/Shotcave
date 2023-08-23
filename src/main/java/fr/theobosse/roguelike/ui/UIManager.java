@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.ui;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
@@ -10,21 +11,30 @@ import fr.theobosse.roguelike.translation.Text;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.checkerframework.checker.guieffect.qual.UI;
 
-import javax.xml.crypto.Data;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Queue;
 
-public class UIManager extends BukkitRunnable {
-    // TODO: finir PlayerUI pour avoir un système robuste d'UI (hashmap player -> UI ?)
-    private final long notificationTime = 1500;
 
-    public UIManager() {
-        super();
+public class UIManager {
+    private static UIRunnable runnable;
+
+    public static void load() {
+        runnable = new UIRunnable();
+        runnable.runTaskTimer(RogueLike.instance, 0L, 5L);
     }
+
+    public static void newNotification(Player player, String message) {
+        runnable.newNotification(player, message);
+    }
+
 
     public static String getBar(int value, int maxValue, int barSize) {
         return getBar(value, maxValue, barSize, "§f");
@@ -53,80 +63,5 @@ public class UIManager extends BukkitRunnable {
         }
         //barStr.append("§f]");
         return barStr.toString();
-    }
-
-    @Override
-    public void run() {
-        Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
-        for (Player player : playerList) {
-            GamePlayer gamePlayer = GameManager.getGamePlayer(player);
-            if (gamePlayer != null && gamePlayer.isGhost()) {
-                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.you-are-ghost")));
-                continue;
-            }
-
-            StringBuilder message = new StringBuilder();
-            boolean separator = false;
-
-            // Display weapon info
-            ItemStack itemStack = player.getInventory().getItemInMainHand();
-            Weapon weapon          = Weapon.getWeapon(itemStack);
-            DataManager weaponData = Weapon.getWeaponData(itemStack);
-            if (weaponData != null && weapon instanceof Gun gun) {
-                showAmmoInXpBar(player, gun, weaponData);
-            } else {
-                player.setExp(0);
-                player.setLevel(0);
-            }
-
-            Game game = GameManager.getGame(player);
-            if (game != null) {
-                appendMoneyInfo(message, game, separator);
-                separator = true;
-            }
-
-            // Print hotbar text
-            player.spigot().sendMessage(
-                    ChatMessageType.ACTION_BAR,
-                    TextComponent.fromLegacyText(message.toString())
-            );
-        }
-    }
-
-    private void showAmmoInXpBar(Player player, Gun weapon, DataManager weaponData) {
-        int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
-        int maxAmmo = weapon.getMaxAmmo();
-        double ratio = ((double) ammo) / ((double) maxAmmo);
-
-        player.setExp((float) ratio);
-        player.setLevel(ammo);
-    }
-
-    private void appendGunAmmoBar(StringBuilder message, DataManager weaponData, Gun gun) {
-        int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
-        int maxAmmo = gun.getMaxAmmo();
-        double ratio = ((double) ammo) / ((double) maxAmmo);
-        String color = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
-        message.append("§6⛄ §r§6");
-        message.append(Text.get("ammo.name"));
-        message.append(" " + color + ammo + " ");
-
-        // Little "(+42)" text when ammo collected
-        if (weaponData.containsDouble("last-collected-ammo-time") && weaponData.containsInt("last-collected-ammo-amount")) {
-            if (((double) System.currentTimeMillis()) - weaponData.getDouble("last-collected-ammo-time") <= this.notificationTime) {
-                message.append("§6(+" + weaponData.getInt("last-collected-ammo-amount") + ") ");
-            }
-        }
-        message.append(getBar(ammo, maxAmmo, Math.min(maxAmmo / 5, 30), color));
-    }
-
-    private void appendMoneyInfo(StringBuilder message, Game game, boolean separator) {
-        if (separator)
-            message.append(" §r· ");
-        message.append("§a♦ " + Text.get("money.name") + " §r" + game.getMoney());
-
-        if (System.currentTimeMillis() - game.getLastCollectedMoneyTimeMillis() <= this.notificationTime) {
-            message.append(" §2(+" + game.getLastCollectedMoneyAmount() + ")");
-        }
     }
 }

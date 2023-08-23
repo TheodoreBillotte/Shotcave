@@ -27,13 +27,11 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
-import javax.xml.crypto.Data;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -197,11 +195,11 @@ public class Enemy {
         return spawn(loc, game, false, null);
     }
 
-    public Entity spawn(Location loc, Player player) {
-        return spawn(loc, null, false, player);
+    public Entity spawn(Location loc, LivingEntity summoner) {
+        return spawn(loc, null, false, summoner);
     }
 
-    public Entity spawn(Location loc, Game game, boolean isBoss, Player summoner) {
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
         if (loc.getWorld() == null)
             return null;
 
@@ -209,7 +207,7 @@ public class Enemy {
         return assignProperties(spawnedEntity, game, isBoss, summoner);
     }
 
-    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable Player summoner) {
+    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner) {
         DataManager dataManager = new DataManager(entity);
         GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
         dataManager.setString("type", "enemy");
@@ -253,7 +251,7 @@ public class Enemy {
         int lifeDuration = lifespan;
 
         if (summoner != null)
-            lifeDuration = (int) (lifespan * (1 + Armor.getPlayerSummonLifeDuration(summoner) / 100));
+            lifeDuration = (int) (lifespan * (1 + Armor.getSummonLifeDuration(summoner) / 100));
 
         if (!isMean && lifespan != -1) {
             final int[] mobLifeDurationLeft = {lifeDuration};

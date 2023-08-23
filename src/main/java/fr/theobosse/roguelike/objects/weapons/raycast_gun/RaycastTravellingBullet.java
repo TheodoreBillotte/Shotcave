@@ -3,7 +3,7 @@ package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
@@ -17,12 +17,12 @@ public class RaycastTravellingBullet extends BukkitRunnable {
     Vector bulletDir;
     double range;
     RaycastGun weapon;
-    Player player;
+    LivingEntity shooter;
 
-    public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, Player player) {
+    public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, LivingEntity shooter) {
         this.weapon = weapon;
         this.world = bulletLoc.getWorld();
-        this.player = player;
+        this.shooter = shooter;
 
         this.bulletLoc = bulletLoc.clone();
         this.bulletDir = bulletDir.clone();
@@ -35,15 +35,15 @@ public class RaycastTravellingBullet extends BukkitRunnable {
         Vector tickVelocity = bulletDir.clone().multiply(tickVelAmount); // Amount to travel during this iteration
     
         RayTraceResult rayTraceResult = this.world.rayTrace(bulletLoc, bulletDir, tickVelAmount,
-            FluidCollisionMode.NEVER, true, 0.2, weapon.getHitCondition(this.player)
+            FluidCollisionMode.NEVER, true, 0.2, weapon.getHitCondition(this.shooter)
         );
     
         if (rayTraceResult != null) {
-            weapon.onRaytraceHit(rayTraceResult, bulletLoc, player);
+            weapon.onRaytraceHit(rayTraceResult, bulletLoc, shooter);
             this.cancel();
         }
         // Disable particles if they're too close to the eyes
-        if (bulletLoc.distanceSquared(player.getEyeLocation()) >= 0.25 * 0.25)
+        if (bulletLoc.distanceSquared(shooter.getEyeLocation()) >= 0.25 * 0.25)
             weapon.spawnParticlesLine(bulletLoc, bulletDir, tickVelAmount, particleProgress);
     
         bulletLoc.add(tickVelocity);

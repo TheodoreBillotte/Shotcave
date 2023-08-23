@@ -238,16 +238,19 @@ game:
 ammo:
   name: "Ammo"
   collectible-label: "§6⛄ §r§6Ammo" # Name tag label above the dropped ammo item
-  collected-popup: "§6+{0} ⛄" # Floating text spawning in front of the player after picking up an ammo collectible (i.e., "+30 ammo")
+  collected-popup: "§6+{0} ⛄" # Floating text spawning in front of the player after picking up an ammo collectible (i.e., "+30 [ammo symbol]")
+  collected-notif: "§6+{0} ⛄ ammo" # Notification that shows up in hotbar
 
 health:
   collectible-label: "§c{0} ❤"
   collected-popup: "§c+{0} ❤"
+  collected-notif: "§c+{0} ❤" # Notification that shows up in hotbar
 
 money:
   name: "Money"
   collectible-label: "§a{0} ♦"
   collected-popup: "§a+{0} ♦"
+  collected-notif: "§6+{0} ⛄ money" # Notification that shows up in hotbar
 
 ui:
   health-bar: "§c❤ {0} {1}" # Example: "❤ 6 ||||||...."

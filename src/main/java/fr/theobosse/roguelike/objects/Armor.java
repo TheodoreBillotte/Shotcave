@@ -5,7 +5,7 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -94,23 +94,27 @@ public class Armor extends ItemStack {
     }
 
     @Nullable
-    public static Armor getHelmet(Player player) {
-        return getArmor(player.getEquipment().getHelmet());
+    public static Armor getHelmet(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        return getArmor(entity.getEquipment().getHelmet());
     }
 
     @Nullable
-    public static Armor getChestplate(Player player) {
-        return getArmor(player.getEquipment().getChestplate());
+    public static Armor getChestplate(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        return getArmor(entity.getEquipment().getChestplate());
     }
 
     @Nullable
-    public static Armor getLeggings(Player player) {
-        return getArmor(player.getEquipment().getLeggings());
+    public static Armor getLeggings(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        return getArmor(entity.getEquipment().getLeggings());
     }
 
     @Nullable
-    public static Armor getBoots(Player player) {
-        return getArmor(player.getEquipment().getBoots());
+    public static Armor getBoots(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        return getArmor(entity.getEquipment().getBoots());
     }
 
     @Nullable
@@ -129,115 +133,146 @@ public class Armor extends ItemStack {
         return getArmor(id);
     }
 
-    public static DataManager getHelmetData(Player player) {
-        ItemStack itemStack = player.getEquipment().getHelmet();
+    @Nullable
+    public static DataManager getHelmetData(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        ItemStack itemStack = entity.getEquipment().getHelmet();
         return getArmorData(itemStack);
     }
 
-    public static DataManager getChestplateData(Player player) {
-        ItemStack itemStack = player.getEquipment().getChestplate();
+    @Nullable
+    public static DataManager getChestplateData(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        ItemStack itemStack = entity.getEquipment().getChestplate();
         return getArmorData(itemStack);
     }
 
-    public static DataManager getLeggingsData(Player player) {
-        ItemStack itemStack = player.getEquipment().getLeggings();
+    @Nullable
+    public static DataManager getLeggingsData(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        ItemStack itemStack = entity.getEquipment().getLeggings();
         return getArmorData(itemStack);
     }
 
-    public static DataManager getBootsData(Player player) {
-        ItemStack itemStack = player.getEquipment().getBoots();
+    @Nullable
+    public static DataManager getBootsData(LivingEntity entity) {
+        if (entity.getEquipment() == null) return null;
+        ItemStack itemStack = entity.getEquipment().getBoots();
         return getArmorData(itemStack);
     }
 
     @Nullable
     public static DataManager getArmorData(ItemStack itemStack) {
+        if (itemStack == null) return null;
         ItemMeta itemMeta = itemStack.getItemMeta();
         if (itemMeta == null || !isArmor(itemStack))
             return null;
         return new DataManager(itemStack);
     }
 
-    public static double getPlayerBulletDamage(Player player) {
+    public static double getBulletDamage(LivingEntity entity) {
         double bulletDamage = 0;
-        if (getHelmet(player) != null) {
-            bulletDamage += getHelmet(player).getBulletDamage();
+        Armor helmet = getHelmet(entity);
+        if (helmet != null) {
+            bulletDamage += helmet.getBulletDamage();
         }
-        if (getChestplate(player) != null) {
-            bulletDamage += getChestplate(player).getBulletDamage();
+        Armor chestplate = getHelmet(entity);
+        if (chestplate != null) {
+            bulletDamage += chestplate.getBulletDamage();
         }
-        if (getLeggings(player) != null) {
-            bulletDamage += getLeggings(player).getBulletDamage();
+        Armor leggings = getHelmet(entity);
+        if (leggings != null) {
+            bulletDamage += leggings.getBulletDamage();
         }
-        if (getBoots(player) != null) {
-            bulletDamage += getBoots(player).getBulletDamage();
+        Armor boots = getHelmet(entity);
+        if (boots != null) {
+            bulletDamage += boots.getBulletDamage();
         }
         return bulletDamage;
     }
 
-    public static double getPlayerMeleeDamage(Player player) {
+    public static double getMeleeDamage(LivingEntity entity) {
         double meleeDamage = 0;
-        if (getHelmet(player) != null) {
-            meleeDamage += getHelmet(player).getMeleeDamage();
+        Armor helmet = getHelmet(entity);
+        if (helmet != null) {
+            meleeDamage += helmet.getMeleeDamage();
         }
-        if (getChestplate(player) != null) {
-            meleeDamage += getChestplate(player).getMeleeDamage();
+        Armor chestplate = getHelmet(entity);
+        if (chestplate != null) {
+            meleeDamage += chestplate.getMeleeDamage();
         }
-        if (getLeggings(player) != null) {
-            meleeDamage += getLeggings(player).getMeleeDamage();
+        Armor leggings = getHelmet(entity);
+        if (leggings != null) {
+            meleeDamage += leggings.getMeleeDamage();
         }
-        if (getBoots(player) != null) {
-            meleeDamage += getBoots(player).getMeleeDamage();
+        Armor boots = getHelmet(entity);
+        if (boots != null) {
+            meleeDamage += boots.getMeleeDamage();
         }
         return meleeDamage;
     }
 
-    public static double getPlayerCooldownReduction(Player player) {
+    public static double getCooldownReduction(LivingEntity entity) {
         double cooldownReduction = 0;
-        if (getHelmet(player) != null) {
-            cooldownReduction += getHelmet(player).getCooldownReduction();
+        Armor helmet = getHelmet(entity);
+        if (helmet != null) {
+            cooldownReduction += helmet.getCooldownReduction();
         }
-        if (getChestplate(player) != null) {
-            cooldownReduction += getChestplate(player).getCooldownReduction();
+        Armor chestplate = getChestplate(entity);
+        if (chestplate != null) {
+            cooldownReduction += chestplate.getCooldownReduction();
         }
-        if (getLeggings(player) != null) {
-            cooldownReduction += getLeggings(player).getCooldownReduction();
+        Armor leggings = getLeggings(entity);
+        if (leggings != null) {
+            cooldownReduction += leggings.getCooldownReduction();
         }
-        if (getBoots(player) != null) {
-            cooldownReduction += getBoots(player).getCooldownReduction();
+        Armor boots = getBoots(entity);
+        if (boots != null) {
+            cooldownReduction += boots.getCooldownReduction();
         }
         return cooldownReduction;
     }
 
-    public static double getPlayerAttackSpeedIncrease(Player player) {
+    public static double getAttackSpeedIncrease(LivingEntity entity) {
         double attackSpeedIncrease = 0;
-        if (getHelmet(player) != null) {
-            attackSpeedIncrease += getHelmet(player).getAttackSpeed();
+        Armor helmet = getHelmet(entity);
+        if (helmet != null) {
+            attackSpeedIncrease += helmet.getAttackSpeed();
         }
-        if (getChestplate(player) != null) {
-            attackSpeedIncrease += getChestplate(player).getAttackSpeed();
+        Armor chestplate = getChestplate(entity);
+        if (chestplate != null) {
+            attackSpeedIncrease += chestplate.getAttackSpeed();
         }
-        if (getLeggings(player) != null) {
-            attackSpeedIncrease += getLeggings(player).getAttackSpeed();
+        Armor leggings = getLeggings(entity);
+        if (leggings != null) {
+            attackSpeedIncrease += leggings.getAttackSpeed();
         }
-        if (getBoots(player) != null) {
-            attackSpeedIncrease += getBoots(player).getAttackSpeed();
+        Armor boots = getBoots(entity);
+        if (boots != null) {
+            attackSpeedIncrease += boots.getAttackSpeed();
         }
         return attackSpeedIncrease;
     }
 
-    public static double getPlayerSummonLifeDuration(Player player) {
+    public static double getSummonLifeDuration(LivingEntity entity) {
+        if (entity == null)
+            return 0;
         double SummonLifeDuration = 0;
-        if (getHelmet(player) != null) {
-            SummonLifeDuration += getHelmet(player).getSummonLifeDuration();
+        Armor helmet = getHelmet(entity);
+        if (helmet != null) {
+            SummonLifeDuration += helmet.getSummonLifeDuration();
         }
-        if (getChestplate(player) != null) {
-            SummonLifeDuration += getChestplate(player).getSummonLifeDuration();
+        Armor chestplate = getChestplate(entity);
+        if (chestplate != null) {
+            SummonLifeDuration += chestplate.getSummonLifeDuration();
         }
-        if (getLeggings(player) != null) {
-            SummonLifeDuration += getLeggings(player).getSummonLifeDuration();
+        Armor leggings = getLeggings(entity);
+        if (leggings != null) {
+            SummonLifeDuration += leggings.getSummonLifeDuration();
         }
-        if (getBoots(player) != null) {
-            SummonLifeDuration += getBoots(player).getSummonLifeDuration();
+        Armor boots = getBoots(entity);
+        if (boots != null) {
+            SummonLifeDuration += boots.getSummonLifeDuration();
         }
         return SummonLifeDuration;
     }

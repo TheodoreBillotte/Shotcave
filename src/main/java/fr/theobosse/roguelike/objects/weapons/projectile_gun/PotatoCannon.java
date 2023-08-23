@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -23,19 +24,19 @@ public class PotatoCannon extends ProjectileGun{
         this.specialShotDamage = section.getDouble("special-shot-damage", this.getDamage() * 3);
     }
     @Override
-    public void shootBullet(Player player, Vector direction, Material projectileMaterial , Double projectileDamage){
+    public void shootBullet(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage){
 
-        DataManager weaponDataManager = Weapon.getWeaponData(player);
+        DataManager weaponDataManager = Weapon.getWeaponData(shooter);
         if (!weaponDataManager.containsDouble("special-shot-count")){DebugUtil.warning("special-shot-count not found");}
 
         if (weaponDataManager.getDouble("special-shot-count") == specialShotCount){
 
             weaponDataManager.setDouble("special-shot-count" , 1);
-            super.shootBullet(player, direction, specialShotMaterial , specialShotDamage);
+            super.shootBullet(shooter, direction, specialShotMaterial, specialShotDamage);
 
         }else{
             weaponDataManager.add("special-shot-count" , 1);
-            super.shootBullet(player, direction, projectileMaterial , projectileDamage);
+            super.shootBullet(shooter, direction, projectileMaterial , projectileDamage);
         }
 
     }

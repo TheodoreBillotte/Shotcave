@@ -5,10 +5,7 @@ import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
-import org.bukkit.entity.Tameable;
+import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.ProjectileHitEvent;
@@ -35,12 +32,18 @@ public class ProjectileLandingEvent implements Listener {
 
         if (!projectileDataManager.containsString("player-id")) return;
         if (projectileDataManager.containsDouble("damage")) {
+            double damage = projectileDataManager.getDouble("damage");
             Entity hitEntity = event.getHitEntity();
-            if (Enemy.isEnemy(hitEntity)) {
-                Enemy hitEnemy = Enemy.getEnemy(hitEntity);
-                Player attacker = Bukkit.getPlayer(UUID.fromString(projectileDataManager.getString("player-id")));
+            if (hitEntity instanceof Damageable damageable) {
+                if (Enemy.isEnemy(hitEntity)) {
+                    Enemy hitEnemy = Enemy.getEnemy(hitEntity);
+                    Player attacker = Bukkit.getPlayer(UUID.fromString(projectileDataManager.getString("player-id")));
 
-                hitEnemy.damage(hitEntity, attacker, projectileDataManager.getDouble("damage"), DamageReason.PROJECTILE);
+                    hitEnemy.damage(hitEntity, attacker, damage, DamageReason.PROJECTILE);
+                } else {
+                    damageable.damage(damage);
+                }
+
             }
         }
 

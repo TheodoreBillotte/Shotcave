@@ -47,7 +47,6 @@ public class Text {
         }
 
         verifyMissingTranslations(defaultLanguageId);
-        // TODO: check for missing translations, warn the console & default to defaultLanguage
     }
 
     private static void verifyMissingTranslations(String defaultLangId) {

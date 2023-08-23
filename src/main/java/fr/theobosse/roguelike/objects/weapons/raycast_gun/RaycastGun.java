@@ -12,6 +12,7 @@ import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.MainHand;
 import org.bukkit.persistence.PersistentDataType;
@@ -60,53 +61,54 @@ public class RaycastGun extends Gun {
             itemLore.add(Text.format("weapon.lore.bullet-speed", this.bulletSpeed), 4);
     }
 
-    public void shootBullet(Player player, Vector shootDirection) {
+    public void shootBullet(LivingEntity shooter, Vector shootDirection) {
         if (this.bulletSpeed == 0)
-            shootInstantBullet(player, shootDirection);
+            shootInstantBullet(shooter, shootDirection);
         else
-            shootTravellingBullet(player, shootDirection);
+            shootTravellingBullet(shooter, shootDirection);
     }
 
     /**
      * Emulates a bullet that travels gradually through time to its destination.
      *
-     * @param player         The player that is shooting
+     * @param shooter         The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
-    public void shootTravellingBullet(Player player, Vector shootDirection) {
-        Location eyeLocation = player.getEyeLocation();
+    public void shootTravellingBullet(LivingEntity shooter, Vector shootDirection) {
+        Location eyeLocation = shooter.getEyeLocation();
 
-        BukkitRunnable runnable = new RaycastTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, player);
+        BukkitRunnable runnable = new RaycastTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);
         runnable.runTaskTimer(RogueLike.instance, 0, 1);
     }
 
     /**
      * Emulates a bullet that travels instantly to its destination.
      *
-     * @param player         The player that is shooting
+     * @param shooter         The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
     // TODO: shootDirection is useless, remove it
-    public void shootInstantBullet(Player player, Vector shootDirection) {
+    public void shootInstantBullet(LivingEntity shooter, Vector shootDirection) {
         RaycastGun weapon = this;
-        World world = player.getWorld();
+        World world = shooter.getWorld();
         double localRange = getRandomRange();
 
-        Location eyeLocation = player.getEyeLocation();
+        Location eyeLocation = shooter.getEyeLocation();
 
-        Predicate<Entity> hitCondition = getHitCondition(player);
+        Predicate<Entity> hitCondition = getHitCondition(shooter);
 
         RayTraceResult rayTraceResult = world.rayTrace(eyeLocation, shootDirection, localRange,
                 FluidCollisionMode.NEVER, true, 0.2, hitCondition
         );
         if (rayTraceResult != null)
-            onRaytraceHit(rayTraceResult, eyeLocation, player);
+            onRaytraceHit(rayTraceResult, eyeLocation, shooter);
 
         // Particles
         Location endLocation = getBulletEndLocation(rayTraceResult, eyeLocation, shootDirection, localRange);
         double maxDist = (rayTraceResult == null) ? localRange : eyeLocation.distance(endLocation);
 
-        Location startLocation = getBulletStartLocation(eyeLocation, shootDirection, player.getMainHand());
+        MainHand hand = (shooter instanceof Player player) ? player.getMainHand() : MainHand.RIGHT;
+        Location startLocation = getBulletStartLocation(eyeLocation, shootDirection, hand);
         Vector particleDirection = endLocation.toVector().subtract(startLocation.toVector()).normalize();
 
         spawnParticlesLine(startLocation, particleDirection, maxDist);
@@ -157,7 +159,7 @@ public class RaycastGun extends Gun {
         }
     }
 
-    public void onRaytraceHit(RayTraceResult rayTraceResult, Location startLoc, Player player) {
+    public void onRaytraceHit(RayTraceResult rayTraceResult, Location startLoc, LivingEntity shooter) {
         World world = startLoc.getWorld();
         assert world != null;
         Block hitBlock = rayTraceResult.getHitBlock();
@@ -184,9 +186,7 @@ public class RaycastGun extends Gun {
         } else if (rayTraceResult.getHitEntity() != null) {
             // Hit entity
             Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
-
-            DataManager data = new DataManager(hitEntity);
-            this.onHit(player, hitEntity);
+            this.onHit(shooter, hitEntity);
 
         }
     }

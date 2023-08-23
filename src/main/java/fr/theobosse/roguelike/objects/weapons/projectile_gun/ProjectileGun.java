@@ -8,10 +8,7 @@ import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.craftbukkit.v1_20_R1.entity.CraftThrowableProjectile;
 import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
-import org.bukkit.entity.ThrowableProjectile;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
@@ -31,11 +28,13 @@ public class ProjectileGun extends Gun {
     }
 
 
-    public void shootBullet(Player player, Vector direction) { shootBullet(player, direction, projectileMaterial , projectileDamage);}
+    public void shootBullet(LivingEntity shooter, Vector direction) {
+        shootBullet(shooter, direction, projectileMaterial , projectileDamage);
+    }
 
-    public void shootBullet(Player player, Vector direction, Material projectileMaterial , Double projectileDamage) {
-        Location eyeLocation = player.getEyeLocation();
-        World world = player.getWorld();
+    public void shootBullet(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
+        Location eyeLocation = shooter.getEyeLocation();
+        World world = shooter.getWorld();
 
         Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, this.getProjectile());
         projectileEntity.setVelocity(direction.clone().multiply(this.getProjectileSpeed()));
@@ -48,7 +47,7 @@ public class ProjectileGun extends Gun {
         // NMS end
 
         DataManager dataManager = new DataManager(projectileEntity);
-        dataManager.setString("player-id", player.getUniqueId().toString());
+        dataManager.setString("player-id", shooter.getUniqueId().toString());
         dataManager.setDouble("damage", projectileDamage);
     }
 

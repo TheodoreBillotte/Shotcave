@@ -406,7 +406,7 @@ public class Enemy {
                   }
 
                   //((ExperienceOrb) entity.getWorld().spawn(loc,
-                  //Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
+                  // Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
                   enemy.getLootTableManager().dropRandomItems(
                       entity.getLocation());
 

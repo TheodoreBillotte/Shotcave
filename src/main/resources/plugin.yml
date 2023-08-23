@@ -1,28 +1,28 @@
 name: RogueLike
-version: '${project.version}'
+version: "${project.version}"
 main: fr.theobosse.roguelike.RogueLike
 api-version: 1.20
 prefix: RogueLike
-authors: [ Theobosse, Yolwoocle, Gouspourd ]
+authors: [Theobosse, Yolwoocle, Gouspourd]
 description: Roguelike Minecraft plugin by a bunch of dumb people :))))
 website: yolwoocle.github.io
 commands:
   weapon:
-    aliases: [ wp ]
+    aliases: [wp]
     description: Give specific weapon to a player
   armor:
-    aliases: [ am ]
+    aliases: [am]
     description: Give specific armor to a player
   mob:
     description: Spawn custom mobs
   lootcrate:
-    aliases: [ lc ]
+    aliases: [lc]
     description: Spawn loot crate at your location
   ammo:
     description: Give ammo to a player
     usage: /ammo <quantity> [player|@drop]
   health:
-    aliases: [ hp ]
+    aliases: [hp]
     description: Give health collectibles to a player
     usage: /health <quantity> [player|@drop]
   money:
@@ -32,7 +32,7 @@ commands:
     description: Give full hunger to a player
     usage: /feed [player]
   generate:
-    aliases: [ gen ]
+    aliases: [gen]
     description: Generate a dungeon
   room:
     description: Manage rooms

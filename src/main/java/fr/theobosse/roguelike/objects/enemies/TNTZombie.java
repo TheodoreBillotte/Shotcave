@@ -10,44 +10,44 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
 public class TNTZombie extends Enemy {
-    private final double explosionRange;
-    private final double explosionDamage;
+  private final double explosionRange;
+  private final double explosionDamage;
 
-    public TNTZombie(ConfigurationSection config) {
-        super(config);
+  public TNTZombie(ConfigurationSection config) {
+    super(config);
 
-        this.explosionRange = config.getDouble("explosion-range", 5.0);
-        this.explosionDamage = config.getDouble("explosion-damage", 15.0);
+    this.explosionRange = config.getDouble("explosion-range", 5.0);
+    this.explosionDamage = config.getDouble("explosion-damage", 15.0);
+  }
+
+  @Override
+  public Entity spawn(Location loc, Game game, boolean isBoss,
+                      LivingEntity summoner) {
+    Entity entity = super.spawn(loc, game, isBoss, summoner);
+
+    DataManager data = new DataManager(entity);
+    data.setBoolean("has-exploded", false);
+    data.setBoolean("is-explosive", true);
+
+    return entity;
+  }
+
+  @Override
+  public boolean die(Entity entity) {
+    boolean success = super.die(entity);
+
+    if (!success)
+      return false;
+
+    DataManager data = new DataManager(entity);
+    if (data.containsBoolean("has-exploded") &&
+        !data.getBoolean("has-exploded")) {
+      data.setBoolean("has-exploded", true);
+      Explosion.spawnFromEntity(entity, explosionRange, explosionDamage, false);
     }
 
-    @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
-        Entity entity = super.spawn(loc, game, isBoss, summoner);
+    return true;
+  }
 
-        DataManager data = new DataManager(entity);
-        data.setBoolean("has-exploded", false);
-        data.setBoolean("is-explosive", true);
-
-        return entity;
-    }
-
-    @Override
-    public boolean die(Entity entity) {
-        boolean success = super.die(entity);
-
-        if (!success) return false;
-
-        DataManager data = new DataManager(entity);
-        if (data.containsBoolean("has-exploded") && !data.getBoolean("has-exploded")) {
-            data.setBoolean("has-exploded", true);
-            Explosion.spawnFromEntity(entity, explosionRange, explosionDamage, false);
-        }
-
-        return true;
-    }
-
-
-    public double getExplosionRange() {
-        return explosionRange;
-    }
+  public double getExplosionRange() { return explosionRange; }
 }

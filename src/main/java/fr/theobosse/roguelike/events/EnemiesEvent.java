@@ -15,112 +15,116 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
 
-
 public class EnemiesEvent implements Listener {
 
-    @EventHandler
-    public void onArrowHit(EntityDamageByEntityEvent event) {
-        if (!(event.getCause().equals(EntityDamageEvent.DamageCause.PROJECTILE))) return;
+  @EventHandler
+  public void onArrowHit(EntityDamageByEntityEvent event) {
+    if (!(event.getCause().equals(EntityDamageEvent.DamageCause.PROJECTILE)))
+      return;
 
-        if (event.getDamager() instanceof Arrow arrow) {
-            if (!(arrow.getShooter() instanceof Mob mob)) return;
-            if (!(event.getEntity() instanceof Player player)) return;
+    if (event.getDamager() instanceof Arrow arrow) {
+      if (!(arrow.getShooter() instanceof Mob mob))
+        return;
+      if (!(event.getEntity() instanceof Player player))
+        return;
 
-            DataManager data = new DataManager(mob);
-            Enemy enemy = data.getEnemy();
+      DataManager data = new DataManager(mob);
+      Enemy enemy = data.getEnemy();
 
-            if (enemy == null) return;
-            event.setDamage(enemy.getDamage());
-        }
+      if (enemy == null)
+        return;
+      event.setDamage(enemy.getDamage());
+    }
+  }
+
+  @EventHandler(priority = EventPriority.LOW)
+  public void enemyDamaged(EntityDamageEvent event) {
+    if (event.isCancelled())
+      return;
+
+    DataManager dataManager = new DataManager(event.getEntity());
+
+    Entity victim = event.getEntity();
+    Enemy enemy = Enemy.getEnemy(victim);
+    double damage = event.getFinalDamage();
+
+    if (!(victim instanceof Damageable damageable))
+      return;
+    if (enemy == null) {
+      return;
     }
 
-    @EventHandler(priority = EventPriority.LOW)
-    public void enemyDamaged(EntityDamageEvent event) {
-        if (event.isCancelled()) return;
+    // MELEE ATTACKS
+    if (event instanceof EntityDamageByEntityEvent entityEvent) {
 
-        DataManager dataManager = new DataManager(event.getEntity());
+      Entity damager = entityEvent.getDamager();
 
-        Entity victim = event.getEntity();
-        Enemy enemy = Enemy.getEnemy(victim);
-        double damage = event.getFinalDamage();
-
-        if (!(victim instanceof Damageable damageable))
-            return;
-        if (enemy == null) {
-            return;
-        }
-
-        // MELEE ATTACKS
-        if (event instanceof EntityDamageByEntityEvent entityEvent) {
-
-            Entity damager = entityEvent.getDamager();
-
-            // Friendly fire
-            if (!Enemy.isDamageInteractionLegal(damager, victim) ) {
-                event.setCancelled(true);
-                return;
-            }
-
-            if (damager instanceof Player player) {
-
-                // Disable melee attacks from non-weapons
-                ItemStack itemStack = player.getInventory().getItemInMainHand();
-                Weapon weapon = Weapon.getWeapon(player);
-                DataManager weaponData = Weapon.getWeaponData(player);
-                if (weapon == null || weaponData == null) {
-                    event.setCancelled(true);
-                    return;
-                }
-
-                // Cancel damage event if cooldown still active
-                if (player.getCooldown(itemStack.getType()) > 0) {
-                    event.setCancelled(true);
-                    return;
-                }
-                weapon.onMeleeAttack(player, victim);
-                damage = event.getDamage() * (1 + (Armor.getMeleeDamage(player) / 100));
-
-
-                if (weapon instanceof MeleeWeapon)
-                    enemy.onDamage(damageable, damager, damage, DamageReason.MELEE);
-                else
-                    enemy.onDamage(damageable, damager, damage, DamageReason.MELEE_WEAK);
-
-            } else {
-
-                enemy.onDamage(damageable, damager, damage, DamageReason.NONPLAYER);
-            }
-
-
-        } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
-            // Called when a raycast gun shoots a player
-            // Do nothing for now
-            // For the call of onDamage, see RaycastGun.shoot (which calls Enemy.damage)
-        } else {
-            // Natural damage causes
-            enemy.onDamage(damageable, null, damage, DamageReason.NATURAL);
-        }
-
-        event.setDamage(0);
-    }
-
-    @EventHandler
-    public void disableCaveSpiderPoison(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof Player player && event.getDamager() instanceof CaveSpider spider))
-            return;
-
+      // Friendly fire
+      if (!Enemy.isDamageInteractionLegal(damager, victim)) {
         event.setCancelled(true);
-        player.damage(event.getDamage());
+        return;
+      }
 
-        Enemy.knockback(spider, player);
-    }
+      if (damager instanceof Player player) {
 
-    @EventHandler
-    public void onEnemyDeath(EntityDeathEvent event) {
-        if (!Enemy.isEnemy(event.getEntity())) {
-            return;
+        // Disable melee attacks from non-weapons
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+        Weapon weapon = Weapon.getWeapon(player);
+        DataManager weaponData = Weapon.getWeaponData(player);
+        if (weapon == null || weaponData == null) {
+          event.setCancelled(true);
+          return;
         }
 
-        event.getDrops().clear();
+        // Cancel damage event if cooldown still active
+        if (player.getCooldown(itemStack.getType()) > 0) {
+          event.setCancelled(true);
+          return;
+        }
+        weapon.onMeleeAttack(player, victim);
+        damage = event.getDamage() * (1 + (Armor.getMeleeDamage(player) / 100));
+
+        if (weapon instanceof MeleeWeapon)
+          enemy.onDamage(damageable, damager, damage, DamageReason.MELEE);
+        else
+          enemy.onDamage(damageable, damager, damage, DamageReason.MELEE_WEAK);
+
+      } else {
+
+        enemy.onDamage(damageable, damager, damage, DamageReason.NONPLAYER);
+      }
+
+    } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
+      // Called when a raycast gun shoots a player
+      // Do nothing for now
+      // For the call of onDamage, see RaycastGun.shoot (which calls
+      // Enemy.damage)
+    } else {
+      // Natural damage causes
+      enemy.onDamage(damageable, null, damage, DamageReason.NATURAL);
     }
+
+    event.setDamage(0);
+  }
+
+  @EventHandler
+  public void disableCaveSpiderPoison(EntityDamageByEntityEvent event) {
+    if (!(event.getEntity() instanceof Player player &&
+          event.getDamager() instanceof CaveSpider spider))
+      return;
+
+    event.setCancelled(true);
+    player.damage(event.getDamage());
+
+    Enemy.knockback(spider, player);
+  }
+
+  @EventHandler
+  public void onEnemyDeath(EntityDeathEvent event) {
+    if (!Enemy.isEnemy(event.getEntity())) {
+      return;
+    }
+
+    event.getDrops().clear();
+  }
 }

@@ -9,15 +9,14 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
 public class BabySpider extends Enemy {
-    public BabySpider(ConfigurationSection config) {
-        super(config);
-    }
+  public BabySpider(ConfigurationSection config) { super(config); }
 
-    @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
-        Entity spider = ClimblessCaveSpider.spawn(loc);
-        assignProperties(spider, game, isBoss, summoner);
+  @Override
+  public Entity spawn(Location loc, Game game, boolean isBoss,
+                      LivingEntity summoner) {
+    Entity spider = ClimblessCaveSpider.spawn(loc);
+    assignProperties(spider, game, isBoss, summoner);
 
-        return spider;
-    }
+    return spider;
+  }
 }

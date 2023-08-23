@@ -1,27 +1,21 @@
 package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import javax.xml.crypto.Data;
 
 public class TNTZombie extends Enemy {
-    private final double range;
+    private final double explosionRange;
     private final double explosionDamage;
 
     public TNTZombie(ConfigurationSection config) {
         super(config);
 
-        this.range = config.getDouble("range", 5.0);
+        this.explosionRange = config.getDouble("explosion-range", 5.0);
         this.explosionDamage = config.getDouble("explosion-damage", 15.0);
     }
 
@@ -31,6 +25,7 @@ public class TNTZombie extends Enemy {
 
         DataManager data = new DataManager(entity);
         data.setBoolean("has-exploded", false);
+        data.setBoolean("is-explosive", true);
 
         return entity;
     }
@@ -44,14 +39,14 @@ public class TNTZombie extends Enemy {
         DataManager data = new DataManager(entity);
         if (data.containsBoolean("has-exploded") && !data.getBoolean("has-exploded")) {
             data.setBoolean("has-exploded", true);
-            Explosion.spawnFromEntity(entity, range, explosionDamage, false);
+            Explosion.spawnFromEntity(entity, explosionRange, explosionDamage, false);
         }
 
         return true;
     }
 
 
-    public double getRange() {
-        return range;
+    public double getExplosionRange() {
+        return explosionRange;
     }
 }

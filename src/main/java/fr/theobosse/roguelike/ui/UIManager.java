@@ -74,9 +74,9 @@ public class UIManager extends BukkitRunnable {
             DataManager weaponData = Weapon.getWeaponData(itemStack);
             if (weaponData != null && weapon instanceof Gun gun) {
                 showAmmoInXpBar(player, gun, weaponData);
-
-                appendGunAmmoBar(message, weaponData, gun);
-                separator = true;
+            } else {
+                player.setExp(0);
+                player.setLevel(0);
             }
 
             Game game = GameManager.getGame(player);

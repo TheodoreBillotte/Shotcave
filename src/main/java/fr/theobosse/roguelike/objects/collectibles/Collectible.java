@@ -165,6 +165,9 @@ public abstract class Collectible {
         item.teleport(location.clone().add(0.5, 0.5, 0.5));
         DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
                 armorStand.setCustomName(this.getDroppedName(amount)));
+
+        if (isSneakToCollect())
+            DisplayText.spawnFollowingText(item, new Vector3d(0, .2, 0), Text.format("ui.prompt-sneak-collect"));
         return item;
     }
 
@@ -234,5 +237,9 @@ public abstract class Collectible {
 
     public String getCollectibleId() {
         return collectibleId;
+    }
+
+    public boolean isSneakToCollect() {
+        return sneakToCollect;
     }
 }

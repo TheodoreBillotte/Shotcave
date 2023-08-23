@@ -72,7 +72,7 @@ TNTZombie:
   enemy-class: TNTZombie
   damage: 4
   explosion-damage: 15
-  range: 5
+  explosion-range: 4
 
   entity-type: ZOMBIE
   loot-id: empty
@@ -115,6 +115,45 @@ MinerSkeleton:
     boots:
       type: ARMOR
       armor-type: HighVisBoots
+
+MiniSlime:
+  hp: 30
+  name: "Mushroom Mage"
+  damage: 5
+  speed: 1
+  xp: 20
+  entity-type: HUSK
+  is-mean: true
+  loot-id: loot-skeleton
+
+MushroomGuy:
+  hp: 30
+  name: "Mushroom Mage"
+  damage: 5
+  speed: 1
+  xp: 20
+  entity-type: HUSK
+  is-mean: true
+  loot-id: loot-skeleton
+  equipment:
+    main:
+      type: ITEM
+      material: WARPED_FUNGUS
+    offhand:
+      type: ITEM
+      material: WARPED_FUNGUS
+    helmet:
+      type: ARMOR
+      armor-type: MushroomHood
+    chestplate:
+      type: ARMOR
+      armor-type: RedMushroomChestplate
+    leggings:
+      type: ARMOR
+      armor-type: RedMushroomLeggings
+    boots:
+      type: ARMOR
+      armor-type: RedMushroomBoots
 
 
 AngryMinerSkeleton:

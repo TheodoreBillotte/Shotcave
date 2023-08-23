@@ -79,6 +79,7 @@ public class Enemy {
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
 
+
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
             assert lootConfig != null;
@@ -219,6 +220,7 @@ public class Enemy {
         dataManager.setBoolean("is-boss", isBoss);
         dataManager.setBoolean("is-frozen", false);
         dataManager.setBoolean("is-petrolled", false);
+        dataManager.setBoolean("is-explosive", false);
 
         dataManager.setBoolean("is-alive", true);
         if (game != null)

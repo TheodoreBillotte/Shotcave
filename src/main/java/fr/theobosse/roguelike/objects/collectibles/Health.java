@@ -17,7 +17,7 @@ import org.bukkit.util.Vector;
 public class Health extends Collectible {
 
     public Health() {
-        super("health", Material.APPLE);
+        super("health", Material.APPLE, true);
     }
 
 

@@ -2,6 +2,7 @@ package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
+import fr.theobosse.roguelike.game.GameScoreboardManager;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.Generators;
@@ -18,8 +19,11 @@ import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.translation.Language;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scoreboard.*;
 
 import java.util.Objects;
 
@@ -64,6 +68,7 @@ public final class RogueLike extends JavaPlugin {
         LootCrate.load();
         Level.load();
         GameStructure.load();
+        GameScoreboardManager.load();
 
         // COMMANDS
         Objects.requireNonNull(getCommand("language")).setExecutor(new LanguageCommand());

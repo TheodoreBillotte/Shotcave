@@ -125,11 +125,7 @@ pot:
     2:
       type: LOOT_TABLE
       loot-id: random-collectible
-      probability: 40
-    3:
-      type: LOOT_TABLE
-      loot-id: random-weapon
-      probability: 5
+      probability: 20
 
 barrel:
   random-type: DROP

@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.objects.enemies.custom_entities;
 
-
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -12,25 +11,26 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
 
 // NMS begin
 public class ClimblessSpider extends Spider {
-    // https://www.spigotmc.org/threads/preventing-spiders-from-climbing-walls.614759/#post-4625811
-    public ClimblessSpider(EntityType<? extends Spider> entityType, Level world) {
-        super(entityType, world);
-    }
+  // https://www.spigotmc.org/threads/preventing-spiders-from-climbing-walls.614759/#post-4625811
+  public ClimblessSpider(EntityType<? extends Spider> entityType, Level world) {
+    super(entityType, world);
+  }
 
-    public static org.bukkit.entity.Spider spawn(Location location) {
-        assert location.getWorld() != null;
-        Level world = ((CraftWorld) location.getWorld()).getHandle();
+  public static org.bukkit.entity.Spider spawn(Location location) {
+    assert location.getWorld() != null;
+    Level world = ((CraftWorld)location.getWorld()).getHandle();
 
-        ClimblessSpider spider = new ClimblessSpider(EntityType.SPIDER, world);
-        spider.moveTo(location.getX(), location.getY(), location.getZ(), location.getYaw(), location.getPitch());
-        world.addFreshEntity(spider, CreatureSpawnEvent.SpawnReason.CUSTOM);
+    ClimblessSpider spider = new ClimblessSpider(EntityType.SPIDER, world);
+    spider.moveTo(location.getX(), location.getY(), location.getZ(),
+                  location.getYaw(), location.getPitch());
+    world.addFreshEntity(spider, CreatureSpawnEvent.SpawnReason.CUSTOM);
 
-        return (org.bukkit.entity.Spider) spider.getBukkitEntity();
-    }
+    return (org.bukkit.entity.Spider)spider.getBukkitEntity();
+  }
 
-    @Override
-    public PathNavigation createNavigation(Level world) {
-        return new GroundPathNavigation(this, world);
-    }
+  @Override
+  public PathNavigation createNavigation(Level world) {
+    return new GroundPathNavigation(this, world);
+  }
 }
 // NMS end

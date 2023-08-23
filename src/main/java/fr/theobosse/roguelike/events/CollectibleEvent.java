@@ -23,39 +23,41 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class CollectibleEvent implements Listener {
-    @EventHandler(priority = EventPriority.LOW)
-    public void onPlayerPickup(EntityPickupItemEvent event) {
-        if (!(event.getEntity() instanceof Player player))
-            return;
+  @EventHandler(priority = EventPriority.LOW)
+  public void onPlayerPickup(EntityPickupItemEvent event) {
+    if (!(event.getEntity() instanceof Player player))
+      return;
 
-        // Check if player is not ghost
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
-        if (gamePlayer != null && gamePlayer.isGhost()) {
-            event.setCancelled(true);
-            return;
-        }
-
-        // Check if player item is collectible
-        ItemStack itemStack = event.getItem().getItemStack();
-
-        DataManager itemDataManager = new DataManager(itemStack);
-
-        if (Armor.isArmor(itemStack) && !itemDataManager.getBoolean("picked-up")){
-            player.sendMessage("§aRare Drop : §e"+ itemStack.getItemMeta().getDisplayName());
-            itemDataManager.setBoolean("picked-up", true);
-        }
-
-        if (!Collectible.isValidCollectible(itemStack))
-            return;
-
-        Collectible collectible = Collectible.getCollectible(itemDataManager.getString("collectible-id"));
-        assert collectible != null;
-
-        if (collectible.isSneakToCollect() && !player.isSneaking()) {
-            event.setCancelled(true);
-            return;
-        }
-
-        collectible.onPickup(event);
+    // Check if player is not ghost
+    GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+    if (gamePlayer != null && gamePlayer.isGhost()) {
+      event.setCancelled(true);
+      return;
     }
+
+    // Check if player item is collectible
+    ItemStack itemStack = event.getItem().getItemStack();
+
+    DataManager itemDataManager = new DataManager(itemStack);
+
+    if (Armor.isArmor(itemStack) && !itemDataManager.getBoolean("picked-up")) {
+      player.sendMessage("§aRare Drop : §e" +
+                         itemStack.getItemMeta().getDisplayName());
+      itemDataManager.setBoolean("picked-up", true);
+    }
+
+    if (!Collectible.isValidCollectible(itemStack))
+      return;
+
+    Collectible collectible =
+        Collectible.getCollectible(itemDataManager.getString("collectible-id"));
+    assert collectible != null;
+
+    if (collectible.isSneakToCollect() && !player.isSneaking()) {
+      event.setCancelled(true);
+      return;
+    }
+
+    collectible.onPickup(event);
+  }
 }

@@ -7,90 +7,91 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
 public class SoundPlayer {
-    private final Sound sound;
-    double volume;
-    double pitch;
-    double randomOffset;
+  private final Sound sound;
+  double volume;
+  double pitch;
+  double randomOffset;
 
-    public SoundPlayer() {
-        this.sound = Sound.ENTITY_CAT_AMBIENT;
-        this.volume = 1.0;
-        this.pitch = 1.0;
-        this.randomOffset = 0.0;
+  public SoundPlayer() {
+    this.sound = Sound.ENTITY_CAT_AMBIENT;
+    this.volume = 1.0;
+    this.pitch = 1.0;
+    this.randomOffset = 0.0;
+  }
+
+  public SoundPlayer(Sound sound, double volume, double pitch,
+                     double randomOffset) {
+    this.sound = sound;
+    this.volume = volume;
+    this.pitch = pitch;
+    this.randomOffset = randomOffset;
+  }
+
+  public SoundPlayer(Sound sound) {
+    this.sound = sound;
+    this.volume = 1.0;
+    this.pitch = 1.0;
+    this.randomOffset = 0.0;
+  }
+
+  public SoundPlayer(String soundName, double volume, double pitch,
+                     double randomOffset) {
+    this.sound = Sound.valueOf(soundName);
+    this.volume = volume;
+    this.pitch = pitch;
+    this.randomOffset = randomOffset;
+  }
+
+  public SoundPlayer(String soundName) {
+    this.sound = Sound.valueOf(soundName);
+    this.volume = 1.0;
+    this.pitch = 1.0;
+    this.randomOffset = 0.0;
+  }
+
+  public SoundPlayer(ConfigurationSection configSection) {
+    if (configSection == null) {
+      this.sound = Sound.ENTITY_CAT_AMBIENT;
+      this.volume = 1.0f;
+      this.pitch = 1.0f;
+      this.randomOffset = 0.0f;
+    } else {
+      this.sound =
+          Sound.valueOf(configSection.getString("name", "ENTITY_CAT_AMBIENT"));
+      this.volume = configSection.getDouble("volume", 1.0);
+      this.pitch = configSection.getDouble("pitch", 1.0);
+      this.randomOffset = configSection.getDouble("random-offset", 0.0);
     }
+  }
 
-    public SoundPlayer(Sound sound, double volume, double pitch, double randomOffset) {
-        this.sound = sound;
-        this.volume = volume;
-        this.pitch = pitch;
-        this.randomOffset = randomOffset;
-    }
+  public SoundPlayer(ConfigurationSection configSection, String defName,
+                     double defVolume, double defPitch,
+                     double defRandomOffset) {
+    this.sound = Sound.valueOf(configSection.getString("name", defName));
+    this.volume = configSection.getDouble("volume", defVolume);
+    this.pitch = configSection.getDouble("pitch", defPitch);
+    this.randomOffset =
+        configSection.getDouble("random-offset", defRandomOffset);
+  }
 
-    public SoundPlayer(Sound sound) {
-        this.sound = sound;
-        this.volume = 1.0;
-        this.pitch = 1.0;
-        this.randomOffset = 0.0;
-    }
+  public void play(Location location) {
+    float r = (float)((Math.random() * 2 - 1.0f) * this.randomOffset);
+    World world = location.getWorld();
+    if (world == null)
+      return;
+    world.playSound(location, this.sound, (float)this.volume,
+                    (float)(this.pitch + r));
+  }
 
-    public SoundPlayer(String soundName, double volume, double pitch, double randomOffset) {
-        this.sound = Sound.valueOf(soundName);
-        this.volume = volume;
-        this.pitch = pitch;
-        this.randomOffset = randomOffset;
-    }
+  public void play(Player player, Location location) {
+    float r = (float)((Math.random() * 2 - 1.0f) * this.randomOffset);
+    player.playSound(location, this.sound, (float)this.volume,
+                     (float)(this.pitch + r));
+  }
 
-    public SoundPlayer(String soundName) {
-        this.sound = Sound.valueOf(soundName);
-        this.volume = 1.0;
-        this.pitch = 1.0;
-        this.randomOffset = 0.0;
-    }
+  public Sound getSound() { return sound; }
 
-    public SoundPlayer(ConfigurationSection configSection) {
-        if (configSection == null) {
-            this.sound = Sound.ENTITY_CAT_AMBIENT;
-            this.volume = 1.0f;
-            this.pitch = 1.0f;
-            this.randomOffset = 0.0f;
-        } else {
-            this.sound = Sound.valueOf(configSection.getString("name", "ENTITY_CAT_AMBIENT"));
-            this.volume = configSection.getDouble("volume", 1.0);
-            this.pitch = configSection.getDouble("pitch", 1.0);
-            this.randomOffset = configSection.getDouble("random-offset", 0.0);
-        }
+  public double getPitch() { return pitch; }
 
-    }
-
-    public SoundPlayer(ConfigurationSection configSection, String defName, double defVolume, double defPitch, double defRandomOffset) {
-        this.sound = Sound.valueOf(configSection.getString("name", defName));
-        this.volume = configSection.getDouble("volume", defVolume);
-        this.pitch = configSection.getDouble("pitch", defPitch);
-        this.randomOffset = configSection.getDouble("random-offset", defRandomOffset);
-    }
-
-    public void play(Location location) {
-        float r = (float) ((Math.random() * 2 - 1.0f) * this.randomOffset);
-        World world = location.getWorld();
-        if (world == null)
-            return;
-        world.playSound(location, this.sound, (float) this.volume, (float) (this.pitch + r));
-    }
-
-    public void play(Player player, Location location) {
-        float r = (float) ((Math.random() * 2 - 1.0f) * this.randomOffset);
-        player.playSound(location, this.sound, (float) this.volume, (float) (this.pitch + r));
-    }
-
-    public Sound getSound() {
-        return sound;
-    }
-
-    public double getPitch() {
-        return pitch;
-    }
-
-    public double getVolume() {
-        return volume;
-    }
+  public double getVolume() { return volume; }
 }

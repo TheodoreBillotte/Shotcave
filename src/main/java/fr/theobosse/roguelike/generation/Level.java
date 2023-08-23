@@ -2,183 +2,151 @@ package fr.theobosse.roguelike.generation;
 
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
 public class Level {
 
-    private static final HashMap<String, Level> levels = new HashMap<>();
+  private static final HashMap<String, Level> levels = new HashMap<>();
 
+  private final DungeonGenerator generator;
+  private final String name;
+  private final Enemy boss;
+  private final int dungeonRooms;
+  private final int roomSize;
+  private final int roomHeight;
+  private final int branchSize;
+  private final int branchSpawnChance;
+  private final int branchRotationChance;
+  private final int mainRotationChance;
+  private final long worldTime;
+  private final int mainWidth;
+  private final int branchWidth;
+  private final String generatorType;
+  private final Material[] dungeonBlocks;
+  private final List<Room>[] rooms = new List[Room.RoomType.values().length];
+  private final WallPattern wallPattern;
+  private NaturalSpawn naturalSpawn;
 
-    private final DungeonGenerator generator;
-    private final String name;
-    private final Enemy boss;
-    private final int dungeonRooms;
-    private final int roomSize;
-    private final int roomHeight;
-    private final int branchSize;
-    private final int branchSpawnChance;
-    private final int branchRotationChance;
-    private final int mainRotationChance;
-    private final long worldTime;
-    private final int mainWidth;
-    private final int branchWidth;
-    private final String generatorType;
-    private final Material[] dungeonBlocks;
-    private final List<Room>[] rooms = new List[Room.RoomType.values().length];
-    private final WallPattern wallPattern;
-    private NaturalSpawn naturalSpawn;
+  public Level(ConfigurationSection section) {
+    name = section.getName();
+    dungeonRooms = section.getInt("dungeon-rooms", 100);
+    roomSize = section.getInt("room-size", 4);
+    roomHeight = section.getInt("room-height", 8);
+    branchSpawnChance = section.getInt("branch-spawn-chance", 20);
+    branchSize = section.getInt("branch-size", 4);
+    mainRotationChance = section.getInt("main-rotation-chance", 25);
+    branchRotationChance = section.getInt("branch-rotation-chance", 25);
+    worldTime = (long)section.getDouble("world-time", 1000);
+    mainWidth = section.getInt("main-width", 2);
+    branchWidth = section.getInt("branch-width", 1);
+    generatorType = section.getString("generator-type", "TRAVELER");
+    this.boss = Enemy.getEnemy(section.getString("boss", ""));
+    this.wallPattern =
+        WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
+    final List<String> blockTypeList = section.getStringList("wall-blocks");
+    dungeonBlocks = new Material[blockTypeList.size()];
 
-    public Level(ConfigurationSection section) {
-        name = section.getName();
-        dungeonRooms = section.getInt("dungeon-rooms", 100);
-        roomSize = section.getInt("room-size", 4);
-        roomHeight = section.getInt("room-height", 8);
-        branchSpawnChance = section.getInt("branch-spawn-chance", 20);
-        branchSize = section.getInt("branch-size", 4);
-        mainRotationChance = section.getInt("main-rotation-chance", 25);
-        branchRotationChance = section.getInt("branch-rotation-chance", 25);
-        worldTime = (long) section.getDouble("world-time", 1000);
-        mainWidth = section.getInt("main-width", 2);
-        branchWidth = section.getInt("branch-width", 1);
-        generatorType = section.getString("generator-type", "TRAVELER");
-        this.boss = Enemy.getEnemy(section.getString("boss", ""));
-        this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
-        final List<String> blockTypeList = section.getStringList("wall-blocks");
-        dungeonBlocks = new Material[blockTypeList.size()];
+    for (int i = 0; i < blockTypeList.size(); i++)
+      dungeonBlocks[i] = Material.getMaterial(blockTypeList.get(i));
 
-        for (int i = 0; i < blockTypeList.size(); i++)
-            dungeonBlocks[i] = Material.getMaterial(blockTypeList.get(i));
+    for (int i = 0; i < rooms.length; i++)
+      rooms[i] = new ArrayList<>();
 
-        for (int i = 0; i < rooms.length; i++)
-            rooms[i] = new ArrayList<>();
+    this.generator = new DungeonGenerator(this);
+    if (!section.contains("rooms"))
+      return;
 
-        this.generator = new DungeonGenerator(this);
-        if (!section.contains("rooms")) return;
-
-        for (String roomGroup : section.getStringList("rooms")) {
-            Configs.loadConfig("rooms/" + roomGroup, false);
-            ConfigurationSection groupConfig = Configs.getConfig("rooms/" + roomGroup);
-            if (groupConfig == null) continue;
-            for (String roomType : groupConfig.getKeys(false)) {
-                ConfigurationSection roomTypeSection = groupConfig.getConfigurationSection(roomType);
-                if (roomTypeSection == null) continue;
-                for (String roomName : roomTypeSection.getKeys(false)) {
-                    ConfigurationSection roomSection = roomTypeSection.getConfigurationSection(roomName);
-                    if (roomSection == null) continue;
-                    Room room = new Room(roomSection);
-                    rooms[room.getType().ordinal()].add(room);
-                }
-            }
+    for (String roomGroup : section.getStringList("rooms")) {
+      Configs.loadConfig("rooms/" + roomGroup, false);
+      ConfigurationSection groupConfig =
+          Configs.getConfig("rooms/" + roomGroup);
+      if (groupConfig == null)
+        continue;
+      for (String roomType : groupConfig.getKeys(false)) {
+        ConfigurationSection roomTypeSection =
+            groupConfig.getConfigurationSection(roomType);
+        if (roomTypeSection == null)
+          continue;
+        for (String roomName : roomTypeSection.getKeys(false)) {
+          ConfigurationSection roomSection =
+              roomTypeSection.getConfigurationSection(roomName);
+          if (roomSection == null)
+            continue;
+          Room room = new Room(roomSection);
+          rooms[room.getType().ordinal()].add(room);
         }
-
-        this.naturalSpawn = new NaturalSpawn(this, section);
+      }
     }
 
-    public static void load() {
-        YamlConfiguration config = Configs.getConfig("levels");
-        if (config == null) return;
-        levels.clear();
-        for (String levelName : config.getKeys(false)) {
-            ConfigurationSection section = config.getConfigurationSection(levelName);
-            if (section == null) continue;
-            levels.put(levelName, new Level(section));
-        }
-    }
+    this.naturalSpawn = new NaturalSpawn(this, section);
+  }
 
-    public static Level getLevel(String name) {
-        return levels.get(name);
+  public static void load() {
+    YamlConfiguration config = Configs.getConfig("levels");
+    if (config == null)
+      return;
+    levels.clear();
+    for (String levelName : config.getKeys(false)) {
+      ConfigurationSection section = config.getConfigurationSection(levelName);
+      if (section == null)
+        continue;
+      levels.put(levelName, new Level(section));
     }
+  }
 
-    public DungeonGenerator getGenerator() {
-        return generator;
-    }
+  public static Level getLevel(String name) { return levels.get(name); }
 
-    public String getName() {
-        return name;
-    }
+  public DungeonGenerator getGenerator() { return generator; }
 
-    public NaturalSpawn getNaturalSpawn() {
-        return naturalSpawn;
-    }
+  public String getName() { return name; }
 
-    public int getMainRotationChance() {
-        return mainRotationChance;
-    }
+  public NaturalSpawn getNaturalSpawn() { return naturalSpawn; }
 
-    public int getDungeonRooms() {
-        return dungeonRooms;
-    }
+  public int getMainRotationChance() { return mainRotationChance; }
 
-    public int getBranchSpawnChance() {
-        return branchSpawnChance;
-    }
+  public int getDungeonRooms() { return dungeonRooms; }
 
-    public int getBranchRotationChance() {
-        return branchRotationChance;
-    }
+  public int getBranchSpawnChance() { return branchSpawnChance; }
 
-    public int getBranchSize() {
-        return branchSize;
-    }
+  public int getBranchRotationChance() { return branchRotationChance; }
 
-    public int getRoomSize() {
-        return roomSize;
-    }
+  public int getBranchSize() { return branchSize; }
 
-    public int getRoomHeight() {
-        return roomHeight;
-    }
+  public int getRoomSize() { return roomSize; }
 
-    public Material[] getDungeonBlocks() {
-        return dungeonBlocks;
-    }
+  public int getRoomHeight() { return roomHeight; }
 
-    public List<Room>[] getRooms() {
-        return rooms;
-    }
+  public Material[] getDungeonBlocks() { return dungeonBlocks; }
 
-    public Enemy getBoss() {
-        return boss;
-    }
+  public List<Room>[] getRooms() { return rooms; }
 
-    public long getWorldTime() {
-        return worldTime;
-    }
+  public Enemy getBoss() { return boss; }
 
-    public WallPattern getWallPattern() {
-        return wallPattern;
-    }
+  public long getWorldTime() { return worldTime; }
 
-    public static HashMap<String, Level> getLevels() {
-        return levels;
-    }
+  public WallPattern getWallPattern() { return wallPattern; }
 
-    public int getBranchWidth() {
-        return branchWidth;
-    }
+  public static HashMap<String, Level> getLevels() { return levels; }
 
-    public int getMainWidth() {
-        return mainWidth;
-    }
+  public int getBranchWidth() { return branchWidth; }
 
-    public int getPathWidth(boolean isMain) {
-        return isMain ? mainWidth : branchWidth;
-    }
+  public int getMainWidth() { return mainWidth; }
 
-    public String getGeneratorType() {
-        return generatorType;
-    }
+  public int getPathWidth(boolean isMain) {
+    return isMain ? mainWidth : branchWidth;
+  }
 
-    public enum WallPattern {
-        PERLIN_NOISE,
-        RANDOM,
-        LINEAR,
-        STRIPES,
-    }
+  public String getGeneratorType() { return generatorType; }
+
+  public enum WallPattern {
+    PERLIN_NOISE,
+    RANDOM,
+    LINEAR,
+    STRIPES,
+  }
 }

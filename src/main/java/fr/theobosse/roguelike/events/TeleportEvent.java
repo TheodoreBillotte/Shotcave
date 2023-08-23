@@ -6,8 +6,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityTeleportEvent;
 
 public class TeleportEvent implements Listener {
-    @EventHandler
-    public void opened(EntityTeleportEvent event) {
-        if (event.getEntity() instanceof Wolf) event.setCancelled(true);
-    }
+  @EventHandler
+  public void opened(EntityTeleportEvent event) {
+    if (event.getEntity() instanceof Wolf)
+      event.setCancelled(true);
+  }
 }

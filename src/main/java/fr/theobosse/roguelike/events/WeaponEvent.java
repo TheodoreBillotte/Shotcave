@@ -17,52 +17,53 @@ import org.bukkit.persistence.PersistentDataType;
 
 public class WeaponEvent implements Listener {
 
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void shoot(PlayerInteractEvent event) {
-        if (event.useInteractedBlock() == Event.Result.DENY && event.useItemInHand() == Event.Result.DENY) {
-            return;
-        }
-
-        Action action = event.getAction();
-        if (!action.equals(Action.RIGHT_CLICK_AIR) && !action.equals(Action.RIGHT_CLICK_BLOCK))
-            return;
-
-        Player player = event.getPlayer();
-        Weapon weapon = Weapon.getWeapon(player);
-        if (weapon == null)
-            return;
-        if (weapon instanceof Gun gun)
-            gun.shoot(player);
+  @EventHandler(priority = EventPriority.HIGHEST)
+  public void shoot(PlayerInteractEvent event) {
+    if (event.useInteractedBlock() == Event.Result.DENY &&
+        event.useItemInHand() == Event.Result.DENY) {
+      return;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onLeftClickMeleeWeapon(PlayerInteractEvent event) {
-        Action action = event.getAction();
-        if (!ActionUtil.isLeftClick(action))
-            return;
+    Action action = event.getAction();
+    if (!action.equals(Action.RIGHT_CLICK_AIR) &&
+        !action.equals(Action.RIGHT_CLICK_BLOCK))
+      return;
 
-        Player player = event.getPlayer();
-        Weapon weapon = Weapon.getWeapon(player);
-        if (weapon == null)
-            return;
+    Player player = event.getPlayer();
+    Weapon weapon = Weapon.getWeapon(player);
+    if (weapon == null)
+      return;
+    if (weapon instanceof Gun gun)
+      gun.shoot(player);
+  }
 
-        weapon.onMeleeAttack(player, null);
+  @EventHandler(priority = EventPriority.HIGHEST)
+  public void onLeftClickMeleeWeapon(PlayerInteractEvent event) {
+    Action action = event.getAction();
+    if (!ActionUtil.isLeftClick(action))
+      return;
+
+    Player player = event.getPlayer();
+    Weapon weapon = Weapon.getWeapon(player);
+    if (weapon == null)
+      return;
+
+    weapon.onMeleeAttack(player, null);
+  }
+
+  /**
+   * Prevent weapons that are blocks from being placed in the world.
+   *
+   * @param event The event about the placed block
+   */
+  @EventHandler
+  public void onWeaponPlace(BlockPlaceEvent event) {
+    ItemStack item = event.getItemInHand();
+    DataManager data = new DataManager(item);
+    if (data.contains("type", PersistentDataType.STRING)) {
+      String type = data.get("type", PersistentDataType.STRING);
+      if (type.equals("weapon"))
+        event.setCancelled(true);
     }
-
-    /**
-     * Prevent weapons that are blocks from being placed in the world.
-     *
-     * @param event The event about the placed block
-     */
-    @EventHandler
-    public void onWeaponPlace(BlockPlaceEvent event) {
-        ItemStack item = event.getItemInHand();
-        DataManager data = new DataManager(item);
-        if (data.contains("type", PersistentDataType.STRING)) {
-            String type = data.get("type", PersistentDataType.STRING);
-            if (type.equals("weapon"))
-                event.setCancelled(true);
-        }
-    }
-
+  }
 }

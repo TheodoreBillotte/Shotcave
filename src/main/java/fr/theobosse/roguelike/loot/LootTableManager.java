@@ -3,66 +3,67 @@ package fr.theobosse.roguelike.loot;
 import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import java.util.ArrayList;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
-import java.util.ArrayList;
-
-
 /**
  * Manages a loot table, for mob drops, crate drops, etc.
  */
 public class LootTableManager {
-    private final String name;
-    private final ArrayList<LootEntry> lootEntries;
-    private final RandomLaw randomLaw;
+  private final String name;
+  private final ArrayList<LootEntry> lootEntries;
+  private final RandomLaw randomLaw;
 
-    public LootTableManager(String lootId) {
-        this(LootTableManager.getLootTableConfigById(lootId));
+  public LootTableManager(String lootId) {
+    this(LootTableManager.getLootTableConfigById(lootId));
+  }
+
+  public LootTableManager(ConfigurationSection configSection) {
+    if (configSection == null) {
+      DebugUtil.warning("LootTableManager.<init>: null configuration section");
+    }
+    assert configSection != null;
+    ConfigurationSection entriesConfig =
+        configSection.getConfigurationSection("entries");
+    assert entriesConfig != null;
+
+    this.name = configSection.getName();
+
+    // Load loot entries
+    lootEntries = new ArrayList<>();
+    for (String entryName : entriesConfig.getKeys(false)) {
+      ConfigurationSection lootConfig =
+          entriesConfig.getConfigurationSection(entryName);
+      if (lootConfig == null) {
+        DebugUtil.warning("LootTableManager.<init>: loot entry '" + entryName +
+                          "' is null");
+        continue;
+      }
+      lootEntries.add(getLootEntry(lootConfig));
     }
 
-    public LootTableManager(ConfigurationSection configSection) {
-        if (configSection == null) {
-            DebugUtil.warning("LootTableManager.<init>: null configuration section");
-        }
-        assert configSection != null;
-        ConfigurationSection entriesConfig = configSection.getConfigurationSection("entries");
-        assert entriesConfig != null;
+    // Load randomness law
+    RandomType randomType;
+    String randomTypeName = "[null]";
+    if (configSection.contains("random-type")) {
+      randomType = RandomType.valueOf(configSection.getString("random-type"));
+      randomTypeName = configSection.getString("random-type");
+    } else {
+      randomType = RandomType.DROP;
+      randomTypeName = "DROP (defaulted)";
+    }
 
-        this.name = configSection.getName();
+    if (configSection.contains("type")) {
+      DebugUtil.warning("Loot table '" + this.name +
+                        "' contains 'name' field, did you mean random-type ?");
+    }
 
-        // Load loot entries
-        lootEntries = new ArrayList<>();
-        for (String entryName : entriesConfig.getKeys(false)) {
-            ConfigurationSection lootConfig = entriesConfig.getConfigurationSection(entryName);
-            if (lootConfig == null) {
-                DebugUtil.warning("LootTableManager.<init>: loot entry '" + entryName + "' is null");
-                continue;
-            }
-            lootEntries.add(getLootEntry(lootConfig));
-        }
-
-        // Load randomness law
-        RandomType randomType;
-        String randomTypeName = "[null]";
-        if (configSection.contains("random-type")) {
-            randomType = RandomType.valueOf(configSection.getString("random-type"));
-            randomTypeName = configSection.getString("random-type");
-        } else {
-            randomType = RandomType.DROP;
-            randomTypeName = "DROP (defaulted)";
-        }
-
-        if (configSection.contains("type")) {
-            DebugUtil.warning("Loot table '" + this.name + "' contains 'name' field, did you mean random-type ?");
-        }
-
-
-        RandomLaw law = null;
-        switch (randomType) {
+    RandomLaw law = null;
+    switch (randomType) {
             case DROP -> law = new RandomLawDrop();
             case WEIGHTED -> {
                 Vector2i quantity = ConfigUtils.getRange(configSection, "quantity", 1);

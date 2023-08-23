@@ -14,21 +14,23 @@ import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
 
 public class RLReloadCommand implements CommandExecutor {
-    @Override
-    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String[] strings) {
-        commandSender.sendMessage("§aReloading configs...");
-        // Reload config files
-        Configs.load();
+  @Override
+  public boolean onCommand(@NotNull CommandSender commandSender,
+                           @NotNull Command command, @NotNull String s,
+                           @NotNull String[] strings) {
+    commandSender.sendMessage("§aReloading configs...");
+    // Reload config files
+    Configs.load();
 
-        // Reload all util classes
-        Collectible.load();
-        Armor.load();
-        Enemy.load();
-        Weapon.load();
-        LootCrate.load();
-        Level.load();
-        GameStructure.load();
-        commandSender.sendMessage("§aConfigs reloaded !");
-        return true;
-    }
+    // Reload all util classes
+    Collectible.load();
+    Armor.load();
+    Enemy.load();
+    Weapon.load();
+    LootCrate.load();
+    Level.load();
+    GameStructure.load();
+    commandSender.sendMessage("§aConfigs reloaded !");
+    return true;
+  }
 }

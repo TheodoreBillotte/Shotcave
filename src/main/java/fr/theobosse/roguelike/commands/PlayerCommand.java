@@ -4,6 +4,9 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -14,23 +17,22 @@ import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 public class PlayerCommand implements CommandExecutor, TabCompleter {
-    @Override
-    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
-        if (!(commandSender instanceof Player player)) {
-            commandSender.sendMessage("§cCommand must run by a player!");
-            return false;
-        }
+  @Override
+  public boolean onCommand(@NotNull CommandSender commandSender,
+                           @NotNull Command command, @NotNull String cmd,
+                           @NotNull String[] args) {
+    if (!(commandSender instanceof Player player)) {
+      commandSender.sendMessage("§cCommand must run by a player!");
+      return false;
+    }
 
-        if (args.length < 1) {
-            player.sendMessage("§cInvalid number of arguments. Type /help player for help");
-            return false;
-        }
-        switch (args[0]) {
+    if (args.length < 1) {
+      player.sendMessage(
+          "§cInvalid number of arguments. Type /help player for help");
+      return false;
+    }
+    switch (args[0]) {
             case "reset" -> {
                 if (args.length == 1) {
                     (new GamePlayer(player, null)).reset(); // this is ugly

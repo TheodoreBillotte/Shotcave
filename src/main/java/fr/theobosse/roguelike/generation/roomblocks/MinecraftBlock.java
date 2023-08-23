@@ -11,33 +11,35 @@ import org.joml.Vector3i;
 
 public class MinecraftBlock implements RoomBlock {
 
-    @Override
-    public String getNamespace() {
-        return "minecraft";
-    }
+  @Override
+  public String getNamespace() {
+    return "minecraft";
+  }
 
-    @Override
-    public void spawnBlock(DungeonGenerator generator, Location loc, String data, Vector3i pos) {
-        try {
-            BlockData blockData = Bukkit.createBlockData("minecraft:" + data);
-            if (isWallBlock(blockData)) {
-                loc.getBlock().setType(generator.getWallDungeonBlock(loc, pos), false);
-            } else {
-                loc.getBlock().setBlockData(blockData, false);
-            }
-        } catch (Exception e) {
-            DebugUtil.warning("MinecraftBlock.spawnBlock: Can't spawn block " + data + "!");
-        }
+  @Override
+  public void spawnBlock(DungeonGenerator generator, Location loc, String data,
+                         Vector3i pos) {
+    try {
+      BlockData blockData = Bukkit.createBlockData("minecraft:" + data);
+      if (isWallBlock(blockData)) {
+        loc.getBlock().setType(generator.getWallDungeonBlock(loc, pos), false);
+      } else {
+        loc.getBlock().setBlockData(blockData, false);
+      }
+    } catch (Exception e) {
+      DebugUtil.warning("MinecraftBlock.spawnBlock: Can't spawn block " + data +
+                        "!");
     }
+  }
 
-    private boolean isWallBlock(BlockData blockData) {
-        return blockData.getMaterial().equals(Material.SPONGE) ||
-                blockData.getMaterial().equals(Material.WET_SPONGE) ||
-                blockData.getMaterial().equals(Material.MYCELIUM);
-    }
+  private boolean isWallBlock(BlockData blockData) {
+    return blockData.getMaterial().equals(Material.SPONGE) ||
+        blockData.getMaterial().equals(Material.WET_SPONGE) ||
+        blockData.getMaterial().equals(Material.MYCELIUM);
+  }
 
-    @Override
-    public String getData(Block block) {
-        return block.getBlockData().getAsString(true).replace("minecraft:", "");
-    }
+  @Override
+  public String getData(Block block) {
+    return block.getBlockData().getAsString(true).replace("minecraft:", "");
+  }
 }

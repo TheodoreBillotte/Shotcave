@@ -7,10 +7,10 @@ import org.joml.Vector3i;
 
 public interface RoomBlock {
 
-    String getNamespace();
+  String getNamespace();
 
-    void spawnBlock(DungeonGenerator generator, Location loc, String data, Vector3i pos);
+  void spawnBlock(DungeonGenerator generator, Location loc, String data,
+                  Vector3i pos);
 
-    String getData(Block block);
-
+  String getData(Block block);
 }

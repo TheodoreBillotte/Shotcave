@@ -1,48 +1,45 @@
 package fr.theobosse.roguelike.sound;
 
 import fr.theobosse.roguelike.tools.DebugUtil;
+import java.util.ArrayList;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 
-import java.util.ArrayList;
-
-//import static net.minecraft.world.level.block.NoteBlock.getPitchFromNote;
+// import static net.minecraft.world.level.block.NoteBlock.getPitchFromNote;
 
 public class MusicPlayer {
-    private final ArrayList<Float> pitchList;
-    public int musicLength;
-    public Sound sound;
-    public String melody;
+  private final ArrayList<Float> pitchList;
+  public int musicLength;
+  public Sound sound;
+  public String melody;
 
-    public MusicPlayer(String melody, Sound sound) {
-        this.sound = sound;
-        this.melody = melody;
+  public MusicPlayer(String melody, Sound sound) {
+    this.sound = sound;
+    this.melody = melody;
 
-        String[] noteArray = melody.split(" ");
+    String[] noteArray = melody.split(" ");
 
-        this.pitchList = new ArrayList<>();
-        for (String note : noteArray) {
-            this.pitchList.add(getPitchFromNote(note));
-        }
-
-        this.musicLength = noteArray.length;
+    this.pitchList = new ArrayList<>();
+    for (String note : noteArray) {
+      this.pitchList.add(getPitchFromNote(note));
     }
 
-    public static float getPitchFromNote(int i) {
-        return (float) Math.pow(2.0, (double) (i - 12) / 12.0);
-    }
+    this.musicLength = noteArray.length;
+  }
 
-    public void playNote(int i, Location location) {
-        location.getWorld().playSound(location, sound, 1.0f, getPitch(i));
-    }
+  public static float getPitchFromNote(int i) {
+    return (float)Math.pow(2.0, (double)(i - 12) / 12.0);
+  }
 
-    public float getPitch(int i) {
-        return this.pitchList.get(i);
-    }
+  public void playNote(int i, Location location) {
+    location.getWorld().playSound(location, sound, 1.0f, getPitch(i));
+  }
 
-    private float getPitchFromNote(String note) {
-        // https://minecraft.fandom.com/wiki/Note_Block
-        double pitch = switch (note) {
+  public float getPitch(int i) { return this.pitchList.get(i); }
+
+  private float getPitchFromNote(String note) {
+    // https://minecraft.fandom.com/wiki/Note_Block
+    double pitch = switch (note) {
             case "." -> 0.5;
             case "f#2" -> 0.5;
             case "g2" -> 0.529731547179648;

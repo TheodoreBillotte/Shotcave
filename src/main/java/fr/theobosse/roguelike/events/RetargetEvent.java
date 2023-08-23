@@ -8,12 +8,13 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 
 public class RetargetEvent implements Listener {
-    @EventHandler
-    public void onRetarget(EntityTargetLivingEntityEvent event) {
-        Entity entity = event.getEntity();
-        Entity target = event.getTarget();
-        if (!Enemy.isEnemy(entity) && (target instanceof Player || !Enemy.isEnemy(target))) {
-            event.setCancelled(true);
-        }
+  @EventHandler
+  public void onRetarget(EntityTargetLivingEntityEvent event) {
+    Entity entity = event.getEntity();
+    Entity target = event.getTarget();
+    if (!Enemy.isEnemy(entity) &&
+        (target instanceof Player || !Enemy.isEnemy(target))) {
+      event.setCancelled(true);
     }
+  }
 }

@@ -8,6 +8,10 @@ import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
@@ -16,181 +20,175 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
 public class Corpse {
-    private final CorpseRunnable runnable;
+  private final CorpseRunnable runnable;
 
-    public Corpse(Player player, ArmorStand armorStand, double deathTime, Location deathLocation) {
-        this.runnable = new CorpseRunnable(player, armorStand, deathTime, deathLocation);
-        this.runnable.runTaskTimer(RogueLike.instance, 0, 1);
-    }
+  public Corpse(Player player, ArmorStand armorStand, double deathTime,
+                Location deathLocation) {
+    this.runnable =
+        new CorpseRunnable(player, armorStand, deathTime, deathLocation);
+    this.runnable.runTaskTimer(RogueLike.instance, 0, 1);
+  }
 
-    public void cancel() {
-        this.runnable.stop();
-    }
+  public void cancel() { this.runnable.stop(); }
 
-    public ItemStack[] getInventory() {
-        return runnable.getInventory();
-    }
+  public ItemStack[] getInventory() { return runnable.getInventory(); }
 }
 
 class CorpseRunnable extends BukkitRunnable {
-    private final Player faintedPlayer;
-    private final UUID playerUUID;
-    private final ArmorStand armorStand;
-    private final ArmorStand progressBar;
-    private final double deathTime;
-    private final Location deathLocation;
-    private final HashMap<Player, Long> revivingPlayers;
-    private final ItemStack[] inventory;
+  private final Player faintedPlayer;
+  private final UUID playerUUID;
+  private final ArmorStand armorStand;
+  private final ArmorStand progressBar;
+  private final double deathTime;
+  private final Location deathLocation;
+  private final HashMap<Player, Long> revivingPlayers;
+  private final ItemStack[] inventory;
 
-    private final Game game;
+  private final Game game;
 
-    public CorpseRunnable(Player player, ArmorStand armorStand, double deathTime, Location deathLocation) {
-        this.faintedPlayer = player;
-        this.game = GameManager.getGame(player);
-        this.playerUUID = player.getUniqueId();
+  public CorpseRunnable(Player player, ArmorStand armorStand, double deathTime,
+                        Location deathLocation) {
+    this.faintedPlayer = player;
+    this.game = GameManager.getGame(player);
+    this.playerUUID = player.getUniqueId();
 
-        this.armorStand = armorStand;
-        this.progressBar = DisplayText.spawnFloatingText(deathLocation.clone().add(0, -0.1, 0), " ");
+    this.armorStand = armorStand;
+    this.progressBar = DisplayText.spawnFloatingText(
+        deathLocation.clone().add(0, -0.1, 0), " ");
 
-        this.deathTime = deathTime;
-        this.deathLocation = deathLocation;
+    this.deathTime = deathTime;
+    this.deathLocation = deathLocation;
 
-        this.inventory = player.getInventory().getContents().clone();
-        player.getInventory().setContents(new ItemStack[0]);
+    this.inventory = player.getInventory().getContents().clone();
+    player.getInventory().setContents(new ItemStack[0]);
 
-        this.revivingPlayers = new HashMap<>();
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            this.revivingPlayers.put(onlinePlayer, -1L);
-        }
+    this.revivingPlayers = new HashMap<>();
+    for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+      this.revivingPlayers.put(onlinePlayer, -1L);
+    }
+  }
+
+  public void stop() {
+    this.armorStand.remove();
+    this.progressBar.remove();
+    this.cancel();
+  }
+
+  @Override
+  public void run() {
+    GamePlayer faintedGamePlayer = GameManager.getGamePlayer(faintedPlayer);
+    if (faintedGamePlayer == null) {
+      this.stop();
+      return;
+    }
+    if (game == null) {
+      this.stop();
+      return;
     }
 
-    public void stop() {
-        this.armorStand.remove();
-        this.progressBar.remove();
-        this.cancel();
+    double remainingTime =
+        Death.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
+
+    // Get nearby sneaking players
+    ArrayList<Entity> nearbySneakingPlayers = new ArrayList<>();
+    for (Entity entity : armorStand.getNearbyEntities(1, 1, 2)) {
+      if (entity instanceof Player nearbyPlayer && nearbyPlayer.isSneaking() &&
+          !nearbyPlayer.getUniqueId().equals(playerUUID)) {
+        nearbySneakingPlayers.add(nearbyPlayer);
+      }
     }
 
-    @Override
-    public void run() {
-        GamePlayer faintedGamePlayer = GameManager.getGamePlayer(faintedPlayer);
-        if (faintedGamePlayer == null) {
-            this.stop();
-            return;
-        }
-        if (game == null) {
-            this.stop();
-            return;
-        }
-
-        double remainingTime = Death.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
-
-        // Get nearby sneaking players
-        ArrayList<Entity> nearbySneakingPlayers = new ArrayList<>();
-        for (Entity entity : armorStand.getNearbyEntities(1, 1, 2)) {
-            if (entity instanceof Player nearbyPlayer && nearbyPlayer.isSneaking() &&
-                    !nearbyPlayer.getUniqueId().equals(playerUUID)) {
-                nearbySneakingPlayers.add(nearbyPlayer);
-            }
-        }
-
-        // Update crouch timers
-        for (GamePlayer iGamePlayer : GameManager.getGame(faintedPlayer).getPlayers()) {
-            Player iPlayer = iGamePlayer.getPlayer().getPlayer();
-            if (iPlayer == null) continue;
-            if (nearbySneakingPlayers.contains(iPlayer)) {
-                if (iPlayer.isSneaking()) {
-                    // New sneaking player
-                    if (this.revivingPlayers.get(iPlayer) == -1L) {
-//                        game.broadcast(Text.format("game.player-reviving-other", iPlayer.getDisplayName(), faintedPlayer.getDisplayName()));
-                        this.revivingPlayers.put(iPlayer, System.currentTimeMillis());
-                    }
-                } else {
-                    // Remove non-sneaking player marked as sneaking
-                    if (this.revivingPlayers.get(iPlayer) != -1L)
-                        this.revivingPlayers.put(iPlayer, -1L);
-                }
-            } else {
-                this.revivingPlayers.put(iPlayer, -1L);
-            }
-        }
-
-        // Revive player after nearby player has crouched for long enough
-        boolean hasPlayerReviving = false;
-        double bestReviveProgress = 999_999_999;
-        String bestReviveProgressBar = "";
-        for (Map.Entry<Player, Long> entry : this.revivingPlayers.entrySet()) {
-            double playerReviveBeginning = entry.getValue();
-            Player reviver = entry.getKey();
-            GamePlayer reviverGamePlayer = GameManager.getGamePlayer(reviver);
-
-            if (playerReviveBeginning != -1L && reviverGamePlayer != null && !reviverGamePlayer.isGhost()) {
-                hasPlayerReviving = true;
-
-                double reviveProgress = System.currentTimeMillis() - playerReviveBeginning;
-                String reviveProgressBar = UIManager.getBar(reviveProgress, Death.REVIVE_TIME_MILLIS, 30);
-                reviver.sendTitle(Text.format("game.reviving", faintedPlayer.getDisplayName()), reviveProgressBar, 0, 10, 0);
-                faintedPlayer.sendTitle(Text.format("game.reviving-you", reviver.getDisplayName()), reviveProgressBar, 0, 10, 0);
-
-                if (reviveProgress < bestReviveProgress) {
-                    bestReviveProgress = reviveProgress;
-                    bestReviveProgressBar = reviveProgressBar;
-                }
-
-                // Revive player
-                if (reviveProgress >= Death.REVIVE_TIME_MILLIS) {
-
-                    reviver.resetTitle();
-                    faintedPlayer.resetTitle();
-                    faintedGamePlayer.revive(reviver, deathLocation);
-                }
-            }
-        }
-
-        if (hasPlayerReviving) {
-            progressBar.setCustomName(Text.format(
-                    "game.progress-nametag-reviving",
-                    bestReviveProgressBar
-            ));
+    // Update crouch timers
+    for (GamePlayer iGamePlayer :
+         GameManager.getGame(faintedPlayer).getPlayers()) {
+      Player iPlayer = iGamePlayer.getPlayer().getPlayer();
+      if (iPlayer == null)
+        continue;
+      if (nearbySneakingPlayers.contains(iPlayer)) {
+        if (iPlayer.isSneaking()) {
+          // New sneaking player
+          if (this.revivingPlayers.get(iPlayer) == -1L) {
+            //                        game.broadcast(Text.format("game.player-reviving-other",
+            //                        iPlayer.getDisplayName(),
+            //                        faintedPlayer.getDisplayName()));
+            this.revivingPlayers.put(iPlayer, System.currentTimeMillis());
+          }
         } else {
-            progressBar.setCustomName(
-                Text.format(
-                    "game.progress-death-seconds",
-                    String.format("%.2f", Math.max(0, remainingTime / 1000)),
-                    UIManager.getBar(
-                        (int) Math.max(0, remainingTime * 5),
-                        (int) (Death.FAINT_TIME_MILLIS * 5),
-                        20,
-                        (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
-                    )
-                )
-            );
+          // Remove non-sneaking player marked as sneaking
+          if (this.revivingPlayers.get(iPlayer) != -1L)
+            this.revivingPlayers.put(iPlayer, -1L);
+        }
+      } else {
+        this.revivingPlayers.put(iPlayer, -1L);
+      }
+    }
+
+    // Revive player after nearby player has crouched for long enough
+    boolean hasPlayerReviving = false;
+    double bestReviveProgress = 999_999_999;
+    String bestReviveProgressBar = "";
+    for (Map.Entry<Player, Long> entry : this.revivingPlayers.entrySet()) {
+      double playerReviveBeginning = entry.getValue();
+      Player reviver = entry.getKey();
+      GamePlayer reviverGamePlayer = GameManager.getGamePlayer(reviver);
+
+      if (playerReviveBeginning != -1L && reviverGamePlayer != null &&
+          !reviverGamePlayer.isGhost()) {
+        hasPlayerReviving = true;
+
+        double reviveProgress =
+            System.currentTimeMillis() - playerReviveBeginning;
+        String reviveProgressBar =
+            UIManager.getBar(reviveProgress, Death.REVIVE_TIME_MILLIS, 30);
+        reviver.sendTitle(
+            Text.format("game.reviving", faintedPlayer.getDisplayName()),
+            reviveProgressBar, 0, 10, 0);
+        faintedPlayer.sendTitle(
+            Text.format("game.reviving-you", reviver.getDisplayName()),
+            reviveProgressBar, 0, 10, 0);
+
+        if (reviveProgress < bestReviveProgress) {
+          bestReviveProgress = reviveProgress;
+          bestReviveProgressBar = reviveProgressBar;
         }
 
-        // Kill player after delay is over AND no player is reviving
-        if (remainingTime < 0 && !hasPlayerReviving) {
-            game.broadcast(Text.format("game.player-died", faintedPlayer.getDisplayName()));
-            faintedGamePlayer.onDeath();
+        // Revive player
+        if (reviveProgress >= Death.REVIVE_TIME_MILLIS) {
 
-            this.stop();
+          reviver.resetTitle();
+          faintedPlayer.resetTitle();
+          faintedGamePlayer.revive(reviver, deathLocation);
         }
+      }
     }
 
-
-    public ArmorStand getArmorStand() {
-        return armorStand;
+    if (hasPlayerReviving) {
+      progressBar.setCustomName(
+          Text.format("game.progress-nametag-reviving", bestReviveProgressBar));
+    } else {
+      progressBar.setCustomName(Text.format(
+          "game.progress-death-seconds",
+          String.format("%.2f", Math.max(0, remainingTime / 1000)),
+          UIManager.getBar(
+              (int)Math.max(0, remainingTime * 5),
+              (int)(Death.FAINT_TIME_MILLIS * 5), 20,
+              (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f")));
     }
 
-    public ArmorStand getProgressBar() {
-        return progressBar;
-    }
+    // Kill player after delay is over AND no player is reviving
+    if (remainingTime < 0 && !hasPlayerReviving) {
+      game.broadcast(
+          Text.format("game.player-died", faintedPlayer.getDisplayName()));
+      faintedGamePlayer.onDeath();
 
-    public ItemStack[] getInventory() {
-        return inventory;
+      this.stop();
     }
+  }
+
+  public ArmorStand getArmorStand() { return armorStand; }
+
+  public ArmorStand getProgressBar() { return progressBar; }
+
+  public ItemStack[] getInventory() { return inventory; }
 }

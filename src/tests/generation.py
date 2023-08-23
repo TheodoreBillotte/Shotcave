@@ -43,7 +43,8 @@ def generate_maze(maze):
         if maze[x][y] == 3:
             gen_branch(x, y, dir)
 
-    dungeon = [[0 for _ in range(MAZE_SIZE * ROOM_SIZE)] for _ in range(MAZE_SIZE * ROOM_SIZE)]
+    dungeon = [[0 for _ in range(MAZE_SIZE * ROOM_SIZE)]
+               for _ in range(MAZE_SIZE * ROOM_SIZE)]
     for i in range(MAZE_SIZE):
         for j in range(MAZE_SIZE):
             for k in range(ROOM_SIZE):
@@ -73,7 +74,6 @@ def gen_branch(x, y, dir):
         y = next_y
         next_x = x + int(math.cos(dir + all_dirs[new_dir]))
         next_y = y + int(math.sin(dir + all_dirs[new_dir]))
-
 
 
 def find_new_dir():

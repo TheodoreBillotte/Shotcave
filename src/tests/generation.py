@@ -10,7 +10,7 @@ ROOM_SIZE = 8
 def generate_maze(maze):
     """
 
-    :param maze: 
+    :param maze:
 
     """
     x, y, dir, i = 0, 0, 0, 0
@@ -74,9 +74,9 @@ def generate_maze(maze):
 def gen_branch(x, y, dir):
     """
 
-    :param x: 
-    :param y: 
-    :param dir: 
+    :param x:
+    :param y:
+    :param dir:
 
     """
     all_dirs = [0, math.pi / 2, -math.pi / 2]
@@ -127,7 +127,7 @@ def find_new_dir():
 def print_dungeon(dungeon):
     """
 
-    :param dungeon: 
+    :param dungeon:
 
     """
     for i in range(MAZE_SIZE * ROOM_SIZE):
@@ -139,7 +139,7 @@ def print_dungeon(dungeon):
 def print_maze(maze):
     """
 
-    :param maze: 
+    :param maze:
 
     """
     for i in range(MAZE_SIZE):

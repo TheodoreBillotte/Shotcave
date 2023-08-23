@@ -8,6 +8,11 @@ ROOM_SIZE = 8
 
 
 def generate_maze(maze):
+    """
+
+    :param maze: 
+
+    """
     x, y, dir, i = 0, 0, 0, 0
     all_dirs = [0, math.pi / 2, -math.pi / 2]
     stack = []
@@ -67,6 +72,13 @@ def generate_maze(maze):
 
 
 def gen_branch(x, y, dir):
+    """
+
+    :param x: 
+    :param y: 
+    :param dir: 
+
+    """
     all_dirs = [0, math.pi / 2, -math.pi / 2]
     new_dir = find_new_dir()
     next_x = x + int(math.cos(dir + all_dirs[new_dir]))
@@ -102,6 +114,7 @@ def gen_branch(x, y, dir):
 
 
 def find_new_dir():
+    """ """
     rnd = random.randint(0, 10)
     if rnd < 7:
         return 0
@@ -112,6 +125,11 @@ def find_new_dir():
 
 
 def print_dungeon(dungeon):
+    """
+
+    :param dungeon: 
+
+    """
     for i in range(MAZE_SIZE * ROOM_SIZE):
         for j in range(MAZE_SIZE * ROOM_SIZE):
             print([".", "E", "S", "X"][dungeon[i][j]], end="")
@@ -119,6 +137,11 @@ def print_dungeon(dungeon):
 
 
 def print_maze(maze):
+    """
+
+    :param maze: 
+
+    """
     for i in range(MAZE_SIZE):
         for j in range(MAZE_SIZE):
             print([".", "E", "S", "X"][maze[i][j]], end="")

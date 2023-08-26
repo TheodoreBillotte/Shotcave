@@ -46,7 +46,7 @@ public class PotatoCannon extends ProjectileGun{
         ItemStack itemStack = super.build();
 
         DataManager dataManager = new DataManager(itemStack);
-        dataManager.setDouble("special-shot-count", 0);
+        dataManager.setDouble("special-shot-count", 1);
 
         return itemStack;
     }

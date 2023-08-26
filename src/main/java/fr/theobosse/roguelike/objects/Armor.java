@@ -176,15 +176,15 @@ public class Armor extends ItemStack {
         if (helmet != null) {
             bulletDamage += helmet.getBulletDamage();
         }
-        Armor chestplate = getHelmet(entity);
+        Armor chestplate = getChestplate(entity);
         if (chestplate != null) {
             bulletDamage += chestplate.getBulletDamage();
         }
-        Armor leggings = getHelmet(entity);
+        Armor leggings = getLeggings(entity);
         if (leggings != null) {
             bulletDamage += leggings.getBulletDamage();
         }
-        Armor boots = getHelmet(entity);
+        Armor boots = getBoots(entity);
         if (boots != null) {
             bulletDamage += boots.getBulletDamage();
         }
@@ -197,15 +197,15 @@ public class Armor extends ItemStack {
         if (helmet != null) {
             meleeDamage += helmet.getMeleeDamage();
         }
-        Armor chestplate = getHelmet(entity);
+        Armor chestplate = getChestplate(entity);
         if (chestplate != null) {
             meleeDamage += chestplate.getMeleeDamage();
         }
-        Armor leggings = getHelmet(entity);
+        Armor leggings = getLeggings(entity);
         if (leggings != null) {
             meleeDamage += leggings.getMeleeDamage();
         }
-        Armor boots = getHelmet(entity);
+        Armor boots = getBoots(entity);
         if (boots != null) {
             meleeDamage += boots.getMeleeDamage();
         }

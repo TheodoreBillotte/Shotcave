@@ -217,7 +217,7 @@ public abstract class Gun extends Weapon {
         Enemy enemy = Enemy.getEnemy(hitEntity);
         if (enemy != null) {
             double armorDamageBoost = Armor.getBulletDamage(shooter);
-            double damage = getDamage() * (1 + ((armorDamageBoost / 100)));
+            double damage = getDamage() * (1 + (armorDamageBoost / 100));
             enemy.damage(hitEntity, shooter, damage, DamageReason.RAYCAST);
             this.applyEffects(enemy, hitEntity);
         } else {

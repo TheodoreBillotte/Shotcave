@@ -2,10 +2,15 @@ package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.generation.DungeonGenerator;
+import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.generation.Room;
+import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import org.bukkit.*;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,6 +21,7 @@ import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
+import org.joml.Vector2i;
 
 public class GamePlayerEvent implements Listener {
     @EventHandler
@@ -171,5 +177,39 @@ public class GamePlayerEvent implements Listener {
         if (weapon != null) {
             event.setCancelled(true);
         }
+    }
+
+    @EventHandler
+    public void doorOpenEvent(PlayerInteractEvent event) {
+        Block block = event.getClickedBlock();
+        if (block == null || !event.getAction().equals(Action.RIGHT_CLICK_BLOCK) || !block.getType().equals(Material.LEVER))
+            return;
+        GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
+        if (gamePlayer == null) return;
+        Game game = gamePlayer.getGame();
+        if (game == null) return;
+        MazeInfo mazeInfo = game.getGenerationInfos().get(game.getCurrentLevel());
+        Location dungeonLoc = game.getDungeonSpawn();
+        if (mazeInfo == null) return;
+        Vector2i relativePos = new Vector2i((block.getX() - dungeonLoc.getBlockX()) / 4, (block.getZ() - dungeonLoc.getBlockZ()) / 4);
+        if (relativePos.x < 0 || relativePos.y < 0 || relativePos.x >= mazeInfo.maze().length || relativePos.y >= mazeInfo.maze().length || mazeInfo.maze()[relativePos.x][relativePos.y] != DungeonGenerator.GenerationRoomType.DOOR)
+            return;
+        Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
+        Room room = level.getRooms()[Room.RoomType.DOOR_OPEN.ordinal()].get(0);
+
+        int rotation = getRotation(relativePos, mazeInfo);
+        DungeonGenerator.spawnRoom(level, room, rotation, dungeonLoc, relativePos.x, relativePos.y, game.getRandom());
+        block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
+        Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> block.setType(Material.AIR), 0);
+    }
+
+    private static int getRotation(Vector2i relativePos, MazeInfo mazeInfo) {
+        if ((relativePos.x == mazeInfo.maze().length - 1 || mazeInfo.maze()[relativePos.x + 1][relativePos.y] == DungeonGenerator.GenerationRoomType.VOID) &&
+                (relativePos.x == 0 || mazeInfo.maze()[relativePos.x - 1][relativePos.y] == DungeonGenerator.GenerationRoomType.VOID)) {
+            if (mazeInfo.maze()[relativePos.x][relativePos.y + 1] == DungeonGenerator.GenerationRoomType.ROOM) return 0;
+            return 2;
+        }
+            if (mazeInfo.maze()[relativePos.x + 1][relativePos.y] == DungeonGenerator.GenerationRoomType.ROOM) return 3;
+            return 1;
     }
 }

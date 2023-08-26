@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.game;
 
-import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
@@ -12,7 +12,6 @@ import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.boss.BarColor;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -23,7 +22,7 @@ public class GameRunnable extends BukkitRunnable {
     private boolean justCleared;
     private LevelState state;
 
-    private int deltaTimeTicks;
+    private final int deltaTimeTicks;
 
     public GameRunnable(Game game) {
         this.game = game;
@@ -122,12 +121,12 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         if (state == LevelState.CLEARED) {
-            DungeonGenerator.GenerationInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
+            MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
             for (GamePlayer gamePlayer : game.getPlayers()) {
                 Player player = gamePlayer.getPlayer().getPlayer();
                 if (player == null)
                     break;
-                if (player.getLocation().getBlockY() < info.endPos().y - 1) {
+                if (player.getLocation().getBlockY() < info.exit().y - 1) {
                     state = LevelState.CLEARING;
                     game.nextLevel();
                     break;

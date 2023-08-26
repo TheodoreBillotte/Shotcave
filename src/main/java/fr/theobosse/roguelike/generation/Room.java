@@ -10,7 +10,6 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.joml.Vector3i;
 
 import java.util.HashMap;
@@ -127,7 +126,10 @@ public class Room {
         ONE_WALL,
         TUNNEL,
         CORNER,
-        DEAD_END
+        DEAD_END,
+        DOOR_CLOSED,
+        DOOR_OPEN,
+        TREASURE,
     }
 
     public record RoomBlockData(RoomBlock block, String data) {

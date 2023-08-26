@@ -2,13 +2,19 @@ package fr.theobosse.roguelike.generation;
 
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.translation.Text;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.util.noise.PerlinNoiseGenerator;
+import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Random;
 
 public class Level {
 
@@ -17,6 +23,7 @@ public class Level {
 
     private final DungeonGenerator generator;
     private final String name;
+    private final String worldName; // TODO: use worlds to group together similar info
     private final Enemy boss;
     private final int dungeonRooms;
     private final int roomSize;
@@ -32,23 +39,29 @@ public class Level {
     private final Material[] dungeonBlocks;
     private final List<Room>[] rooms = new List[Room.RoomType.values().length];
     private final WallPattern wallPattern;
+    private final int treasureSpawnChance;
+    private final PerlinNoiseGenerator noiseGenerator;
     private NaturalSpawn naturalSpawn;
 
     public Level(ConfigurationSection section) {
-        name = section.getName();
-        dungeonRooms = section.getInt("dungeon-rooms", 100);
-        roomSize = section.getInt("room-size", 4);
-        roomHeight = section.getInt("room-height", 8);
-        branchSpawnChance = section.getInt("branch-spawn-chance", 20);
-        branchSize = section.getInt("branch-size", 4);
-        mainRotationChance = section.getInt("main-rotation-chance", 25);
-        branchRotationChance = section.getInt("branch-rotation-chance", 25);
-        worldTime = (long) section.getDouble("world-time", 1000);
-        mainWidth = section.getInt("main-width", 2);
-        branchWidth = section.getInt("branch-width", 1);
-        generatorType = section.getString("generator-type", "TRAVELER");
+        this.name = section.getName();
+
+        this.worldName = Text.get("world." + section.getString("world", "world"));
+        this.dungeonRooms = section.getInt("dungeon-rooms", 100);
+        this.roomSize = section.getInt("room-size", 4);
+        this.roomHeight = section.getInt("room-height", 8);
+        this.branchSpawnChance = section.getInt("branch-spawn-chance", 20);
+        this.branchSize = section.getInt("branch-size", 4);
+        this.mainRotationChance = section.getInt("main-rotation-chance", 25);
+        this.branchRotationChance = section.getInt("branch-rotation-chance", 25);
+        this.treasureSpawnChance = section.getInt("treasure-spawn-chance", 10);
+        this.worldTime = (long) section.getDouble("world-time", 1000);
+        this.mainWidth = section.getInt("main-width", 2);
+        this.branchWidth = section.getInt("branch-width", 1);
+        this.generatorType = section.getString("generator-type", "TRAVELER");
         this.boss = Enemy.getEnemy(section.getString("boss", ""));
         this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
+        this.noiseGenerator = new PerlinNoiseGenerator(42);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
 
@@ -91,6 +104,33 @@ public class Level {
         }
     }
 
+    public Material getWallDungeonBlock(Vector3i globalPos, Vector3i relativePos, Random random) {
+        switch (getWallPattern()) {
+            case PERLIN_NOISE -> {
+                double scale = 0.3;
+                double scaleBig = 0.05;
+                double r = noiseGenerator.noise(globalPos.x * scale, globalPos.y * scale, globalPos.z * scale);
+                double rBig = noiseGenerator.noise(globalPos.x * scaleBig + 4269, globalPos.y * scaleBig + 4269, globalPos.z * scaleBig + 4269);
+                r = GameMath.clamp(r * 2.0f + rBig, -1.0f, 1.0f);
+                r = r / 2 + 0.5f;
+                return getDungeonBlocks()[(int) Math.floor(r * getDungeonBlocks().length * 0.99)];
+            }
+            case LINEAR -> {
+                return getDungeonBlocks()[Math.min(getDungeonBlocks().length - 1, relativePos.y)];
+            }
+            case STRIPES -> {
+                return getDungeonBlocks()[relativePos.y % getDungeonBlocks().length];
+            }
+            default -> {
+                return getDungeonBlocks()[random.nextInt(getDungeonBlocks().length)];
+            }
+        }
+    }
+
+    public Material getWallDungeonBlock(Location loc, Vector3i pos, Random random) {
+        return getWallDungeonBlock(new Vector3i(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ()), pos, random);
+    }
+
     public static Level getLevel(String name) {
         return levels.get(name);
     }
@@ -121,6 +161,10 @@ public class Level {
 
     public int getBranchRotationChance() {
         return branchRotationChance;
+    }
+
+    public int getTreasureSpawnChance() {
+        return treasureSpawnChance;
     }
 
     public int getBranchSize() {
@@ -173,6 +217,10 @@ public class Level {
 
     public String getGeneratorType() {
         return generatorType;
+    }
+
+    public String getWorldName() {
+        return worldName;
     }
 
     public enum WallPattern {

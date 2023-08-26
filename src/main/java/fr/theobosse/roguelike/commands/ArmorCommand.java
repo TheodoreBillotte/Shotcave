@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.Armor;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;
@@ -22,7 +23,7 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
 
-        if (!(commandSender instanceof Player)) {
+        if (!(commandSender instanceof Player playerSender)) {
             commandSender.sendMessage(Text.get("command.generic.run-by-console"));
             return false;
         }
@@ -44,6 +45,13 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
             p.getInventory().addItem(am.build());
         } else if (args.length == 1) {
             Armor am = Armor.getArmor(args[0]);
+
+            if (args[0].equals("*")) {
+                for (String amKey: Armor.armors.keySet()) {
+                    playerSender.getInventory().addItem(Armor.armors.get(amKey).build());
+                }
+                return true;
+            }
 
             if (am == null) {
                 commandSender.sendMessage(Text.format("command.armor.not-found", args[0]));

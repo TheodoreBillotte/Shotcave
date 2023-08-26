@@ -34,6 +34,7 @@ import org.joml.Vector2i;
 import org.joml.Vector3d;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Objects;
 
 /**
@@ -42,7 +43,7 @@ import java.util.Objects;
  */
 public class Enemy {
 
-    public static ArrayList<Enemy> enemies = new ArrayList<>(); //TODO: replace with hashmap
+    public static HashMap<String, Enemy> enemies = new HashMap<>();
     public final int damage;
     private final double life;
     private final double speed;
@@ -107,10 +108,9 @@ public class Enemy {
 
     public static Enemy getEnemy(String id) {
         // TODO: use a hash map instead, for now this is good enough
-        for (Enemy e : enemies)
-            if (e.id.equals(id))
-                return e;
-        return null;
+        if (!enemies.containsKey(id))
+            return null;
+        return enemies.get(id);
     }
 
     @Nullable
@@ -133,22 +133,27 @@ public class Enemy {
         enemies.clear();
         for (String id : config.getKeys(false)) {
             ConfigurationSection enemyConfig = Objects.requireNonNull(config.getConfigurationSection(id));
+            Enemy enemy;
+
             switch (enemyConfig.getString("enemy-class", "Enemy")) {
-                case "Enemy" -> enemies.add(new Enemy(enemyConfig));
-                case "BabySpider" -> enemies.add(new BabySpider(enemyConfig));
-                case "MotherSpider" -> enemies.add(new MotherSpider(enemyConfig));
-                case "Broodmother" -> enemies.add(new Broodmother(enemyConfig));
-                case "DynamiteEntity" -> enemies.add(new DynamiteEntity(enemyConfig));
-                case "TNTZombie" -> enemies.add(new TNTZombie(enemyConfig));
-                case "BurningSkeleton" -> enemies.add(new BurningSkeleton(enemyConfig));
-                case "MushroomGuy" -> enemies.add(new MushroomGuy(enemyConfig));
+                case "Enemy" ->           enemy = new Enemy(enemyConfig);
+                case "BabySpider" ->      enemy = new BabySpider(enemyConfig);
+                case "MotherSpider" ->    enemy = new MotherSpider(enemyConfig);
+                case "Broodmother" ->     enemy = new Broodmother(enemyConfig);
+                case "DynamiteEntity" ->  enemy = new DynamiteEntity(enemyConfig);
+                case "TNTZombie" ->       enemy = new TNTZombie(enemyConfig);
+                case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);
+                case "MushroomGuy" ->     enemy = new MushroomGuy(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
-                            "exist or is not defined.");
-                    enemies.add(new Enemy(enemyConfig));
+                            "exist or is not defined."
+                    );
+                    enemy = new Enemy(enemyConfig);
                 }
             }
+
+            enemies.put(id, enemy);
         }
     }
 

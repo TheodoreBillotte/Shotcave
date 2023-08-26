@@ -1,4 +1,6 @@
 coalmine_1:
+  world: coalmine
+
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -9,8 +11,9 @@ coalmine_1:
   main-width: 2
   branch-width: 1
   generator-type: SNAKE
+  treasure-spawn-chance: 50
   boss : CorruptedMiner
-  
+
   mob-spawn-chance: 2 # 3
   
   wall-pattern: PERLIN_NOISE
@@ -25,8 +28,11 @@ coalmine_1:
     BabySpider: 35          #35 # 50 # 50
   rooms:
     - coalmine
+    - door
 
 coalmine_2:
+  world: coalmine
+
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -39,7 +45,7 @@ coalmine_2:
   generator-type: SNAKE
 
   mob-spawn-chance: 2 # 3
-  boss : Broodmother
+  boss: Broodmother
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -58,8 +64,11 @@ coalmine_2:
     Rookie: 1           #0  # 1  # 2
   rooms:
     - coalmine
+    - door
 
 coalmine_3:
+  world: coalmine
+
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -89,8 +98,11 @@ coalmine_3:
     Rookie: 2           #0  # 1  # 2
   rooms:
     - coalmine
+    - door
 
 mushroomcave_1:
+  world: mushroomcave
+
   dungeon-rooms: 150
   room-size: 4
   room-height: 12
@@ -100,7 +112,7 @@ mushroomcave_1:
   branch-rotation-chance: 5 # 50
   main-width: 2
   branch-width: 1
-  generator-type: SNAKE
+  generator-type: TRAVELER
 
   mob-spawn-chance: 2 # 3
   boss: CaveWarden
@@ -112,8 +124,10 @@ mushroomcave_1:
     - SOUL_SOIL
 
   mobs:
-    BabySpider: 35          #35 # 50 # 50
-    MushroomGuy: 35          #35 # 50 # 50
-    Shulker: 35          #35 # 50 # 50
+    BabySpider: 35
+    MushroomGuy: 35
+    Shulker: 35
+    ManEatingPlant: 35
   rooms:
     - mushroomcave
+    - door

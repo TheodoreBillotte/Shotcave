@@ -22,13 +22,14 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 
 public class Weapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
-    public static final List<Weapon> weapons = new ArrayList<>();
+    public static final HashMap<String, Weapon> weapons = new HashMap<>();
     public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
     private final ConfigurationSection configSection;
     public ItemLore itemLore;
@@ -91,12 +92,16 @@ public class Weapon {
 
     @Nullable
     public static Weapon getWeapon(String id) {
-        if (id == null) return null;
-        for (Weapon wp : weapons)
-            if (wp.id.equals(id))
-                return wp;
-        DebugUtil.warning("Weapon.getWeapon: cannot find weapon with id '" + id + "', returning null");
-        return null;
+        if (id == null) {
+            DebugUtil.warning("Weapon.getWeapon: attempt to get weapon with id null, returning null");
+            return null;
+        }
+        if (!weapons.containsKey(id)) {
+            DebugUtil.warning("Weapon.getWeapon: cannot find weapon with id '" + id + "', returning null");
+            return null;
+        }
+
+        return weapons.get(id);
     }
 
     @Nullable
@@ -144,7 +149,7 @@ public class Weapon {
                 case "potato-cannon" -> new PotatoCannon(configSection);
                 default -> new Weapon(configSection);
             };
-            weapons.add(weapon);
+            weapons.put(id, weapon);
         }
     }
 

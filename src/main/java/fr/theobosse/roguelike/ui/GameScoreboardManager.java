@@ -46,6 +46,7 @@ public class GameScoreboardManager {
 
         for (int i = 0; i < 16; i++) {
             board.registerNewTeam("roguelike-sidebar-" + i);
+            this.sidebarLines.add("");
         }
     }
 
@@ -56,8 +57,6 @@ public class GameScoreboardManager {
 
     private ArrayList<String> setSidebarLines() {
         ArrayList<String> newLines = new ArrayList<>();
-
-        newLines = new ArrayList<>();
 
         newLines.add("§lLevel " + (game.getCurrentLevel() + 1));
         newLines.add("  ");
@@ -83,15 +82,12 @@ public class GameScoreboardManager {
     }
 
     public void updateScoreboard() {
-        if (this.sidebarLines == null)
-            this.sidebarLines = new ArrayList<>();
-
         ArrayList<String> newLines = this.setSidebarLines();
 
 //        this.board.clearSlot(DisplaySlot.SIDEBAR);
-        for (int i = 0; i < Math.min(16, this.sidebarLines.size()); i++) {
+        for (int i = 0; i < Math.min(16, newLines.size()); i++) {
             String line = newLines.get(i);
-            if (!line.equals(this.sidebarLines.get(i))) {
+            if (i >= this.sidebarLines.size()  ||  !line.equals(this.sidebarLines.get(i))) {
                 this.board.resetScores(line);
                 String teamName = String.valueOf(TextUtil.getColorPrefix(i));
 
@@ -99,7 +95,7 @@ public class GameScoreboardManager {
                 lineTeam.addEntry(teamName);
                 lineTeam.setPrefix(line);
 
-                objSidebar.getScore(teamName).setScore(this.sidebarLines.size() - i);
+                objSidebar.getScore(teamName).setScore(newLines.size() - i);
             }
 
 //            Score score = this.objSidebar.getScore(line);

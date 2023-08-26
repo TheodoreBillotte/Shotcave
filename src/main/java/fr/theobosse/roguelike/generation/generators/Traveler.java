@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.generation.Level;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
+import java.util.Random;
 import java.util.Stack;
 
 public class Traveler implements Generator {
@@ -18,7 +19,7 @@ public class Traveler implements Generator {
     }
 
     @Override
-    public Vector3i generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start) {
+    public MazeInfo generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start, Random random) {
         int x = start.x, z = start.z, i = 0;
         Vector2i mov = new Vector2i(1, 0);
         Vector3i end = new Vector3i(0, 0, 0);
@@ -58,7 +59,7 @@ public class Traveler implements Generator {
             if (maze[x][z] == DungeonGenerator.GenerationRoomType.ROOM)
                 generateBranch(maze, x, z);
         }
-        return end;
+        return new MazeInfo(end, start, 0, null, maze);
     }
 
     private void generateBranch(DungeonGenerator.GenerationRoomType[][] maze, int x, int y) {

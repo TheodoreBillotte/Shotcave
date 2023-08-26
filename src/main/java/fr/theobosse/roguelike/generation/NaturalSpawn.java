@@ -2,7 +2,9 @@ package fr.theobosse.roguelike.generation;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import jline.internal.Nullable;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -52,7 +54,7 @@ public class NaturalSpawn {
         return spawnMob(null, loc);
     }
 
-    public Entity spawnMob(Game game, Location loc) {
+    public Entity spawnMob(@Nullable Game game, Location loc) {
         if (new Random().nextInt(100) > mobSpawnChance * game.getPlayers().size()) return null;
         World world = loc.getWorld();
         if (world == null) return null;
@@ -65,13 +67,12 @@ public class NaturalSpawn {
         return null;
     }
 
-    public void spawnMobs(Game game, Level level, DungeonGenerator.GenerationInfo generation, Location loc, List<Entity> mobs) {
+    public void spawnMobs(Game game, Level level, MazeInfo generation, Location loc, List<Entity> mobs) {
         Location spawnLoc = loc.clone();
 
         Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
             DungeonGenerator.GenerationRoomType roomType;
-            DungeonGenerator.GenerationInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
-            Vector3i start = info.startPos();
+            Vector3i start = generation.entrance();
             int protection = game.getStructure().getMobSpawnProtection();
 
             for (int ix = 0; ix < generation.maze().length; ix++) {

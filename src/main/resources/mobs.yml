@@ -245,6 +245,28 @@ MushroomSpore:
       type: ARMOR
       armor-type: RedMushroomBoots
 
+ManEatingPlant:
+  hp: 20
+  damage: 5
+  speed: 0
+  entity-type: CREEPER
+  is-mean: true
+  is-baby: true
+  loot-id: loot-skeleton
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: PlantHead
+
+Bee:
+  hp: 2
+  damage: 2
+  speed: 1
+  entity-type: BEE
+  is-mean: true
+  is-baby: true
+  loot-id: loot-skeleton
+
 AngryMinerSkeleton:
   hp: 55
   name: "Angry Miner Skeleton"

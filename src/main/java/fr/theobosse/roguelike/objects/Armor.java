@@ -12,12 +12,13 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
 public class Armor extends ItemStack {
 
-    public static final List<Armor> armors = new ArrayList<>();
+    public static final HashMap<String, Armor> armors = new HashMap<>();
     private final ConfigurationSection configSection;
     private final double speed;
     private final double defense;
@@ -61,12 +62,11 @@ public class Armor extends ItemStack {
 
     public static Armor getArmor(String id) {
         if (id == null) return null;
-        for (Armor am : armors) {
-            if (am.id.equals(id))
-                return am;
+        if (!armors.containsKey(id)) {
+            DebugUtil.warning("Armor.getArmor: cannot find armor with id '" + id + "', returning null");
+            return null;
         }
-        DebugUtil.warning("Armor.getArmor: cannot find armor with id '" + id + "', returning null");
-        return null;
+        return armors.get(id);
     }
 
     public static void load() {
@@ -82,7 +82,7 @@ public class Armor extends ItemStack {
                 continue;
 
             Armor armor = new Armor(configSection);
-            armors.add(armor);
+            armors.put(id, armor);
         }
     }
 

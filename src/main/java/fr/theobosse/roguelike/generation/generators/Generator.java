@@ -3,6 +3,8 @@ package fr.theobosse.roguelike.generation.generators;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import org.joml.Vector3i;
 
+import java.util.Random;
+
 public interface Generator {
 
     /**
@@ -11,6 +13,6 @@ public interface Generator {
      * @param start The start cell
      * @return The exit cell
      */
-    Vector3i generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start);
+    MazeInfo generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start, Random random);
 
 }

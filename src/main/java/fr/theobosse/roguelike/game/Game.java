@@ -1,8 +1,8 @@
 package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -14,16 +14,16 @@ import org.bukkit.boss.BossBar;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.*;
+import org.bukkit.scoreboard.Criteria;
+import org.bukkit.scoreboard.Scoreboard;
+import org.bukkit.scoreboard.ScoreboardManager;
 import org.joml.Vector3i;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public class Game {
 
-    private final List<DungeonGenerator.GenerationInfo> generationInfos = new ArrayList<>();
+    private final List<MazeInfo> generationInfos = new ArrayList<>();
     private final List<Entity> mobs = new ArrayList<>();
     private final GameStructure structure;
     private final List<GamePlayer> players;
@@ -33,6 +33,7 @@ public class Game {
     private final Player host;
     private final Location dungeonSpawn;
     private final BossBar progressBossBar;
+    private final Random random;
     private int currentLevel;
     private GameState state;
     private Entity boss = null;
@@ -41,8 +42,8 @@ public class Game {
     private long startTimeMillis;
     private long lastCollectedMoneyTimeMillis;
     private int lastCollectedMoneyAmount;
-    private ArmorStand beginningStartTutorial;
-    private GameScoreboardManager scoreboardManager;
+    private final ArmorStand beginningStartTutorial;
+    private final GameScoreboardManager scoreboardManager;
 
     public Game(GameStructure structure, Player host) {
         this.structure = structure;
@@ -61,6 +62,7 @@ public class Game {
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, 1 - startLevel.getRoomHeight(), 1);
         Location dungeonSpawn = this.dungeonSpawn.clone();
         this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
+        this.random = new Random();
 
         int i = 0;
         int startPos = 0;
@@ -71,21 +73,21 @@ public class Game {
                 previous = new Vector3i(size / 2, dungeonLoc.getBlockY(), size / 2);
 
             dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
-            DungeonGenerator.GenerationInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
+            MazeInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
 
             if (i == 0) {
                 startPos = size / 2 * level.getRoomSize();
                 if (info == null)
                     continue;
-                level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.startPos().x, info.startPos().z, Material.AIR, Material.GREEN_STAINED_GLASS);
+                level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.AIR, Material.GREEN_STAINED_GLASS);
             }
             if (info == null)
                 continue;
 
             generationInfos.add(info);
-            previous.x = info.endPos().x;
+            previous.x = info.exit().x;
             previous.y -= level.getRoomHeight();
-            previous.z = info.endPos().z;
+            previous.z = info.exit().z;
             i++;
         }
         this.dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
@@ -96,6 +98,7 @@ public class Game {
         assert world != null;
         world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
         world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.MOB_GRIEFING, false);
         world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
         world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
         world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
@@ -142,7 +145,7 @@ public class Game {
         this.currentLevel = currentLevel;
     }
 
-    public List<DungeonGenerator.GenerationInfo> getGenerationInfos() {
+    public List<MazeInfo> getGenerationInfos() {
         return generationInfos;
     }
 
@@ -156,6 +159,10 @@ public class Game {
 
     public List<Entity> getMobs() {
         return mobs;
+    }
+
+    public Random getRandom() {
+        return random;
     }
 
     public Entity getBoss() {
@@ -236,9 +243,9 @@ public class Game {
 
         setState(GameState.IN_GAME);
         Level level = structure.getLevels().get(0);
-        DungeonGenerator.GenerationInfo info = generationInfos.get(0);
-        this.clearWorld(dungeonLoc.getWorld());
-        level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.startPos().x, info.startPos().z, Material.GREEN_STAINED_GLASS, Material.AIR);
+        MazeInfo info = generationInfos.get(0);
+        this.clearWorld(Objects.requireNonNull(dungeonLoc.getWorld()));
+        level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 
@@ -321,9 +328,9 @@ public class Game {
 
     public void levelCleared() {
         Level level = structure.getLevels().get(currentLevel);
-        DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
-        Location endPos = dungeonLoc.clone().add(info.endPos().x * level.getRoomSize() - 1, 0, info.endPos().z * level.getRoomSize() - 1);
-        endPos.setY(info.endPos().y);
+        MazeInfo info = generationInfos.get(currentLevel);
+        Location endPos = dungeonLoc.clone().add(info.exit().x * level.getRoomSize() - 1, 0, info.exit().z * level.getRoomSize() - 1);
+        endPos.setY(info.exit().y);
 
         this.broadcast(Text.get("game.dungeon-cleared-chat"));
 
@@ -339,13 +346,13 @@ public class Game {
 
     public void spawnBoss() {
         Level level = structure.getLevels().get(currentLevel);
-        DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
+        MazeInfo info = generationInfos.get(currentLevel);
 
         Location endPos = dungeonLoc.clone().add(
-                info.endPos().x * level.getRoomSize() - 1 + level.getRoomSize() / 2D,
+                info.exit().x * level.getRoomSize() - 1 + level.getRoomSize() / 2D,
                 0,
-                info.endPos().z * level.getRoomSize() - 1 + level.getRoomSize() / 2D);
-        endPos.setY(info.endPos().y);
+                info.exit().z * level.getRoomSize() - 1 + level.getRoomSize() / 2D);
+        endPos.setY(info.exit().y);
         broadcast(Text.format("game.boss.spawn", level.getBoss().getName()));
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
@@ -370,14 +377,14 @@ public class Game {
         clearMobs();
 
         // Spawn mobs for the next level
-        DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
+        MazeInfo info = generationInfos.get(currentLevel);
         Location dungeonLoc = this.dungeonLoc.clone();
-        dungeonLoc.setY(info.startPos().y);
+        dungeonLoc.setY(info.entrance().y);
         level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 
         // Teleport players to the next level
-        Location newStart = dungeonLoc.clone().add(info.startPos().x * level.getRoomSize(), 0, info.startPos().z * level.getRoomSize());
+        Location newStart = dungeonLoc.clone().add(info.entrance().x * level.getRoomSize(), 0, info.entrance().z * level.getRoomSize());
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
@@ -424,15 +431,16 @@ public class Game {
 
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
         players.forEach(gamePlayer -> {
-                    Player player = gamePlayer.getPlayer().getPlayer();
-                    if (player == null) return;
-                    player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
-                }
+                Player player = gamePlayer.getPlayer().getPlayer();
+                if (player == null) return;
+                player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
+            }
         );
     }
 
     private void sendLevelTitle() {
-        sendTitle(Text.format("game.level-title", currentLevel+1), "");
+        Level level = structure.getLevels().get(currentLevel);
+        sendTitle(level.getWorldName(), Text.format("game.level-title", currentLevel+1)); // TODO: show world
     }
 
     public List<GamePlayer> getAlivePlayers() {

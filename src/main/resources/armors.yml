@@ -4,6 +4,11 @@ ZombieMinerHead:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
 
+PlantHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/93da3f3845193e17554825a013b7b417aecbd5285d5954e2751cf2b8e77c9467
+
 AngryZombieMinerHead:
   item:
     material: PLAYER_HEAD

@@ -113,9 +113,9 @@ HighVisChestplate:
     material: LEATHER_CHESTPLATE
     name: "§6High Visibility chestplate"
     color:
-      r: 185
-      g: 100
-      b: 25
+      r: 240
+      g: 110
+      b: 0
     trim:
       pattern: COAST
       material: IRON
@@ -126,9 +126,9 @@ HighVisLeggings:
     material: LEATHER_LEGGINGS
     name: "§6High Visibility leggings"
     color:
-      r: 185
-      g: 100
-      b: 25
+      r: 240
+      g: 110
+      b: 0
     trim:
       pattern: COAST
       material: IRON
@@ -140,9 +140,9 @@ HighVisBoots:
     material: LEATHER_BOOTS
     name: "§6High Visibility boots"
     color:
-      r: 185
-      g: 100
-      b: 25
+      r: 240
+      g: 110
+      b: 0
     trim:
       pattern: COAST
       material: IRON

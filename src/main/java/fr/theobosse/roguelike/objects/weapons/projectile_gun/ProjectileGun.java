@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.objects.weapons.projectile_gun;
 
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
@@ -51,7 +52,13 @@ public class ProjectileGun extends Gun {
 
         DataManager dataManager = new DataManager(projectileEntity);
         dataManager.setString("shooter-id", shooter.getUniqueId().toString());
-        dataManager.setDouble("damage", projectileDamage);
+        double damage;
+        if (shooter instanceof Player) {
+            damage = projectileDamage*(1+ Armor.getBulletDamage(shooter)/100);
+        }else{
+            damage = projectileDamage;
+        }
+        dataManager.setDouble("damage", damage);
     }
 
     public double getProjectileSpeed() {

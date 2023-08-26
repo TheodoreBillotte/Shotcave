@@ -45,7 +45,17 @@ public class MushroomGuy extends RunnableEnemy {
         }
 
         String sporeId = data.getString("spore-id");
-        Entity spore = Bukkit.getEntity(UUID.fromString(sporeId));
+        if (sporeId.equals("")) {
+            return;
+        }
+
+        Entity spore;
+        try {
+            spore = Bukkit.getEntity(UUID.fromString(sporeId));
+        } catch (Exception e) {
+            return;
+        }
+
         if (spore == null) {
             Entity newSpore = sporeEnemy.spawn(entity.getLocation());
             data.setString("spore-id", newSpore.getUniqueId().toString());

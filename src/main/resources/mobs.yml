@@ -244,12 +244,24 @@ MushroomSpore:
       type: ARMOR
       armor-type: RedMushroomBoots
 
+ManEatingPlant:
+  hp: 20
+  damage: 5
+  speed: 0
+  entity-type: CREEPER
+  is-mean: true
+  is-baby: true
+  loot-id: loot-skeleton
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: PlantHead
 
-MushroomSpore:
+Bee:
   hp: 2
   damage: 2
   speed: 1
-  entity-type: HUSK
+  entity-type: BEE
   is-mean: true
   is-baby: true
   loot-id: loot-skeleton

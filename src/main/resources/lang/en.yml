@@ -4,6 +4,10 @@ language-name-english: English
 
 game-name: Roguelike
 
+world:
+  coalmine: "Coal Mine"
+  mushroomcave: "Fungus Grotto"
+
 weapon:
   Pistol:
     name: "§ePistol"

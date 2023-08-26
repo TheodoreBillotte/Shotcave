@@ -96,6 +96,7 @@ public class Game {
         assert world != null;
         world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
         world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.MOB_GRIEFING, false);
         world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
         world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
         world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
@@ -424,15 +425,16 @@ public class Game {
 
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
         players.forEach(gamePlayer -> {
-                    Player player = gamePlayer.getPlayer().getPlayer();
-                    if (player == null) return;
-                    player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
-                }
+                Player player = gamePlayer.getPlayer().getPlayer();
+                if (player == null) return;
+                player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
+            }
         );
     }
 
     private void sendLevelTitle() {
-        sendTitle(Text.format("game.level-title", currentLevel+1), "");
+        Level level = structure.getLevels().get(currentLevel);
+        sendTitle(level.getWorldName(), Text.format("game.level-title", currentLevel+1)); // TODO: show world
     }
 
     public List<GamePlayer> getAlivePlayers() {

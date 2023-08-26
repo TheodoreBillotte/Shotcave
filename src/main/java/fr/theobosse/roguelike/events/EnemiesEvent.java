@@ -96,6 +96,7 @@ public class EnemiesEvent implements Listener {
             // Called when a raycast gun shoots a player
             // Do nothing for now
             // For the onDamage call, see RaycastGun.shoot (which calls Enemy.damage)
+
         } else {
             // Natural damage causes
             enemy.onDamage(damageable, null, damage, DamageReason.NATURAL);

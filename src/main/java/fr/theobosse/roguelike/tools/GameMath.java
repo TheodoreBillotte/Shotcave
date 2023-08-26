@@ -19,13 +19,16 @@ public class GameMath {
     }
 
     public static int clamp(int val, int min, int max) {
-        return Math.max(Math.min(val, max), min);
+        return Math.min(Math.max(val, min), max);
     }
 
     public static double clamp(double val, double min, double max) {
-        return Math.max(Math.min(val, max), min);
+        return Math.min(Math.max(val, min), max);
     }
 
+    /**
+     * Returns a EulerAngle in radians from degree input.
+     */
     public static EulerAngle degEulerAngles(float x, float y, float z) {
         return new EulerAngle(Math.toRadians(x), Math.toRadians(y), Math.toRadians(z));
     }

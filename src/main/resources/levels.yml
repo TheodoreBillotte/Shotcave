@@ -1,4 +1,6 @@
 coalmine_1:
+  world: coalmine
+
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -26,6 +28,8 @@ coalmine_1:
     - coalmine
 
 coalmine_2:
+  world: coalmine
+
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -59,6 +63,8 @@ coalmine_2:
     - coalmine
 
 coalmine_3:
+  world: coalmine
+
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
@@ -90,6 +96,8 @@ coalmine_3:
     - coalmine
 
 mushroomcave_1:
+  world: mushroomcave
+
   dungeon-rooms: 150
   room-size: 4
   room-height: 12
@@ -111,8 +119,9 @@ mushroomcave_1:
     - SOUL_SOIL
 
   mobs:
-    BabySpider: 35          #35 # 50 # 50
-    MushroomGuy: 35          #35 # 50 # 50
-    Shulker: 35          #35 # 50 # 50
+    BabySpider: 35
+    MushroomGuy: 35
+    Shulker: 35
+    ManEatingPlant: 35
   rooms:
     - mushroomcave

@@ -550,15 +550,15 @@ public class Enemy {
     }
 
     public static boolean isDamageInteractionLegal(Entity attacker, Entity victim) {
-        DataManager attackerData = new DataManager(attacker);
         if (!(victim instanceof Damageable)) {
             return false;
         }
+        if (victim.isDead())
+            return false;
         return !(isAlly(attacker) && isAlly(victim));
     }
 
     private static boolean isAlly(Entity entity) {
-        DataManager data = new DataManager(entity);
         return (entity instanceof Player || !isMean(entity));
     }
 

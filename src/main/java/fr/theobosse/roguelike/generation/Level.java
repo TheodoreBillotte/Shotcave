@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.generation;
 
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -17,6 +18,7 @@ public class Level {
 
     private final DungeonGenerator generator;
     private final String name;
+    private final String worldName; // TODO: use worlds to group together similar info
     private final Enemy boss;
     private final int dungeonRooms;
     private final int roomSize;
@@ -35,18 +37,20 @@ public class Level {
     private NaturalSpawn naturalSpawn;
 
     public Level(ConfigurationSection section) {
-        name = section.getName();
-        dungeonRooms = section.getInt("dungeon-rooms", 100);
-        roomSize = section.getInt("room-size", 4);
-        roomHeight = section.getInt("room-height", 8);
-        branchSpawnChance = section.getInt("branch-spawn-chance", 20);
-        branchSize = section.getInt("branch-size", 4);
-        mainRotationChance = section.getInt("main-rotation-chance", 25);
-        branchRotationChance = section.getInt("branch-rotation-chance", 25);
-        worldTime = (long) section.getDouble("world-time", 1000);
-        mainWidth = section.getInt("main-width", 2);
-        branchWidth = section.getInt("branch-width", 1);
-        generatorType = section.getString("generator-type", "TRAVELER");
+        this.name = section.getName();
+
+        this.worldName = Text.get("world." + section.getString("world", "world"));
+        this.dungeonRooms = section.getInt("dungeon-rooms", 100);
+        this.roomSize = section.getInt("room-size", 4);
+        this.roomHeight = section.getInt("room-height", 8);
+        this.branchSpawnChance = section.getInt("branch-spawn-chance", 20);
+        this.branchSize = section.getInt("branch-size", 4);
+        this.mainRotationChance = section.getInt("main-rotation-chance", 25);
+        this.branchRotationChance = section.getInt("branch-rotation-chance", 25);
+        this.worldTime = (long) section.getDouble("world-time", 1000);
+        this.mainWidth = section.getInt("main-width", 2);
+        this.branchWidth = section.getInt("branch-width", 1);
+        this.generatorType = section.getString("generator-type", "TRAVELER");
         this.boss = Enemy.getEnemy(section.getString("boss", ""));
         this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
         final List<String> blockTypeList = section.getStringList("wall-blocks");
@@ -173,6 +177,10 @@ public class Level {
 
     public String getGeneratorType() {
         return generatorType;
+    }
+
+    public String getWorldName() {
+        return worldName;
     }
 
     public enum WallPattern {

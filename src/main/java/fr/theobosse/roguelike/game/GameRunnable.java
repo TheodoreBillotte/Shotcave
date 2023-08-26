@@ -17,22 +17,20 @@ import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.List;
-
 public class GameRunnable extends BukkitRunnable {
 
     private final Game game;
     private boolean justCleared;
     private LevelState state;
 
-    private int deltaTime;
+    private int deltaTimeTicks;
 
     public GameRunnable(Game game) {
         this.game = game;
         this.justCleared = false;
         this.state = LevelState.CLEARING;
 
-        this.deltaTime = 2;
+        this.deltaTimeTicks = 2;
     }
 
     @Override
@@ -58,15 +56,27 @@ public class GameRunnable extends BukkitRunnable {
             return;
         }
 
-        // Make mobs shoot
         for (Entity entity: game.getMobs()) {
+            // Runnable entities
             Enemy enemy = Enemy.getEnemy(entity);
             if (enemy instanceof RunnableEnemy runnableEnemy) {
-                runnableEnemy.run(deltaTime, entity);
-                /*Weapon weapon = Weapon.getWeapon(mob.getTarget());
-                if (weapon instanceof Gun gun) {
-                    gun.shoot(mob);
-                }*/
+                runnableEnemy.run(deltaTimeTicks, entity);
+            }
+
+            // Make enemies use guns
+            if (entity instanceof Mob mob && mob.getEquipment() != null) {
+                Weapon weapon = Weapon.getWeapon(mob);
+                DataManager weaponData = Weapon.getWeaponData(mob.getEquipment().getItemInMainHand());
+                DataManager entityData = Enemy.getData(entity);
+
+                if (weapon instanceof Gun gun && weaponData != null && mob.getTarget() != null) {
+                    entityData.sub("gun-cooldown", deltaTimeTicks);
+                    if (entityData.getInt("gun-cooldown") <= 0) {
+                        gun.shoot(mob);
+                        weaponData.setInt("ammo", 999999);
+                        entityData.add("gun-cooldown", weapon.getCooldown());
+                    }
+                }
             }
         }
 
@@ -155,8 +165,8 @@ public class GameRunnable extends BukkitRunnable {
         return percentageKilled * 100 <= 100 - game.getStructure().getEndKillPercentage();
     }
 
-    public int getDeltaTime() {
-        return deltaTime;
+    public int getDeltaTimeTicks() {
+        return deltaTimeTicks;
     }
 
     private enum LevelState {

@@ -126,6 +126,8 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         for (int i = 0; i < gamePlayers.size()-1; i++) {
             GamePlayer gamePlayer = gamePlayers.get(i);
             stringBuilder.append(gamePlayer.getPlayer().getName());
+            if (gamePlayer.game.getHost() == gamePlayer.player.getPlayer())
+                stringBuilder.append(" " + Text.get("command.game.player-list-host"));
             stringBuilder.append(", ");
         }
         stringBuilder.append(gamePlayers.get(gamePlayers.size()-1).getPlayer().getName());

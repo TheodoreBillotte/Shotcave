@@ -13,7 +13,6 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Warden;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -134,6 +133,8 @@ public class GamePlayer {
         player.setInvisible(true);
         player.setGlowing(false);
 
+        hideToAllPlayers();
+
         isGhost = true;
 
         Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
@@ -149,6 +150,8 @@ public class GamePlayer {
         if (player == null) return;
         player.setInvisible(false);
         player.setGlowing(true);
+
+        showToAllPlayers();
 
         isGhost = false;
     }

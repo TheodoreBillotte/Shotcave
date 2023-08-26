@@ -78,7 +78,8 @@ public class GamePlayerEvent implements Listener {
 
         Material blockType = event.getClickedBlock().getType();
         if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && (
-                blockType.equals(Material.CAVE_VINES) || blockType.equals(Material.CAVE_VINES_PLANT)
+                blockType.equals(Material.CAVE_VINES) || blockType.equals(Material.CAVE_VINES_PLANT) ||
+                blockType.equals(Material.BARREL)
         )) {
             event.setCancelled(true);
             return;

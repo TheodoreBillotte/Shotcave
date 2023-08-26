@@ -52,6 +52,7 @@ public class Health extends Collectible {
         Location itemLocation = event.getItem().getLocation();
         player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
         player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        player.getWorld().playSound(itemLocation, Sound.ENTITY_GENERIC_EAT, 1.0f, 1.0f);
 
         // Spawn floating text
         Vector playerDirection = player.getLocation().getDirection();

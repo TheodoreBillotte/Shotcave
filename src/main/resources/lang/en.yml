@@ -195,6 +195,8 @@ command:
     info-players:   "§a- Players (§2{0}§a): §2{1}"
     info-mobs:      "§a- Mobs (§2{0}§a)"
 
+    player-list-host: "§7(host)"
+
     cleared: "§aYou cleared the game."
     structure-does-not-exist: "§cThis game structure doesn't exist."
 
@@ -212,7 +214,7 @@ command:
     invalid-language: "§cInvalid language id."
 
 game:
-  nametag-start-tutorial: §fUse §8/game start §fto begin the game.
+  nametag-start-tutorial: §fUse §2/game start §fto begin the game.
 
   cannot-leave: "§cYou cannot leave the current game!"
   already-started: "§cThe game has already started!"
@@ -233,7 +235,7 @@ game:
     fainted: "§6⚠ FAINTED §7{0}s"
     dead: "§4☠ DEAD" # example: "PlayerName: DEAD"
 
-    money: "§a♦ Team money §a{0}"
+    money: "§a♦ Team money §r{0}"
     time: "§9⌚ Time §r{0}"
 
   bossbar-enemies-left: "{0} enemies left"

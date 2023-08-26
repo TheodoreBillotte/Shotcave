@@ -60,7 +60,7 @@ public class Money extends Collectible {
         Location itemLocation = event.getItem().getLocation();
         player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
         player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        player.getWorld().playSound(itemLocation, Sound.ITEM_ARMOR_EQUIP_IRON, 1.0f, 1.0f);
+        player.getWorld().playSound(itemLocation, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
 
         // Spawn floating text
         spawnFloatingText(player, "money.collected-popup", collectedAmount, itemLocation);

@@ -4,7 +4,6 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
@@ -85,6 +84,7 @@ class CorpseRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
+        // Sanity checks
         GamePlayer faintedGamePlayer = GameManager.getGamePlayer(faintedPlayer);
         if (faintedGamePlayer == null) {
             this.stop();
@@ -107,30 +107,13 @@ class CorpseRunnable extends BukkitRunnable {
         }
 
         // Update crouch timers
-        for (GamePlayer iGamePlayer : GameManager.getGame(faintedPlayer).getPlayers()) {
-            Player iPlayer = iGamePlayer.getPlayer().getPlayer();
-            if (iPlayer == null) continue;
-            if (nearbySneakingPlayers.contains(iPlayer)) {
-                if (iPlayer.isSneaking()) {
-                    // New sneaking player
-                    if (this.revivingPlayers.get(iPlayer) == -1L) {
-//                        game.broadcast(Text.format("game.player-reviving-other", iPlayer.getDisplayName(), faintedPlayer.getDisplayName()));
-                        this.revivingPlayers.put(iPlayer, System.currentTimeMillis());
-                    }
-                } else {
-                    // Remove non-sneaking player marked as sneaking
-                    if (this.revivingPlayers.get(iPlayer) != -1L)
-                        this.revivingPlayers.put(iPlayer, -1L);
-                }
-            } else {
-                this.revivingPlayers.put(iPlayer, -1L);
-            }
-        }
+        updateCrouchTimers(nearbySneakingPlayers);
 
         // Revive player after nearby player has crouched for long enough
         boolean hasPlayerReviving = false;
         double bestReviveProgress = 999_999_999;
         String bestReviveProgressBar = "";
+        Player bestRevivePlayer = null;
         for (Map.Entry<Player, Long> entry : this.revivingPlayers.entrySet()) {
             double playerReviveBeginning = entry.getValue();
             Player reviver = entry.getKey();
@@ -138,20 +121,21 @@ class CorpseRunnable extends BukkitRunnable {
 
             if (playerReviveBeginning != -1L && reviverGamePlayer != null && !reviverGamePlayer.isGhost()) {
                 hasPlayerReviving = true;
-
                 double reviveProgress = System.currentTimeMillis() - playerReviveBeginning;
                 String reviveProgressBar = UIManager.getBar(reviveProgress, Death.REVIVE_TIME_MILLIS, 30);
-                reviver.sendTitle(Text.format("game.reviving", faintedPlayer.getDisplayName()), reviveProgressBar, 0, 10, 0);
-                faintedPlayer.sendTitle(Text.format("game.reviving-you", reviver.getDisplayName()), reviveProgressBar, 0, 10, 0);
 
+                // Set title for reviver
+                reviver.sendTitle(Text.format("game.reviving", faintedPlayer.getDisplayName()), reviveProgressBar, 0, 10, 0);
+
+                // Best reviver
                 if (reviveProgress < bestReviveProgress) {
                     bestReviveProgress = reviveProgress;
                     bestReviveProgressBar = reviveProgressBar;
+                    bestRevivePlayer = reviver;
                 }
 
-                // Revive player
+                // Revive fainted player
                 if (reviveProgress >= Death.REVIVE_TIME_MILLIS) {
-
                     reviver.resetTitle();
                     faintedPlayer.resetTitle();
                     faintedGamePlayer.revive(reviver, deathLocation);
@@ -159,25 +143,10 @@ class CorpseRunnable extends BukkitRunnable {
             }
         }
 
-        if (hasPlayerReviving) {
-            progressBar.setCustomName(Text.format(
-                    "game.progress-nametag-reviving",
-                    bestReviveProgressBar
-            ));
-        } else {
-            progressBar.setCustomName(
-                Text.format(
-                    "game.progress-death-seconds",
-                    String.format("%.2f", Math.max(0, remainingTime / 1000)),
-                    UIManager.getBar(
-                        (int) Math.max(0, remainingTime * 5),
-                        (int) (Death.FAINT_TIME_MILLIS * 5),
-                        20,
-                        (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
-                    )
-                )
-            );
-        }
+        this.armorStand.setCustomNameVisible(!hasPlayerReviving);
+
+        // Set progress bar name tag
+        setProgressNameTag(remainingTime, hasPlayerReviving, bestReviveProgressBar, bestRevivePlayer);
 
         // Kill player after delay is over AND no player is reviving
         if (remainingTime < 0 && !hasPlayerReviving) {
@@ -185,6 +154,53 @@ class CorpseRunnable extends BukkitRunnable {
             faintedGamePlayer.onDeath();
 
             this.stop();
+        }
+    }
+
+    private void updateCrouchTimers(ArrayList<Entity> nearbySneakingPlayers) {
+        for (GamePlayer iGamePlayer : GameManager.getGame(faintedPlayer).getPlayers()) {
+            Player iPlayer = iGamePlayer.getPlayer().getPlayer();
+            if (iPlayer == null) continue;
+            if (nearbySneakingPlayers.contains(iPlayer)) {
+                if (iPlayer.isSneaking()) {
+                    // New reviving player
+                    if (this.revivingPlayers.get(iPlayer) == -1L) {
+//                        game.broadcast(Text.format("game.player-reviving-other", iPlayer.getDisplayName(), faintedPlayer.getDisplayName()));
+                        this.revivingPlayers.put(iPlayer, System.currentTimeMillis());
+                    }
+                } else {
+                    // Remove non-sneaking player that is no longer sneaking
+                    if (this.revivingPlayers.get(iPlayer) != -1L) {
+                        this.revivingPlayers.put(iPlayer, -1L);
+                    }
+                }
+            } else {
+                this.revivingPlayers.put(iPlayer, -1L);
+            }
+        }
+    }
+
+    private void setProgressNameTag(double remainingTime, boolean hasPlayerReviving, String bestReviveProgressBar, Player bestRevivePlayer) {
+        if (hasPlayerReviving) {
+            progressBar.setCustomName(Text.format(
+                    "game.progress-nametag-reviving",
+                    bestReviveProgressBar
+            ));
+            faintedPlayer.sendTitle(Text.format("game.reviving-you", bestRevivePlayer.getDisplayName()), bestReviveProgressBar, 0, 10, 0);
+
+        } else {
+            progressBar.setCustomName(
+                    Text.format(
+                            "game.progress-death-seconds",
+                            String.format("%.2f", Math.max(0, remainingTime / 1000)),
+                            UIManager.getBar(
+                                    (int) Math.max(0, remainingTime * 5),
+                                    (int) (Death.FAINT_TIME_MILLIS * 5),
+                                    20,
+                                    (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
+                            )
+                    )
+            );
         }
     }
 

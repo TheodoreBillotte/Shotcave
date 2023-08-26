@@ -121,7 +121,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             armorStand.setCustomName(trimName);
             armorStand.setCustomNameVisible(true);
 
-            loc.add(1, 0, 0);
+            loc.add(1.2, 0, 0);
             i++;
         }
     }

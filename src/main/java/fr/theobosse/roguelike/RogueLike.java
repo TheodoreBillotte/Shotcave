@@ -107,24 +107,5 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new RetargetEvent(), this);
 
         UIManager.load();
-
-        DebugUtil.broadcast("(3, 0, 3))  >> " + GameMath.clamp(3, 0, 3));
-        DebugUtil.broadcast("(6, 0, 3))  >> " + GameMath.clamp(6, 0, 3));
-        DebugUtil.broadcast("(-23, 0, 3) >> " + GameMath.clamp(-23, 0, 3));
-        DebugUtil.broadcast("(0, 0, 3  >> " + GameMath.clamp(0, 0, 3));
-        DebugUtil.broadcast("(2, 0, 3))  >> " + GameMath.clamp(2, 0, 3));
-        DebugUtil.broadcast("(0, 0, 3))  >> " + GameMath.clamp(0, 0, 3));
-
-        DebugUtil.broadcast("---------------");// + GameMath.clamp(0, 0, 3));
-
-        DebugUtil.broadcast("(3.0, 0.0, 3.0))  >>  " + GameMath.clamp(3.0, 0.0, 3.0));
-        DebugUtil.broadcast("(6.0, 0.0, 3.0))  >>  " + GameMath.clamp(6.0, 0.0, 3.0));
-        DebugUtil.broadcast("(-23.0, 0.0, 3.0  >>  " + GameMath.clamp(-23.0, 0.0, 3.0));
-        DebugUtil.broadcast("(0.0, 0.0, 3.0))  >>  " + GameMath.clamp(0.0, 0.0, 3.0));
-        DebugUtil.broadcast("(2.0, 0.0, 3.0))  >>  " + GameMath.clamp(2.0, 0.0, 3.0));
-        DebugUtil.broadcast("(0.0, 0.0, 3.0))  >>  " + GameMath.clamp(0.0, 0.0, 3.0));
-        DebugUtil.broadcast("(0.0, -1.0, 1.0)  >>  " + GameMath.clamp(0.0, -1.0, 1.0));
-        DebugUtil.broadcast("(-5.0, -1.0, 1.0  >>  " + GameMath.clamp(-5.0, -1.0, 1.0));
-        DebugUtil.broadcast("(10.0, -1.0, 1.0  >>  " + GameMath.clamp(10.0, -1.0, 1.0));
     }
 }

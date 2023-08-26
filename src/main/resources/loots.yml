@@ -148,27 +148,29 @@ barrel:
 
 ########################### Enemy loot ################################
 
-loot-zombie:
+loot-generic:
   random-type: DROP
   entries:
     1:
       type: LOOT_TABLE
       loot-id: random-collectible
       probability: 10
-
-loot-skeleton:
-  entries:
-    2:
-      type: LOOT_TABLE
-      loot-id: random-collectible
-      probability: 10
-
-loot-spider:
+      
+loot-boss:
+  random-type: DROP
   entries:
     1:
       type: LOOT_TABLE
       loot-id: random-collectible
-      probability: 10
+      probability: 100
+    2:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      probability: 100
+    3:
+      type: MONEY
+      quantity: 5~10
+      probability: 100
 
 loot-minerzombie:
   entries:

@@ -265,7 +265,7 @@ public class Game {
             this.progressBossBar.addPlayer(player);
             this.structure.getEquipments().giveItems(player);
         });
-        runnable.runTaskTimer(RogueLike.instance, 20, runnable.getDeltaTime());
+        runnable.runTaskTimer(RogueLike.instance, 20, runnable.getDeltaTimeTicks());
     }
 
     public void end() {

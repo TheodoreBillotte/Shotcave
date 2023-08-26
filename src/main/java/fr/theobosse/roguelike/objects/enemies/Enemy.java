@@ -8,6 +8,7 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
+import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
@@ -69,10 +70,10 @@ public class Enemy {
         this.section = config;
 
         this.id = config.getCurrentPath();
+        this.name = Text.get("enemy." + this.id);
         this.life = config.getInt("hp", 10);
         this.damage = config.getInt("damage", 1);
         this.speed = config.getDouble("speed", 1.0);
-        this.name = config.getString("name", "Enemy");
         this.xp = config.getInt("xp", 0);
         this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
         this.isMean = config.getBoolean("is-mean", true);
@@ -156,13 +157,13 @@ public class Enemy {
         }
     }
 
-    public static void knockback(@NotNull Entity attacker, @NotNull Entity attacked) {
-        double knockback = .4;
-        Enemy enemy = Enemy.getEnemy(attacked);
+    public static void knockback(@NotNull Entity attacker, @NotNull Entity victim) {
+        double knockback = .3;
+        Enemy enemy = Enemy.getEnemy(victim);
         if (enemy != null) {
             knockback = enemy.getKnockback();
         }
-        knockback(attacker, attacked, knockback);
+        knockback(attacker, victim, knockback);
     }
 
     public static void knockback(Entity attacker, Entity victim, double multiplier) {
@@ -229,6 +230,9 @@ public class Enemy {
         dataManager.setBoolean("is-frozen", false);
         dataManager.setBoolean("is-petrolled", false);
         dataManager.setBoolean("is-explosive", false);
+
+        dataManager.setBoolean("is-shooter", false);
+        dataManager.setInt("gun-cooldown", 0);
 
         dataManager.setBoolean("is-alive", true);
         if (game != null)
@@ -318,10 +322,16 @@ public class Enemy {
             mob.getEquipment().setBoots(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.boots"))
             );
-        if (section.contains("equipment.main"))
-            mob.getEquipment().setItemInMainHand(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.main"))
-            );
+        if (section.contains("equipment.main")) {
+            ItemStack handItem = LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.main"));
+            mob.getEquipment().setItemInMainHand(handItem);
+
+            Weapon weapon = Weapon.getWeapon(handItem);
+            if (weapon instanceof Gun gun) {
+                dataManager.setBoolean("is-shooter", true);
+                dataManager.setInt("gun-cooldown", 0);
+            }
+        }
         if (section.contains("equipment.offhand"))
             mob.getEquipment().setItemInOffHand(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
@@ -404,8 +414,8 @@ public class Enemy {
 
         damageable.damage(amount);
         damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
-//        if (damager != null)
-//            Enemy.knockback(damager, hitEntity);
+        if (damager != null)
+            Enemy.knockback(damager, hitEntity);
         onDamage(damageable, damager, amount, reason);
     }
 

@@ -5,7 +5,7 @@ Zombie:
   speed: 1
   entity-type: ZOMBIE
   is-mean: true
-  loot-id: loot-zombie
+  loot-id: loot-generic
 
 TestRaycast:
   hp: 10
@@ -133,7 +133,7 @@ MinerSkeleton:
   speed: 1
   entity-type: SKELETON
   is-mean: true
-  loot-id: loot-skeleton
+  loot-id: loot-generic
   equipment:
     main:
       type: ITEM
@@ -155,10 +155,10 @@ BurningSkeleton:
   hp: 300
   enemy-class: BurningSkeleton
   damage: 7
-  speed: 1.5
+  speed: 1.4
   entity-type: WITHER_SKELETON
   is-mean: true
-  loot-id: loot-skeleton
+  loot-id: loot-boss
   equipment:
     main:
       type: WEAPON
@@ -175,7 +175,7 @@ Shulker:
   speed: 1
   entity-type: SHULKER
   is-mean: true
-  loot-id: loot-skeleton
+  loot-id: loot-generic
 
 
 MiniSlime:
@@ -185,7 +185,7 @@ MiniSlime:
   speed: 1
   entity-type: HUSK
   is-mean: true
-  loot-id: loot-skeleton
+  loot-id: loot-generic
 
 MushroomGuy:
   hp: 30
@@ -194,7 +194,7 @@ MushroomGuy:
   speed: 1
   entity-type: HUSK
   is-mean: true
-  loot-id: loot-skeleton
+  loot-id: loot-generic
   equipment:
     main:
       type: ITEM
@@ -223,7 +223,7 @@ MushroomSpore:
   entity-type: HUSK
   is-mean: true
   is-baby: true
-  loot-id: loot-skeleton
+  loot-id: loot-generic
   equipment:
     main:
       type: ITEM
@@ -251,7 +251,7 @@ ManEatingPlant:
   entity-type: CREEPER
   is-mean: true
   is-baby: true
-  loot-id: loot-skeleton
+  loot-id: loot-generic
   equipment:
     helmet:
       type: ARMOR
@@ -264,7 +264,7 @@ Bee:
   entity-type: BEE
   is-mean: true
   is-baby: true
-  loot-id: loot-skeleton
+  loot-id: loot-generic
 
 AngryMinerSkeleton:
   hp: 55
@@ -273,7 +273,7 @@ AngryMinerSkeleton:
   speed: 1
   entity-type: STRAY
   is-mean: true
-  loot-id: loot-skeleton
+  loot-id: loot-generic
   equipment:
     main:
       type: ITEM
@@ -323,7 +323,7 @@ BabySpider:
   speed: 1
   entity-type: CAVE_SPIDER
   is-mean: true
-  loot-id: loot-spider
+  loot-id: loot-generic
 
 MotherSpider:
   hp: 30
@@ -333,7 +333,7 @@ MotherSpider:
   speed: 1
   entity-type: SPIDER
   is-mean: true
-  loot-id: loot-spider
+  loot-id: loot-generic
   death-spawn:
     enemy-id: BabySpider
     amount: 3~5
@@ -394,4 +394,4 @@ DynamiteEntity:
   fuse-randomness: 500
   speed: 0
   entity-type: ARMOR_STAND
-  loot-id: loot-spider
+  loot-id: empty

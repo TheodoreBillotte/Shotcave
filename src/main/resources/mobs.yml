@@ -244,6 +244,16 @@ MushroomSpore:
       type: ARMOR
       armor-type: RedMushroomBoots
 
+
+MushroomSpore:
+  hp: 2
+  damage: 2
+  speed: 1
+  entity-type: HUSK
+  is-mean: true
+  is-baby: true
+  loot-id: loot-skeleton
+
 AngryMinerSkeleton:
   hp: 55
   name: "Angry Miner Skeleton"

@@ -7,7 +7,7 @@ import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.Generators;
 import fr.theobosse.roguelike.generation.generators.Snake;
 import fr.theobosse.roguelike.generation.generators.Traveler;
-import fr.theobosse.roguelike.generation.generators.Tunneler;
+import fr.theobosse.roguelike.generation.generators.Dungeoner;
 import fr.theobosse.roguelike.generation.roomblocks.*;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.LootCrate;
@@ -42,7 +42,7 @@ public final class RogueLike extends JavaPlugin {
         // GENERATORS
         Generators.addGenerator("TRAVELER", Traveler.class);
         Generators.addGenerator("SNAKE", Snake.class);
-        Generators.addGenerator("TUNNELER", Tunneler.class);
+        Generators.addGenerator("DUNGEONER", Dungeoner.class);
 
         // CONFIGS
         Text.registerTranslationFile("en");

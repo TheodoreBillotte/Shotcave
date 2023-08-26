@@ -11,18 +11,16 @@ import org.joml.Vector3i;
 /**
  * Implementation of a Binary Space Partition dungeon
  */
-public class Tunneler implements Generator {
+public class Dungeoner implements Generator {
     private final Level level;
     private final DungeonGenerator generator;
-
     private int depth = 4;
-
     private double minRoomMult = 0.2;
     private double maxRoomMult = 0.8;
     private int minRoomSize = 4;
     private int maxRoomSize = 10;
 
-    public Tunneler(DungeonGenerator generator) {
+    public Dungeoner(DungeonGenerator generator) {
         this.level = generator.getLevel();
         this.generator = generator;
     }

@@ -8,17 +8,19 @@ import org.bukkit.Axis;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
+import java.util.Random;
+
 /**
  * Implementation of a Binary Space Partition dungeon
  */
 public class Dungeoner implements Generator {
     private final Level level;
     private final DungeonGenerator generator;
-    private int depth = 4;
-    private double minRoomMult = 0.2;
-    private double maxRoomMult = 0.8;
-    private int minRoomSize = 4;
-    private int maxRoomSize = 10;
+    private final int depth = 4;
+    private final double minRoomMult = 0.2;
+    private final double maxRoomMult = 0.8;
+    private final int minRoomSize = 4;
+    private final int maxRoomSize = 10;
 
     public Dungeoner(DungeonGenerator generator) {
         this.level = generator.getLevel();
@@ -26,7 +28,7 @@ public class Dungeoner implements Generator {
     }
 
     @Override
-    public Vector3i generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start) {
+    public MazeInfo generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start, Random random) {
         int width = maze.length;
         int height = maze.length;
 
@@ -35,7 +37,7 @@ public class Dungeoner implements Generator {
         this.writeRooms(tree, maze);
 
         Vector2i end2d = tree.rightMostChild().midPoint();
-        return new Vector3i(end2d.x, end2d.y, start.z);
+        return new MazeInfo(new Vector3i(end2d.x, end2d.y, start.z), start, 0, null, maze);
     }
 
     private void writeTunnels(Node tree, DungeonGenerator.GenerationRoomType[][] maze) {

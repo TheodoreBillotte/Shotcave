@@ -5,9 +5,11 @@ import fr.theobosse.roguelike.generation.Level;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
+import java.util.Random;
 import java.util.Stack;
 
 public class Snake implements Generator {
+
     private final DungeonGenerator generator;
     private final Level level;
 
@@ -16,7 +18,8 @@ public class Snake implements Generator {
         this.generator = generator;
     }
 
-    public Vector3i generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start) {
+    @Override
+    public MazeInfo generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start, Random random) {
         int x = start.x, z = start.z, i;
         Vector2i mov = new Vector2i(1, 0);
         Vector3i end = new Vector3i(0, 0, 0);
@@ -40,7 +43,7 @@ public class Snake implements Generator {
                 }
             }
 
-            if (!findValidMove(traveledMap, maze, mov, x, z, false)) {
+            if (!findValidMove(traveledMap, maze, mov, x, z, false, random)) {
                 if (stack.empty()) {
                     break;
                 } else {
@@ -72,34 +75,54 @@ public class Snake implements Generator {
             }
         }
 
+        int treasures = 0;
         for (DungeonGenerator.MazeMove move : branchesStack) {
-            int rnd = (int) (Math.random() * 100);
+            int rnd = random.nextInt(100);
             if (rnd < 100 - level.getBranchSpawnChance()) continue;
             x = move.x;
             z = move.y;
             if (maze[x][z] == DungeonGenerator.GenerationRoomType.ROOM)
-                generateBranch(traveledMap, maze, x, z);
+                treasures += Boolean.compare(generateBranch(traveledMap, maze, x, z, random), false);
         }
-        return end;
+        return new MazeInfo(end, start, treasures, traveledMap, maze);
     }
 
-    private void generateBranch(boolean[][] traveledMap, DungeonGenerator.GenerationRoomType[][] maze, int x, int y) {
+    private boolean generateBranch(boolean[][] traveledMap, DungeonGenerator.GenerationRoomType[][] maze, int x, int y, Random random) {
         Vector2i mov = new Vector2i(1, 0);
         int newX, newY;
+        boolean isTreasure = random.nextInt(100) < level.getTreasureSpawnChance();
+        DungeonGenerator.MazeMove lastPos = new DungeonGenerator.MazeMove(x, y);
 
         for (int i = 0; i < level.getBranchSize(); i++) {
-            if (!findValidMove(traveledMap, maze, mov, x, y, true))
-                return;
+            if (!findValidMove(traveledMap, maze, mov, x, y, true, random)) {
+                if (i == 0) return false;
+                if (isTreasure)
+                    maze[lastPos.x][lastPos.y] = DungeonGenerator.GenerationRoomType.TREASURE;
+                if (i == 1)
+                    maze[lastPos.x][lastPos.y] = DungeonGenerator.GenerationRoomType.BRANCH;
+                return isTreasure && i > 1;
+            }
             newX = x + mov.x;
             newY = y + mov.y;
-            maze[newX][newY] = DungeonGenerator.GenerationRoomType.BRANCH;
-            traveledMap[newX][newY] = true;
-            x = newX;
-            y = newY;
+            for (int ix = 0; ix < level.getPathWidth(false); ix++) {
+                for (int iy = 0; iy < level.getPathWidth(false); iy++) {
+                    if (newX + ix < 0 || newX + ix >= maze.length || newY + iy < 0 || newY + iy >= maze.length)
+                        continue;
+                    maze[newX + ix][newY + iy] = isTreasure && (i + ix + iy) == 0 ? DungeonGenerator.GenerationRoomType.DOOR :
+                            isTreasure && (i + ix + iy) == (level.getBranchSize() - 1) ?
+                                    DungeonGenerator.GenerationRoomType.TREASURE : DungeonGenerator.GenerationRoomType.BRANCH;
+                    traveledMap[newX + ix][newY + iy] = true;
+                }
+            }
+            x = newX + mov.x * (level.getPathWidth(false) - 1);
+            y = newY + mov.y * (level.getPathWidth(false) - 1);
+            lastPos.x = x;
+            lastPos.y = y;
         }
+        return isTreasure;
     }
 
-    private boolean findValidMove(boolean[][] traveledMap, DungeonGenerator.GenerationRoomType[][] maze, Vector2i mov, int x, int y, boolean isBranch) {
+    private boolean findValidMove(boolean[][] traveledMap, DungeonGenerator.GenerationRoomType[][] maze, Vector2i mov, int x, int y, boolean isBranch, Random random) {
         if (isBranch)
             generator.findNewBranchDir(mov);
         else

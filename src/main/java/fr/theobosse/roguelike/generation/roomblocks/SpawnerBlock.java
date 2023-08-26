@@ -1,6 +1,6 @@
 package fr.theobosse.roguelike.generation.roomblocks;
 
-import fr.theobosse.roguelike.generation.DungeonGenerator;
+import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
@@ -8,6 +8,8 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
 import org.joml.Vector3i;
+
+import java.util.Random;
 
 public class SpawnerBlock implements RoomBlock {
 
@@ -17,7 +19,7 @@ public class SpawnerBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(DungeonGenerator generator, Location loc, String data, Vector3i pos) {
+    public void spawnBlock(Level level, Location loc, String data, Vector3i pos, Random random) {
         Enemy enemy = Enemy.getEnemy(data);
         if (enemy == null) return;
         enemy.spawn(loc);

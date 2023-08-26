@@ -140,6 +140,7 @@ public class Enemy {
                 case "Enemy" ->           enemy = new Enemy(enemyConfig);
                 case "BabySpider" ->      enemy = new BabySpider(enemyConfig);
                 case "MotherSpider" ->    enemy = new MotherSpider(enemyConfig);
+                case "Broodmother" ->     enemy = new Broodmother(enemyConfig);
                 case "DynamiteEntity" ->  enemy = new DynamiteEntity(enemyConfig);
                 case "TNTZombie" ->       enemy = new TNTZombie(enemyConfig);
                 case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);
@@ -560,15 +561,15 @@ public class Enemy {
     }
 
     public static boolean isDamageInteractionLegal(Entity attacker, Entity victim) {
+        DataManager attackerData = new DataManager(attacker);
         if (!(victim instanceof Damageable)) {
             return false;
         }
-        if (victim.isDead())
-            return false;
         return !(isAlly(attacker) && isAlly(victim));
     }
 
     private static boolean isAlly(Entity entity) {
+        DataManager data = new DataManager(entity);
         return (entity instanceof Player || !isMean(entity));
     }
 

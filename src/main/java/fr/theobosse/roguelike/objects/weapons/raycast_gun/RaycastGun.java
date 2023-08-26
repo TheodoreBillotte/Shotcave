@@ -10,10 +10,7 @@ import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.MainHand;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -186,6 +183,9 @@ public class RaycastGun extends Gun {
         } else if (rayTraceResult.getHitEntity() != null) {
             // Hit entity
             Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
+            if (Enemy.isEnemyTypeClassToPleaseGaspard(hitEntity) && ((Mob)hitEntity).getTarget() == null){
+                ((Mob)hitEntity).setTarget(shooter);
+            }
             this.onHit(shooter, hitEntity);
 
         }

@@ -156,6 +156,7 @@ BurningSkeleton:
   enemy-class: BurningSkeleton
   damage: 7
   speed: 1.5
+  knockback: 0
   entity-type: WITHER_SKELETON
   is-mean: true
   loot-id: loot-skeleton
@@ -373,3 +374,45 @@ DynamiteEntity:
   speed: 0
   entity-type: ARMOR_STAND
   loot-id: loot-spider
+
+Broodmother:
+  hp: 400
+  name: "§4Broodmother"
+  enemy-class: Broodmother
+  damage: 8
+  speed: 2
+  entity-type: SPIDER
+  is-mean: true
+  loot-id: loot-spider
+  death-spawn:
+    enemy-id: BabySpider
+    amount: 15~20
+
+CorruptedMiner:
+  hp: 250
+  name: "§4Corrupted Miner"
+  damage: 10
+  speed: 1.5
+  knockback: 0
+  entity-type: ZOMBIE
+  is-mean: true
+  loot-id: random-low-tier-armor
+  equipment:
+    main:
+      type: ITEM
+      material: DIAMOND_PICKAXE
+    offhand:
+      type: ITEM
+      material: SOUL_TORCH
+    helmet:
+      type: ARMOR
+      armor-type: RookieHelmet
+    chestplate:
+      type: ARMOR
+      armor-type: RookieChestplate
+    leggings:
+      type: ARMOR
+      armor-type: RookieLeggings
+    boots:
+      type: ARMOR
+      armor-type: RookieBoots

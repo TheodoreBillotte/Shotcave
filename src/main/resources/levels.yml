@@ -9,6 +9,7 @@ coalmine_1:
   main-width: 2
   branch-width: 1
   generator-type: SNAKE
+  boss : CorruptedMiner
   
   mob-spawn-chance: 2 # 3
   
@@ -38,7 +39,7 @@ coalmine_2:
   generator-type: SNAKE
 
   mob-spawn-chance: 2 # 3
-  boss: BurningSkeleton
+  boss : Broodmother
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:

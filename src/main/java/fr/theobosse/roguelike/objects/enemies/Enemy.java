@@ -137,6 +137,7 @@ public class Enemy {
                 case "Enemy" -> enemies.add(new Enemy(enemyConfig));
                 case "BabySpider" -> enemies.add(new BabySpider(enemyConfig));
                 case "MotherSpider" -> enemies.add(new MotherSpider(enemyConfig));
+                case "Broodmother" -> enemies.add(new Broodmother(enemyConfig));
                 case "DynamiteEntity" -> enemies.add(new DynamiteEntity(enemyConfig));
                 case "TNTZombie" -> enemies.add(new TNTZombie(enemyConfig));
                 case "BurningSkeleton" -> enemies.add(new BurningSkeleton(enemyConfig));

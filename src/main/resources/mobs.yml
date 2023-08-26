@@ -380,6 +380,7 @@ Broodmother:
   name: "§4Broodmother"
   enemy-class: Broodmother
   damage: 8
+  knockback: 0
   speed: 2
   entity-type: SPIDER
   is-mean: true

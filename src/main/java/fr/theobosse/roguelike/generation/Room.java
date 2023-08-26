@@ -77,10 +77,9 @@ public class Room {
         section = section.getConfigurationSection(type.name());
         if (section == null) return;
 
-        if (!section.contains(name))
-            section.createSection(name);
-        section = section.getConfigurationSection(name);
-        if (section == null) return;
+        if (section.contains(name))
+            section.set(name, null);
+        section = section.createSection(name);
         Vector3i vector = new Vector3i();
 
         for (int ix = 0; ix < level.getRoomSize(); ix++) {

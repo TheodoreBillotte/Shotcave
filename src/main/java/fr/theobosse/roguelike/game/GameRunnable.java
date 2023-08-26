@@ -3,15 +3,21 @@ package fr.theobosse.roguelike.game;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
+import org.bukkit.boss.BarColor;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+
+import java.util.List;
 
 public class GameRunnable extends BukkitRunnable {
 
@@ -19,20 +25,28 @@ public class GameRunnable extends BukkitRunnable {
     private boolean justCleared;
     private LevelState state;
 
+    private int deltaTime;
+
     public GameRunnable(Game game) {
         this.game = game;
         this.justCleared = false;
         this.state = LevelState.CLEARING;
+
+        this.deltaTime = 2;
     }
 
     @Override
     public void run() {
+        game.getScoreboardManager().updateScoreboard();
+
         if (game.getLevelSpawnedMobs() == 0)
             game.setLevelSpawnedMobs(game.getMobs().size());
 
         // Update boss bar
-        double percentageKilled = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
-        updateBossBar(percentageKilled);
+        double percentageLeft = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
+        if (percentageLeft < 0.0 || percentageLeft > 1.0)
+            DebugUtil.warning("GameRunnable.run: percentageLeft not in range [0, 1]");
+        updateBossBar(GameMath.clamp(percentageLeft, 0.0, 1.0));
 
         if (game.getPlayers().isEmpty()) {
             game.end();
@@ -46,31 +60,37 @@ public class GameRunnable extends BukkitRunnable {
 
         // Make mobs shoot
         for (Entity entity: game.getMobs()) {
-            if (entity instanceof Mob mob && mob.getTarget() != null) {
-                Weapon weapon = Weapon.getWeapon(mob.getTarget());
+            Enemy enemy = Enemy.getEnemy(entity);
+            if (enemy instanceof RunnableEnemy runnableEnemy) {
+                runnableEnemy.run(deltaTime, entity);
+                /*Weapon weapon = Weapon.getWeapon(mob.getTarget());
                 if (weapon instanceof Gun gun) {
                     gun.shoot(mob);
-                }
+                }*/
             }
         }
 
+        // State management
         if (state == LevelState.CLEARING) {
-            if (justCleared && !isCleared(percentageKilled)) {
+            if (justCleared && !isCleared(percentageLeft)) {
                 justCleared = false;
                 return;
             }
 
-            if (isCleared(percentageKilled) && !justCleared) {
+            if (isCleared(percentageLeft) && !justCleared) {
                 Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
                 if (level.getBoss() != null) {
+                    // Boss
                     state = LevelState.BOSS;
                     game.spawnBoss();
                 } else {
+                    // Game end
                     if (game.getCurrentLevel() >= game.getStructure().getLevels().size() - 1) {
                         state = LevelState.ENDED;
                         game.nextLevel();
                         return;
                     }
+                    // Game cleared
                     state = LevelState.CLEARED;
                     game.levelCleared();
                 }
@@ -80,6 +100,7 @@ public class GameRunnable extends BukkitRunnable {
 
         if (state == LevelState.BOSS) {
             if (game.getBoss() == null) {
+                // Game end after boss killed
                 if (game.getCurrentLevel() >= game.getStructure().getLevels().size() - 1) {
                     state = LevelState.ENDED;
                     game.nextLevel();
@@ -109,6 +130,7 @@ public class GameRunnable extends BukkitRunnable {
 
         if (state.equals(LevelState.CLEARING)) {
             game.getProgressBossBar().setProgress(percentageKilled);
+            game.getProgressBossBar().setColor(BarColor.YELLOW);
             game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
 
         }
@@ -118,9 +140,11 @@ public class GameRunnable extends BukkitRunnable {
             if (enemy != null && game.getBoss() instanceof Mob mob) {
                 DataManager dataManager = Enemy.getData(mob);
 
+                game.getProgressBossBar().setColor(BarColor.RED);
                 game.getProgressBossBar().setProgress(dataManager.getDouble("life") / dataManager.getDouble("max-life"));
                 game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤"); // TODO: put in Text
             } else {
+                game.getProgressBossBar().setColor(BarColor.RED);
                 game.getProgressBossBar().setProgress(0);
                 game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));
             }
@@ -129,6 +153,10 @@ public class GameRunnable extends BukkitRunnable {
 
     private boolean isCleared(double percentageKilled) {
         return percentageKilled * 100 <= 100 - game.getStructure().getEndKillPercentage();
+    }
+
+    public int getDeltaTime() {
+        return deltaTime;
     }
 
     private enum LevelState {

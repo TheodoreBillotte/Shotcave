@@ -1,6 +1,14 @@
 language-id: fr
 language-name: Français
 language-name-english: French
+  
+  game.
+  weapon.FireballLauncher.description
+  ammo.collected-notif
+  money.collected-notif
+  enemy.BurningSkeleton
+  weapon.FireballLauncher
+  health.collected-notif
 
 weapon:
   Pistol:
@@ -69,6 +77,9 @@ weapon:
   Dynamite:
     name: "§eBâtons de dynamite"
     description: "Boum !"
+  FireballLauncher:
+    name: "§eCanon à boules de feu"
+    description: "§7Piiiooouuuu Boum"
 
   lore:
     ammo: "§6⛄ Munitions : §f{0}/{1} {2}"
@@ -144,7 +155,7 @@ enemy:
   Zombie: "Zombie"
   MinerZombie: "Zombie Mineur"
   TNTZombie: "Zombie TNT"
-  Skeleton: "Squelette"
+  MinerSkeleton: "Squelette Mineur"
   Rookie: "Débutant"
   BabySpider: "Araignée Bébé"
   MotherSpider: "Araignée Mère"
@@ -153,6 +164,7 @@ enemy:
   SuperHusk: "Super Momie"
   SuperSilverfish: "Super Poisson d'Argent"
   DynamiteEntity: "Bâton de Dynamite"
+  BurningSkeleton: "Squelette de charbon brûlant"
 
 command:
   generic:
@@ -213,11 +225,11 @@ game:
   player-revived: "§a❤ §l{0} a été réanimé par {1} !"
   player-fainted: "§c⚠ §l{0} est évanoui !§r§c Vous avez {1} secondes pour le réanimer !"
   player-died: "§c☠§l {0} est mort !"
+  you-are-ghost: "Vous êtes actuellement un fantôme !"
 
   bossbar-enemies-left: "{0} ennemis restants"
-  dungeon-cleared: "Niveau terminé. Dirigez vous vers la sortie !"
-
-  you-are-ghost: "Vous êtes actuellement un fantôme !"
+  dungeon-cleared: "Niveau terminé. Dirigez vous vers la sortie !" # Shown in bossbar
+  dungeon-cleared-chat: "§a★ §lNiveau terminé. §r§aDirigez vous vers la sortie !" # Shown in chat
 
   victory:
     title: "§aVictoire !"
@@ -238,15 +250,19 @@ ammo:
   name: "Munitions"
   collectible-label: "§6⛄ §r§6Munitions" # Étiquette au-dessus de l'objet de munition collectible
   collected-popup: "§6+{0} ⛄" # Texte flottant apparaissant devant le joueur après avoir ramassé une munition collectible (par exemple, "+30 munitions")
+  collected-notif: "§6+{0} ⛄ munitions" # Notification that shows up in hotbar
 
 health:
   collectible-label: "§c{0} ❤"
   collected-popup: "§c+{0} ❤"
+  collected-notif: "§c+{0} ❤" # Notification that shows up in hotbar
 
 money:
   name: "Argent"
   collectible-label: "§a{0} ♦"
   collected-popup: "§a+{0} ♦"
+  collected-notif: "§a+{0} ♦ argent" # Notification that shows up in hotbar
+
 
 ui:
   health-bar: "§c❤ {0} {1}" # Exemple : "❤ 6 ||||||...."

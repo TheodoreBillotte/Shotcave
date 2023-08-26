@@ -1,0 +1,112 @@
+package fr.theobosse.roguelike.ui;
+
+import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.GameUtil;
+import fr.theobosse.roguelike.tools.TextUtil;
+import fr.theobosse.roguelike.translation.Text;
+import org.bukkit.Bukkit;
+import org.bukkit.craftbukkit.v1_20_R1.CraftOfflinePlayer;
+import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.*;
+import org.checkerframework.checker.units.qual.A;
+
+import java.util.ArrayList;
+
+public class GameScoreboardManager {
+    private Scoreboard board;
+    private Game game;
+    private Objective objBelowName;
+    private Objective objTabBar;
+    private Objective objSidebar;
+    private ArrayList<String> sidebarLines;
+
+    private int j = 0;
+
+
+    public GameScoreboardManager(Game game) {
+        ScoreboardManager manager = Bukkit.getScoreboardManager();
+        assert manager != null;
+
+        this.board = manager.getNewScoreboard();
+        this.game = game;
+
+        this.objBelowName = this.board.registerNewObjective("roguelike-health-belowname", Criteria.HEALTH, "§c❤");
+        this.objBelowName.setDisplaySlot(DisplaySlot.BELOW_NAME);
+
+        this.objTabBar = this.board.registerNewObjective("roguelike-health-tabbar", Criteria.HEALTH, "health-tabbar");
+        this.objTabBar.setDisplaySlot(DisplaySlot.PLAYER_LIST);
+        this.objTabBar.setRenderType(RenderType.HEARTS);
+
+        this.objSidebar = this.board.registerNewObjective("roguelike-sidebar", Criteria.DUMMY, "§l" + Text.get("game-name"));
+        this.objSidebar.setDisplaySlot(DisplaySlot.SIDEBAR);
+
+        this.sidebarLines = new ArrayList<>();
+
+        for (int i = 0; i < 16; i++) {
+            board.registerNewTeam("roguelike-sidebar-" + i);
+        }
+    }
+
+    public void addPlayer(Player player) {
+        player.setScoreboard(this.board);
+    }
+
+
+    private ArrayList<String> setSidebarLines() {
+        ArrayList<String> newLines = new ArrayList<>();
+
+        newLines = new ArrayList<>();
+
+        newLines.add("§lLevel " + (game.getCurrentLevel() + 1));
+        newLines.add("  ");
+        newLines.add(Text.format("game.sidebar.money", game.getMoney()));
+        newLines.add(Text.format("game.sidebar.time",
+                GameUtil.formatTimeMillis(System.currentTimeMillis() - game.getStartTimeMillis())
+        ));
+        newLines.add(" ");
+
+        for (GamePlayer gamePlayer: game.getPlayers()) {
+            Player player = gamePlayer.getPlayer().getPlayer();
+            if (player == null)
+                continue;
+
+            switch (gamePlayer.state) {
+                case ALIVE -> newLines.add(player.getName() + "§r: " + Text.format("health.label", (int) Math.round(player.getHealth())));
+                case FAINTED -> newLines.add(player.getName() + "§r: " + Text.format("game.sidebar.fainted", (int) (gamePlayer.corpse.getTimeLeftMillis()/1000) ));
+                case DEAD -> newLines.add(player.getName() + "§r: " + Text.get("game.sidebar.dead"));
+            }
+        }
+
+        return newLines;
+    }
+
+    public void updateScoreboard() {
+        if (this.sidebarLines == null)
+            this.sidebarLines = new ArrayList<>();
+
+        ArrayList<String> newLines = this.setSidebarLines();
+
+//        this.board.clearSlot(DisplaySlot.SIDEBAR);
+        for (int i = 0; i < Math.min(16, this.sidebarLines.size()); i++) {
+            String line = newLines.get(i);
+            if (!line.equals(this.sidebarLines.get(i))) {
+                this.board.resetScores(line);
+                String teamName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = board.getTeam("roguelike-sidebar-" + i);
+                lineTeam.addEntry(teamName);
+                lineTeam.setPrefix(line);
+
+                objSidebar.getScore(teamName).setScore(this.sidebarLines.size() - i);
+            }
+
+//            Score score = this.objSidebar.getScore(line);
+//
+//            score.setScore(this.sidebarLines.size() - i);
+        }
+
+        this.sidebarLines = newLines;
+    }
+}

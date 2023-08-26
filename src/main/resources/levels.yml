@@ -11,7 +11,6 @@ coalmine_1:
   generator-type: SNAKE
   
   mob-spawn-chance: 2 # 3
-  boss: CaveWarden
   
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -22,8 +21,7 @@ coalmine_1:
   mobs:
     MinerZombie: 40     #40 # 20 # 0
     MinerSkeleton: 10        #20 # 10 # 0
-    Spider: 35          #35 # 50 # 50
-    TestRaycast: 50
+    BabySpider: 35          #35 # 50 # 50
   rooms:
     - coalmine
 
@@ -40,7 +38,7 @@ coalmine_2:
   generator-type: SNAKE
 
   mob-spawn-chance: 2 # 3
-  boss: CaveWarden
+  boss: BurningSkeleton
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -54,7 +52,7 @@ coalmine_2:
     TNTZombie: 5       #0  # 5  # 10
     MinerSkeleton: 6        #20 # 10 # 0
     AngryMinerSkeleton: 4    #0  # 10 # 20
-    Spider: 50          #35 # 50 # 50
+    BabySpider: 50          #35 # 50 # 50
     MotherSpider: 20    #0  # 20 # 25
     Rookie: 1           #0  # 1  # 2
   rooms:
@@ -73,7 +71,7 @@ coalmine_3:
   generator-type: SNAKE
 
   mob-spawn-chance: 2 # 3
-  boss: CaveWarden
+  boss: BurningSkeleton
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -85,7 +83,7 @@ coalmine_3:
     AngryMinerZombie: 40 #0  # 20 # 40
     TNTZombie: 10       #0  # 5  # 10
     AngryMinerSkeleton: 9    #0  # 10 # 20
-    Spider: 50          #35 # 50 # 50
+    BabySpider: 50          #35 # 50 # 50
     MotherSpider: 25    #0  # 20 # 25
     Rookie: 2           #0  # 1  # 2
   rooms:
@@ -113,8 +111,8 @@ mushroomcave_1:
     - SOUL_SOIL
 
   mobs:
-    MinerZombie: 40     #40 # 20 # 0
-    MinerSkeleton: 10        #20 # 10 # 0
-    Spider: 35          #35 # 50 # 50
+    BabySpider: 35          #35 # 50 # 50
+    MushroomGuy: 35          #35 # 50 # 50
+    Shulker: 35          #35 # 50 # 50
   rooms:
     - mushroomcave

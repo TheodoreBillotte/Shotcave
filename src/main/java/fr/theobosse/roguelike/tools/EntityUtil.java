@@ -1,16 +1,18 @@
 package fr.theobosse.roguelike.tools;
 
+import org.bukkit.Sound;
 import org.bukkit.attribute.Attributable;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 
 import java.util.Objects;
 
 public class EntityUtil {
-    public static double getMaxHeath(Entity entity) {
-        if (entity instanceof Attributable attributable) {
+    public static double getMaxHeath(Damageable damageable) {
+        if (damageable instanceof Attributable attributable) {
             AttributeInstance attribute = attributable.getAttribute(Attribute.GENERIC_MAX_HEALTH);
             if (attribute == null) {
                 DebugUtil.warning("EntityUtil.getMaxHeath: Attempt to get max health of entity without GENERIC_MAX_HEALTH attribute");

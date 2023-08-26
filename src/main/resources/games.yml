@@ -11,6 +11,7 @@ normal:
     - coalmine_1
     - coalmine_2
     - coalmine_3
+    - mushroomcave_1
   mob-spawn-protection: 3
   max-weapons: 3
   end-kill-percent: 90

@@ -28,16 +28,17 @@ public class ProjectileLandingEvent implements Listener {
             location = event.getHitBlock().getLocation().add(event.getHitBlockFace().getDirection()).add(new Vector(.5, 0, .5));
         }
 
-        DataManager projectileDataManager = new DataManager(projectileEntity);
+        DataManager projData = new DataManager(projectileEntity);
 
-        if (!projectileDataManager.containsString("player-id")) return;
-        if (projectileDataManager.containsDouble("damage")) {
-            double damage = projectileDataManager.getDouble("damage");
+        if (!projData.containsString("shooter-id")) return;
+        if (projData.containsDouble("damage")) {
+            double damage = projData.getDouble("damage");
             Entity hitEntity = event.getHitEntity();
-            if (hitEntity instanceof Damageable damageable) {
-                if (Enemy.isEnemy(hitEntity)) {
+            Entity attacker = Bukkit.getEntity(UUID.fromString(projData.getString("shooter-id")));
+
+            if (hitEntity instanceof Damageable damageable && Enemy.isDamageInteractionLegal(attacker, hitEntity)) {
+                if (Enemy.isMean(hitEntity)) {
                     Enemy hitEnemy = Enemy.getEnemy(hitEntity);
-                    Player attacker = Bukkit.getPlayer(UUID.fromString(projectileDataManager.getString("player-id")));
 
                     hitEnemy.damage(hitEntity, attacker, damage, DamageReason.PROJECTILE);
                 } else {
@@ -47,10 +48,10 @@ public class ProjectileLandingEvent implements Listener {
             }
         }
 
-        if (!projectileDataManager.containsString("summon-mob")) return;
+        if (!projData.containsString("summon-mob")) return;
 
-        Enemy mob = Enemy.getEnemy(projectileDataManager.getString("summon-mob"));
-        Player player = Bukkit.getPlayer(UUID.fromString(projectileDataManager.getString("player-id")));
+        Enemy mob = Enemy.getEnemy(projData.getString("summon-mob"));
+        Player player = Bukkit.getPlayer(UUID.fromString(projData.getString("shooter-id")));
 
         if (player == null) return;
         if (mob == null) return;

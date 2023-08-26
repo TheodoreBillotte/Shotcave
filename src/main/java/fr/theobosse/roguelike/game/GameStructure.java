@@ -13,6 +13,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,6 +27,7 @@ public class GameStructure {
     private final GameDifficulty difficulty;
     private final GameEquipment equipments;
     private final String name;
+    @NotNull
     private final World world;
     private final Location lobby;
     private final int dungeonSize;
@@ -48,10 +50,17 @@ public class GameStructure {
         this.maxWeapons = section.getInt("max-weapons", 3);
         String worldName = section.getString("world");
 
+        World levelWorld;
         if (worldName == null)
-            this.world = Bukkit.getWorlds().get(0);
+            levelWorld = Bukkit.getWorlds().get(0);
         else
-            this.world = Bukkit.getWorld(worldName);
+            levelWorld = Bukkit.getWorld(worldName);
+
+        if (levelWorld == null) {
+            DebugUtil.warning("GameStructure.<init>: cannot find world '" + worldName + "'");
+            levelWorld = Bukkit.getWorlds().get(0);
+        }
+        this.world = levelWorld;
         this.lobby = ConfigUtils.getLocation(section.getConfigurationSection("lobby"));
 
         for (String levelName : section.getStringList("levels"))

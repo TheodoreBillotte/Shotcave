@@ -7,7 +7,10 @@ import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
+import fr.theobosse.roguelike.translation.Text;
+import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -21,6 +24,8 @@ import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+
+import javax.xml.crypto.Data;
 
 public class CollectibleEvent implements Listener {
     @EventHandler(priority = EventPriority.LOW)
@@ -54,6 +59,16 @@ public class CollectibleEvent implements Listener {
         if (collectible.isSneakToCollect() && !player.isSneaking()) {
             event.setCancelled(true);
             return;
+        }
+
+        // Check for full wepaon
+        DataManager data = new DataManager(itemStack);
+        Weapon weapon = Weapon.getWeapon(player);
+        if (data.containsString("collectible-id")) {
+            if (data.getString("collectible-id").equals("ammo") && weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo())
+                UIManager.newNotification(player, Text.get("game.ammo-full"));
+        } else {
+            DebugUtil.warning("NOT A COLLECTIBLE");
         }
 
         collectible.onPickup(event);

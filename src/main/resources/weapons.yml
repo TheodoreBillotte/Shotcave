@@ -1,7 +1,23 @@
+TestLowAmmo:
+  category: raycast
+  max-ammo: 3
+  damage: 5
+  cooldown: 6
+  range: 20.0
+  attack-speed: 0.1
+  spread: 3
+  particle-color:
+    r: 40
+    g: 40
+    b: 40
+  particle-size: 0.6
+  item:
+    material: "STONE_HOE"
+
 Pistol:
   category: raycast
   max-ammo: 100
-  damage: 5
+  damage: 4
   cooldown: 6
   range: 20.0
   attack-speed: 0.1
@@ -31,7 +47,7 @@ Rifle:
   cooldown: 10
   range: 15.0
   attack-speed: 0.1
-  spread: 1
+  spread: 3
   burst-count: 3
   burst-delay: 2
   item:
@@ -118,7 +134,7 @@ FlameThrower:
   damage: 0.5
   spread: 1
   cooldown: 5
-  burst-count: 5
+  burst-count: 6
   burst-delay: 1
   range: 10.0
   range-randomness: 1.0
@@ -130,13 +146,13 @@ FlameThrower:
   is-fire: true
   fire-len: 60
 
-  particle-spacing: 0.4
+  particle-spacing: 0.8
   item:
     material: "GOLDEN_AXE"
   sound:
     shoot:
-      name: "ENTITY_FIREWORK_ROCKET_BLAST"
-      pitch: 1.9
+      name: "ITEM_FLINTANDSTEEL_USE"
+      pitch: 1.0
       random-offset: 0.1
     no-ammo:
       name: "BLOCK_IRON_DOOR_OPEN"
@@ -164,7 +180,7 @@ Keytar:
   #    b: 40
   #  particle-size: 0.6
   item:
-    material: LEATHER_HORSE_ARMOR
+    material: DIAMOND_SHOVEL
     color:
       r: 255
       g: 0
@@ -205,7 +221,6 @@ PetrolHose:
   cooldown: 12
   range: 10.0
   range-randomness: 1.0
-  bullet-speed: 7.0
   item:
     material: "BLACK_DYE"
   sound:
@@ -254,6 +269,23 @@ PotatoCannon:
   cooldown: 6
   item:
     material: "GOLDEN_SHOVEL"
+  sound:
+    shoot:
+      name: ENTITY_GENERIC_EXPLODE
+      volume: 1.0
+      pitch: 1.5
+      random-offset: 0.2
+
+
+FireballLauncher:
+  category: projectile
+  projectile: FIREBALL
+  projectile-speed: 0.75
+  max-ammo: 150
+  damage: 3
+  cooldown: 15
+  item:
+    material: "GOLDEN_HOE"
   sound:
     shoot:
       name: ENTITY_GENERIC_EXPLODE

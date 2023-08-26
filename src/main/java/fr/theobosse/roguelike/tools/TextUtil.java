@@ -1,10 +1,17 @@
 package fr.theobosse.roguelike.tools;
 
 import fr.theobosse.roguelike.game.GamePlayer;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.jetbrains.annotations.Debug;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 public class TextUtil {
+    private static String[] colorCodes = {"§0", "§1", "§2", "§3", "§4", "§5", "§6", "§7", "§8", "§9", "§a", "§b", "§c", "§d", "§e", "§f"};
+
     public static String formatGamePlayerList(List<GamePlayer> gamePlayers) {
         StringBuilder stringBuilder = new StringBuilder();
         for (int i = 0; i < gamePlayers.size()-1; i++) {
@@ -14,5 +21,50 @@ public class TextUtil {
         }
         stringBuilder.append(gamePlayers.get(gamePlayers.size()-1).getPlayer().getName());
         return stringBuilder.toString();
+    }
+
+    public static ArrayList<Location> getCoordinateList(String str, World world) {
+        String[] coords = str.split(";");
+
+        ArrayList<Location> coordsArrList = new ArrayList<>();
+        for (String coordStr: coords) {
+            Location location = textToLocation(coordStr, world);
+            if (location != null) {
+                coordsArrList.add(location);
+            } else {
+                DebugUtil.warning("TextUtil.getCoordinateList: invalid argument '" + str + "'.");
+            }
+        }
+
+        return coordsArrList;
+    }
+
+    private static Location textToLocation(String coordStr, World world) {
+        String[] xyz = coordStr.split(",");
+        if (xyz.length != 3) {
+            DebugUtil.warning("TextUtil.textToLocation: invalid coordinates: '" + coordStr);
+            return null;
+        }
+        return new Location(world, Double.parseDouble(xyz[0]), Double.parseDouble(xyz[1]), Double.parseDouble(xyz[2]));
+    }
+
+    public static String coordinateListToString(Collection<Location> collection) {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        boolean separator = false;
+        for (Location loc: collection) {
+            if (separator)
+                stringBuilder.append(";");
+            stringBuilder.append(loc.getX() + "," + loc.getY() + "," + loc.getZ());
+            separator = true;
+        }
+
+        return stringBuilder.toString();
+    }
+
+    public static String getColorPrefix(int i) {
+        if (i < 0 || i >= colorCodes.length)
+            return "";
+        return colorCodes[i];
     }
 }

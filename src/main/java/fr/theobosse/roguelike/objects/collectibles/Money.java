@@ -30,7 +30,7 @@ public class Money extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return Text.format("money.collectible-label", amount);
+        return Text.format("money.label", amount);
     }
 
     @Override

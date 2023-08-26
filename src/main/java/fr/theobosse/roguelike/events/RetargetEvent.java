@@ -12,7 +12,7 @@ public class RetargetEvent implements Listener {
     public void onRetarget(EntityTargetLivingEntityEvent event) {
         Entity entity = event.getEntity();
         Entity target = event.getTarget();
-        if (!Enemy.isEnemy(entity) && (target instanceof Player || !Enemy.isEnemy(target))) {
+        if (!Enemy.isMean(entity) && (target instanceof Player || !Enemy.isMean(target))) {
             event.setCancelled(true);
         }
     }

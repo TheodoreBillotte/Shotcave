@@ -5,10 +5,13 @@ import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.translation.Text;
+import fr.theobosse.roguelike.ui.DisplayText;
+import fr.theobosse.roguelike.ui.GameScoreboardManager;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
+import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.*;
@@ -35,11 +38,15 @@ public class Game {
     private Entity boss = null;
     private int levelSpawnedMobs = 0;
     private int money;
+    private long startTimeMillis;
     private long lastCollectedMoneyTimeMillis;
     private int lastCollectedMoneyAmount;
+    private ArmorStand beginningStartTutorial;
+    private GameScoreboardManager scoreboardManager;
 
     public Game(GameStructure structure, Player host) {
         this.structure = structure;
+        this.scoreboardManager = new GameScoreboardManager(this);
         this.players = new ArrayList<>();
         this.host = host;
         this.state = GameState.WAITING;
@@ -82,6 +89,7 @@ public class Game {
             i++;
         }
         this.dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
+        this.beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, 0, 2), Text.get("game.nametag-start-tutorial"));
 
         // Game rules & options
         World world = dungeonSpawn.getWorld();
@@ -92,6 +100,7 @@ public class Game {
         world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
         world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
         world.setGameRule(GameRule.DO_MOB_LOOT, false);
+        world.setGameRule(GameRule.DO_FIRE_TICK, false);
         world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
 
         join(host);
@@ -222,13 +231,18 @@ public class Game {
             return;
         }
 
+        this.startTimeMillis = System.currentTimeMillis();
+        this.beginningStartTutorial.remove();
+
         setState(GameState.IN_GAME);
         Level level = structure.getLevels().get(0);
         DungeonGenerator.GenerationInfo info = generationInfos.get(0);
+        this.clearWorld(dungeonLoc.getWorld());
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.startPos().x, info.startPos().z, Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
         levelSpawnedMobs = mobs.size();
 
+        // Scoreboard // TODO: remove ?
         ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
         assert scoreboardManager != null;
         Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
@@ -245,17 +259,18 @@ public class Game {
             player.getInventory().clear();
             gamePlayer.reset();
             gamePlayer.refillHealth();
-            GameScoreboardManager.addPlayer(player);
+            this.scoreboardManager.addPlayer(player);
 
-            progressBossBar.addPlayer(player);
-            structure.getEquipments().giveItems(player);
+            this.progressBossBar.addPlayer(player);
+            this.structure.getEquipments().giveItems(player);
         });
-        runnable.runTaskTimer(RogueLike.instance, 20, 20);
+        runnable.runTaskTimer(RogueLike.instance, 20, runnable.getDeltaTime());
     }
 
     public void end() {
         state = GameState.ENDING;
 
+        clearMobs();
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
             gamePlayer.refillHealth();
@@ -310,7 +325,7 @@ public class Game {
         Location endPos = dungeonLoc.clone().add(info.endPos().x * level.getRoomSize() - 1, 0, info.endPos().z * level.getRoomSize() - 1);
         endPos.setY(info.endPos().y);
 
-        this.broadcast(Text.get("game.boss.defeat"));
+        this.broadcast(Text.get("game.dungeon-cleared-chat"));
 
         // remove the 4 center room blocks
         endPos.add(level.getRoomSize() / 2D, -1, level.getRoomSize() / 2D);
@@ -338,6 +353,8 @@ public class Game {
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
         });
         boss = level.getBoss().spawn(endPos, this, true, null);
+
+        mobs.add(boss);
     }
 
     public void nextLevel() {
@@ -350,10 +367,7 @@ public class Game {
         Level level = structure.getLevels().get(currentLevel);
 
         // Clear mobs from the previous level
-        mobs.forEach(e -> {
-            if (e != null) e.remove();
-        });
-        mobs.clear();
+        clearMobs();
 
         // Spawn mobs for the next level
         DungeonGenerator.GenerationInfo info = generationInfos.get(currentLevel);
@@ -367,13 +381,33 @@ public class Game {
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
-            if (!gamePlayer.isAlive()) {
+            if (gamePlayer.state == PlayerState.DEAD) {
                 gamePlayer.revive(null, newStart);
+                gamePlayer.refillHealth();
                 structure.getEquipments().giveItems(player);
+
+            } else if (gamePlayer.state == PlayerState.FAINTED) {
+                gamePlayer.revive(null, newStart);
+
             }
             player.teleport(newStart);
         });
         sendLevelTitle();
+    }
+
+    private void clearMobs() {
+        mobs.forEach(e -> {
+            if (e != null) e.remove();
+        });
+        mobs.clear();
+    }
+
+    private void clearWorld(World world) {
+        for (Entity entity : world.getEntities()) {
+            if (!(entity instanceof Player)) {
+                entity.remove();
+            }
+        }
     }
 
     public void broadcast(String message) {
@@ -432,6 +466,22 @@ public class Game {
 
     public long getLastCollectedMoneyTimeMillis() {
         return lastCollectedMoneyTimeMillis;
+    }
+
+    public ArmorStand getBeginningStartTutorial() {
+        return beginningStartTutorial;
+    }
+
+    public GameScoreboardManager getScoreboardManager() {
+        return scoreboardManager;
+    }
+
+    public Location getDungeonSpawn() {
+        return dungeonSpawn;
+    }
+
+    public long getStartTimeMillis() {
+        return startTimeMillis;
     }
 
     public enum GameState {

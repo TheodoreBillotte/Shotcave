@@ -41,38 +41,47 @@ public class UIRunnable extends BukkitRunnable {
         for (Player player : playerList) {
             GamePlayer gamePlayer = GameManager.getGamePlayer(player);
             // Being a ghost overwrites everything
-            if (gamePlayer != null && gamePlayer.isGhost()) {
-                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.you-are-ghost")));
-                continue;
-            }
 
             StringBuilder message = new StringBuilder();
-
-            clearOldNotifications(player);
-            Queue<Notification> queue = getNotifications(player);
-
-            boolean separator = false;
-            for (Notification notification: queue) {
-                if (separator)
-                    message.append("§r · ");
-                message.append(notification.message());
-                separator = true;
-            }
 
             // Display weapon info
             showAmmoInXpBar(player, message);
 
-            Game game = GameManager.getGame(player);
-            if (game != null) {
-                appendMoneyInfo(message, game, separator);
-                separator = true;
-            }
+            clearOldNotifications(player);
+            Queue<Notification> queue = getNotifications(player);
+            boolean separator = false;
+            if (!queue.isEmpty())
+                message.append(queue.peek().message());
+
+//            for (Notification notification: queue) {
+//                if (separator)
+//                    message.append("§r · ");
+//                message.append(message.message());
+//                separator = true;
+//            }
 
             // Print hotbar text
             player.spigot().sendMessage(
                     ChatMessageType.ACTION_BAR,
                     TextComponent.fromLegacyText(message.toString())
             );
+
+            // Message overwrite for important actions
+            if (gamePlayer != null && gamePlayer.isGhost()) {
+                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.you-are-ghost")));
+            }
+            Game game = GameManager.getGame(player);
+
+            Weapon weapon = Weapon.getWeapon(player);
+            int ammo = Gun.getAmmo(player);
+            if (ammo != -1) {
+                if (ammo == 0) {
+                    player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.ammo-none")));
+                } else if (ammo <= Gun.LOW_AMMO_PERCENTAGE) {
+                    player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.ammo-low")));
+                }
+            }
+
         }
     }
 
@@ -147,19 +156,7 @@ public class UIRunnable extends BukkitRunnable {
             }
         }
         message.append(UIManager.getBar(ammo, maxAmmo, Math.min(maxAmmo / 5, 30), color));
-        message.append(" · ");
     }
-
-    private void appendMoneyInfo(StringBuilder message, Game game, boolean separator) {
-        if (separator)
-            message.append(" §r· ");
-        message.append("§a♦ " + Text.get("money.name") + " §r" + game.getMoney());
-
-        if (System.currentTimeMillis() - game.getLastCollectedMoneyTimeMillis() <= this.notificationTimeMillis) {
-            message.append(" §2(+" + game.getLastCollectedMoneyAmount() + ")");
-        }
-    }
-
     ///
 
 }

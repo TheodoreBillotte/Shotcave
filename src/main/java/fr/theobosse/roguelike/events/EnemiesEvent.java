@@ -95,7 +95,7 @@ public class EnemiesEvent implements Listener {
         } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
             // Called when a raycast gun shoots a player
             // Do nothing for now
-            // For the call of onDamage, see RaycastGun.shoot (which calls Enemy.damage)
+            // For the onDamage call, see RaycastGun.shoot (which calls Enemy.damage)
         } else {
             // Natural damage causes
             enemy.onDamage(damageable, null, damage, DamageReason.NATURAL);
@@ -105,7 +105,22 @@ public class EnemiesEvent implements Listener {
     }
 
     @EventHandler
-    public void disableCaveSpiderPoison(EntityDamageByEntityEvent event) {
+    public void disableEntityPoitionEffects(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Player player))
+            return;
+
+        Entity entity = event.getDamager();
+        if (entity instanceof CaveSpider || entity instanceof WitherSkeleton) {
+            event.setCancelled(true);
+            player.damage(event.getDamage());
+
+            Enemy.knockback(entity, player);
+        }
+    }
+
+
+    @EventHandler
+    public void disableWitherSkeletonDamage(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Player player && event.getDamager() instanceof CaveSpider spider))
             return;
 
@@ -117,7 +132,7 @@ public class EnemiesEvent implements Listener {
 
     @EventHandler
     public void onEnemyDeath(EntityDeathEvent event) {
-        if (!Enemy.isEnemy(event.getEntity())) {
+        if (!Enemy.isMean(event.getEntity())) {
             return;
         }
 

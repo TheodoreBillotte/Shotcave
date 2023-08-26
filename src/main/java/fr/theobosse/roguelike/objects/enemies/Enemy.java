@@ -27,6 +27,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
@@ -41,7 +42,7 @@ import java.util.Objects;
  */
 public class Enemy {
 
-    public static ArrayList<Enemy> enemies = new ArrayList<>();
+    public static ArrayList<Enemy> enemies = new ArrayList<>(); //TODO: replace with hashmap
     public final int damage;
     private final double life;
     private final double speed;
@@ -51,6 +52,7 @@ public class Enemy {
     private final EntityType entityType;
     private final ConfigurationSection section;
     private final Boolean isMean;
+    private final boolean isBaby;
     private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
@@ -76,7 +78,7 @@ public class Enemy {
         this.lifespan = config.getInt("mob-life-duration", -1);
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
-
+        this.isBaby = config.getBoolean("is-baby", false);
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
@@ -111,6 +113,7 @@ public class Enemy {
         return null;
     }
 
+    @Nullable
     public static Enemy getEnemy(Entity entity) {
         if (entity == null)
             return null;
@@ -136,6 +139,8 @@ public class Enemy {
                 case "MotherSpider" -> enemies.add(new MotherSpider(enemyConfig));
                 case "DynamiteEntity" -> enemies.add(new DynamiteEntity(enemyConfig));
                 case "TNTZombie" -> enemies.add(new TNTZombie(enemyConfig));
+                case "BurningSkeleton" -> enemies.add(new BurningSkeleton(enemyConfig));
+                case "MushroomGuy" -> enemies.add(new MushroomGuy(enemyConfig));
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
@@ -163,7 +168,7 @@ public class Enemy {
         victim.setVelocity(knockback.normalize().multiply(-1 * multiplier));
     }
 
-    public static boolean isEnemy(Entity entity) {
+    public static boolean isMean(Entity entity) {
         if (entity == null)
             return false;
         DataManager dataManager = new DataManager(entity);
@@ -223,6 +228,12 @@ public class Enemy {
         dataManager.setBoolean("is-alive", true);
         if (game != null)
             dataManager.setString("game", game.getHost().getName());
+        if (entity instanceof Ageable ageable) {
+            if (isBaby)
+                ageable.setBaby();
+            else
+                ageable.setAdult();
+        }
 
         ////////////////////////////////////////////////
         // From this point on, only properties of Mob //
@@ -274,7 +285,7 @@ public class Enemy {
 
                     for (Entity nearbyEntity : mob.getNearbyEntities(10, 2, 10)) {
                         double newdist = nearbyEntity.getLocation().distance(mob.getLocation());
-                        if (newdist <= distMin && nearbyEntity instanceof LivingEntity && nearbyEntity != mob && isEnemy(nearbyEntity) && !(nearbyEntity instanceof Player)) {
+                        if (newdist <= distMin && nearbyEntity instanceof LivingEntity && nearbyEntity != mob && isMean(nearbyEntity) && !(nearbyEntity instanceof Player)) {
                             distMin = newdist;
                             closestEnemy = nearbyEntity;
                         }
@@ -543,7 +554,7 @@ public class Enemy {
 
     private static boolean isAlly(Entity entity) {
         DataManager data = new DataManager(entity);
-        return (entity instanceof Player || !isEnemy(entity));
+        return (entity instanceof Player || !isMean(entity));
     }
 
     public ConfigurationSection getSection() {

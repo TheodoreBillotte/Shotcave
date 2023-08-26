@@ -45,9 +45,12 @@ public class ProjectileGun extends Gun {
             craftProjectile.getHandle().setItem(CraftItemStack.asNMSCopy(new ItemStack(projectileMaterial)));
         }
         // NMS end
+        else if (projectileEntity instanceof Fireball fireball) {
+            fireball.setYield(0);
+        }
 
         DataManager dataManager = new DataManager(projectileEntity);
-        dataManager.setString("player-id", shooter.getUniqueId().toString());
+        dataManager.setString("shooter-id", shooter.getUniqueId().toString());
         dataManager.setDouble("damage", projectileDamage);
     }
 

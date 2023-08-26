@@ -24,7 +24,7 @@ public class Health extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return Text.format("health.collectible-label", amount);
+        return Text.format("health.label", amount);
     }
 
     @Override

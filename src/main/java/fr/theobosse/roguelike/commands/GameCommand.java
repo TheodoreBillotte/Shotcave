@@ -48,9 +48,20 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
             case "stop" -> stopGame(player);
+            case "next" -> nextGame(player);
             default -> sender.sendMessage(Text.format("command.generic.usage", usage));
         }
         return true;
+    }
+
+    private void nextGame(Player player) {
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage(Text.get("command.game.not-in-game"));
+            return;
+        }
+
+        game.nextLevel();
     }
 
     /**
@@ -70,7 +81,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "add", "start", "clear", "info", "stop");
+            Collections.addAll(options, "create", "join", "leave", "add", "start", "clear", "info", "stop", "next");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);

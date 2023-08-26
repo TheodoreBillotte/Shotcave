@@ -29,7 +29,7 @@ public class Ammo extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return Text.get("ammo.collectible-label");
+        return Text.get("ammo.label");
     }
 
     @Override

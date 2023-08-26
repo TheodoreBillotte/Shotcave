@@ -12,8 +12,10 @@ import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Debug;
 import org.joml.Vector3d;
 
+import javax.xml.crypto.Data;
 import java.util.HashMap;
 import java.util.List;
 
@@ -164,11 +166,24 @@ public abstract class Collectible {
         item.setGlowing(true);
         item.teleport(location.clone().add(0.5, 0.5, 0.5));
         DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
-                armorStand.setCustomName(this.getDroppedName(amount)));
+                armorStand.setCustomName(this.getDroppedName(this.getAmount(item)))
+        );
 
         if (isSneakToCollect())
             DisplayText.spawnFollowingText(item, new Vector3d(0, .2, 0), Text.format("ui.prompt-sneak-collect"));
         return item;
+    }
+
+    public int getAmount(Item item) {
+        return getAmount(item.getItemStack());
+    }
+    public int getAmount(ItemStack itemStack) {
+        DataManager data = new DataManager(itemStack);
+        if (!Collectible.isValidCollectible(itemStack)) {
+            DebugUtil.warning("Collectible.getAmount: attempt to get amount of non-collectible");
+            return -1;
+        }
+        return data.getInt("amount") * itemStack.getAmount();
     }
 
     /**

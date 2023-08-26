@@ -6,20 +6,15 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import org.bukkit.*;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryDragEvent;
-import org.bukkit.event.inventory.InventoryInteractEvent;
-import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerSwapHandItemsEvent;
+import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 
 public class GamePlayerEvent implements Listener {
@@ -161,5 +156,19 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null) return;
         player.setGameMode(GameMode.ADVENTURE);
         gamePlayer.onDeath();
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableGhostPlayerDrop(PlayerDropItemEvent event) {
+        Item item = event.getItemDrop();
+        item.setGlowing(true);
+    }
+
+    @EventHandler
+    public void disableItemDurability(PlayerItemDamageEvent event) {
+        Weapon weapon = Weapon.getWeapon(event.getPlayer());
+        if (weapon != null) {
+            event.setCancelled(true);
+        }
     }
 }

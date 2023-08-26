@@ -29,7 +29,7 @@ import java.util.function.Predicate;
 public class Weapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static final List<Weapon> weapons = new ArrayList<>();
-    public static double LOW_AMMO_PERCENTAGE = 0.2;
+    public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
     private final ConfigurationSection configSection;
     public ItemLore itemLore;
     private String category;
@@ -179,7 +179,7 @@ public class Weapon {
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
 
         itemBuilder.setName(this.name);
-        itemBuilder.setUnbreakable(true);
+        itemBuilder.setUnbreakable(false);
         itemBuilder.setDamage(1);
         if (speed != 0) {
             itemBuilder.setSpeed(speed * 0.2);

@@ -72,6 +72,10 @@ public class GamePlayer {
     }
 
     public void revive(@Nullable Player reviver, Location reviveLocation) {
+        revive(reviver, reviveLocation, 2.0);
+    }
+
+    public void revive(@Nullable Player reviver, Location reviveLocation, double reviveHealth) {
         this.state = PlayerState.ALIVE;
 
         Player player = this.player.getPlayer();
@@ -80,9 +84,9 @@ public class GamePlayer {
             return;
         }
 
+        player.setHealth(reviveHealth);
         if (reviver != null) {
             game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
-            player.setHealth(2.0);
             //reviver.setHealth(reviver.getHealth() / 2.0);
             player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20 * 3, 4, false, false));
             reviver.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));

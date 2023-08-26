@@ -4,6 +4,8 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -15,6 +17,7 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
 
 /**
@@ -57,6 +60,20 @@ public abstract class Gun extends Weapon {
             this.noAmmoSound = new SoundPlayer(section.getConfigurationSection("sound.no-ammo"));
 
         this.itemLore = new ItemLore();
+    }
+
+    /**
+     * Returns the ammo of the gun that the player is holding, or -1 if the player is not holding a gun
+     * @param player The player to check for
+     * @return The ammo of the gun, or -1 if no gun is held
+     */
+    public static int getAmmo(Player player) {
+        Weapon weapon = Weapon.getWeapon(player);
+        DataManager dataManager = Weapon.getWeaponData(player);
+        if (weapon instanceof Gun && dataManager != null && dataManager.containsInt("ammo")) {
+            return dataManager.getInt("ammo");
+        }
+        return -1;
     }
 
     public boolean shoot(LivingEntity shooter) {
@@ -127,15 +144,27 @@ public abstract class Gun extends Weapon {
         DataManager weaponDataManager = new DataManager(itemStack);
 
         // Update lore
+        int ammo = weaponDataManager.getInt("ammo");
+        double ratio = ((double) ammo) / ((double) getMaxAmmo());
+
         this.getItemLore().clearBucket(1);
         this.getItemLore().add(
                 Text.format("weapon.lore.ammo",
-                        weaponDataManager.getInt("ammo"),
-                        getMaxAmmo(),
+                        ammo, getMaxAmmo(),
                         UIManager.getBar(weaponDataManager.getInt("ammo"), getMaxAmmo(), 25)
                 ), 1);
 
         this.getItemLore().applyLore(itemStack, true);
+
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta instanceof org.bukkit.inventory.meta.Damageable damageableItemMeta) {
+            damageableItemMeta = damageableItemMeta.clone();
+
+            double max = itemStack.getType().getMaxDurability();
+            damageableItemMeta.setDamage((int) max - (int) (ratio * max));
+
+            itemStack.setItemMeta(damageableItemMeta);
+        }
     }
 
     public abstract void shootBullet(LivingEntity shooter, Vector direction);

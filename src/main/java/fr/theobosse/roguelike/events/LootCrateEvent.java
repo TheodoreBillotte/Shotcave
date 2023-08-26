@@ -18,7 +18,7 @@ public class LootCrateEvent implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void opened(PlayerInteractEvent event) {
-        if (!event.getAction().equals(Action.LEFT_CLICK_BLOCK)) return;
+        if (!(event.getAction().equals(Action.LEFT_CLICK_BLOCK) || event.getAction().equals(Action.RIGHT_CLICK_BLOCK))) return;
 
 //        Block clickedBlock = event.getClickedBlock(); // For some reason this causes problems (figure out why?)
         Block clickedBlock = event.getPlayer().getTargetBlockExact(5, FluidCollisionMode.NEVER);

@@ -104,7 +104,7 @@ public class SummonerGun extends Gun {
             DataManager dataManager = new DataManager(projectileEntity);
             dataManager.setDouble("damage", getDamage());
             dataManager.setString("summon-mob", mobName);
-            dataManager.setString("player-id", shooter.getUniqueId().toString());
+            dataManager.setString("shooter-id", shooter.getUniqueId().toString());
 
 //            DisplayText.spawnFollowingText(projectileEntity, new Vector3d(0, -2, 0), "", (armorStand) ->
 //            {

@@ -36,6 +36,10 @@ public class Corpse {
     public ItemStack[] getInventory() {
         return runnable.getInventory();
     }
+
+    public double getTimeLeftMillis() {
+        return this.runnable.getTimeLeftMillis();
+    }
 }
 
 class CorpseRunnable extends BukkitRunnable {
@@ -74,6 +78,9 @@ class CorpseRunnable extends BukkitRunnable {
         this.armorStand.remove();
         this.progressBar.remove();
         this.cancel();
+    }
+    public double getTimeLeftMillis() {
+        return Death.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
     }
 
     @Override

@@ -2,6 +2,8 @@ language-id: en
 language-name: English
 language-name-english: English
 
+game-name: Roguelike
+
 weapon:
   Pistol:
     name: "§ePistol"
@@ -69,6 +71,9 @@ weapon:
   Dynamite:
     name: "§eDynamite Sticks"
     description: "§7Boom!"
+  FireballLauncher:
+    name: "§eFireball Launcher"
+    description: "§7Whoooooshhh Boom"
 
 
   lore:
@@ -145,7 +150,7 @@ enemy:
   Zombie: "Zombie"
   MinerZombie: "Miner Zombie"
   TNTZombie: "TNT Zombie"
-  Skeleton: "Skeleton"
+  MinerSkeleton: "Miner Skeleton"
   Rookie: "Rookie"
   BabySpider: "Baby Spider"
   MotherSpider: "Mother Spider"
@@ -154,6 +159,9 @@ enemy:
   SuperHusk: "Super Husk"
   SuperSilverfish: "Super Silverfish"
   DynamiteEntity: "Dynamite Stick"
+  BurningSkeleton: "Burning Coal Skeleton"
+  MushroomGuy: "Mushroom Mage"
+  MushroomSpore: "Mushroom Spore"
 
 command:
   generic:
@@ -199,8 +207,9 @@ command:
     confirm: "§aLanguage set to {0}."
     invalid-language: "§cInvalid language id."
 
-
 game:
+  nametag-start-tutorial: §fUse §8/game start §fto begin the game.
+
   cannot-leave: "§cYou cannot leave the current game!"
   already-started: "§cThe game has already started!"
 
@@ -216,9 +225,20 @@ game:
   player-fainted: "§c⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
   player-died: "§c☠§l {0} died!"
   you-are-ghost: "You are currently a ghost!"
+  sidebar:
+    fainted: "§6⚠ FAINTED §7{0}s"
+    dead: "§4☠ DEAD" # example: "PlayerName: DEAD"
+
+    money: "§a♦ Team money §a{0}"
+    time: "§9⌚ Time §r{0}"
 
   bossbar-enemies-left: "{0} enemies left"
-  dungeon-cleared: "Level cleared. Head to the exit!"
+  dungeon-cleared: "Level cleared. Head to the exit!" # Shown in bossbar
+  dungeon-cleared-chat: "§a★ §lLevel cleared. §r§aHead to the exit!" # Shown in chat
+
+  ammo-none: "§cNO AMMO"
+  ammo-low: "§cLOW AMMO"
+  ammo-full: "§cWeapon full!"
 
   victory:
     title: "§aVictory!"
@@ -237,20 +257,21 @@ game:
 
 ammo:
   name: "Ammo"
-  collectible-label: "§6⛄ §r§6Ammo" # Name tag label above the dropped ammo item
+  label: "§6⛄ §r§6Ammo" # Name tag label above the dropped ammo item
   collected-popup: "§6+{0} ⛄" # Floating text spawning in front of the player after picking up an ammo collectible (i.e., "+30 [ammo symbol]")
   collected-notif: "§6+{0} ⛄ ammo" # Notification that shows up in hotbar
 
 health:
-  collectible-label: "§c{0} ❤"
+  name: "Health"
+  label: "§c{0} ❤"
   collected-popup: "§c+{0} ❤"
   collected-notif: "§c+{0} ❤" # Notification that shows up in hotbar
 
 money:
   name: "Money"
-  collectible-label: "§a{0} ♦"
+  label: "§a{0} ♦"
   collected-popup: "§a+{0} ♦"
-  collected-notif: "§6+{0} ⛄ money" # Notification that shows up in hotbar
+  collected-notif: "§a+{0} ♦ money" # Notification that shows up in hotbar
 
 ui:
   health-bar: "§c❤ {0} {1}" # Example: "❤ 6 ||||||...."

@@ -3,7 +3,6 @@ Zombie:
   name: "Zombie"
   damage: 1
   speed: 1
-  xp: 10
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-zombie
@@ -13,7 +12,6 @@ TestRaycast:
   name: "Gunner Zombie"
   damage: 1
   speed: 1
-  xp: 10
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-minerzombie
@@ -27,7 +25,6 @@ TestRaycastTravelling:
   name: "Gunner Zombie"
   damage: 1
   speed: 1
-  xp: 10
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-minerzombie
@@ -41,7 +38,6 @@ TestProjectile:
   name: "Gunner Zombie"
   damage: 1
   speed: 1
-  xp: 10
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-minerzombie
@@ -55,7 +51,6 @@ MinerZombie:
   name: "Miner Zombie"
   damage: 1
   speed: 1
-  xp: 10
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-minerzombie
@@ -84,7 +79,6 @@ AngryMinerZombie:
   name: "Angry Miner Zombie"
   damage: 1.5
   speed: 1.2
-  xp: 15
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-minerzombie
@@ -137,7 +131,6 @@ MinerSkeleton:
   name: "Miner Skeleton"
   damage: 5
   speed: 1
-  xp: 20
   entity-type: SKELETON
   is-mean: true
   loot-id: loot-skeleton
@@ -158,22 +151,47 @@ MinerSkeleton:
       type: ARMOR
       armor-type: HighVisBoots
 
+BurningSkeleton:
+  hp: 300
+  enemy-class: BurningSkeleton
+  damage: 7
+  speed: 1.5
+  entity-type: WITHER_SKELETON
+  is-mean: true
+  loot-id: loot-skeleton
+  equipment:
+    main:
+      type: WEAPON
+      weapon-type: FireballLauncher
+    helmet:
+      type: ARMOR
+      armor-type: BurningWitherHead
+
+
+Shulker:
+  hp: 30
+  name: "Shulker"
+  damage: 5
+  speed: 1
+  entity-type: SHULKER
+  is-mean: true
+  loot-id: loot-skeleton
+
+
 MiniSlime:
   hp: 30
   name: "Mushroom Mage"
   damage: 5
   speed: 1
-  xp: 20
   entity-type: HUSK
   is-mean: true
   loot-id: loot-skeleton
 
 MushroomGuy:
   hp: 30
-  name: "Mushroom Mage"
+  enemy-class: MushroomGuy
   damage: 5
   speed: 1
-  xp: 20
   entity-type: HUSK
   is-mean: true
   loot-id: loot-skeleton
@@ -196,14 +214,41 @@ MushroomGuy:
     boots:
       type: ARMOR
       armor-type: RedMushroomBoots
+      
 
+MushroomSpore:
+  hp: 2
+  damage: 2
+  speed: 1
+  entity-type: HUSK
+  is-mean: true
+  is-baby: true
+  loot-id: loot-skeleton
+  equipment:
+    main:
+      type: ITEM
+      material: WARPED_FUNGUS
+    offhand:
+      type: ITEM
+      material: WARPED_FUNGUS
+    helmet:
+      type: ARMOR
+      armor-type: MushroomHood
+    chestplate:
+      type: ARMOR
+      armor-type: RedMushroomChestplate
+    leggings:
+      type: ARMOR
+      armor-type: RedMushroomLeggings
+    boots:
+      type: ARMOR
+      armor-type: RedMushroomBoots
 
 AngryMinerSkeleton:
   hp: 55
   name: "Angry Miner Skeleton"
   damage: 7
   speed: 1
-  xp: 20
   entity-type: STRAY
   is-mean: true
   loot-id: loot-skeleton
@@ -225,11 +270,10 @@ AngryMinerSkeleton:
       armor-type: HighVisBoots
 
 Rookie:
-  hp: 300
+  hp: 200
   name: "§4Rookie"
   damage: 10
   speed: 1.5
-  xp: 30
   knockback: 0
   entity-type: ZOMBIE
   is-mean: true

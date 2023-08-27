@@ -5,7 +5,6 @@ import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
-import fr.theobosse.roguelike.tools.TextUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -18,11 +17,7 @@ import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class GameCommand implements CommandExecutor, TabCompleter {
     @Override

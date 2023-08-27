@@ -18,7 +18,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
-import org.joml.Vector2i;
 import org.joml.Vector3i;
 
 import java.util.*;

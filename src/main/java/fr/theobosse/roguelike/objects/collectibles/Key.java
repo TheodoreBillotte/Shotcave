@@ -49,16 +49,22 @@ public class Key extends Collectible {
         if (game == null)
             return;
 
-        // Collect item
         item.remove();
+        // Collect item
         ItemStack key = new ItemStack(Material.LEVER);
 
+        // NMS begin
         net.minecraft.world.item.ItemStack stack = CraftItemStack.asNMSCopy(key);
-        CompoundTag placeable = (CompoundTag) stack.getTag().get("CanPlaceOn");
-        placeable.put("CanPlaceOn" , StringTag.valueOf("minecraft:lodestone"));
-        stack.setTag(placeable);
-        ItemStack craftKey = CraftItemStack.asCraftMirror(stack);
 
-        player.getInventory().addItem(craftKey);
+        ListTag listTag = new ListTag();
+        listTag.add(StringTag.valueOf("minecraft:lodestone"));
+
+        CompoundTag placeable = stack.getOrCreateTag();
+        placeable.put("CanPlaceOn", listTag);
+        stack.setTag(placeable);
+        ItemStack taggedKey = CraftItemStack.asCraftMirror(stack);
+        // NMS end
+
+        player.getInventory().addItem(taggedKey);
     }
 }

@@ -146,13 +146,6 @@ public abstract class Collectible {
         ItemMeta itemMeta = itemStack.getItemMeta();
         DataManager dataManager = new DataManager(itemStack);
 
-        // CUSTOMIZE AMMO
-        // FIXME: this doesn't work
-        assert itemMeta != null;
-        itemMeta.setDisplayName("§5Ammo §e(§a§l" + amount + "§e)");
-        itemMeta.setLore(List.of("Charges weapons."));
-        itemStack.setItemMeta(itemMeta);
-
         dataManager.setString("type", "collectible");
         dataManager.setString("collectible-id", this.collectibleId);
         dataManager.setInt("amount", amount);

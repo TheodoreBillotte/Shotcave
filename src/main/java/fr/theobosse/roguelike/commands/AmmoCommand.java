@@ -70,24 +70,7 @@ public class AmmoCommand implements CommandExecutor {
         }
 
         ItemStack item = Collectible.getAmmoItem(amount);
-
         target.getInventory().addItem(item);
-
-        ItemStack key = new ItemStack(Material.LEVER);
-
-        // NMS begin
-        net.minecraft.world.item.ItemStack stack = CraftItemStack.asNMSCopy(key);
-
-        ListTag listTag = new ListTag();
-        listTag.add(StringTag.valueOf("minecraft:lodestone"));
-
-        CompoundTag placeable = stack.getOrCreateTag();
-        placeable.put("CanPlaceOn", listTag);
-        stack.setTag(placeable);
-        ItemStack craftKey = CraftItemStack.asCraftMirror(stack);
-        // NMS end
-
-        player.getInventory().addItem(craftKey);
 
         return true;
     }

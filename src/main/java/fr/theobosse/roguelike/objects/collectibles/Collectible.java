@@ -40,6 +40,7 @@ public abstract class Collectible {
         collectibles.put("ammo", new Ammo());
         collectibles.put("health", new Health());
         collectibles.put("money", new Money());
+        collectibles.put("key", new Key());
     }
 
     public static boolean collectibleExists(String collectibleId) {

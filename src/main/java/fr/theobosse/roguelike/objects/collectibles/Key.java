@@ -50,6 +50,12 @@ public class Key extends Collectible {
             return;
 
         item.remove();
+        ItemStack taggedKey = getItemStack();
+
+        player.getInventory().addItem(taggedKey);
+    }
+
+    public ItemStack getItemStack() {
         // Collect item
         ItemStack key = new ItemStack(Material.LEVER);
 
@@ -63,8 +69,8 @@ public class Key extends Collectible {
         placeable.put("CanPlaceOn", listTag);
         stack.setTag(placeable);
         ItemStack taggedKey = CraftItemStack.asCraftMirror(stack);
-        // NMS end
 
-        player.getInventory().addItem(taggedKey);
+        return taggedKey;
+        // NMS end
     }
 }

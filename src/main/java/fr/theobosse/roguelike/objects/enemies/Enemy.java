@@ -84,10 +84,6 @@ public class Enemy {
         this.isBaby = config.getBoolean("is-baby", false);
 
         this.passengerId = config.getString("passenger", null);
-        Enemy passengerEnemy = Enemy.getEnemy(this.passengerId);
-        if (passengerEnemy == null) {
-            DebugUtil.warning("Enemy.<init>: passenger for enemy '" + this.name + "' cannot be found ('" + this.passengerId + "')");
-        }
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));

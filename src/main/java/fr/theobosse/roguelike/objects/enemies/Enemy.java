@@ -8,6 +8,7 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
+import fr.theobosse.roguelike.objects.GameEntity;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
@@ -29,13 +30,11 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
-import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
 
@@ -43,7 +42,7 @@ import java.util.Objects;
  * "Abstract" class for an enemy. Does not store value for a specific entity, but rather generic data about a
  * type of enemy. For data specific to an entity, use a DataManager.
  */
-public class Enemy {
+public class Enemy extends GameEntity {
 
     public static HashMap<String, Enemy> enemies = new HashMap<>();
     public final int damage;
@@ -61,6 +60,7 @@ public class Enemy {
     private final double knockback;
     private final String particle;
     private final String passengerId;
+    private final boolean showLife;
 
     // Spawn entities after death
     private boolean doDeathSpawn;
@@ -85,8 +85,9 @@ public class Enemy {
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
         this.isBaby = config.getBoolean("is-baby", false);
-
         this.passengerId = config.getString("passenger", null);
+
+        this.showLife = config.getBoolean("show-hp", true);
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
@@ -292,7 +293,7 @@ public class Enemy {
         if (this.passengerId != null) {
             Enemy passengerEnemy = Enemy.getEnemy(this.passengerId);
             if (passengerEnemy != null) {
-                Entity passenger = passengerEnemy.spawn(new Location(entity.getWorld(), 0, 10000, 0));
+                Entity passenger = passengerEnemy.spawn(entity.getLocation());
                 entity.addPassenger(passenger);
 
             } else {
@@ -486,6 +487,10 @@ public class Enemy {
         DataManager dataManager = new DataManager(entity);
         if (!dataManager.containsDouble("life"))
             return;
+        if (!this.showLife) {
+            entity.setCustomNameVisible(false);
+            return;
+        }
 
         double life = dataManager.getDouble("life");
         int lifeInt = (int) Math.ceil(life);
@@ -541,7 +546,7 @@ public class Enemy {
                 }
 
                 enemy.damage(entity, null, 1, DamageReason.FROST);
-                entity.getWorld().spawnParticle(Particle.SNOWFLAKE, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
+                entity.getWorld().spawnParticle(Particle.SNOWFLAKE, entity.getLocation().clone().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
             }
         }.runTaskTimer(RogueLike.instance, 0, 10);
     }

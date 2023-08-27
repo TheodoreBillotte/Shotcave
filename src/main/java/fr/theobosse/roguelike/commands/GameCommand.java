@@ -12,6 +12,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
@@ -76,7 +77,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "add", "start", "clear", "info", "stop", "next");
+            Collections.addAll(options, "create", "join", "leave", "add", "start", "clear", "info", "end", "next");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);

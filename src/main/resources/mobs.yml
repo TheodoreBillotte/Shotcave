@@ -208,31 +208,31 @@ MushroomSpore:
       armor-type: RedMushroomBoots
 
 
-#MushroomSkeleton:
-#  hp: 25
-#  damage: 4
-#  speed: 1
-#  entity-type: SKELETON
-#  is-mean: true
-#  is-baby: true
-#  loot-id: loot-generic
-#  equipment:
-#    main:
-#      type: WEAPON
-#      material: EnemySlowPistol
-#    helmet:
-#      type: ARMOR
-#      armor-type: MushroomHood
-#
-#MushroomJockey:
-#  hp: 2
-#  damage: 2
-#  speed: 1
-#  entity-type: MOOSHROOM
-#  is-mean: true
-#  is-baby: true
-#  loot-id: loot-generic
-#  passenger: MushroomSkeleton
+MushroomSkeleton:
+  hp: 25
+  damage: 4
+  speed: 1
+  entity-type: SKELETON
+  is-mean: true
+  is-baby: true
+  loot-id: loot-generic
+  equipment:
+    main:
+      type: WEAPON
+      material: EnemySlowPistol
+    helmet:
+      type: ARMOR
+      armor-type: MushroomSkeletonHead
+
+MushroomJockey:
+  hp: 2
+  show-hp: false
+  damage: 2
+  speed: 1
+  entity-type: MUSHROOM_COW
+  is-mean: true
+  loot-id: loot-generic
+  passenger: MushroomSkeleton
 
 
 ManEatingPlant:

@@ -89,7 +89,6 @@ public class GamePlayerEvent implements Listener {
                 blockType.equals(Material.BARREL)
         )) {
             event.setCancelled(true);
-            return;
         }
     }
 
@@ -201,7 +200,7 @@ public class GamePlayerEvent implements Listener {
         int rotation = getRotation(relativePos, mazeInfo);
         DungeonGenerator.spawnRoom(level, room, rotation, dungeonLoc, relativePos.x, relativePos.y, game.getRandom());
         block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
-        Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> block.setType(Material.AIR), 0);
+        Bukkit.getScheduler().runTask(RogueLike.instance, () -> block.setType(Material.AIR));
     }
 
     private static int getRotation(Vector2i relativePos, MazeInfo mazeInfo) {

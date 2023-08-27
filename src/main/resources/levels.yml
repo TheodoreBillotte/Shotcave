@@ -11,7 +11,6 @@ coalmine_1:
   main-width: 2
   branch-width: 1
   generator-type: SNAKE
-  treasure-spawn-chance: 50
   boss : CorruptedMiner
 
   mob-spawn-chance: 2 # 3

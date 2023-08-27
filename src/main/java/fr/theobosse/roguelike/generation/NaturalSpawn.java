@@ -50,20 +50,19 @@ public class NaturalSpawn {
         throw new IllegalStateException("No mob found");
     }
 
-    public Entity spawnMob(Location loc) {
-        return spawnMob(null, loc);
-    }
-
-    public Entity spawnMob(@Nullable Game game, Location loc) {
+    public Entity spawnMob(@Nullable Game game, Location loc, int floor) {
         if (new Random().nextInt(100) > mobSpawnChance * game.getPlayers().size()) return null;
         World world = loc.getWorld();
         if (world == null) return null;
 
-        for (int y = 0; y < level.getRoomHeight() - 2; y++)
-            if (!(world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y, loc.getBlockZ()).getType().isSolid() ||
-                    world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y + 1, loc.getBlockZ()).getType().isSolid()) &&
-                    world.getBlockAt(loc.getBlockX(), loc.getBlockY() + y - 1, loc.getBlockZ()).getType().isSolid())
+        int floorHeight = level.getRoomHeight() / level.getFloors();
+        for (int y = 0; y < floorHeight - 3; y++) {
+            int yPos = loc.getBlockY() + (floor * floorHeight) + y;
+            if (!(world.getBlockAt(loc.getBlockX(), yPos, loc.getBlockZ()).getType().isSolid() ||
+                    world.getBlockAt(loc.getBlockX(), yPos + 1, loc.getBlockZ()).getType().isSolid()) &&
+                    world.getBlockAt(loc.getBlockX(), yPos - 1, loc.getBlockZ()).getType().isSolid())
                 return getRandomMob().spawn(loc.clone().add(.5, y, .5), game);
+        }
         return null;
     }
 
@@ -88,9 +87,11 @@ public class NaturalSpawn {
 
                             Location blockLoc = spawnLoc.clone().add(ix * level.getRoomSize() + x, 0, iz * level.getRoomSize() + z);
                             Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
-                                Entity mob = spawnMob(game, blockLoc);
-                                if (mob != null)
-                                    mobs.add(mob);
+                                for (int floor = 0; floor < level.getFloors(); floor++) {
+                                    Entity mob = spawnMob(game, blockLoc, floor);
+                                    if (mob != null)
+                                        mobs.add(mob);
+                                }
                             });
                         }
                     }

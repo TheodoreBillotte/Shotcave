@@ -41,6 +41,7 @@ public class Level {
     private final WallPattern wallPattern;
     private final int treasureSpawnChance;
     private final PerlinNoiseGenerator noiseGenerator;
+    private final int floors;
     private NaturalSpawn naturalSpawn;
 
     public Level(ConfigurationSection section) {
@@ -62,6 +63,7 @@ public class Level {
         this.boss = Enemy.getEnemy(section.getString("boss", ""));
         this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
         this.noiseGenerator = new PerlinNoiseGenerator(42);
+        this.floors = section.getInt("floors", 1);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
 
@@ -189,6 +191,10 @@ public class Level {
 
     public Enemy getBoss() {
         return boss;
+    }
+
+    public int getFloors() {
+        return floors;
     }
 
     public long getWorldTime() {

@@ -7,45 +7,6 @@ Zombie:
   is-mean: true
   loot-id: loot-generic
 
-TestRaycast:
-  hp: 10
-  name: "Gunner Zombie"
-  damage: 1
-  speed: 1
-  entity-type: ZOMBIE
-  is-mean: true
-  loot-id: loot-minerzombie
-  equipment:
-    main:
-      type: WEAPON
-      weapon-type: Pistol
-
-TestRaycastTravelling:
-  hp: 10
-  name: "Gunner Zombie"
-  damage: 1
-  speed: 1
-  entity-type: ZOMBIE
-  is-mean: true
-  loot-id: loot-minerzombie
-  equipment:
-    main:
-      type: WEAPON
-      weapon-type: Keytar
-
-TestProjectile:
-  hp: 10
-  name: "Gunner Zombie"
-  damage: 1
-  speed: 1
-  entity-type: ZOMBIE
-  is-mean: true
-  loot-id: loot-minerzombie
-  equipment:
-    main:
-      type: WEAPON
-      weapon-type: PotatoCannon
-
 MinerZombie:
   hp: 10
   name: "Miner Zombie"
@@ -245,6 +206,34 @@ MushroomSpore:
       type: ARMOR
       armor-type: RedMushroomBoots
 
+
+MushroomSkeleton:
+  hp: 25
+  damage: 4
+  speed: 1
+  entity-type: SKELETON
+  is-mean: true
+  is-baby: true
+  loot-id: loot-generic
+  equipment:
+    main:
+      type: WEAPON
+      material: EnemySlowPistol
+    helmet:
+      type: ARMOR
+      armor-type: MushroomHood
+
+MushroomJockey:
+  hp: 2
+  damage: 2
+  speed: 1
+  entity-type: MOOSHROOM
+  is-mean: true
+  is-baby: true
+  loot-id: loot-generic
+  passenger: MushroomSkeleton
+
+
 ManEatingPlant:
   hp: 20
   damage: 5
@@ -406,7 +395,7 @@ Broodmother:
   speed: 2
   entity-type: SPIDER
   is-mean: true
-  loot-id: loot-spider
+  loot-id: loot-generic
   death-spawn:
     enemy-id: BabySpider
     amount: 15~20

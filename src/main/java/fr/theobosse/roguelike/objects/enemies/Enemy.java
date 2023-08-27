@@ -58,6 +58,7 @@ public class Enemy {
     private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
+    private final String passengerId;
 
     // Spawn entities after death
     private boolean doDeathSpawn;
@@ -81,6 +82,12 @@ public class Enemy {
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
         this.isBaby = config.getBoolean("is-baby", false);
+
+        this.passengerId = config.getString("passenger", null);
+        Enemy passengerEnemy = Enemy.getEnemy(this.passengerId);
+        if (passengerEnemy == null) {
+            DebugUtil.warning("Enemy.<init>: passenger for enemy '" + this.name + "' cannot be found ('" + this.passengerId + "')");
+        }
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
@@ -270,6 +277,17 @@ public class Enemy {
         mob.setRemoveWhenFarAway(false);
 
         int lifeDuration = lifespan;
+
+        if (this.passengerId != null) {
+            Enemy passengerEnemy = Enemy.getEnemy(this.passengerId);
+            if (passengerEnemy != null) {
+                Entity passenger = passengerEnemy.spawn(new Location(entity.getWorld(), 0, 10000, 0));
+                entity.addPassenger(passenger);
+
+            } else {
+                DebugUtil.warning("Enemy.spawn: passenger for enemy '" + this.name + "' cannot be found ('" + this.passengerId + "')");
+            }
+        }
 
         if (summoner != null)
             lifeDuration = (int) (lifespan * (1 + Armor.getSummonLifeDuration(summoner) / 100));

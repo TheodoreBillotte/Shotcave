@@ -219,7 +219,7 @@ game:
   cannot-leave: "§cYou cannot leave the current game!"
   already-started: "§cThe game has already started!"
 
-  level-title: "§l§6Level {0}" # New level title
+  level-title: "Level {0}" # New level title
 
   progress-death-seconds: "⌚ {0}s {1}" # Name tag above a fainted player displaying how much time left before death (i.e., ⌚ 13.4s ||||||||.........)
   progress-nametag-reviving: "Reviving... {0}" # Name tab above a fainted player showing the revive progress
@@ -228,15 +228,15 @@ game:
   reviving: "Reviving {0}..." # Title
   reviving-you: "{0} is reviving you..." # Title
   player-revived: "§a❤ §l{0} was revived by {1}!"
-  player-fainted: "§c⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
+  player-fainted: "§6⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
   player-died: "§c☠§l {0} died!"
   you-are-ghost: "You are currently a ghost!"
   sidebar:
     fainted: "§6⚠ FAINTED §7{0}s"
     dead: "§4☠ DEAD" # example: "PlayerName: DEAD"
 
-    money: "§a♦ Team money §r{0}"
-    time: "§9⌚ Time §r{0}"
+    money: "§a♦ Team money §f{0}"
+    time: "§9⌚ Time §f{0}"
 
   bossbar-enemies-left: "{0} enemies left"
   dungeon-cleared: "Level cleared. Head to the exit!" # Shown in bossbar

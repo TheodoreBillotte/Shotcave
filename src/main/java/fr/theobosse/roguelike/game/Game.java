@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
@@ -17,6 +18,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
+import org.joml.Vector2i;
 import org.joml.Vector3i;
 
 import java.util.*;
@@ -76,10 +78,14 @@ public class Game {
             MazeInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
 
             if (i == 0) {
-                startPos = size / 2 * level.getRoomSize();
+                startPos = size / 2 * level.getRoomSize() + 1;
                 if (info == null)
                     continue;
-                level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.AIR, Material.GREEN_STAINED_GLASS);
+                Location barrierPos = dungeonSpawn.clone();
+                DungeonGenerator.GenerationRoomType[][] maze = info.maze();
+                Vector3i entrance = info.entrance();
+                Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
+                        level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x, entrance.z, Material.AIR, Material.GREEN_STAINED_GLASS), 1);
             }
             if (info == null)
                 continue;
@@ -215,7 +221,7 @@ public class Game {
     }
 
     public void leave(Player player) {
-        if (state == GameState.IN_GAME) {
+        if (state != GameState.WAITING) {
             Text.sendMessage(player, "game.cannot-leave");
             return;
         }
@@ -309,7 +315,6 @@ public class Game {
     }
 
     public void victory() {
-//        sendTitle("§aVictory!", "§7You just finished the dungeon!", 10, 70, 20);
         sendTitle(Text.get("game.victory.title"), Text.get("game.victory.subtitle"), 10, 70, 20);
         end();
     }

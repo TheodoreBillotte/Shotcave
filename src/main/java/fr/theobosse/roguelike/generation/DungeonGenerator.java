@@ -1,18 +1,22 @@
 package fr.theobosse.roguelike.generation;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.generators.Generator;
 import fr.theobosse.roguelike.generation.generators.Generators;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.structure.StructureRotation;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -71,14 +75,17 @@ public class DungeonGenerator {
         World world = location.getWorld();
         if (world == null) return null;
 
-        for (int i = 0; i < maze.length; i++) {
-            for (int j = 0; j < maze.length; j++) {
-                if (maze[i][j] != GenerationRoomType.VOID) {
-                    spawnWalls(maze, location, i, j);
-                    spawnRoom(maze, location, i, j);
-                }
-            }
-        }
+        ArrayList<Vector2i> roomsToSpawn = new ArrayList<>();
+        for (int i = 0; i < maze.length; i++)
+            for (int j = 0; j < maze.length; j++)
+                if (maze[i][j] != GenerationRoomType.VOID)
+                    if (maze[i][j] == GenerationRoomType.START)
+                        roomsToSpawn.add(0, new Vector2i(i, j));
+                    else
+                        roomsToSpawn.add(new Vector2i(i, j));
+
+        Location roomsLoc = location.clone();
+        new GenerationScheduler(this, roomsToSpawn, maze, roomsLoc).runTaskTimer(RogueLike.instance, 0, 1);
         return info;
     }
 
@@ -209,22 +216,22 @@ public class DungeonGenerator {
             for (int m = 0; m < roomHeight; m++) {
                 Block block;
                 if (!(i == 0 || maze[i - 1][j] == GenerationRoomType.VOID)) {
-                    block = world.getBlockAt(x + i * roomSize - 1, y + m, z + j * roomSize + k);
+                    block = world.getBlockAt(x + i * roomSize, y + m, z + j * roomSize + k);
                     if (block.getType().equals(toReplace))
                         block.setType(material, false);
                 }
                 if (!(i == gridSize - 1 || maze[i + 1][j] == GenerationRoomType.VOID)) {
-                    block = world.getBlockAt(x + (i + 1) * roomSize, y + m, z + j * roomSize + k);
+                    block = world.getBlockAt(x + (i + 1) * roomSize - 1, y + m, z + j * roomSize + k);
                     if (block.getType().equals(toReplace))
                         block.setType(material, false);
                 }
                 if (!(j == 0 || maze[i][j - 1] == GenerationRoomType.VOID)) {
-                    block = world.getBlockAt(x + i * roomSize + k, y + m, z + j * roomSize - 1);
+                    block = world.getBlockAt(x + i * roomSize + k, y + m, z + j * roomSize);
                     if (block.getType().equals(toReplace))
                         block.setType(material, false);
                 }
                 if (!(j == gridSize - 1 || maze[i][j + 1] == GenerationRoomType.VOID)) {
-                    block = world.getBlockAt(x + i * roomSize + k, y + m, z + (j + 1) * roomSize);
+                    block = world.getBlockAt(x + i * roomSize + k, y + m, z + (j + 1) * roomSize - 1);
                     if (block.getType().equals(toReplace))
                         block.setType(material, false);
                 }
@@ -316,6 +323,33 @@ public class DungeonGenerator {
         public MazeMove(int x, int y) {
             this.x = x;
             this.y = y;
+        }
+    }
+
+    private static class GenerationScheduler extends BukkitRunnable {
+
+        private final ArrayList<Vector2i> roomsToSpawn;
+        private final GenerationRoomType[][] maze;
+        private final DungeonGenerator generator;
+        private final Location roomsLoc;
+
+        public GenerationScheduler(DungeonGenerator generator, ArrayList<Vector2i> roomsToSpawn, DungeonGenerator.GenerationRoomType[][] maze, Location roomsLoc) {
+            this.generator = generator;
+            this.roomsToSpawn = roomsToSpawn;
+            this.maze = maze;
+            this.roomsLoc = roomsLoc;
+        }
+
+        @Override
+        public void run() {
+            if (roomsToSpawn.isEmpty()) {
+                this.cancel();
+                return;
+            }
+            Vector2i pos = roomsToSpawn.get(0);
+            roomsToSpawn.remove(0);
+            generator.spawnRoom(maze, roomsLoc, pos.x, pos.y);
+            generator.spawnWalls(maze, roomsLoc, pos.x, pos.y);
         }
     }
 }

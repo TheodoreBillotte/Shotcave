@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.objects.collectibles;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.SkullCreator;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -60,10 +61,12 @@ public class Ammo extends Collectible {
         if (weaponAmmo == gun.getMaxAmmo()) return;
 
         // Collect item
-        itemStack.setAmount(itemStack.getAmount() - 1);
-        item.setItemStack(itemStack);
-        if (itemStack.getAmount() <= 0)
+        if (itemStack.getAmount() <= 1)
             item.remove();
+        else {
+            itemStack.setAmount(itemStack.getAmount() - 1);
+            item.setItemStack(itemStack);
+        }
         int collectedAmount = (int) Math.ceil(gun.getMaxAmmo() * ((double) itemDataManager.getInt("amount") / 100));
         if (weaponAmmo + collectedAmount > gun.getMaxAmmo()) {
             collectedAmount = gun.getMaxAmmo() - weaponAmmo;

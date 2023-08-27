@@ -4,6 +4,8 @@ language-name-english: English
 
 game-name: Roguelike
 
+Key: §6§lKey
+
 world:
   coalmine: "Coal Mine"
   mushroomcave: "Fungus Grotto"

@@ -16,7 +16,6 @@ public class ShopDisplayEvent implements Listener {
     @EventHandler
     public void bought(PlayerInteractEvent event) {
         Player player = event.getPlayer();
-        DebugUtil.broadcast("r clicked");
 
         RayTraceResult result = player.getWorld().rayTraceEntities(
                 player.getEyeLocation(), player.getEyeLocation().getDirection(),

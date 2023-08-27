@@ -57,6 +57,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "tpboss" -> cmdTpBoss(player, args);
             case "killboss" -> cmdKillBoss(player, args);
             case "trims" -> cmdTrims(player, args);
+            case "speed" -> cmdSpeed(player, args);
         }
 
         return true;
@@ -151,6 +152,12 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
     }
 
+    private void cmdSpeed(Player player, String[] args) {
+        float speed = .2F * Integer.parseInt(args[1]);
+        player.setWalkSpeed(speed);
+        player.setFlySpeed(speed);
+    }
+
     @Nullable
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
@@ -161,6 +168,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("tpboss");
             possibilities.add("trims");
             possibilities.add("killboss");
+            possibilities.add("speed");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

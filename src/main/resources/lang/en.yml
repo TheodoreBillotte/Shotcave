@@ -187,6 +187,8 @@ command:
     not-in-game-other: "§cThis player is not in a game."
     already-in-game: "§cYou are already in a game."
     already-in-game-other: "§cThis player is already in a game."
+    not-host: "§cYou are not the host of this game."
+    not-started: "§cThe game has not started yet."
 
     # Game info display
     info:           "§aGame info:"

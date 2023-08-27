@@ -282,7 +282,16 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         Game game = GameManager.getGame(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
-//            player.sendMessage("§cYou are not in a game.");
+            return;
+        }
+
+        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
+            Text.sendMessage(player, "command.game.not-host");
+            return;
+        }
+
+        if (game.getState().equals(Game.GameState.WAITING)) {
+            Text.sendMessage(player, "command.game.not-started");
             return;
         }
 

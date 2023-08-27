@@ -41,10 +41,7 @@ public class Broodmother extends RunnableEnemy {
         DataManager dataManager = new DataManager(entity);
 
         if (location.distance(target.getLocation()) > 7 && dataManager.getDouble("leap-cooldown") <= 0){
-
-            DebugUtil.broadcast("Leap!");
             dataManager.setDouble("leap-cooldown", 20*6);
-
             entity.setVelocity(target.getLocation().clone().add(0,2,0).subtract(location).toVector().normalize().multiply(1.3));
 
 

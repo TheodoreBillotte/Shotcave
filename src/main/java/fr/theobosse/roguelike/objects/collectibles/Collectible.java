@@ -12,12 +12,10 @@ import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
-import org.jetbrains.annotations.Debug;
 import org.joml.Vector3d;
 
 import javax.xml.crypto.Data;
 import java.util.HashMap;
-import java.util.List;
 
 public abstract class Collectible {
     public static HashMap<String, Collectible> collectibles = new HashMap<>();
@@ -57,13 +55,11 @@ public abstract class Collectible {
     }
 
     public static boolean isValidCollectible(ItemStack itemStack) {
+        if (itemStack == null) return false;
+
         DataManager itemDataManager = new DataManager(itemStack);
-        if (!itemDataManager.containsString("type")) {
-            return false;
-        }
-        if (!itemDataManager.getString("type").equals("collectible")) {
-            return false;
-        }
+        if (!itemDataManager.containsString("type")) return false;
+        if (!itemDataManager.getString("type").equals("collectible")) return false;
         if (!itemDataManager.containsString("collectible-id")) {
             DebugUtil.warning("Collectible.isValidCollectible: item of type collectible doesn't contain collectible-id property");
             return false;
@@ -208,8 +204,7 @@ public abstract class Collectible {
      * @param collectorMaxAmount The maximum amount the collector can have
      * @return The amount that should be given the collector
      */
-    public int pickupItem(Item item, int collectorAmount, int collectorMaxAmount) {
-        ItemStack itemStack = item.getItemStack();
+    public int getPickupAmount(ItemStack itemStack, int collectorAmount, int collectorMaxAmount) {
         DataManager itemDataManager = new DataManager(itemStack);
 
         int stackSize = itemStack.getAmount();
@@ -227,22 +222,19 @@ public abstract class Collectible {
             return 0;
         if (collectorMissingAmount >= totalItemAmount) {
             // If the item has less to offer than what the collector is missing, let them collect everything
-            item.remove();
             return totalItemAmount;
         } else {
             // If the item has more to offer than what the collector is missing, only give them what is needed
-
             int amountAfterCollect = totalItemAmount - collectorMissingAmount;
-            // Manage cases where there are more than 1 item in the itemStack
-            /*if (stackSize == 1) {
-                itemDataManager.setInt("amount", amountAfterCollect);
-            } else {
-            }*/
-            item.remove();
-            this.spawnItem(item.getLocation(), amountAfterCollect);
 
             return collectorMissingAmount;
         }
+    }
+
+    public int getTotalItemAmount(ItemStack itemStack) {
+        DataManager itemDataManager = new DataManager(itemStack);
+        int amountPerItem = itemDataManager.getInt("amount");
+        return amountPerItem * itemStack.getAmount();
     }
 
     public void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
@@ -253,6 +245,7 @@ public abstract class Collectible {
     } //
 
     public abstract void onPickup(EntityPickupItemEvent event);
+    public abstract CollectInfo giveItem(ItemStack itemStack, Player player);
 
     public String getCollectibleId() {
         return collectibleId;

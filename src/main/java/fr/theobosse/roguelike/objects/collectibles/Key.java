@@ -30,7 +30,7 @@ public class Key extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return Text.format("Key");
+        return Text.format("key.label");
     }
 
     @Override
@@ -50,9 +50,17 @@ public class Key extends Collectible {
             return;
 
         item.remove();
-        ItemStack taggedKey = getItemStack();
 
+        ItemStack taggedKey = getItemStack();
         player.getInventory().addItem(taggedKey);
+    }
+
+    @Override //TODO
+    public CollectInfo giveItem(ItemStack itemStack, Player player) {
+        ItemStack taggedKey = getItemStack();
+        player.getInventory().addItem(taggedKey);
+
+        return null;
     }
 
     public ItemStack getItemStack() {

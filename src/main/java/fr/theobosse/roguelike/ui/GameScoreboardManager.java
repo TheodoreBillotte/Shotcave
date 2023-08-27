@@ -81,6 +81,7 @@ public class GameScoreboardManager {
 
             switch (gamePlayer.state) {
                 case ALIVE -> newLines.add(player.getName() + "§r " + Text.format("health.label", (int) Math.round(player.getHealth())));
+                case REVIVING -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.reviving"));
                 case FAINTED -> newLines.add(player.getName() + "§r " + Text.format("game.sidebar.fainted", (int) (gamePlayer.corpse.getTimeLeftMillis()/1000) ));
                 case DEAD -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.dead"));
             }

@@ -21,19 +21,19 @@ normal:
     health-multiplier: 0
     damage-multiplier: 0
     speed-multiplier: 0
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: AdventurerHelmet
-    chestplate:
-      type: ARMOR
-      armor-type: AdventurerChestplate
-    leggings:
-      type: ARMOR
-      armor-type: AdventurerLeggings
-    boots:
-      type: ARMOR
-      armor-type: AdventurerBoots
+#  equipment:
+#    helmet:
+#      type: ARMOR
+#      armor-type: AdventurerHelmet
+#    chestplate:
+#      type: ARMOR
+#      armor-type: AdventurerChestplate
+#    leggings:
+#      type: ARMOR
+#      armor-type: AdventurerLeggings
+#    boots:
+#      type: ARMOR
+#      armor-type: AdventurerBoots
 
     inventory:
       0:

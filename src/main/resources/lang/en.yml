@@ -234,8 +234,9 @@ game:
   player-died: "§c☠§l {0} died!"
   you-are-ghost: "You are currently a ghost!"
   sidebar:
-    fainted: "§6⚠ FAINTED §7{0}s"
-    dead: "§4☠ DEAD" # example: "PlayerName: DEAD"
+    fainted: "§6FAINTED §7{0}s"
+    reviving: "§6Reviving..."
+    dead: "§4DEAD" # example: "PlayerName: DEAD"
 
     money: "§a♦ Team money §f{0}"
     time: "§9⌚ Time §f{0}"
@@ -281,6 +282,13 @@ money:
   label: "§a{0} ♦"
   collected-popup: "§a+{0} ♦"
   collected-notif: "§a+{0} ♦ money" # Notification that shows up in hotbar
+
+key:
+  name: "Key"
+  label: "§eKey"
+
+shopdisplay:
+  sold: "§7Sold"
 
 ui:
   health-bar: "§c❤ {0} {1}" # Example: "❤ 6 ||||||...."

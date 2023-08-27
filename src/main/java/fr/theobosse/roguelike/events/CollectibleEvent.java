@@ -61,14 +61,12 @@ public class CollectibleEvent implements Listener {
             return;
         }
 
-        // Check for full wepaon
+        // Prevent guns with full ammo from being picked up
         DataManager data = new DataManager(itemStack);
         Weapon weapon = Weapon.getWeapon(player);
         if (data.containsString("collectible-id")) {
             if (data.getString("collectible-id").equals("ammo") && weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo())
                 UIManager.newNotification(player, Text.get("game.ammo-full"));
-        } else {
-            DebugUtil.warning("NOT A COLLECTIBLE");
         }
 
         collectible.onPickup(event);

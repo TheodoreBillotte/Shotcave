@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.death;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.game.PlayerState;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -136,12 +137,17 @@ class CorpseRunnable extends BukkitRunnable {
 
                 // Revive fainted player
                 if (reviveProgress >= Death.REVIVE_TIME_MILLIS) {
-                    reviver.resetTitle();
-                    faintedPlayer.resetTitle();
-                    faintedGamePlayer.revive(reviver, deathLocation);
+                    revivePlayer(faintedGamePlayer, reviver);
+                    this.stop();
                 }
             }
         }
+
+        // Set player state
+        if (hasPlayerReviving)
+            faintedGamePlayer.state = PlayerState.REVIVING;
+        else
+            faintedGamePlayer.state = PlayerState.FAINTED;
 
         this.armorStand.setCustomNameVisible(!hasPlayerReviving);
 
@@ -155,6 +161,12 @@ class CorpseRunnable extends BukkitRunnable {
 
             this.stop();
         }
+    }
+
+    private void revivePlayer(GamePlayer faintedGamePlayer, Player reviver) {
+        reviver.resetTitle();
+        faintedPlayer.resetTitle();
+        faintedGamePlayer.revive(reviver, deathLocation);
     }
 
     private void updateCrouchTimers(ArrayList<Entity> nearbySneakingPlayers) {

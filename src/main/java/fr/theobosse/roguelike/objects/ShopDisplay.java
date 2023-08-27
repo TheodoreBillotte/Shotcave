@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.objects.GameEntity;
+import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameUtil;
@@ -34,7 +35,7 @@ public class ShopDisplay extends GameEntity {
         });
         item.setVelocity(new Vector(0, 0, 0));
 
-        ArmorStand armorStand = DisplayText.spawnFollowingText(item, new Vector3d(0, 0, 0), Text.format("money.label", price));
+        ArmorStand armorStand = DisplayText.spawnFollowingText(item, new Vector3d(0, 0.3, 0), Text.format("money.label", price));
 
         DataManager itemData = new DataManager(item);
         itemData.setString("type", "shopdisplay");
@@ -59,9 +60,37 @@ public class ShopDisplay extends GameEntity {
 
         data.setBoolean("is-sold", true);
 
-        buyer.getInventory().addItem(item.getItemStack());
-        item.setItemStack(new ItemStack(Material.LIGHT_GRAY_DYE));
-        
+        ItemStack itemStack = item.getItemStack();
+
+        if (Collectible.isValidCollectible(itemStack)) {
+            DataManager itemData = new DataManager(itemStack);
+            Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
+            assert collectible != null;
+
+            collectible.giveItem(itemStack, buyer.getPlayer());
+
+        } else {
+            buyer.getInventory().addItem(item.getItemStack());
+            item.setItemStack(new ItemStack(Material.LIGHT_GRAY_DYE));
+
+        }
+
+        ArmorStand armorStand = getArmorStand(data);
+        if (armorStand != null) {
+            armorStand.setCustomName(Text.get("shopdisplay.sold"));
+        }
+
         return true;
+    }
+
+    private static ArmorStand getArmorStand(DataManager data) {
+        try {
+            Entity entity = Bukkit.getEntity(UUID.fromString(data.getString("armor-stand-id")));
+            if (entity instanceof ArmorStand armorStand)
+                return armorStand;
+            return null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 }

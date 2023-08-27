@@ -41,28 +41,40 @@ public class Money extends Collectible {
 
         // Sanity checks
         Item item = event.getItem();
+        Location itemLocation = item.getLocation();
         ItemStack itemStack = item.getItemStack();
         DataManager itemDataManager = new DataManager(itemStack);
+        int collectedAmount = itemDataManager.getInt("amount");
+
+        CollectInfo collectInfo = giveItem(itemStack, player);
+        if (collectInfo != null) {
+            item.remove();
+            spawnFloatingText(player, "money.collected-popup", collectedAmount, itemLocation);
+        }
+    }
+
+    @Override
+    public CollectInfo giveItem(ItemStack itemStack, Player player) {
+        DataManager itemDataManager = new DataManager(itemStack);
+
         if (!Collectible.isValidCollectible(itemStack, "money"))
-            return;
+            return null;
 
         Game game = GameManager.getGame(player);
         if (game == null)
-            return;
+            return null;
 
         // Collect item
-        item.remove();
         int collectedAmount = itemDataManager.getInt("amount");
         game.addMoney(collectedAmount);
         UIManager.newNotification(player, Text.format("money.collected-notif", collectedAmount));
 
         // Particles & Sound
-        Location itemLocation = event.getItem().getLocation();
-        player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
-        player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        player.getWorld().playSound(itemLocation, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
+        Location playerLocation = player.getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
+        player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        player.getWorld().playSound(playerLocation, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
 
-        // Spawn floating text
-        spawnFloatingText(player, "money.collected-popup", collectedAmount, itemLocation);
+        return new CollectInfo(collectedAmount);
     }
 }

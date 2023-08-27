@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.tools.Configs;
@@ -49,7 +50,9 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
 
 //            if (args.length == 3) && args[2].equals("@run") && enemy instanceof RunnableEnemy) {
-//                Bukkit.getScheduler()
+//                Bukkit.getScheduler().runTaskTimer(RogueLike.instance, () -> {
+//
+//                });
 //            }
             return true;
         } else {

@@ -29,6 +29,23 @@ Pistol:
   particle-size: 0.6
   item:
     material: "STONE_HOE"
+
+EnemySlowPistol:
+  category: raycast
+  max-ammo: 100
+  bullet-speed: 4
+  damage: 4
+  cooldown: 6
+  range: 20.0
+  attack-speed: 0.1
+  spread: 3
+  particle-color:
+    r: 40
+    g: 40
+    b: 40
+  particle-size: 0.6
+  item:
+    material: "STONE_HOE"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"

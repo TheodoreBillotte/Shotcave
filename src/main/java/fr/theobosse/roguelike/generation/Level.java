@@ -23,7 +23,7 @@ public class Level {
 
     private final DungeonGenerator generator;
     private final String name;
-    private final String worldName; // TODO: use worlds to group together similar info
+    private final String worldNameId; // TODO: use worlds to group together similar info
     private final Enemy boss;
     private final int dungeonRooms;
     private final int roomSize;
@@ -47,7 +47,7 @@ public class Level {
     public Level(ConfigurationSection section) {
         this.name = section.getName();
 
-        this.worldName = Text.get("world." + section.getString("world", "world"));
+        this.worldNameId = "world." + section.getString("world", "world");
         this.dungeonRooms = section.getInt("dungeon-rooms", 100);
         this.roomSize = section.getInt("room-size", 4);
         this.roomHeight = section.getInt("room-height", 8);
@@ -225,8 +225,11 @@ public class Level {
         return generatorType;
     }
 
+    public String getWorldNameId() {
+        return worldNameId;
+    }
     public String getWorldName() {
-        return worldName;
+        return Text.get(worldNameId);
     }
 
     public enum WallPattern {

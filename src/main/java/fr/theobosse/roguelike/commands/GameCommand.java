@@ -32,7 +32,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        String usage = "/game <create|join|leave|add|start|clear|info|stop>";
+        String usage = "/game <create|join|leave|add|start|clear|info|end>";
 
         if (args.length == 0) {
             sender.sendMessage(Text.format("command.generic.usage", usage));
@@ -47,7 +47,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "start" -> startGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
-            case "stop" -> stopGame(player);
+            case "end" -> stopGame(player);
             case "next" -> nextGame(player);
             default -> sender.sendMessage(Text.format("command.generic.usage", usage));
         }

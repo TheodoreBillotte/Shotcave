@@ -1,7 +1,9 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.tools.Configs;
+import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -26,6 +28,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
         }
 
         int nbMobSpawned = 1;
+
         if (args.length == 2) {
             try {
                 nbMobSpawned = Integer.parseInt(args[1]);
@@ -34,7 +37,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
         }
 
-        if (1 <= args.length && args.length <= 2) {
+        if (1 <= args.length && args.length <= 3) {
             String id = args[0];
             Enemy enemy = Enemy.getEnemy(id);
             if (enemy == null) {
@@ -44,6 +47,10 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             for (int i = 1; i <= nbMobSpawned; i++) {
                 enemy.spawn(player.getLocation());
             }
+
+//            if (args.length == 3) && args[2].equals("@run") && enemy instanceof RunnableEnemy) {
+//                Bukkit.getScheduler()
+//            }
             return true;
         } else {
             player.sendMessage("§cInvalid number of arguments. Usage: /mob [enemy] [number]");

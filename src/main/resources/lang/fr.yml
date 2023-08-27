@@ -223,7 +223,7 @@ game:
   reviving: "Réanimation de {0} en cours..." # Titre
   reviving-you: "{0} est en train de vous réanimer..." # Titre
   player-revived: "§a❤ §l{0} a été réanimé par {1} !"
-  player-fainted: "§c⚠ §l{0} est évanoui !§r§c Vous avez {1} secondes pour le réanimer !"
+  player-fainted: "§6⚠ §l{0} est évanoui !§r§c Vous avez {1} secondes pour le réanimer !"
   player-died: "§c☠§l {0} est mort !"
   you-are-ghost: "Vous êtes actuellement un fantôme !"
 

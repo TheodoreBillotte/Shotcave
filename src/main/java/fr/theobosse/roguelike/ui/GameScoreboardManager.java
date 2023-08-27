@@ -2,15 +2,13 @@ package fr.theobosse.roguelike.ui;
 
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
-import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.tools.TextUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.v1_20_R1.CraftOfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.*;
-import org.checkerframework.checker.units.qual.A;
 
 import java.util.ArrayList;
 
@@ -62,7 +60,11 @@ public class GameScoreboardManager {
     private ArrayList<String> setSidebarLines() {
         ArrayList<String> newLines = new ArrayList<>();
 
-        newLines.add("§lLevel " + (game.getCurrentLevel() + 1));
+        Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
+        newLines.add("§l§6" + level.getWorldName());
+        newLines.add("§7" + Text.format("game.level-title", game.getCurrentLevel()+1));
+        // TODO: show world in "1-3" form
+
         newLines.add("  ");
         newLines.add(Text.format("game.sidebar.money", game.getMoney()));
         newLines.add(Text.format("game.sidebar.time",

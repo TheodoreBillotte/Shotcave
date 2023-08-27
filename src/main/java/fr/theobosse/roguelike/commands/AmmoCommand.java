@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.translation.Text;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -74,11 +75,17 @@ public class AmmoCommand implements CommandExecutor {
 
         ItemStack key = new ItemStack(Material.LEVER);
 
-        net.minecraft.server. stack = CraftItemStack.asNMSCopy(key);
-        CompoundTag placeable = (CompoundTag) stack.getTag().get("CanPlaceOn");
-        placeable.put("CanPlaceOn" , StringTag.valueOf("minecraft:lodestone"));
+        // NMS begin
+        net.minecraft.world.item.ItemStack stack = CraftItemStack.asNMSCopy(key);
+
+        ListTag listTag = new ListTag();
+        listTag.add(StringTag.valueOf("minecraft:lodestone"));
+
+        CompoundTag placeable = stack.getOrCreateTag();
+        placeable.put("CanPlaceOn", listTag);
         stack.setTag(placeable);
         ItemStack craftKey = CraftItemStack.asCraftMirror(stack);
+        // NMS end
 
         player.getInventory().addItem(craftKey);
 

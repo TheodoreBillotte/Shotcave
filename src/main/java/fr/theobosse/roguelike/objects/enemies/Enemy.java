@@ -77,7 +77,6 @@ public class Enemy {
         this.life = config.getInt("hp", 10);
         this.damage = config.getInt("damage", 1);
         this.speed = config.getDouble("speed", 1.0);
-        this.name = config.getString("name", "Enemy");
         this.xp = config.getInt("xp", 0);
         this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
         this.isMean = config.getBoolean("is-mean", true);

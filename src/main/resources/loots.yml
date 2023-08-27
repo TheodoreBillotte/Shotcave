@@ -6,10 +6,6 @@ empty:
 random-collectible:
   random-type: WEIGHTED
   entries:
-    3:
-      type: MONEY
-      weight: 40
-      amount: 1~3
     1:
       type: AMMO
       weight: 20
@@ -18,6 +14,13 @@ random-collectible:
       type: HEALTH
       weight: 20
       amount: 2~4
+    3:
+      type: MONEY
+      weight: 40
+      amount: 1~3
+    4:
+      type: KEY
+      weight: 1000
 
 #    4:
 #      type: LOOT_TABLE

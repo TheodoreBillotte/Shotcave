@@ -131,6 +131,16 @@ public abstract class Collectible {
         collectibles.get("money").dropItem(location, amount);
     }
 
+    public static ItemStack getKeyItem(int amount) {
+        assert collectibles.containsKey("key");
+        return collectibles.get("money").getItem(amount);
+    }
+
+    public static void dropKeyItem(Location location, int amount) {
+        assert collectibles.containsKey("key");
+        collectibles.get("key").dropItem(location, amount);
+    }
+
     public ItemStack getItem(int amount) {
         ItemStack itemStack = getItemStack();
         ItemMeta itemMeta = itemStack.getItemMeta();

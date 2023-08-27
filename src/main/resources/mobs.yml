@@ -118,6 +118,7 @@ BurningSkeleton:
   damage: 7
   speed: 1.4
   knockback: 0
+  particle: VILLAGER_ANGRY
   entity-type: WITHER_SKELETON
   is-mean: true
   loot-id: loot-boss
@@ -392,6 +393,7 @@ Broodmother:
   enemy-class: Broodmother
   damage: 8
   knockback: 0
+  particle: VILLAGER_ANGRY
   speed: 2
   entity-type: SPIDER
   is-mean: true
@@ -406,6 +408,7 @@ CorruptedMiner:
   damage: 10
   speed: 1.5
   knockback: 0
+  particle: VILLAGER_ANGRY
   entity-type: ZOMBIE
   is-mean: true
   loot-id: random-low-tier-armor

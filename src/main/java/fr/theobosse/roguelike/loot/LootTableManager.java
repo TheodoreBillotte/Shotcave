@@ -111,6 +111,9 @@ public class LootTableManager {
             case MONEY -> {
                 return new LootEntryMoney(lootConfig);
             }
+            case KEY -> {
+                return new LootEntryKey(lootConfig);
+            }
             case LOOT_TABLE -> {
                 return new LootEntryLootTable(lootConfig);
             }

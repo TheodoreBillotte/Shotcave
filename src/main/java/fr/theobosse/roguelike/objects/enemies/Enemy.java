@@ -19,6 +19,7 @@ import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.block.data.type.Bed;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
@@ -58,6 +59,7 @@ public class Enemy {
     private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
+    private final String particle;
     private final String passengerId;
 
     // Spawn entities after death
@@ -75,9 +77,11 @@ public class Enemy {
         this.life = config.getInt("hp", 10);
         this.damage = config.getInt("damage", 1);
         this.speed = config.getDouble("speed", 1.0);
+        this.name = config.getString("name", "Enemy");
         this.xp = config.getInt("xp", 0);
         this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
         this.isMean = config.getBoolean("is-mean", true);
+        this.particle = config.getString("particle", "null");
         this.lifespan = config.getInt("mob-life-duration", -1);
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
@@ -248,6 +252,18 @@ public class Enemy {
                 ageable.setAdult();
         }
 
+
+        if (particle != "null" && Particle.valueOf(particle) != null) {
+            new BukkitRunnable() {
+                @Override
+                public void run() {
+                    entity.getWorld().spawnParticle(Particle.valueOf(particle), entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
+                    if (entity.isDead()) {
+                        this.cancel();
+                    }
+                }
+            }.runTaskTimer(RogueLike.instance, 0, 5);
+        }
         ////////////////////////////////////////////////
         // From this point on, only properties of Mob //
         ////////////////////////////////////////////////

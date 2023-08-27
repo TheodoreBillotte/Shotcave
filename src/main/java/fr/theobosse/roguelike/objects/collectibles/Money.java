@@ -41,9 +41,9 @@ public class Money extends Collectible {
 
         // Sanity checks
         Item item = event.getItem();
-        ItemStack itemStack = event.getItem().getItemStack();
+        ItemStack itemStack = item.getItemStack();
         DataManager itemDataManager = new DataManager(itemStack);
-        if (!Collectible.isValidCollectible(itemStack, "ammo"))
+        if (!Collectible.isValidCollectible(itemStack, "money"))
             return;
 
         Game game = GameManager.getGame(player);

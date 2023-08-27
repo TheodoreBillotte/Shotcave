@@ -5,10 +5,14 @@ import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.translation.Text;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.StringTag;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -65,7 +69,18 @@ public class AmmoCommand implements CommandExecutor {
         }
 
         ItemStack item = Collectible.getAmmoItem(amount);
-        target.getInventory().setItem(8, item);
+
+        target.getInventory().addItem(item);
+
+        ItemStack key = new ItemStack(Material.LEVER);
+
+        net.minecraft.server. stack = CraftItemStack.asNMSCopy(key);
+        CompoundTag placeable = (CompoundTag) stack.getTag().get("CanPlaceOn");
+        placeable.put("CanPlaceOn" , StringTag.valueOf("minecraft:lodestone"));
+        stack.setTag(placeable);
+        ItemStack craftKey = CraftItemStack.asCraftMirror(stack);
+
+        player.getInventory().addItem(craftKey);
 
         return true;
     }

@@ -201,6 +201,20 @@ class LootEntryMoney extends LootEntry {
     }
 }
 
+class LootEntryKey extends LootEntry {
+    public LootEntryKey(ConfigurationSection config) {
+        super(config);
+    }
+
+    public ItemStack getItemStack() {
+        return Collectible.getKeyItem(1);
+    }
+
+    public void dropItem(Location location) {
+        Collectible.dropKeyItem(location, 1);
+    }
+}
+
 class LootEntryLootTable extends LootEntry {
     private final int minAmount;
     private final int maxAmount;

@@ -18,6 +18,7 @@ import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.block.data.type.Bed;
@@ -452,7 +453,6 @@ public class Enemy extends GameEntity {
 
     public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
         DataManager dataManager = new DataManager(hitEntity);
-
         Location loc = hitEntity.getLocation();
 
         DataManager entDataManager = new DataManager(hitEntity);
@@ -481,6 +481,9 @@ public class Enemy extends GameEntity {
             hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 2, GameMath.randomDouble() * 2)));
             Explosion.spawn(hitEntity.getLocation(), 5, 20, true);
         }
+
+        if (damager instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE))
+            player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, 1.0f);
     }
 
     public void updateName(Entity entity) {

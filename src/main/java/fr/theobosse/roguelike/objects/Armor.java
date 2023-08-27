@@ -324,6 +324,8 @@ public class Armor extends ItemStack {
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
         itemBuilder.getFlags().add(ItemFlag.HIDE_UNBREAKABLE);
+        itemBuilder.getFlags().add(ItemFlag.HIDE_ARMOR_TRIM);
+        itemBuilder.getFlags().add(ItemFlag.HIDE_DYE);
         ItemStack itemStack = itemBuilder.getItem();
 
         itemLore.applyLore(itemStack);

@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.manager;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -30,6 +31,7 @@ public class GameManager {
         return getGamePlayer(player) != null;
     }
 
+    @Nullable
     public static Game getGame(Player player) {
         GamePlayer gamePlayer = getGamePlayer(player);
         return gamePlayer == null ? null : gamePlayer.getGame();

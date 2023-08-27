@@ -4,13 +4,16 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -38,22 +41,33 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
         }
 
-        if (1 <= args.length && args.length <= 3) {
+        if (1 <= args.length && args.length <= 2) {
             String id = args[0];
             Enemy enemy = Enemy.getEnemy(id);
+            Entity entity = null;
+
             if (enemy == null) {
                 player.sendMessage("§cEnemy '" + id + "' not found.");
             }
 
             for (int i = 1; i <= nbMobSpawned; i++) {
-                enemy.spawn(player.getLocation());
+                entity = enemy.spawn(player.getLocation());
             }
 
-//            if (args.length == 3) && args[2].equals("@run") && enemy instanceof RunnableEnemy) {
-//                Bukkit.getScheduler().runTaskTimer(RogueLike.instance, () -> {
-//
-//                });
-//            }
+            int deltaTime = 2;
+            if (enemy instanceof RunnableEnemy runnableEnemy && entity != null) {
+                Entity finalEntity = entity;
+                new BukkitRunnable() {
+                    @Override
+                    public void run() {
+                        runnableEnemy.run(2, finalEntity);
+                        if (finalEntity.isDead()) {
+                            this.cancel();
+                        }
+                    }
+                }.runTaskTimer(RogueLike.instance, 0, 2);
+                player.sendMessage("§6Warning: this enemy is a runnable enemy, please do not use /mob to summon too many to avoid lag.");
+            }
             return true;
         } else {
             player.sendMessage("§cInvalid number of arguments. Usage: /mob [enemy] [number]");

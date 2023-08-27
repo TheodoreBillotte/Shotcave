@@ -60,9 +60,11 @@ public class GameScoreboardManager {
     private ArrayList<String> setSidebarLines() {
         ArrayList<String> newLines = new ArrayList<>();
 
+        newLines.add("   ");
+
         Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
-        newLines.add("§l§6" + level.getWorldName());
-        newLines.add("§7" + Text.format("game.level-title", game.getCurrentLevel()+1));
+        newLines.add("§l§6" + Text.format("game.level-title", game.getCurrentLevel()+1));
+        newLines.add("§7" + level.getWorldName());
         // TODO: show world in "1-3" form
 
         newLines.add("  ");

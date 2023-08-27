@@ -43,7 +43,7 @@ public class Money extends Collectible {
         Item item = event.getItem();
         ItemStack itemStack = event.getItem().getItemStack();
         DataManager itemDataManager = new DataManager(itemStack);
-        if (!Collectible.isValidCollectible(itemStack, "ammo"))
+        if (!Collectible.isValidCollectible(itemStack, "money"))
             return;
 
         Game game = GameManager.getGame(player);

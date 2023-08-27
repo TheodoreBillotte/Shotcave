@@ -24,6 +24,11 @@ MushroomStriderHead:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/c6fab4ae2c87ea8657f5fc95e0ca727d33cd0528b4be8780fdd2355c18dd7c46
 
+MushroomSkeletonHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/1aac4d1eabb70a4877177ad379fb2b9e46575791ca10f9f440d55cb31891f77d
+
 MushroomHood:
   item:
     material: PLAYER_HEAD

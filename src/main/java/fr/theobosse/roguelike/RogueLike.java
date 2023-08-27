@@ -86,6 +86,7 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("player")).setExecutor(new PlayerCommand());
         Objects.requireNonNull(getCommand("rlrl")).setExecutor(new RLReloadCommand());
         Objects.requireNonNull(getCommand("test")).setExecutor(new TestCommand());
+        Objects.requireNonNull(getCommand("shopdisplay")).setExecutor(new ShopDisplayCommand());
 
         // Autocompletion
         Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());
@@ -105,6 +106,7 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new ProjectileLandingEvent(), this);
         pm.registerEvents(new TeleportEvent(), this);
         pm.registerEvents(new RetargetEvent(), this);
+        pm.registerEvents(new ShopDisplayEvent(), this);
 
         UIManager.load();
     }

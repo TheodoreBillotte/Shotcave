@@ -58,3 +58,6 @@ commands:
   test:
     usage: /test [...]
     description: Used for testing
+  shopdisplay:
+    usage: /shopdisplay
+    description: Manage shop displays

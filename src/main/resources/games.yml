@@ -36,9 +36,9 @@ normal:
       armor-type: AdventurerBoots
 
     inventory:
-      1:
+      0:
         type: WEAPON
         weapon-type: Knife
-      2:
+      1:
         type: WEAPON
         weapon-type: Pistol

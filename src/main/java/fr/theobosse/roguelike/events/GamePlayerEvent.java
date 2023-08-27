@@ -9,6 +9,7 @@ import fr.theobosse.roguelike.generation.Room;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.objects.weapons.WeaponSlot;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -22,6 +23,8 @@ import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.BlockDataMeta;
+import org.bukkit.inventory.meta.BlockStateMeta;
 import org.joml.Vector2i;
 
 public class GamePlayerEvent implements Listener {
@@ -125,8 +128,9 @@ public class GamePlayerEvent implements Listener {
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
         for (int i = 0; i < maxWeapons; i++) {
             ItemStack item = player.getInventory().getItem(i);
-            if (item == null || item.getType().equals(Material.AIR)) {
+            if (item == null || item.getType().equals(Material.GRAY_DYE)) {
                 player.getInventory().setItem(i, itemStack);
+                player.playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1, 1);
                 event.getItem().remove();
                 return;
             }
@@ -138,12 +142,36 @@ public class GamePlayerEvent implements Listener {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
         int slot = event.getSlot();
-        ItemStack itemStack = event.getCursor();
+        ItemStack itemStack = event.getCurrentItem();
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (itemStack == null || gamePlayer == null || (!Weapon.isWeapon(itemStack) && !itemStack.getType().equals(Material.GRAY_DYE)))
+            return;
+        if (slot < gamePlayer.getGame().getStructure().getMaxWeapons() && !gamePlayer.isGhost()) {
+            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onWeaponDrop(PlayerDropItemEvent event) {
+        ItemStack itemStack = event.getItemDrop().getItemStack();
+        Player player = event.getPlayer();
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (itemStack.getType().equals(Material.GRAY_DYE))
+            event.setCancelled(true);
         if (gamePlayer == null || !Weapon.isWeapon(itemStack))
             return;
-        if (slot < 0 || slot >= gamePlayer.getGame().getStructure().getMaxWeapons()) {
-            new SoundPlayer(Sound.ENTITY_VILLAGER_NO, 10, 1, 0).play(player, player.getLocation());
+        if (gamePlayer.isGhost()) {
+            event.setCancelled(true);
+            return;
+        }
+
+        for (int i = 0; i < gamePlayer.getGame().getStructure().getMaxWeapons(); i++) {
+            ItemStack item = player.getInventory().getItem(i);
+            if (item == null || item.getType().equals(Material.AIR)) {
+                player.getInventory().setItem(i, WeaponSlot.getItem(i));
+                return;
+            }
         }
     }
 

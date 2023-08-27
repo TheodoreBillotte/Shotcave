@@ -8,6 +8,8 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.GameScoreboardManager;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.StringTagVisitor;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;

@@ -103,10 +103,10 @@ public class DungeonGenerator {
         }
         if (type == Room.RoomType.DOOR_CLOSED) {
             if ((i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.VOID) && (i == 0 || maze[i - 1][j] == GenerationRoomType.VOID)) {
-                if (maze[i][j + 1] == GenerationRoomType.ROOM) return 0;
+                if (j == maze.length - 1 || maze[i][j + 1] == GenerationRoomType.ROOM) return 0;
                 return 2;
             }
-            if (maze[i + 1][j] == GenerationRoomType.ROOM) return 3;
+            if (i == maze.length - 1 || maze[i + 1][j] == GenerationRoomType.ROOM) return 3;
             return 1;
         }
         if (type == Room.RoomType.ONE_WALL) {

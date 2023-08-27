@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.loot.LootTableManager;
+import fr.theobosse.roguelike.objects.weapons.WeaponSlot;
 import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -17,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 public class GameStructure {
 
@@ -41,14 +43,15 @@ public class GameStructure {
         this.levels = new ArrayList<>();
         this.canRegen = section.getBoolean("regeneration", false);
         this.friendlyFire = section.getBoolean("friendly-fire", false);
-        this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
-        this.equipments = new GameEquipment(section.getConfigurationSection("equipment"));
         this.dungeonSize = section.getInt("dungeon-size", 500);
         this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.dungeonHeight = section.getInt("dungeon-height", 120);
         this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         this.maxWeapons = section.getInt("max-weapons", 3);
         String worldName = section.getString("world");
+
+        this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
+        this.equipments = new GameEquipment(this, section.getConfigurationSection("equipment"));
 
         World levelWorld;
         if (worldName == null)
@@ -177,10 +180,12 @@ public class GameStructure {
         private final ItemStack chestplate;
         private final ItemStack leggings;
         private final ItemStack boots;
-        private final ArrayList<ItemStack> inventory;
+        private final HashMap<Integer, ItemStack> inventory;
+        private final GameStructure structure;
 
-        public GameEquipment(ConfigurationSection section) {
-            this.inventory = new ArrayList<>();
+        public GameEquipment(GameStructure structure, ConfigurationSection section) {
+            this.inventory = new HashMap<>();
+            this.structure = structure;
             if (section == null) {
                 this.helmet = null;
                 this.chestplate = null;
@@ -214,7 +219,7 @@ public class GameStructure {
             for (String key : inventorySection.getKeys(false)) {
                 ConfigurationSection itemSection = inventorySection.getConfigurationSection(key);
                 assert itemSection != null;
-                this.inventory.add(LootTableManager.getItemFromLootEntry(itemSection));
+                this.inventory.put(Integer.parseInt(key), LootTableManager.getItemFromLootEntry(itemSection));
             }
         }
 
@@ -224,10 +229,11 @@ public class GameStructure {
             if (this.chestplate != null) inventory.setChestplate(this.chestplate);
             if (this.leggings != null) inventory.setLeggings(this.leggings);
             if (this.boots != null) inventory.setBoots(this.boots);
-            for (ItemStack item : this.inventory)
-                inventory.addItem(item);
+            for (int i = 0; i < structure.getMaxWeapons(); i++)
+                inventory.setItem(i, WeaponSlot.getItem(i));
+            for (Map.Entry<Integer, ItemStack> entry : this.inventory.entrySet())
+                inventory.setItem(entry.getKey(), entry.getValue());
         }
-
     }
 
 }

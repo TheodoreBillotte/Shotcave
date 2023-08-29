@@ -21,7 +21,6 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.block.data.type.Bed;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
@@ -56,6 +55,7 @@ public class Enemy extends GameEntity {
     private final ConfigurationSection section;
     private final Boolean isMean;
     private final boolean isBaby;
+    private final boolean isInvisible;
     private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
@@ -86,6 +86,7 @@ public class Enemy extends GameEntity {
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
         this.isBaby = config.getBoolean("is-baby", false);
+        this.isInvisible = config.getBoolean("is-invisible", false);
         this.passengerId = config.getString("passenger", null);
 
         this.showLife = config.getBoolean("show-hp", true);
@@ -153,6 +154,7 @@ public class Enemy extends GameEntity {
                 case "TNTZombie" ->       enemy = new TNTZombie(enemyConfig);
                 case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);
                 case "MushroomGuy" ->     enemy = new MushroomGuy(enemyConfig);
+                case "ShopKeeper" ->      enemy = new ShopKeeper(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
@@ -247,10 +249,14 @@ public class Enemy extends GameEntity {
         if (game != null)
             dataManager.setString("game", game.getHost().getName());
         if (entity instanceof Ageable ageable) {
-            if (isBaby)
+            if (this.isBaby)
                 ageable.setBaby();
             else
                 ageable.setAdult();
+        }
+
+        if (this.isInvisible && entity instanceof LivingEntity livingEntity) {
+            livingEntity.setInvisible(true);
         }
 
 
@@ -272,13 +278,14 @@ public class Enemy extends GameEntity {
             return entity;
         }
 
+        // Custom name
+        this.updateName(entity);
+
         AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
             attribute.setBaseValue(damage + (difficulty == null ? 0 : (damage * difficulty.getDamageMultiplier() * game.getCurrentLevel())));
 
-        attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
-        if (attribute != null)
-            attribute.setBaseValue((speed * 0.2) + (difficulty == null ? 0 : (speed * 0.2 * difficulty.getSpeedMultiplier() * game.getCurrentLevel())));
+        this.setBaseSpeed(game, mob);
 
         attribute = mob.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
         if (attribute != null)
@@ -369,11 +376,22 @@ public class Enemy extends GameEntity {
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
             );
 
-        // Custom name
-        updateName(entity);
-        entity.setCustomNameVisible(true);
-
         return mob;
+    }
+
+    public void setBaseSpeed(@Nullable Game game, Mob mob) {
+        this.setSpeed(game, mob, this.speed);
+    }
+
+    public void setSpeed(Game game, Mob mob, double speed) {
+        GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
+        if (attribute != null)
+            attribute.setBaseValue((speed * 0.2) + (difficulty == null ? 0 : (speed * 0.2 * difficulty.getSpeedMultiplier() * game.getCurrentLevel())));
+        else
+            DebugUtil.warning("Enemy.setBaseSpeed: no movement speed attribute is present");
     }
 
     public boolean die(Entity entity) {
@@ -490,8 +508,9 @@ public class Enemy extends GameEntity {
         DataManager dataManager = new DataManager(entity);
         if (!dataManager.containsDouble("life"))
             return;
+
+        entity.setCustomNameVisible(this.showLife);
         if (!this.showLife) {
-            entity.setCustomNameVisible(false);
             return;
         }
 
@@ -602,7 +621,7 @@ public class Enemy extends GameEntity {
         if (!(victim instanceof Damageable)) {
             return false;
         }
-        return !(isAlly(attacker) && isAlly(victim));
+        return isAlly(attacker) != isAlly(victim);
     }
 
     private static boolean isAlly(Entity entity) {

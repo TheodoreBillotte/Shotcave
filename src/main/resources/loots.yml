@@ -3,6 +3,12 @@ empty:
     1:
       type: EMPTY
 
+just-a-key-dont-ask:
+  entries:
+    1:
+      type: KEY
+      weight: 3
+
 random-collectible:
   random-type: WEIGHTED
   entries:

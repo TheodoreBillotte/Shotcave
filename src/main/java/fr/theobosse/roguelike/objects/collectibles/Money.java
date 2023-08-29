@@ -49,7 +49,6 @@ public class Money extends Collectible {
         CollectInfo collectInfo = giveItem(itemStack, player);
         if (collectInfo != null) {
             item.remove();
-            spawnFloatingText(player, "money.collected-popup", collectedAmount, itemLocation);
         }
     }
 
@@ -74,6 +73,8 @@ public class Money extends Collectible {
         player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
         player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
         player.getWorld().playSound(playerLocation, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
+
+        spawnFloatingText(player, "money.collected-popup", collectedAmount, playerLocation);
 
         return new CollectInfo(collectedAmount);
     }

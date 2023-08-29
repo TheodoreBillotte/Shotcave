@@ -36,6 +36,7 @@ public final class RogueLike extends JavaPlugin {
         PluginManager pm = getServer().getPluginManager();
 
         // ROOM BLOCKS
+        RoomBlocks.register(new ShopDisplayBlock());
         RoomBlocks.register(new SpawnerBlock());
         RoomBlocks.register(new LootcrateBlock());
         RoomBlocks.register(new MinecraftBlock());
@@ -87,6 +88,7 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("rlrl")).setExecutor(new RLReloadCommand());
         Objects.requireNonNull(getCommand("test")).setExecutor(new TestCommand());
         Objects.requireNonNull(getCommand("shopdisplay")).setExecutor(new ShopDisplayCommand());
+        Objects.requireNonNull(getCommand("key")).setExecutor(new ShopDisplayCommand());
 
         // Autocompletion
         Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());

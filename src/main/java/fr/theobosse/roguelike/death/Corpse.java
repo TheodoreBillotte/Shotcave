@@ -137,8 +137,10 @@ class CorpseRunnable extends BukkitRunnable {
 
                 // Revive fainted player
                 if (reviveProgress >= Death.REVIVE_TIME_MILLIS) {
+                    faintedGamePlayer.state = PlayerState.ALIVE;
                     revivePlayer(faintedGamePlayer, reviver);
                     this.stop();
+                    return;
                 }
             }
         }
@@ -167,6 +169,7 @@ class CorpseRunnable extends BukkitRunnable {
         reviver.resetTitle();
         faintedPlayer.resetTitle();
         faintedGamePlayer.revive(reviver, deathLocation);
+        faintedGamePlayer.state = PlayerState.ALIVE;
     }
 
     private void updateCrouchTimers(ArrayList<Entity> nearbySneakingPlayers) {

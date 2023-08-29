@@ -78,7 +78,12 @@ weapon:
   FireballLauncher:
     name: "§eFireball Launcher"
     description: "§7Whoooooshhh Boom"
-
+  TestLowAmmo:
+    name: Test Low Ammo
+    description: hello
+  EnemySlowPistol:
+    name: Enemy's Slow Pistol
+    description: you're such a hacker
 
   lore:
     ammo: "§6⛄ Ammo: §f{0}/{1} {2}"
@@ -153,19 +158,37 @@ armor:
 enemy:
   Zombie: "Zombie"
   MinerZombie: "Miner Zombie"
+  AngryMinerZombie: "Angry Miner Zombie"
   TNTZombie: "TNT Zombie"
-  MinerSkeleton: "Miner Skeleton"
   Rookie: "Rookie"
+  DynamiteEntity: "Dynamite Stick"
+
+  MinerSkeleton: "Miner Skeleton"
+  AngryMinerSkeleton: "Angry Miner Skeleton"
+
   BabySpider: "Baby Spider"
   MotherSpider: "Mother Spider"
-  CaveWarden: "Cave Warden"
+
+  SuperSilverfish: "Super Silverfish"
   SuperWolf: "Super Wolf"
   SuperHusk: "Super Husk"
-  SuperSilverfish: "Super Silverfish"
-  DynamiteEntity: "Dynamite Stick"
-  BurningSkeleton: "Burning Coal Skeleton"
+
   MushroomGuy: "Mushroom Mage"
   MushroomSpore: "Mushroom Spore"
+  Shulker: "Shulker"
+  MiniSlime: "Mini Slime"
+  MushroomSkeleton: "Mushroom Skeleton"
+  MushroomJockey: "Mushroom Jockey"
+  ManEatingPlant: "Man Eating Plant"
+  Bee: "Bee"
+
+  CaveWarden: "Cave Warden"
+  BurningSkeleton: "Burning Coal Skeleton"
+  Broodmother: "Broodmother"
+  CorruptedMiner: "Corrupted Miner"
+
+  ShopKeeper: "Shopkeeper"
+
 
 command:
   generic:
@@ -237,8 +260,9 @@ game:
     fainted: "§6FAINTED §7{0}s"
     reviving: "§6Reviving..."
     dead: "§4DEAD" # example: "PlayerName: DEAD"
+    spectator: "§7Spectator"
 
-    money: "§a♦ Team money §f{0}"
+    money: "§a♦ Team gems §f{0}"
     time: "§9⌚ Time §f{0}"
 
   bossbar-enemies-left: "{0} enemies left"
@@ -278,10 +302,10 @@ health:
   collected-notif: "§c+{0} ❤" # Notification that shows up in hotbar
 
 money:
-  name: "Money"
+  name: "Gem"
   label: "§a{0} ♦"
   collected-popup: "§a+{0} ♦"
-  collected-notif: "§a+{0} ♦ money" # Notification that shows up in hotbar
+  collected-notif: "§a+{0} ♦ gem" # Notification that shows up in hotbar
 
 key:
   name: "Key"

@@ -199,7 +199,7 @@ public abstract class Collectible {
      * ItemStack, deletes the item or spawns a new one if needed, and returns the amount that should be given to the
      * collector. (Correctly manages cases where the ItemStack size and amount per item are more than 1)
      *
-     * @param item               The item of Collectibles that is being picked up
+     * @param itemStack          The itemStack of Collectibles that is being picked up
      * @param collectorAmount    The amount of the Collectible's resource (ammo, health...) that the collector (player, ...) has
      * @param collectorMaxAmount The maximum amount the collector can have
      * @return The amount that should be given the collector

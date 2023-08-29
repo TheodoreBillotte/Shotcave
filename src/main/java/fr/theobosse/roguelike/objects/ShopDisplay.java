@@ -1,20 +1,22 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.GameEntity;
+import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.objects.collectibles.CollectInfo;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
-import net.minecraft.nbt.StringTag;
+import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -26,7 +28,7 @@ public class ShopDisplay extends GameEntity {
     public ShopDisplay() {
     }
 
-    public static Entity spawn(Location loc, Game game, ItemStack itemStack, int price) {
+    public static Entity spawn(Location loc, ItemStack itemStack, int price) {
         World world = loc.getWorld();
         assert world != null;
         Item item = world.spawn(loc, Item.class, (e) -> {
@@ -35,14 +37,27 @@ public class ShopDisplay extends GameEntity {
         });
         item.setVelocity(new Vector(0, 0, 0));
 
-        ArmorStand armorStand = DisplayText.spawnFollowingText(item, new Vector3d(0, 0.3, 0), Text.format("money.label", price));
+        // TODO: name armor stand
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        String itemName = itemMeta == null ? "item" : itemMeta.getDisplayName();
+        if (Collectible.isValidCollectible(itemStack)) {
+            DataManager itemData = new DataManager(itemStack);
+            Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
+            assert collectible != null;
+            itemName = collectible.getDroppedName(itemData.getInt("amount"));
+        }
+
+        ArmorStand nameText = DisplayText.spawnFollowingText(item, new Vector3d(0, 0.65, 0), itemName);
+        ArmorStand priceText = DisplayText.spawnFollowingText(item, new Vector3d(0, 0.4, 0), Text.format("money.label", price));
 
         DataManager itemData = new DataManager(item);
         itemData.setString("type", "shopdisplay");
         itemData.setBoolean("is-sold", false);
-        itemData.setString("armor-stand-id", armorStand.getUniqueId().toString());
+        itemData.setInt("price", price);
+        itemData.setString("name-armor-stand-id", nameText.getUniqueId().toString());
+        itemData.setString("price-armor-stand-id", priceText.getUniqueId().toString());
 
-        return armorStand;
+        return priceText;
     }
 
     public static boolean isShopDisplay(@Nullable Entity entity) {
@@ -53,39 +68,67 @@ public class ShopDisplay extends GameEntity {
         return data.containsString("type") && data.getString("type").equals("shopdisplay");
     }
 
-    public static boolean onBuy(Item item, Player buyer) {
-        DataManager data = new DataManager(item);
-        if (data.getBoolean("is-sold"))
+    public static boolean buy(Item item, Player buyer) {
+        DataManager itemData = new DataManager(item);
+        if (itemData.getBoolean("is-sold"))
             return false;
 
-        data.setBoolean("is-sold", true);
+        int price = itemData.getInt("price");
+        GamePlayer gameBuyer = GameManager.getGamePlayer(buyer);
+        Game game = gameBuyer.getGame();
+        if (game == null) {
+            UIManager.newNotification(buyer, Text.get("command.game.not-in-game"));
+            return false;
+        }
+        if (game.getMoney() < price)
+            return false;
+
+        itemData.setBoolean("is-sold", true);
 
         ItemStack itemStack = item.getItemStack();
+        boolean success = attemptToGiveItem(gameBuyer, itemStack);
+
+        if (success) {
+            game.subMoney(price);
+
+            item.setItemStack(new ItemStack(Material.LIGHT_GRAY_DYE));
+            ArmorStand nameStand = getArmorStand(itemData, "name-armor-stand-id");
+            ArmorStand priceStand = getArmorStand(itemData, "price-armor-stand-id");
+            if (priceStand != null) {
+                priceStand.setCustomName(Text.get("shopdisplay.sold"));
+            }
+
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean attemptToGiveItem(GamePlayer gameBuyer, ItemStack itemStack) {
+        Player buyer = gameBuyer.getPlayer().getPlayer();
+        if (buyer == null)
+            return false;
 
         if (Collectible.isValidCollectible(itemStack)) {
             DataManager itemData = new DataManager(itemStack);
             Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
 
-            collectible.giveItem(itemStack, buyer.getPlayer());
+            CollectInfo collectInfo = collectible.giveItem(itemStack, buyer);
+            return collectInfo != null;
+
+        } else if (Weapon.isWeapon(itemStack)) {
+            return gameBuyer.giveWeapon(itemStack);
 
         } else {
-            buyer.getInventory().addItem(item.getItemStack());
-            item.setItemStack(new ItemStack(Material.LIGHT_GRAY_DYE));
+            buyer.getInventory().addItem(itemStack);
+            return true;
 
         }
-
-        ArmorStand armorStand = getArmorStand(data);
-        if (armorStand != null) {
-            armorStand.setCustomName(Text.get("shopdisplay.sold"));
-        }
-
-        return true;
     }
 
-    private static ArmorStand getArmorStand(DataManager data) {
+    private static ArmorStand getArmorStand(DataManager data, String id) {
         try {
-            Entity entity = Bukkit.getEntity(UUID.fromString(data.getString("armor-stand-id")));
+            Entity entity = Bukkit.getEntity(UUID.fromString(data.getString(id)));
             if (entity instanceof ArmorStand armorStand)
                 return armorStand;
             return null;

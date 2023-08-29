@@ -33,9 +33,8 @@ public class GameScoreboardManager {
         this.objBelowName = this.board.registerNewObjective("roguelike-health-belowname", Criteria.HEALTH, "§c❤");
         this.objBelowName.setDisplaySlot(DisplaySlot.BELOW_NAME);
 
-        this.objTabBar = this.board.registerNewObjective("roguelike-health-tabbar", Criteria.HEALTH, "health-tabbar");
+        this.objTabBar = this.board.registerNewObjective("roguelike-tabbar", Criteria.DUMMY, "roguelike-tabbar");
         this.objTabBar.setDisplaySlot(DisplaySlot.PLAYER_LIST);
-        this.objTabBar.setRenderType(RenderType.HEARTS);
 
         this.objSidebar = this.board.registerNewObjective("roguelike-sidebar", Criteria.DUMMY, "§l" + Text.get("game-name"));
         this.objSidebar.setDisplaySlot(DisplaySlot.SIDEBAR);
@@ -58,6 +57,11 @@ public class GameScoreboardManager {
 
 
     private ArrayList<String> setSidebarLines() {
+//        for (Player player: Bukkit.getOnlinePlayers()) {
+//            Score score = this.objTabBar.getScore(player.getPlayerListName());
+//            score.setScore(69);
+//        }
+
         ArrayList<String> newLines = new ArrayList<>();
 
         newLines.add("   ");
@@ -84,6 +88,7 @@ public class GameScoreboardManager {
                 case REVIVING -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.reviving"));
                 case FAINTED -> newLines.add(player.getName() + "§r " + Text.format("game.sidebar.fainted", (int) (gamePlayer.corpse.getTimeLeftMillis()/1000) ));
                 case DEAD -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.dead"));
+                case SPECTATOR -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.spectator"));
             }
         }
 

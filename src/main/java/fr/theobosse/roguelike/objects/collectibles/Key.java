@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.objects.collectibles;
 
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.translation.Text;
@@ -45,22 +46,29 @@ public class Key extends Collectible {
         if (!Collectible.isValidCollectible(itemStack, "key"))
             return;
 
-        Game game = GameManager.getGame(player);
-        if (game == null)
-            return;
-
-        item.remove();
-
         ItemStack taggedKey = getItemStack();
-        player.getInventory().addItem(taggedKey);
+        CollectInfo collectInfo = this.giveItem(taggedKey, player);
+        if (collectInfo != null) {
+            item.remove();
+
+        }
     }
 
     @Override //TODO
     public CollectInfo giveItem(ItemStack itemStack, Player player) {
+        Game game = GameManager.getGame(player);
         ItemStack taggedKey = getItemStack();
-        player.getInventory().addItem(taggedKey);
+        if (game != null) {
+            int maxWeapons = game.getStructure().getMaxWeapons();
+            if (player.getInventory().getItem(maxWeapons) == null) return null;
+            if (player.getInventory().getItem(maxWeapons).getAmount() == 64) return null;
 
-        return null;
+            player.getInventory().setItem(maxWeapons, taggedKey);
+
+        } else {
+            player.getInventory().addItem(taggedKey);
+        }
+        return new CollectInfo(1);
     }
 
     public ItemStack getItemStack() {

@@ -180,9 +180,9 @@ MushroomGuy:
       
 
 MushroomSpore:
-  hp: 2
-  damage: 2
-  speed: 1
+  hp: 1
+  damage: 1
+  speed: 0.4
   entity-type: HUSK
   is-mean: true
   is-baby: true
@@ -196,7 +196,7 @@ MushroomSpore:
       material: WARPED_FUNGUS
     helmet:
       type: ARMOR
-      armor-type: MushroomHood
+      armor-type: MushroomSporeHead
     chestplate:
       type: ARMOR
       armor-type: RedMushroomChestplate
@@ -307,7 +307,7 @@ Rookie:
 
 
 BabySpider:
-  hp: 5
+  hp: 4
   enemy-class: BabySpider
   name: "§4Baby Spider"
   damage: 1
@@ -404,7 +404,6 @@ Broodmother:
 
 CorruptedMiner:
   hp: 250
-  name: "§4Corrupted Miner"
   damage: 10
   speed: 1.5
   knockback: 0
@@ -431,3 +430,13 @@ CorruptedMiner:
     boots:
       type: ARMOR
       armor-type: RookieBoots
+
+
+ShopKeeper:
+  hp: 80
+  enemy-class: ShopKeeper
+  speed: 2
+  damage: 4
+  entity-type: VINDICATOR
+  is-mean: true
+  loot-id: loot-generic

@@ -24,7 +24,7 @@ import org.joml.Vector3d;
 public class Ammo extends Collectible {
 
     public Ammo() {
-        super("ammo", Material.IRON_NUGGET, true);
+        super("ammo", Material.IRON_INGOT, true);
     }
 
     @Override
@@ -99,8 +99,8 @@ public class Ammo extends Collectible {
     }
 
 
-    @Override
-    public ItemStack getItemStack() {
-        return SkullCreator.itemFromUrl("http://textures.minecraft.net/texture/601018c11df6c3de73ca99cd181fcb5ae09a7d0af73cb5c10f9e6831433751e");
-    }
+//    @Override
+//    public ItemStack getItemStack() {
+//        return SkullCreator.itemFromUrl("http://textures.minecraft.net/texture/601018c11df6c3de73ca99cd181fcb5ae09a7d0af73cb5c10f9e6831433751e");
+//    }
 }

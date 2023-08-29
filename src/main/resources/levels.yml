@@ -22,6 +22,7 @@ coalmine_1:
   - BROWN_TERRACOTTA
 
   mobs:
+#    ShopKeeper: 100
     MinerZombie: 40     #40 # 20 # 0
     MinerSkeleton: 10        #20 # 10 # 0
     BabySpider: 35          #35 # 50 # 50

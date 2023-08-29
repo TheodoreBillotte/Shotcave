@@ -62,17 +62,6 @@ public class Health extends Collectible {
                 item.remove();
                 this.spawnItem(item.getLocation(), totalItemAmount - collectInfo.amount());
             }
-
-            // Spawn floating text
-            Vector playerDirection = player.getLocation().getDirection();
-            Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
-            forward.normalize().multiply(1.5);
-
-    //        double amountHearts = ((double) collectedHealth) / 2;
-    //        String amountDisplayed = amountHearts == ((int) amountHearts) ?
-    //                String.valueOf((int) amountHearts) :
-    //                String.valueOf(amountHearts);
-            DisplayText.spawnFloatingText(event.getItem().getLocation().clone().add(forward), Text.format("health.collected-popup", collectInfo.amount()), 0.0, 30);
         }
     }
 
@@ -93,10 +82,14 @@ public class Health extends Collectible {
         UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
 
         // Particles & Sound
-        Location itemLocation = player.getLocation();
-        player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
-        player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        player.getWorld().playSound(itemLocation, Sound.ENTITY_GENERIC_EAT, 1.0f, 1.0f);
+        Location playerLocation = player.getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
+        player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        player.getWorld().playSound(playerLocation, Sound.ENTITY_GENERIC_EAT, 1.0f, 1.0f);
+
+
+        // Spawn floating text
+        spawnFloatingText(player, "health.collected-popup", collectedHealth, playerLocation);
 
         return new CollectInfo(collectedHealth);
     }

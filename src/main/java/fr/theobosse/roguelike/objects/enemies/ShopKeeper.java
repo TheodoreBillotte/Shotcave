@@ -1,0 +1,57 @@
+package fr.theobosse.roguelike.objects.enemies;
+
+import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.objects.DamageReason;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
+import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.*;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+public class ShopKeeper extends Enemy {
+    private String weaponId;
+
+    public ShopKeeper(ConfigurationSection enemyConfig) {
+        super(enemyConfig);
+
+        this.weaponId = "EnemyShotgun";
+    }
+
+    @Override
+    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner) {
+        Entity newEntity = super.assignProperties(entity, game, isBoss, summoner);
+
+        DataManager dataManager = new DataManager(newEntity);
+        dataManager.setBoolean("is-mad", false);
+
+        assert newEntity instanceof Mob mob;
+        this.setSpeed(game, (Mob) newEntity, 0);
+
+        return newEntity;
+    }
+
+    @Override
+    public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
+        super.onDamage(hitEntity, damager, amount, reason);
+
+        if (damager instanceof Player player && hitEntity instanceof Mob victim) {
+
+            DataManager dataManager = new DataManager(hitEntity);
+            dataManager.setBoolean("is-mad", true);
+
+            this.setBaseSpeed(null, victim);
+
+            Weapon weapon = Weapon.getWeapon(this.weaponId);
+            if (weapon != null && victim.getEquipment() != null)
+                victim.getEquipment().setItemInMainHand(weapon.build());
+            else {
+                if (weapon == null)
+                    DebugUtil.warning("ShopKeeper.onDamage: weapon is null");
+                if (victim.getEquipment() == null)
+                    DebugUtil.warning("ShopKeeper.onDamage: entity does not have equipment");
+            }
+        }
+    }
+}

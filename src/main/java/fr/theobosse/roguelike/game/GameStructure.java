@@ -48,11 +48,11 @@ public class GameStructure {
         this.dungeonHeight = section.getInt("dungeon-height", 120);
         this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         this.maxWeapons = section.getInt("max-weapons", 3);
-        String worldName = section.getString("world");
 
         this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
         this.equipments = new GameEquipment(this, section.getConfigurationSection("equipment"));
 
+        String worldName = section.getString("world");
         World levelWorld;
         if (worldName == null)
             levelWorld = Bukkit.getWorlds().get(0);

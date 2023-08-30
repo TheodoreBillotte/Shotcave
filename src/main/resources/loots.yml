@@ -20,7 +20,7 @@ random-collectible:
       amount: 1~3
     4:
       type: KEY
-      weight: 1000 #3
+      weight: 3
 
 #    4:
 #      type: LOOT_TABLE

@@ -30,7 +30,7 @@ public class Game {
     private final List<Entity> mobs = new ArrayList<>();
     private final GameStructure structure;
     private final List<GamePlayer> players;
-    private final Location dungeonStart;
+    private Location dungeonStart;
     private final Location dungeonLoc;
     private final GameRunnable runnable;
     private final Player host;
@@ -45,7 +45,7 @@ public class Game {
     private long startTimeMillis;
     private long lastCollectedMoneyTimeMillis;
     private int lastCollectedMoneyAmount;
-    private final ArmorStand beginningStartTutorial;
+    private ArmorStand beginningStartTutorial;
     private final GameScoreboardManager scoreboardManager;
 
     public Game(GameStructure structure, Player host) {
@@ -67,38 +67,45 @@ public class Game {
         this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
         this.random = new Random();
 
-        int i = 0;
-        int startPos = 0;
-        Vector3i previous = null;
-        for (Level level : structure.getLevels()) {
-            int size = structure.getDungeonSize() / level.getRoomSize();
-            if (previous == null)
-                previous = new Vector3i(size / 2, dungeonLoc.getBlockY(), size / 2);
+        Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
+            int i = 0;
+            int startPos = 0;
+            Vector3i previous = null;
 
-            dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
-            MazeInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
+            for (Level level : structure.getLevels()) {
+                int size = structure.getDungeonSize() / level.getRoomSize();
+                if (previous == null)
+                    previous = new Vector3i(size / 2, dungeonLoc.getBlockY(), size / 2);
 
-            if (i == 0) {
-                startPos = size / 2 * level.getRoomSize() + 1;
+                dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
+                MazeInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
+
+                if (i == 0) {
+                    startPos = size / 2 * level.getRoomSize() + 1;
+                    if (info == null)
+                        continue;
+                    Location barrierPos = dungeonSpawn.clone();
+                    DungeonGenerator.GenerationRoomType[][] maze = info.maze();
+                    Vector3i entrance = info.entrance();
+                    Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
+                            level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x, entrance.z, Material.AIR, Material.GREEN_STAINED_GLASS), 1);
+                }
                 if (info == null)
                     continue;
-                Location barrierPos = dungeonSpawn.clone();
-                DungeonGenerator.GenerationRoomType[][] maze = info.maze();
-                Vector3i entrance = info.entrance();
-                Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
-                        level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x, entrance.z, Material.AIR, Material.GREEN_STAINED_GLASS), 1);
-            }
-            if (info == null)
-                continue;
 
-            generationInfos.add(info);
-            previous.x = info.exit().x;
-            previous.y -= level.getRoomHeight();
-            previous.z = info.exit().z;
-            i++;
-        }
-        this.dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
-        this.beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, 0, 2), Text.get("game.nametag-start-tutorial"));
+                generationInfos.add(info);
+                previous.x = info.exit().x;
+                previous.y -= level.getRoomHeight();
+                previous.z = info.exit().z;
+                i++;
+            }
+
+            dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
+            Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
+                beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, 0, 2), Text.get("game.nametag-start-tutorial"));
+                join(host);
+            });
+        });
 
         // Game rules & options
         World world = dungeonSpawn.getWorld();
@@ -112,8 +119,6 @@ public class Game {
         world.setGameRule(GameRule.DO_MOB_LOOT, false);
         world.setGameRule(GameRule.DO_FIRE_TICK, false);
         world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
-
-        join(host);
     }
 
     private Vector3i cloneVector(Vector3i vector) {

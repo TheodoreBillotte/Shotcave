@@ -4,10 +4,11 @@ coalmine_1:
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
-  branch-spawn-chance: 5
+  branch-spawn-chance: 10
   branch-size: 15
   main-rotation-chance: 10 # 25
   branch-rotation-chance: 5 # 50
+  treasure-spawn-chance: 20
   main-width: 2
   branch-width: 1
   generator-type: SNAKE
@@ -35,7 +36,7 @@ coalmine_2:
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
-  branch-spawn-chance: 5
+  branch-spawn-chance: 10
   branch-size: 15
   main-rotation-chance: 10 # 25
   branch-rotation-chance: 5 # 50
@@ -71,7 +72,7 @@ coalmine_3:
   dungeon-rooms: 150
   room-size: 4
   room-height: 8
-  branch-spawn-chance: 5
+  branch-spawn-chance: 10
   branch-size: 15
   main-rotation-chance: 10 # 25
   branch-rotation-chance: 5 # 50

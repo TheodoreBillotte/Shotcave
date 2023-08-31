@@ -235,6 +235,9 @@ game:
   player-fainted: "§6⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
   player-died: "§c☠§l {0} died!"
   you-are-ghost: "You are currently a ghost!"
+  generation-not-done: "§cGeneration not done."
+  level-generated: "§a§lLevel generated."
+
   sidebar:
     fainted: "§6⚠ FAINTED §7{0}s"
     dead: "§4☠ DEAD" # example: "PlayerName: DEAD"

@@ -12,7 +12,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
@@ -113,7 +112,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         player.sendMessage(Text.format("command.game.info-name", game.getHost().getName()));
         player.sendMessage(Text.format("command.game.info-structure", game.getStructure().getName()));
         player.sendMessage(Text.format("command.game.info-players" ,game.getPlayers().size(), formatGamePlayers(game.getPlayers())));
-        player.sendMessage(Text.format("command.game.info-mobs", game.getMobs().size()));
+        player.sendMessage(Text.format("command.game.info-mobs", game.getEntities().size()));
     }
 
     private static String formatGamePlayers(List<GamePlayer> gamePlayers) {
@@ -137,8 +136,15 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        game.getMobs().forEach(Entity::remove);
-        game.getMobs().clear();
+        game.getEntities().forEach(Entity::remove);
+        game.getEntities().clear();
+        game.setRemainingMobs(0);
+
+        if (game.getBoss() != null) {
+            game.getBoss().remove();
+            game.setBoss(null);
+        }
+
         player.sendMessage(Text.get("command.game.cleared"));
     }
 

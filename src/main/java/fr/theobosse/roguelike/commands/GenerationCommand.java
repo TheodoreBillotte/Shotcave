@@ -39,7 +39,7 @@ public class GenerationCommand implements CommandExecutor, TabCompleter {
         }
 
         player.sendMessage("§aGenerating dungeon...");
-        level.getGenerator().generate(player.getLocation(), 50, new Vector3i(25, player.getLocation().getBlockY(), 25));
+        level.getGenerator().generate(null, player.getLocation(), 50, new Vector3i(25, player.getLocation().getBlockY(), 25));
         player.sendMessage("§aFinished generating dungeon!");
         return true;
     }

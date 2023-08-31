@@ -237,13 +237,13 @@ public abstract class Collectible {
     }
 
 
-    public static void playEffects(Player player, String popupTextId, int collectedAmount) {
+    public static void playEffects(Player player, String popupTextId, int collectedAmount, Sound extraPickupSound) {
         Location location = player.getLocation();
         World world = location.getWorld();
         assert world != null;
         world.spawnParticle(Particle.CRIT, location, 10);
         world.playSound(location, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        world.playSound(location, Sound.ENTITY_GENERIC_EAT, 1.0f, 1.0f);
+        world.playSound(location, extraPickupSound, 1.0f, 1.0f);
 
         // Spawn floating text
         spawnFloatingText(player, popupTextId, collectedAmount, location);

@@ -65,7 +65,7 @@ public class Health extends Collectible {
         UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
 
         // Particles & Sound
-        playEffects(player, "health.collected-popup", collectedHealth);
+        playEffects(player, "health.collected-popup", collectedHealth, Sound.ENTITY_GENERIC_EAT);
 
         return new CollectInfo(collectedHealth);
     }

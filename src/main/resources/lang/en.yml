@@ -312,6 +312,8 @@ money:
 key:
   name: "Key"
   label: "§eKey"
+  collected-popup: "§e+{0} key"
+  collected-notif: "§e+{0} key" # Notification that shows up in hotbar
 
 shopdisplay:
   sold: "§7Sold"

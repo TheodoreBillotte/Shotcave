@@ -11,6 +11,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.craftbukkit.v1_20_R1.entity.CraftItem;
@@ -76,10 +77,16 @@ public class Key extends Collectible {
 
             int playerAmount = (invItemStack == null) ? 0 : invItemStack.getAmount();
             int collectedAmount = getPickupAmount(keyItemStack, playerAmount, 64);
+            if (collectedAmount == 0)
+                return null;
 
             ItemStack newKey = getItemStack();
             newKey.setAmount(playerAmount + collectedAmount);
             player.getInventory().setItem(maxWeapons, newKey);
+
+            // Particles & Sound
+            UIManager.newNotification(player, Text.format("key.collected-notif", collectedAmount));
+            playEffects(player, "key.collected-popup", collectedAmount, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
 
             return new CollectInfo(collectedAmount);
 

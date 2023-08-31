@@ -523,37 +523,31 @@ public class Enemy extends GameEntity {
 
     public static boolean isDamageInteractionLegal(@Nullable Entity attacker, @NotNull Entity victim, @Nullable Location hitLocation) {
         if (attacker == null) {
-            DebugUtil.broadcast("1");
             return true;
         }
 
         if (!(victim instanceof Damageable damageableVictim)) {
-            DebugUtil.broadcast("2");
             return false;
         }
         Enemy victimEnemy = Enemy.getEnemy(victim);
         DataManager victimData = new DataManager(victim);
-        if (victimEnemy != null && !victimData.containsBoolean("is-alive")) {
-            DebugUtil.broadcast("3");
-            return false;
-        }
-        if (!victimData.getBoolean("is-alive")) {
-            DebugUtil.broadcast("4");
-            return false;
+        if (victimEnemy != null) {
+            if (!victimData.containsBoolean("is-alive")) {
+                return false;
+            }
+            if (!victimData.getBoolean("is-alive")) {
+                return false;
+            }
         }
         if (attacker instanceof Player player && Weapon.getWeapon(player) == null) {
-            DebugUtil.broadcast("5");
             return false;
         }
         if (hitLocation != null) {
-            DebugUtil.broadcast("6");
             if (victimEnemy != null && victimEnemy.requiresHeadshot && !victimEnemy.checkHeadshot(damageableVictim, hitLocation)) {
-                DebugUtil.broadcast("7");
                 return false;
             }
         }
 
-        DebugUtil.broadcast("8 " + isAlly(attacker) + " " + isAlly(victim));
         return isAlly(attacker) != isAlly(victim);
     }
 

@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
 import net.minecraft.nbt.CompoundTag;
@@ -31,44 +32,65 @@ public class Key extends Collectible {
 
     @Override
     public String getDroppedName(int amount) {
-        return Text.format("key.label");
+        if (amount == 1)
+            return Text.format("key.label");
+        else
+            return Text.format("key.label") + " §7(" + amount + ")";
     }
 
     @Override
     public void onPickup(EntityPickupItemEvent event) {
         event.setCancelled(true);
-        if (!(event.getEntity() instanceof Player player))
+        if (!(event.getEntity() instanceof Player player)) {
             return;
+        }
 
         Item item = event.getItem();
         ItemStack itemStack = item.getItemStack();
         DataManager itemDataManager = new DataManager(itemStack);
-        if (!Collectible.isValidCollectible(itemStack, "key"))
+        if (!Collectible.isValidCollectible(itemStack, "key")) {
             return;
+        }
 
-        ItemStack taggedKey = getItemStack();
-        CollectInfo collectInfo = this.giveItem(taggedKey, player);
+        CollectInfo collectInfo = this.giveItem(itemStack, player);
+
+        DataManager itemData = new DataManager(itemStack); // TODO: make a generic onPickup function to simplify the code
         if (collectInfo != null) {
-            item.remove();
-
+            int totalItemAmount = getTotalItemAmount(itemStack);
+            if (collectInfo.amount() >= itemData.getInt("amount"))
+                item.remove();
+            else {
+                item.remove();
+                this.spawnItem(item.getLocation(), totalItemAmount - collectInfo.amount());
+            }
         }
     }
 
-    @Override //TODO
-    public CollectInfo giveItem(ItemStack itemStack, Player player) {
+    @Override
+    public CollectInfo giveItem(ItemStack keyItemStack, Player player) {
         Game game = GameManager.getGame(player);
-        ItemStack taggedKey = getItemStack();
+
         if (game != null) {
             int maxWeapons = game.getStructure().getMaxWeapons();
-            if (player.getInventory().getItem(maxWeapons) == null) return null;
-            if (player.getInventory().getItem(maxWeapons).getAmount() == 64) return null;
+            ItemStack invItemStack = player.getInventory().getItem(maxWeapons);
 
-            player.getInventory().setItem(maxWeapons, taggedKey);
+            int playerAmount = (invItemStack == null) ? 0 : invItemStack.getAmount();
+            int collectedAmount = getPickupAmount(keyItemStack, playerAmount, 64);
+
+            ItemStack newKey = getItemStack();
+            newKey.setAmount(playerAmount + collectedAmount);
+            player.getInventory().setItem(maxWeapons, newKey);
+
+            return new CollectInfo(collectedAmount);
 
         } else {
-            player.getInventory().addItem(taggedKey);
+            int itemAmount = getTotalItemAmount(keyItemStack);
+            ItemStack newKey = getItemStack();
+            newKey.setAmount(itemAmount);
+            player.getInventory().addItem(newKey);
+
+            return new CollectInfo(itemAmount);
         }
-        return new CollectInfo(1);
     }
 
     public ItemStack getItemStack() {

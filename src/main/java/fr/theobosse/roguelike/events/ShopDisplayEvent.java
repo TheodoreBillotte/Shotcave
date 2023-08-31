@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.objects.ShopDisplay;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.ItemDespawnEvent;
@@ -11,20 +12,18 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.util.RayTraceResult;
 
 public class ShopDisplayEvent implements Listener {
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void bought(PlayerInteractEvent event) {
         Player player = event.getPlayer();
 
         RayTraceResult result = player.getWorld().rayTraceEntities(
                 player.getEyeLocation(), player.getEyeLocation().getDirection(),
-                5, 0.5, ShopDisplay::isShopDisplay
+                5, 0.6, ShopDisplay::isShopDisplay
         );
 
         if (result != null && result.getHitEntity() instanceof Item item) {
+            event.setCancelled(true);
             boolean success = ShopDisplay.buy(item, player);
-            if (success) {
-                event.setCancelled(true);
-            }
         }
     }
 

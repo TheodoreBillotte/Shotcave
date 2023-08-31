@@ -4,8 +4,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
@@ -130,7 +129,7 @@ public abstract class Collectible {
 
     public static ItemStack getKeyItem(int amount) {
         assert collectibles.containsKey("key");
-        return collectibles.get("money").getItem(amount);
+        return collectibles.get("key").getItem(amount);
     }
 
     public static void dropKeyItem(Location location, int amount) {
@@ -196,7 +195,7 @@ public abstract class Collectible {
 
     /**
      * Manages the pickup of a collectible itemStack. Correctly subtracts the amount that should be taken from the
-     * ItemStack, deletes the item or spawns a new one if needed, and returns the amount that should be given to the
+     * ItemStack, and returns the amount that should be given to the
      * collector. (Correctly manages cases where the ItemStack size and amount per item are more than 1)
      *
      * @param itemStack          The itemStack of Collectibles that is being picked up
@@ -237,7 +236,20 @@ public abstract class Collectible {
         return amountPerItem * itemStack.getAmount();
     }
 
-    public void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
+
+    public static void playEffects(Player player, String popupTextId, int collectedAmount) {
+        Location location = player.getLocation();
+        World world = location.getWorld();
+        assert world != null;
+        world.spawnParticle(Particle.CRIT, location, 10);
+        world.playSound(location, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        world.playSound(location, Sound.ENTITY_GENERIC_EAT, 1.0f, 1.0f);
+
+        // Spawn floating text
+        spawnFloatingText(player, popupTextId, collectedAmount, location);
+    }
+
+    public static void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
         Vector playerDirection = player.getLocation().getDirection();
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);

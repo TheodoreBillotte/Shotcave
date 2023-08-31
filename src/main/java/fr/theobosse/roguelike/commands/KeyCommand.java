@@ -16,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Collection;
 import java.util.List;
 
 public class KeyCommand implements CommandExecutor, TabCompleter {
@@ -27,16 +28,21 @@ public class KeyCommand implements CommandExecutor, TabCompleter {
             return false;
         }
 
-        boolean dropFlag = false;
-        if (args.length == 1 && args[0].equals("@drop")) {
-            dropFlag = true;
-        }
-        if (args.length >= 2) {
+        int amount = (args.length >= 1) ? Integer.parseInt(args[0]) : 1;
+        boolean dropFlag = (args.length >= 2) && (args[1].equals("@drop"));
+
+        if (args.length >= 3) {
             return false;
         }
 
-        ItemStack item = Collectible.getKeyItem(1);
-        player.getInventory().addItem(item);
+        if (dropFlag) {
+            player.sendMessage("§aDropping key item (" + amount + ")");
+            Collectible.dropKeyItem(player.getLocation(), amount);
+        } else {
+            player.sendMessage("§aGiving key item (" + amount + ")");
+            ItemStack item = Collectible.getKeyItem(amount);
+            player.getInventory().addItem(item);
+        }
 
         return true;
     }

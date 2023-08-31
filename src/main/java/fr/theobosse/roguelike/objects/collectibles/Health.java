@@ -6,15 +6,13 @@ import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.NotNull;
 
 import javax.xml.crypto.Data;
 
@@ -23,7 +21,6 @@ public class Health extends Collectible {
     public Health() {
         super("health", Material.APPLE, true);
     }
-
 
     @Override
     public String getDroppedName(int amount) {
@@ -39,20 +36,6 @@ public class Health extends Collectible {
 
         CollectInfo collectInfo = giveItem(itemStack, player);
         DataManager itemData = new DataManager(itemStack);
-        /*
-        if (collectorMissingAmount >= totalItemAmount) {
-            // If the item has less to offer than what the collector is missing, let them collect everything
-            item.remove();
-            return totalItemAmount;
-        } else {
-            // If the item has more to offer than what the collector is missing, only give them what is needed
-            int amountAfterCollect = totalItemAmount - collectorMissingAmount;
-            item.remove();
-            this.spawnItem(item.getLocation(), amountAfterCollect);
-
-            return collectorMissingAmount;
-        }
-         */
         if (collectInfo != null) {
             Item item = event.getItem();
             int totalItemAmount = getTotalItemAmount(itemStack);
@@ -82,15 +65,9 @@ public class Health extends Collectible {
         UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
 
         // Particles & Sound
-        Location playerLocation = player.getLocation();
-        player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
-        player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        player.getWorld().playSound(playerLocation, Sound.ENTITY_GENERIC_EAT, 1.0f, 1.0f);
-
-
-        // Spawn floating text
-        spawnFloatingText(player, "health.collected-popup", collectedHealth, playerLocation);
+        playEffects(player, "health.collected-popup", collectedHealth);
 
         return new CollectInfo(collectedHealth);
     }
+
 }

@@ -181,9 +181,9 @@ ShulkerEnemy:
     amount: 1
 
 
-MiniSlime:
+Slime:
   hp: 30
-  name: "Mushroom Mage"
+  name: "Slime"
   damage: 5
   speed: 1
   entity-type: HUSK
@@ -194,7 +194,7 @@ MiniSlime:
 MushroomGuy:
   hp: 15
   enemy-class: MushroomGuy
-  damage: 5
+  damage: 3
   speed: 1
   entity-type: HUSK
   is-mean: true
@@ -229,7 +229,7 @@ MushroomSpore:
   is-mean: true
   is-baby: true
   is-headshottable: true
-  loot-id: loot-generic
+  loot-id: loot-generic-light
   equipment:
     main:
       type: ITEM

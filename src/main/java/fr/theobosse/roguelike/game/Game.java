@@ -98,7 +98,7 @@ public class Game {
             i++;
         }
         this.dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
-        this.beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, 0, 2), Text.get("game.nametag-start-tutorial"));
+        this.beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
 
         // Game rules & options
         World world = dungeonSpawn.getWorld();

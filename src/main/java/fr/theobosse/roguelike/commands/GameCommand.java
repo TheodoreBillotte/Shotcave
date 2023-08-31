@@ -164,7 +164,9 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
+
         GameStructure structure = GameStructure.getStructure(args[1]);
+
         if (structure == null) {
             player.sendMessage(Text.get("command.game.structure-does-not-exist"));
             return;

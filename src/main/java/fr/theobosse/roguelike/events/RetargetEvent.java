@@ -18,6 +18,9 @@ public class RetargetEvent implements Listener {
 
         Entity entity = event.getEntity();
         Entity target = event.getTarget();
+
+        if (target == null)
+            return;
         if (!Enemy.isEnemyTypeClassToPleaseGaspard(entity))
             return;
         if (!Enemy.isDamageInteractionLegal(entity, target)) {

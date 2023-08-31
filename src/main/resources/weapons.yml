@@ -90,6 +90,7 @@ EnemyShotgun:
   range-randomness: 1.0
   spread: 10
   number-bullets: 4
+  particle-size: 0.8
   particle-color:
     r: 200
     g: 40

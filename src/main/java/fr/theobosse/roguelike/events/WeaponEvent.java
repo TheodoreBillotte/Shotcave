@@ -17,7 +17,7 @@ import org.bukkit.persistence.PersistentDataType;
 
 public class WeaponEvent implements Listener {
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.LOW)
     public void shoot(PlayerInteractEvent event) {
         if (event.useInteractedBlock() == Event.Result.DENY && event.useItemInHand() == Event.Result.DENY) {
             return;
@@ -35,7 +35,7 @@ public class WeaponEvent implements Listener {
             gun.shoot(player);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.LOW)
     public void onLeftClickMeleeWeapon(PlayerInteractEvent event) {
         Action action = event.getAction();
         if (!ActionUtil.isLeftClick(action))

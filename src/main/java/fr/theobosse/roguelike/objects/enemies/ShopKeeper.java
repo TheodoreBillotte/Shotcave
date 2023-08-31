@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.jetbrains.annotations.NotNull;
@@ -33,10 +34,10 @@ public class ShopKeeper extends Enemy {
     }
 
     @Override
-    public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
-        super.onDamage(hitEntity, damager, amount, reason);
+    public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        super.onDamage(hitEntity, attacker, amount, reason, damageLocation);
 
-        if (damager instanceof Player player && hitEntity instanceof Mob victim) {
+        if (attacker instanceof Player player && hitEntity instanceof Mob victim) {
 
             DataManager dataManager = new DataManager(hitEntity);
             dataManager.setBoolean("is-mad", true);

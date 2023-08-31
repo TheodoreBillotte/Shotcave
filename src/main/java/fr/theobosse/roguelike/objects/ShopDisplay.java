@@ -57,6 +57,10 @@ public class ShopDisplay extends GameEntity {
         itemData.setString("name-armor-stand-id", nameText.getUniqueId().toString());
         itemData.setString("price-armor-stand-id", priceText.getUniqueId().toString());
 
+//        BlockDisplay display = loc.getWorld().spawn(loc, BlockDisplay.class);
+//        display.setBlock(Bukkit.createBlockData(Material.COMPOSTER));
+//        display.setRotation(23, 23);
+
         return priceText;
     }
 

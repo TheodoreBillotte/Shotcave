@@ -4,9 +4,12 @@ import com.ibm.icu.impl.coll.CollationLoader;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.StringUtil;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -34,13 +37,26 @@ public class GameUtil {
     public static List<String> getCommandCompletions(String arg, String... possibilities) {
         return getCommandCompletions(arg, new ArrayList<>(List.of(possibilities)));
     }
+
     public static List<String> getCommandCompletions(String arg, Collection<String> possibilities) {
         return getCommandCompletions(arg, new ArrayList<>(possibilities));
     }
+
     public static List<String> getCommandCompletions(String arg, ArrayList<String> possibilities) {
         ArrayList<String> completions = new ArrayList<>();
         StringUtil.copyPartialMatches(arg, possibilities, completions);
         Collections.sort(completions);
         return completions;
+    }
+
+    @Nullable
+    public static Location raytraceDamageLocation(Player player, Entity victim) {
+        RayTraceResult result = player.getWorld().rayTraceEntities(
+                player.getEyeLocation(), player.getEyeLocation().getDirection(), 5, 0, (ent) -> (ent == victim)
+        );
+        if (result != null) {
+            return result.getHitPosition().toLocation(player.getWorld());
+        }
+        return null;
     }
 }

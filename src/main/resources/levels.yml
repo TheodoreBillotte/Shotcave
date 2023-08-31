@@ -128,11 +128,11 @@ mushroomcave_1:
     - SOUL_SOIL
 
   mobs:
-    BabySpider: 30
-    MushroomGuy: 20
+    MushroomGuy: 30
+    BabySpider: 20
     ManEatingPlant: 20
     MushroomJockey: 13
-    Shulker: 20
+    ShulkerEnemy: 20
   rooms:
     - mushroomcave
     - door

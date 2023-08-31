@@ -22,6 +22,9 @@ public class ShopDisplayEvent implements Listener {
 
         if (result != null && result.getHitEntity() instanceof Item item) {
             boolean success = ShopDisplay.buy(item, player);
+            if (success) {
+                event.setCancelled(true);
+            }
         }
     }
 

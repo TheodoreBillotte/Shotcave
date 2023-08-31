@@ -13,37 +13,44 @@ import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Random;
 import java.util.UUID;
 
 public class MushroomGuy extends Enemy {
     private int SPAWN_TIMER = 10;
     private String enemyToSpawnId = "MushroomSpore";
+    private double SPORE_SPAWN_CHANCE = 0.5;
+    private Random random;
 
     public MushroomGuy(ConfigurationSection config) {
         super(config);
+
+        this.random = new Random();
     }
 
+//    @Override
+//    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
+//        Entity entity = super.spawn(loc, game, isBoss, summoner);
+//
+//        DataManager data = new DataManager(entity);
+//
+//        return entity;
+//    }
+
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
-        Entity entity = super.spawn(loc, game, isBoss, summoner);
+    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        super.onDamage(victim, attacker, amount, reason, damageLocation);
 
-        DataManager data = new DataManager(entity);
+        if (this.random.nextDouble() <= SPORE_SPAWN_CHANCE) {
+            DataManager data = new DataManager(victim);
+            Enemy sporeEnemy = Enemy.getEnemy(enemyToSpawnId);
 
-        return entity;
-    }
+            if (sporeEnemy == null) {
+                DebugUtil.warning("MushroomGuy.run: enemy to spawn cannot be found");
+                return;
+            }
 
-    @Override
-    public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
-        super.onDamage(hitEntity, damager, amount, reason);
-
-        DataManager data = new DataManager(hitEntity);
-        Enemy sporeEnemy = Enemy.getEnemy(enemyToSpawnId);
-
-        if (sporeEnemy == null) {
-            DebugUtil.warning("MushroomGuy.run: enemy to spawn cannot be found");
-            return;
+            Entity newSpore = sporeEnemy.spawn(victim.getLocation());
         }
-
-        Entity newSpore = sporeEnemy.spawn(hitEntity.getLocation());
     }
 }

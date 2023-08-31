@@ -6,6 +6,8 @@ import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.GameUtil;
+import org.bukkit.Location;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -41,77 +43,101 @@ public class EnemiesEvent implements Listener {
         DataManager dataManager = new DataManager(event.getEntity());
 
         Entity victim = event.getEntity();
-        Enemy enemy = Enemy.getEnemy(victim);
+        Enemy victimEnemy = Enemy.getEnemy(victim);
         double damage = event.getFinalDamage();
 
-        if (!(victim instanceof Damageable damageable))
+        if (!(victim instanceof Damageable damageableVictim))
             return;
-        if (enemy == null) {
+        if (victimEnemy == null) {
             return;
         }
 
         // MELEE ATTACKS
         if (event instanceof EntityDamageByEntityEvent entityEvent) {
 
-            Entity damager = entityEvent.getDamager();
-
-            // Friendly fire
-            if (!Enemy.isDamageInteractionLegal(damager, victim) ) {
-                event.setCancelled(true);
+            boolean success = onEntityDamageByEntityEvent(entityEvent, victim, damage);
+            if (!success)
                 return;
-            }
-
-            if (damager instanceof Player player) {
-
-                // Disable melee attacks from non-weapons
-                ItemStack itemStack = player.getInventory().getItemInMainHand();
-                Weapon weapon = Weapon.getWeapon(player);
-                DataManager weaponData = Weapon.getWeaponData(player);
-                if (weapon == null || weaponData == null) {
-                    event.setCancelled(true);
-                    return;
-                }
-
-                // Cancel damage event if cooldown still active
-                if (player.getCooldown(itemStack.getType()) > 0) {
-                    event.setCancelled(true);
-                    return;
-                }
-                weapon.onMeleeAttack(player, victim);
-                damage = event.getDamage() * (1 + (Armor.getMeleeDamage(player) / 100));
-
-
-                if (weapon instanceof MeleeWeapon)
-                    enemy.onDamage(damageable, damager, damage, DamageReason.MELEE);
-                else
-                    enemy.onDamage(damageable, damager, damage, DamageReason.MELEE_WEAK);
-
-            } else {
-
-                enemy.onDamage(damageable, damager, damage, DamageReason.NONPLAYER);
-            }
 
 
         } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
-            // Called when a raycast gun shoots a player
+            // Called when Enemy.damage is called manually (for example, a raycast gun shoots a player, etc.)
             // Do nothing for now
-            // For the onDamage call, see RaycastGun.shoot (which calls Enemy.damage)
+            // For the onDamage call, see Enemy.damage
 
         } else {
             // Natural damage causes
-            enemy.onDamage(damageable, null, damage, DamageReason.NATURAL);
+            victimEnemy.onDamage(damageableVictim, null, damage, DamageReason.NATURAL, null);
         }
 
         event.setDamage(0);
     }
 
+    private static boolean onEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Entity victim, double damage) {
+        Enemy victimEnemy = Enemy.getEnemy(victim);
+        assert victimEnemy != null;
+
+        Damageable damageableVictim = (Damageable) victim;
+        Entity damager = event.getDamager();
+
+        // Friendly fire
+        if (!Enemy.isDamageInteractionLegal(damager, victim) ) {
+            event.setCancelled(true);
+            return false;
+        }
+
+        if (damager instanceof Player player) {
+            return onEntityDamageByPlayerEvent(event, victim, player);
+
+        } else {
+            // Enemy damaged by non-enemy
+            victimEnemy.onDamage(damageableVictim, damager, damage, DamageReason.NONPLAYER, null);
+        }
+        return true;
+    }
+
+    private static boolean onEntityDamageByPlayerEvent(EntityDamageByEntityEvent entityEvent, Entity victim, Player player) {
+        Enemy victimEnemy = Enemy.getEnemy(victim);
+        assert victimEnemy != null;
+
+        Damageable damageableVictim = (Damageable) victim;
+
+        double damage;
+        // Disable melee attacks from non-weapons
+        ItemStack itemStack = player.getInventory().getItemInMainHand();
+        Weapon weapon = Weapon.getWeapon(player);
+        DataManager weaponData = Weapon.getWeaponData(player);
+        if (weapon == null || weaponData == null) {
+            entityEvent.setCancelled(true);
+            return false;
+        }
+
+        // Cancel damage event if cooldown still active
+        if (player.getCooldown(itemStack.getType()) > 0) {
+            entityEvent.setCancelled(true);
+            return false;
+        }
+
+        Location damageLocation = GameUtil.raytraceDamageLocation(player, victim);
+        DamageReason damageReason = (weapon instanceof MeleeWeapon) ? DamageReason.MELEE : DamageReason.MELEE_WEAK;
+
+        weapon.onMeleeAttack(player, victim);
+        damage = weapon.computeExtraDamage(player, damageableVictim, damageLocation);
+
+        victimEnemy.onDamage(
+                damageableVictim, player, damage, damageReason, damageLocation
+        );
+
+        return true;
+    }
+
     @EventHandler
-    public void disableEntityPoitionEffects(EntityDamageByEntityEvent event) {
+    public void disableEntityPotionEffects(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Player player))
             return;
 
         Entity entity = event.getDamager();
-        if (entity instanceof CaveSpider || entity instanceof WitherSkeleton) {
+        if (entity instanceof CaveSpider || entity instanceof WitherSkeleton || entity instanceof ShulkerBullet) {
             event.setCancelled(true);
             player.damage(event.getDamage());
 

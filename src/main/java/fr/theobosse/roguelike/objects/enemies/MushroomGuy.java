@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
@@ -26,9 +27,6 @@ public class MushroomGuy extends Enemy {
     @Override
     public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
         Entity entity = super.spawn(loc, game, isBoss, summoner);
-
-        DataManager data = new DataManager(entity);
-
         return entity;
     }
 
@@ -44,6 +42,9 @@ public class MushroomGuy extends Enemy {
             return;
         }
 
-        Entity newSpore = sporeEnemy.spawn(hitEntity.getLocation());
+        Game game = data.containsString("game") ? GameManager.getGame(data.getString("game")) : null;
+        boolean isImportant = data.containsString("important") && data.getBoolean("important");
+
+        Entity newSpore = sporeEnemy.spawn(hitEntity.getLocation(), game, false, null, isImportant);
     }
 }

@@ -16,9 +16,9 @@ public class Broodmother extends RunnableEnemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity spider = ClimblessSpider.spawn(loc);
-        assignProperties(spider, game, isBoss, summoner);
+        assignProperties(spider, game, isBoss, summoner, isImportant);
 
         DataManager dataManager = new DataManager(spider);
 
@@ -31,9 +31,9 @@ public class Broodmother extends RunnableEnemy {
     public void run(int deltaTimeTicks, Entity entity){
         Location location = entity.getLocation();
 
-        if (((Mob)entity).getTarget() == null)return;
 
         if (!(entity instanceof Mob mob))return;
+        if (mob.getTarget() == null)return;
 
         Entity target = ((Mob)entity).getTarget();
 

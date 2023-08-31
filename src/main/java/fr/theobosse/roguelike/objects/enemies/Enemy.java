@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.objects.enemies;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GameStructure;
+import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
@@ -21,7 +22,6 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.block.data.type.Bed;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
@@ -215,19 +215,28 @@ public class Enemy extends GameEntity {
         return spawn(loc, game, false, null);
     }
 
+    public Entity spawn(Location loc, Game game, boolean isImportant) {
+        return spawn(loc, game, false, null, isImportant);
+    }
+
     public Entity spawn(Location loc, LivingEntity summoner) {
         return spawn(loc, null, false, summoner);
     }
 
     public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
+        return spawn(loc, game, isBoss, summoner, false);
+    }
+
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         if (loc.getWorld() == null)
             return null;
 
         Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
-        return assignProperties(spawnedEntity, game, isBoss, summoner);
+        game.addEntity(spawnedEntity);
+        return assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
     }
 
-    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner) {
+    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
         DataManager dataManager = new DataManager(entity);
         GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
         dataManager.setString("type", "enemy");
@@ -253,8 +262,14 @@ public class Enemy extends GameEntity {
                 ageable.setAdult();
         }
 
+        dataManager.setBoolean("is-important", isImportant);
+        if (game != null && isImportant) {
+            game.addLevelSpawnedMobs(1);
+            game.addRemainingMobs(1);
+        }
 
-        if (particle != "null" && Particle.valueOf(particle) != null) {
+
+        if (!Objects.equals(particle, "null") && Particle.valueOf(particle) != null) {
             new BukkitRunnable() {
                 @Override
                 public void run() {
@@ -302,7 +317,7 @@ public class Enemy extends GameEntity {
             }
         }
 
-        if (summoner != null && summoner instanceof Player)
+        if (summoner instanceof Player)
             lifeDuration = (int) (lifespan * (1 + Armor.getSummonLifeDuration(summoner) / 100));
 
         if (lifespan != -1) {
@@ -380,10 +395,7 @@ public class Enemy extends GameEntity {
         if (entity.isDead()) return false;
 
         DataManager data = new DataManager(entity);
-        if (!data.containsBoolean("is-alive"))
-            return false;
-
-        if (!data.getBoolean("is-alive"))
+        if (!data.containsBoolean("is-alive") || !data.getBoolean("is-alive"))
             return false;
 
         if (entity instanceof Tameable tameable) {
@@ -397,36 +409,35 @@ public class Enemy extends GameEntity {
         }
 
         data.setBoolean("is-alive", false);
-
-        Enemy enemy = data.getEnemy();
-        ConfigurationSection section = Objects.requireNonNull(Configs.getConfig("mobs")).getConfigurationSection(enemy.getId());
         Location loc = entity.getLocation();
-        if (section == null) {
-            DebugUtil.warning("Enemy.die: attempt to kill enemy with no config section");
-            return false;
-        }
 
         //((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
-        enemy.getLootTableManager().dropRandomItems(entity.getLocation());
-
-        if (enemy.isDoDeathSpawn()) {
-            int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(), enemy.getMaxEnemyDeathSpawn());
-            for (int i = 0; i < spawnAmount; i++) {
-                enemy.getEnemyDeathSpawn().spawn(loc.clone().add(GameMath.randomDouble() * 0.1, 0, GameMath.randomDouble() * 0.1));
-            }
-        }
+        getLootTableManager().dropRandomItems(entity.getLocation());
 
         if (data.containsString("game")) {
             Game game = GameManager.getGame(data.getString("game"));
-            if (data.containsBoolean("is-boss") && data.getBoolean("is-boss")) {
-                if (game != null)
-                    game.setBoss(null);
-            }
-            if (game != null)
-                game.getMobs().remove(entity);
-        }
+            if (game != null) {
+                game.getEntities().remove(entity);
 
+                if (data.containsBoolean("is-boss") && data.getBoolean("is-boss"))
+                    game.setBoss(null);
+
+                if (data.containsBoolean("is-important") && data.getBoolean("is-important"))
+                    game.subRemainingMobs(1);
+
+                spawnDeathMobs(loc, data.containsBoolean("is-important") && data.getBoolean("is-important"), game);
+            }
+        } else
+            spawnDeathMobs(loc, false, null);
         return true;
+    }
+
+    private void spawnDeathMobs(Location loc, boolean isImportant, Game game) {
+        if (!isDoDeathSpawn()) return;
+        int spawnAmount = GameMath.randint(getMinEnemyDeathSpawn(), getMaxEnemyDeathSpawn());
+        for (int i = 0; i < spawnAmount; i++) {
+            this.enemyDeathSpawn.spawn(loc.clone().add(GameMath.randomDouble() * 0.1, 0, GameMath.randomDouble() * 0.1), game, false, null, isImportant);
+        }
     }
 
     public void damage(@NotNull Entity hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {

@@ -36,11 +36,8 @@ public class GameRunnable extends BukkitRunnable {
     public void run() {
         game.getScoreboardManager().updateScoreboard();
 
-        if (game.getLevelSpawnedMobs() == 0)
-            game.setLevelSpawnedMobs(game.getMobs().size());
-
         // Update boss bar
-        double percentageLeft = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
+        double percentageLeft = ((double) game.getRemainingMobs() / (double) game.getLevelSpawnedMobs());
         if (percentageLeft < 0.0 || percentageLeft > 1.0)
             DebugUtil.warning("GameRunnable.run: percentageLeft not in range [0, 1]");
         updateBossBar(GameMath.clamp(percentageLeft, 0.0, 1.0));
@@ -55,7 +52,7 @@ public class GameRunnable extends BukkitRunnable {
             return;
         }
 
-        for (Entity entity: game.getMobs()) {
+        for (Entity entity: game.getEntities()) {
             // Runnable entities
             Enemy enemy = Enemy.getEnemy(entity);
             if (enemy instanceof RunnableEnemy runnableEnemy) {
@@ -140,7 +137,7 @@ public class GameRunnable extends BukkitRunnable {
         if (state.equals(LevelState.CLEARING)) {
             game.getProgressBossBar().setProgress(percentageKilled);
             game.getProgressBossBar().setColor(BarColor.YELLOW);
-            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
+            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getRemainingMobs()));
 
         }
         if (state.equals(LevelState.BOSS)) {

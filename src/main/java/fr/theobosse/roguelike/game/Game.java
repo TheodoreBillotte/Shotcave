@@ -8,8 +8,6 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.GameScoreboardManager;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.StringTagVisitor;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -27,7 +25,7 @@ import java.util.*;
 public class Game {
 
     private final List<MazeInfo> generationInfos = new ArrayList<>();
-    private final List<Entity> mobs = new ArrayList<>();
+    private final List<Entity> entities = new ArrayList<>();
     private final GameStructure structure;
     private final List<GamePlayer> players;
     private Location dungeonStart;
@@ -37,10 +35,12 @@ public class Game {
     private final Location dungeonSpawn;
     private final BossBar progressBossBar;
     private final Random random;
+    private boolean generationDone = false;
     private int currentLevel;
     private GameState state;
     private Entity boss = null;
     private int levelSpawnedMobs = 0;
+    private int remainingMobs = 0;
     private int money;
     private long startTimeMillis;
     private long lastCollectedMoneyTimeMillis;
@@ -78,7 +78,7 @@ public class Game {
                     previous = new Vector3i(size / 2, dungeonLoc.getBlockY(), size / 2);
 
                 dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
-                MazeInfo info = level.getGenerator().generate(dungeonSpawn, size, cloneVector(previous));
+                MazeInfo info = level.getGenerator().generate(i == 0 ? this : null, dungeonSpawn, size, cloneVector(previous));
 
                 if (i == 0) {
                     startPos = size / 2 * level.getRoomSize() + 1;
@@ -153,6 +153,14 @@ public class Game {
         return currentLevel;
     }
 
+    public boolean isGenerationDone() {
+        return generationDone;
+    }
+
+    public void setGenerationDone(boolean generationDone) {
+        this.generationDone = generationDone;
+    }
+
     public void setCurrentLevel(int currentLevel) {
         this.currentLevel = currentLevel;
     }
@@ -169,8 +177,8 @@ public class Game {
         return dungeonStart;
     }
 
-    public List<Entity> getMobs() {
-        return mobs;
+    public List<Entity> getEntities() {
+        return entities;
     }
 
     public Random getRandom() {
@@ -189,14 +197,42 @@ public class Game {
         return levelSpawnedMobs;
     }
 
+    public int getRemainingMobs() {
+        return remainingMobs;
+    }
+
     public void setLevelSpawnedMobs(int levelSpawnedMobs) {
         this.levelSpawnedMobs = levelSpawnedMobs;
+    }
+
+    public void addLevelSpawnedMobs(int amount) {
+        this.levelSpawnedMobs += amount;
+    }
+
+    public void subLevelSpawnedMobs(int amount) {
+        this.levelSpawnedMobs -= amount;
+    }
+
+    public void setRemainingMobs(int remainingMobs) {
+        this.remainingMobs = remainingMobs;
+    }
+
+    public void addRemainingMobs(int amount) {
+        this.remainingMobs += amount;
+    }
+
+    public void subRemainingMobs(int amount) {
+        this.remainingMobs -= amount;
     }
 
     public void addPlayer(Player player) {
         GamePlayer gamePlayer = new GamePlayer(player, this);
         GameManager.addPlayer(gamePlayer);
         players.add(gamePlayer);
+    }
+
+    public void addEntity(Entity entity) {
+        entities.add(entity);
     }
 
     public BossBar getProgressBossBar() {
@@ -245,6 +281,11 @@ public class Game {
 //            return;
 //        }
 
+        if (!generationDone) {
+            host.sendMessage(Text.get("game.generation-not-done"));
+            return;
+        }
+
         if (state != GameState.WAITING) {
             host.sendMessage(Text.get("game.already-started"));
             return;
@@ -258,8 +299,8 @@ public class Game {
         MazeInfo info = generationInfos.get(0);
         this.clearWorld(Objects.requireNonNull(dungeonLoc.getWorld()));
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.GREEN_STAINED_GLASS, Material.AIR);
-        level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
-        levelSpawnedMobs = mobs.size();
+        level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
+        levelSpawnedMobs = entities.size();
 
         // Scoreboard // TODO: remove ?
         ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
@@ -312,9 +353,6 @@ public class Game {
             });
             players.clear();
             this.progressBossBar.removeAll();
-            mobs.forEach(Entity::remove);
-            if (boss != null)
-                boss.remove();
             GameManager.removeGame(this);
         }, 20 * 10);
         runnable.cancel();
@@ -372,7 +410,7 @@ public class Game {
         });
         boss = level.getBoss().spawn(endPos, this, true, null);
 
-        mobs.add(boss);
+        entities.add(boss);
     }
 
     public void nextLevel() {
@@ -391,8 +429,8 @@ public class Game {
         MazeInfo info = generationInfos.get(currentLevel);
         Location dungeonLoc = this.dungeonLoc.clone();
         dungeonLoc.setY(info.entrance().y);
-        level.getNaturalSpawn().spawnMobs(this, level, info, dungeonLoc, mobs);
-        levelSpawnedMobs = mobs.size();
+        level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
+        levelSpawnedMobs = entities.size();
 
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.entrance().x * level.getRoomSize(), 0, info.entrance().z * level.getRoomSize());
@@ -414,10 +452,15 @@ public class Game {
     }
 
     private void clearMobs() {
-        mobs.forEach(e -> {
+        entities.forEach(e -> {
             if (e != null) e.remove();
         });
-        mobs.clear();
+        entities.clear();
+
+        if (boss != null) {
+            boss.remove();
+            boss = null;
+        }
     }
 
     private void clearWorld(World world) {

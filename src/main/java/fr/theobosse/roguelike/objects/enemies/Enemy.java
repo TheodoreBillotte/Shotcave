@@ -319,10 +319,10 @@ public class Enemy extends GameEntity {
             }
         }
 
-        if (summoner != null)
+        if (summoner != null && summoner instanceof Player)
             lifeDuration = (int) (lifespan * (1 + Armor.getSummonLifeDuration(summoner) / 100));
 
-        if (!isMean && lifespan != -1) {
+        if (lifespan != -1) {
             final int[] mobLifeDurationLeft = {lifeDuration};
             DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("⌚ %.2f", (float) mobLifeDurationLeft[0] / 20));
@@ -336,7 +336,7 @@ public class Enemy extends GameEntity {
                     ((Wolf) mob).setSitting(false);
                 }
 
-                if (mob.getTarget() == null || mob.getTarget().isDead()) {
+                if (!isMean && (mob.getTarget() == null || mob.getTarget().isDead())) {
 
                     Entity closestEnemy = null;
                     double distMin = 100;

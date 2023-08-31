@@ -445,13 +445,13 @@ DynamiteEntity:
   is-headshottable: false
 
 Broodmother:
-  hp: 400
+  hp: 300
   name: "§4Broodmother"
   enemy-class: Broodmother
-  damage: 8
+  damage: 5
   knockback: 0
   particle: VILLAGER_ANGRY
-  speed: 2
+  speed: 1.5
   entity-type: SPIDER
   is-mean: true
   loot-id: loot-generic
@@ -462,7 +462,8 @@ Broodmother:
 
 CorruptedMiner:
   hp: 250
-  damage: 10
+  name: "§4Corrupted Miner"
+  damage: 5
   speed: 1.5
   knockback: 0
   particle: VILLAGER_ANGRY
@@ -501,3 +502,14 @@ ShopKeeper:
   head-size: 0.3125
   is-mean: true
   loot-id: loot-generic
+
+BabySpiderBroodmother:
+  hp: 4
+  enemy-class: BabySpider
+  name: "§4Baby Spider Broodmother"
+  damage: 2
+  speed: 1.5
+  entity-type: CAVE_SPIDER
+  is-mean: true
+  loot-id: loot-generic
+  mob-life-duration: 250

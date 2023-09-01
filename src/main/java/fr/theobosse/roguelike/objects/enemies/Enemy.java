@@ -152,6 +152,7 @@ public class Enemy {
                 case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);
                 case "MushroomGuy" ->     enemy = new MushroomGuy(enemyConfig);
                 case "BeeEnemy" ->        enemy = new BeeEnemy(enemyConfig);
+                case "BeeBoss" ->         enemy = new BeeBoss(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +

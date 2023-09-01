@@ -112,25 +112,6 @@ MinerSkeleton:
       type: ARMOR
       armor-type: HighVisBoots
 
-BurningSkeleton:
-  hp: 300
-  enemy-class: BurningSkeleton
-  damage: 7
-  speed: 1.4
-  knockback: 0
-  particle: VILLAGER_ANGRY
-  entity-type: WITHER_SKELETON
-  is-mean: true
-  loot-id: loot-boss
-  equipment:
-    main:
-      type: WEAPON
-      weapon-type: FireballLauncher
-    helmet:
-      type: ARMOR
-      armor-type: BurningWitherHead
-
-
 Shulker:
   hp: 30
   damage: 5
@@ -385,6 +366,26 @@ DynamiteEntity:
   entity-type: ARMOR_STAND
   loot-id: empty
 
+################# BOSSES ###################"
+
+BurningSkeleton:
+  hp: 300
+  enemy-class: BurningSkeleton
+  damage: 7
+  speed: 1.4
+  knockback: 0
+  particle: VILLAGER_ANGRY
+  entity-type: WITHER_SKELETON
+  is-mean: true
+  loot-id: loot-boss
+  equipment:
+    main:
+      type: WEAPON
+      weapon-type: FireballLauncher
+    helmet:
+      type: ARMOR
+      armor-type: BurningWitherHead
+
 Broodmother:
   hp: 400
   name: "§4Broodmother"
@@ -429,3 +430,11 @@ CorruptedMiner:
     boots:
       type: ARMOR
       armor-type: RookieBoots
+
+BeeBoss:
+  hp: 300
+  entity-type: BEE
+  enemy-class: BeeBoss
+  damage: 4
+  is-mean: true
+  loot-id: loot-boss

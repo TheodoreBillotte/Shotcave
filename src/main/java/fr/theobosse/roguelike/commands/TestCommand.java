@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.commands;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.DamageReason;
+import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
@@ -46,11 +47,16 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "notif" -> cmdNotif(player, args);
             case "tpboss" -> cmdTpBoss(player, args);
             case "killboss" -> cmdKillBoss(player, args);
+            case "key" -> cmdKey(player, args);
             case "trims" -> cmdTrims(player, args);
             case "speed" -> cmdSpeed(player, args);
         }
 
         return true;
+    }
+
+    private void cmdKey(Player player, String[] args) {
+        Collectible.dropKeyItem(player.getLocation(), 1);
     }
 
     private void cmdKillBoss(Player player, String[] args) {

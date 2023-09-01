@@ -3,24 +3,22 @@ package fr.theobosse.roguelike.loot;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 
 // Should this be an interface instead ?
-public class RandomLaw {
-    public ArrayList<ItemStack> getRandomItems(ArrayList<LootEntry> lootEntries) {
-        return null;
-    }
+public interface RandomLaw {
+    ArrayList<ItemStack> getRandomItems(ArrayList<LootEntry> lootEntries);
 
-    public void dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
-    }
+    ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location);
 }
 
 // Some code is repeated at times, but I can't find a better way to make this; for now this is good enough
 // If this needs to be refactored, then probably make a "getRandomEntries" function.
 
-class RandomLawDrop extends RandomLaw {
+class RandomLawDrop implements RandomLaw {
     public ArrayList<ItemStack> getRandomItems(ArrayList<LootEntry> lootEntries) {
         ArrayList<ItemStack> outItemStacks = new ArrayList<>();
         for (LootEntry lootEntry : lootEntries) {
@@ -38,18 +36,20 @@ class RandomLawDrop extends RandomLaw {
         return outItemStacks;
     }
 
-    public void dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
+    public ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
+        ArrayList<Item> drops = new ArrayList<>();
         for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
             double r = Math.random();
             if (r <= probability) {
-                lootEntry.dropItem(location);
+                drops.addAll(lootEntry.dropItems(location));
             }
         }
+        return drops;
     }
 }
 
-class RandomLawWeighted extends RandomLaw {
+class RandomLawWeighted implements RandomLaw {
     private final int minQuantity;
     private final int maxQuantity;
 
@@ -86,7 +86,8 @@ class RandomLawWeighted extends RandomLaw {
         return itemStackList;
     }
 
-    public void dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
+    public ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
+        ArrayList<Item> drops = new ArrayList<>();
         int sumWeights = 0;
         for (LootEntry lootEntry : lootEntries) {
             sumWeights += lootEntry.getWeight();
@@ -94,8 +95,9 @@ class RandomLawWeighted extends RandomLaw {
 
         int quantity = GameMath.randint(this.minQuantity, this.maxQuantity);
         for (int i = 0; i < quantity; i++) {
-            this.getRandomWeightedEntry(lootEntries, sumWeights).dropItem(location);
+            drops.addAll(this.getRandomWeightedEntry(lootEntries, sumWeights).dropItems(location));
         }
+        return drops;
     }
 
     private LootEntry getRandomWeightedEntry(ArrayList<LootEntry> lootEntries, int sumWeights) {

@@ -39,13 +39,17 @@ public class TextUtil {
         return coordsArrList;
     }
 
-    private static Location textToLocation(String coordStr, World world) {
+    public static Location textToLocation(String coordStr, World world) {
         String[] xyz = coordStr.split(",");
         if (xyz.length != 3) {
             DebugUtil.warning("TextUtil.textToLocation: invalid coordinates: '" + coordStr);
             return null;
         }
         return new Location(world, Double.parseDouble(xyz[0]), Double.parseDouble(xyz[1]), Double.parseDouble(xyz[2]));
+    }
+
+    public static String locationToText(Location loc) {
+        return loc.getX() + "," + loc.getY() + "," + loc.getZ();
     }
 
     public static String coordinateListToString(Collection<Location> collection) {
@@ -55,7 +59,7 @@ public class TextUtil {
         for (Location loc: collection) {
             if (separator)
                 stringBuilder.append(";");
-            stringBuilder.append(loc.getX() + "," + loc.getY() + "," + loc.getZ());
+            stringBuilder.append(locationToText(loc));
             separator = true;
         }
 

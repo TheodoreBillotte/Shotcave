@@ -1,8 +1,10 @@
 package fr.theobosse.roguelike.objects.collectibles;
 
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
@@ -10,6 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.ConfigurationSection;
@@ -25,37 +28,51 @@ import org.bukkit.inventory.meta.ItemMeta;
 import java.util.Objects;
 import java.util.UUID;
 
-public class Key extends Collectible {
+public class Key extends CollectibleStack {
 
     public Key() {
-        super("key", Material.LEVER);
+        super("key", Material.LEVER, false);
     }
 
     @Override
     public String getDroppedName(int amount) {
-        return Text.format("Key");
+        if (amount == 1)
+            return Text.format("key.label");
+        else
+            return Text.format("key.label") + " §7(" + amount + ")";
     }
 
     @Override
-    public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(true);
-        if (!(event.getEntity() instanceof Player player))
-            return;
-
-        Item item = event.getItem();
-        ItemStack itemStack = item.getItemStack();
-        DataManager itemDataManager = new DataManager(itemStack);
-        if (!Collectible.isValidCollectible(itemStack, "key"))
-            return;
-
+    public CollectInfo giveItem(ItemStack keyItemStack, Player player) {
         Game game = GameManager.getGame(player);
-        if (game == null)
-            return;
 
-        item.remove();
-        ItemStack taggedKey = getItemStack();
+        if (game != null) {
+            int maxWeapons = game.getStructure().getMaxWeapons();
+            ItemStack invItemStack = player.getInventory().getItem(maxWeapons);
 
-        player.getInventory().addItem(taggedKey);
+            int playerAmount = (invItemStack == null) ? 0 : invItemStack.getAmount();
+            int collectedAmount = getPickupAmount(keyItemStack, playerAmount, 64);
+            if (collectedAmount == 0)
+                return null;
+
+            ItemStack newKey = getItemStack();
+            newKey.setAmount(playerAmount + collectedAmount);
+            player.getInventory().setItem(maxWeapons, newKey);
+
+            // Particles & Sound
+            UIManager.newNotification(player, Text.format("key.collected-notif", collectedAmount));
+            playEffects(player, "key.collected-popup", collectedAmount, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
+
+            return new CollectInfo(collectedAmount);
+
+        } else {
+            int itemAmount = getTotalItemAmount(keyItemStack);
+            ItemStack newKey = getItemStack();
+            newKey.setAmount(itemAmount);
+            player.getInventory().addItem(newKey);
+
+            return new CollectInfo(itemAmount);
+        }
     }
 
     public ItemStack getItemStack() {
@@ -72,8 +89,8 @@ public class Key extends Collectible {
         placeable.put("CanPlaceOn", listTag);
         stack.setTag(placeable);
         ItemStack taggedKey = CraftItemStack.asCraftMirror(stack);
-
         // NMS end
+
         ItemMeta meta = taggedKey.getItemMeta();
 
         meta.setDisplayName("§6Key");

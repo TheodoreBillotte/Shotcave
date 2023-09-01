@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
@@ -59,7 +60,6 @@ public class LootTableManager {
         if (configSection.contains("type")) {
             DebugUtil.warning("Loot table '" + this.name + "' contains 'name' field, did you mean random-type ?");
         }
-
 
         RandomLaw law = null;
         switch (randomType) {
@@ -124,6 +124,11 @@ public class LootTableManager {
         }
     }
 
+    /**
+     * Returns an ItemStack from a loot entry configuration. Please note that this doesn't return a random item.
+     * @param entryConfig The configuration section to read from
+     * @return The ItemStack corresponding to the configuration section
+     */
     public static ItemStack getItemFromLootEntry(ConfigurationSection entryConfig) {
         LootEntry lootEntry = getLootEntry(entryConfig);
         if (lootEntry == null) {
@@ -155,7 +160,24 @@ public class LootTableManager {
         return this.randomLaw.getRandomItems(this.lootEntries);
     }
 
-    public void dropRandomItems(Location location) {
-        this.randomLaw.dropRandomItems(this.lootEntries, location);
+    public ArrayList<Item> dropRandomItems(Location location) {
+        ArrayList<Item> items = this.randomLaw.dropRandomItems(this.lootEntries, location);
+        for (Item item: items) {
+            DebugUtil.broadcast("* " + item.getItemStack().getType().getItemTranslationKey());
+        }
+        DebugUtil.broadcast("------------------------");
+        return items;
+    }
+
+    public ArrayList<LootEntry> getLootEntries() {
+        return lootEntries;
+    }
+
+    public RandomLaw getRandomLaw() {
+        return randomLaw;
+    }
+
+    public String getName() {
+        return name;
     }
 }

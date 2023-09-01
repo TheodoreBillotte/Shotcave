@@ -159,7 +159,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void createGame(Player player, String[] args) {
-        if (args.length < 2) {
+        if (args.length < 1) {
             player.sendMessage(Text.format("command.generic.usage", "/game create <game>"));
             return;
         }
@@ -170,7 +170,12 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        GameStructure structure = GameStructure.getStructure(args[1]);
+        GameStructure structure;
+        if (args.length >= 2)
+            structure = GameStructure.getStructure(args[1]);
+        else
+            structure = GameStructure.getStructure("normal");
+
         if (structure == null) {
             player.sendMessage(Text.get("command.game.structure-does-not-exist"));
             return;

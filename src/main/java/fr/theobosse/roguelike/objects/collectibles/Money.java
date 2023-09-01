@@ -22,10 +22,10 @@ import org.bukkit.util.Vector;
 /**
  * Class that manages abstract Ammo (rather than individual items).
  */
-public class Money extends Collectible {
+public class Money extends CollectibleStack {
 
     public Money() {
-        super("money", Material.EMERALD);
+        super("money", Material.EMERALD, false);
     }
 
     @Override
@@ -34,35 +34,29 @@ public class Money extends Collectible {
     }
 
     @Override
-    public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(true);
-        if (!(event.getEntity() instanceof Player player))
-            return;
-
-        // Sanity checks
-        Item item = event.getItem();
-        ItemStack itemStack = item.getItemStack();
+    public CollectInfo giveItem(ItemStack itemStack, Player player) {
         DataManager itemDataManager = new DataManager(itemStack);
+
         if (!Collectible.isValidCollectible(itemStack, "money"))
-            return;
+            return null;
 
         Game game = GameManager.getGame(player);
         if (game == null)
-            return;
+            return null;
 
         // Collect item
-        item.remove();
         int collectedAmount = itemDataManager.getInt("amount");
         game.addMoney(collectedAmount);
         UIManager.newNotification(player, Text.format("money.collected-notif", collectedAmount));
 
         // Particles & Sound
-        Location itemLocation = event.getItem().getLocation();
-        player.getWorld().spawnParticle(Particle.CRIT, itemLocation, 10);
-        player.getWorld().playSound(itemLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        player.getWorld().playSound(itemLocation, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
+        Location playerLocation = player.getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
+        player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        player.getWorld().playSound(playerLocation, Sound.ITEM_ARMOR_EQUIP_CHAIN, 1.0f, 1.0f);
 
-        // Spawn floating text
-        spawnFloatingText(player, "money.collected-popup", collectedAmount, itemLocation);
+        spawnFloatingText(player, "money.collected-popup", collectedAmount, playerLocation);
+
+        return new CollectInfo(collectedAmount);
     }
 }

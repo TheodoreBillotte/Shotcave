@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.projectile_gun.PotatoCannon;
 import fr.theobosse.roguelike.objects.weapons.projectile_gun.ProjectileGun;
@@ -10,6 +11,8 @@ import fr.theobosse.roguelike.objects.weapons.summoner_gun.DynamiteWeapon;
 import fr.theobosse.roguelike.objects.weapons.summoner_gun.SummonerGun;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
+import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Damageable;
@@ -29,8 +32,9 @@ import java.util.function.Predicate;
 
 public class Weapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
-    public static final HashMap<String, Weapon> weapons = new HashMap<>();
+    public static final double HEADSHOT_MULTIPLIER = 1.5;
     public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
+    public static final HashMap<String, Weapon> weapons = new HashMap<>();
     private final ConfigurationSection configSection;
     public ItemLore itemLore;
     private String category;
@@ -263,11 +267,27 @@ public class Weapon {
 
     public Predicate<Entity> getHitCondition(Entity attacker) {
 //        (e instanceof Damageable) && (new DataManager(e)).get("type", PersistentDataType.STRING) != null
-        Predicate<Entity> predicate = (victim) -> (
-            victim != attacker &&
-            Enemy.isDamageInteractionLegal(attacker, victim)
-        );
+        Predicate<Entity> predicate = (victim) -> victim != attacker && Enemy.isDamageInteractionLegal(attacker, victim);
         return predicate;
+    }
+
+    public double computeExtraDamage(LivingEntity attacker, Damageable victim, Location hitLocation) {
+        // Armor boost
+        double armorDamageBoost = getArmorDamageBoost(attacker);
+        double damageVal = getDamage() * (1 + (armorDamageBoost / 100));
+
+        // Headshot
+        Enemy victimEnemy = Enemy.getEnemy(victim);
+        if (victimEnemy != null && !victimEnemy.requiresHeadshot() && victimEnemy.checkHeadshot(victim, hitLocation)) {
+            damageVal *= HEADSHOT_MULTIPLIER;
+            victim.getWorld().spawnParticle(Particle.CRIT, hitLocation, 12, 0, 0, 0, 0.05);
+        }
+
+        return damageVal;
+    }
+
+    protected double getArmorDamageBoost(LivingEntity shooter) {
+        return 0;
     }
 
     public String getName() {

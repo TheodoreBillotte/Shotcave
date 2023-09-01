@@ -1,3 +1,13 @@
+keypot:
+  block: DECORATED_POT
+  loot-id: just-a-key-dont-ask
+  sound:
+    break:
+      name: BLOCK_GLASS_BREAK
+      volume: 0.8
+      pitch: 0.8
+      random-offset: 0.2
+
 pot:
   block: DECORATED_POT
   loot-id: pot

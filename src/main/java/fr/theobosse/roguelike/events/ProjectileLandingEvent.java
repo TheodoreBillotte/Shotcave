@@ -36,15 +36,14 @@ public class ProjectileLandingEvent implements Listener {
             Entity hitEntity = event.getHitEntity();
             Entity attacker = Bukkit.getEntity(UUID.fromString(projData.getString("shooter-id")));
 
-            if (hitEntity instanceof Damageable damageable && Enemy.isDamageInteractionLegal(attacker, hitEntity)) {
+            if (hitEntity instanceof Damageable damageable && Enemy.isDamageInteractionLegal(attacker, hitEntity, location)) {
                 if (Enemy.isMean(hitEntity)) {
                     Enemy hitEnemy = Enemy.getEnemy(hitEntity);
 
-                    hitEnemy.damage(hitEntity, attacker, damage, DamageReason.PROJECTILE);
+                    hitEnemy.damage(hitEntity, attacker, damage, DamageReason.PROJECTILE, location);
                 } else {
                     damageable.damage(damage);
                 }
-
             }
         }
 

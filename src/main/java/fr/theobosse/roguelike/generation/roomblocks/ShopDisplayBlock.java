@@ -2,7 +2,6 @@ package fr.theobosse.roguelike.generation.roomblocks;
 
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.loot.LootTableManager;
-import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.objects.ShopDisplay;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;

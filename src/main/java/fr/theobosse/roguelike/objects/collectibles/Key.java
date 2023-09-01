@@ -92,7 +92,6 @@ public class Key extends CollectibleStack {
         // NMS end
 
         ItemMeta meta = taggedKey.getItemMeta();
-
         meta.setDisplayName("§6Key");
 
         taggedKey.setItemMeta(meta);

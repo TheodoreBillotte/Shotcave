@@ -128,26 +128,6 @@ MinerSkeleton:
       type: ARMOR
       armor-type: HighVisBoots
 
-BurningSkeleton:
-  hp: 300
-  enemy-class: BurningSkeleton
-  damage: 7
-  speed: 1.4
-  knockback: 0
-  particle: VILLAGER_ANGRY
-  entity-type: WITHER_SKELETON
-  is-mean: true
-  loot-id: loot-boss
-  is-headshottable: true
-  equipment:
-    main:
-      type: WEAPON
-      weapon-type: FireballLauncher
-    helmet:
-      type: ARMOR
-      armor-type: BurningWitherHead
-
-
 ShulkerHead:
   hp: 10
   damage: 2
@@ -172,8 +152,6 @@ ShulkerHead:
 ShulkerEnemy:
   hp: 35
   enemy-class: ShulkerEnemy
-Shulker:
-  hp: 30
   damage: 5
   speed: 1
   entity-type: SHULKER
@@ -183,7 +161,6 @@ Shulker:
     enemy-id: ShulkerHead
     amount: 1
 
-MiniSlime:
 
 Slime:
   hp: 30
@@ -547,3 +524,15 @@ BeeBoss:
   damage: 4
   is-mean: true
   loot-id: loot-boss
+
+BigBadMushroomSpores:
+  hp: 400
+  name: "§4BigBadMushroomSpores"
+  enemy-class: SporeBoss
+  damage: 10
+  knockback: 0
+  particle: VILLAGER_ANGRY
+  speed: 1.5
+  entity-type: SLIME
+  is-mean: true
+  loot-id: loot-generic

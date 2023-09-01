@@ -47,10 +47,12 @@ public class Ammo extends Collectible {
         CollectInfo collectInfo = giveItem(itemStack, player);
 
         if (collectInfo != null) {
-            itemStack.setAmount(itemStack.getAmount() - 1);
-            item.setItemStack(itemStack);
-            if (itemStack.getAmount() <= 0)
+            if (itemStack.getAmount() <= 1)
                 item.remove();
+            else {
+                itemStack.setAmount(itemStack.getAmount() - 1);
+                item.setItemStack(itemStack);
+            }
         }
     }
 

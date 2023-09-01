@@ -32,7 +32,7 @@ import java.util.function.Predicate;
 
 public class Weapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
-    public static final double HEADSHOT_MULTIPLIER = 10.0;
+    public static final double HEADSHOT_MULTIPLIER = 1.5;
     public static final HashMap<String, Weapon> weapons = new HashMap<>();
     public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
     private final ConfigurationSection configSection;

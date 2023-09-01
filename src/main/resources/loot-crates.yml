@@ -23,7 +23,7 @@ beehive:
   crate-type: BEEHIVE
   loot-id: barrel
   enemy:
-    id: BeeBig
+    id: BeeSmall
     number: 3~5
   sound:
     break:

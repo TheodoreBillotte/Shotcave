@@ -246,17 +246,13 @@ ManEatingPlant:
       type: ARMOR
       armor-type: PlantHead
 
-BeehiveEnemy:
-  hp: 1
-  enemy-class: BeehiveEnemy
-  entity-type: BLOCK_DISPLAY
-
-BeeBig:
-  hp: 4
+BeeSmall:
+  hp: 3
   entity-type: BEE
   enemy-class: BeeEnemy
-  damage: 2
+  damage: 1
   is-mean: true
+  is-baby: true
   loot-id: loot-generic
 
 AngryMinerSkeleton:

@@ -133,13 +133,11 @@ BurningSkeleton:
 
 Shulker:
   hp: 30
-  name: "Shulker"
   damage: 5
   speed: 1
   entity-type: SHULKER
   is-mean: true
   loot-id: loot-generic
-
 
 MiniSlime:
   hp: 30
@@ -248,13 +246,17 @@ ManEatingPlant:
       type: ARMOR
       armor-type: PlantHead
 
-Bee:
-  hp: 2
-  damage: 2
-  speed: 1
+BeehiveEnemy:
+  hp: 1
+  enemy-class: BeehiveEnemy
+  entity-type: BLOCK_DISPLAY
+
+BeeBig:
+  hp: 4
   entity-type: BEE
+  enemy-class: BeeEnemy
+  damage: 2
   is-mean: true
-  is-baby: true
   loot-id: loot-generic
 
 AngryMinerSkeleton:

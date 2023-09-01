@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.objects;
+package fr.theobosse.roguelike.objects.lootcrates;
 
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.sound.SoundPlayer;
@@ -13,18 +13,21 @@ import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Bee;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class LootCrate {
+public abstract class LootCrate {
     public static ArrayList<LootCrate> lootCrates = new ArrayList<>();
     private final String id;
     private final String lootTableId;
     private final Material blockMaterial;
     private final LootTableManager lootTable;
-    private final SoundPlayer breakSoundPlayer;
+    protected final SoundPlayer breakSoundPlayer;
 
     public LootCrate(ConfigurationSection lootTableConfig) {
         this.id = lootTableConfig.getName();
@@ -46,6 +49,8 @@ public class LootCrate {
         }
     }
 
+    public abstract void open(Block block, LivingEntity opener);
+
     public static void load() {
         YamlConfiguration config = Configs.getConfig("loot-crates");
         if (config == null) {
@@ -53,10 +58,24 @@ public class LootCrate {
             return;
         }
         lootCrates.clear();
-        for (String id : config.getKeys(false))
-            lootCrates.add(new LootCrate(Objects.requireNonNull(config.getConfigurationSection(id))));
+        for (String id : config.getKeys(false)) {
+            ConfigurationSection configurationSection = Objects.requireNonNull(config.getConfigurationSection(id));
+            String crateType = configurationSection.getString("crate-type", "NORMAL");
+            lootCrates.add(
+                switch (crateType) {
+                    case "NORMAL" -> new BlockLootCrate(configurationSection);
+                    case "ENEMY" -> new EnemyLootCrate(configurationSection);
+                    case "BEEHIVE" -> new BeehiveLootCrate(configurationSection);
+                    default -> {
+                        DebugUtil.warning("LootCrate.load: loot crate '" + id + "' was provided invalid crate-type: '" + crateType + "'");
+                        yield new BlockLootCrate(configurationSection);
+                    }
+                }
+            );
+        }
     }
 
+    @Nullable
     public static LootCrate getLootCrate(String id) {
         if (id == null) {
             DebugUtil.warning("LootCrate.getLootCrate: id provided is null");
@@ -68,6 +87,7 @@ public class LootCrate {
         return null;
     }
 
+    @Nullable
     public static LootCrate getLootCrate(TileState tileState) {
         DataManager dataManager = new DataManager(tileState);
         if (!dataManager.containsString("type"))
@@ -98,13 +118,13 @@ public class LootCrate {
         return dataManager.getString("type").equals("loot-crate");
     }
 
-    public static void onShot(Block block) {
+    public static void onShot(Block block, LivingEntity source) {
         LootCrate lootCrate = getLootCrate(block);
         if (lootCrate == null) {
             DebugUtil.warning("LootCrate.onShot: lootCrate.getLootCrate returned null. Aborting.");
             return;
         }
-        lootCrate.open(block);
+        lootCrate.open(block, source);
     }
 
     public static ArrayList<LootCrate> getLootCrates() {
@@ -128,18 +148,10 @@ public class LootCrate {
         data.setString("loot-table-id", this.lootTableId);
     }
 
-    public void open(Block block) {
-        LootTableManager lootTable = this.getLootTable();
-        if (lootTable == null) {
-            DebugUtil.warning("LootCrateEvent.opened: loot table not found (is null). Aborting.");
-            return;
-        }
-
+    public void breakBlock(Block block) {
         block.setType(Material.AIR);
         block.getWorld().spawnParticle(Particle.BLOCK_DUST, block.getLocation().add(.5, .5, .5), 64, .5, .5, .5,
                 this.getBlockMaterial().createBlockData());
-        lootTable.dropRandomItems(block.getLocation());
-        this.breakSoundPlayer.play(block.getLocation());
     }
 
     public String getId() {

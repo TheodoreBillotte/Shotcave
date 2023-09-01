@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.generation.roomblocks;
 
 import fr.theobosse.roguelike.generation.Level;
-import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.joml.Vector3i;

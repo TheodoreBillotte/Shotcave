@@ -3,7 +3,7 @@ package fr.theobosse.roguelike.commands;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.objects.Armor;
-import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Weapon;

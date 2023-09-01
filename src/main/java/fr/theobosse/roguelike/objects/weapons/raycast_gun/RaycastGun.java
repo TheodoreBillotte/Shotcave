@@ -1,18 +1,15 @@
 package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
-import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.MainHand;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
@@ -166,7 +163,7 @@ public class RaycastGun extends Gun {
             double hitDistance = startLoc.distance(hitLocation);
 
             if (LootCrate.isLootCrate(hitBlock)) {
-                LootCrate.onShot(hitBlock);
+                LootCrate.onShot(hitBlock, shooter);
             }
 
             // Particles & sounds

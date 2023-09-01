@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 
-public class Weapon {
+public abstract class Weapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static final HashMap<String, Weapon> weapons = new HashMap<>();
     public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
@@ -139,7 +139,8 @@ public class Weapon {
             if (configSection == null)
                 continue;
 
-            weapon = switch (configSection.getString("category", "")) {
+            String categoryString = configSection.getString("category", "");
+            weapon = switch (categoryString) {
                 case "raycast" -> new RaycastGun(configSection);
                 case "projectile" -> new ProjectileGun(configSection);
                 case "summoner" -> new SummonerGun(configSection);
@@ -147,7 +148,10 @@ public class Weapon {
                 case "dynamite" -> new DynamiteWeapon(configSection);
                 case "instrument" -> new InstrumentWeapon(configSection);
                 case "potato-cannon" -> new PotatoCannon(configSection);
-                default -> new Weapon(configSection);
+                default -> {
+                    DebugUtil.warning("Weapon.load: invalid category provided for '" + id + "' weapon: '" + categoryString + "'");
+                    yield new MeleeWeapon(configSection);
+                }
             };
             weapons.put(id, weapon);
         }

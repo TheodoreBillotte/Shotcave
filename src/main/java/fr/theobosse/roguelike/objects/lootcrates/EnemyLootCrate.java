@@ -1,0 +1,42 @@
+package fr.theobosse.roguelike.objects.lootcrates;
+
+import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.tools.ConfigUtils;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.GameMath;
+import org.bukkit.block.Block;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.joml.Vector2i;
+
+public class EnemyLootCrate extends LootCrate {
+    protected Enemy enemyToSpawn;
+    protected Vector2i spawnNumberRange;
+
+    public EnemyLootCrate(ConfigurationSection lootTableConfig) {
+        super(lootTableConfig);
+
+        String enemyString = lootTableConfig.getString("enemy.id", "[NULL]");
+        this.enemyToSpawn = Enemy.getEnemy(enemyString);
+        if (this.enemyToSpawn == null) {
+            throw new IllegalStateException("EnemyLootCrate.<init>: enemy provided ('" + enemyString + "') is invalid");
+        }
+
+        this.spawnNumberRange = ConfigUtils.getRange(lootTableConfig, "enemy.number", 1);
+    }
+
+    @Override
+    public void open(Block block, LivingEntity opener) {
+        breakBlock(block);
+
+        int number = GameMath.randint(spawnNumberRange.x, spawnNumberRange.y);
+        for (int i = 0; i < number; i++) {
+            this.spawnEnemy(block, opener);
+        }
+    }
+
+    protected void spawnEnemy(Block block, LivingEntity crateOpener) {
+        this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5));
+    }
+}

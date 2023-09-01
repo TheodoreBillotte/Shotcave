@@ -3,13 +3,13 @@ package fr.theobosse.roguelike.objects;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.enemies.TNTZombie;
+import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
-import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -78,7 +78,7 @@ public class Explosion {
                         Block block = explosionLoc.clone().add(ix, iy, iz).getBlock();
                         LootCrate lootCrate = LootCrate.getLootCrate(block);
                         if (lootCrate != null)
-                            lootCrate.open(block);
+                            lootCrate.open(block, null);
                     }
                 }
             }

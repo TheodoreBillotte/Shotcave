@@ -1,14 +1,9 @@
 package fr.theobosse.roguelike.objects;
 
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.GameEntity;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
-import net.minecraft.nbt.StringTag;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -18,9 +13,7 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
-import java.util.UUID;
-
-public class ShopDisplay extends GameEntity {
+public class ShopDisplay {
 
     public ShopDisplay() {
     }

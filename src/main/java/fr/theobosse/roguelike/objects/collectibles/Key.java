@@ -66,7 +66,7 @@ public class Key extends Collectible {
         net.minecraft.world.item.ItemStack stack = CraftItemStack.asNMSCopy(key);
 
         ListTag listTag = new ListTag();
-        listTag.add(StringTag.valueOf("minecraft:lodestone"));
+        listTag.add(StringTag.valueOf("minecraft:carved_pumpkin"));
 
         CompoundTag placeable = stack.getOrCreateTag();
         placeable.put("CanPlaceOn", listTag);

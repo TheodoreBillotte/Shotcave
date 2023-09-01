@@ -8,7 +8,6 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
-import fr.theobosse.roguelike.objects.GameEntity;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
@@ -21,7 +20,6 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.block.data.type.Bed;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
@@ -43,7 +41,7 @@ import java.util.Objects;
  * "Abstract" class for an enemy. Does not store value for a specific entity, but rather generic data about a
  * type of enemy. For data specific to an entity, use a DataManager.
  */
-public class Enemy extends GameEntity {
+public class Enemy {
 
     public static HashMap<String, Enemy> enemies = new HashMap<>();
     public final int damage;
@@ -153,6 +151,7 @@ public class Enemy extends GameEntity {
                 case "TNTZombie" ->       enemy = new TNTZombie(enemyConfig);
                 case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);
                 case "MushroomGuy" ->     enemy = new MushroomGuy(enemyConfig);
+                case "BeeEnemy" ->        enemy = new BeeEnemy(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +

@@ -22,34 +22,15 @@ import org.bukkit.util.Vector;
 /**
  * Class that manages abstract Ammo (rather than individual items).
  */
-public class Money extends Collectible {
+public class Money extends CollectibleStack {
 
     public Money() {
-        super("money", Material.EMERALD);
+        super("money", Material.EMERALD, false);
     }
 
     @Override
     public String getDroppedName(int amount) {
         return Text.format("money.label", amount);
-    }
-
-    @Override
-    public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(true);
-        if (!(event.getEntity() instanceof Player player))
-            return;
-
-        // Sanity checks
-        Item item = event.getItem();
-        Location itemLocation = item.getLocation();
-        ItemStack itemStack = item.getItemStack();
-        DataManager itemDataManager = new DataManager(itemStack);
-        int collectedAmount = itemDataManager.getInt("amount");
-
-        CollectInfo collectInfo = giveItem(itemStack, player);
-        if (collectInfo != null) {
-            item.remove();
-        }
     }
 
     @Override
@@ -72,7 +53,7 @@ public class Money extends Collectible {
         Location playerLocation = player.getLocation();
         player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
         player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        player.getWorld().playSound(playerLocation, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
+        player.getWorld().playSound(playerLocation, Sound.ITEM_ARMOR_EQUIP_CHAIN, 1.0f, 1.0f);
 
         spawnFloatingText(player, "money.collected-popup", collectedAmount, playerLocation);
 

@@ -66,6 +66,7 @@ public class Enemy extends GameEntity {
     private int maxEnemyDeathSpawn;
     private final double range;
     private final boolean isHeadshottable;
+    private final boolean isSilent;
     private final boolean requiresHeadshot;
     private final double headSize;
 
@@ -87,6 +88,7 @@ public class Enemy extends GameEntity {
 
         this.isBaby = config.getBoolean("is-baby", false);
         this.isInvisible = config.getBoolean("is-invisible", false);
+        this.isSilent = config.getBoolean("is-silent", false);
 
         this.passengerId = config.getString("passenger", null);
 
@@ -267,6 +269,10 @@ public class Enemy extends GameEntity {
             DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ", armorStand -> {
                 armorStand.setCustomName(livingEntity.getCustomName());
             });
+        }
+
+        if (this.isSilent) {
+            entity.setSilent(true);
         }
 
 
@@ -478,11 +484,6 @@ public class Enemy extends GameEntity {
     }
 
     public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
-        if (damageLocation != null) {
-            victim.getWorld().spawnParticle(Particle.REDSTONE, damageLocation, 1, 0, 0, 0, 0.1,
-                    new Particle.DustOptions(Color.AQUA, 0.7f));
-        }
-
         DataManager dataManager = new DataManager(victim);
         Location loc = victim.getLocation();
 

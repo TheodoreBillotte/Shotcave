@@ -50,7 +50,7 @@ public class KeyCommand implements CommandExecutor, TabCompleter {
     @Nullable
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if (args.length == 1) {
+        if (args.length == 2) {
             return GameUtil.getCommandCompletions(args[0], "@drop");
         }
         return null;

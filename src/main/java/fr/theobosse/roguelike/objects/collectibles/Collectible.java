@@ -14,6 +14,7 @@ import org.bukkit.util.Vector;
 import org.joml.Vector3d;
 
 import javax.xml.crypto.Data;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public abstract class Collectible {
@@ -87,14 +88,14 @@ public abstract class Collectible {
         return collectibles.get("ammo").getItem(amount);
     }
 
-    public static void spawnAmmoItem(Location location, int amount) {
+    public static Item spawnAmmoItem(Location location, int amount) {
         assert collectibles.containsKey("ammo");
-        collectibles.get("ammo").spawnItem(location, amount);
+        return collectibles.get("ammo").spawnItem(location, amount);
     }
 
-    public static void dropAmmoItem(Location location, int amount) {
+    public static Item dropAmmoItem(Location location, int amount) {
         assert collectibles.containsKey("ammo");
-        collectibles.get("ammo").dropItem(location, amount);
+        return collectibles.get("ammo").dropItem(location, amount);
     }
 
     public static ItemStack getHealthItem(int amount) {
@@ -102,14 +103,14 @@ public abstract class Collectible {
         return collectibles.get("health").getItem(amount);
     }
 
-    public static void spawnHealthItem(Location location, int amount) {
+    public static Item spawnHealthItem(Location location, int amount) {
         assert collectibles.containsKey("health");
-        collectibles.get("health").spawnItem(location, amount);
+        return collectibles.get("health").spawnItem(location, amount);
     }
 
-    public static void dropHealthItem(Location location, int amount) {
+    public static Item dropHealthItem(Location location, int amount) {
         assert collectibles.containsKey("health");
-        collectibles.get("health").dropItem(location, amount);
+        return collectibles.get("health").dropItem(location, amount);
     }
 
     public static ItemStack getMoneyItem(int amount) {
@@ -117,14 +118,14 @@ public abstract class Collectible {
         return collectibles.get("money").getItem(amount);
     }
 
-    public static void spawnMoneyItem(Location location, int amount) {
+    public static Item spawnMoneyItem(Location location, int amount) {
         assert collectibles.containsKey("money");
-        collectibles.get("money").spawnItem(location, amount);
+        return collectibles.get("money").spawnItem(location, amount);
     }
 
-    public static void dropMoneyItem(Location location, int amount) {
+    public static Item dropMoneyItem(Location location, int amount) {
         assert collectibles.containsKey("money");
-        collectibles.get("money").dropItem(location, amount);
+        return collectibles.get("money").dropItem(location, amount);
     }
 
     public static ItemStack getKeyItem(int amount) {
@@ -132,9 +133,9 @@ public abstract class Collectible {
         return collectibles.get("key").getItem(amount);
     }
 
-    public static void dropKeyItem(Location location, int amount) {
+    public static Item dropKeyItem(Location location, int amount) {
         assert collectibles.containsKey("key");
-        collectibles.get("key").dropItem(location, amount);
+        return collectibles.get("key").dropItem(location, amount);
     }
 
     public ItemStack getItem(int amount) {
@@ -153,10 +154,11 @@ public abstract class Collectible {
         return new ItemStack(this.material);
     }
 
-    public void spawnItem(Location location, int amount) {
+    public Item spawnItem(Location location, int amount) {
         Item item = dropItem(location, amount);
         item.setVelocity(new Vector(0, 0, 0));
         item.teleport(location);
+        return item;
     }
 
     public Item dropItem(Location location, int amount) {

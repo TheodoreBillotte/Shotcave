@@ -133,15 +133,16 @@ public class EnemiesEvent implements Listener {
 
     @EventHandler
     public void disableEntityPotionEffects(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof Player player))
+        Entity victim = event.getEntity();
+        if (!(victim instanceof Damageable damageableVictim))
             return;
 
-        Entity entity = event.getDamager();
-        if (entity instanceof CaveSpider || entity instanceof WitherSkeleton || entity instanceof ShulkerBullet) {
+        Entity damager = event.getDamager();
+        if (damager instanceof CaveSpider || damager instanceof WitherSkeleton || damager instanceof ShulkerBullet) {
             event.setCancelled(true);
-            player.damage(event.getDamage());
+            damageableVictim.damage(event.getDamage());
 
-            Enemy.knockback(entity, player);
+            Enemy.knockback(damager, victim);
         }
     }
 

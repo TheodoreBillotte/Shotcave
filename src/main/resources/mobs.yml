@@ -156,6 +156,7 @@ ShulkerHead:
   is-mean: true
   is-baby: true
   is-invisible: true
+  is-silent: true
   loot-id: loot-generic
 
   is-headshottable: true

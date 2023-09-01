@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
@@ -159,8 +160,13 @@ public class LootTableManager {
         return this.randomLaw.getRandomItems(this.lootEntries);
     }
 
-    public void dropRandomItems(Location location) {
-        this.randomLaw.dropRandomItems(this.lootEntries, location);
+    public ArrayList<Item> dropRandomItems(Location location) {
+        ArrayList<Item> items = this.randomLaw.dropRandomItems(this.lootEntries, location);
+        for (Item item: items) {
+            DebugUtil.broadcast("* " + item.getItemStack().getType().getItemTranslationKey());
+        }
+        DebugUtil.broadcast("------------------------");
+        return items;
     }
 
     public ArrayList<LootEntry> getLootEntries() {

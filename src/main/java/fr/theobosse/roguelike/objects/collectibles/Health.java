@@ -16,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.xml.crypto.Data;
 
-public class Health extends Collectible {
+public class Health extends CollectibleStack {
 
     public Health() {
         super("health", Material.APPLE, true);
@@ -25,27 +25,6 @@ public class Health extends Collectible {
     @Override
     public String getDroppedName(int amount) {
         return Text.format("health.label", amount);
-    }
-
-    @Override
-    public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(true);
-
-        Player player = (Player) event.getEntity();
-        ItemStack itemStack = event.getItem().getItemStack();
-
-        CollectInfo collectInfo = giveItem(itemStack, player);
-        DataManager itemData = new DataManager(itemStack);
-        if (collectInfo != null) {
-            Item item = event.getItem();
-            int totalItemAmount = getTotalItemAmount(itemStack);
-            if (collectInfo.amount() >= itemData.getInt("amount"))
-                item.remove();
-            else {
-                item.remove();
-                this.spawnItem(item.getLocation(), totalItemAmount - collectInfo.amount());
-            }
-        }
     }
 
     @Override

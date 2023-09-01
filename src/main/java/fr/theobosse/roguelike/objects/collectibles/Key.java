@@ -28,10 +28,10 @@ import org.bukkit.inventory.meta.ItemMeta;
 import java.util.Objects;
 import java.util.UUID;
 
-public class Key extends Collectible {
+public class Key extends CollectibleStack {
 
     public Key() {
-        super("key", Material.LEVER);
+        super("key", Material.LEVER, false);
     }
 
     @Override
@@ -40,34 +40,6 @@ public class Key extends Collectible {
             return Text.format("key.label");
         else
             return Text.format("key.label") + " §7(" + amount + ")";
-    }
-
-    @Override
-    public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(true);
-        if (!(event.getEntity() instanceof Player player)) {
-            return;
-        }
-
-        Item item = event.getItem();
-        ItemStack itemStack = item.getItemStack();
-        DataManager itemDataManager = new DataManager(itemStack);
-        if (!Collectible.isValidCollectible(itemStack, "key")) {
-            return;
-        }
-
-        CollectInfo collectInfo = this.giveItem(itemStack, player);
-
-        DataManager itemData = new DataManager(itemStack); // TODO: make a generic onPickup function to simplify the code
-        if (collectInfo != null) {
-            int totalItemAmount = getTotalItemAmount(itemStack);
-            if (collectInfo.amount() >= itemData.getInt("amount"))
-                item.remove();
-            else {
-                item.remove();
-                this.spawnItem(item.getLocation(), totalItemAmount - collectInfo.amount());
-            }
-        }
     }
 
     @Override
@@ -117,8 +89,8 @@ public class Key extends Collectible {
         placeable.put("CanPlaceOn", listTag);
         stack.setTag(placeable);
         ItemStack taggedKey = CraftItemStack.asCraftMirror(stack);
-
         // NMS end
+
         ItemMeta meta = taggedKey.getItemMeta();
 
         meta.setDisplayName("§6Key");

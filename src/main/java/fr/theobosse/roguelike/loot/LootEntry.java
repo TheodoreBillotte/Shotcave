@@ -10,12 +10,13 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
+import org.checkerframework.checker.units.qual.A;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;
 import java.util.Objects;
 
-class LootEntry {
+abstract class LootEntry {
     private final double probability;
     private final int weight;
 
@@ -32,16 +33,19 @@ class LootEntry {
         this.maxAmount = amounts.y;
     }
 
-    public ItemStack getItemStack() {
-        // Implement in subclass
-        return null;
-    }
+    public abstract ItemStack getItemStack();
 
-    public void dropItem(Location location) {
+    public ArrayList<Item> dropItems(Location location) {
+        ArrayList<Item> drops = new ArrayList<>();
+
         assert location.getWorld() != null;
-        Item item = location.getWorld().dropItem(location, this.getItemStack());
+        ItemStack itemStack = this.getItemStack();
+        Item item = location.getWorld().dropItem(location, itemStack);
         item.setGlowing(true);
         item.teleport(location.clone().add(0.5, 0.5, 0.5));
+
+        drops.add(item);
+        return drops;
     }
 
     public int getRandomAmount() {
@@ -132,86 +136,56 @@ class LootEntryArmor extends LootEntry {
     }
 }
 
+abstract class LootEntryCollectible extends LootEntry {
+    private final String collectibleId;
+    private final Collectible collectible;
 
-class LootEntryAmmo extends LootEntry {
-    private final int valuePerItem;
+    public LootEntryCollectible(ConfigurationSection config, String collectibleId) {
+        super(config);
 
+        this.collectibleId = collectibleId;
+
+        assert Collectible.collectibles.containsKey(this.collectibleId);
+        this.collectible = Collectible.collectibles.get(collectibleId);
+    }
+
+    public ItemStack getItemStack() {
+        int amount = this.getRandomAmount();
+        return this.collectible.getItem(amount);
+    }
+
+    public ArrayList<Item> dropItems(Location location) {
+        ArrayList<Item> drops = new ArrayList<>();
+        drops.add(
+            this.collectible.dropItem(location, this.getRandomAmount())
+        );
+        return drops;
+    }
+}
+
+
+class LootEntryAmmo extends LootEntryCollectible {
     public LootEntryAmmo(ConfigurationSection config) {
-        super(config);
-        this.valuePerItem = config.getInt("value-per-item", 1);
-    }
-
-    public ItemStack getItemStack() {
-        int amount = this.getRandomAmount();
-        return Collectible.getAmmoItem(amount);
-    }
-
-    public void dropItem(Location location) {
-        Collectible.dropAmmoItem(location, this.getRandomAmount());
-    }
-
-    public int getValuePerItem() {
-        return valuePerItem;
+        super(config, "ammo");
     }
 }
 
 
-class LootEntryHealth extends LootEntry {
-    private final int valuePerItem;
-
+class LootEntryHealth extends LootEntryCollectible {
     public LootEntryHealth(ConfigurationSection config) {
-        super(config);
-        this.valuePerItem = config.getInt("value-per-item", 1);
-    }
-
-    public ItemStack getItemStack() {
-        int amount = this.getRandomAmount();
-        return Collectible.getHealthItem(amount);
-    }
-
-    public void dropItem(Location location) {
-
-        Collectible.dropHealthItem(location, this.getRandomAmount());
-    }
-
-    public int getValuePerItem() {
-        return valuePerItem;
+        super(config, "health");
     }
 }
 
-class LootEntryMoney extends LootEntry {
-    private final int valuePerItem;
-
+class LootEntryMoney extends LootEntryCollectible {
     public LootEntryMoney(ConfigurationSection config) {
-        super(config);
-        this.valuePerItem = config.getInt("value-per-item", 1);
-    }
-
-    public ItemStack getItemStack() {
-        int amount = this.getRandomAmount();
-        return Collectible.getMoneyItem(amount);
-    }
-
-    public void dropItem(Location location) {
-        Collectible.dropMoneyItem(location, this.getRandomAmount());
-    }
-
-    public int getValuePerItem() {
-        return valuePerItem;
+        super(config, "money");
     }
 }
 
-class LootEntryKey extends LootEntry {
+class LootEntryKey extends LootEntryCollectible {
     public LootEntryKey(ConfigurationSection config) {
-        super(config);
-    }
-
-    public ItemStack getItemStack() {
-        return Collectible.getKeyItem(1);
-    }
-
-    public void dropItem(Location location) {
-        Collectible.dropKeyItem(location, 1);
+        super(config, "key");
     }
 }
 
@@ -265,10 +239,12 @@ class LootEntryLootTable extends LootEntry {
         return list;
     }
 
-    public void dropItem(Location location) {
+    public ArrayList<Item> dropItems(Location location) {
+        ArrayList<Item> drops = new ArrayList<>();
         int amount = GameMath.randint(this.minAmount, this.maxAmount);
         for (int i = 0; i < amount; i++) {
-            this.lootTable.dropRandomItems(location);
+            drops.addAll(this.lootTable.dropRandomItems(location));
         }
+        return drops;
     }
 }

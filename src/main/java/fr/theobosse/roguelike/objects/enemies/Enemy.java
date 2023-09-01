@@ -244,7 +244,6 @@ public class Enemy extends GameEntity {
             return null;
 
         Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
-        game.addEntity(spawnedEntity);
         return assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
     }
 
@@ -265,8 +264,10 @@ public class Enemy extends GameEntity {
         dataManager.setInt("gun-cooldown", 0);
 
         dataManager.setBoolean("is-alive", true);
-        if (game != null)
+        if (game != null) {
             dataManager.setString("game", game.getHost().getName());
+            game.getEntities().add(entity);
+        }
         if (entity instanceof Ageable ageable) {
             if (this.isBaby)
                 ageable.setBaby();
@@ -683,7 +684,7 @@ public class Enemy extends GameEntity {
 
 
     public boolean checkHeadshot(Damageable victim, Location hitLocation) {
-        if (!this.isHeadshottable)
+        if (!this.isHeadshottable || hitLocation == null)
             return false;
         if (victim instanceof LivingEntity livingVictim) {
             double y = livingVictim.getEyeLocation().getY();

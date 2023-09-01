@@ -42,9 +42,10 @@ public class Broodmother extends RunnableEnemy {
         if (location.distance(target.getLocation()) > 5 && dataManager.getDouble("leap-cooldown") <= 0){
             dataManager.setDouble("leap-cooldown", 20*6);
             entity.setVelocity(target.getLocation().clone().add(0,2,0).subtract(location).toVector().normalize().multiply(1.4));
+            Enemy enemy = Enemy.getEnemy(entity);
 
 
-            if (dataManager.getDouble("life")>=200){
+            if (dataManager.getDouble("life")>=enemy.getLife()/2){
                 for (int i = 1; i <= 3; i++) {
                     Entity spider = Enemy.getEnemy("BabySpiderBroodmother").spawn(entity.getLocation().clone().add(0,.5,0));
                     spider.setVelocity(target.getLocation().clone().add(0,2.2,0).subtract(location).toVector().normalize().multiply(1.4));

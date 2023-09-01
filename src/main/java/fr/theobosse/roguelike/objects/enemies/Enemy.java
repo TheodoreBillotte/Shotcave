@@ -158,6 +158,7 @@ public class Enemy extends GameEntity {
                 case "BabySpider" ->      enemy = new BabySpider(enemyConfig);
                 case "MotherSpider" ->    enemy = new MotherSpider(enemyConfig);
                 case "Broodmother" ->     enemy = new Broodmother(enemyConfig);
+                case "SporeBoss" ->       enemy = new SporeBoss(enemyConfig);
                 case "DynamiteEntity" ->  enemy = new DynamiteEntity(enemyConfig);
                 case "TNTZombie" ->       enemy = new TNTZombie(enemyConfig);
                 case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);

@@ -514,3 +514,15 @@ BabySpiderBroodmother:
   is-mean: true
   loot-id: loot-generic
   mob-life-duration: 250
+
+BigBadMushroomSpores:
+  hp: 400
+  name: "§4BigBadMushroomSpores"
+  enemy-class: SporeBoss
+  damage: 10
+  knockback: 0
+  particle: VILLAGER_ANGRY
+  speed: 1.5
+  entity-type: SLIME
+  is-mean: true
+  loot-id: loot-generic

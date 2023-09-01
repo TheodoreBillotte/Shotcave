@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.translation.Text;
@@ -163,7 +163,7 @@ public class RaycastGun extends Gun {
             double hitDistance = startLoc.distance(hitLocation);
 
             if (LootCrate.isLootCrate(hitBlock)) {
-                LootCrate.onShot(hitBlock);
+                LootCrate.onShot(hitBlock, shooter);
             }
 
             // Particles & sounds

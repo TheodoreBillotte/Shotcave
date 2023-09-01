@@ -2,12 +2,14 @@ package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.objects.LootCrate;
+import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -26,8 +28,14 @@ public class LootCrateEvent implements Listener {
             return;
         }
 
-        GamePlayer player = GameManager.getGamePlayer(event.getPlayer());
-        if (player != null && player.isGhost())
+        GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
+        if (gamePlayer == null)
+            return;
+        if (gamePlayer.isGhost())
+            return;
+
+        Player player = gamePlayer.getPlayer().getPlayer();
+        if (player == null)
             return;
 
         if (!LootCrate.isLootCrate(clickedBlock))
@@ -41,6 +49,6 @@ public class LootCrateEvent implements Listener {
         }
 
         Location location = tileState.getLocation();
-        lootCrate.open(location.getBlock());
+        lootCrate.open(location.getBlock(), player);
     }
 }

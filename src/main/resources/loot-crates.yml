@@ -27,3 +27,17 @@ barrel:
       volume: 1
       pitch: 1
       random-offset: 0.2
+
+beehive:
+  block: BEE_NEST
+  crate-type: BEEHIVE
+  loot-id: barrel
+  enemy:
+    id: BeeSmall
+    number: 3~5
+  sound:
+    break:
+      name: ENTITY_ZOMBIE_BREAK_WOODEN_DOOR
+      volume: 1
+      pitch: 1
+      random-offset: 0.2

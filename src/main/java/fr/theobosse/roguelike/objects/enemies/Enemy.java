@@ -8,7 +8,6 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
-import fr.theobosse.roguelike.objects.GameEntity;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
@@ -42,7 +41,7 @@ import java.util.Objects;
  * "Abstract" class for an enemy. Does not store value for a specific entity, but rather generic data about a
  * type of enemy. For data specific to an entity, use a DataManager.
  */
-public class Enemy extends GameEntity {
+public class Enemy {
 
     public static HashMap<String, Enemy> enemies = new HashMap<>();
     public final int damage;
@@ -168,6 +167,8 @@ public class Enemy extends GameEntity {
                 case "ShopKeeper" ->      enemy = new ShopKeeper(enemyConfig);
                 case "ShulkerEnemy" ->    enemy = new ShulkerEnemy(enemyConfig);
                 case "SlimeEnemy" ->      enemy = new SlimeEnemy(enemyConfig);
+                case "BeeEnemy" ->        enemy = new BeeEnemy(enemyConfig);
+                case "BeeBoss" ->         enemy = new BeeBoss(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +

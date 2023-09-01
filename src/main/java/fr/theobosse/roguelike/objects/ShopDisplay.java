@@ -21,9 +21,7 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
-import java.util.UUID;
-
-public class ShopDisplay extends GameEntity {
+public class ShopDisplay {
 
     public ShopDisplay() {
     }

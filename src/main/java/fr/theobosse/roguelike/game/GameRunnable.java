@@ -7,7 +7,6 @@ import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.boss.BarColor;

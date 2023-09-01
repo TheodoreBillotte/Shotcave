@@ -3,7 +3,6 @@ package fr.theobosse.roguelike.objects.enemies;
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GameStructure;
-import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
@@ -16,7 +15,10 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.*;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
@@ -277,9 +279,8 @@ public class Enemy extends GameEntity {
 
         if (this.isInvisible && entity instanceof LivingEntity livingEntity) {
             livingEntity.setInvisible(true);
-            DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ", armorStand -> {
-                armorStand.setCustomName(livingEntity.getCustomName());
-            });
+            DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ", armorStand ->
+                    armorStand.setCustomName(livingEntity.getCustomName()));
         }
 
         if (this.isSilent) {

@@ -68,9 +68,7 @@ public class LootTableManager {
                 Vector2i quantity = ConfigUtils.getRange(configSection, "quantity", 1);
                 law = new RandomLawWeighted(quantity.x, quantity.y);
             }
-            default -> {
-                DebugUtil.warning("LootTableManager.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
-            }
+            default -> DebugUtil.warning("LootTableManager.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
         }
         randomLaw = law;
     }

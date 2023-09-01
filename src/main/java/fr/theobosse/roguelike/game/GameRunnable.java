@@ -38,8 +38,8 @@ public class GameRunnable extends BukkitRunnable {
 
         // Update boss bar
         double percentageLeft = ((double) game.getRemainingMobs() / (double) game.getLevelSpawnedMobs());
-        if (percentageLeft < 0.0 || percentageLeft > 1.0)
-            DebugUtil.warning("GameRunnable.run: percentageLeft not in range [0, 1]");
+//        if (percentageLeft < 0.0 || percentageLeft > 1.0)
+//            DebugUtil.warning("GameRunnable.run: percentageLeft not in range [0, 1]");
         updateBossBar(GameMath.clamp(percentageLeft, 0.0, 1.0));
 
         if (game.getPlayers().isEmpty()) {

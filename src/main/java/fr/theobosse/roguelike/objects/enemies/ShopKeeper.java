@@ -21,15 +21,14 @@ public class ShopKeeper extends Enemy {
     }
 
     @Override
-    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner) {
-        Entity newEntity = super.assignProperties(entity, game, isBoss, summoner);
+    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
+        Entity newEntity = super.assignProperties(entity, game, isBoss, summoner, false);
 
         DataManager dataManager = new DataManager(newEntity);
         dataManager.setBoolean("is-mad", false);
 
-        assert newEntity instanceof Mob mob;
-        this.setSpeed(game, (Mob) newEntity, 0);
-
+        if (!(newEntity instanceof Mob mob)) return newEntity;
+        this.setSpeed(game, mob, 0);
         return newEntity;
     }
 

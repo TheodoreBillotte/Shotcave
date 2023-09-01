@@ -143,10 +143,12 @@ Shulker:
 
 MiniSlime:
   hp: 30
+  enemy-class: SlimeEnemy
   name: "Mushroom Mage"
   damage: 5
   speed: 1
-  entity-type: HUSK
+  slime-size: 20
+  entity-type: SLIME
   is-mean: true
   loot-id: loot-generic
 

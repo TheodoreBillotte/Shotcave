@@ -13,6 +13,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.SlimeSplitEvent;
 import org.bukkit.inventory.ItemStack;
 
 
@@ -138,5 +139,10 @@ public class EnemiesEvent implements Listener {
         }
 
         event.getDrops().clear();
+    }
+
+    @EventHandler
+    public void onSlimeSplit(SlimeSplitEvent event) {
+        event.setCancelled(true);
     }
 }

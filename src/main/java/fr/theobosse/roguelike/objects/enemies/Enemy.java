@@ -153,6 +153,7 @@ public class Enemy extends GameEntity {
                 case "TNTZombie" ->       enemy = new TNTZombie(enemyConfig);
                 case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);
                 case "MushroomGuy" ->     enemy = new MushroomGuy(enemyConfig);
+                case "SlimeEnemy" ->      enemy = new SlimeEnemy(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +

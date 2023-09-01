@@ -478,10 +478,9 @@ public class Enemy extends GameEntity {
         }
     }
 
-    public void damage(@NotNull Entity hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
-        if (!(hitEntity instanceof Damageable damageable))
     public void damage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason) {
-        damage(victim, attacker, amount, reason, null);
+        if (!(victim instanceof Damageable damageable)) return;
+        damage(damageable, attacker, amount, reason, null);
     }
 
     public void damage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {

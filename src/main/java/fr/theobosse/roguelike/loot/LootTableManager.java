@@ -161,12 +161,7 @@ public class LootTableManager {
     }
 
     public ArrayList<Item> dropRandomItems(Location location) {
-        ArrayList<Item> items = this.randomLaw.dropRandomItems(this.lootEntries, location);
-        for (Item item: items) {
-            DebugUtil.broadcast("* " + item.getItemStack().getType().getItemTranslationKey());
-        }
-        DebugUtil.broadcast("------------------------");
-        return items;
+        return this.randomLaw.dropRandomItems(this.lootEntries, location);
     }
 
     public ArrayList<LootEntry> getLootEntries() {

@@ -40,7 +40,7 @@ EnemySlowPistol:
   attack-speed: 0.1
   spread: 3
   particle-color:
-    r: 40
+    r: 200
     g: 40
     b: 40
   particle-size: 0.6
@@ -78,6 +78,30 @@ Rifle:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
+
+
+EnemyShotgun:
+  category: raycast
+  bullet-speed: 8
+  max-ammo: 45
+  damage: 6
+  cooldown: 30
+  range: 10.0
+  range-randomness: 1.0
+  spread: 10
+  number-bullets: 4
+  particle-size: 0.8
+  particle-color:
+    r: 200
+    g: 40
+    b: 40
+  item:
+    material: "IRON_HOE"
+  sound:
+    shoot:
+      name: "ENTITY_GENERIC_EXPLODE"
+      pitch: 1.5
+      random-offset: 0.1
 
 Shotgun:
   category: raycast
@@ -283,7 +307,7 @@ PotatoCannon:
   projectile-speed: 1.25
   max-ammo: 150
   damage: 5
-  cooldown: 6
+  cooldown: 8
   item:
     material: "GOLDEN_SHOVEL"
   sound:
@@ -415,10 +439,10 @@ WandOfTheHusk:
   sub-category: projectile
   projectile: ZOMBIE_HEAD
   projectile-speed: .75
-  max-ammo: 20
+  max-ammo: 30
   ammo-per-shot: 1
   damage: 0
-  cooldown: 100
+  cooldown: 70
   #  attack-speed: 0.1
   durability: 100
   summon-mob: SuperHusk

@@ -724,9 +724,11 @@ OPEN_SPACE:
     1,0,2: minecraft:moss_block
     1,0,3: minecraft:moss_block
     1,1,3: minecraft:grass
-    1,5,1: minecraft:cave_vines[age=4,berries=false]
+    1,4,2: minecraft:cave_vines[age=9,berries=true]
+    1,5,1: minecraft:cave_vines[age=23,berries=false]
+    1,5,2: minecraft:cave_vines_plant[berries=false]
     1,6,1: minecraft:cave_vines_plant[berries=false]
-    1,6,2: minecraft:cave_vines[age=19,berries=false]
+    1,6,2: minecraft:cave_vines_plant[berries=false]
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -747,7 +749,7 @@ OPEN_SPACE:
     3,0,3: minecraft:moss_block
     3,1,1: minecraft:small_dripleaf[facing=east,half=lower,waterlogged=false]
     3,2,1: minecraft:small_dripleaf[facing=east,half=upper,waterlogged=false]
-    3,6,0: minecraft:cave_vines[age=23,berries=false]
+    3,6,0: minecraft:cave_vines[age=18,berries=false]
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
     3,7,2: minecraft:sponge
@@ -812,7 +814,7 @@ OPEN_SPACE:
     1,0,1: minecraft:moss_block
     1,0,2: minecraft:moss_block
     1,0,3: minecraft:moss_block
-    1,6,1: minecraft:cave_vines[age=9,berries=false]
+    1,6,1: minecraft:cave_vines[age=20,berries=false]
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -821,8 +823,8 @@ OPEN_SPACE:
     2,0,1: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=true]
     2,0,2: minecraft:cobblestone_slab[type=bottom,waterlogged=true]
     2,0,3: minecraft:wet_sponge
-    2,5,2: minecraft:cave_vines[age=16,berries=false]
-    2,6,2: minecraft:cave_vines_plant[berries=false]
+    2,5,2: minecraft:cave_vines[age=5,berries=false]
+    2,6,2: minecraft:cave_vines_plant[berries=true]
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge
@@ -881,7 +883,7 @@ OPEN_SPACE:
     0,0,3: minecraft:moss_block
     0,6,0: minecraft:mossy_cobblestone_slab[type=top,waterlogged=false]
     0,6,1: minecraft:cobblestone_slab[type=double,waterlogged=false]
-    0,6,2: minecraft:cave_vines[age=16,berries=false]
+    0,6,2: minecraft:cave_vines[age=17,berries=false]
     0,7,0: minecraft:sponge
     0,7,1: minecraft:sponge
     0,7,2: minecraft:sponge
@@ -903,7 +905,7 @@ OPEN_SPACE:
     2,0,3: minecraft:moss_block
     2,1,0: minecraft:small_dripleaf[facing=west,half=lower,waterlogged=false]
     2,2,0: minecraft:small_dripleaf[facing=west,half=upper,waterlogged=false]
-    2,5,0: minecraft:cave_vines[age=11,berries=false]
+    2,5,0: minecraft:cave_vines[age=1,berries=true]
     2,6,0: minecraft:cave_vines_plant[berries=false]
     2,6,1: minecraft:cobblestone_stairs[facing=west,half=top,shape=straight,waterlogged=false]
     2,7,0: minecraft:sponge
@@ -1380,10 +1382,13 @@ ONE_WALL:
     3,1,2: minecraft:sponge
     3,1,3: minecraft:sponge
     3,2,2: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
+    3,3,0: minecraft:cave_vines[age=20,berries=false]
     3,3,1: minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]
+    3,4,0: minecraft:cave_vines_plant[berries=false]
     3,4,1: minecraft:dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+    3,5,0: minecraft:cave_vines_plant[berries=false]
     3,5,1: minecraft:cobblestone_slab[type=top,waterlogged=false]
-    3,6,0: minecraft:cave_vines[age=17,berries=true]
+    3,6,0: minecraft:cave_vines_plant[berries=true]
     3,6,1: minecraft:mossy_cobblestone_slab[type=double,waterlogged=false]
     3,6,2: minecraft:cobblestone_slab[type=top,waterlogged=false]
     3,7,0: minecraft:sponge
@@ -1695,7 +1700,6 @@ ONE_WALL:
     3,1,1: minecraft:cobblestone_slab[type=bottom,waterlogged=false]
     3,1,2: minecraft:cobblestone_slab[type=double,waterlogged=false]
     3,1,3: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
-    3,2,2: lootcrate:pot
     3,5,0: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     3,6,0: minecraft:mossy_cobblestone_slab[type=double,waterlogged=false]
     3,6,1: minecraft:mossy_cobblestone_slab[type=top,waterlogged=false]
@@ -2399,8 +2403,7 @@ CORNER:
     0,0,3: minecraft:moss_block
     0,1,3: minecraft:rail[shape=south_west,waterlogged=false]
     0,4,0: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
-    0,4,2: minecraft:cave_vines[age=15,berries=false]
-    0,5,2: minecraft:cave_vines_plant[berries=true]
+    0,5,2: minecraft:cave_vines[age=5,berries=true]
     0,6,2: minecraft:cave_vines_plant[berries=false]
     0,7,0: minecraft:sponge
     0,7,1: minecraft:moss_block
@@ -2425,9 +2428,9 @@ CORNER:
     2,1,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     2,1,1: minecraft:moss_carpet
     2,1,3: minecraft:moss_carpet
-    2,5,1: minecraft:cave_vines[age=20,berries=true]
+    2,5,1: minecraft:cave_vines[age=7,berries=true]
     2,6,1: minecraft:cave_vines_plant[berries=false]
-    2,6,2: minecraft:cave_vines[age=19,berries=false]
+    2,6,2: minecraft:cave_vines[age=9,berries=false]
     2,7,0: minecraft:moss_block
     2,7,1: minecraft:moss_block
     2,7,2: minecraft:moss_block
@@ -2603,8 +2606,7 @@ CORNER:
     1,1,0: minecraft:moss_carpet
     1,3,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,4,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
-    1,4,1: minecraft:cave_vines[age=20,berries=true]
-    1,5,1: minecraft:cave_vines_plant[berries=false]
+    1,5,1: minecraft:cave_vines[age=18,berries=false]
     1,6,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,6,1: minecraft:cave_vines_plant[berries=false]
     1,6,2: minecraft:cave_vines[age=22,berries=true]
@@ -2765,7 +2767,6 @@ CORNER:
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
     3,1,0: minecraft:sponge
-    3,1,1: lootcrate:pot
     3,4,0: minecraft:sponge
     3,5,0: minecraft:sponge
     3,6,0: minecraft:sponge
@@ -3804,7 +3805,7 @@ TUNNEL:
     1,1,1: minecraft:rail[shape=north_south,waterlogged=false]
     1,1,2: minecraft:rail[shape=north_south,waterlogged=false]
     1,1,3: minecraft:moss_carpet
-    1,5,3: minecraft:cave_vines[age=1,berries=true]
+    1,5,3: minecraft:cave_vines[age=5,berries=true]
     1,6,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,6,3: minecraft:cave_vines_plant[berries=false]
     1,7,0: minecraft:sponge
@@ -4378,7 +4379,6 @@ DEAD_END:
     0,0,3: minecraft:sponge
     0,1,3: minecraft:dark_oak_log[axis=x]
     0,2,2: minecraft:dark_oak_log[axis=x]
-    0,2,3: lootcrate:barrel
     0,7,0: minecraft:sponge
     0,7,1: minecraft:sponge
     0,7,2: minecraft:sponge
@@ -4391,6 +4391,7 @@ DEAD_END:
     1,1,3: minecraft:dark_oak_log[axis=x]
     1,2,1: minecraft:dark_oak_log[axis=y]
     1,2,2: minecraft:dark_oak_log[axis=x]
+    1,2,3: lootcrate:barrel
     1,3,1: minecraft:dark_oak_log[axis=y]
     1,4,1: minecraft:dark_oak_log[axis=y]
     1,5,0: minecraft:lantern[hanging=true,waterlogged=false]
@@ -4866,6 +4867,8 @@ DEAD_END:
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
     2,1,3: minecraft:cobblestone_slab[type=bottom,waterlogged=false]
+    2,5,2: minecraft:lantern[hanging=true,waterlogged=false]
+    2,6,2: minecraft:chain[axis=y,waterlogged=false]
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge
@@ -5057,6 +5060,7 @@ DEAD_END:
     0,3,3: minecraft:pointed_dripstone[thickness=tip_merge,vertical_direction=down,waterlogged=false]
     0,4,3: minecraft:pointed_dripstone[thickness=frustum,vertical_direction=down,waterlogged=false]
     0,5,3: minecraft:dripstone_block
+    0,6,0: minecraft:lantern[hanging=true,waterlogged=false]
     0,6,2: minecraft:dripstone_block
     0,6,3: minecraft:dripstone_block
     0,7,0: minecraft:sponge
@@ -5189,6 +5193,8 @@ DEAD_END:
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
     1,1,3: lootcrate:barrel
+    1,5,1: minecraft:lantern[hanging=true,waterlogged=false]
+    1,6,1: minecraft:chain[axis=y,waterlogged=false]
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -5254,9 +5260,7 @@ DEAD_END:
     2,1,1: minecraft:rail[shape=north_south,waterlogged=false]
     2,1,2: minecraft:rail[shape=north_south,waterlogged=false]
     2,1,3: lootcrate:barrel
-    2,4,1: minecraft:cave_vines[age=4,berries=false]
-    2,5,1: minecraft:cave_vines_plant[berries=true]
-    2,6,1: minecraft:cave_vines_plant[berries=false]
+    2,6,1: minecraft:cave_vines[age=0,berries=true]
     2,6,3: minecraft:cobweb
     2,7,0: minecraft:sponge
     2,7,1: minecraft:moss_block
@@ -5446,6 +5450,7 @@ DEAD_END:
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
     0,1,3: lootcrate:barrel
+    0,5,3: minecraft:lantern[hanging=true,waterlogged=false]
     0,6,3: minecraft:sponge
     0,7,0: minecraft:sponge
     0,7,1: minecraft:sponge

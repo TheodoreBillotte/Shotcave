@@ -14,9 +14,9 @@ public class MotherSpider extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity spider = ClimblessSpider.spawn(loc);
-        assignProperties(spider, game, isBoss, summoner);
+        assignProperties(spider, game, isBoss, summoner, isImportant);
 
         return spider;
     }

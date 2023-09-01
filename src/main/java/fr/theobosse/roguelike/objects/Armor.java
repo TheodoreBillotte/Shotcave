@@ -13,8 +13,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 
 public class Armor extends ItemStack {
 
@@ -170,111 +170,51 @@ public class Armor extends ItemStack {
         return new DataManager(itemStack);
     }
 
-    public static double getBulletDamage(LivingEntity entity) {
+    private static double getArmorPropertySum(LivingEntity entity, Function<Armor, Double> damageFunction) {
         double bulletDamage = 0;
         Armor helmet = getHelmet(entity);
         if (helmet != null) {
-            bulletDamage += helmet.getBulletDamage();
+//            bulletDamage += helmet.getBulletDamage();
+            bulletDamage += damageFunction.apply(helmet);
         }
         Armor chestplate = getChestplate(entity);
         if (chestplate != null) {
-            bulletDamage += chestplate.getBulletDamage();
+            bulletDamage += damageFunction.apply(chestplate);
         }
         Armor leggings = getLeggings(entity);
         if (leggings != null) {
-            bulletDamage += leggings.getBulletDamage();
+            bulletDamage += damageFunction.apply(leggings);
         }
         Armor boots = getBoots(entity);
         if (boots != null) {
-            bulletDamage += boots.getBulletDamage();
+            bulletDamage += damageFunction.apply(boots);
         }
         return bulletDamage;
     }
 
+    public static double getBulletDamage(LivingEntity entity) {
+        return getArmorPropertySum(entity, (armor -> armor.getBulletDamage()) );
+    }
+
+
     public static double getMeleeDamage(LivingEntity entity) {
-        double meleeDamage = 0;
-        Armor helmet = getHelmet(entity);
-        if (helmet != null) {
-            meleeDamage += helmet.getMeleeDamage();
-        }
-        Armor chestplate = getChestplate(entity);
-        if (chestplate != null) {
-            meleeDamage += chestplate.getMeleeDamage();
-        }
-        Armor leggings = getLeggings(entity);
-        if (leggings != null) {
-            meleeDamage += leggings.getMeleeDamage();
-        }
-        Armor boots = getBoots(entity);
-        if (boots != null) {
-            meleeDamage += boots.getMeleeDamage();
-        }
-        return meleeDamage;
+        return getArmorPropertySum(entity, (armor -> armor.getMeleeDamage()) );
     }
 
     public static double getCooldownReduction(LivingEntity entity) {
-        double cooldownReduction = 0;
-        Armor helmet = getHelmet(entity);
-        if (helmet != null) {
-            cooldownReduction += helmet.getCooldownReduction();
-        }
-        Armor chestplate = getChestplate(entity);
-        if (chestplate != null) {
-            cooldownReduction += chestplate.getCooldownReduction();
-        }
-        Armor leggings = getLeggings(entity);
-        if (leggings != null) {
-            cooldownReduction += leggings.getCooldownReduction();
-        }
-        Armor boots = getBoots(entity);
-        if (boots != null) {
-            cooldownReduction += boots.getCooldownReduction();
-        }
-        return cooldownReduction;
+//        return getArmorPropertySum(entity, (armor -> armor.getCooldownReduction()) );
+        return getArmorPropertySum(entity, (armor -> armor.getCooldownReduction()) );
     }
 
     public static double getAttackSpeedIncrease(LivingEntity entity) {
-        double attackSpeedIncrease = 0;
-        Armor helmet = getHelmet(entity);
-        if (helmet != null) {
-            attackSpeedIncrease += helmet.getAttackSpeed();
-        }
-        Armor chestplate = getChestplate(entity);
-        if (chestplate != null) {
-            attackSpeedIncrease += chestplate.getAttackSpeed();
-        }
-        Armor leggings = getLeggings(entity);
-        if (leggings != null) {
-            attackSpeedIncrease += leggings.getAttackSpeed();
-        }
-        Armor boots = getBoots(entity);
-        if (boots != null) {
-            attackSpeedIncrease += boots.getAttackSpeed();
-        }
-        return attackSpeedIncrease;
+        //FIXME: why does intellij treat this differently in the autocorrect ?
+        return getArmorPropertySum(entity, (armor -> armor.getAttackSpeed()) );
     }
 
     public static double getSummonLifeDuration(LivingEntity entity) {
         if (entity == null)
             return 0;
-        double SummonLifeDuration = 0;
-        Armor helmet = getHelmet(entity);
-        if (helmet != null) {
-            SummonLifeDuration += helmet.getSummonLifeDuration();
-        }
-        Armor chestplate = getChestplate(entity);
-        if (chestplate != null) {
-            SummonLifeDuration += chestplate.getSummonLifeDuration();
-        }
-        Armor leggings = getLeggings(entity);
-        if (leggings != null) {
-            SummonLifeDuration += leggings.getSummonLifeDuration();
-        }
-        Armor boots = getBoots(entity);
-        if (boots != null) {
-            SummonLifeDuration += boots.getSummonLifeDuration();
-        }
-        return SummonLifeDuration;
+        return getArmorPropertySum(entity, (armor -> armor.getSummonLifeDuration()) );
     }
 
     public ItemStack build() {

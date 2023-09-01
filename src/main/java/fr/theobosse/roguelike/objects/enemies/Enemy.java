@@ -21,7 +21,6 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.block.data.type.Bed;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
@@ -50,12 +49,12 @@ public class Enemy extends GameEntity {
     private final double life;
     private final double speed;
     private final String name;
-    private final int xp;
     private final String id;
     private final EntityType entityType;
     private final ConfigurationSection section;
     private final Boolean isMean;
     private final boolean isBaby;
+    private final boolean isInvisible;
     private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
@@ -69,25 +68,38 @@ public class Enemy extends GameEntity {
     private int minEnemyDeathSpawn;
     private int maxEnemyDeathSpawn;
     private final double range;
+    private final boolean isHeadshottable;
+    private final boolean isSilent;
+    private final boolean requiresHeadshot;
+    private final double headSize;
 
     public Enemy(ConfigurationSection config) {
         this.section = config;
 
         this.id = config.getCurrentPath();
         this.name = Text.get("enemy." + this.id);
+        this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
+
+        this.isMean = config.getBoolean("is-mean", true);
+
         this.life = config.getInt("hp", 10);
+        this.lifespan = config.getInt("mob-life-duration", -1);
         this.damage = config.getInt("damage", 1);
         this.speed = config.getDouble("speed", 1.0);
-        this.xp = config.getInt("xp", 0);
-        this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
-        this.isMean = config.getBoolean("is-mean", true);
-        this.particle = config.getString("particle", "null");
-        this.lifespan = config.getInt("mob-life-duration", -1);
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
+
         this.isBaby = config.getBoolean("is-baby", false);
+        this.isInvisible = config.getBoolean("is-invisible", false);
+        this.isSilent = config.getBoolean("is-silent", false);
+
         this.passengerId = config.getString("passenger", null);
 
+        this.isHeadshottable = config.getBoolean("is-headshottable", true);
+        this.requiresHeadshot = config.getBoolean("requires-headshot", false);
+        this.headSize = config.getDouble("head-size", 0.25);
+
+        this.particle = config.getString("particle", "null");
         this.showLife = config.getBoolean("show-hp", true);
 
         if (config.contains("loot-id")) {
@@ -153,6 +165,8 @@ public class Enemy extends GameEntity {
                 case "TNTZombie" ->       enemy = new TNTZombie(enemyConfig);
                 case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);
                 case "MushroomGuy" ->     enemy = new MushroomGuy(enemyConfig);
+                case "ShopKeeper" ->      enemy = new ShopKeeper(enemyConfig);
+                case "ShulkerEnemy" ->    enemy = new ShulkerEnemy(enemyConfig);
                 case "SlimeEnemy" ->      enemy = new SlimeEnemy(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
@@ -216,19 +230,27 @@ public class Enemy extends GameEntity {
         return spawn(loc, game, false, null);
     }
 
+    public Entity spawn(Location loc, Game game, boolean isImportant) {
+        return spawn(loc, game, false, null, isImportant);
+    }
+
     public Entity spawn(Location loc, LivingEntity summoner) {
         return spawn(loc, null, false, summoner);
     }
 
     public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
+        return spawn(loc, game, isBoss, summoner, false);
+    }
+
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         if (loc.getWorld() == null)
             return null;
 
         Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
-        return assignProperties(spawnedEntity, game, isBoss, summoner);
+        return assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
     }
 
-    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner) {
+    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
         DataManager dataManager = new DataManager(entity);
         GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
         dataManager.setString("type", "enemy");
@@ -245,17 +267,35 @@ public class Enemy extends GameEntity {
         dataManager.setInt("gun-cooldown", 0);
 
         dataManager.setBoolean("is-alive", true);
-        if (game != null)
+        if (game != null) {
             dataManager.setString("game", game.getHost().getName());
+            game.getEntities().add(entity);
+        }
         if (entity instanceof Ageable ageable) {
-            if (isBaby)
+            if (this.isBaby)
                 ageable.setBaby();
             else
                 ageable.setAdult();
         }
 
+        if (this.isInvisible && entity instanceof LivingEntity livingEntity) {
+            livingEntity.setInvisible(true);
+            DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ", armorStand ->
+                    armorStand.setCustomName(livingEntity.getCustomName()));
+        }
 
-        if (particle != "null" && Particle.valueOf(particle) != null) {
+        if (this.isSilent) {
+            entity.setSilent(true);
+        }
+
+        dataManager.setBoolean("is-important", isImportant);
+        if (game != null && isImportant) {
+            game.addLevelSpawnedMobs(1);
+            game.addRemainingMobs(1);
+        }
+
+
+        if (!Objects.equals(particle, "null") && Particle.valueOf(particle) != null) {
             new BukkitRunnable() {
                 @Override
                 public void run() {
@@ -273,13 +313,14 @@ public class Enemy extends GameEntity {
             return entity;
         }
 
+        // Custom name
+        this.updateName(entity);
+
         AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
             attribute.setBaseValue(damage + (difficulty == null ? 0 : (damage * difficulty.getDamageMultiplier() * game.getCurrentLevel())));
 
-        attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
-        if (attribute != null)
-            attribute.setBaseValue((speed * 0.2) + (difficulty == null ? 0 : (speed * 0.2 * difficulty.getSpeedMultiplier() * game.getCurrentLevel())));
+        this.setBaseSpeed(game, mob);
 
         attribute = mob.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
         if (attribute != null)
@@ -303,10 +344,10 @@ public class Enemy extends GameEntity {
             }
         }
 
-        if (summoner != null)
+        if (summoner instanceof Player)
             lifeDuration = (int) (lifespan * (1 + Armor.getSummonLifeDuration(summoner) / 100));
 
-        if (!isMean && lifespan != -1) {
+        if (lifespan != -1) {
             final int[] mobLifeDurationLeft = {lifeDuration};
             DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), "§cREMAINING TIME", (as) -> {
                 as.setCustomName(String.format("⌚ %.2f", (float) mobLifeDurationLeft[0] / 20));
@@ -320,7 +361,7 @@ public class Enemy extends GameEntity {
                     ((Wolf) mob).setSitting(false);
                 }
 
-                if (mob.getTarget() == null || mob.getTarget().isDead()) {
+                if (!isMean && (mob.getTarget() == null || mob.getTarget().isDead())) {
 
                     Entity closestEnemy = null;
                     double distMin = 100;
@@ -337,8 +378,11 @@ public class Enemy extends GameEntity {
             });
         }
 
+
         if (mob.getEquipment() == null)
             return mob;
+
+        mob.getEquipment().clear();
         if (section.contains("equipment.helmet"))
             mob.getEquipment().setHelmet(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.helmet"))
@@ -370,21 +414,29 @@ public class Enemy extends GameEntity {
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
             );
 
-        // Custom name
-        updateName(entity);
-        entity.setCustomNameVisible(true);
-
         return mob;
+    }
+
+    public void setBaseSpeed(@Nullable Game game, Mob mob) {
+        this.setSpeed(game, mob, this.speed);
+    }
+
+    public void setSpeed(Game game, Mob mob, double speed) {
+        GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
+        if (attribute != null)
+            attribute.setBaseValue((speed * 0.2) + (difficulty == null ? 0 : (speed * 0.2 * difficulty.getSpeedMultiplier() * game.getCurrentLevel())));
+        else
+            DebugUtil.warning("Enemy.setBaseSpeed: no movement speed attribute is present");
     }
 
     public boolean die(Entity entity) {
         if (entity.isDead()) return false;
 
         DataManager data = new DataManager(entity);
-        if (!data.containsBoolean("is-alive"))
-            return false;
-
-        if (!data.getBoolean("is-alive"))
+        if (!data.containsBoolean("is-alive") || !data.getBoolean("is-alive"))
             return false;
 
         if (entity instanceof Tameable tameable) {
@@ -398,65 +450,60 @@ public class Enemy extends GameEntity {
         }
 
         data.setBoolean("is-alive", false);
-
-        Enemy enemy = data.getEnemy();
-        ConfigurationSection section = Objects.requireNonNull(Configs.getConfig("mobs")).getConfigurationSection(enemy.getId());
         Location loc = entity.getLocation();
-        if (section == null) {
-            DebugUtil.warning("Enemy.die: attempt to kill enemy with no config section");
-            return false;
-        }
 
         //((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
-        enemy.getLootTableManager().dropRandomItems(entity.getLocation());
-
-        if (enemy.isDoDeathSpawn()) {
-            int spawnAmount = GameMath.randint(enemy.getMinEnemyDeathSpawn(), enemy.getMaxEnemyDeathSpawn());
-            for (int i = 0; i < spawnAmount; i++) {
-                enemy.getEnemyDeathSpawn().spawn(loc.clone().add(GameMath.randomDouble() * 0.1, 0, GameMath.randomDouble() * 0.1));
-            }
-        }
+        getLootTableManager().dropRandomItems(entity.getLocation());
 
         if (data.containsString("game")) {
             Game game = GameManager.getGame(data.getString("game"));
-            if (data.containsBoolean("is-boss") && data.getBoolean("is-boss")) {
-                if (game != null)
-                    game.setBoss(null);
-            }
-            if (game != null)
-                game.getMobs().remove(entity);
-        }
+            if (game != null) {
+                game.getEntities().remove(entity);
 
+                if (data.containsBoolean("is-boss") && data.getBoolean("is-boss"))
+                    game.setBoss(null);
+
+                if (data.containsBoolean("is-important") && data.getBoolean("is-important"))
+                    game.subRemainingMobs(1);
+
+                spawnDeathMobs(loc, data.containsBoolean("is-important") && data.getBoolean("is-important"), game);
+            }
+        } else
+            spawnDeathMobs(loc, false, null);
         return true;
     }
 
-    public void damage(@NotNull Entity hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
-        if (!(hitEntity instanceof Damageable damageable))
-            return;
-        DataManager dataManager = new DataManager(hitEntity);
-        if (!dataManager.containsBoolean("is-alive"))
-            return;
-        if (!dataManager.getBoolean("is-alive"))
-            return;
-
-        if (damager instanceof Player player) {
-            Weapon weapon = Weapon.getWeapon(player);
-            if (weapon == null)
-                return;
+    private void spawnDeathMobs(Location loc, boolean isImportant, Game game) {
+        if (!isDoDeathSpawn()) return;
+        int spawnAmount = GameMath.randint(getMinEnemyDeathSpawn(), getMaxEnemyDeathSpawn());
+        for (int i = 0; i < spawnAmount; i++) {
+            this.enemyDeathSpawn.spawn(loc.clone().add(GameMath.randomDouble() * 0.1, 0, GameMath.randomDouble() * 0.1), game, false, null, isImportant);
         }
-
-        damageable.damage(amount);
-        damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        if (damager != null)
-            Enemy.knockback(damager, hitEntity);
-        onDamage(damageable, damager, amount, reason);
     }
 
-    public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity damager, double amount, DamageReason reason) {
-        DataManager dataManager = new DataManager(hitEntity);
-        Location loc = hitEntity.getLocation();
+    public void damage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason) {
+        if (!(victim instanceof Damageable damageable)) return;
+        damage(damageable, attacker, amount, reason, null);
+    }
 
-        DataManager entDataManager = new DataManager(hitEntity);
+    public void damage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        if (!Enemy.isDamageInteractionLegal(attacker, victim, damageLocation)) {
+            return;
+        }
+
+        Damageable damageable = (Damageable) victim;
+        damageable.damage(amount);
+        damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
+        if (attacker != null)
+            Enemy.knockback(attacker, victim);
+        onDamage(damageable, attacker, amount, reason, damageLocation);
+    }
+
+    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        DataManager dataManager = new DataManager(victim);
+        Location loc = victim.getLocation();
+
+        DataManager entDataManager = new DataManager(victim);
         if (!entDataManager.containsDouble("life")) {
             DebugUtil.warning("Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
             return;
@@ -471,28 +518,67 @@ public class Enemy extends GameEntity {
         DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0, 10);
 
         // Kill
-        this.updateName(hitEntity);
+        this.updateName(victim);
         if (life - amount <= 0) {
-            this.die(hitEntity);
+            this.die(victim);
         }
 
         // Effect interactions
-        if (hitEntity.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
+        if (victim.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
             entDataManager.setBoolean("is-petrolled", false);
-            hitEntity.setVelocity(hitEntity.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 2, GameMath.randomDouble() * 2)));
-            Explosion.spawn(hitEntity.getLocation(), 5, 20, true);
+            victim.setVelocity(victim.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 2, GameMath.randomDouble() * 2)));
+            Explosion.spawn(victim.getLocation(), 5, 20, true);
         }
 
-        if (damager instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE))
+        if (attacker instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE))
             player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, 1.0f);
+    }
+
+    public static boolean isDamageInteractionLegal(@Nullable Entity attacker, @NotNull Entity victim) {
+        return isDamageInteractionLegal(attacker, victim, null);
+    }
+
+    public static boolean isDamageInteractionLegal(@Nullable Entity attacker, @NotNull Entity victim, @Nullable Location hitLocation) {
+        if (attacker == null) {
+            return true;
+        }
+
+        if (!(victim instanceof Damageable damageableVictim)) {
+            return false;
+        }
+        Enemy victimEnemy = Enemy.getEnemy(victim);
+        DataManager victimData = new DataManager(victim);
+        if (victimEnemy != null) {
+            if (!victimData.containsBoolean("is-alive")) {
+                return false;
+            }
+            if (!victimData.getBoolean("is-alive")) {
+                return false;
+            }
+        }
+        if (attacker instanceof Player player && Weapon.getWeapon(player) == null) {
+            return false;
+        }
+        if (hitLocation != null) {
+            if (victimEnemy != null && victimEnemy.requiresHeadshot && !victimEnemy.checkHeadshot(damageableVictim, hitLocation)) {
+                return false;
+            }
+        }
+
+        return isAlly(attacker) != isAlly(victim);
+    }
+
+    private static boolean isAlly(Entity entity) {
+        return (entity instanceof Player || !isMean(entity));
     }
 
     public void updateName(Entity entity) {
         DataManager dataManager = new DataManager(entity);
         if (!dataManager.containsDouble("life"))
             return;
+
+        entity.setCustomNameVisible(this.showLife);
         if (!this.showLife) {
-            entity.setCustomNameVisible(false);
             return;
         }
 
@@ -555,7 +641,7 @@ public class Enemy extends GameEntity {
         }.runTaskTimer(RogueLike.instance, 0, 10);
     }
 
-
+    // TODO: generic class for effects
     public void applyPetrolEffect(Entity victim, Weapon weapon) {
         if (!(victim instanceof LivingEntity entity))
             return;
@@ -598,17 +684,15 @@ public class Enemy extends GameEntity {
         }.runTaskTimer(RogueLike.instance, 0, 5);
     }
 
-    public static boolean isDamageInteractionLegal(Entity attacker, Entity victim) {
-        DataManager attackerData = new DataManager(attacker);
-        if (!(victim instanceof Damageable)) {
-            return false;
-        }
-        return !(isAlly(attacker) && isAlly(victim));
-    }
 
-    private static boolean isAlly(Entity entity) {
-        DataManager data = new DataManager(entity);
-        return (entity instanceof Player || !isMean(entity));
+    public boolean checkHeadshot(Damageable victim, Location hitLocation) {
+        if (!this.isHeadshottable || hitLocation == null)
+            return false;
+        if (victim instanceof LivingEntity livingVictim) {
+            double y = livingVictim.getEyeLocation().getY();
+            return (hitLocation.getY() - 0.25 <= y && y <= hitLocation.getY() + 0.25);
+        }
+        return false;
     }
 
     public ConfigurationSection getSection() {
@@ -639,10 +723,6 @@ public class Enemy extends GameEntity {
         return life;
     }
 
-    public int getXp() {
-        return xp;
-    }
-
     public double getKnockback() {
         return knockback;
     }
@@ -669,5 +749,45 @@ public class Enemy extends GameEntity {
 
     public boolean isDoDeathSpawn() {
         return doDeathSpawn;
+    }
+
+    public double getRange() {
+        return range;
+    }
+
+    public Boolean getMean() {
+        return isMean;
+    }
+
+    public double getHeadSize() {
+        return headSize;
+    }
+
+    public String getParticle() {
+        return particle;
+    }
+
+    public String getPassengerId() {
+        return passengerId;
+    }
+
+    public boolean isBaby() {
+        return isBaby;
+    }
+
+    public boolean isHeadshottable() {
+        return isHeadshottable;
+    }
+
+    public boolean isInvisible() {
+        return isInvisible;
+    }
+
+    public boolean requiresHeadshot() {
+        return requiresHeadshot;
+    }
+
+    public boolean isShowLife() {
+        return showLife;
     }
 }

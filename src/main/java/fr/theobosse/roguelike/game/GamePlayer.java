@@ -7,12 +7,12 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.OfflinePlayer;
+import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -178,5 +178,23 @@ public class GamePlayer {
 
     public PlayerState getState() {
         return this.state;
+    }
+
+    public boolean giveWeapon(ItemStack itemStack) {
+        int maxWeapons = this.getGame().getStructure().getMaxWeapons();
+        Player player = this.getPlayer().getPlayer();
+        if (player == null)
+            return false;
+
+        for (int i = 0; i < maxWeapons; i++) {
+            ItemStack item = player.getInventory().getItem(i);
+            if (item == null || item.getType().equals(Material.GRAY_DYE)) {
+                player.getInventory().setItem(i, itemStack);
+                player.playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1, 1);
+                return true;
+            }
+        }
+
+        return false;
     }
 }

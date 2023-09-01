@@ -125,17 +125,12 @@ public class GamePlayerEvent implements Listener {
         }
 
         event.setCancelled(true);
-        int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
-        for (int i = 0; i < maxWeapons; i++) {
-            ItemStack item = player.getInventory().getItem(i);
-            if (item == null || item.getType().equals(Material.GRAY_DYE)) {
-                player.getInventory().setItem(i, itemStack);
-                player.playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1, 1);
-                event.getItem().remove();
-                return;
-            }
+        boolean success = gamePlayer.giveWeapon(itemStack);
+        if (success) {
+            event.getItem().remove();
         }
     }
+
 
     @EventHandler
     public void inventoryWeaponMoveEvent(InventoryClickEvent event) {

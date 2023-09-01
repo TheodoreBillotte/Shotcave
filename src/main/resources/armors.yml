@@ -34,6 +34,11 @@ MushroomHood:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/c6fab4ae2c87ea8657f5fc95e0ca727d33cd0528b4be8780fdd2355c18dd7c46
 
+MushroomSporeHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/c42518278b6a887014ca7f73d690bb3c0f87f190c0a25e8acfff5db201fba217
+
 BurningWitherHead:
   item:
     material: PLAYER_HEAD

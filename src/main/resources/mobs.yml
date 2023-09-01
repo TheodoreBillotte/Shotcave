@@ -6,6 +6,18 @@ Zombie:
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-generic
+  is-headshottable: true
+
+HeadshotZombie:
+  hp: 10
+  name: "Zombie"
+  damage: 1
+  speed: 0
+  entity-type: ZOMBIE
+  is-mean: true
+  loot-id: loot-generic
+  is-headshottable: true
+  requires-headshot: true
 
 MinerZombie:
   hp: 10
@@ -15,6 +27,7 @@ MinerZombie:
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-minerzombie
+  is-headshottable: true
   equipment:
     main:
       type: ITEM
@@ -43,6 +56,7 @@ AngryMinerZombie:
   entity-type: ZOMBIE
   is-mean: true
   loot-id: loot-minerzombie
+  is-headshottable: true
   equipment:
     main:
       type: ITEM
@@ -70,6 +84,7 @@ TNTZombie:
   damage: 4
   explosion-damage: 15
   explosion-range: 4
+  is-headshottable: true
 
   entity-type: ZOMBIE
   loot-id: empty
@@ -95,6 +110,7 @@ MinerSkeleton:
   entity-type: SKELETON
   is-mean: true
   loot-id: loot-generic
+  is-headshottable: true
   equipment:
     main:
       type: ITEM
@@ -122,6 +138,7 @@ BurningSkeleton:
   entity-type: WITHER_SKELETON
   is-mean: true
   loot-id: loot-boss
+  is-headshottable: true
   equipment:
     main:
       type: WEAPON
@@ -131,34 +148,60 @@ BurningSkeleton:
       armor-type: BurningWitherHead
 
 
-Shulker:
-  hp: 30
-  name: "Shulker"
+ShulkerHead:
+  hp: 10
+  damage: 2
+  speed: 1
+  entity-type: ZOMBIE
+  is-mean: true
+  is-baby: true
+  is-invisible: true
+  is-silent: true
+  loot-id: loot-generic
+
+  is-headshottable: true
+  requires-headshot: true
+  head-size: 0.1875
+  particle: END_ROD
+  equipment:
+    helmet:
+      type: ITEM
+      material: PLAYER_HEAD
+      skull-url: http://textures.minecraft.net/texture/f8c9657d237773c3596e2c743c94a5be3849ebc28e1d4667b7accd93a48b04ab
+
+ShulkerEnemy:
+  hp: 35
+  enemy-class: ShulkerEnemy
   damage: 5
   speed: 1
   entity-type: SHULKER
   is-mean: true
   loot-id: loot-generic
+  death-spawn:
+    enemy-id: ShulkerHead
+    amount: 1
 
 
-MiniSlime:
+Slime:
   hp: 30
   enemy-class: SlimeEnemy
-  name: "Mushroom Mage"
+  name: "Slime"
   damage: 5
   speed: 1
   slime-size: 20
   entity-type: SLIME
   is-mean: true
+  is-headshottable: false
   loot-id: loot-generic
 
 MushroomGuy:
-  hp: 30
+  hp: 25
   enemy-class: MushroomGuy
-  damage: 5
+  damage: 3
   speed: 1
   entity-type: HUSK
   is-mean: true
+  is-headshottable: true
   loot-id: loot-generic
   equipment:
     main:
@@ -182,13 +225,14 @@ MushroomGuy:
       
 
 MushroomSpore:
-  hp: 2
-  damage: 2
-  speed: 1
+  hp: 1
+  damage: 1
+  speed: 0.4
   entity-type: HUSK
   is-mean: true
   is-baby: true
-  loot-id: loot-generic
+  is-headshottable: true
+  loot-id: loot-generic-light
   equipment:
     main:
       type: ITEM
@@ -198,7 +242,7 @@ MushroomSpore:
       material: WARPED_FUNGUS
     helmet:
       type: ARMOR
-      armor-type: MushroomHood
+      armor-type: MushroomSporeHead
     chestplate:
       type: ARMOR
       armor-type: RedMushroomChestplate
@@ -217,6 +261,7 @@ MushroomSkeleton:
   entity-type: SKELETON
   is-mean: true
   is-baby: true
+  is-headshottable: true
   loot-id: loot-generic
   equipment:
     main:
@@ -231,6 +276,7 @@ MushroomJockey:
   show-hp: false
   damage: 2
   speed: 1
+  is-headshottable: false
   entity-type: MUSHROOM_COW
   is-mean: true
   loot-id: loot-generic
@@ -244,6 +290,7 @@ ManEatingPlant:
   entity-type: CREEPER
   is-mean: true
   is-baby: true
+  is-headshottable: false
   loot-id: loot-generic
   equipment:
     helmet:
@@ -257,6 +304,7 @@ Bee:
   entity-type: BEE
   is-mean: true
   is-baby: true
+  is-headshottable: false
   loot-id: loot-generic
 
 AngryMinerSkeleton:
@@ -266,6 +314,7 @@ AngryMinerSkeleton:
   speed: 1
   entity-type: STRAY
   is-mean: true
+  is-headshottable: true
   loot-id: loot-generic
   equipment:
     main:
@@ -292,6 +341,7 @@ Rookie:
   knockback: 0
   entity-type: ZOMBIE
   is-mean: true
+  is-headshottable: true
   loot-id: random-low-tier-armor
   equipment:
     helmet:
@@ -309,13 +359,14 @@ Rookie:
 
 
 BabySpider:
-  hp: 5
+  hp: 4
   enemy-class: BabySpider
   name: "§4Baby Spider"
   damage: 1
   speed: 1
   entity-type: CAVE_SPIDER
   is-mean: true
+  is-headshottable: false
   loot-id: loot-generic
 
 MotherSpider:
@@ -326,6 +377,7 @@ MotherSpider:
   speed: 1
   entity-type: SPIDER
   is-mean: true
+  is-headshottable: false
   loot-id: loot-generic
   death-spawn:
     enemy-id: BabySpider
@@ -339,6 +391,8 @@ CaveWarden:
   entity-type: WARDEN
   knockback: 0
   is-mean: true
+  is-headshottable: true
+  head-size: 0.5
   loot-id: loot-cavewarden
 
 SuperWolf:
@@ -348,6 +402,7 @@ SuperWolf:
   speed: 1.75
   entity-type: WOLF
   is-mean: false
+  is-headshottable: false
   mob-life-duration: 200
 
 SuperHusk:
@@ -358,6 +413,7 @@ SuperHusk:
   entity-type: HUSK
   is-mean: false
   mob-life-duration: 1000
+  is-headshottable: true
   main:
     type: WEAPON
     weapon-type: Knife
@@ -374,6 +430,7 @@ SuperSilverfish:
   entity-type: SILVERFISH
   is-mean: false
   mob-life-duration: 200
+  is-headshottable: false
 
 
 DynamiteEntity:
@@ -388,18 +445,20 @@ DynamiteEntity:
   speed: 0
   entity-type: ARMOR_STAND
   loot-id: empty
+  is-headshottable: false
 
 Broodmother:
-  hp: 400
+  hp: 300
   name: "§4Broodmother"
   enemy-class: Broodmother
-  damage: 8
+  damage: 5
   knockback: 0
   particle: VILLAGER_ANGRY
-  speed: 2
+  speed: 1.5
   entity-type: SPIDER
   is-mean: true
   loot-id: loot-generic
+  is-headshottable: false
   death-spawn:
     enemy-id: BabySpider
     amount: 15~20
@@ -407,13 +466,14 @@ Broodmother:
 CorruptedMiner:
   hp: 250
   name: "§4Corrupted Miner"
-  damage: 10
+  damage: 5
   speed: 1.5
   knockback: 0
   particle: VILLAGER_ANGRY
   entity-type: ZOMBIE
   is-mean: true
   loot-id: random-low-tier-armor
+  is-headshottable: true
   equipment:
     main:
       type: ITEM
@@ -433,3 +493,26 @@ CorruptedMiner:
     boots:
       type: ARMOR
       armor-type: RookieBoots
+
+
+ShopKeeper:
+  hp: 80
+  enemy-class: ShopKeeper
+  speed: 2
+  damage: 4
+  entity-type: VINDICATOR
+  is-headshottable: true
+  head-size: 0.3125
+  is-mean: true
+  loot-id: loot-generic
+
+BabySpiderBroodmother:
+  hp: 4
+  enemy-class: BabySpider
+  name: "§4Baby Spider Broodmother"
+  damage: 2
+  speed: 1.5
+  entity-type: CAVE_SPIDER
+  is-mean: true
+  loot-id: loot-generic
+  mob-life-duration: 250

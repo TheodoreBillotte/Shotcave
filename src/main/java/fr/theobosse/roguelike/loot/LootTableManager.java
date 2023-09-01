@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
@@ -60,7 +61,6 @@ public class LootTableManager {
             DebugUtil.warning("Loot table '" + this.name + "' contains 'name' field, did you mean random-type ?");
         }
 
-
         RandomLaw law = null;
         switch (randomType) {
             case DROP -> law = new RandomLawDrop();
@@ -68,9 +68,7 @@ public class LootTableManager {
                 Vector2i quantity = ConfigUtils.getRange(configSection, "quantity", 1);
                 law = new RandomLawWeighted(quantity.x, quantity.y);
             }
-            default -> {
-                DebugUtil.warning("LootTableManager.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
-            }
+            default -> DebugUtil.warning("LootTableManager.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
         }
         randomLaw = law;
     }
@@ -124,6 +122,11 @@ public class LootTableManager {
         }
     }
 
+    /**
+     * Returns an ItemStack from a loot entry configuration. Please note that this doesn't return a random item.
+     * @param entryConfig The configuration section to read from
+     * @return The ItemStack corresponding to the configuration section
+     */
     public static ItemStack getItemFromLootEntry(ConfigurationSection entryConfig) {
         LootEntry lootEntry = getLootEntry(entryConfig);
         if (lootEntry == null) {
@@ -155,7 +158,19 @@ public class LootTableManager {
         return this.randomLaw.getRandomItems(this.lootEntries);
     }
 
-    public void dropRandomItems(Location location) {
-        this.randomLaw.dropRandomItems(this.lootEntries, location);
+    public ArrayList<Item> dropRandomItems(Location location) {
+        return this.randomLaw.dropRandomItems(this.lootEntries, location);
+    }
+
+    public ArrayList<LootEntry> getLootEntries() {
+        return lootEntries;
+    }
+
+    public RandomLaw getRandomLaw() {
+        return randomLaw;
+    }
+
+    public String getName() {
+        return name;
     }
 }

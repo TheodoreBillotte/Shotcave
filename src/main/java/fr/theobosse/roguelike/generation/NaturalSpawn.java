@@ -13,7 +13,6 @@ import org.bukkit.entity.Entity;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 public class NaturalSpawn {
@@ -50,8 +49,8 @@ public class NaturalSpawn {
         throw new IllegalStateException("No mob found");
     }
 
-    public Entity spawnMob(@Nullable Game game, Location loc, int floor) {
-        if (new Random().nextInt(100) > mobSpawnChance * game.getPlayers().size()) return null;
+    public Entity spawnMob(@Nullable Game game, Location loc, int floor, final DungeonGenerator.GenerationRoomType roomType) {
+        if (game.getRandom().nextInt(100) > (mobSpawnChance * game.getPlayers().size() * (roomType == DungeonGenerator.GenerationRoomType.ROOM ? 1: 1.5))) return null;
         World world = loc.getWorld();
         if (world == null) return null;
 
@@ -61,12 +60,12 @@ public class NaturalSpawn {
             if (!(world.getBlockAt(loc.getBlockX(), yPos, loc.getBlockZ()).getType().isSolid() ||
                     world.getBlockAt(loc.getBlockX(), yPos + 1, loc.getBlockZ()).getType().isSolid()) &&
                     world.getBlockAt(loc.getBlockX(), yPos - 1, loc.getBlockZ()).getType().isSolid())
-                return getRandomMob().spawn(loc.clone().add(.5, y, .5), game);
+                return getRandomMob().spawn(loc.clone().add(.5, y, .5), game, roomType.equals(DungeonGenerator.GenerationRoomType.ROOM));
         }
         return null;
     }
 
-    public void spawnMobs(Game game, Level level, MazeInfo generation, Location loc, List<Entity> mobs) {
+    public void spawnMobs(Game game, MazeInfo generation, Location loc) {
         Location spawnLoc = loc.clone();
 
         Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
@@ -79,19 +78,17 @@ public class NaturalSpawn {
                     if (ix >= start.x - protection && ix <= start.x + protection && iz >= start.z - protection && iz <= start.z + protection)
                         continue;
                     roomType = generation.maze()[ix][iz];
-                    if (!(roomType == DungeonGenerator.GenerationRoomType.ROOM || roomType == DungeonGenerator.GenerationRoomType.BRANCH))
+                    if (!(roomType == DungeonGenerator.GenerationRoomType.ROOM || roomType == DungeonGenerator.GenerationRoomType.BRANCH || roomType == DungeonGenerator.GenerationRoomType.TREASURE))
                         continue;
 
                     for (int x = 0; x < level.getRoomSize(); x++) {
                         for (int z = 0; z < level.getRoomSize(); z++) {
 
                             Location blockLoc = spawnLoc.clone().add(ix * level.getRoomSize() + x, 0, iz * level.getRoomSize() + z);
+                            final DungeonGenerator.GenerationRoomType finalRoomType = roomType;
                             Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
-                                for (int floor = 0; floor < level.getFloors(); floor++) {
-                                    Entity mob = spawnMob(game, blockLoc, floor);
-                                    if (mob != null)
-                                        mobs.add(mob);
-                                }
+                                for (int floor = 0; floor < level.getFloors(); floor++)
+                                    spawnMob(game, blockLoc, floor, finalRoomType);
                             });
                         }
                     }

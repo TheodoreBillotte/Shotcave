@@ -4,8 +4,6 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.tools.ItemLore;
 import fr.theobosse.roguelike.sound.SoundPlayer;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -213,17 +211,24 @@ public abstract class Gun extends Weapon {
 
     }
 
-    public void onHit(LivingEntity shooter, Damageable hitEntity) {
-        Enemy enemy = Enemy.getEnemy(hitEntity);
+    public void onGunHit(LivingEntity shooter, Damageable victim, Location hitLocation) {
+        Enemy enemy = Enemy.getEnemy(victim);
+
+        double damageVal = this.computeExtraDamage(shooter, victim, hitLocation);
+
         if (enemy != null) {
-            double armorDamageBoost = Armor.getBulletDamage(shooter);
-            double damage = getDamage() * (1 + (armorDamageBoost / 100));
-            enemy.damage(hitEntity, shooter, damage, DamageReason.RAYCAST);
-            this.applyEffects(enemy, hitEntity);
+            enemy.damage(victim, shooter, damageVal, DamageReason.RAYCAST, hitLocation);
+            this.applyEffects(enemy, victim);
         } else {
-            hitEntity.damage(getDamage());
+            victim.damage(damageVal);
         }
     }
+
+    @Override
+    protected double getArmorDamageBoost(LivingEntity shooter) {
+        return Armor.getBulletDamage(shooter);
+    }
+
 
     public int getMaxAmmo() {
         return maxAmmo;

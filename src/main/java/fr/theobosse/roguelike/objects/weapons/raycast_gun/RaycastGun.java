@@ -4,15 +4,12 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.LootCrate;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
-import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.MainHand;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
@@ -175,18 +172,13 @@ public class RaycastGun extends Gun {
             Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
             world.playSound(hitLocation, hitSound, 0.5f, 1f);
 
-            // Sounds
-            // Offset sound in time to give the feeling that it travelled
-//                Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
-//                        world.playSound(hitLocation, hitSound, 0.5f, 1f), Math.min(3, (int) hitDistance));
-
         } else if (rayTraceResult.getHitEntity() != null) {
             // Hit entity
             Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
-            if (Enemy.isEnemyTypeClassToPleaseGaspard(hitEntity) && ((Mob)hitEntity).getTarget() == null){
-                ((Mob)hitEntity).setTarget(shooter);
-            }
-            this.onHit(shooter, hitEntity);
+//            if (Enemy.isEnemyTypeClassToPleaseGaspard(hitEntity) && ((Mob)hitEntity).getTarget() == null){
+//                ((Mob)hitEntity).setTarget(shooter);
+//            }
+            this.onGunHit(shooter, hitEntity, rayTraceResult.getHitPosition().toLocation(shooter.getWorld()));
 
         }
     }

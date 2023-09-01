@@ -33,7 +33,9 @@ public class PurgeCommand implements CommandExecutor {
                     if (dataManager.containsString("game")) {
                         Game game = GameManager.getGame(dataManager.getString("game"));
                         if (game != null) {
-                            game.getMobs().remove(entity);
+                            game.getEntities().remove(entity);
+                            if (dataManager.containsBoolean("is-important") && dataManager.getBoolean("is-important"))
+                                game.subRemainingMobs(1);
                         }
                     }
                     entity.remove();

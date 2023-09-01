@@ -6,7 +6,6 @@ import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 
 public class BabySpider extends Enemy {
     public BabySpider(ConfigurationSection config) {
@@ -14,9 +13,9 @@ public class BabySpider extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity spider = ClimblessCaveSpider.spawn(loc);
-        assignProperties(spider, game, isBoss, summoner);
+        assignProperties(spider, game, isBoss, summoner, isImportant);
 
         return spider;
     }

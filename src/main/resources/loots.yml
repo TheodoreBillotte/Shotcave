@@ -3,6 +3,13 @@ empty:
     1:
       type: EMPTY
 
+just-a-key-dont-ask:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: KEY
+      weight: 3
+
 random-collectible:
   random-type: WEIGHTED
   entries:
@@ -150,6 +157,14 @@ barrel:
 
 
 ########################### Enemy loot ################################
+
+loot-generic-light:
+  random-type: DROP
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-collectible
+      probability: 5
 
 loot-generic:
   random-type: DROP

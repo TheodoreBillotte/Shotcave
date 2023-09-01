@@ -7,7 +7,6 @@ import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.boss.BarColor;
@@ -36,13 +35,10 @@ public class GameRunnable extends BukkitRunnable {
     public void run() {
         game.getScoreboardManager().updateScoreboard();
 
-        if (game.getLevelSpawnedMobs() == 0)
-            game.setLevelSpawnedMobs(game.getMobs().size());
-
         // Update boss bar
-        double percentageLeft = ((double) game.getMobs().size() / (double) game.getLevelSpawnedMobs());
-        if (percentageLeft < 0.0 || percentageLeft > 1.0)
-            DebugUtil.warning("GameRunnable.run: percentageLeft not in range [0, 1]");
+        double percentageLeft = ((double) game.getRemainingMobs() / (double) game.getLevelSpawnedMobs());
+//        if (percentageLeft < 0.0 || percentageLeft > 1.0)
+//            DebugUtil.warning("GameRunnable.run: percentageLeft not in range [0, 1]");
         updateBossBar(GameMath.clamp(percentageLeft, 0.0, 1.0));
 
         if (game.getPlayers().isEmpty()) {
@@ -55,7 +51,7 @@ public class GameRunnable extends BukkitRunnable {
             return;
         }
 
-        for (Entity entity: game.getMobs()) {
+        for (Entity entity: game.getEntities()) {
             // Runnable entities
             Enemy enemy = Enemy.getEnemy(entity);
             if (enemy instanceof RunnableEnemy runnableEnemy) {
@@ -138,9 +134,9 @@ public class GameRunnable extends BukkitRunnable {
     private void updateBossBar(double percentageKilled) {
 
         if (state.equals(LevelState.CLEARING)) {
-            game.getProgressBossBar().setProgress(percentageKilled);
+            game.getProgressBossBar().setProgress(GameMath.clamp(percentageKilled, 0, 1));
             game.getProgressBossBar().setColor(BarColor.YELLOW);
-            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getMobs().size()));
+            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getRemainingMobs()));
 
         }
         if (state.equals(LevelState.BOSS)) {

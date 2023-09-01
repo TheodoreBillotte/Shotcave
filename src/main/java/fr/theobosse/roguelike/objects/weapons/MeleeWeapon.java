@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -34,7 +35,6 @@ public class MeleeWeapon extends Weapon {
 
     public void onMeleeAttack(@NotNull Player player, @Nullable Entity victim) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
-
         if (player.getCooldown(itemStack.getType()) > 0) {
             return;
         }
@@ -44,7 +44,12 @@ public class MeleeWeapon extends Weapon {
         // Apply effects
         Enemy enemy = Enemy.getEnemy(victim);
         if (enemy != null) {
-            applyEffects(enemy, victim);
+            this.applyEffects(enemy, victim);
         }
+    }
+
+    @Override
+    protected double getArmorDamageBoost(LivingEntity shooter) {
+        return Armor.getBulletDamage(shooter);
     }
 }

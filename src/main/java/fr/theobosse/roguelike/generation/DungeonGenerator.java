@@ -1,10 +1,12 @@
 package fr.theobosse.roguelike.generation;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.generation.generators.Generator;
 import fr.theobosse.roguelike.generation.generators.Generators;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -60,7 +62,7 @@ public class DungeonGenerator {
         mov.y = x;
     }
 
-    public MazeInfo generate(Location location, int size, Vector3i start) {
+    public MazeInfo generate(Game game, Location location, int size, Vector3i start) {
         GenerationRoomType[][] maze = new GenerationRoomType[size][size];
         Generator generator;
         clearMaze(maze);
@@ -84,7 +86,7 @@ public class DungeonGenerator {
                         roomsToSpawn.add(new Vector2i(i, j));
 
         Location roomsLoc = location.clone();
-        new GenerationScheduler(this, roomsToSpawn, maze, roomsLoc).runTaskTimer(RogueLike.instance, 0, 1);
+        new GenerationScheduler(game, this, roomsToSpawn, maze, roomsLoc).runTaskTimer(RogueLike.instance, 0, 1);
         return info;
     }
 
@@ -331,8 +333,10 @@ public class DungeonGenerator {
         private final GenerationRoomType[][] maze;
         private final DungeonGenerator generator;
         private final Location roomsLoc;
+        private final Game game;
 
-        public GenerationScheduler(DungeonGenerator generator, ArrayList<Vector2i> roomsToSpawn, DungeonGenerator.GenerationRoomType[][] maze, Location roomsLoc) {
+        public GenerationScheduler(Game game, DungeonGenerator generator, ArrayList<Vector2i> roomsToSpawn, DungeonGenerator.GenerationRoomType[][] maze, Location roomsLoc) {
+            this.game = game;
             this.generator = generator;
             this.roomsToSpawn = roomsToSpawn;
             this.maze = maze;
@@ -342,6 +346,10 @@ public class DungeonGenerator {
         @Override
         public void run() {
             if (roomsToSpawn.isEmpty()) {
+                if (game != null) {
+                    game.broadcast(Text.get("game.level-generated"));
+                    game.setGenerationDone(true);
+                }
                 this.cancel();
                 return;
             }

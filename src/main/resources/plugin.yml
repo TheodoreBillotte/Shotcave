@@ -6,6 +6,7 @@ prefix: RogueLike
 authors: [ Theobosse, Yolwoocle, Gouspourd ]
 description: Roguelike Minecraft plugin by a bunch of dumb people :))))
 website: yolwoocle.github.io
+softdepend: [ Multiverse-Core, WorldEdit ]
 commands:
   weapon:
     aliases: [ wp ]
@@ -61,3 +62,6 @@ commands:
   shopdisplay:
     usage: /shopdisplay
     description: Manage shop displays
+  key:
+    usage: /key [@drop]
+    description: Manage keys

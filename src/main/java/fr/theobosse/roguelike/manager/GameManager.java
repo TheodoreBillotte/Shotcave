@@ -45,6 +45,8 @@ public class GameManager {
     }
 
     public static Game getGame(Entity entity) {
+        if (entity == null)
+            return null;
         if (entity instanceof Player player) {
             return getGame(player);
         } else {

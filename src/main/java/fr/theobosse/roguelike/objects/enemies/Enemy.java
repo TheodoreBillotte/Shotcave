@@ -35,6 +35,7 @@ import org.joml.Vector2i;
 import org.joml.Vector3d;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -455,12 +456,13 @@ public class Enemy {
         Location loc = entity.getLocation();
 
         //((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
-        getLootTableManager().dropRandomItems(entity.getLocation());
+        List<Item> loots = getLootTableManager().dropRandomItems(entity.getLocation());
 
         if (data.containsString("game")) {
             Game game = GameManager.getGame(data.getString("game"));
             if (game != null) {
                 game.getEntities().remove(entity);
+                game.getEntities().addAll(loots);
 
                 if (data.containsBoolean("is-boss") && data.getBoolean("is-boss"))
                     game.setBoss(null);

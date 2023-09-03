@@ -1,6 +1,7 @@
-package fr.theobosse.roguelike.objects.enemies;
+package fr.theobosse.roguelike.objects.enemies.boss;
 
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.TextUtil;
@@ -56,8 +57,8 @@ public class BurningSkeleton extends RunnableEnemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
-        Entity entity = super.spawn(loc, game, isBoss, summoner);
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+        Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
 
         DataManager data = new DataManager(entity);
         data.setString("fire-blocks", "");

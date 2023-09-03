@@ -1,14 +1,6 @@
 language-id: fr
 language-name: Français
 language-name-english: French
-  
-  game.
-  weapon.FireballLauncher.description
-  ammo.collected-notif
-  money.collected-notif
-  enemy.BurningSkeleton
-  weapon.FireballLauncher
-  health.collected-notif
 
 weapon:
   Pistol:

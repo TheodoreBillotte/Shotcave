@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.death.Death;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.EntityUtil;
+import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
@@ -110,6 +111,18 @@ public class GamePlayer {
 
     public boolean isAlive() {
         return this.state == PlayerState.ALIVE;
+    }
+
+    public static boolean isAttackablePlayer(Entity entity) {
+        return entity instanceof Player player && isAttackable(player);
+    }
+    public static boolean isAttackable(Player player) {
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null) {
+            return player.getGameMode().equals(GameMode.ADVENTURE) || player.getGameMode().equals(GameMode.SURVIVAL);
+        }
+
+        return gamePlayer.isAlive();
     }
 
     public void reset() {

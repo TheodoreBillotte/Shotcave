@@ -4,11 +4,15 @@ import com.ibm.icu.impl.coll.CollationLoader;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.StringUtil;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Debug;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -49,6 +53,12 @@ public class GameUtil {
         return completions;
     }
 
+    /**
+     * Does a raytrace to determine the location of melee damage on a specific entity
+     * @param player The player
+     * @param victim The victim
+     * @return The location of the damage or `null` if no point was found
+     */
     @Nullable
     public static Location raytraceDamageLocation(Player player, Entity victim) {
         RayTraceResult result = player.getWorld().rayTraceEntities(
@@ -58,5 +68,12 @@ public class GameUtil {
             return result.getHitPosition().toLocation(player.getWorld());
         }
         return null;
+    }
+
+    public static Location getLocationPointingAt(Location inputLoc, Entity nearbyEnt) {
+        Vector direction = nearbyEnt.getLocation().toVector().clone().subtract(inputLoc.toVector().clone());
+        direction = direction.normalize();
+        Location outputDir = inputLoc.clone().setDirection(direction);
+        return outputDir;
     }
 }

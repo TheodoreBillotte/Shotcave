@@ -83,7 +83,7 @@ public class SummonerGun extends Gun {
                 spawnLocation = eyeLocation.add(shootDirection.multiply(range));
             }
 
-            Entity ally = mob.spawn(spawnLocation, shooter);
+            Entity ally = mob.spawn(spawnLocation, shooter); // TODO: add game ?
             if (ally instanceof Tameable tameable && shooter instanceof AnimalTamer tamer) {
                 tameable.setOwner(tamer);
             }

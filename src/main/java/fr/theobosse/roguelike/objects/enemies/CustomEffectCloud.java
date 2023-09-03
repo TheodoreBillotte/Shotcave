@@ -1,0 +1,80 @@
+package fr.theobosse.roguelike.objects.enemies;
+
+import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.tools.ConfigUtils;
+import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import org.bukkit.Color;
+import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.AreaEffectCloud;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.potion.PotionEffect;
+
+public class CustomEffectCloud extends RunnableEnemy {
+    private final double cloudRadiusOnUse;
+    private final double radiusPerTick;
+    private Color cloudColor;
+    private final int cloudMaxSpawnDelay;
+    private final int cloudDuration;
+    private final double cloudRadius;
+    private final int cloudDurationOnUse;
+//    private final Particle cloudParticle;
+    private final boolean cloudIsSingleUse;
+    private final PotionEffect potionEffect;
+
+    public CustomEffectCloud(ConfigurationSection config) {
+        super(config);
+        this.potionEffect = ConfigUtils.getPotionEffect(config.getConfigurationSection("effect"));
+        this.cloudMaxSpawnDelay = config.getInt("cloud.spawn-delay", 20);
+//        if (config.contains("cloud.particle"))
+//            this.cloudParticle = Particle.valueOf(config.getString("cloud.particle", "SPELL"));
+//        else
+//            this.cloudParticle = null;
+        this.cloudColor = ConfigUtils.getColor(config.getConfigurationSection("cloud.color"));
+        this.cloudDuration = config.getInt("cloud.duration", 200);
+        this.cloudRadius = config.getDouble("cloud.radius", 3);
+        this.cloudDurationOnUse = config.getInt("cloud.duration-on-use", 20*5);
+        this.cloudIsSingleUse = config.getBoolean("cloud.is-single-use", false);
+        this.cloudRadiusOnUse = config.getDouble("cloud.radius-on-use", 0.5);
+        this.radiusPerTick = config.getDouble("cloud.radius-per-tick", 0);
+    }
+
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+        Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
+
+        DataManager dataManager = new DataManager(entity);
+        dataManager.setInt("spawn-delay", this.cloudMaxSpawnDelay);
+
+        return entity;
+    }
+
+    @Override
+    public void run(int deltaTimeTicks, Entity entity) {
+        DataManager dataManager = new DataManager(entity);
+        dataManager.sub("spawn-delay", deltaTimeTicks);
+
+        entity.getWorld().spawnParticle(Particle.CRIT, entity.getLocation(), 30);
+
+        if (dataManager.getInt("spawn-delay") < 0) {
+            AreaEffectCloud cloud = entity.getWorld().spawn(entity.getLocation(), AreaEffectCloud.class);
+            cloud.setWaitTime(0);
+//            cloud.setColor(this.cloudColor);
+            cloud.setColor(Color.AQUA);
+            cloud.addCustomEffect(this.potionEffect, false);
+            cloud.setRadius((float) this.cloudRadius);
+            cloud.setDuration(this.cloudDuration);
+            if (this.cloudIsSingleUse)
+                cloud.setDurationOnUse(this.cloudDuration + 200);
+            else
+                cloud.setDurationOnUse(this.cloudDurationOnUse);
+
+            cloud.setRadiusPerTick((float) this.radiusPerTick);
+            cloud.setRadiusOnUse((float) this.cloudRadiusOnUse);
+
+            this.die(entity);
+        }
+    }
+}

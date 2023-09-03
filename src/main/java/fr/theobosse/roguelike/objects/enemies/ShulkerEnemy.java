@@ -16,8 +16,8 @@ public class ShulkerEnemy extends Enemy {
         super(config);
     }
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
-        Entity entity = super.spawn(loc, game, isBoss, summoner);
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+        Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
         if (!(entity instanceof Shulker shulker))
             return entity;
 

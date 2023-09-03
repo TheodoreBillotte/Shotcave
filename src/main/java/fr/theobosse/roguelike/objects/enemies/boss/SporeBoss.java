@@ -1,7 +1,9 @@
-package fr.theobosse.roguelike.objects.enemies;
+package fr.theobosse.roguelike.objects.enemies.boss;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.objects.enemies.custom_entities.ClimblessSpider;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.objects.weapons.raycast_gun.RaycastGun;
@@ -25,8 +27,8 @@ public class SporeBoss extends RunnableEnemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
-        Entity mob = super.spawn(loc, game, isBoss, summoner);
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+        Entity mob = super.spawn(loc, game, isBoss, summoner, isImportant);
 
         DataManager dataManager = new DataManager(mob);
 
@@ -65,11 +67,9 @@ public class SporeBoss extends RunnableEnemy {
                 Vector shootDirection = new Vector( Math.cos(angle), 0, Math.sin(angle));
                 Weapon weapon = Weapon.getWeapon("EnemyShotgun");
                 if (weapon == null || !(weapon instanceof RaycastGun)){
-                    DebugUtil.broadcast("not a valid weapon");
                     return;
                 }
                 if (!(entity instanceof LivingEntity)){
-                    DebugUtil.broadcast("need LivingEntity");
                     return;
                 }
                 BukkitRunnable runnable = new RaycastTravellingBullet(GameUtil.findLowestSolidBlock(location).add(0,0.3,0), shootDirection, 15 , (RaycastGun)Weapon.getWeapon("EnemyShotgun"), (LivingEntity) entity);
@@ -79,10 +79,8 @@ public class SporeBoss extends RunnableEnemy {
 
         if (dataManager.getDouble("slime-cooldown") <= 0 && enemy.getLife()*2/3 >= dataManager.getDouble("life")){
             dataManager.setDouble("slime-cooldown", 20*10);
-            DebugUtil.broadcast("SPAWN !");
             for (Entity nearbyEntity : entity.getNearbyEntities(15, 2, 15)) {
                 if (nearbyEntity instanceof Player player){
-                    DebugUtil.broadcast("Player found");
                     int nbspawn = 3;
                     if (enemy.getLife()/3 >= dataManager.getDouble("life"))nbspawn = 5;
                     Double step = (Math.PI*2)/nbspawn;
@@ -91,7 +89,6 @@ public class SporeBoss extends RunnableEnemy {
                         Vector spawnDirection = new Vector( Math.cos(angle), 0, Math.sin(angle));
 
                         Entity slime = Enemy.getEnemy("BabySpiderBroodmother").spawn(player.getLocation().clone().add(spawnDirection.multiply(3.5)));
-                        DebugUtil.broadcast("1 spawn");
                         ((Mob)slime).setTarget(player);
 
                     }

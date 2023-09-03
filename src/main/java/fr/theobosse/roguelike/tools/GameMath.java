@@ -1,10 +1,15 @@
 package fr.theobosse.roguelike.tools;
 
 import org.bukkit.util.EulerAngle;
+import org.joml.Vector2i;
 
 import java.util.Random;
 
 public class GameMath {
+    public static int randint(Vector2i vector) {
+        return randint(vector.x, vector.y);
+    }
+
     public static int randint(int min, int max) {
         if (min > max) {
             throw new IllegalArgumentException("max must be greater than min");
@@ -12,6 +17,15 @@ public class GameMath {
 
         Random r = new Random();
         return r.nextInt((max - min) + 1) + min;
+    }
+
+    public static double randDouble(double min, double max) {
+        if (min > max) {
+            throw new IllegalArgumentException("max must be greater than min");
+        }
+
+        Random r = new Random();
+        return r.nextDouble((max - min) + 1) + min;
     }
 
     public static double randomDouble() {
@@ -25,6 +39,11 @@ public class GameMath {
     public static double clamp(double val, double min, double max) {
         return Math.min(Math.max(val, min), max);
     }
+
+    public static float clamp(float val, float min, float max) {
+        return Math.min(Math.max(val, min), max);
+    }
+
 
     /**
      * Returns a EulerAngle in radians from degree input.

@@ -3,15 +3,20 @@ package fr.theobosse.roguelike.commands;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.GameUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-public class PurgeCommand implements CommandExecutor {
+import java.util.List;
+
+public class PurgeCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (!(commandSender instanceof Player player)) {
@@ -20,11 +25,14 @@ public class PurgeCommand implements CommandExecutor {
         }
 
         boolean killFlag = args.length >= 1 && args[0].equals("kill");
+        boolean countFlag = args.length >= 1 && args[0].equals("count");
 
         int numEntities = 0;
         for (Entity entity : player.getWorld().getEntities()) {
             if (!(entity instanceof Player)) {
                 numEntities += 1;
+                if (countFlag)
+                    continue;
 
                 if (killFlag && entity instanceof Damageable damageable) {
                     damageable.setHealth(0.0);
@@ -48,4 +56,12 @@ public class PurgeCommand implements CommandExecutor {
         return true;
     }
 
+    @Nullable
+    @Override
+    public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        if (args.length == 1) {
+            return GameUtil.getCommandCompletions(args[0], "kill", "count");
+        }
+        return null;
+    }
 }

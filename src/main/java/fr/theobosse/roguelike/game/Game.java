@@ -102,7 +102,7 @@ public class Game {
 
             dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
             Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
-                beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, 0, 2), Text.get("game.nametag-start-tutorial"));
+                beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
                 join(host);
             });
         });
@@ -246,6 +246,10 @@ public class Game {
         GameManager.removePlayer(gamePlayer);
         players.remove(gamePlayer);
 
+    }
+
+    public String getName() {
+        return this.getHost().getName();
     }
 
     public GamePlayer getGamePlayer(Player player) {

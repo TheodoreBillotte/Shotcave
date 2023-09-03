@@ -58,7 +58,7 @@ public abstract class Weapon {
 
         ConfigurationSection itemSection = section.getConfigurationSection("item");
         if (itemSection == null) {
-            String name = (section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath();
+            String name = (section.getCurrentPath() == null) ? "[null]" : section.getCurrentPath();
             RogueLike.instance.getLogger().warning("WARNING: no item section found for '" +
                     name + "' weapon. Aborting constructor of Weapon."
             );
@@ -71,7 +71,7 @@ public abstract class Weapon {
         this.description = Text.get("weapon." + section.getName() + ".description");
         if (!section.contains("category")) {
             DebugUtil.warning("Weapon.<init>: no category provided for '" +
-                    ((section.getCurrentPath() == null) ? "[NULL]" : section.getCurrentPath())
+                    ((section.getCurrentPath() == null) ? "[null]" : section.getCurrentPath())
                     + "' weapon. Aborting constructor of Weapon."
             );
             return;

@@ -2,6 +2,8 @@ package fr.theobosse.roguelike.manager;
 
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
+import fr.theobosse.roguelike.tools.DataManager;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,6 +31,13 @@ public class GameManager {
 
     public static boolean isGamePlayer(Player player) {
         return getGamePlayer(player) != null;
+    }
+
+    @Nullable
+    public static Game getGame(Entity entity) {
+        DataManager data = new DataManager(entity);
+        Game game = GameManager.getGame(data.getString("game"));
+        return game;
     }
 
     @Nullable

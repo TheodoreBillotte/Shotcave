@@ -88,8 +88,8 @@ weapon:
     description: you're such a hacker
 
   lore:
-    ammo: "§6⛄ Ammo: §f{0}/{1} {2}"
-    damage: "§4☠ Damage: §a{0} ❤"
+    ammo: "§6⛄ §lAmmo§r§6: §f{0}/{1} {2}"
+    damage: "§4☠ §lDamage§r§4: §a{0} ❤"
     damage-per-sec: "§4☠ Damage: §a{0} ❤/s§7"
     damage-per-shot: "§4☠ Damage per shot: §a{0} ❤§7 ({1} × {2} ❤)"
     cooldown: "§d\uD83E\uDDEA Cooldown: §a{0}s"
@@ -228,6 +228,7 @@ command:
     structure-does-not-exist: "§cThis game structure doesn't exist."
 
     creating: "§2★ Creating game..."
+    generating: "§2★ Generating level..."
     created-confirm: "§a★ You created a game."
     created-join: "§a★ Other players can join using §2/game join {0}"
     created-start: "§a★ Start the game using §2/game start"
@@ -258,8 +259,9 @@ game:
   player-fainted: "§6⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
   player-died: "§c☠§l {0} died!"
   you-are-ghost: "You are currently a ghost!"
+
   generation-not-done: "§cGeneration not done."
-  level-generated: "§a§lLevel generated."
+  level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/game start"
 
   sidebar:
     fainted: "§6FAINTED §7{0}s"

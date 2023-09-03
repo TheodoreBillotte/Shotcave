@@ -49,13 +49,13 @@ public class ProjectileLandingEvent implements Listener {
 
         if (!projData.containsString("summon-mob")) return;
 
-        Enemy mob = Enemy.getEnemy(projData.getString("summon-mob"));
+        Enemy enemy = Enemy.getEnemy(projData.getString("summon-mob"));
         Player player = Bukkit.getPlayer(UUID.fromString(projData.getString("shooter-id")));
 
         if (player == null) return;
-        if (mob == null) return;
+        if (enemy == null) return;
 
-        Entity ally = mob.spawn(location, player);
+        Entity ally = enemy.spawn(location, player); //TODO: add game ?
 
         if (ally instanceof Tameable tameable) {
             tameable.setOwner(player);

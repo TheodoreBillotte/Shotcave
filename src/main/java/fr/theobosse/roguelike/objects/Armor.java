@@ -51,7 +51,7 @@ public class Armor extends ItemStack {
         ConfigurationSection itemSection = config.getConfigurationSection("item");
 
         if (itemSection == null) {
-            String name = (config.getCurrentPath() == null) ? "[NULL]" : config.getCurrentPath();
+            String name = (config.getCurrentPath() == null) ? "[null]" : config.getCurrentPath();
             RogueLike.instance.getLogger().warning("WARNING: no item section found for '" +
                     name + "' armor. Aborting constructor of Armor."
             );

@@ -1,11 +1,16 @@
 package fr.theobosse.roguelike.tools;
 
+import com.sun.jna.platform.unix.X11;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 
 public class ConfigUtils {
@@ -33,6 +38,17 @@ public class ConfigUtils {
                 section.getDouble("z", 0),
                 (float) section.getDouble("yaw", 0),
                 (float) section.getDouble("pitch", 0)
+        );
+    }
+
+
+    public static Color getColor(ConfigurationSection section) {
+        if (section == null)
+            return Color.BLACK;
+        return Color.fromRGB(
+                section.getInt("r", 0),
+                section.getInt("g", 0),
+                section.getInt("b", 0)
         );
     }
 
@@ -78,5 +94,25 @@ public class ConfigUtils {
             case "WILD" -> TrimPattern.WILD;
             default -> TrimPattern.COAST;
         };
+    }
+
+
+    public static PotionEffect getPotionEffect(@Nullable ConfigurationSection config) {
+        if (config == null)
+            return null;
+
+        String effectName = config.getString("type", "[null]");
+        int maxSpawnDelay = config.getInt("delay", 20);
+        int effectDuration = config.getInt("duration", 50);
+        int effectAmplifier = config.getInt("amplifier", 1);
+        boolean isEffectAmbient = config.getBoolean("ambient", false);
+        boolean isEffectShowParticle = config.getBoolean("particles", false);
+
+        PotionEffectType effectType = PotionEffectType.getByName(effectName);
+        if (effectType == null) {
+            DebugUtil.warning("GameUtil.newPotionEffect: no PotionEffectType found with name '" + effectName + "'.");
+        }
+
+        return new PotionEffect(effectType, effectDuration, effectAmplifier, isEffectAmbient, isEffectShowParticle);
     }
 }

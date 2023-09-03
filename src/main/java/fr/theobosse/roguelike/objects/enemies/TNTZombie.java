@@ -21,8 +21,8 @@ public class TNTZombie extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
-        Entity entity = super.spawn(loc, game, isBoss, summoner);
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+        Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
 
         DataManager data = new DataManager(entity);
         data.setBoolean("has-exploded", false);

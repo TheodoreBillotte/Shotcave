@@ -15,8 +15,8 @@ public class BeeEnemy extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
-        Entity entity = super.spawn(loc, game, isBoss, summoner);
+    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+        Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
         assert entity instanceof Bee;
         Bee bee = (Bee) entity;
 

@@ -8,6 +8,10 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
+import fr.theobosse.roguelike.objects.enemies.boss.BeeQueen;
+import fr.theobosse.roguelike.objects.enemies.boss.Broodmother;
+import fr.theobosse.roguelike.objects.enemies.boss.BurningSkeleton;
+import fr.theobosse.roguelike.objects.enemies.boss.SporeBoss;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
@@ -94,7 +98,7 @@ public class Enemy {
 
         this.passengerId = config.getString("passenger", null);
 
-        this.isHeadshottable = config.getBoolean("is-headshottable", true);
+        this.isHeadshottable = config.getBoolean("is-headshottable", false);
         this.requiresHeadshot = config.getBoolean("requires-headshot", false);
         this.headSize = config.getDouble("head-size", 0.25);
 
@@ -169,7 +173,8 @@ public class Enemy {
                 case "ShulkerEnemy" ->    enemy = new ShulkerEnemy(enemyConfig);
                 case "SlimeEnemy" ->      enemy = new SlimeEnemy(enemyConfig);
                 case "BeeEnemy" ->        enemy = new BeeEnemy(enemyConfig);
-                case "BeeBoss" ->         enemy = new BeeBoss(enemyConfig);
+                case "BeeQueen" ->        enemy = new BeeQueen(enemyConfig);
+                case "CustomEffectCloud" -> enemy = new CustomEffectCloud(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
@@ -272,7 +277,10 @@ public class Enemy {
         if (game != null) {
             dataManager.setString("game", game.getHost().getName());
             game.getEntities().add(entity);
+        } else {
+            dataManager.setString("game", "[null]");
         }
+
         if (entity instanceof Ageable ageable) {
             if (this.isBaby)
                 ageable.setBaby();

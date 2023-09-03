@@ -8,6 +8,16 @@ Zombie:
   loot-id: loot-generic
   is-headshottable: true
 
+Dummy:
+  hp: 2000
+  damage: 1
+  speed: 0
+  knockback: 0
+  entity-type: ZOMBIE
+  is-mean: true
+  loot-id: loot-generic
+  is-headshottable: true
+
 HeadshotZombie:
   hp: 10
   name: "Zombie"
@@ -517,13 +527,32 @@ BabySpiderBroodmother:
   loot-id: loot-generic
   mob-life-duration: 250
 
-BeeBoss:
+BeeQueen:
   hp: 300
   entity-type: BEE
-  enemy-class: BeeBoss
+  enemy-class: BeeQueen
   damage: 4
   is-mean: true
   loot-id: loot-boss
+
+HoneyPatch:
+  entity-type: BLOCK_DISPLAY
+  enemy-class: CustomEffectCloud
+  cloud:
+#    particle: FALLING_HONEY
+    spawn-delay: 20
+    duration: 200
+    radius: 0.75
+    is-single-use: true
+    radius-on-use: 0
+    color:
+      r: 180
+      g: 90
+      b: 7
+  effect:
+    type: SLOW
+    duration: 100
+    amplifier: 3
 
 BigBadMushroomSpores:
   hp: 400

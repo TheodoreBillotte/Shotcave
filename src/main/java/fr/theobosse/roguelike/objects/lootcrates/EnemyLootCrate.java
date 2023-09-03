@@ -17,7 +17,7 @@ public class EnemyLootCrate extends LootCrate {
     public EnemyLootCrate(ConfigurationSection lootTableConfig) {
         super(lootTableConfig);
 
-        String enemyString = lootTableConfig.getString("enemy.id", "[NULL]");
+        String enemyString = lootTableConfig.getString("enemy.id", "[null]");
         this.enemyToSpawn = Enemy.getEnemy(enemyString);
         if (this.enemyToSpawn == null) {
             throw new IllegalStateException("EnemyLootCrate.<init>: enemy provided ('" + enemyString + "') is invalid");
@@ -37,6 +37,6 @@ public class EnemyLootCrate extends LootCrate {
     }
 
     protected void spawnEnemy(Block block, LivingEntity crateOpener) {
-        this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5));
+        this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5)); // TODO: add game ?
     }
 }

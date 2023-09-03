@@ -1,6 +1,8 @@
-package fr.theobosse.roguelike.objects.enemies;
+package fr.theobosse.roguelike.objects.enemies.boss;
 
 import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.objects.enemies.custom_entities.ClimblessSpider;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;

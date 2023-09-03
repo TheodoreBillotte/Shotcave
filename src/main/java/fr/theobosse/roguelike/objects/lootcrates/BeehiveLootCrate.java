@@ -16,11 +16,12 @@ public class BeehiveLootCrate extends EnemyLootCrate {
     }
 
     @Override
-    protected void spawnEnemy(Block block, LivingEntity crateOpener) {
+    protected Entity spawnEnemy(Block block, LivingEntity crateOpener) {
         Entity entity = this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5));
         assert entity instanceof Bee;
 
         Bee bee = (Bee) entity;
         bee.setTarget(crateOpener);
+        return bee;
     }
 }

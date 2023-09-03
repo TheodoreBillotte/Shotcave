@@ -15,12 +15,15 @@ import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BlockDataMeta;
@@ -131,12 +134,14 @@ public class GamePlayerEvent implements Listener {
         }
     }
 
-
     @EventHandler
     public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
         int slot = event.getSlot();
+        System.out.println(slot);
+//        slot = event.getHotbarButton();
+//        System.out.println(slot);
         ItemStack itemStack = event.getCurrentItem();
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (itemStack == null || gamePlayer == null || (!Weapon.isWeapon(itemStack) && !itemStack.getType().equals(Material.GRAY_DYE)))
@@ -190,8 +195,13 @@ public class GamePlayerEvent implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerDrop(PlayerDropItemEvent event) {
+        GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
+        if (gamePlayer == null) return;
+
         Item item = event.getItemDrop();
         item.setGlowing(true);
+        item.setInvulnerable(true);
+        gamePlayer.getGame().getEntities().add(item);
     }
 
     @EventHandler

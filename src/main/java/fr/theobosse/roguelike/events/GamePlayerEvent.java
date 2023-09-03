@@ -139,14 +139,13 @@ public class GamePlayerEvent implements Listener {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
         int slot = event.getSlot();
-        System.out.println(slot);
-//        slot = event.getHotbarButton();
-//        System.out.println(slot);
-        ItemStack itemStack = event.getCurrentItem();
+        int hotbarSlot = event.getHotbarButton();
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
-        if (itemStack == null || gamePlayer == null || (!Weapon.isWeapon(itemStack) && !itemStack.getType().equals(Material.GRAY_DYE)))
-            return;
-        if (slot < gamePlayer.getGame().getStructure().getMaxWeapons() && !gamePlayer.isGhost()) {
+        int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
+        if ((slot < maxWeapons ||
+                ((event.getAction().equals(InventoryAction.HOTBAR_SWAP) || event.getAction().equals(InventoryAction.HOTBAR_MOVE_AND_READD))
+                        && hotbarSlot < maxWeapons))
+                && !gamePlayer.isGhost()) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);
         }

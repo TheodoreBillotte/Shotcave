@@ -30,6 +30,10 @@ public class DungeonGenerator {
         this.random = new Random();
     }
 
+    public Random getRandom() {
+        return random;
+    }
+
     private void clearMaze(GenerationRoomType[][] maze) {
         for (int i = 0; i < maze.length; i++)
             for (int j = 0; j < maze.length; j++)

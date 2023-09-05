@@ -7,6 +7,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 // Should this be an interface instead ?
 public interface RandomLaw {
@@ -21,9 +22,10 @@ public interface RandomLaw {
 class RandomLawDrop implements RandomLaw {
     public ArrayList<ItemStack> getRandomItems(ArrayList<LootEntry> lootEntries) {
         ArrayList<ItemStack> outItemStacks = new ArrayList<>();
+        Random random = new Random();
         for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
-            double r = Math.random();
+            double r = random.nextDouble();
             if (r <= probability) {
                 if (lootEntry instanceof LootEntryLootTable) {
                     ArrayList<ItemStack> entryItemStacks = ((LootEntryLootTable) lootEntry).getItemStackList();
@@ -38,9 +40,10 @@ class RandomLawDrop implements RandomLaw {
 
     public ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
         ArrayList<Item> drops = new ArrayList<>();
+        Random random = new Random();
         for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
-            double r = Math.random();
+            double r = random.nextDouble();
             if (r <= probability) {
                 drops.addAll(lootEntry.dropItems(location));
             }

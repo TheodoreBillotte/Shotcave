@@ -1,6 +1,8 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
@@ -17,6 +19,8 @@ import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
+
+import java.util.Random;
 
 /**
  * Weapon that is capable of shooting and holding ammo.
@@ -108,6 +112,8 @@ public abstract class Gun extends Weapon {
 
         // Update lore
         this.update(itemStack);
+        Game game = GameManager.getGame(shooter);
+        Random random = game == null ? new Random() : game.getRandom();
 
         // Shoot bullet(s) (i.e. raycast, projectile, ...)
         for (int j = 0; j < weapon.getBurstCount(); j++) {
@@ -115,8 +121,8 @@ public abstract class Gun extends Weapon {
 
                 for (int i = 0; i < weapon.numberBullets; i++) {
                     Location location = shooter.getLocation().clone();
-                    location.setPitch(location.getPitch() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
-                    location.setYaw(location.getYaw() + (float) ((Math.random() * 2 - 1) * weapon.getSpread()));
+                    location.setPitch((float) (location.getPitch() + (random.nextFloat(2) - 1) * weapon.getSpread()));
+                    location.setYaw((float) (location.getYaw() + (new Random().nextDouble(2) - 1.0f) * weapon.getSpread()));
                     weapon.shootBullet(shooter, location.getDirection());
 
                     if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {

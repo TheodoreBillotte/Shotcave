@@ -61,7 +61,7 @@ public class Game {
         GameManager.addGame(this);
 
         Level startLevel = structure.getLevels().get(0);
-        this.dungeonLoc = new Location(structure.getWorld(), 0, structure.getDungeonHeight(), 0);
+        this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, 1 - startLevel.getRoomHeight(), 1);
         Location dungeonSpawn = this.dungeonSpawn.clone();
         this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
@@ -119,6 +119,16 @@ public class Game {
         world.setGameRule(GameRule.DO_MOB_LOOT, false);
         world.setGameRule(GameRule.DO_FIRE_TICK, false);
         world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+    }
+
+    private double calculateOffset() {
+        double sum = 0;
+        for (Game game : GameManager.getGames().values()) {
+            if (game == this) continue;
+            if (game.getDungeonLoc().getWorld() != structure.getWorld()) continue;
+            sum += game.structure.getDungeonSize() + 50;
+        }
+        return sum;
     }
 
     private Vector3i cloneVector(Vector3i vector) {

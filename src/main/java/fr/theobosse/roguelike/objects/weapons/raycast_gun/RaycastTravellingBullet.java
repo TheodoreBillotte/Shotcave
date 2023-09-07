@@ -40,8 +40,6 @@ public class RaycastTravellingBullet extends BukkitRunnable {
     
     @Override
     public void run() {
-        DebugUtil.broadcast("bul run " + this.uuid + " | " + distanceTravelled);
-
         double tickVelAmount = weapon.getBulletSpeed() / 20; // Amount to travel during this iteration
         Vector tickVelocity = bulletDir.clone().multiply(tickVelAmount); // Amount to travel during this iteration
 

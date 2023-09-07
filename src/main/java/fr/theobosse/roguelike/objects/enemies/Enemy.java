@@ -713,11 +713,6 @@ public abstract class Enemy {
         }
         return false;
     }
-
-    public void onAttack(Entity damager, Entity victim, double damage) {
-        return;
-    }
-
     public ConfigurationSection getSection() {
         return section;
     }

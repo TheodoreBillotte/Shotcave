@@ -88,6 +88,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
             ArrayList<String> options = new ArrayList<>();
             options.add("reset");
             options.add("info");
+            options.add("revive");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);

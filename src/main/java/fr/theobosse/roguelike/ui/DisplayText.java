@@ -28,21 +28,23 @@ public class DisplayText {
         if (loc.getWorld() == null)
             return null;
         Random rnd = new Random();
-        ArmorStand armorStand = (ArmorStand) loc.getWorld().spawnEntity(loc.clone().add(
+        ArmorStand armorStand = (ArmorStand) loc.getWorld().spawn(loc.clone().add(
                         randomAmount * (rnd.nextDouble() * 2 - 1),
                         randomAmount * (rnd.nextDouble() * 2 - 1) + 2,
                         randomAmount * (rnd.nextDouble() * 2 - 1)
                 ),
-                EntityType.ARMOR_STAND
+                ArmorStand.class,
+                (as) -> {
+                    as.setVisible(false);
+                    as.setCustomName(text);
+                    if (!text.equals("")) as.setCustomNameVisible(true);
+                    as.setGravity(false);
+                    as.setMarker(true);
+                }
         );
-        armorStand.setVisible(false);
-        armorStand.setCustomName(text);
-        if (!text.equals("")) armorStand.setCustomNameVisible(true);
-        armorStand.setGravity(false);
-        armorStand.setMarker(true);
-
         if (delay > 0)
             Bukkit.getScheduler().runTaskLater(RogueLike.instance, armorStand::remove, delay);
+
         return armorStand;
     }
 

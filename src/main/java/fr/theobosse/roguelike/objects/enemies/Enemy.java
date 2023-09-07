@@ -257,7 +257,7 @@ public abstract class Enemy {
         if (loc.getWorld() == null)
             return null;
 
-        Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType);
+        Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType, false);
         return assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
     }
 

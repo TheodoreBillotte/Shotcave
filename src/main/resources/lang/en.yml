@@ -90,8 +90,8 @@ weapon:
   lore:
     ammo: "§6⛄ §lAmmo§r§6: §f{0}/{1} {2}"
     damage: "§4☠ §lDamage§r§4: §a{0} ❤"
-    damage-per-sec: "§4☠ Damage: §a{0} ❤/s§7"
-    damage-per-shot: "§4☠ Damage per shot: §a{0} ❤§7 ({1} × {2} ❤)"
+    damage-per-sec: "§4☠ §lDamage§r§4: §a{0} ❤/s§7"
+    damage-per-shot: "§4☠ §lDamage per shot§r§4: §a{0} ❤§7 ({1} × {2} ❤)"
     cooldown: "§d\uD83E\uDDEA Cooldown: §a{0}s"
     burst: "§c☄ Burst: §a{0} §7×§a {1}s"
     spread: "§9◎ Bullet spread: §a{0}"
@@ -220,7 +220,7 @@ command:
     info-name:      "§a- Name: §2{0}"
     info-structure: "§a- Structure: §2{0}"
     info-players:   "§a- Players (§2{0}§a): §2{1}"
-    info-mobs:      "§a- Mobs (§2{0}§a)"
+    info-mobs:      "§a- Mobs: §2{0}§a"
 
     player-list-host: "§7(host)"
 

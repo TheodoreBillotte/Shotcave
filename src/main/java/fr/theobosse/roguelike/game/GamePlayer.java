@@ -1,18 +1,16 @@
 package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.death.Corpse;
-import fr.theobosse.roguelike.death.Death;
+import fr.theobosse.roguelike.game.death.Corpse;
+import fr.theobosse.roguelike.game.death.Death;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.EntityUtil;
-import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -132,6 +130,8 @@ public class GamePlayer {
         this.state = PlayerState.ALIVE;
 
         disableGhostMode();
+        player.setFoodLevel(20);
+        player.setSaturation(20);
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);

@@ -241,6 +241,8 @@ public class Game {
     public void addPlayer(Player player) {
         GamePlayer gamePlayer = new GamePlayer(player, this);
         GameManager.addPlayer(gamePlayer);
+        gamePlayer.reset();
+        player.getInventory().clear();
         players.add(gamePlayer);
     }
 
@@ -374,6 +376,7 @@ public class Game {
             player.getActivePotionEffects().clear();
             player.getInventory().clear();
             GameManager.removePlayer(gamePlayer);
+            this.scoreboardManager.resetScoreboard(player);
         });
         players.clear();
         this.progressBossBar.removeAll();

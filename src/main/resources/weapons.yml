@@ -290,7 +290,7 @@ PetrolHose:
   range: 10.0
   range-randomness: 1.0
   item:
-    material: "BLACK_DYE"
+    material: "NETHERITE_SHOVEL"
   sound:
     shoot:
       name: "ENTITY_GENERIC_EXPLODE"

@@ -9,7 +9,7 @@ Zombie:
   is-headshottable: true
 
 Dummy:
-  hp: 2000
+  hp: 5000000000
   damage: 1
   speed: 0
   knockback: 0
@@ -17,6 +17,10 @@ Dummy:
   is-mean: true
   loot-id: loot-generic
   is-headshottable: true
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: ZombieMinerHead
 
 HeadshotZombie:
   hp: 10
@@ -566,4 +570,4 @@ BigBadMushroomSpores:
   entity-type: SLIME
   slime-size: 5
   is-mean: true
-  loot-id: loot-generic
+  loot-id: loot-boss

@@ -29,7 +29,7 @@ public class GameMath {
     }
 
     public static double randomDouble() {
-        return Math.random() * 2 - 1;
+        return new Random().nextDouble() * 2 - 1;
     }
 
     public static int clamp(int val, int min, int max) {

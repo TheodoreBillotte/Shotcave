@@ -2,6 +2,7 @@ package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
+import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.Generators;
@@ -9,6 +10,7 @@ import fr.theobosse.roguelike.generation.generators.Snake;
 import fr.theobosse.roguelike.generation.generators.Traveler;
 import fr.theobosse.roguelike.generation.generators.Dungeoner;
 import fr.theobosse.roguelike.generation.roomblocks.*;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
@@ -109,5 +111,10 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new ShopDisplayEvent(), this);
 
         UIManager.load();
+    }
+
+    @Override
+    public void onDisable() {
+        GameManager.getGames().forEach((name, game) -> game.end(true));
     }
 }

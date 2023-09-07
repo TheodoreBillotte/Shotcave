@@ -64,7 +64,7 @@ public class Game {
         GameManager.addGame(this);
 
         Level startLevel = structure.getLevels().get(0);
-        this.dungeonLoc = new Location(structure.getWorld(), 0, structure.getDungeonHeight(), 0);
+        this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, 1 - startLevel.getRoomHeight(), 1);
         Location dungeonSpawn = this.dungeonSpawn.clone();
         this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
@@ -122,6 +122,16 @@ public class Game {
         world.setGameRule(GameRule.DO_MOB_LOOT, false);
         world.setGameRule(GameRule.DO_FIRE_TICK, false);
         world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+    }
+
+    private double calculateOffset() {
+        double sum = 0;
+        for (Game game : GameManager.getGames().values()) {
+            if (game == this) continue;
+            if (game.getDungeonLoc().getWorld() != structure.getWorld()) continue;
+            sum += game.structure.getDungeonSize() + 50;
+        }
+        return sum;
     }
 
     private Vector3i cloneVector(Vector3i vector) {
@@ -305,7 +315,6 @@ public class Game {
         setState(GameState.IN_GAME);
         Level level = structure.getLevels().get(0);
         MazeInfo info = generationInfos.get(0);
-        this.clearWorld(Objects.requireNonNull(dungeonLoc.getWorld()));
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
         levelSpawnedMobs = entities.size();
@@ -335,7 +344,7 @@ public class Game {
         runnable.runTaskTimer(RogueLike.instance, 20, runnable.getDeltaTimeTicks());
     }
 
-    public void end() {
+    public void end(boolean instant) {
         state = GameState.ENDING;
 
         clearMobs();
@@ -346,41 +355,46 @@ public class Game {
                 gamePlayer.corpse.cancel();
         });
 
-        Bukkit.getScheduler().runTaskLater(RogueLike.instance, () -> {
-            players.forEach(gamePlayer -> {
-                gamePlayer.reset();
-                if (gamePlayer.corpse != null)
-                    gamePlayer.corpse.cancel();
-                Player player = gamePlayer.getPlayer().getPlayer();
-                if (player == null) return;
-                player.teleport(structure.getLobby());
-                player.setGlowing(false);
-                player.getActivePotionEffects().clear();
-                player.getInventory().clear();
-                GameManager.removePlayer(gamePlayer);
-            });
-            players.clear();
-            this.progressBossBar.removeAll();
-            GameManager.removeGame(this);
-        }, 20 * 10);
+        if (instant)
+            exit();
+        else
+            Bukkit.getScheduler().runTaskLater(RogueLike.instance, this::exit, 20 * 10);
         runnable.cancel();
+    }
+
+    private void exit() {
+        players.forEach(gamePlayer -> {
+            gamePlayer.reset();
+            if (gamePlayer.corpse != null)
+                gamePlayer.corpse.cancel();
+            Player player = gamePlayer.getPlayer().getPlayer();
+            if (player == null) return;
+            player.teleport(structure.getLobby());
+            player.setGlowing(false);
+            player.getActivePotionEffects().clear();
+            player.getInventory().clear();
+            GameManager.removePlayer(gamePlayer);
+        });
+        players.clear();
+        this.progressBossBar.removeAll();
+        GameManager.removeGame(this);
     }
 
     public void victory() {
         sendTitle(Text.get("game.victory.title"), Text.get("game.victory.subtitle"), 10, 70, 20);
-        end();
+        end(false);
     }
 
     public void fail() {
         sendTitle(Text.get("game.failure.title"), Text.get("game.failure.subtitle"), 10, 70, 20);
         broadcast(Text.get("game.failure.broadcast"));
-        end();
+        end(false);
     }
 
     public void stop() {
         sendTitle(Text.get("game.stop.title"), Text.get("game.stop.subtitle"), 10, 70, 20);
         broadcast(Text.get("game.stop.broadcast"));
-        end();
+        end(false);
     }
 
     public void levelCleared() {
@@ -468,14 +482,6 @@ public class Game {
         if (boss != null) {
             boss.remove();
             boss = null;
-        }
-    }
-
-    private void clearWorld(World world) {
-        for (Entity entity : world.getEntities()) {
-            if (!(entity instanceof Player)) {
-                entity.remove();
-            }
         }
     }
 

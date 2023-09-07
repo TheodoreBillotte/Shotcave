@@ -43,7 +43,7 @@ public class GameStructure {
         this.levels = new ArrayList<>();
         this.canRegen = section.getBoolean("regeneration", false);
         this.friendlyFire = section.getBoolean("friendly-fire", false);
-        this.dungeonSize = section.getInt("dungeon-size", 500);
+        this.dungeonSize = section.getInt("dungeon-size", 200);
         this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.dungeonHeight = section.getInt("dungeon-height", 120);
         this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);

@@ -6,6 +6,8 @@ import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
+import java.util.Random;
+
 public class SoundPlayer {
     private final Sound sound;
     double volume;
@@ -70,7 +72,7 @@ public class SoundPlayer {
     }
 
     public void play(Location location) {
-        float r = (float) ((Math.random() * 2 - 1.0f) * this.randomOffset);
+        float r = (float) ((new Random().nextDouble(2) - 1.0f) * this.randomOffset);
         World world = location.getWorld();
         if (world == null)
             return;
@@ -78,7 +80,7 @@ public class SoundPlayer {
     }
 
     public void play(Player player, Location location) {
-        float r = (float) ((Math.random() * 2 - 1.0f) * this.randomOffset);
+        float r = (float) ((new Random().nextDouble(2) - 1.0f) * this.randomOffset);
         player.playSound(location, this.sound, (float) this.volume, (float) (this.pitch + r));
     }
 

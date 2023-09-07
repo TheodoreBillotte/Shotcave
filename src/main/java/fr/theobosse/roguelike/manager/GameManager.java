@@ -4,6 +4,9 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.entity.Entity;
+import fr.theobosse.roguelike.tools.DataManager;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,13 +37,6 @@ public class GameManager {
     }
 
     @Nullable
-    public static Game getGame(Entity entity) {
-        DataManager data = new DataManager(entity);
-        Game game = GameManager.getGame(data.getString("game"));
-        return game;
-    }
-
-    @Nullable
     public static Game getGame(Player player) {
         GamePlayer gamePlayer = getGamePlayer(player);
         return gamePlayer == null ? null : gamePlayer.getGame();
@@ -48,6 +44,21 @@ public class GameManager {
 
     public static Game getGame(String name) {
         return games.get(name);
+    }
+
+    @Nullable
+    public static Game getGame(Entity entity) {
+        if (entity == null)
+            return null;
+        if (entity instanceof Player player) {
+            return getGame(player);
+        } else {
+            DataManager data = new DataManager(entity);
+            String gameName = data.getString("game");
+            if (gameName == null)
+                return null;
+            return getGame(gameName);
+        }
     }
 
     public static HashMap<String, Game> getGames() {

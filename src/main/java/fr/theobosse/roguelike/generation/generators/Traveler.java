@@ -52,7 +52,7 @@ public class Traveler implements Generator {
         }
 
         for (DungeonGenerator.MazeMove move : stack) {
-            int rnd = (int) (Math.random() * 100);
+            int rnd = generator.getRandom().nextInt(100);
             if (rnd < 100 - level.getBranchSpawnChance()) continue;
             x = move.x;
             z = move.y;

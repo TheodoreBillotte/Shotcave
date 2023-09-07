@@ -11,16 +11,20 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.objects.weapons.WeaponSlot;
 import fr.theobosse.roguelike.sound.SoundPlayer;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BlockDataMeta;
@@ -131,17 +135,18 @@ public class GamePlayerEvent implements Listener {
         }
     }
 
-
     @EventHandler
     public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
         int slot = event.getSlot();
-        ItemStack itemStack = event.getCurrentItem();
+        int hotbarSlot = event.getHotbarButton();
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
-        if (itemStack == null || gamePlayer == null || (!Weapon.isWeapon(itemStack) && !itemStack.getType().equals(Material.GRAY_DYE)))
-            return;
-        if (slot < gamePlayer.getGame().getStructure().getMaxWeapons() && !gamePlayer.isGhost()) {
+        int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
+        if ((slot < maxWeapons ||
+                ((event.getAction().equals(InventoryAction.HOTBAR_SWAP) || event.getAction().equals(InventoryAction.HOTBAR_MOVE_AND_READD))
+                        && hotbarSlot < maxWeapons))
+                && !gamePlayer.isGhost()) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);
         }
@@ -190,8 +195,13 @@ public class GamePlayerEvent implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerDrop(PlayerDropItemEvent event) {
+        GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
+        if (gamePlayer == null) return;
+
         Item item = event.getItemDrop();
         item.setGlowing(true);
+        item.setInvulnerable(true);
+        gamePlayer.getGame().getEntities().add(item);
     }
 
     @EventHandler
@@ -212,15 +222,17 @@ public class GamePlayerEvent implements Listener {
         Game game = gamePlayer.getGame();
         if (game == null) return;
         MazeInfo mazeInfo = game.getGenerationInfos().get(game.getCurrentLevel());
-        Location dungeonLoc = game.getDungeonSpawn();
+        Location dungeonLoc = game.getDungeonSpawn().clone();
         if (mazeInfo == null) return;
         Vector2i relativePos = new Vector2i((block.getX() - dungeonLoc.getBlockX()) / 4, (block.getZ() - dungeonLoc.getBlockZ()) / 4);
         if (relativePos.x < 0 || relativePos.y < 0 || relativePos.x >= mazeInfo.maze().length || relativePos.y >= mazeInfo.maze().length || mazeInfo.maze()[relativePos.x][relativePos.y] != DungeonGenerator.GenerationRoomType.DOOR)
             return;
         Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
+        MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
         Room room = level.getRooms()[Room.RoomType.DOOR_OPEN.ordinal()].get(0);
 
         int rotation = getRotation(relativePos, mazeInfo);
+        dungeonLoc.setY(info.entrance().y - 1);
         DungeonGenerator.spawnRoom(level, room, rotation, dungeonLoc, relativePos.x, relativePos.y, game.getRandom());
         block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
         Bukkit.getScheduler().runTask(RogueLike.instance, () -> block.setType(Material.AIR));

@@ -14,6 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
+import java.util.Random;
 import java.util.function.Predicate;
 
 public class RaycastGun extends Gun {
@@ -184,7 +185,7 @@ public class RaycastGun extends Gun {
     }
 
     private double getRandomRange() {
-        return this.getRange() + (Math.random() * 2 - 1) * this.getRangeRandomness();
+        return this.getRange() + (new Random().nextDouble(2) - 1D) * this.getRangeRandomness();
     }
 
     public double getRange() {

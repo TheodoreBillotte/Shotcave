@@ -40,8 +40,8 @@ public class NaturalSpawn {
         this.totalChance = mobs.stream().mapToInt(mob -> mob.chance).sum();
     }
 
-    private Enemy getRandomMob() {
-        int random = (int) (Math.random() * totalChance);
+    private Enemy getRandomMob(Game game) {
+        int random = new Random().nextInt(totalChance);
         for (MobSpawn mob : mobs) {
             random -= mob.chance;
             if (random <= 0) return mob.enemy;
@@ -60,7 +60,7 @@ public class NaturalSpawn {
             if (!(world.getBlockAt(loc.getBlockX(), yPos, loc.getBlockZ()).getType().isSolid() ||
                     world.getBlockAt(loc.getBlockX(), yPos + 1, loc.getBlockZ()).getType().isSolid()) &&
                     world.getBlockAt(loc.getBlockX(), yPos - 1, loc.getBlockZ()).getType().isSolid())
-                return getRandomMob().spawn(loc.clone().add(.5, y, .5), game, roomType.equals(DungeonGenerator.GenerationRoomType.ROOM));
+                return getRandomMob(game).spawn(loc.clone().add(.5, y, .5), game, roomType.equals(DungeonGenerator.GenerationRoomType.ROOM));
         }
         return null;
     }

@@ -1,11 +1,14 @@
 package fr.theobosse.roguelike.objects.lootcrates;
 
+import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.joml.Vector2i;
@@ -32,11 +35,14 @@ public class EnemyLootCrate extends LootCrate {
 
         int number = GameMath.randint(spawnNumberRange.x, spawnNumberRange.y);
         for (int i = 0; i < number; i++) {
-            this.spawnEnemy(block, opener);
+            Entity spawned = this.spawnEnemy(block, opener);
+            Game game = GameManager.getGame(opener);
+            if (spawned != null && game != null)
+                game.addEntity(spawned);
         }
     }
 
-    protected void spawnEnemy(Block block, LivingEntity crateOpener) {
-        this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5)); // TODO: add game ?
+    protected Entity spawnEnemy(Block block, LivingEntity crateOpener) {
+        return this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5)); // ADD GAME?
     }
 }

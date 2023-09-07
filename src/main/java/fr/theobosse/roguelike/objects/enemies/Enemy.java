@@ -45,7 +45,7 @@ import java.util.Objects;
  * "Abstract" class for an enemy. Does not store value for a specific entity, but rather generic data about a
  * type of enemy. For data specific to an entity, use a DataManager.
  */
-public class Enemy {
+public abstract class Enemy {
 
     public static HashMap<String, Enemy> enemies = new HashMap<>();
     public final int damage;
@@ -75,6 +75,7 @@ public class Enemy {
     private final boolean isSilent;
     private final boolean requiresHeadshot;
     private final double headSize;
+    private final int slimeSize;
 
     public Enemy(ConfigurationSection config) {
         this.section = config;
@@ -104,6 +105,8 @@ public class Enemy {
 
         this.particle = config.getString("particle", "null");
         this.showLife = config.getBoolean("show-hp", true);
+
+        this.slimeSize = config.getInt("slime-size", 1);
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
@@ -160,7 +163,7 @@ public class Enemy {
             Enemy enemy;
 
             switch (enemyConfig.getString("enemy-class", "Enemy")) {
-                case "Enemy" ->           enemy = new Enemy(enemyConfig);
+                case "Enemy" ->           enemy = new MobEnemy(enemyConfig);
                 case "BabySpider" ->      enemy = new BabySpider(enemyConfig);
                 case "MotherSpider" ->    enemy = new MotherSpider(enemyConfig);
                 case "Broodmother" ->     enemy = new Broodmother(enemyConfig);
@@ -180,7 +183,7 @@ public class Enemy {
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
                             "exist or is not defined."
                     );
-                    enemy = new Enemy(enemyConfig);
+                    enemy = new MobEnemy(enemyConfig);
                 }
             }
 
@@ -286,6 +289,10 @@ public class Enemy {
                 ageable.setBaby();
             else
                 ageable.setAdult();
+        }
+
+        if ( entity instanceof Slime slime) {
+            slime.setSize(this.slimeSize);
         }
 
         if (this.isInvisible && entity instanceof LivingEntity livingEntity) {
@@ -703,6 +710,10 @@ public class Enemy {
             return (hitLocation.getY() - 0.25 <= y && y <= hitLocation.getY() + 0.25);
         }
         return false;
+    }
+
+    public void onAttack(Entity damager, Entity victim, double damage) {
+        return;
     }
 
     public ConfigurationSection getSection() {

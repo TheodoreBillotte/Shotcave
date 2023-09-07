@@ -42,11 +42,13 @@ public class Level {
     private final int treasureSpawnChance;
     private final PerlinNoiseGenerator noiseGenerator;
     private final int floors;
+    private final String worldLevelName;
     private NaturalSpawn naturalSpawn;
 
     public Level(ConfigurationSection section) {
         this.name = section.getName();
 
+        this.worldLevelName = section.getString("world-level-name", "");
         this.worldNameId = "world." + section.getString("world", "world");
         this.dungeonRooms = section.getInt("dungeon-rooms", 100);
         this.roomSize = section.getInt("room-size", 4);
@@ -230,6 +232,10 @@ public class Level {
     }
     public String getWorldName() {
         return Text.get(worldNameId);
+    }
+
+    public String getWorldLevelName() {
+        return worldLevelName;
     }
 
     public enum WallPattern {

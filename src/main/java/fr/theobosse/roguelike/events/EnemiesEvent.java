@@ -1,25 +1,30 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameUtil;
+import org.antlr.runtime.debug.DebugTreeAdaptor;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.EntityDeathEvent;
-import org.bukkit.event.entity.SlimeSplitEvent;
+import org.bukkit.event.entity.*;
 import org.bukkit.inventory.ItemStack;
 
 
 public class EnemiesEvent implements Listener {
+    @EventHandler
+    public void onEntityInteract(EntityInteractEvent event) {
+        Entity entity = event.getEntity();
+    }
 
     @EventHandler
     public void onArrowHit(EntityDamageByEntityEvent event) {
@@ -80,6 +85,7 @@ public class EnemiesEvent implements Listener {
 
         Damageable damageableVictim = (Damageable) victim;
         Entity damager = event.getDamager();
+        Enemy damagerEnemy = Enemy.getEnemy(damager);
 
         // Friendly fire
         if (!Enemy.isDamageInteractionLegal(damager, victim) ) {
@@ -87,6 +93,7 @@ public class EnemiesEvent implements Listener {
             return false;
         }
 
+        damagerEnemy.onAttack(damager, victim, damage);
         if (damager instanceof Player player) {
             return onEntityDamageByPlayerEvent(event, victim, player);
 
@@ -172,4 +179,11 @@ public class EnemiesEvent implements Listener {
     public void onSlimeSplit(SlimeSplitEvent event) {
         event.setCancelled(true);
     }
+
+    @EventHandler
+    public void onBeeEnterNest(EntityEnterBlockEvent event) {
+        event.setCancelled(true);
+    }
+
+
 }

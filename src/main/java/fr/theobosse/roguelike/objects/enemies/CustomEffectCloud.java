@@ -59,20 +59,21 @@ public class CustomEffectCloud extends RunnableEnemy {
         entity.getWorld().spawnParticle(Particle.CRIT, entity.getLocation(), 30);
 
         if (dataManager.getInt("spawn-delay") < 0) {
-            AreaEffectCloud cloud = entity.getWorld().spawn(entity.getLocation(), AreaEffectCloud.class);
-            cloud.setWaitTime(0);
-//            cloud.setColor(this.cloudColor);
-            cloud.setColor(Color.AQUA);
-            cloud.addCustomEffect(this.potionEffect, false);
-            cloud.setRadius((float) this.cloudRadius);
-            cloud.setDuration(this.cloudDuration);
-            if (this.cloudIsSingleUse)
-                cloud.setDurationOnUse(this.cloudDuration + 200);
-            else
-                cloud.setDurationOnUse(this.cloudDurationOnUse);
+            AreaEffectCloud cloud = entity.getWorld().spawn(entity.getLocation(), AreaEffectCloud.class, (cld) -> {
+                cld.setWaitTime(0);
+                cld.addCustomEffect(this.potionEffect, false);
+                cld.setRadius((float) this.cloudRadius);
+                cld.setDuration(this.cloudDuration);
+                if (this.cloudIsSingleUse)
+                    cld.setDurationOnUse(this.cloudDuration + 200);
+                else
+                    cld.setDurationOnUse(this.cloudDurationOnUse);
 
-            cloud.setRadiusPerTick((float) this.radiusPerTick);
-            cloud.setRadiusOnUse((float) this.cloudRadiusOnUse);
+                cld.setRadiusPerTick((float) this.radiusPerTick);
+                cld.setRadiusOnUse((float) this.cloudRadiusOnUse);
+
+                cld.setColor(this.cloudColor);
+            });
 
             this.die(entity);
         }

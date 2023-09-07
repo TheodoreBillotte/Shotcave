@@ -178,8 +178,8 @@ Slime:
   name: "Slime"
   damage: 5
   speed: 1
-  slime-size: 20
   entity-type: SLIME
+  slime-size: 2
   is-mean: true
   is-headshottable: false
   loot-id: loot-generic
@@ -266,6 +266,7 @@ MushroomJockey:
   show-hp: false
   damage: 2
   speed: 1
+  is-baby: true
   is-headshottable: false
   entity-type: MUSHROOM_COW
   is-mean: true
@@ -288,7 +289,7 @@ ManEatingPlant:
       armor-type: PlantHead
 
 BeeSmall:
-  hp: 3
+  hp: 3 #3
   entity-type: BEE
   enemy-class: BeeEnemy
   damage: 1
@@ -563,5 +564,6 @@ BigBadMushroomSpores:
   particle: VILLAGER_ANGRY
   speed: 1.5
   entity-type: SLIME
+  slime-size: 5
   is-mean: true
   loot-id: loot-generic

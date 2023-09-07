@@ -47,8 +47,11 @@ public class Game {
     private int lastCollectedMoneyAmount;
     private ArmorStand beginningStartTutorial;
     private final GameScoreboardManager scoreboardManager;
+    private boolean queueStart;
 
     public Game(GameStructure structure, Player host) {
+        this.queueStart = false;
+
         this.structure = structure;
         this.scoreboardManager = new GameScoreboardManager(this);
         this.players = new ArrayList<>();
@@ -286,6 +289,7 @@ public class Game {
 //        }
 
         if (!generationDone) {
+            queueStart = true;
             host.sendMessage(Text.get("game.generation-not-done"));
             return;
         }
@@ -498,7 +502,7 @@ public class Game {
 
     private void sendLevelTitle() {
         Level level = structure.getLevels().get(currentLevel);
-        sendTitle("§l§6" + Text.format("game.level-title", currentLevel+1), "§7" + level.getWorldName()); // TODO: show world
+        sendTitle("§l§6" + Text.format("game.level-title", level.getWorldLevelName()), "§7" + level.getWorldName()); // TODO: show world
     }
 
     public List<GamePlayer> getAlivePlayers() {
@@ -548,6 +552,10 @@ public class Game {
 
     public long getStartTimeMillis() {
         return startTimeMillis;
+    }
+
+    public boolean isQueueStart() {
+        return queueStart;
     }
 
     public enum GameState {

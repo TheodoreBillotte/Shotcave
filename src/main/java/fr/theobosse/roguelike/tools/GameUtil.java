@@ -1,11 +1,14 @@
 package fr.theobosse.roguelike.tools;
 
 import com.ibm.icu.impl.coll.CollationLoader;
+import fr.theobosse.roguelike.game.GamePlayer;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Bee;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -72,8 +75,31 @@ public class GameUtil {
 
     public static Location getLocationPointingAt(Location inputLoc, Entity nearbyEnt) {
         Vector direction = nearbyEnt.getLocation().toVector().clone().subtract(inputLoc.toVector().clone());
-        direction = direction.normalize();
+        if (!direction.isZero())
+            direction = direction.normalize();
+        else
+            direction = new Vector(1, 0, 0);
         Location outputDir = inputLoc.clone().setDirection(direction);
         return outputDir;
+    }
+
+    public static Player getNearestAttackablePlayer(Entity entity, double range) {
+        Player nearest = null;
+        double nearestDist = Double.POSITIVE_INFINITY;
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            if (!(nearbyEnt instanceof Player player))
+                continue;
+            if (!GamePlayer.isAttackable(player))
+                continue;
+            double distSqr = player.getLocation().distanceSquared(entity.getLocation());
+            if (distSqr > range*range)
+                continue;
+
+            if (distSqr < nearestDist) {
+                nearest = player;
+                nearestDist = distSqr;
+            }
+        }
+        return nearest;
     }
 }

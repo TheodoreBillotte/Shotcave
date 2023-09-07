@@ -349,6 +349,8 @@ public class DungeonGenerator {
                 if (game != null) {
                     game.broadcast(Text.get("game.level-generated"));
                     game.setGenerationDone(true);
+                    if (game.isQueueStart())
+                        game.start();
                 }
                 this.cancel();
                 return;

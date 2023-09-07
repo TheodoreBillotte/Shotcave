@@ -260,7 +260,7 @@ game:
   player-died: "§c☠§l {0} died!"
   you-are-ghost: "You are currently a ghost!"
 
-  generation-not-done: "§cGeneration not done."
+  generation-not-done: "§cGeneration not done. The game will start in a moment..."
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/game start"
 
   sidebar:

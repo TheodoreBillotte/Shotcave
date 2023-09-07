@@ -61,7 +61,7 @@ BeeBossDartGun:
   category: raycast
   max-ammo: 100
   bullet-speed: 4
-  damage: 4
+  damage: 1
   cooldown: 40
   range: 20.0
   attack-speed: 0.1

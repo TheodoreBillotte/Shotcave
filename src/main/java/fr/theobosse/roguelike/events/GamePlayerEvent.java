@@ -142,6 +142,9 @@ public class GamePlayerEvent implements Listener {
         int slot = event.getSlot();
         int hotbarSlot = event.getHotbarButton();
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+
+        if (gamePlayer == null)
+            return;
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
         if ((slot < maxWeapons ||
                 ((event.getAction().equals(InventoryAction.HOTBAR_SWAP) || event.getAction().equals(InventoryAction.HOTBAR_MOVE_AND_READD))

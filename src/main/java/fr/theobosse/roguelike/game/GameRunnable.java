@@ -42,7 +42,7 @@ public class GameRunnable extends BukkitRunnable {
         updateBossBar(GameMath.clamp(percentageLeft, 0.0, 1.0));
 
         if (game.getPlayers().isEmpty()) {
-            game.end();
+            game.end(false);
             return;
         }
 

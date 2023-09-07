@@ -115,6 +115,6 @@ public final class RogueLike extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        GameManager.getGames().forEach((name, game) -> game.end());
+        GameManager.getGames().forEach((name, game) -> game.end(true));
     }
 }

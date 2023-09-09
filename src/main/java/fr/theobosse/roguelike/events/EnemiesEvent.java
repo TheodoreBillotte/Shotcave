@@ -93,7 +93,6 @@ public class EnemiesEvent implements Listener {
             return false;
         }
 
-        damagerEnemy.onAttack(damager, victim, damage);
         if (damager instanceof Player player) {
             return onEntityDamageByPlayerEvent(event, victim, player);
 

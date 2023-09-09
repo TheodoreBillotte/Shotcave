@@ -8,6 +8,7 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.Explosion;
+import fr.theobosse.roguelike.objects.ExtraDamageInfo;
 import fr.theobosse.roguelike.objects.enemies.boss.BeeQueen;
 import fr.theobosse.roguelike.objects.enemies.boss.Broodmother;
 import fr.theobosse.roguelike.objects.enemies.boss.BurningSkeleton;
@@ -47,6 +48,7 @@ import java.util.Objects;
  * type of enemy. For data specific to an entity, use a DataManager.
  */
 public abstract class Enemy {
+    public static final double HEADSHOT_MULTIPLIER = 1.5;
 
     public static HashMap<String, Enemy> enemies = new HashMap<>();
     public final int damage;
@@ -511,14 +513,30 @@ public abstract class Enemy {
         }
 
         Damageable damageable = (Damageable) victim;
+        ExtraDamageInfo damageInfo = this.computeExtraDamage(victim, attacker, amount, reason, damageLocation);
+        amount = damageInfo.amount();
+
         damageable.damage(amount);
         damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        if (attacker != null)
-            Enemy.knockback(attacker, victim);
-        onDamage(damageable, attacker, amount, reason, damageLocation);
+        this.onDamage(damageable, attacker, amount, reason, damageLocation, damageInfo.isHeadshot());
     }
 
-    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+    public ExtraDamageInfo computeExtraDamage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        boolean isHeadshot = false;
+        if (!this.requiresHeadshot && this.checkHeadshot(victim, damageLocation)) {
+            amount *= HEADSHOT_MULTIPLIER;
+            isHeadshot = true;
+        }
+
+        // TODO: deal more ice damage to fire type enemies
+
+        return new ExtraDamageInfo(amount, isHeadshot);
+    }
+
+    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isHeadshot) {
+        if (attacker != null)
+            Enemy.knockback(attacker, victim);
+
         DataManager dataManager = new DataManager(victim);
         Location loc = victim.getLocation();
 
@@ -533,8 +551,14 @@ public abstract class Enemy {
         entDataManager.sub("life", amount);
         entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
 
+        String floatingTextPrefix = "§c";
+        if (isHeadshot) {
+            victim.getWorld().spawnParticle(Particle.CRIT, damageLocation, 12, 0, 0, 0, 0.4);
+            floatingTextPrefix = "§l§6";
+        }
+
         // Summon invisible Armor Stand with damage quantity
-        DisplayText.spawnFloatingText(loc, "§c" + Math.round(amount), 1.0, 10);
+        DisplayText.spawnFloatingText(loc, floatingTextPrefix + Math.round(amount), 1.0, 10);
 
         // Kill
         this.updateName(victim);
@@ -542,13 +566,14 @@ public abstract class Enemy {
             this.die(victim);
         }
 
-        // Effect interactions
+        // Effect interactions TODO: create an effect system
         if (victim.getFireTicks() > 0 && entDataManager.getBoolean("is-petrolled")) {
             entDataManager.setBoolean("is-petrolled", false);
             victim.setVelocity(victim.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 2, GameMath.randomDouble() * 2)));
             Explosion.spawn(victim.getLocation(), 5, 20, true);
         }
 
+        // Sounds
         if (attacker instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE))
             player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, 1.0f);
     }
@@ -704,7 +729,7 @@ public abstract class Enemy {
     }
 
 
-    public boolean checkHeadshot(Damageable victim, Location hitLocation) {
+    public boolean checkHeadshot(Entity victim, Location hitLocation) {
         if (!this.isHeadshottable || hitLocation == null)
             return false;
         if (victim instanceof LivingEntity livingVictim) {

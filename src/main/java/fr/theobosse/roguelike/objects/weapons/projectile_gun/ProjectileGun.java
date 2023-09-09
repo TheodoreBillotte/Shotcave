@@ -33,7 +33,7 @@ public class ProjectileGun extends Gun {
         shootBullet(shooter, direction, projectileMaterial , projectileDamage);
     }
 
-    public void shootBullet(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
+    public Projectile shootBullet(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
         Location eyeLocation = shooter.getEyeLocation();
         World world = shooter.getWorld();
 
@@ -51,14 +51,18 @@ public class ProjectileGun extends Gun {
         }
 
         DataManager dataManager = new DataManager(projectileEntity);
+        dataManager.setString("type", "projectile");
+        dataManager.setString("weapon-id", this.getId());
         dataManager.setString("shooter-id", shooter.getUniqueId().toString());
         double damage;
         if (shooter instanceof Player) {
-            damage = projectileDamage*(1+ Armor.getBulletDamage(shooter)/100);
+            damage = this.computeExtraDamage(shooter);
         }else{
             damage = projectileDamage;
         }
         dataManager.setDouble("damage", damage);
+
+        return projectileEntity;
     }
 
     public double getProjectileSpeed() {

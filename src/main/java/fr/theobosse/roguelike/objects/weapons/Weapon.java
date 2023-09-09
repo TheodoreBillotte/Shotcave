@@ -1,7 +1,6 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.projectile_gun.PotatoCannon;
 import fr.theobosse.roguelike.objects.weapons.projectile_gun.ProjectileGun;
@@ -12,7 +11,6 @@ import fr.theobosse.roguelike.objects.weapons.summoner_gun.SummonerGun;
 import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Damageable;
@@ -22,17 +20,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 
 public abstract class Weapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
-    public static final double HEADSHOT_MULTIPLIER = 1.5;
     public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
     public static final HashMap<String, Weapon> weapons = new HashMap<>();
     private final ConfigurationSection configSection;
@@ -248,7 +245,7 @@ public abstract class Weapon {
         }
     }
 
-    public void onMeleeAttack(Player player, Entity attacked) {
+    public void onMeleeAttack(@NotNull Player player, @Nullable Entity attacked) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
 
         if (player.getCooldown(itemStack.getType()) > 0) {
@@ -275,22 +272,20 @@ public abstract class Weapon {
         return predicate;
     }
 
-    public double computeExtraDamage(LivingEntity attacker, Damageable victim, Location hitLocation) {
+    public double computeExtraDamage(LivingEntity attacker) {
+        boolean isHeadshot = false;
+
         // Armor boost
         double armorDamageBoost = getArmorDamageBoost(attacker);
         double damageVal = getDamage() * (1 + (armorDamageBoost / 100));
 
-        // Headshot
-        Enemy victimEnemy = Enemy.getEnemy(victim);
-        if (victimEnemy != null && !victimEnemy.requiresHeadshot() && victimEnemy.checkHeadshot(victim, hitLocation)) {
-            damageVal *= HEADSHOT_MULTIPLIER;
-            victim.getWorld().spawnParticle(Particle.CRIT, hitLocation, 12, 0, 0, 0, 0.05);
-        }
-
         return damageVal;
     }
 
+    abstract public void onHit(LivingEntity shooter, Damageable victim, Location hitLocation);
+
     protected double getArmorDamageBoost(LivingEntity shooter) {
+        // Should be overridden in child classes
         return 0;
     }
 

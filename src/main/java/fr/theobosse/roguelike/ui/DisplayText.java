@@ -28,10 +28,11 @@ public class DisplayText {
         if (loc.getWorld() == null)
             return null;
         Random rnd = new Random();
-        ArmorStand armorStand = (ArmorStand) loc.getWorld().spawn(loc.clone().add(
-                        randomAmount * (rnd.nextDouble() * 2 - 1),
-                        randomAmount * (rnd.nextDouble() * 2 - 1) + 2,
-                        randomAmount * (rnd.nextDouble() * 2 - 1)
+        ArmorStand armorStand = (ArmorStand) loc.getWorld().spawn(
+                loc.clone().add(
+                    randomAmount * (rnd.nextDouble() * 2 - 1),
+                    randomAmount * (rnd.nextDouble() * 2 - 1) + 2,
+                    randomAmount * (rnd.nextDouble() * 2 - 1)
                 ),
                 ArmorStand.class,
                 (as) -> {

@@ -217,10 +217,11 @@ public abstract class Gun extends Weapon {
 
     }
 
-    public void onGunHit(LivingEntity shooter, Damageable victim, Location hitLocation) {
+    @Override
+    public void onHit(LivingEntity shooter, Damageable victim, Location hitLocation) {
         Enemy enemy = Enemy.getEnemy(victim);
 
-        double damageVal = this.computeExtraDamage(shooter, victim, hitLocation);
+        double damageVal = this.computeExtraDamage(shooter);
 
         if (enemy != null) {
             enemy.damage(victim, shooter, damageVal, DamageReason.RAYCAST, hitLocation);
@@ -234,7 +235,6 @@ public abstract class Gun extends Weapon {
     protected double getArmorDamageBoost(LivingEntity shooter) {
         return Armor.getBulletDamage(shooter);
     }
-
 
     public int getMaxAmmo() {
         return maxAmmo;

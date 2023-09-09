@@ -1,16 +1,12 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.objects.Armor;
+import fr.theobosse.roguelike.objects.ExtraDamageInfo;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameUtil;
-import org.antlr.runtime.debug.DebugTreeAdaptor;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -73,7 +69,7 @@ public class EnemiesEvent implements Listener {
 
         } else {
             // Natural damage causes
-            victimEnemy.onDamage(damageableVictim, null, damage, DamageReason.NATURAL, null);
+            victimEnemy.onDamage(damageableVictim, null, damage, DamageReason.NATURAL, null, false);
         }
 
         event.setDamage(0);
@@ -98,7 +94,7 @@ public class EnemiesEvent implements Listener {
 
         } else {
             // Enemy damaged by non-enemy
-            victimEnemy.onDamage(damageableVictim, damager, damage, DamageReason.NONPLAYER, null);
+            victimEnemy.onDamage(damageableVictim, damager, damage, DamageReason.NONPLAYER, null, false);
         }
         return true;
     }
@@ -129,10 +125,13 @@ public class EnemiesEvent implements Listener {
         DamageReason damageReason = (weapon instanceof MeleeWeapon) ? DamageReason.MELEE : DamageReason.MELEE_WEAK;
 
         weapon.onMeleeAttack(player, victim);
-        damage = weapon.computeExtraDamage(player, damageableVictim, damageLocation);
+        damage = weapon.computeExtraDamage(player);
+
+        ExtraDamageInfo damageInfo = victimEnemy.computeExtraDamage(victim, player, damage, damageReason, damageLocation);
+        damage = damageInfo.amount();
 
         victimEnemy.onDamage(
-                damageableVictim, player, damage, damageReason, damageLocation
+                damageableVictim, player, damage, damageReason, damageLocation, damageInfo.isHeadshot()
         );
 
         return true;

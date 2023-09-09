@@ -2,7 +2,6 @@ package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 
 import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
-import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
@@ -179,7 +178,7 @@ public class RaycastGun extends Gun {
 //            if (Enemy.isEnemyTypeClassToPleaseGaspard(hitEntity) && ((Mob)hitEntity).getTarget() == null){
 //                ((Mob)hitEntity).setTarget(shooter);
 //            }
-            this.onGunHit(shooter, hitEntity, rayTraceResult.getHitPosition().toLocation(shooter.getWorld()));
+            this.onHit(shooter, hitEntity, rayTraceResult.getHitPosition().toLocation(shooter.getWorld()));
 
         }
     }

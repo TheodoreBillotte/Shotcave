@@ -10,6 +10,7 @@ Zombie:
 
 Dummy:
   hp: 5000000000
+  show-hp: false
   damage: 1
   speed: 0
   knockback: 0

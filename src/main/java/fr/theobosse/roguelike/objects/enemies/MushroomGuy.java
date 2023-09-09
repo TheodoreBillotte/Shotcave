@@ -27,8 +27,8 @@ public class MushroomGuy extends Enemy {
     }
 
     @Override
-    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
-        super.onDamage(victim, attacker, amount, reason, damageLocation);
+    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isHeadshot) {
+        super.onDamage(victim, attacker, amount, reason, damageLocation, isHeadshot);
 
         if (this.random.nextDouble() <= SPORE_SPAWN_CHANCE) {
             DataManager data = new DataManager(victim);

@@ -7,10 +7,11 @@ import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
-public class PotatoCannon extends ProjectileGun{
+public class PotatoCannon extends ProjectileGun {
 
 
     private final int specialShotCount;
@@ -24,21 +25,21 @@ public class PotatoCannon extends ProjectileGun{
         this.specialShotDamage = section.getDouble("special-shot-damage", this.getDamage() * 3);
     }
     @Override
-    public void shootBullet(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage){
+    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
 
         DataManager weaponDataManager = Weapon.getWeaponData(shooter);
-        if (!weaponDataManager.containsDouble("special-shot-count")){DebugUtil.warning("special-shot-count not found");}
-
-        if (weaponDataManager.getDouble("special-shot-count") == specialShotCount){
-
-            weaponDataManager.setDouble("special-shot-count" , 1);
-            super.shootBullet(shooter, direction, specialShotMaterial, specialShotDamage);
-
-        }else{
-            weaponDataManager.add("special-shot-count" , 1);
-            super.shootBullet(shooter, direction, projectileMaterial , projectileDamage);
+        if (!weaponDataManager.containsDouble("special-shot-count")){
+            DebugUtil.warning("PotatoCannon.shootProjectile: special-shot-count not found");
         }
 
+        if (weaponDataManager.getDouble("special-shot-count") == specialShotCount){
+            weaponDataManager.setDouble("special-shot-count" , 1);
+            return super.shootProjectile(shooter, direction, specialShotMaterial, specialShotDamage);
+
+        } else {
+            weaponDataManager.add("special-shot-count" , 1);
+            return super.shootProjectile(shooter, direction, projectileMaterial , projectileDamage);
+        }
     }
 
     @Override

@@ -13,7 +13,7 @@ import org.bukkit.scoreboard.*;
 import java.util.ArrayList;
 
 public class GameScoreboardManager {
-    private Scoreboard mainBoard;
+    private Scoreboard serverMainBoard;
     private Scoreboard board;
     private Game game;
     private Objective objBelowName;
@@ -28,6 +28,7 @@ public class GameScoreboardManager {
         ScoreboardManager manager = Bukkit.getScoreboardManager();
         assert manager != null;
 
+        this.serverMainBoard = manager.getMainScoreboard();
         this.board = manager.getNewScoreboard();
         this.game = game;
 
@@ -51,8 +52,8 @@ public class GameScoreboardManager {
     public void addPlayer(Player player) {
         player.setScoreboard(this.board);
     }
-    public void removePlayer(Player player) {
-        player.setScoreboard(this.board);
+    public void resetScoreboard(Player player) {
+        player.setScoreboard(this.serverMainBoard);
     }
 
 

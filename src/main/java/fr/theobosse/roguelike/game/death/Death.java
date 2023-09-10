@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.death;
+package fr.theobosse.roguelike.game.death;
 
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;

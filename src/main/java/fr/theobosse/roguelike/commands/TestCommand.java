@@ -9,17 +9,16 @@ import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.translation.Text;
+import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ArmorMeta;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
@@ -50,9 +49,27 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "key" -> cmdKey(player, args);
             case "trims" -> cmdTrims(player, args);
             case "speed" -> cmdSpeed(player, args);
+            case "display" -> cmdDisplay(player, args);
+            case "displaytext" -> cmdDisplayText(player, args);
         }
 
         return true;
+    }
+
+    private void cmdDisplayText(Player player, String[] args) {
+        DisplayText.spawnFloatingText(player.getLocation(), "Hello armor stand!");
+    }
+
+    private void cmdDisplay(Player player, String[] args) {
+        TextDisplay display = player.getWorld().spawn(player.getLocation().clone().add(0, 2, 0), TextDisplay.class);
+        display.setText("Hello display!");
+        display.setBillboard(Display.Billboard.CENTER);
+        display.setSeeThrough(true);
+        display.setShadowed(true);
+
+        BlockDisplay blockDisplay = player.getWorld().spawn(player.getLocation().clone().add(2, 2, 0), BlockDisplay.class);
+        blockDisplay.setBillboard(Display.Billboard.CENTER);
+        blockDisplay.setBlock(Bukkit.createBlockData("minecraft:honey_block"));
     }
 
     private void cmdKey(Player player, String[] args) {
@@ -165,6 +182,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("trims");
             possibilities.add("killboss");
             possibilities.add("speed");
+            possibilities.add("display");
+            possibilities.add("displaytext");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -118,14 +119,16 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     private static String formatGamePlayers(List<GamePlayer> gamePlayers) {
         //TOAD
         StringBuilder stringBuilder = new StringBuilder();
-        for (int i = 0; i < gamePlayers.size()-1; i++) {
+        for (int i = 0; i < gamePlayers.size(); i++) {
             GamePlayer gamePlayer = gamePlayers.get(i);
-            stringBuilder.append(gamePlayer.getPlayer().getName());
+            stringBuilder.append("§2" + gamePlayer.getPlayer().getName());
+
             if (gamePlayer.game.getHost() == gamePlayer.player.getPlayer())
                 stringBuilder.append(" " + Text.get("command.game.player-list-host"));
-            stringBuilder.append(", ");
+
+            if (i != gamePlayers.size()-1)
+                stringBuilder.append("§2, ");
         }
-        stringBuilder.append(gamePlayers.get(gamePlayers.size()-1).getPlayer().getName());
         return stringBuilder.toString();
     }
 

@@ -4,7 +4,9 @@ import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.ItemBuilder;
+import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -46,6 +48,11 @@ public class MeleeWeapon extends Weapon {
         if (enemy != null) {
             this.applyEffects(enemy, victim);
         }
+    }
+
+    @Override
+    public void onHit(LivingEntity shooter, Damageable victim, Location hitLocation) {
+        // TODO
     }
 
     @Override

@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.events;
 
 import fr.theobosse.roguelike.objects.DamageReason;
+import fr.theobosse.roguelike.objects.ExtraDamageInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
@@ -30,16 +31,18 @@ public class ProjectileLandingEvent implements Listener {
 
         DataManager projData = new DataManager(projectileEntity);
 
-        if (!projData.containsString("shooter-id")) return;
+        if (!projData.containsString("type")) return;
+        if (!projData.getString("type").equals("projectile")) return;
+
         if (projData.containsDouble("damage")) {
             double damage = projData.getDouble("damage");
             Entity hitEntity = event.getHitEntity();
             Entity attacker = Bukkit.getEntity(UUID.fromString(projData.getString("shooter-id")));
+            Location hitLocation = projectileEntity.getLocation();
 
             if (hitEntity instanceof Damageable damageable && Enemy.isDamageInteractionLegal(attacker, hitEntity, location)) {
-                if (Enemy.isMean(hitEntity)) {
-                    Enemy hitEnemy = Enemy.getEnemy(hitEntity);
-
+                Enemy hitEnemy = Enemy.getEnemy(hitEntity);
+                if (Enemy.isMean(hitEntity) && hitEnemy != null) {
                     hitEnemy.damage(hitEntity, attacker, damage, DamageReason.PROJECTILE, location);
                 } else {
                     damageable.damage(damage);

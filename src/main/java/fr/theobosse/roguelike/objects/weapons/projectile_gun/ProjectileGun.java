@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.objects.weapons.projectile_gun;
 
-import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
@@ -30,10 +29,10 @@ public class ProjectileGun extends Gun {
 
 
     public void shootBullet(LivingEntity shooter, Vector direction) {
-        shootBullet(shooter, direction, projectileMaterial , projectileDamage);
+        shootProjectile(shooter, direction, projectileMaterial , projectileDamage);
     }
 
-    public void shootBullet(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
+    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
         Location eyeLocation = shooter.getEyeLocation();
         World world = shooter.getWorld();
 
@@ -51,14 +50,18 @@ public class ProjectileGun extends Gun {
         }
 
         DataManager dataManager = new DataManager(projectileEntity);
+        dataManager.setString("type", "projectile");
+        dataManager.setString("weapon-id", this.getId());
         dataManager.setString("shooter-id", shooter.getUniqueId().toString());
         double damage;
         if (shooter instanceof Player) {
-            damage = projectileDamage*(1+ Armor.getBulletDamage(shooter)/100);
+            damage = this.computeExtraDamage(shooter);
         }else{
             damage = projectileDamage;
         }
         dataManager.setDouble("damage", damage);
+
+        return projectileEntity;
     }
 
     public double getProjectileSpeed() {

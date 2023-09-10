@@ -19,6 +19,10 @@ public class GameMath {
         return r.nextInt((max - min) + 1) + min;
     }
 
+    public static float randFloat(float min, float max) {
+        return ((float) randDouble(min, max));
+    }
+
     public static double randDouble(double min, double max) {
         if (min > max) {
             throw new IllegalArgumentException("max must be greater than min");
@@ -28,6 +32,9 @@ public class GameMath {
         return r.nextDouble((max - min) + 1) + min;
     }
 
+    /**
+     * Returns a random double in the range [-1, 1[
+     */
     public static double randomDouble() {
         return new Random().nextDouble() * 2 - 1;
     }

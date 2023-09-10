@@ -1,4 +1,4 @@
-package fr.theobosse.roguelike.objects.weapons.summoner_gun;
+package fr.theobosse.roguelike.objects.weapons.projectile_gun.summoner_gun;
 
 import fr.theobosse.roguelike.objects.enemies.DynamiteEntity;
 import fr.theobosse.roguelike.tools.DebugUtil;

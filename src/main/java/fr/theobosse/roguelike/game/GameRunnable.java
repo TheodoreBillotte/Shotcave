@@ -147,7 +147,7 @@ public class GameRunnable extends BukkitRunnable {
 
                 game.getProgressBossBar().setColor(BarColor.RED);
                 game.getProgressBossBar().setProgress(dataManager.getDouble("life") / dataManager.getDouble("max-life"));
-                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤"); // TODO: put in Text
+                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤");
             } else {
                 game.getProgressBossBar().setColor(BarColor.RED);
                 game.getProgressBossBar().setProgress(0);

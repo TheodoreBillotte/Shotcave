@@ -23,7 +23,7 @@ public class Level {
 
     private final DungeonGenerator generator;
     private final String name;
-    private final String worldNameId; // TODO: use worlds to group together similar info
+    private final String worldNameId;
     private final Enemy boss;
     private final int dungeonRooms;
     private final int roomSize;

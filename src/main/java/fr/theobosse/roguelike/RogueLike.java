@@ -98,6 +98,7 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("spawner")).setTabCompleter(new MobCommand());
 
         // EVENTS
+        pm.registerEvents(new BlockGameEvent(), this);
         pm.registerEvents(new GamePlayerEvent(), this);
         pm.registerEvents(new GhostEvent(), this);
         pm.registerEvents(new PlayerInventoryEvent(), this);

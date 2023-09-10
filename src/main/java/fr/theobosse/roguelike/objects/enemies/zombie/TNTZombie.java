@@ -1,7 +1,8 @@
-package fr.theobosse.roguelike.objects.enemies;
+package fr.theobosse.roguelike.objects.enemies.zombie;
 
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.objects.Explosion;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;

@@ -70,7 +70,6 @@ public class GameScoreboardManager {
         Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
         newLines.add("§l§6" + Text.format("game.level-title", level.getWorldLevelName()));
         newLines.add("§7" + level.getWorldName());
-        // TODO: show world in "1-3" form
 
         newLines.add("  ");
         newLines.add(Text.format("game.sidebar.money", game.getMoney()));

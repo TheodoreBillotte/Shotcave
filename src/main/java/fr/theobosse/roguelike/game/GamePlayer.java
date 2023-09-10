@@ -53,7 +53,8 @@ public class GamePlayer {
         this.state = PlayerState.FAINTED;
         this.corpse = Death.onFaint(player);
 
-        this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), Death.FAINT_TIME_MILLIS / 1000));
+        if (this.game.getPlayers().size() > 1)
+            this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), Death.FAINT_TIME_MILLIS / 1000));
 
         this.enableGhostMode();
     }

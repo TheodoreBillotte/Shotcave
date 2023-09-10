@@ -511,7 +511,7 @@ public class Game {
 
     private void sendLevelTitle() {
         Level level = structure.getLevels().get(currentLevel);
-        sendTitle("§l§6" + Text.format("game.level-title", level.getWorldLevelName()), "§7" + level.getWorldName()); // TODO: show world
+        sendTitle("§l§6" + Text.format("game.level-title", level.getWorldLevelName()), "§7" + level.getWorldName());
     }
 
     public List<GamePlayer> getAlivePlayers() {

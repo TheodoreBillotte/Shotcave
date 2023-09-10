@@ -22,7 +22,7 @@ public class SpawnerBlock implements RoomBlock {
     public void spawnBlock(Level level, Location loc, String data, Vector3i pos, Random random) {
         Enemy enemy = Enemy.getEnemy(data);
         if (enemy == null) return;
-        enemy.spawn(loc); //TODO: add game?
+        enemy.spawn(loc); //TODO: add to game?
     }
 
     @Override

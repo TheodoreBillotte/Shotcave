@@ -161,7 +161,7 @@ mushroomcave_2:
   generator-type: SNAKE
 
   mob-spawn-chance: 6 # 3
-  boss: BeeQueen
+  boss: BigBadMushroomSpores
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -177,4 +177,75 @@ mushroomcave_2:
   #    MushroomJockey: 13
   rooms:
     - mushroomcave
+    - door
+
+
+mushroomcave_3:
+  world: mushroomcave
+  world-level-name: "2-3"
+
+  dungeon-rooms: 150
+  room-size: 4
+  room-height: 12
+  branch-spawn-chance: 20
+  branch-size: 7
+  main-rotation-chance: 25
+  branch-rotation-chance: 15 # 50
+  main-width: 2
+  branch-width: 1
+  generator-type: SNAKE
+
+  mob-spawn-chance: 6 # 3
+  boss: BeeQueen
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - MOSS_BLOCK
+    - SOUL_SOIL
+
+  mobs:
+    MushroomGuy: 30
+    BabySpider: 20
+#    ManEatingPlant: 20
+    ShulkerEnemy: 20
+    Slime: 20
+  #    MushroomJockey: 13
+  rooms:
+    - mushroomcave
+    - door
+
+
+test_1:
+  world: test
+  world-level-name: "3-1"
+
+  dungeon-rooms: 30
+  room-size: 10
+  room-height: 7
+  branch-spawn-chance: 20
+  branch-size: 3
+  main-rotation-chance: 25
+  branch-rotation-chance: 15 # 50
+  main-width: 1
+  branch-width: 1
+  generator-type: SNAKE
+
+  mob-spawn-chance: 6 # 3
+  boss: BeeQueen
+
+  wall-pattern: LINEAR
+  wall-blocks:
+    - DARK_OAK_PLANKS
+    - WHITE_TERRACOTTA
+    - RED_TERRACOTTA
+
+  mobs:
+    MushroomGuy: 30
+    ShulkerEnemy: 20
+    MotherSpider: 10
+    Slime: 20
+#    ManEatingPlant: 20
+  #    MushroomJockey: 13
+  rooms:
+    - test
     - door

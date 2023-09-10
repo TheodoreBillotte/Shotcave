@@ -172,10 +172,22 @@ ShulkerEnemy:
   entity-type: SHULKER
   is-mean: true
   loot-id: loot-generic
+  is-headshottable: false
   death-spawn:
     enemy-id: ShulkerHead
     amount: 1
 
+
+SlimeSmall:
+  hp: 5
+  enemy-class: SlimeEnemy
+  damage: 5
+  speed: 1
+  entity-type: SLIME
+  size: 1
+  is-mean: true
+  is-headshottable: false
+  loot-id: loot-generic
 
 Slime:
   hp: 30
@@ -184,10 +196,12 @@ Slime:
   damage: 5
   speed: 1
   entity-type: SLIME
-  slime-size: 2
+  size: 2
   is-mean: true
   is-headshottable: false
-  loot-id: loot-generic
+  death-spawn:
+    enemy-id: SlimeSmall
+    amount: 2~4
 
 MushroomGuy:
   hp: 25
@@ -248,9 +262,8 @@ MushroomSpore:
       type: ARMOR
       armor-type: RedMushroomBoots
 
-
 MushroomSkeleton:
-  hp: 25
+  hp: 300
   damage: 4
   speed: 1
   entity-type: SKELETON
@@ -267,7 +280,7 @@ MushroomSkeleton:
       armor-type: MushroomSkeletonHead
 
 MushroomJockey:
-  hp: 2
+  hp: 50
   show-hp: false
   damage: 2
   speed: 1
@@ -443,6 +456,54 @@ DynamiteEntity:
   loot-id: empty
   is-headshottable: false
 
+
+IronGolem:
+  hp: 50
+  damage: 6
+  is-headshottable: true
+  head-size: 0.3125
+  entity-type: IRON_GOLEM
+  is-mean: true
+  loot-id: loot-generic
+
+MagmaCube:
+  hp: 30
+  size: 2
+  damage: 6
+  is-headshottable: false
+  entity-type: MAGMA_CUBE
+  is-mean: true
+  loot-id: loot-generic
+
+Hoglin:
+  hp: 50
+  size: 2
+  damage: 6
+  is-headshottable: false
+  entity-type: HOGLIN
+  is-mean: true
+  loot-id: loot-generic
+
+BatEnemy:
+  hp: 25
+  range: 4
+  enemy-class: BatEnemy
+  size: 2
+  damage: 6
+  is-headshottable: false
+  entity-type: BAT
+  is-mean: true
+  loot-id: loot-generic
+
+WitchEnemy:
+  hp: 25
+  size: 2
+  damage: 6
+  is-headshottable: false
+  entity-type: WITCH
+  is-mean: true
+  loot-id: loot-generic
+
 ################# BOSSES ###################"
 
 BurningSkeleton:
@@ -455,6 +516,9 @@ BurningSkeleton:
   entity-type: WITHER_SKELETON
   is-mean: true
   loot-id: loot-boss
+  is-fire-type: true
+  is-headshottable: true
+  head-size: 0.25
   equipment:
     main:
       type: WEAPON
@@ -532,6 +596,7 @@ BabySpiderBroodmother:
   is-mean: true
   loot-id: loot-generic
   mob-life-duration: 250
+  is-headshottable: false
 
 BeeQueen:
   hp: 300
@@ -540,10 +605,12 @@ BeeQueen:
   damage: 4
   is-mean: true
   loot-id: loot-boss
+  is-headshottable: false
 
 HoneyPatch:
   entity-type: BLOCK_DISPLAY
-  enemy-class: CustomEffectCloud
+  enemy-class: HoneyPatch
+  is-headshottable: false
   cloud:
 #    particle: FALLING_HONEY
     spawn-delay: 20
@@ -569,6 +636,8 @@ BigBadMushroomSpores:
   particle: VILLAGER_ANGRY
   speed: 1.5
   entity-type: SLIME
-  slime-size: 5
+  size: 5
   is-mean: true
   loot-id: loot-boss
+  is-headshottable: false
+

@@ -1,8 +1,9 @@
-package fr.theobosse.roguelike.objects.enemies;
+package fr.theobosse.roguelike.objects.enemies.zombie;
 
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.DamageReason;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
@@ -27,8 +28,8 @@ public class MushroomGuy extends Enemy {
     }
 
     @Override
-    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isHeadshot) {
-        super.onDamage(victim, attacker, amount, reason, damageLocation, isHeadshot);
+    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
+        super.onDamage(victim, attacker, amount, reason, damageLocation, isBonusDamage);
 
         if (this.random.nextDouble() <= SPORE_SPAWN_CHANCE) {
             DataManager data = new DataManager(victim);

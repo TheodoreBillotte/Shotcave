@@ -1,9 +1,12 @@
 package fr.theobosse.roguelike.events;
 
+import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.ExtraDamageInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
+import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.*;
@@ -58,7 +61,8 @@ public class ProjectileLandingEvent implements Listener {
         if (player == null) return;
         if (enemy == null) return;
 
-        Entity ally = enemy.spawn(location, player); //TODO: add game ?
+        Game game = GameManager.getGame(player);
+        Entity ally = enemy.spawn(location, game, player);
 
         if (ally instanceof Tameable tameable) {
             tameable.setOwner(player);

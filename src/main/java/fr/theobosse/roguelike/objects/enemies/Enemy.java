@@ -13,6 +13,12 @@ import fr.theobosse.roguelike.objects.enemies.boss.BeeQueen;
 import fr.theobosse.roguelike.objects.enemies.boss.Broodmother;
 import fr.theobosse.roguelike.objects.enemies.boss.BurningSkeleton;
 import fr.theobosse.roguelike.objects.enemies.boss.SporeBoss;
+import fr.theobosse.roguelike.objects.enemies.effectcloud.CustomEffectCloud;
+import fr.theobosse.roguelike.objects.enemies.effectcloud.HoneyPatch;
+import fr.theobosse.roguelike.objects.enemies.spider.BabySpider;
+import fr.theobosse.roguelike.objects.enemies.spider.MotherSpider;
+import fr.theobosse.roguelike.objects.enemies.zombie.MushroomGuy;
+import fr.theobosse.roguelike.objects.enemies.zombie.TNTZombie;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
@@ -49,6 +55,7 @@ import java.util.Objects;
  */
 public abstract class Enemy {
     public static final double HEADSHOT_MULTIPLIER = 1.5;
+    private static final double FIRE_TYPE_FROST_DAMAGE_MULTIPLIER = 2;
 
     public static HashMap<String, Enemy> enemies = new HashMap<>();
     public final int damage;
@@ -78,7 +85,8 @@ public abstract class Enemy {
     private final boolean isSilent;
     private final boolean requiresHeadshot;
     private final double headSize;
-    private final int slimeSize;
+    private final int size;
+    private final boolean isFireType;
 
     public Enemy(ConfigurationSection config) {
         this.section = config;
@@ -99,6 +107,7 @@ public abstract class Enemy {
         this.isBaby = config.getBoolean("is-baby", false);
         this.isInvisible = config.getBoolean("is-invisible", false);
         this.isSilent = config.getBoolean("is-silent", false);
+        this.isFireType = config.getBoolean("is-fire-type", false);
 
         this.passengerId = config.getString("passenger", null);
 
@@ -109,7 +118,7 @@ public abstract class Enemy {
         this.particle = config.getString("particle", "null");
         this.showLife = config.getBoolean("show-hp", true);
 
-        this.slimeSize = config.getInt("slime-size", 1);
+        this.size = config.getInt("size", 1);
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
@@ -137,7 +146,6 @@ public abstract class Enemy {
     }
 
     public static Enemy getEnemy(String id) {
-        // TODO: use a hash map instead, for now this is good enough
         if (!enemies.containsKey(id))
             return null;
         return enemies.get(id);
@@ -181,6 +189,8 @@ public abstract class Enemy {
                 case "BeeEnemy" ->        enemy = new BeeEnemy(enemyConfig);
                 case "BeeQueen" ->        enemy = new BeeQueen(enemyConfig);
                 case "CustomEffectCloud" -> enemy = new CustomEffectCloud(enemyConfig);
+                case "HoneyPatch" ->      enemy = new HoneyPatch(enemyConfig);
+                case "BatEnemy" ->        enemy = new BatEnemy(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
@@ -251,6 +261,10 @@ public abstract class Enemy {
         return spawn(loc, null, false, summoner);
     }
 
+    public Entity spawn(Location loc, Game game, LivingEntity summoner) {
+        return spawn(loc, game, false, summoner);
+    }
+
     public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
         return spawn(loc, game, isBoss, summoner, false);
     }
@@ -295,7 +309,11 @@ public abstract class Enemy {
         }
 
         if ( entity instanceof Slime slime) {
-            slime.setSize(this.slimeSize);
+            slime.setSize(this.size);
+        }
+
+        if ( entity instanceof MagmaCube magmaCube) {
+            magmaCube.setSize(this.size);
         }
 
         if (this.isInvisible && entity instanceof LivingEntity livingEntity) {
@@ -356,7 +374,7 @@ public abstract class Enemy {
         if (this.passengerId != null) {
             Enemy passengerEnemy = Enemy.getEnemy(this.passengerId);
             if (passengerEnemy != null) {
-                Entity passenger = passengerEnemy.spawn(entity.getLocation());
+                Entity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
                 entity.addPassenger(passenger);
 
             } else {
@@ -518,26 +536,30 @@ public abstract class Enemy {
 
         damageable.damage(amount);
         damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        this.onDamage(damageable, attacker, amount, reason, damageLocation, damageInfo.isHeadshot());
+        this.onDamage(damageable, attacker, amount, reason, damageLocation, damageInfo.isBonusDamage());
     }
 
     public ExtraDamageInfo computeExtraDamage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
-        boolean isHeadshot = false;
+        boolean isBonusDamage = false;
         if (!this.requiresHeadshot && this.checkHeadshot(victim, damageLocation)) {
             amount *= HEADSHOT_MULTIPLIER;
-            isHeadshot = true;
+            isBonusDamage = true;
+        }
+
+        if (reason == DamageReason.FROST && this.isFireType) {
+            amount *= FIRE_TYPE_FROST_DAMAGE_MULTIPLIER;
+            isBonusDamage = true;
         }
 
         // TODO: deal more ice damage to fire type enemies
 
-        return new ExtraDamageInfo(amount, isHeadshot);
+        return new ExtraDamageInfo(amount, isBonusDamage);
     }
 
-    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isHeadshot) {
+    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
         if (attacker != null)
             Enemy.knockback(attacker, victim);
 
-        DataManager dataManager = new DataManager(victim);
         Location loc = victim.getLocation();
 
         DataManager entDataManager = new DataManager(victim);
@@ -552,8 +574,9 @@ public abstract class Enemy {
         entDataManager.setDouble("life", Math.max(0.0, entDataManager.getDouble("life")));
 
         String floatingTextPrefix = "§c";
-        if (isHeadshot) {
-            victim.getWorld().spawnParticle(Particle.CRIT, damageLocation, 12, 0, 0, 0, 0.4);
+        if (isBonusDamage) {
+            Location ptcLoc = damageLocation == null ? victim.getLocation().clone().add(0, victim.getHeight(), 0) : damageLocation;
+            victim.getWorld().spawnParticle(Particle.CRIT, ptcLoc, 12, 0, 0, 0, 0.4);
             floatingTextPrefix = "§l§6";
         }
 
@@ -576,7 +599,7 @@ public abstract class Enemy {
         // Sounds
         if (attacker instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE)) {
             float hitSoundPitch = 1.0f;
-            if (isHeadshot) hitSoundPitch = 1.4f;
+            if (isBonusDamage) hitSoundPitch = 1.4f;
             player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, hitSoundPitch);
         }
     }
@@ -657,11 +680,16 @@ public abstract class Enemy {
         }
         victimData.setBoolean("is-frozen", true);
 
-        ArmorStand armorStand = DisplayText.spawnFollowingText(victim, new Vector3d(0, victim.getHeight() - 1.9, 0), "", (stand) -> {
-            stand.setGravity(false);
-            stand.getEquipment().setHelmet(new ItemStack(Material.ICE));
-            stand.setRotation(entity.getLocation().getYaw(), entity.getLocation().getPitch());
-        });
+        ArmorStand armorStand = DisplayText.spawnFollowingText(
+                victim,
+                new Vector3d(0, victim.getHeight() - 1.9, 0),
+                "",
+                (stand) -> {
+                    stand.setGravity(false);
+                    stand.getEquipment().setHelmet(new ItemStack(Material.ICE));
+                    stand.setRotation(entity.getLocation().getYaw(), entity.getLocation().getPitch());
+                }
+        );
         assert armorStand != null;
 
         Enemy enemy = this;

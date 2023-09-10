@@ -131,7 +131,7 @@ public class EnemiesEvent implements Listener {
         damage = damageInfo.amount();
 
         victimEnemy.onDamage(
-                damageableVictim, player, damage, damageReason, damageLocation, damageInfo.isHeadshot()
+                damageableVictim, player, damage, damageReason, damageLocation, damageInfo.isBonusDamage()
         );
 
         return true;

@@ -439,7 +439,7 @@ DynamiteEntity:
   fuse-time: 1000
   fuse-randomness: 500
   speed: 0
-  entity-type: ARMOR_STAND
+  entity-type: ITEM_DISPLAY
   loot-id: empty
   is-headshottable: false
 

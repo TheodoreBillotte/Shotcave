@@ -1,27 +1,284 @@
 OPEN_SPACE:
-  room_open_space_9:
+  room_open_space_0:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,2: minecraft:nether_wart_block
+    0,2,1: minecraft:nether_wart_block
+    0,10,1: minecraft:sponge
+    0,10,2: minecraft:sponge
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,0: minecraft:nether_wart_block
+    1,1,1: minecraft:nether_wart_block
+    1,1,2: minecraft:nether_wart_block
+    1,2,1: minecraft:nether_wart_block
+    1,2,2: minecraft:nether_wart_block
+    1,3,1: minecraft:nether_wart_block
+    1,3,2: minecraft:nether_wart_block
+    1,3,3: minecraft:nether_wart_block
+    1,4,2: minecraft:nether_wart_block
+    1,4,3: minecraft:nether_wart_block
+    1,5,2: minecraft:nether_wart_block
+    1,7,1: lootcrate:beehive
+    1,8,1: minecraft:end_rod[facing=down]
+    1,9,1: minecraft:sponge
+    1,9,2: minecraft:sponge
+    1,10,1: minecraft:sponge
+    1,10,2: minecraft:sponge
+    1,10,3: minecraft:sponge
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,1: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    2,2,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    2,3,1: minecraft:nether_wart_block
+    2,3,2: minecraft:nether_wart_block
+    2,3,3: minecraft:nether_wart_block
+    2,4,1: minecraft:nether_wart_block
+    2,4,2: minecraft:nether_wart_block
+    2,5,2: minecraft:nether_wart_block
+    2,10,2: minecraft:sponge
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,3,1: minecraft:nether_wart_block
+    3,3,2: minecraft:nether_wart_block
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_open_space_1:
     0,0,0: minecraft:mycelium[snowy=false]
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
-    0,1,0: minecraft:brown_mushroom
-    0,8,3: minecraft:prismarine_slab[type=top,waterlogged=false]
-    0,9,3: minecraft:end_rod[facing=up]
-    0,10,3: minecraft:end_rod[facing=down]
+    0,1,0: minecraft:crimson_fungus
+    0,7,1: minecraft:yellow_concrete
+    0,7,2: minecraft:yellow_concrete
+    0,8,1: minecraft:brown_concrete
+    0,8,2: minecraft:brown_concrete
+    0,9,1: minecraft:yellow_concrete
+    0,9,2: minecraft:yellow_concrete
+    0,10,1: minecraft:brown_concrete
+    0,10,2: minecraft:brown_concrete
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:honeycomb_block
+    1,0,2: minecraft:shroomlight
+    1,0,3: minecraft:sponge
+    1,1,2: minecraft:honey_block
+    1,7,0: minecraft:yellow_concrete
+    1,7,2: lootcrate:beehive
+    1,7,3: minecraft:yellow_concrete
+    1,8,0: minecraft:brown_concrete
+    1,8,3: minecraft:brown_concrete
+    1,9,0: minecraft:yellow_concrete
+    1,9,3: minecraft:yellow_concrete
+    1,10,0: minecraft:brown_concrete
+    1,10,3: minecraft:brown_concrete
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:yellow_concrete
+    1,11,2: minecraft:yellow_concrete
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:honeycomb_block
+    2,0,3: minecraft:sponge
+    2,1,3: minecraft:honey_block
+    2,3,3: minecraft:honey_block
+    2,4,3: minecraft:honey_block
+    2,5,3: minecraft:honey_block
+    2,6,0: lootcrate:beehive
+    2,6,3: minecraft:honey_block
+    2,7,0: minecraft:yellow_concrete
+    2,7,2: minecraft:honey_block
+    2,7,3: minecraft:yellow_concrete
+    2,8,0: minecraft:brown_concrete
+    2,8,2: minecraft:honey_block
+    2,8,3: minecraft:brown_concrete
+    2,9,0: minecraft:yellow_concrete
+    2,9,1: lootcrate:beehive
+    2,9,2: minecraft:honey_block
+    2,9,3: minecraft:yellow_concrete
+    2,10,0: minecraft:brown_concrete
+    2,10,2: minecraft:honey_block
+    2,10,3: minecraft:brown_concrete
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:yellow_concrete
+    2,11,2: minecraft:yellow_concrete
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:mycelium[snowy=false]
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,1: minecraft:crimson_fungus
+    3,7,1: minecraft:yellow_concrete
+    3,7,2: minecraft:yellow_concrete
+    3,8,1: minecraft:brown_concrete
+    3,8,2: minecraft:brown_concrete
+    3,9,0: minecraft:yellow_concrete
+    3,9,1: minecraft:yellow_concrete
+    3,9,2: minecraft:yellow_concrete
+    3,10,0: minecraft:brown_concrete
+    3,10,1: minecraft:brown_concrete
+    3,10,2: minecraft:brown_concrete
+    3,10,3: minecraft:brown_concrete
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_open_space_2:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,1: minecraft:sponge
+    0,7,1: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    0,7,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=true]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:mycelium[snowy=false]
+    1,1,0: minecraft:sponge
+    1,1,1: minecraft:sponge
+    1,1,2: minecraft:sponge
+    1,1,3: minecraft:crimson_fungus
+    1,2,1: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    1,3,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
+    1,4,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
+    1,5,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    1,6,2: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    1,7,0: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    1,7,2: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    1,7,3: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
+    1,8,1: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    1,8,2: minecraft:red_mushroom_block[down=true,east=false,north=false,south=true,up=true,west=true]
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:shroomlight
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,2: minecraft:sponge
+    2,1,3: minecraft:sponge
+    2,7,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
+    2,7,3: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
+    2,8,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
+    2,8,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:mycelium[snowy=false]
+    3,0,2: minecraft:mycelium[snowy=false]
+    3,0,3: minecraft:sponge
+    3,1,2: minecraft:crimson_fungus
+    3,7,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
+    3,7,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_open_space_3:
+    0,0,0: minecraft:mycelium[snowy=false]
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:mycelium[snowy=false]
+    0,0,3: minecraft:sponge
+    0,1,0: minecraft:warped_roots
+    0,1,2: minecraft:warped_roots
+    0,10,1: minecraft:sponge
+    0,10,2: minecraft:sponge
     0,11,0: minecraft:sponge
     0,11,1: minecraft:sponge
     0,11,2: minecraft:sponge
     0,11,3: minecraft:sponge
     1,0,0: minecraft:sponge
     1,0,1: minecraft:mycelium[snowy=false]
-    1,0,2: minecraft:sponge
+    1,0,2: minecraft:mycelium[snowy=false]
+    1,0,3: minecraft:mycelium[snowy=false]
+    1,1,1: minecraft:twisting_vines_plant
+    1,1,2: minecraft:warped_roots
+    1,1,3: minecraft:warped_roots
+    1,2,1: minecraft:twisting_vines_plant
+    1,3,1: minecraft:twisting_vines_plant
+    1,4,1: minecraft:twisting_vines_plant
+    1,5,1: minecraft:twisting_vines[age=3]
+    1,6,1: minecraft:verdant_froglight[axis=y]
+    1,7,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    1,10,1: minecraft:sponge
+    1,10,2: minecraft:sponge
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:mycelium[snowy=false]
+    2,0,3: minecraft:sponge
+    2,1,2: minecraft:warped_roots
+    2,10,0: minecraft:sponge
+    2,10,1: minecraft:sponge
+    2,10,2: minecraft:sponge
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:mycelium[snowy=false]
+    3,0,1: minecraft:wet_sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:nether_sprouts
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_open_space_4:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:mycelium[snowy=false]
     1,0,3: minecraft:sponge
-    1,1,1: minecraft:dead_fire_coral[waterlogged=false]
-    1,2,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
-    1,7,0: minecraft:prismarine_slab[type=top,waterlogged=false]
-    1,8,0: minecraft:end_rod[facing=down]
-    1,9,0: minecraft:end_rod[facing=up]
-    1,10,0: minecraft:end_rod[facing=down]
+    1,1,2: minecraft:crimson_fungus
+    1,6,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,7,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,10,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,11,0: minecraft:sponge
     1,11,1: minecraft:sponge
     1,11,2: minecraft:sponge
@@ -35,19 +292,16 @@ OPEN_SPACE:
     2,11,2: minecraft:sponge
     2,11,3: minecraft:sponge
     3,0,0: minecraft:sponge
-    3,0,1: minecraft:mycelium[snowy=false]
+    3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,1: minecraft:warped_fungus
-    3,7,2: minecraft:prismarine_slab[type=top,waterlogged=false]
-    3,8,2: minecraft:end_rod[facing=down]
-    3,9,2: minecraft:end_rod[facing=up]
-    3,10,2: minecraft:end_rod[facing=down]
+    3,9,1: minecraft:smooth_sandstone_slab[type=top,waterlogged=false]
+    3,10,1: minecraft:end_rod[facing=down]
     3,11,0: minecraft:sponge
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_0:
+  room_open_space_5:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -101,7 +355,7 @@ OPEN_SPACE:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_1:
+  room_open_space_6:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -151,7 +405,7 @@ OPEN_SPACE:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_2:
+  room_open_space_7:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:mycelium[snowy=false]
     0,0,2: minecraft:sponge
@@ -215,7 +469,7 @@ OPEN_SPACE:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_3:
+  room_open_space_8:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -276,7 +530,7 @@ OPEN_SPACE:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_4:
+  room_open_space_9:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -329,7 +583,7 @@ OPEN_SPACE:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_5:
+  room_open_space_10:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -383,7 +637,7 @@ OPEN_SPACE:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_6:
+  room_open_space_11:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -431,7 +685,7 @@ OPEN_SPACE:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_7:
+  room_open_space_12:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:mycelium[snowy=false]
     0,0,2: minecraft:sponge
@@ -482,7 +736,7 @@ OPEN_SPACE:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_open_space_8:
+  room_open_space_13:
     0,0,0: minecraft:mycelium[snowy=false]
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -531,41 +785,46 @@ OPEN_SPACE:
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
 ONE_WALL:
-  room_one_wall_9:
+  room_one_wall_0:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
+    0,4,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    0,7,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
     0,11,0: minecraft:sponge
     0,11,1: minecraft:sponge
     0,11,2: minecraft:sponge
     0,11,3: minecraft:sponge
-    1,0,0: minecraft:mycelium[snowy=false]
-    1,0,1: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:mycelium[snowy=false]
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,0: minecraft:red_mushroom
-    1,4,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
-    1,9,2: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
-    1,10,2: minecraft:end_rod[facing=down]
+    1,1,1: minecraft:warped_fungus
+    1,1,2: minecraft:twisting_vines_plant
+    1,2,2: minecraft:twisting_vines_plant
+    1,3,2: minecraft:twisting_vines_plant
+    1,4,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    1,4,2: minecraft:twisting_vines_plant
+    1,4,3: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    1,5,2: minecraft:twisting_vines_plant
+    1,6,2: minecraft:twisting_vines_plant
+    1,7,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    1,7,2: minecraft:twisting_vines_plant
+    1,7,3: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    1,8,2: minecraft:twisting_vines[age=12]
+    1,9,2: minecraft:verdant_froglight[axis=y]
+    1,10,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
     1,11,0: minecraft:sponge
     1,11,1: minecraft:sponge
     1,11,2: minecraft:sponge
     1,11,3: minecraft:sponge
     2,0,0: minecraft:sponge
     2,0,1: minecraft:sponge
-    2,0,2: minecraft:mycelium[snowy=false]
+    2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
-    2,1,2: minecraft:red_mushroom
-    2,3,1: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
-    2,4,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
-    2,4,1: minecraft:mushroom_stem[down=false,east=false,north=true,south=true,up=true,west=true]
-    2,4,2: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
-    2,5,1: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
-    2,9,0: minecraft:prismarine_slab[type=top,waterlogged=false]
-    2,9,3: minecraft:prismarine_slab[type=top,waterlogged=false]
-    2,10,0: minecraft:end_rod[facing=down]
-    2,10,3: minecraft:end_rod[facing=down]
+    2,4,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    2,7,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
     2,11,0: minecraft:sponge
     2,11,1: minecraft:sponge
     2,11,2: minecraft:sponge
@@ -574,13 +833,245 @@ ONE_WALL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,2,1: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
-    3,4,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,1,1: minecraft:mycelium[snowy=false]
+    3,1,2: minecraft:sponge
+    3,2,1: minecraft:warped_fungus
     3,11,0: minecraft:sponge
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_0:
+  room_one_wall_1:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:mycelium[snowy=false]
+    0,1,0: minecraft:mycelium[snowy=false]
+    0,1,1: minecraft:sponge
+    0,1,2: minecraft:sponge
+    0,1,3: minecraft:crimson_fungus
+    0,2,0: minecraft:crimson_fungus
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,0: minecraft:sponge
+    1,1,1: minecraft:sponge
+    1,1,2: minecraft:sponge
+    1,1,3: minecraft:sponge
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,0: minecraft:sponge
+    2,1,1: minecraft:sponge
+    2,1,2: minecraft:sponge
+    2,1,3: minecraft:sponge
+    2,2,1: minecraft:sponge
+    2,2,2: minecraft:mycelium[snowy=false]
+    2,3,2: minecraft:crimson_fungus
+    2,7,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,1,2: minecraft:sponge
+    3,1,3: minecraft:sponge
+    3,2,0: minecraft:sponge
+    3,2,1: minecraft:sponge
+    3,2,2: minecraft:sponge
+    3,2,3: minecraft:sponge
+    3,3,1: minecraft:sponge
+    3,3,2: minecraft:sponge
+    3,4,1: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    3,5,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
+    3,6,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
+    3,7,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,7,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,7,2: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,8,1: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_one_wall_2:
+    0,0,0: minecraft:mycelium[snowy=false]
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,0: minecraft:red_mushroom
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:shroomlight
+    1,0,3: minecraft:sponge
+    1,5,1: minecraft:shroomlight
+    1,9,2: minecraft:shroomlight
+    1,10,2: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,1: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    2,2,1: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    2,3,1: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    2,4,1: minecraft:shroomlight
+    2,5,0: minecraft:shroomlight
+    2,5,1: minecraft:shroomlight
+    2,5,2: minecraft:shroomlight
+    2,6,1: minecraft:shroomlight
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,2: minecraft:sponge
+    3,1,3: minecraft:sponge
+    3,5,1: minecraft:shroomlight
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_one_wall_3:
+    0,0,0: minecraft:mycelium[snowy=false]
+    0,0,1: minecraft:mycelium[snowy=false]
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,0: minecraft:torchflower
+    0,1,1: minecraft:red_mushroom
+    0,5,1: minecraft:brown_mushroom_block[down=true,east=false,north=true,south=false,up=false,west=true]
+    0,5,2: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=true,up=false,west=true]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:mycelium[snowy=false]
+    1,1,3: minecraft:red_mushroom
+    1,5,0: minecraft:brown_mushroom_block[down=true,east=false,north=true,south=false,up=false,west=true]
+    1,5,1: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=false]
+    1,5,2: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=false]
+    1,5,3: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=true,up=false,west=true]
+    1,6,1: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    1,7,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
+    1,8,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,5,0: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=false,up=false,west=false]
+    2,5,1: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=false]
+    2,5,2: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=false]
+    2,5,3: minecraft:brown_mushroom_block[down=true,east=true,north=false,south=true,up=false,west=false]
+    2,9,2: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
+    2,10,2: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    2,10,3: minecraft:sponge
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:mycelium[snowy=false]
+    3,1,0: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,1,2: minecraft:sponge
+    3,1,3: minecraft:torchflower
+    3,2,0: minecraft:sponge
+    3,5,1: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=false,up=false,west=false]
+    3,5,2: minecraft:brown_mushroom_block[down=true,east=true,north=false,south=true,up=false,west=false]
+    3,10,1: minecraft:sponge
+    3,10,2: minecraft:sponge
+    3,10,3: minecraft:sponge
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_one_wall_4:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,1: minecraft:mycelium[snowy=false]
+    2,1,2: minecraft:sponge
+    2,1,3: minecraft:mycelium[snowy=false]
+    2,2,1: minecraft:warped_fungus
+    2,2,2: minecraft:sponge
+    2,2,3: minecraft:warped_roots
+    2,3,2: minecraft:mycelium[snowy=false]
+    2,4,2: minecraft:warped_fungus
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,1,2: minecraft:sponge
+    3,1,3: minecraft:sponge
+    3,2,1: minecraft:sponge
+    3,2,2: minecraft:sponge
+    3,2,3: minecraft:sponge
+    3,3,2: minecraft:sponge
+    3,3,3: minecraft:sponge
+    3,4,2: minecraft:sponge
+    3,5,2: minecraft:sponge
+    3,6,2: minecraft:mycelium[snowy=false]
+    3,7,2: minecraft:warped_roots
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_one_wall_5:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -635,7 +1126,7 @@ ONE_WALL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_1:
+  room_one_wall_6:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -706,7 +1197,7 @@ ONE_WALL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_2:
+  room_one_wall_7:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -771,7 +1262,7 @@ ONE_WALL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_3:
+  room_one_wall_8:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:mycelium[snowy=false]
@@ -824,7 +1315,7 @@ ONE_WALL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_4:
+  room_one_wall_9:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:mycelium[snowy=false]
     0,0,2: minecraft:sponge
@@ -873,7 +1364,7 @@ ONE_WALL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_5:
+  room_one_wall_10:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -921,7 +1412,7 @@ ONE_WALL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_6:
+  room_one_wall_11:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:mycelium[snowy=false]
     0,0,2: minecraft:sponge
@@ -974,7 +1465,7 @@ ONE_WALL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_7:
+  room_one_wall_12:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1035,7 +1526,7 @@ ONE_WALL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_one_wall_8:
+  room_one_wall_13:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1085,13 +1576,12 @@ ONE_WALL:
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
 CORNER:
-  room_corner_9:
+  room_corner_0:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
-    0,1,2: minecraft:dead_fire_coral[waterlogged=false]
-    0,2,2: minecraft:smooth_sandstone_slab[type=bottom,waterlogged=false]
+    0,8,0: minecraft:prismarine_slab[type=top,waterlogged=false]
     0,11,0: minecraft:sponge
     0,11,1: minecraft:sponge
     0,11,2: minecraft:sponge
@@ -1099,10 +1589,152 @@ CORNER:
     1,0,0: minecraft:sponge
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
+    1,0,3: minecraft:mycelium[snowy=false]
+    1,1,0: minecraft:mycelium[snowy=false]
+    1,1,1: minecraft:sponge
+    1,1,3: minecraft:warped_roots
+    1,2,0: minecraft:warped_roots
+    1,3,0: minecraft:prismarine_slab[type=top,waterlogged=false]
+    1,3,2: minecraft:weeping_vines[age=2]
+    1,4,2: minecraft:weeping_vines_plant
+    1,5,2: minecraft:weeping_vines_plant
+    1,6,2: minecraft:weeping_vines_plant
+    1,7,2: minecraft:weeping_vines_plant
+    1,8,0: minecraft:verdant_froglight[axis=z]
+    1,8,1: minecraft:prismarine_slab[type=top,waterlogged=false]
+    1,8,2: minecraft:weeping_vines_plant
+    1,9,0: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    1,9,2: minecraft:weeping_vines_plant
+    1,10,2: minecraft:weeping_vines_plant
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,0: minecraft:sponge
+    2,1,1: minecraft:sponge
+    2,3,0: minecraft:verdant_froglight[axis=x]
+    2,3,1: minecraft:prismarine_slab[type=top,waterlogged=false]
+    2,4,0: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    2,6,2: minecraft:prismarine_slab[type=top,waterlogged=false]
+    2,8,0: minecraft:prismarine_slab[type=top,waterlogged=false]
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:sponge
+    3,1,1: minecraft:mycelium[snowy=false]
+    3,1,2: minecraft:sponge
+    3,2,1: minecraft:warped_roots
+    3,3,0: minecraft:verdant_froglight[axis=z]
+    3,3,1: minecraft:verdant_froglight[axis=z]
+    3,3,2: minecraft:prismarine_slab[type=top,waterlogged=false]
+    3,4,0: lootcrate:beehive
+    3,4,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,6,1: minecraft:prismarine_slab[type=top,waterlogged=false]
+    3,6,2: minecraft:verdant_froglight[axis=x]
+    3,6,3: minecraft:prismarine_slab[type=top,waterlogged=false]
+    3,7,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,10,0: minecraft:sponge
+    3,10,1: minecraft:sponge
+    3,10,2: minecraft:sponge
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_corner_1:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:mycelium[snowy=false]
+    0,0,3: minecraft:sponge
+    0,1,2: minecraft:crimson_fungus
+    0,4,0: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=false,west=true]
+    0,4,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=true]
+    0,5,0: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    0,5,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=true]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:mycelium[snowy=false]
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
+    1,1,0: minecraft:warped_roots
+    1,4,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=false,west=false]
+    1,4,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=false]
+    1,4,2: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=true]
+    1,5,0: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=false,west=false]
+    1,5,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=false]
+    1,5,2: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=true]
+    1,6,0: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    1,6,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=true]
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:mycelium[snowy=false]
+    2,1,1: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    2,1,3: minecraft:warped_fungus
+    2,2,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    2,3,0: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    2,4,0: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    2,4,1: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=false,west=false]
+    2,4,2: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=false]
+    2,5,0: minecraft:red_mushroom_block[down=true,east=false,north=true,south=false,up=false,west=false]
+    2,5,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=false]
+    2,5,2: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=false]
+    2,6,0: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    2,6,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=false]
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:mycelium[snowy=false]
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:red_mushroom
+    3,4,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=false,west=true]
+    3,4,1: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=false,west=false]
+    3,4,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=false]
+    3,5,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=false,west=false]
+    3,5,1: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=false,west=false]
+    3,5,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
+    3,6,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
+    3,6,1: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
+    3,7,0: lootcrate:barrel
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_corner_2:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:mycelium[snowy=false]
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,1: minecraft:crimson_fungus
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:mycelium[snowy=false]
     1,1,0: minecraft:sponge
-    1,9,1: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
-    1,10,1: minecraft:end_rod[facing=down]
+    1,1,3: minecraft:crimson_fungus
+    1,10,0: minecraft:sponge
     1,11,0: minecraft:sponge
     1,11,1: minecraft:sponge
     1,11,2: minecraft:sponge
@@ -1113,9 +1745,7 @@ CORNER:
     2,0,3: minecraft:sponge
     2,1,0: minecraft:sponge
     2,1,1: minecraft:mycelium[snowy=false]
-    2,1,3: skull:skull;NORTH_WEST;72dd7990177c504731bb3a7e491247b4ca3e8fdfdeb285955034f4df2b3e5bea
     2,2,1: minecraft:red_mushroom
-    2,3,2: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=true,west=true]
     2,10,0: minecraft:sponge
     2,11,0: minecraft:sponge
     2,11,1: minecraft:sponge
@@ -1127,21 +1757,161 @@ CORNER:
     3,0,3: minecraft:sponge
     3,1,0: minecraft:sponge
     3,1,1: minecraft:sponge
-    3,2,0: minecraft:mycelium[snowy=false]
-    3,2,1: minecraft:sponge
-    3,3,0: minecraft:red_mushroom
-    3,3,2: minecraft:end_rod[facing=west]
-    3,7,0: minecraft:sponge
-    3,8,0: minecraft:sponge
+    3,2,0: minecraft:sponge
+    3,7,0: minecraft:smooth_sandstone_slab[type=top,waterlogged=false]
+    3,8,0: minecraft:end_rod[facing=down]
     3,9,0: minecraft:sponge
-    3,9,1: minecraft:sponge
     3,10,0: minecraft:sponge
     3,10,1: minecraft:sponge
     3,11,0: minecraft:sponge
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_0:
+  room_corner_3:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,0: minecraft:sponge
+    0,1,1: minecraft:sponge
+    0,2,0: minecraft:sponge
+    0,2,1: minecraft:sponge
+    0,3,0: minecraft:sponge
+    0,3,1: minecraft:mycelium[snowy=false]
+    0,4,1: minecraft:red_mushroom
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,0: lootcrate:beehive
+    1,1,1: minecraft:end_rod[facing=up]
+    1,1,2: minecraft:sponge
+    1,2,1: minecraft:smooth_sandstone_slab[type=bottom,waterlogged=false]
+    1,2,2: minecraft:mycelium[snowy=false]
+    1,3,0: minecraft:sponge
+    1,3,1: minecraft:sponge
+    1,3,2: minecraft:red_mushroom
+    1,4,0: minecraft:mycelium[snowy=false]
+    1,4,1: minecraft:sponge
+    1,5,0: minecraft:red_mushroom
+    1,10,0: minecraft:sponge
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:mycelium[snowy=false]
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,1: minecraft:warped_roots
+    2,1,2: minecraft:sponge
+    2,1,3: minecraft:sponge
+    2,2,2: minecraft:sponge
+    2,3,1: minecraft:sponge
+    2,3,2: minecraft:sponge
+    2,4,0: minecraft:sponge
+    2,4,1: minecraft:sponge
+    2,4,2: minecraft:sponge
+    2,5,0: minecraft:sponge
+    2,10,0: minecraft:sponge
+    2,10,1: minecraft:sponge
+    2,10,2: minecraft:sponge
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:twisting_vines_plant
+    3,1,2: minecraft:end_rod[facing=up]
+    3,1,3: minecraft:sponge
+    3,2,0: minecraft:twisting_vines_plant
+    3,2,2: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,2,3: minecraft:sponge
+    3,3,0: minecraft:twisting_vines_plant
+    3,3,2: minecraft:mycelium[snowy=false]
+    3,3,3: minecraft:sponge
+    3,4,0: minecraft:twisting_vines_plant
+    3,4,1: minecraft:sponge
+    3,4,2: minecraft:mycelium[snowy=false]
+    3,4,3: minecraft:sponge
+    3,5,0: minecraft:twisting_vines_plant
+    3,5,2: minecraft:red_mushroom
+    3,6,0: minecraft:twisting_vines_plant
+    3,7,0: minecraft:twisting_vines[age=23]
+    3,8,0: minecraft:verdant_froglight[axis=z]
+    3,9,0: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,10,0: minecraft:sponge
+    3,10,1: minecraft:sponge
+    3,10,2: minecraft:sponge
+    3,10,3: minecraft:sponge
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_corner_4:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:mycelium[snowy=false]
+    1,0,3: minecraft:sponge
+    1,1,0: minecraft:sponge
+    1,1,2: minecraft:red_mushroom
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,0: minecraft:sponge
+    2,1,1: minecraft:mycelium[snowy=false]
+    2,2,0: minecraft:sponge
+    2,2,1: minecraft:red_mushroom
+    2,9,0: minecraft:sponge
+    2,10,0: minecraft:sponge
+    2,10,1: minecraft:sponge
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,2,0: minecraft:sponge
+    3,3,0: minecraft:mycelium[snowy=false]
+    3,4,0: minecraft:red_mushroom
+    3,6,0: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    3,7,0: minecraft:end_rod[facing=down]
+    3,8,0: minecraft:sponge
+    3,9,0: minecraft:sponge
+    3,9,1: minecraft:sponge
+    3,10,0: minecraft:sponge
+    3,10,1: minecraft:sponge
+    3,10,2: minecraft:sponge
+    3,10,3: minecraft:sponge
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_corner_5:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:mycelium[snowy=false]
@@ -1209,7 +1979,7 @@ CORNER:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_1:
+  room_corner_6:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1295,7 +2065,7 @@ CORNER:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_2:
+  room_corner_7:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1350,7 +2120,7 @@ CORNER:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_3:
+  room_corner_8:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1420,7 +2190,7 @@ CORNER:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_4:
+  room_corner_9:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:mycelium[snowy=false]
@@ -1478,7 +2248,7 @@ CORNER:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_5:
+  room_corner_10:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:mycelium[snowy=false]
@@ -1549,7 +2319,7 @@ CORNER:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_6:
+  room_corner_11:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1600,7 +2370,7 @@ CORNER:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_7:
+  room_corner_12:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1651,7 +2421,7 @@ CORNER:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_corner_8:
+  room_corner_13:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1708,20 +2478,18 @@ CORNER:
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
 TUNNEL:
-  room_tunnel_9:
+  room_tunnel_0:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
-    0,0,2: minecraft:mycelium[snowy=false]
+    0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
-    0,1,2: minecraft:red_mushroom
-    0,6,0: minecraft:smooth_sandstone_slab[type=top,waterlogged=false]
-    0,6,1: minecraft:verdant_froglight[axis=x]
-    0,6,2: minecraft:verdant_froglight[axis=x]
-    0,6,3: minecraft:smooth_sandstone_slab[type=top,waterlogged=false]
-    0,7,1: minecraft:smooth_sandstone_slab[type=bottom,waterlogged=false]
-    0,7,2: minecraft:smooth_sandstone_slab[type=bottom,waterlogged=false]
-    0,9,3: minecraft:smooth_sandstone_slab[type=top,waterlogged=false]
-    0,10,3: minecraft:end_rod[facing=down]
+    0,1,2: minecraft:twisting_vines_plant
+    0,2,2: minecraft:twisting_vines_plant
+    0,3,2: minecraft:twisting_vines[age=13]
+    0,4,2: minecraft:verdant_froglight[axis=x]
+    0,5,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    0,7,0: minecraft:prismarine_slab[type=top,waterlogged=false]
+    0,8,0: lootcrate:beehive
     0,11,0: minecraft:sponge
     0,11,1: minecraft:sponge
     0,11,2: minecraft:sponge
@@ -1729,24 +2497,18 @@ TUNNEL:
     1,0,0: minecraft:sponge
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
-    1,0,3: minecraft:sponge
-    1,6,1: minecraft:smooth_sandstone_slab[type=top,waterlogged=false]
-    1,6,2: minecraft:smooth_sandstone_slab[type=top,waterlogged=false]
-    1,9,0: minecraft:smooth_sandstone_slab[type=top,waterlogged=false]
-    1,10,0: minecraft:end_rod[facing=down]
+    1,0,3: minecraft:mycelium[snowy=false]
+    1,1,3: minecraft:warped_roots
     1,11,0: minecraft:sponge
     1,11,1: minecraft:sponge
     1,11,2: minecraft:sponge
     1,11,3: minecraft:sponge
-    2,0,0: minecraft:sponge
+    2,0,0: minecraft:mycelium[snowy=false]
     2,0,1: minecraft:sponge
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
-    2,1,0: minecraft:dead_fire_coral[waterlogged=false]
-    2,1,3: minecraft:dripstone_block
-    2,2,0: minecraft:smooth_sandstone_slab[type=bottom,waterlogged=false]
-    2,2,3: minecraft:shroomlight
-    2,10,2: minecraft:sponge
+    2,1,0: minecraft:warped_roots
+    2,4,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
     2,11,0: minecraft:sponge
     2,11,1: minecraft:sponge
     2,11,2: minecraft:sponge
@@ -1755,20 +2517,282 @@ TUNNEL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,2: minecraft:dripstone_block
-    3,1,3: minecraft:dripstone_block
-    3,2,3: minecraft:dripstone_block
-    3,3,3: minecraft:dripstone_block
-    3,4,3: minecraft:pointed_dripstone[thickness=frustum,vertical_direction=up,waterlogged=false]
-    3,5,3: minecraft:pointed_dripstone[thickness=tip,vertical_direction=up,waterlogged=false]
-    3,10,1: minecraft:sponge
-    3,10,2: minecraft:sponge
-    3,10,3: minecraft:sponge
+    3,1,1: minecraft:twisting_vines_plant
+    3,1,3: minecraft:sponge
+    3,2,1: minecraft:twisting_vines_plant
+    3,3,1: minecraft:twisting_vines_plant
+    3,3,2: minecraft:prismarine_slab[type=top,waterlogged=false]
+    3,4,0: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,4,1: minecraft:twisting_vines_plant
+    3,5,1: minecraft:twisting_vines[age=23]
+    3,6,0: minecraft:verdant_froglight[axis=x]
+    3,6,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
     3,11,0: minecraft:sponge
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_0:
+  room_tunnel_1:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,5,1: minecraft:weeping_vines[age=15]
+    0,6,1: minecraft:weeping_vines_plant
+    0,7,1: minecraft:weeping_vines_plant
+    0,8,1: minecraft:weeping_vines_plant
+    0,9,1: minecraft:weeping_vines_plant
+    0,10,1: minecraft:weeping_vines_plant
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:mycelium[snowy=false]
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,1: minecraft:torchflower
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,1: minecraft:sponge
+    2,1,2: minecraft:sponge
+    2,7,1: minecraft:prismarine_slab[type=top,waterlogged=false]
+    2,7,2: minecraft:prismarine_slab[type=top,waterlogged=false]
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:mycelium[snowy=false]
+    3,1,1: minecraft:sponge
+    3,1,2: minecraft:sponge
+    3,1,3: minecraft:sponge
+    3,2,0: minecraft:red_mushroom
+    3,2,2: minecraft:mycelium[snowy=false]
+    3,3,2: minecraft:red_mushroom
+    3,7,0: minecraft:prismarine_slab[type=top,waterlogged=false]
+    3,7,1: minecraft:verdant_froglight[axis=x]
+    3,7,2: minecraft:verdant_froglight[axis=z]
+    3,7,3: minecraft:prismarine_slab[type=top,waterlogged=false]
+    3,8,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,8,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_tunnel_2:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:mycelium[snowy=false]
+    0,1,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,1,3: minecraft:azalea
+    0,2,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,2,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,3,0: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,3,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,4,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,4,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,5,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,5,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,5,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,6,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,6,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,7,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,7,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,7,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,8,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,8,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,9,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,9,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,10,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,7,0: minecraft:weeping_vines[age=0]
+    1,8,0: minecraft:weeping_vines_plant
+    1,9,0: minecraft:weeping_vines_plant
+    1,10,0: minecraft:weeping_vines_plant
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,6,2: minecraft:weeping_vines[age=19]
+    2,7,2: minecraft:weeping_vines_plant
+    2,8,2: minecraft:weeping_vines_plant
+    2,9,2: minecraft:weeping_vines_plant
+    2,10,2: minecraft:weeping_vines_plant
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,1,2: minecraft:mycelium[snowy=false]
+    3,1,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,2,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,2,2: minecraft:flowering_azalea
+    3,3,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,3,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,4,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,4,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,5,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,5,2: lootcrate:beehive
+    3,5,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,6,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,6,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,6,2: minecraft:shroomlight
+    3,6,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,7,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,7,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,7,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,8,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,8,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,9,0: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,9,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,10,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_tunnel_3:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:mycelium[snowy=false]
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,1: minecraft:red_mushroom
+    0,1,2: minecraft:end_rod[facing=up]
+    0,2,2: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    0,5,0: minecraft:end_rod[facing=east]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,5,0: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=false]
+    1,10,2: minecraft:sponge
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:mycelium[snowy=false]
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,0: minecraft:red_mushroom
+    2,3,1: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=true,west=true]
+    2,4,3: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=true,west=true]
+    2,6,0: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=true,west=true]
+    2,7,0: lootcrate:beehive
+    2,10,1: minecraft:sponge
+    2,10,2: minecraft:sponge
+    2,10,3: minecraft:sponge
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,1,2: minecraft:sponge
+    3,1,3: minecraft:mycelium[snowy=false]
+    3,2,3: minecraft:warped_roots
+    3,3,1: minecraft:end_rod[facing=west]
+    3,4,3: minecraft:end_rod[facing=west]
+    3,6,0: minecraft:end_rod[facing=west]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_tunnel_4:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,2,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,9,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,10,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:mycelium[snowy=false]
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,1: minecraft:red_mushroom
+    1,1,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,3,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,5,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,6,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,8,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,9,0: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,9,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:mycelium[snowy=false]
+    2,0,3: minecraft:sponge
+    2,1,2: minecraft:warped_fungus
+    2,2,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,2,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,4,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,7,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,8,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:mycelium[snowy=false]
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:red_mushroom
+    3,2,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,2,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,4,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,7,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,8,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_tunnel_5:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1832,7 +2856,7 @@ TUNNEL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_1:
+  room_tunnel_6:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1909,7 +2933,7 @@ TUNNEL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_2:
+  room_tunnel_7:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1972,7 +2996,7 @@ TUNNEL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_3:
+  room_tunnel_8:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2031,7 +3055,7 @@ TUNNEL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_4:
+  room_tunnel_9:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2099,7 +3123,7 @@ TUNNEL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_5:
+  room_tunnel_10:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:mycelium[snowy=false]
     0,0,2: minecraft:sponge
@@ -2167,7 +3191,7 @@ TUNNEL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_6:
+  room_tunnel_11:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:mycelium[snowy=false]
     0,0,2: minecraft:dirt
@@ -2221,7 +3245,7 @@ TUNNEL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_7:
+  room_tunnel_12:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2280,7 +3304,7 @@ TUNNEL:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_tunnel_8:
+  room_tunnel_13:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:mycelium[snowy=false]
@@ -2343,17 +3367,142 @@ TUNNEL:
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
 DEAD_END:
-  room_dead_end_9:
-    0,0,0: minecraft:mycelium[snowy=false]
+  room_dead_end_0:
+    0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
-    0,0,3: minecraft:mycelium[snowy=false]
-    0,1,0: minecraft:red_mushroom
-    0,1,3: minecraft:mycelium[snowy=false]
-    0,2,3: minecraft:crimson_fungus
-    0,7,1: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
-    0,7,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=true]
-    0,10,1: minecraft:weeping_vines[age=0]
+    0,0,3: minecraft:sponge
+    0,1,0: minecraft:twisting_vines_plant
+    0,1,1: minecraft:sponge
+    0,1,2: minecraft:sponge
+    0,1,3: minecraft:sponge
+    0,2,0: minecraft:twisting_vines_plant
+    0,2,2: minecraft:mycelium[snowy=false]
+    0,2,3: minecraft:sponge
+    0,3,0: minecraft:twisting_vines_plant
+    0,3,2: minecraft:red_mushroom
+    0,3,3: minecraft:sponge
+    0,4,0: minecraft:twisting_vines_plant
+    0,4,3: minecraft:sponge
+    0,5,0: minecraft:twisting_vines_plant
+    0,5,3: minecraft:sponge
+    0,6,0: minecraft:twisting_vines_plant
+    0,7,0: minecraft:twisting_vines_plant
+    0,8,0: minecraft:twisting_vines[age=9]
+    0,9,0: lootcrate:beehive
+    0,10,0: minecraft:shroomlight
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,1: minecraft:sponge
+    1,1,2: minecraft:sponge
+    1,1,3: minecraft:sponge
+    1,2,2: minecraft:mycelium[snowy=false]
+    1,2,3: minecraft:sponge
+    1,3,2: minecraft:warped_roots
+    1,3,3: minecraft:sponge
+    1,4,3: minecraft:sponge
+    1,5,3: minecraft:sponge
+    1,7,2: minecraft:weeping_vines[age=14]
+    1,8,2: minecraft:weeping_vines_plant
+    1,9,2: minecraft:weeping_vines_plant
+    1,10,2: minecraft:weeping_vines_plant
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,0: minecraft:mycelium[snowy=false]
+    2,1,1: minecraft:sponge
+    2,1,2: minecraft:sponge
+    2,1,3: minecraft:sponge
+    2,2,0: minecraft:warped_roots
+    2,2,1: minecraft:sponge
+    2,2,2: minecraft:sponge
+    2,2,3: minecraft:sponge
+    2,3,2: minecraft:sponge
+    2,4,2: minecraft:sponge
+    2,4,3: minecraft:sponge
+    2,5,3: minecraft:sponge
+    2,8,1: minecraft:prismarine_slab[type=top,waterlogged=false]
+    2,8,2: minecraft:prismarine_slab[type=top,waterlogged=false]
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,1,2: minecraft:sponge
+    3,1,3: minecraft:sponge
+    3,2,0: minecraft:sponge
+    3,2,1: minecraft:sponge
+    3,2,2: minecraft:sponge
+    3,2,3: minecraft:sponge
+    3,3,2: minecraft:sponge
+    3,3,3: minecraft:sponge
+    3,4,2: minecraft:sponge
+    3,4,3: minecraft:sponge
+    3,5,2: minecraft:sponge
+    3,5,3: minecraft:sponge
+    3,6,3: minecraft:mycelium[snowy=false]
+    3,7,3: minecraft:warped_fungus
+    3,8,0: minecraft:prismarine_slab[type=top,waterlogged=false]
+    3,8,1: minecraft:verdant_froglight[axis=x]
+    3,8,2: minecraft:verdant_froglight[axis=x]
+    3,8,3: minecraft:prismarine_slab[type=top,waterlogged=false]
+    3,9,0: lootcrate:barrel
+    3,9,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,9,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_dead_end_1:
+    0,0,0: minecraft:mycelium[snowy=false]
+    0,0,1: minecraft:mycelium[snowy=false]
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,0: minecraft:warped_roots
+    0,1,1: minecraft:red_mushroom
+    0,1,2: minecraft:sponge
+    0,1,3: minecraft:twisting_vines_plant
+    0,2,2: minecraft:sponge
+    0,2,3: minecraft:twisting_vines_plant
+    0,3,2: minecraft:sponge
+    0,3,3: minecraft:twisting_vines_plant
+    0,4,2: minecraft:sponge
+    0,4,3: minecraft:twisting_vines_plant
+    0,5,2: minecraft:sponge
+    0,5,3: minecraft:twisting_vines_plant
+    0,6,0: minecraft:weeping_vines[age=6]
+    0,6,1: minecraft:sponge
+    0,6,2: minecraft:sponge
+    0,6,3: minecraft:twisting_vines[age=5]
+    0,7,0: minecraft:weeping_vines_plant
+    0,7,1: minecraft:sponge
+    0,7,2: minecraft:sponge
+    0,7,3: minecraft:sponge
+    0,8,0: minecraft:weeping_vines_plant
+    0,8,1: minecraft:sponge
+    0,8,2: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    0,8,3: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    0,9,0: minecraft:weeping_vines_plant
+    0,9,2: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=true]
+    0,9,3: minecraft:red_mushroom_block[down=true,east=false,north=false,south=true,up=false,west=true]
+    0,10,0: minecraft:weeping_vines_plant
+    0,10,3: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
     0,11,0: minecraft:sponge
     0,11,1: minecraft:sponge
     0,11,2: minecraft:sponge
@@ -2362,35 +3511,50 @@ DEAD_END:
     1,0,1: minecraft:mycelium[snowy=false]
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,1: minecraft:crimson_fungus
-    1,4,0: minecraft:weeping_vines[age=1]
-    1,5,0: minecraft:weeping_vines_plant
-    1,5,2: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
-    1,6,0: minecraft:weeping_vines_plant
-    1,6,2: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
-    1,7,0: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
-    1,7,2: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
-    1,7,3: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
-    1,8,1: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
-    1,8,2: minecraft:red_mushroom_block[down=true,east=false,north=false,south=true,up=true,west=true]
-    1,9,2: lootcrate:barrel
+    1,1,1: minecraft:red_mushroom
+    1,1,2: minecraft:sponge
+    1,2,2: minecraft:smooth_sandstone_slab[type=double,waterlogged=false]
+    1,2,3: minecraft:prismarine_slab[type=top,waterlogged=false]
+    1,3,2: minecraft:smooth_sandstone_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+    1,3,3: minecraft:sponge
+    1,4,2: minecraft:sponge
+    1,4,3: minecraft:ochre_froglight[axis=z]
+    1,5,2: minecraft:sponge
+    1,6,2: minecraft:sponge
+    1,7,1: minecraft:sponge
+    1,7,2: minecraft:sponge
+    1,7,3: minecraft:sponge
+    1,8,1: minecraft:sponge
+    1,8,2: minecraft:sponge
+    1,8,3: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    1,9,3: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
     1,11,0: minecraft:sponge
     1,11,1: minecraft:sponge
     1,11,2: minecraft:sponge
     1,11,3: minecraft:sponge
     2,0,0: minecraft:sponge
-    2,0,1: minecraft:mycelium[snowy=false]
+    2,0,1: minecraft:sponge
     2,0,2: minecraft:sponge
-    2,0,3: minecraft:sponge
-    2,1,1: minecraft:red_mushroom
-    2,1,3: minecraft:sponge
-    2,2,3: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
-    2,3,2: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
-    2,4,2: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
-    2,7,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
-    2,7,3: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
-    2,8,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
-    2,8,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
+    2,0,3: minecraft:ochre_froglight[axis=x]
+    2,1,2: minecraft:smooth_sandstone_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+    2,2,2: minecraft:smooth_sandstone_slab[type=double,waterlogged=false]
+    2,2,3: minecraft:prismarine_slab[type=top,waterlogged=false]
+    2,3,1: minecraft:weeping_vines[age=3]
+    2,3,2: minecraft:sponge
+    2,3,3: minecraft:sponge
+    2,4,1: minecraft:weeping_vines_plant
+    2,4,2: minecraft:sponge
+    2,4,3: minecraft:sponge
+    2,5,1: minecraft:weeping_vines_plant
+    2,5,2: minecraft:sponge
+    2,6,1: minecraft:weeping_vines_plant
+    2,6,2: minecraft:sponge
+    2,7,1: minecraft:weeping_vines_plant
+    2,7,2: minecraft:sponge
+    2,7,3: minecraft:ochre_froglight[axis=z]
+    2,8,1: minecraft:sponge
+    2,8,2: minecraft:sponge
+    2,9,1: minecraft:sponge
     2,11,0: minecraft:sponge
     2,11,1: minecraft:sponge
     2,11,2: minecraft:sponge
@@ -2400,25 +3564,305 @@ DEAD_END:
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
     3,1,2: minecraft:sponge
-    3,1,3: minecraft:sponge
-    3,2,3: minecraft:sponge
-    3,4,0: minecraft:weeping_vines[age=20]
-    3,4,2: minecraft:weeping_vines[age=23]
-    3,5,0: minecraft:weeping_vines_plant
-    3,5,2: minecraft:weeping_vines_plant
-    3,6,0: minecraft:weeping_vines_plant
-    3,6,2: minecraft:weeping_vines_plant
-    3,7,0: minecraft:weeping_vines_plant
-    3,7,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
-    3,7,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
-    3,8,0: minecraft:weeping_vines_plant
-    3,9,0: minecraft:weeping_vines_plant
-    3,10,0: minecraft:weeping_vines_plant
+    3,1,3: lootcrate:barrel
+    3,2,0: minecraft:weeping_vines[age=5]
+    3,2,2: minecraft:sponge
+    3,2,3: lootcrate:barrel
+    3,3,0: minecraft:weeping_vines_plant
+    3,3,2: minecraft:sponge
+    3,3,3: minecraft:sponge
+    3,4,0: minecraft:weeping_vines_plant
+    3,4,1: lootcrate:beehive
+    3,4,2: minecraft:sponge
+    3,4,3: minecraft:sponge
+    3,5,0: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,5,1: minecraft:shroomlight
+    3,5,2: minecraft:sponge
+    3,5,3: minecraft:twisting_vines_plant
+    3,6,2: minecraft:sponge
+    3,6,3: minecraft:twisting_vines_plant
+    3,7,2: minecraft:sponge
+    3,7,3: minecraft:twisting_vines_plant
+    3,8,2: minecraft:sponge
+    3,8,3: minecraft:twisting_vines_plant
+    3,9,1: minecraft:sponge
+    3,9,2: minecraft:sponge
+    3,9,3: minecraft:twisting_vines_plant
+    3,10,1: minecraft:sponge
+    3,10,2: minecraft:sponge
+    3,10,3: minecraft:twisting_vines[age=13]
     3,11,0: minecraft:sponge
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_0:
+  room_dead_end_2:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,4,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,4,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,5,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,6,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,6,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,1,3: lootcrate:barrel
+    1,2,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,6,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,7,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,7,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,7,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,10,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,10,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,1,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,1,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,2,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,3,3: minecraft:shroomlight
+    2,4,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,4,3: lootcrate:beehive
+    2,5,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,6,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,9,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,10,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,1,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,1,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,1,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,2,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,2,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,2,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,3,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,3,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,4,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,4,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,6,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,7,0: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,9,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,9,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,10,0: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,10,1: lootcrate:barrel
+    3,10,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,10,3: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_dead_end_3:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,0: minecraft:twisting_vines_plant
+    0,1,1: minecraft:mycelium[snowy=false]
+    0,1,2: minecraft:sponge
+    0,1,3: minecraft:sponge
+    0,2,0: minecraft:twisting_vines_plant
+    0,2,1: minecraft:warped_roots
+    0,2,3: minecraft:sponge
+    0,3,0: minecraft:twisting_vines[age=17]
+    0,3,3: minecraft:twisting_vines_plant
+    0,4,3: minecraft:twisting_vines_plant
+    0,5,3: minecraft:twisting_vines[age=6]
+    0,6,0: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    0,7,1: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=false,west=true]
+    0,7,2: minecraft:sponge
+    0,7,3: minecraft:sponge
+    0,8,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    0,8,2: minecraft:sponge
+    0,8,3: minecraft:sponge
+    0,9,0: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=false,west=true]
+    0,9,1: minecraft:red_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=true]
+    0,9,2: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=false,west=true]
+    0,9,3: lootcrate:barrel
+    0,10,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=true]
+    0,10,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=true]
+    0,10,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=true]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,2: minecraft:sponge
+    1,1,3: minecraft:mycelium[snowy=false]
+    1,2,3: minecraft:warped_roots
+    1,8,2: minecraft:sponge
+    1,8,3: minecraft:sponge
+    1,9,1: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=false]
+    1,9,2: minecraft:sponge
+    1,9,3: lootcrate:beehive
+    1,10,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,3: minecraft:sponge
+    2,4,2: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    2,6,3: minecraft:weeping_vines[age=16]
+    2,7,3: minecraft:weeping_vines_plant
+    2,8,3: minecraft:weeping_vines_plant
+    2,9,3: minecraft:weeping_vines_plant
+    2,10,3: minecraft:weeping_vines_plant
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:mycelium[snowy=false]
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,0: minecraft:twisting_vines_plant
+    3,1,1: minecraft:warped_roots
+    3,1,2: minecraft:mycelium[snowy=false]
+    3,1,3: minecraft:sponge
+    3,2,0: minecraft:twisting_vines_plant
+    3,3,0: minecraft:twisting_vines_plant
+    3,4,0: minecraft:twisting_vines_plant
+    3,4,1: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,4,2: minecraft:verdant_froglight[axis=x]
+    3,4,3: minecraft:prismarine_slab[type=bottom,waterlogged=false]
+    3,5,0: minecraft:twisting_vines[age=20]
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_dead_end_4:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:sponge
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,1,0: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    0,1,1: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=false,west=true]
+    0,1,2: minecraft:end_rod[facing=up]
+    0,1,3: minecraft:verdant_froglight[axis=y]
+    0,2,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
+    0,2,2: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    0,2,3: minecraft:sponge
+    0,3,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]
+    0,3,2: minecraft:sponge
+    0,3,3: minecraft:sponge
+    0,4,1: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    0,4,2: minecraft:sponge
+    0,4,3: minecraft:sponge
+    0,5,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=false,west=true]
+    0,5,1: minecraft:red_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=true]
+    0,5,2: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=false,west=true]
+    0,5,3: minecraft:sponge
+    0,6,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=true]
+    0,6,1: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=true]
+    0,6,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=true]
+    0,6,3: minecraft:sponge
+    0,7,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    0,7,3: minecraft:sponge
+    0,10,0: minecraft:prismarine_slab[type=top,waterlogged=false]
+    0,10,1: minecraft:verdant_froglight[axis=x]
+    0,10,2: minecraft:prismarine_slab[type=top,waterlogged=false]
+    0,11,0: minecraft:sponge
+    0,11,1: minecraft:sponge
+    0,11,2: minecraft:sponge
+    0,11,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:mycelium[snowy=false]
+    1,1,1: minecraft:sponge
+    1,1,2: lootcrate:barrel
+    1,1,3: minecraft:red_mushroom
+    1,2,1: minecraft:sponge
+    1,3,1: minecraft:sponge
+    1,3,3: minecraft:end_rod[facing=east]
+    1,4,2: minecraft:sponge
+    1,4,3: minecraft:sponge
+    1,5,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=false,west=false]
+    1,5,2: minecraft:sponge
+    1,5,3: minecraft:sponge
+    1,6,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
+    1,6,2: minecraft:sponge
+    1,6,3: minecraft:sponge
+    1,7,3: minecraft:mycelium[snowy=false]
+    1,8,3: minecraft:red_mushroom
+    1,10,1: minecraft:prismarine_slab[type=top,waterlogged=false]
+    1,11,0: minecraft:sponge
+    1,11,1: minecraft:sponge
+    1,11,2: minecraft:sponge
+    1,11,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:mycelium[snowy=false]
+    2,0,3: minecraft:sponge
+    2,1,1: minecraft:sponge
+    2,1,2: minecraft:red_mushroom
+    2,2,1: minecraft:sponge
+    2,3,1: minecraft:sponge
+    2,3,3: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    2,4,2: minecraft:sponge
+    2,4,3: minecraft:sponge
+    2,5,2: minecraft:sponge
+    2,5,3: minecraft:sponge
+    2,6,3: minecraft:sponge
+    2,8,2: minecraft:weeping_vines[age=16]
+    2,9,2: minecraft:weeping_vines_plant
+    2,10,2: minecraft:weeping_vines_plant
+    2,11,0: minecraft:sponge
+    2,11,1: minecraft:sponge
+    2,11,2: minecraft:sponge
+    2,11,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:sponge
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,2,1: minecraft:mycelium[snowy=false]
+    3,2,2: minecraft:weeping_vines[age=3]
+    3,3,2: minecraft:weeping_vines_plant
+    3,3,3: lootcrate:beehive
+    3,4,2: minecraft:weeping_vines_plant
+    3,4,3: minecraft:sponge
+    3,5,2: minecraft:sponge
+    3,5,3: minecraft:sponge
+    3,6,3: minecraft:shroomlight
+    3,11,0: minecraft:sponge
+    3,11,1: minecraft:sponge
+    3,11,2: minecraft:sponge
+    3,11,3: minecraft:sponge
+  room_dead_end_5:
     0,0,0: minecraft:mycelium[snowy=false]
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2508,7 +3952,7 @@ DEAD_END:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_1:
+  room_dead_end_6:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2562,6 +4006,7 @@ DEAD_END:
     2,7,3: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=false]
     2,8,0: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
     2,8,1: lootcrate:beehive
+    2,8,2: minecraft:shroomlight
     2,8,3: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
     2,9,1: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
     2,9,2: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
@@ -2583,7 +4028,7 @@ DEAD_END:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_2:
+  room_dead_end_7:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2602,8 +4047,11 @@ DEAD_END:
     0,3,3: minecraft:sponge
     0,4,2: minecraft:sponge
     0,4,3: minecraft:sponge
+    0,8,2: minecraft:weeping_vines[age=7]
     0,9,0: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    0,9,2: minecraft:weeping_vines_plant
     0,10,0: minecraft:end_rod[facing=down]
+    0,10,2: minecraft:weeping_vines_plant
     0,10,3: minecraft:sponge
     0,11,0: minecraft:sponge
     0,11,1: minecraft:sponge
@@ -2679,9 +4127,8 @@ DEAD_END:
     3,5,3: minecraft:sponge
     3,6,1: minecraft:twisting_vines_plant
     3,6,3: minecraft:end_rod[facing=up]
-    3,7,1: minecraft:twisting_vines[age=12]
+    3,7,1: minecraft:twisting_vines[age=6]
     3,7,3: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
-    3,8,1: lootcrate:barrel
     3,9,2: minecraft:sponge
     3,9,3: minecraft:sponge
     3,10,1: minecraft:sponge
@@ -2691,7 +4138,7 @@ DEAD_END:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_3:
+  room_dead_end_8:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2760,7 +4207,7 @@ DEAD_END:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_4:
+  room_dead_end_9:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2822,7 +4269,7 @@ DEAD_END:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_5:
+  room_dead_end_10:
     0,0,0: minecraft:mycelium[snowy=false]
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -2894,7 +4341,7 @@ DEAD_END:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_6:
+  room_dead_end_11:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:mycelium[snowy=false]
@@ -2964,7 +4411,7 @@ DEAD_END:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_7:
+  room_dead_end_12:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -3023,7 +4470,7 @@ DEAD_END:
     3,11,1: minecraft:sponge
     3,11,2: minecraft:sponge
     3,11,3: minecraft:sponge
-  room_dead_end_8:
+  room_dead_end_13:
     0,0,0: minecraft:mycelium[snowy=false]
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge

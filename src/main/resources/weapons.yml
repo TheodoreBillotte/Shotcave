@@ -18,7 +18,7 @@ Pistol:
   category: raycast
   max-ammo: 100
   damage: 4
-  cooldown: 6
+  cooldown: 8 #6
   range: 20.0
   attack-speed: 0.1
   spread: 3
@@ -438,8 +438,8 @@ SpeedItem:
 
 ShamanWand:
   category: summoner
-  sub-category: projectile
-  projectile: GHAST_TEAR
+  projectile: SNOWBALL
+  projectile-material: GHAST_TEAR
   projectile-speed: .75
   max-ammo: 40
   ammo-per-shot: 1
@@ -463,8 +463,8 @@ ShamanWand:
 
 WandOfTheHusk:
   category: summoner
-  sub-category: projectile
-  projectile: ZOMBIE_HEAD
+  projectile: SNOWBALL
+  projectile-material: ZOMBIE_HEAD
   projectile-speed: .75
   max-ammo: 30
   ammo-per-shot: 1
@@ -488,8 +488,8 @@ WandOfTheHusk:
 
 WandOfTheSilverfish:
   category: summoner
-  sub-category: projectile
-  projectile: STONE_BUTTON
+  projectile: SNOWBALL
+  projectile-material: STONE_BUTTON
   projectile-speed: .75
   max-ammo: 50
   ammo-per-shot: 1
@@ -514,8 +514,7 @@ WandOfTheSilverfish:
 
 Dynamite:
   category: dynamite
-  sub-category: projectile
-  projectile: RED_CANDLE
+  projectile-material: RED_CANDLE
   projectile-speed: .75
   max-ammo: 30
   ammo-per-shot: 1

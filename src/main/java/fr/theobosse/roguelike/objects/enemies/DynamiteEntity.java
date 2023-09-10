@@ -7,14 +7,14 @@ import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.tools.GameUtil;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
+import org.joml.AxisAngle4f;
+import org.joml.Vector3f;
 
 public class DynamiteEntity extends Enemy {
     private final long fuseTimeMillis;
@@ -35,24 +35,29 @@ public class DynamiteEntity extends Enemy {
         sourceLoc = sourceLoc.clone().add(0, 0.1, 0);
 
         Entity entity = super.spawn(sourceLoc, game, isBoss, summoner, isImportant);
-        if (!(entity instanceof ArmorStand armorStand))
+        if (!(entity instanceof ItemDisplay display))
             return entity;
 
-        armorStand.setInvisible(true);
-        armorStand.setGravity(false);
-        armorStand.setInvulnerable(true);
-        armorStand.setCustomNameVisible(false);
-        assert armorStand.getEquipment() != null;
-        armorStand.getEquipment().setHelmet(new ItemStack(Material.RED_CANDLE));
+        display.setGravity(false);
+        display.setInvulnerable(true);
+        display.setCustomNameVisible(false);
+        display.setItemStack(new ItemStack(Material.RED_CANDLE));
+        display.setBillboard(Display.Billboard.VERTICAL);
 
-        armorStand.setRotation(summoner.getLocation().getYaw(), armorStand.getLocation().getPitch());
-        armorStand.teleport(armorStand.getLocation().clone().add(new Vector(0, -1.75, 0)));
-        armorStand.teleport(armorStand.getLocation().add(armorStand.getLocation().getDirection().clone().multiply(0.25)));
+        display.setRotation(summoner.getLocation().getYaw(), display.getLocation().getPitch());
+        Transformation transformation = display.getTransformation();
+        display.setTransformation(new Transformation(
+                new Vector3f(0, 0.6f/2, 0),
+                transformation.getLeftRotation(),
+                new Vector3f(0.6f, 0.6f, 0.6f),
+                transformation.getRightRotation()
+        ));
+//        display.teleport(display.getLocation().clone().add(new Vector(0, 0.4, 0)));
 
         long startTime = System.currentTimeMillis();
         long fuseTime = (long) (this.fuseTimeMillis + GameMath.randomDouble() * fuseRandomnessMillis);
 
-        World world = armorStand.getLocation().getWorld();
+        World world = display.getLocation().getWorld();
         if (world == null)
             return null;
         world.playSound(sourceLoc, Sound.ENTITY_CREEPER_PRIMED, 1, 1);
@@ -71,9 +76,9 @@ public class DynamiteEntity extends Enemy {
                     flashTimer = 0;
                     isWhite = !isWhite;
                     if (isWhite)
-                        armorStand.getEquipment().setHelmet(new ItemStack(Material.WHITE_CANDLE));
+                        display.setItemStack(new ItemStack(Material.WHITE_CANDLE));
                     else
-                        armorStand.getEquipment().setHelmet(new ItemStack(Material.RED_CANDLE));
+                        display.setItemStack(new ItemStack(Material.RED_CANDLE));
                 }
 
                 world.spawnParticle(Particle.LAVA, particleLoc, 1, 0.1, 0.1, 0.1);
@@ -86,17 +91,17 @@ public class DynamiteEntity extends Enemy {
                     // Note: since we teleported the armorStand down into the ground, the knockback will not be exact, it's good enough for now
                     Explosion.spawn(entity, range, damage, true);
 
-                    armorStand.remove();
+                    display.remove();
                     this.cancel();
                 }
 
-                if (armorStand.isDead()) {
+                if (display.isDead()) {
                     this.cancel();
                 }
             }
         }.runTaskTimer(RogueLike.instance, 0, 5);
 
-        return armorStand;
+        return display;
     }
 
 

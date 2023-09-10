@@ -31,7 +31,7 @@ barrel:
 beehive:
   block: BEE_NEST
   crate-type: BEEHIVE
-  loot-id: barrel
+  loot-id: random-collectible
   enemy:
     id: BeeSmall
     number: 3~5

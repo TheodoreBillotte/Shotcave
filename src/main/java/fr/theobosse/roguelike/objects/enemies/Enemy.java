@@ -574,8 +574,11 @@ public abstract class Enemy {
         }
 
         // Sounds
-        if (attacker instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE))
-            player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, 1.0f);
+        if (attacker instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE)) {
+            float hitSoundPitch = 1.0f;
+            if (isHeadshot) hitSoundPitch = 1.4f;
+            player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, hitSoundPitch);
+        }
     }
 
     public static boolean isDamageInteractionLegal(@Nullable Entity attacker, @NotNull Entity victim) {

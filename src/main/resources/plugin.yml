@@ -3,7 +3,7 @@ version: '${project.version}'
 main: fr.theobosse.roguelike.RogueLike
 api-version: 1.20
 prefix: RogueLike
-authors: [ Theobosse, Yolwoocle, Gouspourd ]
+authors: [ Theobosse, Yolwoocle, Gouspourd, ArKan_Yota, MontgomeryGat0r ]
 description: Roguelike Minecraft plugin by a bunch of dumb people :))))
 website: yolwoocle.github.io
 softdepend: [ Multiverse-Core, WorldEdit ]

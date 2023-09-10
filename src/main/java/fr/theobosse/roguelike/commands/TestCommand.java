@@ -8,6 +8,8 @@ import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.ConfigUtils;
+import fr.theobosse.roguelike.tools.EntityUtil;
+import fr.theobosse.roguelike.tools.TextUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
@@ -49,11 +51,34 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "key" -> cmdKey(player, args);
             case "trims" -> cmdTrims(player, args);
             case "speed" -> cmdSpeed(player, args);
+            case "location" -> cmdLocation(player, args);
             case "display" -> cmdDisplay(player, args);
             case "displaytext" -> cmdDisplayText(player, args);
         }
 
         return true;
+    }
+
+    private void cmdLocation(Player player, String[] args) {
+        if (args.length < 2) {
+            player.sendMessage("Missing argument entity type");
+            return;
+        }
+
+        EntityType entityType;
+        try {
+            entityType = EntityType.valueOf(args[1]);
+        } catch (IllegalArgumentException e) {
+            player.sendMessage("Invalid entity type");
+            return;
+        }
+
+        if (player.getLocation().getWorld() == null) {
+            player.sendMessage("Player world is null");
+            return;
+        }
+
+        player.sendMessage(String.valueOf(EntityUtil.canSpawn(entityType, player.getLocation())));
     }
 
     private void cmdDisplayText(Player player, String[] args) {
@@ -182,6 +207,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("trims");
             possibilities.add("killboss");
             possibilities.add("speed");
+            possibilities.add("location");
             possibilities.add("display");
             possibilities.add("displaytext");
             ArrayList<String> completions = new ArrayList<>();

@@ -1,26 +1,7 @@
 package fr.theobosse.roguelike.ui;
 
 import fr.theobosse.roguelike.RogueLike;
-import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.game.GamePlayer;
-import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.objects.weapons.Gun;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
-import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.translation.Text;
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.checkerframework.checker.guieffect.qual.UI;
-
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Queue;
 
 
 public class UIManager {

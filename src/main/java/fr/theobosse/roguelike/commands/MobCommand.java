@@ -6,8 +6,6 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.tools.Configs;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;

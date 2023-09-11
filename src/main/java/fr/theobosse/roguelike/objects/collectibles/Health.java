@@ -1,20 +1,14 @@
 package fr.theobosse.roguelike.objects.collectibles;
 
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.tools.EntityUtil;
+import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
-import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.*;
-import org.bukkit.entity.Item;
+import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.util.Vector;
-import org.jetbrains.annotations.NotNull;
-
-import javax.xml.crypto.Data;
 
 public class Health extends CollectibleStack {
 

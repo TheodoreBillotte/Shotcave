@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -8,7 +7,6 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
-import org.jetbrains.annotations.Debug;
 
 import java.util.UUID;
 

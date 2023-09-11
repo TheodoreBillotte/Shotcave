@@ -7,25 +7,14 @@ import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityPickupItemEvent;
-import org.bukkit.event.player.PlayerInteractAtEntityEvent;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
-
-import javax.xml.crypto.Data;
 
 public class CollectibleEvent implements Listener {
     @EventHandler(priority = EventPriority.LOW)

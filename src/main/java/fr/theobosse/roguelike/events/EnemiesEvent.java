@@ -1,7 +1,7 @@
 package fr.theobosse.roguelike.events;
 
-import fr.theobosse.roguelike.objects.ExtraDamageInfo;
 import fr.theobosse.roguelike.objects.DamageReason;
+import fr.theobosse.roguelike.objects.ExtraDamageInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;

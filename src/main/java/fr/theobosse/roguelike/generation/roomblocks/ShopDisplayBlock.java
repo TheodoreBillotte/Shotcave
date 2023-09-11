@@ -3,12 +3,10 @@ package fr.theobosse.roguelike.generation.roomblocks;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.objects.ShopDisplay;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
 import org.bukkit.block.sign.Side;
-import org.bukkit.entity.EntityType;
 import org.joml.Vector3i;
 
 import java.util.Random;

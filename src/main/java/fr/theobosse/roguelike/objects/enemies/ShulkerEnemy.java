@@ -2,14 +2,12 @@ package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.TextUtil;
-import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Shulker;
 
 public class ShulkerEnemy extends Enemy {
     public ShulkerEnemy(ConfigurationSection config) {

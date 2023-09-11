@@ -4,13 +4,11 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.ConfigUtils;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 import org.joml.Vector2i;
 
 public class EnemyLootCrate extends BlockLootCrate {

@@ -8,7 +8,6 @@ import com.sk89q.worldedit.regions.Region;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.Room;
 import fr.theobosse.roguelike.tools.Configs;
-import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

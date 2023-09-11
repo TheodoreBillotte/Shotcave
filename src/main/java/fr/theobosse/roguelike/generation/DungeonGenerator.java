@@ -24,6 +24,7 @@ import java.util.Random;
 public class DungeonGenerator {
     private final Level level;
     private final Random random;
+    private int shopToSpawn = 0;
 
     public DungeonGenerator(Level level) {
         this.level = level;
@@ -66,10 +67,13 @@ public class DungeonGenerator {
         mov.y = x;
     }
 
-    public MazeInfo generate(Game game, Location location, int size, Vector3i start) {
+    public MazeInfo generate(Game game, int floor, Location location, int size, Vector3i start) {
         GenerationRoomType[][] maze = new GenerationRoomType[size][size];
         Generator generator;
         clearMaze(maze);
+
+        shopToSpawn = 1;
+
         try {
             generator = Generators.getGenerator(level.getGeneratorType()).getConstructor(DungeonGenerator.class).newInstance(this);
         } catch (Exception ignored) {
@@ -90,7 +94,7 @@ public class DungeonGenerator {
                         roomsToSpawn.add(new Vector2i(i, j));
 
         Location roomsLoc = location.clone();
-        new GenerationScheduler(game, this, roomsToSpawn, maze, roomsLoc).runTaskTimer(RogueLike.instance, 0, 1);
+        new GenerationScheduler(floor == 0 ? game : null, this, roomsToSpawn, maze, roomsLoc).runTaskTimer(RogueLike.instance, 0, 1);
         return info;
     }
 
@@ -166,18 +170,31 @@ public class DungeonGenerator {
         for (Room room : rooms)
             weightSum += room.getWeight();
 
+        if (weightSum <= 0) return null;
+
         int rnd = random.nextInt(weightSum);
         for (Room room : rooms) {
             rnd -= room.getWeight();
             if (rnd <= 0) return room;
         }
-        return rooms.get(0);
+        return null;
     }
 
     private void spawnRoom(GenerationRoomType[][] maze, Location loc, int roomPosX, int roomPosZ) {
         Room.RoomType type = getRoomType(maze, roomPosX, roomPosZ);
         int roomRotation = getRoomRotation(maze, roomPosX, roomPosZ, type);
+
+        if (type == Room.RoomType.DEAD_END && shopToSpawn > 0) {
+            type = Room.RoomType.SHOP;
+            shopToSpawn--;
+        }
+
         Room spawnedRoom = getRoomToSpawn(type);
+
+        if (spawnedRoom == null) {
+            DebugUtil.warning("§cDungeonGenerator.spawnRoom: An error occurred loading the Room of type: " + type + "!");
+            return;
+        }
 
         spawnRoom(level, spawnedRoom, roomRotation, loc, roomPosX, roomPosZ, random);
     }
@@ -359,6 +376,7 @@ public class DungeonGenerator {
                 this.cancel();
                 return;
             }
+
             Vector2i pos = roomsToSpawn.get(0);
             roomsToSpawn.remove(0);
             generator.spawnRoom(maze, roomsLoc, pos.x, pos.y);

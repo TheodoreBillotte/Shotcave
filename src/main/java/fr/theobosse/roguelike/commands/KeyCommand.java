@@ -1,12 +1,8 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
-import fr.theobosse.roguelike.objects.weapons.Gun;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
-import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
-import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -16,7 +12,6 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collection;
 import java.util.List;
 
 public class KeyCommand implements CommandExecutor, TabCompleter {

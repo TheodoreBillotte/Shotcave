@@ -9,7 +9,6 @@ import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.EntityUtil;
-import fr.theobosse.roguelike.tools.TextUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;

@@ -1,13 +1,11 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.loot.LootTableManager;
-import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.ShopDisplay;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
 import org.bukkit.block.sign.Side;
 import org.bukkit.command.Command;
@@ -17,12 +15,10 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class ShopDisplayCommand implements CommandExecutor, TabCompleter {

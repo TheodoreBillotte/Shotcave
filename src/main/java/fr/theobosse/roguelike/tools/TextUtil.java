@@ -3,7 +3,6 @@ package fr.theobosse.roguelike.tools;
 import fr.theobosse.roguelike.game.GamePlayer;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.jetbrains.annotations.Debug;
 
 import java.util.ArrayList;
 import java.util.Collection;

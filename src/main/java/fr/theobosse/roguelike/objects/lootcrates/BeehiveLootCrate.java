@@ -1,14 +1,10 @@
 package fr.theobosse.roguelike.objects.lootcrates;
 
-import fr.theobosse.roguelike.objects.enemies.Enemy;
-import fr.theobosse.roguelike.tools.ConfigUtils;
-import fr.theobosse.roguelike.tools.GameMath;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Bee;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.joml.Vector2i;
 
 public class BeehiveLootCrate extends EnemyLootCrate {
     public BeehiveLootCrate(ConfigurationSection lootTableConfig) {

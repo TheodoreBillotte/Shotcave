@@ -4,9 +4,6 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.entity.Entity;
-import fr.theobosse.roguelike.tools.DataManager;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 

@@ -87,7 +87,7 @@ public class Game {
                     previous = new Vector3i(size / 2, dungeonSpawn.getBlockY(), size / 2);
 
                 previous.y = dungeonSpawn.getBlockY();
-                MazeInfo info = level.getGenerator().generate(i == 0 ? this : null, dungeonSpawn, size, cloneVector(previous));
+                MazeInfo info = level.getGenerator().generate(this, i, dungeonSpawn, size, cloneVector(previous));
                 if (info == null)
                     continue;
 

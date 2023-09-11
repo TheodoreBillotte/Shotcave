@@ -3,6 +3,7 @@ package fr.theobosse.roguelike.events;
 import fr.theobosse.roguelike.objects.ExtraDamageInfo;
 import fr.theobosse.roguelike.objects.DamageReason;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.enemies.WitchEnemy;
 import fr.theobosse.roguelike.objects.weapons.MeleeWeapon;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
@@ -183,5 +184,9 @@ public class EnemiesEvent implements Listener {
         event.setCancelled(true);
     }
 
-
+//    @EventHandler
+//    public void modifyWitchPotionSplash(PotionSplashEvent event) {
+//        ThrownPotion potion = event.getPotion();
+////        witchEnemy.getPotion();
+//    }
 }

@@ -498,6 +498,7 @@ BatEnemy:
 WitchEnemy:
   hp: 25
   size: 2
+  enemy-class: WitchEnemy
   damage: 6
   is-headshottable: false
   entity-type: WITCH

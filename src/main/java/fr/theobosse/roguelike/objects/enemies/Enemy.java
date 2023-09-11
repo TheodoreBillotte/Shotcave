@@ -191,6 +191,7 @@ public abstract class Enemy {
                 case "CustomEffectCloud" -> enemy = new CustomEffectCloud(enemyConfig);
                 case "HoneyPatch" ->      enemy = new HoneyPatch(enemyConfig);
                 case "BatEnemy" ->        enemy = new BatEnemy(enemyConfig);
+                case "WitchEnemy" ->      enemy = new WitchEnemy(enemyConfig);
                 default -> {
                     DebugUtil.warning("Enemy.load: enemy-class '" +
                             enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +

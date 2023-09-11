@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.GameScoreboardManager;
@@ -14,13 +15,17 @@ import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
 import org.joml.Vector3i;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
 
 public class Game {
 
@@ -65,9 +70,9 @@ public class Game {
 
         Level startLevel = structure.getLevels().get(0);
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
-        this.dungeonSpawn = dungeonLoc.clone().subtract(1, 1 - startLevel.getRoomHeight(), 1);
+        this.dungeonSpawn = dungeonLoc.clone().subtract(1, 0, 1);
         Location dungeonSpawn = this.dungeonSpawn.clone();
-        this.dungeonSpawn.subtract(0, startLevel.getRoomHeight(), 0);
+        this.dungeonSpawn.setY(dungeonSpawn.getY() - startLevel.getRoomHeight());
         this.random = new Random();
 
         Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
@@ -77,33 +82,32 @@ public class Game {
 
             for (Level level : structure.getLevels()) {
                 int size = structure.getDungeonSize() / level.getRoomSize();
-                if (previous == null)
-                    previous = new Vector3i(size / 2, dungeonLoc.getBlockY(), size / 2);
-
                 dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
+                if (previous == null)
+                    previous = new Vector3i(size / 2, dungeonSpawn.getBlockY(), size / 2);
+
+                previous.y = dungeonSpawn.getBlockY();
                 MazeInfo info = level.getGenerator().generate(i == 0 ? this : null, dungeonSpawn, size, cloneVector(previous));
+                if (info == null)
+                    continue;
 
                 if (i == 0) {
                     startPos = size / 2 * level.getRoomSize() + 1;
-                    if (info == null)
-                        continue;
                     Location barrierPos = dungeonSpawn.clone();
                     DungeonGenerator.GenerationRoomType[][] maze = info.maze();
                     Vector3i entrance = info.entrance();
                     Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
                             level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x, entrance.z, Material.AIR, Material.GREEN_STAINED_GLASS), 1);
                 }
-                if (info == null)
-                    continue;
 
                 generationInfos.add(info);
                 previous.x = info.exit().x;
-                previous.y -= level.getRoomHeight();
+                previous.y = info.exit().y;
                 previous.z = info.exit().z;
                 i++;
             }
 
-            dungeonStart = dungeonLoc.clone().add(startPos, 0, startPos);
+            dungeonStart = dungeonLoc.clone().add(startPos, 1 - startLevel.getRoomHeight(), startPos);
             Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
                 beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
                 join(host);
@@ -267,6 +271,29 @@ public class Game {
         return this.getHost().getName();
     }
 
+    public void teleportToLevel(Player player) {
+        Level level = structure.getLevels().get(currentLevel);
+        MazeInfo info = generationInfos.get(currentLevel);
+        Location startPos = dungeonLoc.clone().add(
+                info.entrance().x * level.getRoomSize() + (double) level.getRoomSize() / 2 - 1,
+                0,
+                info.entrance().z * level.getRoomSize() + (double) level.getRoomSize() / 2 - 1);
+
+        startPos.setY(info.entrance().y);
+        for (int i = 0; i < level.getRoomHeight(); i++) {
+            startPos.add(0, 1, 0);
+            if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
+                player.teleport(startPos);
+                player.sendMessage("§aTéléportation au prochain niveau...");
+                return;
+            }
+            player.sendMessage("§cNOT FOUND AT Y: " + startPos.getY());
+        }
+
+        player.teleport(dungeonStart);
+        player.sendMessage("§cImpossible de vous téléporter au prochain niveau, vous avez été téléporté au début du donjon.");
+    }
+
     public GamePlayer getGamePlayer(Player player) {
         for (GamePlayer gamePlayer : players) {
             if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
@@ -277,7 +304,7 @@ public class Game {
 
     public void join(Player player) {
         addPlayer(player);
-        player.teleport(dungeonStart);
+        teleportToLevel(player);
         player.setGameMode(GameMode.ADVENTURE);
     }
 
@@ -318,7 +345,7 @@ public class Game {
         Level level = structure.getLevels().get(0);
         MazeInfo info = generationInfos.get(0);
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.GREEN_STAINED_GLASS, Material.AIR);
-        level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
+        level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, level.getRoomHeight(), 0));
         levelSpawnedMobs = entities.size();
 
         // Scoreboard // TODO: remove ?
@@ -333,7 +360,7 @@ public class Game {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
 
-            player.teleport(dungeonStart);
+            teleportToLevel(player);
             player.setGlowing(true);
             player.getInventory().clear();
             gamePlayer.reset();
@@ -403,8 +430,8 @@ public class Game {
     public void levelCleared() {
         Level level = structure.getLevels().get(currentLevel);
         MazeInfo info = generationInfos.get(currentLevel);
-        Location endPos = dungeonLoc.clone().add(info.exit().x * level.getRoomSize() - 1, 0, info.exit().z * level.getRoomSize() - 1);
-        endPos.setY(info.exit().y);
+        Location endPos = dungeonSpawn.clone().add(info.exit().x * level.getRoomSize(), 0, info.exit().z * level.getRoomSize());
+        endPos.setY(info.exit().y + 1);
 
         this.broadcast(Text.get("game.dungeon-cleared-chat"));
 
@@ -469,9 +496,8 @@ public class Game {
 
             } else if (gamePlayer.state == PlayerState.FAINTED) {
                 gamePlayer.revive(null, newStart);
-
             }
-            player.teleport(newStart);
+            teleportToLevel(player);
         });
         sendLevelTitle();
     }

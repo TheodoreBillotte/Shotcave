@@ -1,20 +1,11 @@
 package fr.theobosse.roguelike.tools;
 
-import net.minecraft.world.entity.monster.Spider;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.attribute.Attributable;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.craftbukkit.v1_20_R1.entity.CraftEntity;
 import org.bukkit.entity.Damageable;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.util.BoundingBox;
-
-import java.lang.reflect.Field;
-import java.util.Optional;
 
 public class EntityUtil {
 
@@ -138,6 +129,7 @@ public class EntityUtil {
             net.minecraft.world.entity.EntityType.BLOCK_DISPLAY,
             net.minecraft.world.entity.EntityType.INTERACTION,
             net.minecraft.world.entity.EntityType.ITEM_DISPLAY,
+            net.minecraft.world.entity.EntityType.SNIFFER,
             net.minecraft.world.entity.EntityType.TEXT_DISPLAY,
             net.minecraft.world.entity.EntityType.FISHING_BOBBER,
             net.minecraft.world.entity.EntityType.LIGHTNING_BOLT,
@@ -164,7 +156,8 @@ public class EntityUtil {
     }
 
     public static boolean canSpawn(EntityType entity, Location location) {
-        if (!entity.isSpawnable() || location.clone().subtract(0, 1, 0).getBlock().isPassable()) {
+        if ((!entity.isSpawnable() && !entity.equals(EntityType.PLAYER)) ||
+                location.clone().subtract(0, 1, 0).getBlock().isPassable()) {
             return false;
         }
 
@@ -183,6 +176,7 @@ public class EntityUtil {
                 for (double y = 0; y < height; y += 1.0) {
                     Location blockLoc = loc.clone().add(x, y, z);
                     if (!blockLoc.getBlock().isPassable()) {
+                        DebugUtil.warning("EntityUtil.canSpawn: " + entity + " can't spawn at " + location + " because of " + blockLoc.getBlock().getType());
                         return false;
                     }
                 }

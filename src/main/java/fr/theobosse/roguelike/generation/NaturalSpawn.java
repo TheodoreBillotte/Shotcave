@@ -14,7 +14,6 @@ import org.bukkit.entity.Entity;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
-import java.util.Random;
 
 public class NaturalSpawn {
 
@@ -57,10 +56,10 @@ public class NaturalSpawn {
 
         loc = loc.clone().add(.5, 0, .5);
         int floorHeight = level.getRoomHeight() / level.getFloors();
+        Enemy enemy = getRandomMob(game);
         for (int y = 0; y < floorHeight - 2; y++) {
             int yPos = loc.getBlockY() + (floor * floorHeight) + y;
             loc.setY(yPos);
-            Enemy enemy = getRandomMob(game);
             if (EntityUtil.canSpawn(enemy.getEntityType(), loc))
                 return enemy.spawn(loc, game, roomType.equals(DungeonGenerator.GenerationRoomType.ROOM));
         }

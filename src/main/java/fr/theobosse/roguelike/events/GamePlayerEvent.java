@@ -10,13 +10,10 @@ import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.objects.weapons.WeaponSlot;
-import fr.theobosse.roguelike.sound.SoundPlayer;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -24,11 +21,8 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.BlockDataMeta;
-import org.bukkit.inventory.meta.BlockStateMeta;
 import org.joml.Vector2i;
 
 public class GamePlayerEvent implements Listener {
@@ -235,7 +229,7 @@ public class GamePlayerEvent implements Listener {
         Room room = level.getRooms()[Room.RoomType.DOOR_OPEN.ordinal()].get(0);
 
         int rotation = getRotation(relativePos, mazeInfo);
-        dungeonLoc.setY(info.entrance().y - 1);
+        dungeonLoc.setY(info.entrance().y);
         DungeonGenerator.spawnRoom(level, room, rotation, dungeonLoc, relativePos.x, relativePos.y, game.getRandom());
         block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
         Bukkit.getScheduler().runTask(RogueLike.instance, () -> block.setType(Material.AIR));

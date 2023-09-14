@@ -5,6 +5,8 @@ import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.objects.ShopDisplay;
+import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -13,19 +15,14 @@ import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
 import org.joml.Vector3i;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Random;
+import java.util.*;
 
 public class Game {
 
@@ -53,6 +50,9 @@ public class Game {
     private ArmorStand beginningStartTutorial;
     private final GameScoreboardManager scoreboardManager;
     private boolean queueStart;
+
+    private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
+    private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
 
     public Game(GameStructure structure, Player host) {
         this.queueStart = false;
@@ -226,6 +226,16 @@ public class Game {
         this.levelSpawnedMobs += amount;
     }
 
+    public void addPendingEnemy(Level level, PendingEnemy pendingEnemy) {
+        List<PendingEnemy> pendingEnemies = this.pendingEnemies.computeIfAbsent(level.getName(), k -> new ArrayList<>());
+        pendingEnemies.add(pendingEnemy);
+    }
+
+    public void addPendingShopDisplay(Level level, PendingShopDisplay pendingShopDisplay) {
+        List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.computeIfAbsent(level.getName(), k -> new ArrayList<>());
+        pendingShopDisplays.add(pendingShopDisplay);
+    }
+
     public void subLevelSpawnedMobs(int amount) {
         this.levelSpawnedMobs -= amount;
     }
@@ -346,6 +356,7 @@ public class Game {
         MazeInfo info = generationInfos.get(0);
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, level.getRoomHeight(), 0));
+        spawnPending();
         levelSpawnedMobs = entities.size();
 
         // Scoreboard // TODO: remove ?
@@ -384,11 +395,14 @@ public class Game {
                 gamePlayer.corpse.cancel();
         });
 
+        System.out.println(state);
+        if (runnable != null && !runnable.isCancelled() && state != GameState.WAITING)
+            runnable.cancel();
+
         if (instant)
             exit();
         else
             Bukkit.getScheduler().runTaskLater(RogueLike.instance, this::exit, 20 * 10);
-        runnable.cancel();
     }
 
     private void exit() {
@@ -482,6 +496,7 @@ public class Game {
         Location dungeonLoc = this.dungeonLoc.clone();
         dungeonLoc.setY(info.entrance().y);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
+        spawnPending();
         levelSpawnedMobs = entities.size();
 
         // Teleport players to the next level
@@ -500,6 +515,22 @@ public class Game {
             teleportToLevel(player);
         });
         sendLevelTitle();
+    }
+
+    private void spawnPending() {
+        Level level = structure.getLevels().get(currentLevel);
+        List<PendingEnemy> pendingEnemies = this.pendingEnemies.get(level.getName());
+        List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.get(level.getName());
+        if (pendingEnemies == null) return;
+
+        pendingEnemies.forEach(pendingEnemy -> {
+            Entity entity = pendingEnemy.enemy.spawn(pendingEnemy.location);
+            if (entity == null) return;
+            entities.add(entity);
+        });
+        pendingShopDisplays.forEach(pendingShopDisplay ->
+                entities.add(ShopDisplay.spawn(pendingShopDisplay.location, pendingShopDisplay.is, pendingShopDisplay.price)));
+        pendingEnemies.clear();
     }
 
     private void clearMobs() {
@@ -599,5 +630,8 @@ public class Game {
         IN_GAME,
         ENDING
     }
+
+    public record PendingEnemy(Enemy enemy, Location location) { }
+    public record PendingShopDisplay(Location location, ItemStack is, int price) { }
 
 }

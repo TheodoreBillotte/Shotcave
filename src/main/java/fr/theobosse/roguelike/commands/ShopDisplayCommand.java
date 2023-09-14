@@ -3,11 +3,11 @@ package fr.theobosse.roguelike.commands;
 import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.objects.ShopDisplay;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Material;
-import org.bukkit.block.Sign;
-import org.bukkit.block.sign.Side;
+import org.bukkit.block.Chest;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -70,8 +70,10 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
         );
     }
     private void blockDisplay(Player player, String[] args) {
-        player.getLocation().getBlock().setType(Material.SPRUCE_SIGN);
-        Sign sign = (Sign) player.getLocation().getBlock().getState();
-        sign.getSide(Side.FRONT).setLine(0, args[1]);
+        player.getLocation().getBlock().setType(Material.CHEST);
+        Chest chest = (Chest) player.getLocation().getBlock().getState();
+        chest.setCustomName("§6Shop Display §e>> §a§l" + args[1]);
+        DataManager dataManager = new DataManager(chest);
+        dataManager.setString("shopdisplay", args[1]);
     }
 }

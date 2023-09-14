@@ -27,8 +27,6 @@ public final class RogueLike extends JavaPlugin {
 
     public static RogueLike instance;
 
-    private UIManager uiManager;
-
     @Override
     public void onEnable() {
         instance = this;

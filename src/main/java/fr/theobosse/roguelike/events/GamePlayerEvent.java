@@ -230,7 +230,7 @@ public class GamePlayerEvent implements Listener {
 
         int rotation = getRotation(relativePos, mazeInfo);
         dungeonLoc.setY(info.entrance().y);
-        DungeonGenerator.spawnRoom(level, room, rotation, dungeonLoc, relativePos.x, relativePos.y, game.getRandom());
+        DungeonGenerator.spawnRoom(game, level, room, rotation, dungeonLoc, relativePos.x, relativePos.y);
         block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
         Bukkit.getScheduler().runTask(RogueLike.instance, () -> block.setType(Material.AIR));
     }

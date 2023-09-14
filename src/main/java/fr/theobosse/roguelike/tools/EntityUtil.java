@@ -176,7 +176,6 @@ public class EntityUtil {
                 for (double y = 0; y < height; y += 1.0) {
                     Location blockLoc = loc.clone().add(x, y, z);
                     if (!blockLoc.getBlock().isPassable()) {
-                        DebugUtil.warning("EntityUtil.canSpawn: " + entity + " can't spawn at " + location + " because of " + blockLoc.getBlock().getType());
                         return false;
                     }
                 }

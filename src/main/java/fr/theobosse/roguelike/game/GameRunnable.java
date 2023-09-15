@@ -53,6 +53,9 @@ public class GameRunnable extends BukkitRunnable {
 
         for (Entity entity: game.getEntities()) {
             // Runnable entities
+            if (entity.isDead())
+                continue;
+
             Enemy enemy = Enemy.getEnemy(entity);
             if (enemy instanceof RunnableEnemy runnableEnemy) {
                 runnableEnemy.run(deltaTimeTicks, entity);

@@ -4,7 +4,9 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.EntityUtil;
+import fr.theobosse.roguelike.tools.TextUtil;
 import jline.internal.Nullable;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -49,19 +51,20 @@ public class NaturalSpawn {
         throw new IllegalStateException("No mob found");
     }
 
-    public Entity spawnMob(@Nullable Game game, Location loc, int floor, final DungeonGenerator.GenerationRoomType roomType) {
+    public Entity spawnMob(@Nullable Game game, Location baseLoc, int floor, final DungeonGenerator.GenerationRoomType roomType) {
         if (game.getRandom().nextInt(100) > (mobSpawnChance * game.getPlayers().size() * (roomType == DungeonGenerator.GenerationRoomType.ROOM ? 1: 1.5))) return null;
-        World world = loc.getWorld();
+        World world = baseLoc.getWorld();
         if (world == null) return null;
 
-        loc = loc.clone().add(.5, 0, .5);
+        Location loc = baseLoc.clone().add(.5, 0, .5);
         int floorHeight = level.getRoomHeight() / level.getFloors();
         Enemy enemy = getRandomMob(game);
         for (int y = 0; y < floorHeight - 2; y++) {
-            int yPos = loc.getBlockY() + (floor * floorHeight) + y;
+            int yPos = baseLoc.getBlockY() + (floor * floorHeight) + y;
             loc.setY(yPos);
-            if (EntityUtil.canSpawn(enemy.getEntityType(), loc))
+            if (EntityUtil.canSpawn(enemy.getEntityType(), loc)) {
                 return enemy.spawn(loc, game, roomType.equals(DungeonGenerator.GenerationRoomType.ROOM));
+            }
         }
         return null;
     }

@@ -25,7 +25,6 @@ public class SpawnerBlock implements RoomBlock {
         Enemy enemy = Enemy.getEnemy(data);
         if (enemy == null) return;
         game.addPendingEnemy(level, new Game.PendingEnemy(enemy, loc.clone().add(.5, 0, .5)));
-        DebugUtil.info("SpawnerBlock.spawnBlock: Spawned " + enemy.getName() + " at " + TextUtil.locationToText(loc));
     }
 
     @Override

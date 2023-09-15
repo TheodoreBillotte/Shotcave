@@ -25,7 +25,7 @@ import org.bukkit.util.Vector;
 public class Money extends CollectibleStack {
 
     public Money() {
-        super("money", Material.EMERALD, false);
+        super("money", Material.EMERALD, CollectMethod.INSTANT);
     }
 
     @Override

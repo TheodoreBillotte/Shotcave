@@ -2,7 +2,6 @@ package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
-import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.Generators;
@@ -104,12 +103,11 @@ public final class RogueLike extends JavaPlugin {
         pm.registerEvents(new PlayerInventoryEvent(), this);
         pm.registerEvents(new LootCrateEvent(), this);
         pm.registerEvents(new EnemiesEvent(), this);
-        pm.registerEvents(new CollectibleEvent(), this);
         pm.registerEvents(new WeaponEvent(), this);
         pm.registerEvents(new ProjectileLandingEvent(), this);
         pm.registerEvents(new TeleportEvent(), this);
         pm.registerEvents(new RetargetEvent(), this);
-        pm.registerEvents(new ShopDisplayEvent(), this);
+        pm.registerEvents(new ItemEvent(), this);
 
         UIManager.load();
     }

@@ -84,6 +84,8 @@ public class ShopDisplay {
             UIManager.newNotification(buyer, Text.get("command.game.not-in-game"));
             return false;
         }
+        if (!gameBuyer.isAlive())
+            return false;
         if (game.getMoney() < price)
             return false;
 

@@ -15,6 +15,15 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.*;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.Potion;
+import org.bukkit.potion.PotionData;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.projectiles.ProjectileSource;
+
+import java.awt.*;
+import java.util.Collection;
 
 
 public class EnemiesEvent implements Listener {
@@ -184,9 +193,29 @@ public class EnemiesEvent implements Listener {
         event.setCancelled(true);
     }
 
-//    @EventHandler
-//    public void modifyWitchPotionSplash(PotionSplashEvent event) {
-//        ThrownPotion potion = event.getPotion();
-////        witchEnemy.getPotion();
-//    }
+    @EventHandler
+    public void modifyWitchPotions(ProjectileLaunchEvent event) {
+        Projectile projectile = event.getEntity();
+        if (!(projectile instanceof ThrownPotion potion))
+            return;
+        ProjectileSource projectileSource = potion.getShooter();
+        if (!(projectileSource instanceof Witch witch))
+            return;
+        Enemy enemy = Enemy.getEnemy(witch);
+        if (!(enemy instanceof WitchEnemy witchEnemy))
+            return;
+
+        Collection<PotionEffect> oldEffects = potion.getEffects();
+        Collection<PotionEffect> newEffects = witchEnemy.getCustomPotionEffect(oldEffects);
+        ItemStack itemStack = potion.getItem();
+        if (!(itemStack.getItemMeta() instanceof PotionMeta potionMeta))
+            return;
+
+        potionMeta.clearCustomEffects();
+        for (PotionEffect newEffect: newEffects) {
+            potionMeta.addCustomEffect(newEffect, true);
+        }
+
+        itemStack.setItemMeta(potionMeta);
+    }
 }

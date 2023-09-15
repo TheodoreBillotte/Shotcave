@@ -20,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
 public class Ammo extends Collectible {
 
     public Ammo() {
-        super("ammo", Material.IRON_INGOT, true);
+        super("ammo", Material.IRON_INGOT, CollectMethod.RIGHT_CLICK);
     }
 
     @Override
@@ -29,16 +29,14 @@ public class Ammo extends Collectible {
     }
 
     @Override
-    public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(true);
+    public void onPickup(Item item, Player player) {
+        ItemStack itemStack = item.getItemStack();
+        DataManager data = new DataManager(itemStack);
+        Weapon weapon = Weapon.getWeapon(player);
 
-        if (!(event.getEntity() instanceof Player player))
-            return;
-        if (!player.isSneaking())
-            return;
-
-        Item item = event.getItem();
-        ItemStack itemStack = event.getItem().getItemStack();
+        // Prevent guns with full ammo from being picked up
+        if (weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo())
+            UIManager.newNotification(player, Text.get("game.ammo-full"));
 
         CollectInfo collectInfo = giveItem(itemStack, player);
 

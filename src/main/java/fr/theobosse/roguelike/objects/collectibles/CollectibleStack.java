@@ -8,18 +8,12 @@ import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 
 public abstract class CollectibleStack extends Collectible {
-    protected CollectibleStack(String collectibleId, Material material, boolean sneakToCollect) {
-        super(collectibleId, material, sneakToCollect);
+    protected CollectibleStack(String collectibleId, Material material, CollectMethod collectMethod) {
+        super(collectibleId, material, collectMethod);
     }
 
     @Override
-    public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(true);
-        if (!(event.getEntity() instanceof Player player)) {
-            return;
-        }
-
-        Item item = event.getItem();
+    public void onPickup(Item item, Player player) {
         ItemStack itemStack = item.getItemStack();
         DataManager itemDataManager = new DataManager(itemStack);
         if (!Collectible.isValidCollectible(itemStack)) {

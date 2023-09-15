@@ -496,7 +496,7 @@ BatEnemy:
   loot-id: loot-generic
 
 WitchEnemy:
-  hp: 25
+  hp: 50
   size: 2
   enemy-class: WitchEnemy
   damage: 6

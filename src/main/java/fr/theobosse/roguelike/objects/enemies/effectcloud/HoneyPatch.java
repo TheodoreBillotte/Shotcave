@@ -25,7 +25,6 @@ public class HoneyPatch extends CustomEffectCloud {
 
         display.setBlock(Bukkit.createBlockData(Material.HONEY_BLOCK));
         Transformation transformation = display.getTransformation();
-        DebugUtil.broadcast("T = " + transformation);
         display.setTransformation(
                 new Transformation(
                         new Vector3f(-0.5f, -0.75f, -0.5f),

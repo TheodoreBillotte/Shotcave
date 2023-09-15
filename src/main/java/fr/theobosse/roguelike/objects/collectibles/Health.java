@@ -19,7 +19,7 @@ import javax.xml.crypto.Data;
 public class Health extends CollectibleStack {
 
     public Health() {
-        super("health", Material.APPLE, true);
+        super("health", Material.APPLE, CollectMethod.RIGHT_CLICK);
     }
 
     @Override

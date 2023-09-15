@@ -31,7 +31,7 @@ import java.util.UUID;
 public class Key extends CollectibleStack {
 
     public Key() {
-        super("key", Material.LEVER, false);
+        super("key", Material.LEVER, CollectMethod.INSTANT);
     }
 
     @Override

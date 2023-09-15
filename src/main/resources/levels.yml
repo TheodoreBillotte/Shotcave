@@ -122,7 +122,7 @@ mushroomcave_1:
   branch-width: 1
   generator-type: SNAKE
 
-  mob-spawn-chance: 6 # 3
+  mob-spawn-chance: 4 # 3
   boss: BigBadMushroomSpores
 
   wall-pattern: PERLIN_NOISE
@@ -156,7 +156,7 @@ mushroomcave_2:
   branch-width: 1
   generator-type: SNAKE
 
-  mob-spawn-chance: 6 # 3
+  mob-spawn-chance: 4 # 3
   boss: BeeQueen
 
   wall-pattern: PERLIN_NOISE

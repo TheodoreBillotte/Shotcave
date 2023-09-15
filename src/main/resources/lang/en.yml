@@ -245,8 +245,11 @@ game:
   nametag-start-tutorial: §fUse §2/game start §fto begin the game.
 
   cannot-leave: "§cYou cannot leave the current game!"
+  cannot-leave-host: "§cYou cannot leave the game as the host. Use /game disband to remove the game."
   already-started: "§cThe game has already started!"
-
+  cannot-disband: "§cYou cannot disband the game because it has already started!"
+  cannot-disband-host: "§cYou cannot disband the game because you are not the host. Use /game leave to leave the game."
+  disband: "§cThe game was disbanded."
   level-title: "Level {0}" # New level title
 
   progress-death-seconds: "⌚ {0}s {1}" # Name tag above a fainted player displaying how much time left before death (i.e., ⌚ 13.4s ||||||||.........)

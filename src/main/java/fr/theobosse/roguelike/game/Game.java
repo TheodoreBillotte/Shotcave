@@ -324,19 +324,52 @@ public class Game {
             return;
         }
 
+        if (player == host) {
+            Text.sendMessage(player, "game.cannot-leave-host");
+            return;
+        }
+
         removePlayer(player);
         player.teleport(structure.getLobby());
+
+        Player hostPlayer = getHost().getPlayer();
+        players.forEach(gamePlayer -> {
+            if (!gamePlayer.getPlayer().isOnline()) return;
+            Player receiver = gamePlayer.getPlayer().getPlayer();
+            if (receiver == null) return;
+            if (hostPlayer != null)
+                if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
+                    Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
+                else
+                    Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
+        });
 
         if (players.isEmpty())
             GameManager.removeGame(this);
     }
 
-    public void start() {
-//        if (players.size() < 2) {
-//            host.sendMessage("§cVous devez être au moins 2 joueurs pour commencer la partie !");
-//            return;
-//        }
+    public void disband(Player player) {
+        if (state != GameState.WAITING) {
+            Text.sendMessage(player, "game.cannot-disband");
+            return;
+        }
 
+        if (player != host) {
+            Text.sendMessage(player, "game.cannot-disband-host");
+            return;
+        }
+
+        players.forEach(gamePlayer -> {
+            Player receiver = gamePlayer.getPlayer().getPlayer();
+            if (receiver == null) return;
+            Text.sendMessage(receiver, "game.disband");
+            receiver.teleport(structure.getLobby());
+            GameManager.removePlayer(gamePlayer);
+        });
+        GameManager.removeGame(this);
+    }
+
+    public void start() {
         if (!generationDone) {
             queueStart = true;
             host.sendMessage(Text.get("game.generation-not-done"));

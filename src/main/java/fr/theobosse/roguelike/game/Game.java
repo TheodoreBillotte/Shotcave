@@ -395,7 +395,6 @@ public class Game {
                 gamePlayer.corpse.cancel();
         });
 
-        System.out.println(state);
         if (runnable != null && !runnable.isCancelled() && state != GameState.WAITING)
             runnable.cancel();
 

@@ -30,7 +30,6 @@ coalmine_1:
     BabySpider: 35          #35 # 50 # 50
   rooms:
     - coalmine
-    - door
 
 coalmine_2:
   world: coalmine
@@ -68,7 +67,6 @@ coalmine_2:
     Rookie: 1           #0  # 1  # 2
   rooms:
     - coalmine
-    - door
 
 coalmine_3:
   world: coalmine
@@ -108,7 +106,6 @@ coalmine_3:
     Rookie: 2           #0  # 1  # 2
   rooms:
     - coalmine
-    - door
 
 mushroomcave_1:
   world: mushroomcave
@@ -142,7 +139,6 @@ mushroomcave_1:
   #    MushroomJockey: 13
   rooms:
     - mushroomcave
-    - door
 
 
 mushroomcave_2:
@@ -177,4 +173,3 @@ mushroomcave_2:
   #    MushroomJockey: 13
   rooms:
     - mushroomcave
-    - door

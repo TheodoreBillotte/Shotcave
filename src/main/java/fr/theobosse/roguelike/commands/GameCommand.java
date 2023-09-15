@@ -38,6 +38,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "create" -> createGame(player, args);
             case "join" -> joinGame(player, args);
             case "leave" -> leaveGame(player);
+            case "disband" -> disbandGame(player);
             case "add" -> addGame(player, args);
             case "start" -> startGame(player);
             case "clear" -> clearGame(player);
@@ -76,7 +77,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "add", "start", "clear", "info", "end", "next");
+            Collections.addAll(options, "create", "join", "leave", "disband", "add", "start", "clear", "info", "end", "next");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);
@@ -270,19 +271,16 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         game.leave(player);
-        game.getPlayers().forEach(gamePlayer -> {
-            Player host = game.getHost().getPlayer();
-            if (!gamePlayer.getPlayer().isOnline()) return;
-            Player receiver = gamePlayer.getPlayer().getPlayer();
-            if (receiver == null) return;
-            if (host != null)
-                if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
-                    Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
-//                    receiver.sendMessage("§aYou left " + host.getName() + "'s game.");
-                else
-                    Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
-//                    receiver.sendMessage("§a" + player.getName() + " left the game.");
-        });
+    }
+
+    private void disbandGame(Player player) {
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            Text.sendMessage(player, "command.game.not-in-game");
+            return;
+        }
+
+        game.disband(player);
     }
 
     private void stopGame(Player player) {

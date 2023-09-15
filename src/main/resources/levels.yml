@@ -30,7 +30,6 @@ coalmine_1:
     BabySpider: 35          #35 # 50 # 50
   rooms:
     - coalmine
-    - door
 
 coalmine_2:
   world: coalmine
@@ -68,7 +67,6 @@ coalmine_2:
     Rookie: 1           #0  # 1  # 2
   rooms:
     - coalmine
-    - door
 
 coalmine_3:
   world: coalmine
@@ -108,7 +106,6 @@ coalmine_3:
     Rookie: 2           #0  # 1  # 2
   rooms:
     - coalmine
-    - door
 
 mushroomcave_1:
   world: mushroomcave
@@ -125,7 +122,7 @@ mushroomcave_1:
   branch-width: 1
   generator-type: SNAKE
 
-  mob-spawn-chance: 6 # 3
+  mob-spawn-chance: 4 # 3
   boss: BigBadMushroomSpores
 
   wall-pattern: PERLIN_NOISE
@@ -142,7 +139,6 @@ mushroomcave_1:
   #    MushroomJockey: 13
   rooms:
     - mushroomcave
-    - door
 
 
 mushroomcave_2:
@@ -177,42 +173,6 @@ mushroomcave_2:
   #    MushroomJockey: 13
   rooms:
     - mushroomcave
-    - door
-
-
-mushroomcave_3:
-  world: mushroomcave
-  world-level-name: "2-3"
-
-  dungeon-rooms: 150
-  room-size: 4
-  room-height: 12
-  branch-spawn-chance: 20
-  branch-size: 7
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 2
-  branch-width: 1
-  generator-type: SNAKE
-
-  mob-spawn-chance: 6 # 3
-  boss: BeeQueen
-
-  wall-pattern: PERLIN_NOISE
-  wall-blocks:
-    - MOSS_BLOCK
-    - SOUL_SOIL
-
-  mobs:
-    MushroomGuy: 30
-    BabySpider: 20
-#    ManEatingPlant: 20
-    ShulkerEnemy: 20
-    Slime: 20
-  #    MushroomJockey: 13
-  rooms:
-    - mushroomcave
-    - door
 
 
 hell_1:

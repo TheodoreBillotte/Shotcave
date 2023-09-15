@@ -3,7 +3,6 @@ package fr.theobosse.roguelike.events;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.DamageReason;
-import fr.theobosse.roguelike.objects.ExtraDamageInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameMath;

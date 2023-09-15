@@ -3,7 +3,6 @@ package fr.theobosse.roguelike.objects.enemies.boss;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.TextUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -11,9 +10,7 @@ import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.persistence.PersistentDataType;
 
-import javax.xml.crypto.Data;
 import java.util.ArrayList;
 
 public class BurningSkeleton extends RunnableEnemy {

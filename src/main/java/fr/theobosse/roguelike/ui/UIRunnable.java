@@ -1,13 +1,11 @@
 package fr.theobosse.roguelike.ui;
 
-import com.mysql.cj.protocol.x.XMessage;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.translation.Text;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -17,7 +15,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.jetbrains.annotations.Debug;
 
 import java.util.Collection;
 import java.util.HashMap;

@@ -14,7 +14,10 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.entity.*;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
@@ -31,10 +34,8 @@ public class ShopDisplay {
     public static Entity spawn(Location loc, ItemStack itemStack, int price) {
         World world = loc.getWorld();
         assert world != null;
-        Item item = world.spawn(loc, Item.class, (e) -> {
-            e.setItemStack(itemStack);
-            e.setPickupDelay(3000000); //TODO: use events
-        });
+        Item item = world.dropItem(loc, itemStack);
+        item.setPickupDelay(Integer.MAX_VALUE);
         item.setVelocity(new Vector(0, 0, 0));
 
         // TODO: name armor stand
@@ -56,12 +57,7 @@ public class ShopDisplay {
         itemData.setInt("price", price);
         itemData.setString("name-armor-stand-id", nameText.getUniqueId().toString());
         itemData.setString("price-armor-stand-id", priceText.getUniqueId().toString());
-
-//        BlockDisplay display = loc.getWorld().spawn(loc, BlockDisplay.class);
-//        display.setBlock(Bukkit.createBlockData(Material.COMPOSTER));
-//        display.setRotation(23, 23);
-
-        return priceText;
+        return item;
     }
 
     public static boolean isShopDisplay(@Nullable Entity entity) {

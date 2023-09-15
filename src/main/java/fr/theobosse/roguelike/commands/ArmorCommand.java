@@ -1,7 +1,6 @@
 package fr.theobosse.roguelike.commands;
 
 import fr.theobosse.roguelike.objects.Armor;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.Bukkit;

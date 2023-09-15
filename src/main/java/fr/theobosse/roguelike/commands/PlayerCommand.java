@@ -1,9 +1,7 @@
 package fr.theobosse.roguelike.commands;
 
-import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
-import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

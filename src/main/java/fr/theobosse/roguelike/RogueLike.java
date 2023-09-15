@@ -4,16 +4,16 @@ import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.generation.generators.Dungeoner;
 import fr.theobosse.roguelike.generation.generators.Generators;
 import fr.theobosse.roguelike.generation.generators.Snake;
 import fr.theobosse.roguelike.generation.generators.Traveler;
-import fr.theobosse.roguelike.generation.generators.Dungeoner;
 import fr.theobosse.roguelike.generation.roomblocks.*;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.Armor;
-import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.translation.Text;
@@ -26,8 +26,6 @@ import java.util.Objects;
 public final class RogueLike extends JavaPlugin {
 
     public static RogueLike instance;
-
-    private UIManager uiManager;
 
     @Override
     public void onEnable() {

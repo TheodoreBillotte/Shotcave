@@ -1,6 +1,5 @@
 package fr.theobosse.roguelike.tools;
 
-import com.sun.jna.platform.unix.X11;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;

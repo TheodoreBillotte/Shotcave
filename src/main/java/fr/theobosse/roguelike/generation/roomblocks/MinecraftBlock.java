@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.generation.roomblocks;
 
+import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.Bukkit;
@@ -9,8 +10,6 @@ import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.joml.Vector3i;
 
-import java.util.Random;
-
 public class MinecraftBlock implements RoomBlock {
 
     @Override
@@ -19,16 +18,17 @@ public class MinecraftBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(Level level, Location loc, String data, Vector3i pos, Random random) {
+    public void spawnBlock(Game game, Level level, Location loc, String data, Vector3i pos) {
         try {
             BlockData blockData = Bukkit.createBlockData("minecraft:" + data);
             if (isWallBlock(blockData)) {
-                loc.getBlock().setType(level.getWallDungeonBlock(loc, pos, random), false);
+                loc.getBlock().setType(level.getWallDungeonBlock(loc, pos, game.getRandom()), false);
             } else {
                 loc.getBlock().setBlockData(blockData, false);
             }
         } catch (Exception e) {
             DebugUtil.warning("MinecraftBlock.spawnBlock: Can't spawn block " + data + "!");
+            e.fillInStackTrace();
         }
     }
 

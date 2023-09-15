@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.tools.EntityUtil;
 import jline.internal.Nullable;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -13,7 +14,6 @@ import org.bukkit.entity.Entity;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
-import java.util.Random;
 
 public class NaturalSpawn {
 
@@ -41,7 +41,7 @@ public class NaturalSpawn {
     }
 
     private Enemy getRandomMob(Game game) {
-        int random = new Random().nextInt(totalChance);
+        int random = game.getRandom().nextInt(totalChance);
         for (MobSpawn mob : mobs) {
             random -= mob.chance;
             if (random <= 0) return mob.enemy;
@@ -54,13 +54,14 @@ public class NaturalSpawn {
         World world = loc.getWorld();
         if (world == null) return null;
 
+        loc = loc.clone().add(.5, 0, .5);
         int floorHeight = level.getRoomHeight() / level.getFloors();
-        for (int y = 0; y < floorHeight - 3; y++) {
+        Enemy enemy = getRandomMob(game);
+        for (int y = 0; y < floorHeight - 2; y++) {
             int yPos = loc.getBlockY() + (floor * floorHeight) + y;
-            if (!(world.getBlockAt(loc.getBlockX(), yPos, loc.getBlockZ()).getType().isSolid() ||
-                    world.getBlockAt(loc.getBlockX(), yPos + 1, loc.getBlockZ()).getType().isSolid()) &&
-                    world.getBlockAt(loc.getBlockX(), yPos - 1, loc.getBlockZ()).getType().isSolid())
-                return getRandomMob(game).spawn(loc.clone().add(.5, y, .5), game, roomType.equals(DungeonGenerator.GenerationRoomType.ROOM));
+            loc.setY(yPos);
+            if (EntityUtil.canSpawn(enemy.getEntityType(), loc))
+                return enemy.spawn(loc, game, roomType.equals(DungeonGenerator.GenerationRoomType.ROOM));
         }
         return null;
     }

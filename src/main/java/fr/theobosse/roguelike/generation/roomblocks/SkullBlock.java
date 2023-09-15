@@ -1,5 +1,6 @@
 package fr.theobosse.roguelike.generation.roomblocks;
 
+import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.tools.SkullCreator;
 import org.bukkit.Location;
@@ -12,7 +13,6 @@ import org.bukkit.profile.PlayerProfile;
 import org.joml.Vector3i;
 
 import java.net.URL;
-import java.util.Random;
 
 public class SkullBlock implements RoomBlock {
     @Override
@@ -21,7 +21,7 @@ public class SkullBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(Level level, Location loc, String data, Vector3i pos, Random random) {
+    public void spawnBlock(Game game, Level level, Location loc, String data, Vector3i pos) {
         String[] split = data.split(";");
         Block block = loc.getBlock();
         block.setType(split[0].equals("skull") ? Material.PLAYER_HEAD : Material.PLAYER_WALL_HEAD);

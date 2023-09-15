@@ -3,7 +3,6 @@ package fr.theobosse.roguelike.commands;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
-import fr.theobosse.roguelike.tools.EntityUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

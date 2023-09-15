@@ -130,6 +130,7 @@ public class Room {
         DOOR_CLOSED,
         DOOR_OPEN,
         TREASURE,
+        SHOP
     }
 
     public record RoomBlockData(RoomBlock block, String data) {

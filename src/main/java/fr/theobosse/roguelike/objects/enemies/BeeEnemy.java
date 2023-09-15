@@ -1,9 +1,7 @@
 package fr.theobosse.roguelike.objects.enemies;
 
 import fr.theobosse.roguelike.game.Game;
-import fr.theobosse.roguelike.objects.enemies.custom_entities.ClimblessSpider;
 import fr.theobosse.roguelike.tools.DataManager;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.GameUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;

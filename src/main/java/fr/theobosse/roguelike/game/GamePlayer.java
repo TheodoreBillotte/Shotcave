@@ -136,6 +136,9 @@ public class GamePlayer {
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
+        player.setAllowFlight(false);
+        player.setFlying(false);
+
         for (PotionEffect effect : player.getActivePotionEffects())
             player.removePotionEffect(effect.getType());
         isGhost = false;

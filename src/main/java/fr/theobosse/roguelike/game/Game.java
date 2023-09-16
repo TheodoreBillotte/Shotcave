@@ -134,13 +134,13 @@ public class Game {
     }
 
     private double calculateOffset() {
-        double sum = 0;
+        Game farthestGame = null;
         for (Game game : GameManager.getGames().values()) {
             if (game == this) continue;
-            if (game.getDungeonLoc().getWorld() != structure.getWorld()) continue;
-            sum += game.structure.getDungeonSize() + 50;
+            if (farthestGame == null || game.getDungeonLoc().getX() > farthestGame.getDungeonLoc().getX())
+                farthestGame = game;
         }
-        return sum;
+        return farthestGame == null ? 0 : farthestGame.getDungeonLoc().getX() + structure.getDungeonSize() + 50;
     }
 
     private Vector3i cloneVector(Vector3i vector) {

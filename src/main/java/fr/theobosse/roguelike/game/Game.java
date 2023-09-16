@@ -33,7 +33,7 @@ public class Game {
     private Location dungeonStart;
     private final Location dungeonLoc;
     private final GameRunnable runnable;
-    private final Player host;
+    private final OfflinePlayer host;
     private final Location dungeonSpawn;
     private final BossBar progressBossBar;
     private final Random random;
@@ -70,12 +70,29 @@ public class Game {
 
         Level startLevel = structure.getLevels().get(0);
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
-        this.dungeonSpawn = dungeonLoc.clone().subtract(1, 0, 1);
-        Location dungeonSpawn = this.dungeonSpawn.clone();
-        this.dungeonSpawn.setY(dungeonSpawn.getY() - startLevel.getRoomHeight());
+        this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getRoomHeight(), 1);
         this.random = new Random();
+        generate();
 
+        // Game rules & options
+        World world = dungeonSpawn.getWorld();
+        assert world != null;
+        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.MOB_GRIEFING, false);
+        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+        world.setGameRule(GameRule.DO_MOB_LOOT, false);
+        world.setGameRule(GameRule.DO_FIRE_TICK, false);
+        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+    }
+
+    private void generate() {
         Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
+            Level startLevel = structure.getLevels().get(0);
+            Location dungeonSpawn = this.dungeonSpawn.clone().add(0, startLevel.getRoomHeight(), 0);
+
             int i = 0;
             int startPos = 0;
             Vector3i previous = null;
@@ -110,22 +127,10 @@ public class Game {
             dungeonStart = dungeonLoc.clone().add(startPos, 1 - startLevel.getRoomHeight(), startPos);
             Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
                 beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
-                join(host);
+                if (host.isOnline())
+                    join(host.getPlayer());
             });
         });
-
-        // Game rules & options
-        World world = dungeonSpawn.getWorld();
-        assert world != null;
-        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
-        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-        world.setGameRule(GameRule.MOB_GRIEFING, false);
-        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
-        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
-        world.setGameRule(GameRule.DO_MOB_LOOT, false);
-        world.setGameRule(GameRule.DO_FIRE_TICK, false);
-        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
     }
 
     private double calculateOffset() {
@@ -158,7 +163,7 @@ public class Game {
         return players;
     }
 
-    public Player getHost() {
+    public OfflinePlayer getHost() {
         return host;
     }
 
@@ -372,12 +377,14 @@ public class Game {
     public void start() {
         if (!generationDone) {
             queueStart = true;
-            host.sendMessage(Text.get("game.generation-not-done"));
+            if (host.isOnline())
+                Objects.requireNonNull(host.getPlayer()).sendMessage(Text.get("game.generation-not-done"));
             return;
         }
 
         if (state != GameState.WAITING) {
-            host.sendMessage(Text.get("game.already-started"));
+            if (host.isOnline())
+                Objects.requireNonNull(host.getPlayer()).sendMessage(Text.get("game.already-started"));
             return;
         }
 
@@ -417,9 +424,16 @@ public class Game {
         runnable.runTaskTimer(RogueLike.instance, 20, runnable.getDeltaTimeTicks());
     }
 
-    public void end(boolean instant) {
-        state = GameState.ENDING;
+    public void restart() {
+        end(true);
+        generate();
 
+        this.money = 0;
+        this.currentLevel = 0;
+        this.state = GameState.WAITING;
+    }
+
+    public void end(boolean instant) {
         clearMobs();
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
@@ -428,8 +442,9 @@ public class Game {
                 gamePlayer.corpse.cancel();
         });
 
-        if (runnable != null && !runnable.isCancelled() && state != GameState.WAITING)
+        if (runnable != null && !runnable.isCancelled() && state == GameState.IN_GAME)
             runnable.cancel();
+        state = GameState.ENDING;
 
         if (instant)
             exit();
@@ -453,7 +468,7 @@ public class Game {
         });
         players.clear();
         this.progressBossBar.removeAll();
-        GameManager.removeGame(this);
+//        GameManager.removeGame(this);
     }
 
     public void victory() {

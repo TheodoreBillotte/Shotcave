@@ -614,9 +614,8 @@ public abstract class Enemy {
             return true;
         }
 
-        if (!(victim instanceof Damageable damageableVictim)) {
+        if (!(victim instanceof Damageable || victim instanceof Projectile))
             return false;
-        }
         Enemy victimEnemy = Enemy.getEnemy(victim);
         DataManager victimData = new DataManager(victim);
         if (victimEnemy != null) {
@@ -631,11 +630,12 @@ public abstract class Enemy {
             return false;
         }
         if (hitLocation != null) {
-            if (victimEnemy != null && victimEnemy.requiresHeadshot && !victimEnemy.checkHeadshot(damageableVictim, hitLocation)) {
+            if (victimEnemy != null && victimEnemy.requiresHeadshot && !victimEnemy.checkHeadshot(victim, hitLocation)) {
                 return false;
             }
         }
 
+        DebugUtil.info("ATTACKER IS ALLY: " + isAlly(attacker) + " | VICTIM IS ALLY: " + isAlly(victim));
         return isAlly(attacker) != isAlly(victim);
     }
 

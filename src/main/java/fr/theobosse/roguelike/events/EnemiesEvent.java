@@ -15,14 +15,10 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.*;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
-import org.bukkit.potion.Potion;
-import org.bukkit.potion.PotionData;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.projectiles.ProjectileSource;
 
-import java.awt.*;
 import java.util.Collection;
 
 
@@ -217,5 +213,24 @@ public class EnemiesEvent implements Listener {
         }
 
         itemStack.setItemMeta(potionMeta);
+    }
+
+    @EventHandler
+    public void onShulkerBulletSpawn(EntitySpawnEvent event) {
+        if (!(event.getEntity() instanceof ShulkerBullet bullet) ||
+                !(bullet.getShooter() instanceof Shulker shulker))
+            return;
+
+        Enemy enemy = Enemy.getEnemy(shulker);
+        if (enemy == null) return;
+
+        DataManager bulletData = new DataManager(bullet);
+        bullet.setGlowing(true);
+
+        bulletData.setString("type", "enemy");
+        bulletData.setBoolean("is-alive", true);
+        bulletData.setString("id", enemy.getId());
+        bulletData.setDouble("damage", enemy.getDamage());
+        bulletData.setBoolean("is-mean", true);
     }
 }

@@ -86,7 +86,7 @@ public class SporeBoss extends RunnableEnemy {
                         Double angle = step * i;
                         Vector spawnDirection = new Vector( Math.cos(angle), 0, Math.sin(angle));
 
-                        Entity slime = Enemy.getEnemy("BabySpiderBroodmother").spawn(player.getLocation().clone().add(spawnDirection.multiply(3.5)));
+                        Entity slime = Enemy.getEnemy("BabySlimeSpore").spawn(player.getLocation().clone().add(spawnDirection.multiply(3.5)));
                         ((Mob)slime).setTarget(player);
 
                     }

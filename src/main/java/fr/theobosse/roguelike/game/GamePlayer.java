@@ -146,6 +146,8 @@ public class GamePlayer {
         if (player == null) return;
         player.setInvisible(true);
         player.setGlowing(false);
+        player.setAllowFlight(true);
+        player.setFlying(true);
 
         hideToAllPlayers();
 
@@ -164,6 +166,8 @@ public class GamePlayer {
         if (player == null) return;
         player.setInvisible(false);
         player.setGlowing(true);
+        player.setAllowFlight(false);
+        player.setFlying(false);
 
         showToAllPlayers();
 

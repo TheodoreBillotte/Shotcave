@@ -123,8 +123,8 @@ public class GameRunnable extends BukkitRunnable {
             MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
             for (GamePlayer gamePlayer : game.getPlayers()) {
                 Player player = gamePlayer.getPlayer().getPlayer();
-                if (player == null)
-                    break;
+                if (player == null || player.isDead() || gamePlayer.isGhost)
+                    continue;
                 if (player.getLocation().getBlockY() < info.exit().y - 1) {
                     state = LevelState.CLEARING;
                     game.nextLevel();

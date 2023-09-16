@@ -628,9 +628,9 @@ HoneyPatch:
     duration: 100
     amplifier: 3
 
-BigBadMushroomSpores:
+SlimeSpore:
   hp: 400
-  name: "§4BigBadMushroomSpores"
+  name: "§4Mushroom Spore"
   enemy-class: SporeBoss
   damage: 10
   knockback: 0
@@ -642,3 +642,16 @@ BigBadMushroomSpores:
   loot-id: loot-boss
   is-headshottable: false
 
+
+BabySlimeSpore:
+  hp: 5
+  enemy-class: SlimeEnemy
+  name: "§4Baby Slime Spore"
+  damage: 2
+  speed: 3
+  entity-type: SLIME
+  slime-size: 2
+  is-mean: true
+  is-headshottable: false
+  loot-id: loot-generic
+  mob-life-duration: 250

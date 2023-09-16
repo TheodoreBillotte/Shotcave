@@ -428,6 +428,10 @@ public class Game {
         end(true);
         generate();
 
+        this.levelSpawnedMobs = 0;
+        this.remainingMobs = 0;
+        this.queueStart = false;
+        this.generationDone = false;
         this.money = 0;
         this.currentLevel = 0;
         this.state = GameState.WAITING;
@@ -496,6 +500,12 @@ public class Game {
 
         this.broadcast(Text.get("game.dungeon-cleared-chat"));
 
+        players.forEach(p -> {
+            Player player = p.getPlayer().getPlayer();
+            if (player == null) return;
+            player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 10f, 1.7f);
+        });
+
         // remove the 4 center room blocks
         endPos.add(level.getRoomSize() / 2D, -1, level.getRoomSize() / 2D);
         for (int x = 0; x < 2; x++) {
@@ -528,6 +538,8 @@ public class Game {
 
     public void nextLevel() {
         currentLevel++;
+        this.remainingMobs = 0;
+        this.levelSpawnedMobs = 0;
         if (currentLevel >= structure.getLevels().size()) {
             victory();
             return;
@@ -555,7 +567,6 @@ public class Game {
                 gamePlayer.revive(null, newStart);
                 gamePlayer.refillHealth();
                 structure.getEquipments().giveItems(player);
-
             } else if (gamePlayer.state == PlayerState.FAINTED) {
                 gamePlayer.revive(null, newStart);
             }

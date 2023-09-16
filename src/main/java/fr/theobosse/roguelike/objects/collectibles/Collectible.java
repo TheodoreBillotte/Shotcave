@@ -7,7 +7,6 @@ import fr.theobosse.roguelike.ui.DisplayText;
 import org.bukkit.*;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
@@ -33,6 +32,7 @@ public abstract class Collectible {
 
     public static void load() {
         collectibles.clear();
+        collectibles.put("item", new CollectibleItem());
         collectibles.put("ammo", new Ammo());
         collectibles.put("health", new Health());
         collectibles.put("money", new Money());
@@ -45,19 +45,19 @@ public abstract class Collectible {
         return collectibles.containsKey(collectibleId);
     }
 
-    public static boolean isValidCollectible(ItemStack itemStack, String collectibleId) {
-        if (isValidCollectible(itemStack))
+    public static boolean isValidCollectible(Item item, String collectibleId) {
+        if (isValidCollectible(item))
             return true;
-        DataManager itemDataManager = new DataManager(itemStack);
+        DataManager itemDataManager = new DataManager(item);
         return itemDataManager.getString("collectible-id").equals(collectibleId);
     }
 
-    public static boolean isValidCollectible(ItemStack itemStack) {
-        if (itemStack == null) return false;
+    public static boolean isValidCollectible(Item item) {
+        if (item == null) return false;
 
-        DataManager itemDataManager = new DataManager(itemStack);
+        DataManager itemDataManager = new DataManager(item);
         if (!itemDataManager.containsString("type")) return false;
-        if (!itemDataManager.getString("type").equals("collectible")) return false;
+        if (!itemDataManager.getString("type").equals("collectible-entity")) return false;
         if (!itemDataManager.containsString("collectible-id")) {
             DebugUtil.warning("Collectible.isValidCollectible: item of type collectible doesn't contain collectible-id property");
             return false;
@@ -73,12 +73,6 @@ public abstract class Collectible {
         DataManager data = new DataManager(item);
         if (!data.containsString("type"))  return null;
         if (!data.getString("type").equals("collectible-entity"))  return null;
-        return Collectible.getCollectible(item.getItemStack());
-    }
-
-    public static Collectible getCollectible(ItemStack itemStack) {
-        DataManager data = new DataManager(itemStack);
-        if (!data.getString("type").equals("collectible"))  return null;
         if (!data.containsString("collectible-id"))  return null;
         return Collectible.getCollectible(data.getString("collectible-id"));
     }
@@ -95,40 +89,43 @@ public abstract class Collectible {
         return collectibles.get(id);
     }
 
-    public ItemStack getItem(int amount) {
-        ItemStack itemStack = getItemStack();
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        DataManager dataManager = new DataManager(itemStack);
-
-        dataManager.setString("type", "collectible");
-        dataManager.setString("collectible-id", this.collectibleId);
-        dataManager.setInt("amount", amount);
-
-        return itemStack;
-    }
-
-    public ItemStack getItemStack() {
+    protected ItemStack getRawItemStack() {
         return new ItemStack(this.material);
+    }
+    public ItemStack getItemStack() {
+        return getRawItemStack();
     }
 
     public Item spawnItem(Location location, int amount) {
-        Item item = dropItem(location, amount);
+        return spawnItem(location, amount, getItemStack());
+    }
+    public Item spawnItem(Location location, int amount, ItemStack itemStack) {
+        Item item = dropItem(location, amount, itemStack);
         item.setVelocity(new Vector(0, 0, 0));
         item.teleport(location);
         return item;
     }
 
+
     public Item dropItem(Location location, int amount) {
+        return dropItem(location, amount, getItemStack());
+    }
+    public Item dropItem(Location location, int amount, ItemStack itemStack) {
         assert location.getWorld() != null;
-        Item item = location.getWorld().dropItem(location, getItem(amount));
+        Item item = location.getWorld().dropItem(location, itemStack);
         DataManager data = new DataManager(item);
+
         data.setString("type", "collectible-entity");
+        data.setString("collectible-id", this.collectibleId);
+        data.setInt("amount", amount);
 
         item.setGlowing(true);
         item.teleport(location.clone().add(0.5, 0.5, 0.5));
-        DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
-                armorStand.setCustomName(this.getDroppedName(this.getAmount(item)))
-        );
+        String droppedName = this.getDroppedName(this.getAmount(item));
+        if (droppedName != null)
+            DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
+                    armorStand.setCustomName(droppedName)
+            );
 
         if (getCollectMethod() != CollectMethod.INSTANT) {
             DisplayText.spawnFollowingText(item, new Vector3d(0, .2, 0),
@@ -145,15 +142,12 @@ public abstract class Collectible {
     }
 
     public int getAmount(Item item) {
-        return getAmount(item.getItemStack());
-    }
-    public int getAmount(ItemStack itemStack) {
-        DataManager data = new DataManager(itemStack);
-        if (!Collectible.isValidCollectible(itemStack)) {
+        DataManager data = new DataManager(item);
+        if (!Collectible.isValidCollectible(item)) {
             DebugUtil.warning("Collectible.getAmount: attempt to get amount of non-collectible");
             return -1;
         }
-        return data.getInt("amount") * itemStack.getAmount();
+        return data.getInt("amount") * item.getItemStack().getAmount();
     }
 
     /**
@@ -163,21 +157,24 @@ public abstract class Collectible {
      * @return The string that should be displayed above the item.
      */
     public abstract String getDroppedName(int amount);
+    public abstract boolean collect(Item item, Player player);
+    public abstract CollectInfo giveItem(Item item, Player player);
+
 
     /**
      * Manages the pickup of a collectible itemStack. Correctly returns the amount that should be given to the
      * collector. (Correctly manages cases where the ItemStack size and amount per item are more than 1)
      *
-     * @param itemStack          The itemStack of Collectibles that is being picked up
+     * @param item               The collectible that is being picked up
      * @param collectorAmount    The amount of the Collectible's resource (ammo, health...) that the collector (player, ...) has
      * @param collectorMaxAmount The maximum amount the collector can have
      * @return The amount that should be given the collector
      */
-    public int getPickupAmount(ItemStack itemStack, int collectorAmount, int collectorMaxAmount) {
+    public int getPickupAmount(Item item, int collectorAmount, int collectorMaxAmount) {
         // TODO: unit tests
-        DataManager itemDataManager = new DataManager(itemStack);
+        DataManager itemDataManager = new DataManager(item);
 
-        int stackSize = itemStack.getAmount();
+        int stackSize = item.getItemStack().getAmount();
         if (stackSize == 0) {
             DebugUtil.warning("Collectible.pickupItem: attempt to collect item with stack size 0");
             return 0;
@@ -190,21 +187,19 @@ public abstract class Collectible {
         // Add just the right amount of ammo
         if (collectorMissingAmount <= 0)
             return 0;
-        if (collectorMissingAmount >= totalItemAmount) {
+        if (collectorMissingAmount >= totalItemAmount)
             // If the item has less to offer than what the collector is missing, let them collect everything
             return totalItemAmount;
-        } else {
+        else {
             // If the item has more to offer than what the collector is missing, only give them what is needed
-            int amountAfterCollect = totalItemAmount - collectorMissingAmount;
-
             return collectorMissingAmount;
         }
     }
 
-    public int getTotalItemAmount(ItemStack itemStack) {
-        DataManager itemDataManager = new DataManager(itemStack);
+    public int getTotalItemAmount(Item item) {
+        DataManager itemDataManager = new DataManager(item);
         int amountPerItem = itemDataManager.getInt("amount");
-        return amountPerItem * itemStack.getAmount();
+        return amountPerItem * item.getItemStack().getAmount();
     }
 
 
@@ -227,9 +222,6 @@ public abstract class Collectible {
         DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format(textId, collectedAmount), 0.0, 30);
     } //
 
-    public abstract void onPickup(Item item, Player player);
-    public abstract CollectInfo giveItem(ItemStack itemStack, Player player);
-
     public String getCollectibleId() {
         return collectibleId;
     }
@@ -238,12 +230,16 @@ public abstract class Collectible {
         return collectMethod;
     }
 
-    /*************************************/
+
+
+    ////////////////////////////////////////////
+    // STATIC METHODS
+    ////////////////////////////////////////////
 
 
     public static ItemStack getAmmoItem(int amount) {
         assert collectibles.containsKey("ammo");
-        return collectibles.get("ammo").getItem(amount);
+        return collectibles.get("ammo").getItemStack();
     }
 
     public static Item spawnAmmoItem(Location location, int amount) {
@@ -256,9 +252,9 @@ public abstract class Collectible {
         return collectibles.get("ammo").dropItem(location, amount);
     }
 
-    public static ItemStack getHealthItem(int amount) {
+    public static ItemStack getHealthItem() {
         assert collectibles.containsKey("health");
-        return collectibles.get("health").getItem(amount);
+        return collectibles.get("health").getItemStack();
     }
 
     public static Item spawnHealthItem(Location location, int amount) {
@@ -273,7 +269,7 @@ public abstract class Collectible {
 
     public static ItemStack getMoneyItem(int amount) {
         assert collectibles.containsKey("money");
-        return collectibles.get("money").getItem(amount);
+        return collectibles.get("money").getItemStack();
     }
 
     public static Item spawnMoneyItem(Location location, int amount) {
@@ -288,12 +284,22 @@ public abstract class Collectible {
 
     public static ItemStack getKeyItem(int amount) {
         assert collectibles.containsKey("key");
-        return collectibles.get("key").getItem(amount);
+        return collectibles.get("key").getItemStack();
     }
 
     public static Item dropKeyItem(Location location, int amount) {
         assert collectibles.containsKey("key");
         return collectibles.get("key").dropItem(location, amount);
+    }
+
+    public static ItemStack getCollectibleItem(ItemStack itemStack) {
+        assert collectibles.containsKey("item");
+        return collectibles.get("item").getItemStack();
+    }
+
+    public static Item dropCollectibleItem(Location location, ItemStack itemStack) {
+        assert collectibles.containsKey("item");
+        return collectibles.get("item").dropItem(location, 1, itemStack);
     }
 
 }

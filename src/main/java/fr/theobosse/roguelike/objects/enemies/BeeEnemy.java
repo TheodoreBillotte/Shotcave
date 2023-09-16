@@ -28,7 +28,7 @@ public class BeeEnemy extends RunnableEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Entity entity) {
+    public void run(int deltaTimeTicks, Game game, Entity entity) {
         if (!(entity instanceof Bee bee))
             return;
 

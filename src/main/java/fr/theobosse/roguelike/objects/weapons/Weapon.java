@@ -1,6 +1,7 @@
 package fr.theobosse.roguelike.objects.weapons;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.objects.collectibles.CollectibleItem;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.projectile_gun.PotatoCannon;
 import fr.theobosse.roguelike.objects.weapons.projectile_gun.ProjectileGun;
@@ -28,7 +29,7 @@ import java.util.HashMap;
 import java.util.Objects;
 import java.util.function.Predicate;
 
-public abstract class Weapon {
+public abstract class Weapon extends CollectibleItem {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
     public static final HashMap<String, Weapon> weapons = new HashMap<>();

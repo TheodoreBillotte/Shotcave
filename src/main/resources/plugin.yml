@@ -65,3 +65,6 @@ commands:
   key:
     usage: /key [@drop]
     description: Manage keys
+  loottable:
+    usage: /loottable [loot table]
+    description: Drop the contents of a loot table

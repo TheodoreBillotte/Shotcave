@@ -92,7 +92,7 @@ public class LootTableManager {
                 return new LootEntryEmpty(lootConfig);
             }
             case ITEM -> {
-                return new LootEntryItem(lootConfig);
+                return new LootEntryCollectibleItem(lootConfig);
             }
             case WEAPON -> {
                 return new LootEntryWeapon(lootConfig);

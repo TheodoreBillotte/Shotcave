@@ -156,7 +156,7 @@ ShulkerHead:
 
   is-headshottable: true
   requires-headshot: true
-  head-size: 0.1875
+  head-size: 0.2 #0.1875
   particle: END_ROD
   equipment:
     helmet:
@@ -577,7 +577,8 @@ CorruptedMiner:
 
 
 ShopKeeper:
-  hp: 80
+  hp: 300
+  show-hp: false
   enemy-class: ShopKeeper
   speed: 2
   damage: 4
@@ -600,7 +601,7 @@ BabySpiderBroodmother:
   is-headshottable: false
 
 BeeQueen:
-  hp: 300
+  hp: 600
   entity-type: BEE
   enemy-class: BeeQueen
   damage: 4

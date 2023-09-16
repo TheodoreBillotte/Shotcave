@@ -6,12 +6,10 @@ import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.ShopDisplay;
 import fr.theobosse.roguelike.objects.collectibles.CollectMethod;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
-import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.DebugUtil;
-import fr.theobosse.roguelike.translation.Text;
-import fr.theobosse.roguelike.ui.UIManager;
+import org.antlr.runtime.debug.DebugTokenStream;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -30,7 +28,7 @@ public class ItemEvent implements Listener {
 
         RayTraceResult result = player.getWorld().rayTraceEntities(
                 player.getEyeLocation(), player.getEyeLocation().getDirection(),
-                5, 0.6, (e) -> e instanceof Item
+                5, 0.3, (e) -> e instanceof Item
         );
 
         if (result == null || !(result.getHitEntity() instanceof Item item))
@@ -40,67 +38,135 @@ public class ItemEvent implements Listener {
         if (!data.containsString("type"))
             return;
 
-        boolean cancelEvent = true;
-        switch (data.getString("type")) {
+        boolean cancelEvent = switch (data.getString("type")) {
             case "shopdisplay" -> onShopDisplayInteract(item, player);
             case "collectible-entity" -> onCollectibleInteract(item, player);
-            default -> cancelEvent = false;
-        }
+            default -> false;
+        };
         event.setCancelled(cancelEvent);
     }
 
-    private void onCollectibleInteract(Item item, Player player) {
+    private boolean onCollectibleInteract(Item item, Player player) {
         Collectible collectible = Collectible.getCollectible(item);
         if (collectible == null)
-            return;
+            return false;
 
-        if (collectible.getCollectMethod() == CollectMethod.RIGHT_CLICK)
-            collectible.onPickup(item, player);
+        if (collectible.getCollectMethod() != CollectMethod.RIGHT_CLICK)
+            return false;
+
+        return collectible.collect(item, player);
     }
 
-    private void onShopDisplayInteract(Item item, Player player) {
-        boolean success = ShopDisplay.buy(item, player);
+    private boolean onShopDisplayInteract(Item item, Player player) {
+        return ShopDisplay.buy(item, player);
     }
+
+//
+//    @EventHandler(priority = EventPriority.LOW)
+//    public void limitWeaponSlots(EntityPickupItemEvent event) {
+//        if (!(event.getEntity() instanceof Player player))
+//            return;
+//
+//        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+//        ItemStack itemStack = event.getItem().getItemStack();
+//
+//        // Check if player item is weapon
+//        if (gamePlayer == null || !Weapon.isWeapon(itemStack))
+//            return;
+//        if (gamePlayer.isGhost()) {
+//            event.setCancelled(true);
+//            return;
+//        }
+//
+//        event.setCancelled(true);
+//        boolean success = gamePlayer.giveWeapon(itemStack);
+//        if (success) {
+//            event.getItem().remove();
+//        }
+//    }
+
 
     @EventHandler(priority = EventPriority.LOW)
     public void onPlayerPickupCollectible(EntityPickupItemEvent event) {
+        DebugUtil.broadcast("oppc 1");
         if (!(event.getEntity() instanceof Player player))
             return;
+        DebugUtil.broadcast("oppc 2");
 
         // Check if player is not ghost
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        DebugUtil.broadcast("oppc 3");
         if (gamePlayer != null && gamePlayer.isGhost()) {
             event.setCancelled(true);
+        DebugUtil.broadcast("oppc 4");
             return;
         }
+        DebugUtil.broadcast("oppc 5");
 
         // Check if player item is collectible
         ItemStack itemStack = event.getItem().getItemStack();
-        DataManager itemDataManager = new DataManager(itemStack);
+        DebugUtil.broadcast("oppc 6");
+        DebugUtil.broadcast("oppc 7");
 
-        if (Armor.isArmor(itemStack) && !itemDataManager.getBoolean("picked-up")){
-//            player.sendMessage("§aRare Drop : §e"+ itemStack.getItemMeta().getDisplayName());
-            itemDataManager.setBoolean("picked-up", true);
+//        if (Armor.isArmor(itemStack) && !stackData.getBoolean("picked-up")){
+//        DebugUtil.broadcast("oppc 8");
+////            player.sendMessage("§aRare Drop : §e"+ itemStack.getItemMeta().getDisplayName());
+//            stackData.setBoolean("picked-up", true);
+//        DebugUtil.broadcast("oppc 9");
+//        }
+
+        DebugUtil.broadcast("oppc 10");
+        Item item = event.getItem();
+        DebugUtil.broadcast("oppc 11");
+        DataManager itemEntData = new DataManager(item);
+        DebugUtil.broadcast("oppc 12");
+        // SCOTCH: faire une classe générique pour collectible qui regroupe
+//        if (!Collectible.isValidCollectible(itemStack))
+//            return;
+        DebugUtil.broadcast("oppc 13");
+        if (!itemEntData.containsString("type")) {
+            DebugUtil.broadcast("oppc 14");
+            return;
+        }
+        DebugUtil.broadcast("oppc 15");
+        if (!itemEntData.getString("type").equals("collectible-entity")) {
+            DebugUtil.broadcast("oppc 16");
+            return;
         }
 
-        if (!Collectible.isValidCollectible(itemStack))
-            return;
-
-        Collectible collectible = Collectible.getCollectible(itemDataManager.getString("collectible-id"));
+        DebugUtil.broadcast("oppc 17");
+        // SCOTCH
+        Collectible collectible;
+        DebugUtil.broadcast("oppc 18");
+        if (itemEntData.getString("collectible-id") == null) {
+        DebugUtil.broadcast("oppc 19");
+            collectible = Collectible.getCollectible("item");
+        } else {
+        DebugUtil.broadcast("oppc 20");
+            collectible = Collectible.getCollectible(itemEntData.getString("collectible-id"));
+        }
+        DebugUtil.broadcast("oppc 21");
         assert collectible != null;
 
-        if (collectible.getCollectMethod() == CollectMethod.SNEAK && !player.isSneaking()) {
-            event.setCancelled(true);
-            return;
-        }
-
-        if (collectible.getCollectMethod() != CollectMethod.INSTANT) {
-            event.setCancelled(true);
-            return;
-        }
-
+        DebugUtil.broadcast("oppc 22");
         event.setCancelled(true);
-        collectible.onPickup(event.getItem(), player);
+
+        CollectMethod collectMethod = collectible.getCollectMethod();
+        DebugUtil.broadcast("oppc 23 " + collectible.getCollectMethod());
+        if (collectMethod == CollectMethod.SNEAK && !player.isSneaking()) {
+        DebugUtil.broadcast("oppc 24");
+            return;
+        }
+
+        DebugUtil.broadcast("oppc 25");
+        if (collectMethod == CollectMethod.RIGHT_CLICK) { //TODO: won't work if we add more collect methods
+        DebugUtil.broadcast("oppc 26");
+            return;
+        }
+
+        DebugUtil.broadcast("oppc 27");
+        boolean success = collectible.collect(event.getItem(), player);
+        DebugUtil.broadcast("oppc 28 " + success);
     }
 
 

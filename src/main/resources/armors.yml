@@ -1,4 +1,9 @@
 ########################### Heads ################################
+EmeraldCowHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/bf42874d35099ace91fcc408ca31739db23ff00da17c6ae7a58283f6f283944c
+
 ZombieMinerHead:
   item:
     material: PLAYER_HEAD

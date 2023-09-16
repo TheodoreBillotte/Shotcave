@@ -6,10 +6,12 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.Transformation;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 public class HoneyPatch extends CustomEffectCloud {
@@ -17,12 +19,9 @@ public class HoneyPatch extends CustomEffectCloud {
         super(config);
     }
 
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
-        Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
-
-        if (!(entity instanceof BlockDisplay display))
-            return entity;
-
+    @NotNull
+    @Override
+    protected AreaEffectCloud spawnAreaEffectCloud(BlockDisplay display) {
         display.setBlock(Bukkit.createBlockData(Material.HONEY_BLOCK));
         Transformation transformation = display.getTransformation();
         display.setTransformation(
@@ -34,6 +33,6 @@ public class HoneyPatch extends CustomEffectCloud {
                 )
         );
 
-        return entity;
+        return super.spawnAreaEffectCloud(display);
     }
 }

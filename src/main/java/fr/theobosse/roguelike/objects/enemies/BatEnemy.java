@@ -27,7 +27,7 @@ public class BatEnemy extends RunnableEnemy {
 //    }
 
     @Override
-    public void run(int deltaTimeTicks, Entity entity) {
+    public void run(int deltaTimeTicks, Game game, Entity entity) {
         for (Entity nearbyEnt: entity.getNearbyEntities(this.getRange(), this.getRange(), this.getRange())) {
             if (nearbyEnt instanceof Player player && GamePlayer.isAttackable(player)) {
                 this.convertToWitch(entity);

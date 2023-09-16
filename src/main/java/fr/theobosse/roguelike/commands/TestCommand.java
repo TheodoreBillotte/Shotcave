@@ -53,9 +53,15 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "location" -> cmdLocation(player, args);
             case "display" -> cmdDisplay(player, args);
             case "displaytext" -> cmdDisplayText(player, args);
+            case "item" -> cmdItem(player, args);
         }
 
         return true;
+    }
+
+    private void cmdItem(Player player, String[] args) {
+        assert Collectible.collectibles.containsKey("item");
+        Collectible.collectibles.get("item").dropItem(player.getLocation(), 1);
     }
 
     private void cmdLocation(Player player, String[] args) {
@@ -209,6 +215,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("location");
             possibilities.add("display");
             possibilities.add("displaytext");
+            possibilities.add("item");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

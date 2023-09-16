@@ -55,7 +55,7 @@ public class HealthCommand implements CommandExecutor {
             return false;
         }
 
-        ItemStack item = Collectible.getHealthItem(amount);
+        ItemStack item = Collectible.getHealthItem();
         target.getInventory().setItem(8, item);
 
         return true;

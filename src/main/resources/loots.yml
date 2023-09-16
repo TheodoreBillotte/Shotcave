@@ -10,6 +10,21 @@ just-a-key-dont-ask:
       type: KEY
       weight: 3
 
+beehive-loot:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: AMMO
+      weight: 20
+      amount: 100
+    2:
+      type: HEALTH
+      weight: 20
+      amount: 2~4
+    4:
+      type: KEY
+      weight: 2
+
 random-collectible:
   random-type: WEIGHTED
   entries:
@@ -41,11 +56,11 @@ random-collectible:
 random-weapon:
   random-type: WEIGHTED
   entries:
-    1:
-      type: WEAPON
-      weapon-type: Pistol
-      probability: 50
-      amount: 1~1
+#    1:
+#      type: WEAPON
+#      weapon-type: Pistol
+#      probability: 50
+#      amount: 1~1
     2:
       type: WEAPON
       weapon-type: Shotgun
@@ -61,11 +76,11 @@ random-weapon:
       weapon-type: Sniper
       weight: 50
       amount: 1~1
-    4:
-      type: WEAPON
-      weapon-type: Knife
-      weight: 50
-      amount: 1~1
+#    4:
+#      type: WEAPON
+#      weapon-type: Knife
+#      weight: 50
+#      amount: 1~1
     4_1:
       type: WEAPON
       weapon-type: IceCannon

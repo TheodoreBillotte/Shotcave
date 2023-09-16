@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.death.Corpse;
 import fr.theobosse.roguelike.game.death.Death;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
@@ -16,6 +17,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import javax.annotation.Nullable;
+import java.util.HashMap;
 
 public class GamePlayer {
 
@@ -210,5 +212,20 @@ public class GamePlayer {
         }
 
         return false;
+    }
+
+
+    public boolean giveItem(ItemStack itemStack) {
+        if (Weapon.isWeapon(itemStack)) {
+            return this.giveWeapon(itemStack);
+        }
+        Player player = this.getPlayer().getPlayer();
+        if (player == null)
+            return false;
+        if (!this.isAlive())
+            return false;
+
+        HashMap<Integer, ItemStack> result = player.getInventory().addItem(itemStack);
+        return result.isEmpty();
     }
 }

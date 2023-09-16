@@ -180,8 +180,8 @@ hell_1:
   world-level-name: "4-1"
 
   dungeon-rooms: 30
-  room-size: 4
-  room-height: 12
+  room-size: 6
+  room-height: 15
   branch-spawn-chance: 20
   branch-size: 3
   main-rotation-chance: 25
@@ -208,7 +208,6 @@ hell_1:
   #    MushroomJockey: 13
   rooms:
     - hell
-    - door
 
 
 test_1:
@@ -244,4 +243,3 @@ test_1:
   #    MushroomJockey: 13
   rooms:
     - test
-    - door

@@ -7,13 +7,14 @@ import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class Health extends CollectibleStack {
 
     public Health() {
-        super("health", Material.APPLE, CollectMethod.RIGHT_CLICK);
+        super("health", Material.APPLE, CollectMethod.SNEAK);
     }
 
     @Override
@@ -22,16 +23,16 @@ public class Health extends CollectibleStack {
     }
 
     @Override
-    public CollectInfo giveItem(ItemStack itemStack, Player player) {
-        if (!Collectible.isValidCollectible(itemStack, "health"))
+    public CollectInfo giveItem(Item item, Player player) {
+        if (!Collectible.isValidCollectible(item, "health"))
             return null;
 
-        DataManager itemDataManager = new DataManager(itemStack);
+        DataManager itemDataManager = new DataManager(item);
 
         int amount = itemDataManager.getInt("amount");
 
         double maxHealth = EntityUtil.getMaxHeath(player);
-        int collectedHealth = this.getPickupAmount(itemStack, (int) Math.round(player.getHealth()), (int) maxHealth);
+        int collectedHealth = this.getPickupAmount(item, (int) Math.round(player.getHealth()), (int) maxHealth);
         if (collectedHealth == 0)
             return null;
         player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));

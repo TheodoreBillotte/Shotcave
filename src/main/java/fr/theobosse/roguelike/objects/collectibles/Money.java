@@ -9,6 +9,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -27,10 +28,10 @@ public class Money extends CollectibleStack {
     }
 
     @Override
-    public CollectInfo giveItem(ItemStack itemStack, Player player) {
-        DataManager itemDataManager = new DataManager(itemStack);
+    public CollectInfo giveItem(Item item, Player player) {
+        DataManager itemDataManager = new DataManager(item);
 
-        if (!Collectible.isValidCollectible(itemStack, "money"))
+        if (!Collectible.isValidCollectible(item, "money"))
             return null;
 
         Game game = GameManager.getGame(player);

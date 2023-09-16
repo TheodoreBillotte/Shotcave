@@ -105,30 +105,6 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
     }
 
-
-    @EventHandler(priority = EventPriority.LOW)
-    public void limitWeaponSlots(EntityPickupItemEvent event) {
-        if (!(event.getEntity() instanceof Player player))
-            return;
-
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
-        ItemStack itemStack = event.getItem().getItemStack();
-
-        // Check if player item is weapon
-        if (gamePlayer == null || !Weapon.isWeapon(itemStack))
-            return;
-        if (gamePlayer.isGhost()) {
-            event.setCancelled(true);
-            return;
-        }
-
-        event.setCancelled(true);
-        boolean success = gamePlayer.giveWeapon(itemStack);
-        if (success) {
-            event.getItem().remove();
-        }
-    }
-
     @EventHandler
     public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))

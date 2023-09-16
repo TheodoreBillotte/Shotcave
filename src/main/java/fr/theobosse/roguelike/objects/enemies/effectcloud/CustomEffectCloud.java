@@ -10,8 +10,10 @@ import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
+import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.AreaEffectCloud;
+import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
@@ -61,15 +63,18 @@ public class CustomEffectCloud extends RunnableEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Entity entity) {
+    public void run(int deltaTimeTicks, Game game, Entity entity) {
         DataManager dataManager = new DataManager(entity);
+
+        if (!(entity instanceof BlockDisplay display))
+            return;
 
         if (!dataManager.getBoolean("is-spawned")) {
             dataManager.sub("spawn-delay", deltaTimeTicks);
             entity.getWorld().spawnParticle(Particle.CRIT, entity.getLocation(), 30);
 
             if (dataManager.getInt("spawn-delay") < 0) {
-                AreaEffectCloud cloud = spawnAreaEffectCloud(entity);
+                AreaEffectCloud cloud = spawnAreaEffectCloud(display);
                 dataManager.setBoolean("is-spawned", true);
                 dataManager.setString("cloud-uuid", cloud.getUniqueId().toString());
             }
@@ -83,8 +88,8 @@ public class CustomEffectCloud extends RunnableEnemy {
     }
 
     @NotNull
-    protected AreaEffectCloud spawnAreaEffectCloud(Entity entity) {
-        AreaEffectCloud cloud = entity.getWorld().spawn(entity.getLocation(), AreaEffectCloud.class, (cld) -> {
+    protected AreaEffectCloud spawnAreaEffectCloud(BlockDisplay display) {
+        AreaEffectCloud cloud = display.getWorld().spawn(display.getLocation(), AreaEffectCloud.class, (cld) -> {
             cld.setWaitTime(0);
             cld.addCustomEffect(this.potionEffect, false);
             cld.setRadius((float) this.cloudRadius);

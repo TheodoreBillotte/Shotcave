@@ -61,7 +61,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
                     new BukkitRunnable() {
                         @Override
                         public void run() {
-                            runnableEnemy.run(2, finalEntity);
+                            runnableEnemy.run(2, game, finalEntity);
                             if (finalEntity.isDead()) {
                                 this.cancel();
                             }

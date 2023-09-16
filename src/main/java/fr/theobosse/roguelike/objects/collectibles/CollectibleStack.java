@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.tools.DataManager;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.ShulkerBullet;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -13,24 +14,24 @@ public abstract class CollectibleStack extends Collectible {
     }
 
     @Override
-    public void onPickup(Item item, Player player) {
-        ItemStack itemStack = item.getItemStack();
-        DataManager itemDataManager = new DataManager(itemStack);
-        if (!Collectible.isValidCollectible(itemStack)) {
-            return;
+    public boolean collect(Item item, Player player) {
+        DataManager itemData = new DataManager(item);
+        if (!Collectible.isValidCollectible(item)) {
+            return false;
         }
 
-        CollectInfo collectInfo = this.giveItem(itemStack, player);
+        CollectInfo collectInfo = this.giveItem(item, player);
 
-        DataManager itemData = new DataManager(itemStack); // TODO: make a generic onPickup function to simplify the code
         if (collectInfo != null) {
-            int totalItemAmount = getTotalItemAmount(itemStack);
+            int totalItemAmount = getTotalItemAmount(item);
             if (collectInfo.amount() >= itemData.getInt("amount"))
                 item.remove();
             else {
                 item.remove();
                 this.spawnItem(item.getLocation(), totalItemAmount - collectInfo.amount());
             }
+            return true;
         }
+        return false;
     }
 }

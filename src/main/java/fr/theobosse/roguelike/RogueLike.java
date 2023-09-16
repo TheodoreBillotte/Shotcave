@@ -86,6 +86,7 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("test")).setExecutor(new TestCommand());
         Objects.requireNonNull(getCommand("shopdisplay")).setExecutor(new ShopDisplayCommand());
         Objects.requireNonNull(getCommand("key")).setExecutor(new KeyCommand());
+        Objects.requireNonNull(getCommand("loottable")).setExecutor(new LootTableCommand());
 
         // Autocompletion
         Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());

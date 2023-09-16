@@ -4,12 +4,11 @@ import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.*;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -29,7 +28,7 @@ public class Key extends CollectibleStack {
     }
 
     @Override
-    public CollectInfo giveItem(ItemStack keyItemStack, Player player) {
+    public CollectInfo giveItem(Item item, Player player) {
         Game game = GameManager.getGame(player);
 
         if (game != null) {
@@ -37,11 +36,11 @@ public class Key extends CollectibleStack {
             ItemStack invItemStack = player.getInventory().getItem(maxWeapons);
 
             int playerAmount = (invItemStack == null) ? 0 : invItemStack.getAmount();
-            int collectedAmount = getPickupAmount(keyItemStack, playerAmount, 64);
+            int collectedAmount = getPickupAmount(item, playerAmount, 64);
             if (collectedAmount == 0)
                 return null;
 
-            ItemStack newKey = getItemStack();
+            ItemStack newKey = getRawItemStack();
             newKey.setAmount(playerAmount + collectedAmount);
             player.getInventory().setItem(maxWeapons, newKey);
 
@@ -52,8 +51,8 @@ public class Key extends CollectibleStack {
             return new CollectInfo(collectedAmount);
 
         } else {
-            int itemAmount = getTotalItemAmount(keyItemStack);
-            ItemStack newKey = getItemStack();
+            int itemAmount = getTotalItemAmount(item);
+            ItemStack newKey = getRawItemStack();
             newKey.setAmount(itemAmount);
             player.getInventory().addItem(newKey);
 
@@ -61,19 +60,23 @@ public class Key extends CollectibleStack {
         }
     }
 
-    public ItemStack getItemStack() {
+    public ItemStack getRawItemStack() {
         // Collect item
         ItemStack key = new ItemStack(Material.LEVER);
 
         // NMS begin
         net.minecraft.world.item.ItemStack stack = CraftItemStack.asNMSCopy(key);
 
+
+        CompoundTag canPlaceOnTag = stack.getOrCreateTag();
         ListTag listTag = new ListTag();
         listTag.add(StringTag.valueOf("minecraft:carved_pumpkin"));
+        canPlaceOnTag.put("CanPlaceOn", listTag);
+        stack.setTag(canPlaceOnTag);
 
-        CompoundTag placeable = stack.getOrCreateTag();
-        placeable.put("CanPlaceOn", listTag);
-        stack.setTag(placeable);
+        CompoundTag hideFlagsTag = stack.getOrCreateTag();
+        hideFlagsTag.putInt("HideFlags", 16);
+
         ItemStack taggedKey = CraftItemStack.asCraftMirror(stack);
         // NMS end
 

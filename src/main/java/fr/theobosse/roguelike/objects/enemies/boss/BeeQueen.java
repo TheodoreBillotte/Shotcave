@@ -1,14 +1,11 @@
 package fr.theobosse.roguelike.objects.enemies.boss;
 
-import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.game.GamePlayer;
-import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.enemies.BeeEnemy;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.objects.weapons.raycast_gun.RaycastGun;
-import fr.theobosse.roguelike.objects.weapons.raycast_gun.RaycastTravellingBullet;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.tools.GameUtil;
@@ -18,7 +15,6 @@ import org.bukkit.entity.Bee;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 
@@ -66,8 +62,8 @@ public class BeeQueen extends BeeEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Entity entity) {
-        super.run(deltaTimeTicks, entity);
+    public void run(int deltaTimeTicks, Game game, Entity entity) {
+        super.run(deltaTimeTicks, game, entity);
 
         if (!(entity instanceof Bee bee))
             return;
@@ -83,13 +79,13 @@ public class BeeQueen extends BeeEnemy {
         int currentPhase = dataManager.getInt("boss-phase");
 
         switch (this.bossPhases[currentPhase]) {
-            case DARTS -> shootDarts(deltaTimeTicks, bee, dataManager);
-            case SWARM -> spawnSwarm(deltaTimeTicks, bee, dataManager);
-            case HONEY -> spawnHoney(deltaTimeTicks, bee, dataManager);
+            case DARTS -> shootDarts(game, deltaTimeTicks, bee, dataManager);
+            case SWARM -> spawnSwarm(game, deltaTimeTicks, bee, dataManager);
+            case HONEY -> spawnHoney(game, deltaTimeTicks, bee, dataManager);
         }
     }
 
-    private void spawnHoney(int deltaTimeTicks, Bee bee, DataManager dataManager) {
+    private void spawnHoney(Game game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
         Enemy honeyPatch = Enemy.getEnemy("HoneyPatch");
         assert honeyPatch != null;
 
@@ -102,13 +98,12 @@ public class BeeQueen extends BeeEnemy {
             dataManager.sub("honey-delay", deltaTimeTicks);
             if (dataManager.getInt("honey-delay") < 0) {
                 dataManager.add("honey-delay", this.honeyDelay);
-                Game game = GameManager.getGame(bee);
                 honeyPatch.spawn(player.getLocation(), game);
             }
         }
     }
 
-    private void spawnSwarm(int deltaTimeTicks, Bee bee, DataManager dataManager) {
+    private void spawnSwarm(Game game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
         Enemy swarmEnemy = Enemy.getEnemy(swarmEnemyId);
         assert swarmEnemy != null;
 
@@ -117,12 +112,12 @@ public class BeeQueen extends BeeEnemy {
             dataManager.setInt("swarm-delay", this.swarmDelay);
             int amount = GameMath.randint(this.swarmAmount);
             for (int i = 0; i < amount; i++) {
-                swarmEnemy.spawn(bee.getLocation());
+                swarmEnemy.spawn(bee.getLocation(), game);
             }
         }
     }
 
-    private void shootDarts(int deltaTimeTicks, Bee bee, DataManager dataManager) {
+    private void shootDarts(Game game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
         dataManager.sub("dart-delay", deltaTimeTicks);
 
         Weapon dartWeapon = Weapon.getWeapon(this.dartWeaponId);
@@ -142,15 +137,13 @@ public class BeeQueen extends BeeEnemy {
         dartLocation.setPitch(GameMath.clamp(pitch, -45, 45));
         dartLocation.setYaw(dartLocation.getYaw() + (float) GameMath.randDouble(-10, 10));
 
-        BukkitRunnable runnable = new RaycastTravellingBullet(
+        game.newTravellingBullet(
                 dartLocation,
                 dartLocation.getDirection(),
                 dartRange,
                 dartGun,
                 bee
         );
-        runnable.runTaskTimer(RogueLike.instance, 0, 1);
-
     }
 
     private Player getRandomNearbyAttackablePlayer(Bee bee, double detectRange) {

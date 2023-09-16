@@ -1,12 +1,10 @@
 package fr.theobosse.roguelike.objects.enemies.boss;
 
-import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.objects.weapons.raycast_gun.RaycastGun;
-import fr.theobosse.roguelike.objects.weapons.raycast_gun.RaycastTravellingBullet;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameUtil;
 import org.bukkit.Location;
@@ -15,7 +13,6 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
 public class SporeBoss extends RunnableEnemy {
@@ -37,7 +34,7 @@ public class SporeBoss extends RunnableEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Entity entity){
+    public void run(int deltaTimeTicks, Game game, Entity entity){
         Location location = entity.getLocation();
         Enemy enemy = Enemy.getEnemy(entity);
         if (enemy == null)return;
@@ -70,8 +67,14 @@ public class SporeBoss extends RunnableEnemy {
                 if (!(entity instanceof LivingEntity)){
                     return;
                 }
-                BukkitRunnable runnable = new RaycastTravellingBullet(GameUtil.findLowestSolidBlock(location).add(0,0.3,0), shootDirection, 15 , (RaycastGun)Weapon.getWeapon("EnemyShotgun"), (LivingEntity) entity);
-                runnable.runTaskTimer(RogueLike.instance, 0, 1);
+
+                game.newTravellingBullet(
+                        GameUtil.findLowestSolidBlock(location).add(0,0.3,0),
+                        shootDirection,
+                        15 ,
+                        (RaycastGun) Weapon.getWeapon("EnemyShotgun"),
+                        (LivingEntity) entity
+                );
             }
         }
 

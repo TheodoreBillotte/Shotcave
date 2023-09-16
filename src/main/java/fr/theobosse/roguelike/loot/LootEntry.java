@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.loot;
 
 import fr.theobosse.roguelike.objects.Armor;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
+import fr.theobosse.roguelike.objects.collectibles.CollectibleItem;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.*;
 import org.bukkit.Location;
@@ -80,12 +81,39 @@ class LootEntryEmpty extends LootEntry {
 }
 
 
-class LootEntryItem extends LootEntry {
+abstract class LootEntryCollectible extends LootEntry {
+    private final String collectibleId;
+    private final Collectible collectible;
+
+    public LootEntryCollectible(ConfigurationSection config, String collectibleId) {
+        super(config);
+
+        this.collectibleId = collectibleId;
+
+        assert Collectible.collectibles.containsKey(this.collectibleId);
+        this.collectible = Collectible.collectibles.get(collectibleId);
+    }
+
+    public ItemStack getItemStack() {
+        int amount = this.getRandomAmount();
+        return this.collectible.getItemStack();
+    }
+
+    public ArrayList<Item> dropItems(Location location) {
+        ArrayList<Item> drops = new ArrayList<>();
+        drops.add(
+                this.collectible.dropItem(location, this.getRandomAmount())
+        );
+        return drops;
+    }
+}
+
+class LootEntryCollectibleItem extends LootEntryCollectible {
 
     private final ItemBuilder itemBuilder;
 
-    public LootEntryItem(ConfigurationSection config) {
-        super(config);
+    public LootEntryCollectibleItem(ConfigurationSection config) {
+        super(config, "item");
 
         this.itemBuilder = new ItemBuilder(config);
     }
@@ -93,13 +121,21 @@ class LootEntryItem extends LootEntry {
     public ItemStack getItemStack() {
         int amount = getRandomAmount();
         ItemStack itemStack = this.itemBuilder.setQuantity(amount).getItem();
-        DataManager dataManager = new DataManager(itemStack);
-        dataManager.setString("type", "loot");
         return itemStack;
+        //        return Collectible.getCollectibleItem(itemStack);
+    }
+
+    public ArrayList<Item> dropItems(Location location) {
+        ArrayList<Item> drops = new ArrayList<>();
+        ItemStack itemStack = getItemStack();
+        drops.add(
+                CollectibleItem.dropCollectibleItem(location, itemStack)
+        );
+        return drops;
     }
 }
 
-class LootEntryWeapon extends LootEntry {
+class LootEntryWeapon extends LootEntryCollectibleItem {
     private final String weaponType;
 
     public LootEntryWeapon(ConfigurationSection config) {
@@ -117,7 +153,7 @@ class LootEntryWeapon extends LootEntry {
     }
 }
 
-class LootEntryArmor extends LootEntry {
+class LootEntryArmor extends LootEntryCollectibleItem {
     private final String armorType;
 
     public LootEntryArmor(ConfigurationSection config) {
@@ -134,34 +170,6 @@ class LootEntryArmor extends LootEntry {
         return armor.build(); // /!\ may be null
     }
 }
-
-abstract class LootEntryCollectible extends LootEntry {
-    private final String collectibleId;
-    private final Collectible collectible;
-
-    public LootEntryCollectible(ConfigurationSection config, String collectibleId) {
-        super(config);
-
-        this.collectibleId = collectibleId;
-
-        assert Collectible.collectibles.containsKey(this.collectibleId);
-        this.collectible = Collectible.collectibles.get(collectibleId);
-    }
-
-    public ItemStack getItemStack() {
-        int amount = this.getRandomAmount();
-        return this.collectible.getItem(amount);
-    }
-
-    public ArrayList<Item> dropItems(Location location) {
-        ArrayList<Item> drops = new ArrayList<>();
-        drops.add(
-            this.collectible.dropItem(location, this.getRandomAmount())
-        );
-        return drops;
-    }
-}
-
 
 class LootEntryAmmo extends LootEntryCollectible {
     public LootEntryAmmo(ConfigurationSection config) {

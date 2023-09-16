@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.game;
 
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
+import fr.theobosse.roguelike.objects.GameRunnableObject;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
 import fr.theobosse.roguelike.objects.enemies.RunnableEnemy;
 import fr.theobosse.roguelike.objects.weapons.Gun;
@@ -15,6 +16,8 @@ import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import java.util.ArrayList;
+
 public class GameRunnable extends BukkitRunnable {
 
     private final Game game;
@@ -22,13 +25,15 @@ public class GameRunnable extends BukkitRunnable {
     private LevelState state;
 
     private final int deltaTimeTicks;
+    private ArrayList<GameRunnableObject> runnableObjects;
 
     public GameRunnable(Game game) {
         this.game = game;
         this.justCleared = false;
         this.state = LevelState.CLEARING;
 
-        this.deltaTimeTicks = 2;
+        this.deltaTimeTicks = 1;
+        this.runnableObjects = new ArrayList<>();
     }
 
     @Override
@@ -58,7 +63,7 @@ public class GameRunnable extends BukkitRunnable {
 
             Enemy enemy = Enemy.getEnemy(entity);
             if (enemy instanceof RunnableEnemy runnableEnemy) {
-                runnableEnemy.run(deltaTimeTicks, entity);
+                runnableEnemy.run(deltaTimeTicks, game, entity);
             }
 
             // Make enemies use guns

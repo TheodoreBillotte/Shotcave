@@ -7,6 +7,8 @@ import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.ShopDisplay;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
+import fr.theobosse.roguelike.objects.weapons.bullet.RaycastTravellingBullet;
+import fr.theobosse.roguelike.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.roguelike.tools.EntityUtil;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -17,9 +19,8 @@ import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scoreboard.Criteria;
-import org.bukkit.scoreboard.Scoreboard;
-import org.bukkit.scoreboard.ScoreboardManager;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 import org.joml.Vector3i;
 
 import java.util.*;
@@ -319,10 +320,10 @@ public class Game {
     }
 
     public void leave(Player player) {
-        if (state != GameState.WAITING) {
-            Text.sendMessage(player, "game.cannot-leave");
-            return;
-        }
+//        if (state != GameState.WAITING) {
+//            Text.sendMessage(player, "game.cannot-leave");
+//            return;
+//        }
 
         if (player == host) {
             Text.sendMessage(player, "game.cannot-leave-host");
@@ -349,10 +350,10 @@ public class Game {
     }
 
     public void disband(Player player) {
-        if (state != GameState.WAITING) {
-            Text.sendMessage(player, "game.cannot-disband");
-            return;
-        }
+//        if (state != GameState.WAITING) {
+//            Text.sendMessage(player, "game.cannot-disband");
+//            return;
+//        }
 
         if (player != host) {
             Text.sendMessage(player, "game.cannot-disband-host");
@@ -391,12 +392,6 @@ public class Game {
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, level.getRoomHeight(), 0));
         spawnPending();
         levelSpawnedMobs = entities.size();
-
-        // Scoreboard // TODO: remove ?
-        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
-        assert scoreboardManager != null;
-        Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
-        scoreboard.registerNewObjective("health-display", Criteria.HEALTH, "health");
 
         // Setup players
         sendLevelTitle();
@@ -618,6 +613,13 @@ public class Game {
         this.lastCollectedMoneyAmount = amount;
         this.lastCollectedMoneyTimeMillis = System.currentTimeMillis();
     }
+
+    public void newTravellingBullet(Location location, Vector direction, double range, RaycastGun gun, LivingEntity shooter) {
+        // TODO: have a list of runnables and go through them rather than creating a runnable every time
+        BukkitRunnable runnable = new RaycastTravellingBullet(location, direction, range, gun, shooter);
+        runnable.runTaskTimer(RogueLike.instance, 0, 1);
+    }
+
     public void subMoney(int amount) {
         this.money -= amount;
     }

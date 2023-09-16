@@ -1,8 +1,11 @@
 package fr.theobosse.roguelike.objects.weapons.raycast_gun;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.game.Game;
+import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.lootcrates.LootCrate;
 import fr.theobosse.roguelike.objects.weapons.Gun;
+import fr.theobosse.roguelike.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -73,9 +76,14 @@ public class RaycastGun extends Gun {
      */
     public void shootTravellingBullet(LivingEntity shooter, Vector shootDirection) {
         Location eyeLocation = shooter.getEyeLocation();
+        Game game = GameManager.getGame(shooter);
 
-        BukkitRunnable runnable = new RaycastTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);
-        runnable.runTaskTimer(RogueLike.instance, 0, 1);
+        if (game != null) {
+            game.newTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);
+        } else {
+            BukkitRunnable runnable = new RaycastTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);
+            runnable.runTaskTimer(RogueLike.instance, 0, 1);
+        }
     }
 
     /**

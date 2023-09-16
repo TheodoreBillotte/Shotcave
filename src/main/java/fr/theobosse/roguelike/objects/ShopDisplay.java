@@ -5,7 +5,6 @@ import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.collectibles.CollectInfo;
 import fr.theobosse.roguelike.objects.collectibles.Collectible;
-import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
@@ -37,11 +36,11 @@ public class ShopDisplay {
         Item item = world.dropItem(loc, itemStack);
         item.setPickupDelay(Integer.MAX_VALUE);
         item.setVelocity(new Vector(0, 0, 0));
-
+        // PINNN
         // TODO: name armor stand
         ItemMeta itemMeta = itemStack.getItemMeta();
         String itemName = itemMeta == null ? "item" : itemMeta.getDisplayName();
-        if (Collectible.isValidCollectible(itemStack)) {
+        if (Collectible.isValidCollectible(item)) {
             DataManager itemData = new DataManager(itemStack);
             Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
@@ -88,7 +87,7 @@ public class ShopDisplay {
         itemData.setBoolean("is-sold", true);
 
         ItemStack itemStack = item.getItemStack();
-        boolean success = attemptToGiveItem(gameBuyer, itemStack);
+        boolean success = attemptToGiveItem(gameBuyer, item);
 
         if (success) {
             game.subMoney(price);
@@ -105,25 +104,21 @@ public class ShopDisplay {
         return false;
     }
 
-    private static boolean attemptToGiveItem(GamePlayer gameBuyer, ItemStack itemStack) {
+    private static boolean attemptToGiveItem(GamePlayer gameBuyer, Item item) {
         Player buyer = gameBuyer.getPlayer().getPlayer();
         if (buyer == null)
             return false;
 
-        if (Collectible.isValidCollectible(itemStack)) {
-            DataManager itemData = new DataManager(itemStack);
+        if (Collectible.isValidCollectible(item)) {
+            DataManager itemData = new DataManager(item);
             Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
 
-            CollectInfo collectInfo = collectible.giveItem(itemStack, buyer);
+            CollectInfo collectInfo = collectible.giveItem(item, buyer);
             return collectInfo != null;
 
-        } else if (Weapon.isWeapon(itemStack)) {
-            return gameBuyer.giveWeapon(itemStack);
-
         } else {
-            buyer.getInventory().addItem(itemStack);
-            return true;
+            return gameBuyer.giveItem(item.getItemStack());
 
         }
     }

@@ -11,7 +11,6 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -20,7 +19,7 @@ import org.bukkit.inventory.ItemStack;
 public class Ammo extends Collectible {
 
     public Ammo() {
-        super("ammo", Material.IRON_INGOT, CollectMethod.RIGHT_CLICK);
+        super("ammo", Material.IRON_INGOT, CollectMethod.SNEAK);
     }
 
     @Override
@@ -29,16 +28,17 @@ public class Ammo extends Collectible {
     }
 
     @Override
-    public void onPickup(Item item, Player player) {
+    public boolean collect(Item item, Player player) {
         ItemStack itemStack = item.getItemStack();
-        DataManager data = new DataManager(itemStack);
         Weapon weapon = Weapon.getWeapon(player);
 
         // Prevent guns with full ammo from being picked up
-        if (weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo())
+        if (weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo()) {
             UIManager.newNotification(player, Text.get("game.ammo-full"));
+            return false;
+        }
 
-        CollectInfo collectInfo = giveItem(itemStack, player);
+        CollectInfo collectInfo = giveItem(item, player);
 
         if (collectInfo != null) {
             if (itemStack.getAmount() <= 1)
@@ -47,11 +47,13 @@ public class Ammo extends Collectible {
                 itemStack.setAmount(itemStack.getAmount() - 1);
                 item.setItemStack(itemStack);
             }
+            return true;
         }
+        return false;
     }
 
     @Override
-    public CollectInfo giveItem(ItemStack itemStack, Player player) {
+    public CollectInfo giveItem(Item item, Player player) {
         // Check if player item is a valid weapon
         DataManager weaponDataManager = Weapon.getWeaponData(player);
         Weapon weapon = Weapon.getWeapon(player);
@@ -61,9 +63,9 @@ public class Ammo extends Collectible {
             return null;
 
         // Add ammo
-        DataManager itemDataManager = new DataManager(itemStack);
+        DataManager itemDataManager = new DataManager(item);
 
-        if (!Collectible.isValidCollectible(itemStack, "ammo")) return null;
+        if (!Collectible.isValidCollectible(item, "ammo")) return null;
         if (!weaponDataManager.containsInt("ammo")) return null;
 
         int weaponAmmo = weaponDataManager.getInt("ammo");

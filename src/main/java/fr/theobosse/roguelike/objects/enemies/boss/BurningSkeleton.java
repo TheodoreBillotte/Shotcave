@@ -21,7 +21,7 @@ public class BurningSkeleton extends RunnableEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Entity entity) {
+    public void run(int deltaTimeTicks, Game game, Entity entity) {
         Location location = entity.getLocation();
         Block block = entity.getLocation().getBlock();
 

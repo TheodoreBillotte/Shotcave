@@ -2,7 +2,7 @@ language-id: en
 language-name: English
 language-name-english: English
 
-game-name: Shotcave
+game-name: Roguelike
 
 Key: §6§lKey
 
@@ -183,11 +183,26 @@ enemy:
   MushroomJockey: "Mushroom Jockey"
   ManEatingPlant: "Man Eating Plant"
   Bee: "Bee"
+  HeadshotZombie: "Headshot Zombie"
+  ShulkerHead: "Shulker Head"
+  ShulkerEnemy: "Fungus Shulker"
+  SlimeSmall: "Small Slime"
+  Slime: "Slime"
+  BeeSmall: "Bee"
+  IronGolem: "Iron Golem"
+  MagmaCube: "Magma Cube"
+  Hoglin: "Hoglin"
+  BatEnemy: "Bat"
+  WitchEnemy: "Witch"
+  BabySpiderBroodmother: "Broodmother's Baby Spider"
+  HoneyPatch: "Honey Patch"
 
   CaveWarden: "Cave Warden"
   BurningSkeleton: "Burning Coal Skeleton"
   Broodmother: "Broodmother"
   CorruptedMiner: "Corrupted Miner"
+  BigBadMushroomSpores: "Infected Honey Slime"
+  BeeQueen: "Queen Bee"
 
   ShopKeeper: "Shopkeeper"
 
@@ -263,7 +278,7 @@ game:
   player-died: "§c☠§l {0} died!"
   you-are-ghost: "You are currently a ghost!"
 
-  generation-not-done: "§cGeneration not done. The game will start in a moment..."
+  generation-not-done: "§cGeneration not finished yet. The game will start in a moment..."
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/game start"
 
   sidebar:

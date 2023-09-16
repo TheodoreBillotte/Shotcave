@@ -1,5 +1,6 @@
-package fr.theobosse.roguelike.objects.weapons.raycast_gun;
+package fr.theobosse.roguelike.objects.weapons.bullet;
 
+import fr.theobosse.roguelike.objects.weapons.raycast_gun.RaycastGun;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -22,6 +23,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
     LivingEntity shooter;
     UUID uuid;
 
+
     public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, LivingEntity shooter) {
         this.distanceTravelled = 0.0;
 
@@ -38,6 +40,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
     
     @Override
     public void run() {
+        //TODO: use deltaTime
         double tickVelAmount = weapon.getBulletSpeed() / 20; // Amount to travel during this iteration
         Vector tickVelocity = bulletDir.clone().multiply(tickVelAmount); // Amount to travel during this iteration
 

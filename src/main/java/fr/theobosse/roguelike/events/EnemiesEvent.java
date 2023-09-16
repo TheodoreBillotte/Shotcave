@@ -9,20 +9,17 @@ import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameUtil;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.*;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
-import org.bukkit.potion.Potion;
-import org.bukkit.potion.PotionData;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.projectiles.ProjectileSource;
 
-import java.awt.*;
 import java.util.Collection;
 
 
@@ -52,8 +49,6 @@ public class EnemiesEvent implements Listener {
     public void enemyDamaged(EntityDamageEvent event) {
         if (event.isCancelled()) return;
 
-        DataManager dataManager = new DataManager(event.getEntity());
-
         Entity victim = event.getEntity();
         Enemy victimEnemy = Enemy.getEnemy(victim);
         double damage = event.getFinalDamage();
@@ -66,7 +61,6 @@ public class EnemiesEvent implements Listener {
 
         // MELEE ATTACKS
         if (event instanceof EntityDamageByEntityEvent entityEvent) {
-
             boolean success = onEntityDamageByEntityEvent(entityEvent, victim, damage);
             if (!success)
                 return;
@@ -74,11 +68,12 @@ public class EnemiesEvent implements Listener {
 
         } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
             // Called when Enemy.damage is called manually (for example, a raycast gun shoots a player, etc.)
-            // Do nothing for now
+            // For now, this intentionally does nothing.
             // For the onDamage call, see Enemy.damage
+            assert true;
 
         } else {
-            // Natural damage causes
+            // Other natural damage causes
             victimEnemy.onDamage(damageableVictim, null, damage, DamageReason.NATURAL, null, false);
         }
 
@@ -91,7 +86,6 @@ public class EnemiesEvent implements Listener {
 
         Damageable damageableVictim = (Damageable) victim;
         Entity damager = event.getDamager();
-        Enemy damagerEnemy = Enemy.getEnemy(damager);
 
         // Friendly fire
         if (!Enemy.isDamageInteractionLegal(damager, victim) ) {
@@ -154,7 +148,8 @@ public class EnemiesEvent implements Listener {
             return;
 
         Entity damager = event.getDamager();
-        if (damager instanceof CaveSpider || damager instanceof WitherSkeleton || damager instanceof ShulkerBullet) {
+        if (damager instanceof CaveSpider || damager instanceof WitherSkeleton ||
+                damager instanceof ShulkerBullet || damager instanceof Bee) {
             event.setCancelled(true);
             damageableVictim.damage(event.getDamage());
 
@@ -205,17 +200,16 @@ public class EnemiesEvent implements Listener {
         if (!(enemy instanceof WitchEnemy witchEnemy))
             return;
 
-        Collection<PotionEffect> oldEffects = potion.getEffects();
-        Collection<PotionEffect> newEffects = witchEnemy.getCustomPotionEffect(oldEffects);
-        ItemStack itemStack = potion.getItem();
+        ItemStack itemStack = new ItemStack(Material.SPLASH_POTION);
+        Collection<PotionEffect> newEffects = witchEnemy.getRandomPotionEffects(potion.getEffects());
         if (!(itemStack.getItemMeta() instanceof PotionMeta potionMeta))
             return;
 
-        potionMeta.clearCustomEffects();
         for (PotionEffect newEffect: newEffects) {
             potionMeta.addCustomEffect(newEffect, true);
         }
 
         itemStack.setItemMeta(potionMeta);
+        potion.setItem(itemStack);
     }
 }

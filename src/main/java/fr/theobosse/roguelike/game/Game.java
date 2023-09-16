@@ -506,7 +506,7 @@ public class Game {
             if (player == null) return;
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
         });
-        boss = level.getBoss().spawn(endPos, this, true, null);
+        boss = level.getBoss().spawn(endPos.clone().add(0, 1, 0), this, true, null);
 
         entities.add(boss);
     }

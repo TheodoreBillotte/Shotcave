@@ -635,7 +635,6 @@ public abstract class Enemy {
             }
         }
 
-        DebugUtil.info("ATTACKER IS ALLY: " + isAlly(attacker) + " | VICTIM IS ALLY: " + isAlly(victim));
         return isAlly(attacker) != isAlly(victim);
     }
 

@@ -299,14 +299,11 @@ public class Game {
             startPos.add(0, 1, 0);
             if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
                 player.teleport(startPos);
-                player.sendMessage("§aTéléportation au prochain niveau...");
                 return;
             }
-            player.sendMessage("§cNOT FOUND AT Y: " + startPos.getY());
         }
 
         player.teleport(dungeonStart);
-        player.sendMessage("§cImpossible de vous téléporter au prochain niveau, vous avez été téléporté au début du donjon.");
     }
 
     public GamePlayer getGamePlayer(Player player) {

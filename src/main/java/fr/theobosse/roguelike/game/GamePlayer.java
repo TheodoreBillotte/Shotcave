@@ -151,6 +151,7 @@ public class GamePlayer {
         player.setGlowing(false);
         player.setAllowFlight(true);
         player.setFlying(true);
+        player.setCollidable(false);
 
         hideToAllPlayers();
 
@@ -171,6 +172,7 @@ public class GamePlayer {
         player.setGlowing(true);
         player.setAllowFlight(false);
         player.setFlying(false);
+        player.setCollidable(true);
 
         showToAllPlayers();
 

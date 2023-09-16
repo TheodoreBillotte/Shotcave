@@ -497,7 +497,7 @@ public abstract class Enemy {
         if (data.containsString("game")) {
             Game game = GameManager.getGame(data.getString("game"));
             if (game != null) {
-                game.getEntities().remove(entity);
+                game.getEntities().removeIf(e -> e.getUniqueId().equals(entity.getUniqueId()) || e.isDead());
                 game.getEntities().addAll(loots);
 
                 if (data.containsBoolean("is-boss") && data.getBoolean("is-boss"))

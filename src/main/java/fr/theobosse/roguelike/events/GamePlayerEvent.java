@@ -182,6 +182,17 @@ public class GamePlayerEvent implements Listener {
     }
 
     @EventHandler
+    public void playerDamageGameEnded(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player))
+            return;
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null) return;
+        if (!gamePlayer.getGame().getState().equals(Game.GameState.IN_GAME)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
     public void gamePlayerJoinEvent(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);

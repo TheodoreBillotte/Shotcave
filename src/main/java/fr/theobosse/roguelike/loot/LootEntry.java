@@ -35,7 +35,7 @@ abstract class LootEntry {
 
     public abstract ItemStack getItemStack();
 
-    public ArrayList<Item> dropItems(Location location) {
+    public ArrayList<Item> dropItems(Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
 
         assert location.getWorld() != null;
@@ -99,10 +99,11 @@ abstract class LootEntryCollectible extends LootEntry {
         return this.collectible.getItemStack();
     }
 
-    public ArrayList<Item> dropItems(Location location) {
+    @Override
+    public ArrayList<Item> dropItems(Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
         drops.add(
-                this.collectible.dropItem(location, this.getRandomAmount())
+                this.collectible.dropItem(location, this.getRandomAmount(), showNametags)
         );
         return drops;
     }
@@ -125,11 +126,11 @@ class LootEntryCollectibleItem extends LootEntryCollectible {
         //        return Collectible.getCollectibleItem(itemStack);
     }
 
-    public ArrayList<Item> dropItems(Location location) {
+    public ArrayList<Item> dropItems(Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
         ItemStack itemStack = getItemStack();
         drops.add(
-                CollectibleItem.dropCollectibleItem(location, itemStack)
+                CollectibleItem.dropCollectibleItem(location, itemStack, showNametags)
         );
         return drops;
     }
@@ -246,7 +247,7 @@ class LootEntryLootTable extends LootEntry {
         return list;
     }
 
-    public ArrayList<Item> dropItems(Location location) {
+    public ArrayList<Item> dropItems(Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
         int amount = GameMath.randint(this.minAmount, this.maxAmount);
         for (int i = 0; i < amount; i++) {

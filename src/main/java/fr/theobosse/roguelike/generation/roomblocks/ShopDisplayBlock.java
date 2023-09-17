@@ -21,7 +21,7 @@ public class ShopDisplayBlock implements RoomBlock {
     public void spawnBlock(Game game, Level level, Location loc, String data, Vector3i pos) {
         loc.getBlock().setType(Material.AIR);
         LootTableManager lootTable = new LootTableManager(data);
-        game.addPendingShopDisplay(level, new Game.PendingShopDisplay(loc.clone().add(.5, 0, .5), lootTable.getRandomItems().get(0), 30));
+        game.addPendingShopDisplay(level, new Game.PendingShopDisplay(loc.clone().add(.5, 0, .5), lootTable, 30));
     }
 
     @Override

@@ -38,7 +38,7 @@ public class DisplayText {
                 (as) -> {
                     as.setVisible(false);
                     as.setCustomName(text);
-                    if (!text.equals("")) as.setCustomNameVisible(true);
+                    if (!(text == null || text.equals(""))) as.setCustomNameVisible(true);
                     as.setGravity(false);
                     as.setMarker(true);
                 }

@@ -13,7 +13,7 @@ import java.util.Random;
 public interface RandomLaw {
     ArrayList<ItemStack> getRandomItems(ArrayList<LootEntry> lootEntries);
 
-    ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location);
+    ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location, boolean showNametags);
 }
 
 // Some code is repeated at times, but I can't find a better way to make this; for now this is good enough
@@ -38,14 +38,14 @@ class RandomLawDrop implements RandomLaw {
         return outItemStacks;
     }
 
-    public ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
+    public ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
         Random random = new Random();
         for (LootEntry lootEntry : lootEntries) {
             double probability = lootEntry.getProbability();
             double r = random.nextDouble();
             if (r <= probability) {
-                drops.addAll(lootEntry.dropItems(location));
+                drops.addAll(lootEntry.dropItems(location, showNametags));
             }
         }
         return drops;
@@ -89,7 +89,7 @@ class RandomLawWeighted implements RandomLaw {
         return itemStackList;
     }
 
-    public ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location) {
+    public ArrayList<Item> dropRandomItems(ArrayList<LootEntry> lootEntries, Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
         int sumWeights = 0;
         for (LootEntry lootEntry : lootEntries) {
@@ -98,7 +98,7 @@ class RandomLawWeighted implements RandomLaw {
 
         int quantity = GameMath.randint(this.minQuantity, this.maxQuantity);
         for (int i = 0; i < quantity; i++) {
-            drops.addAll(this.getRandomWeightedEntry(lootEntries, sumWeights).dropItems(location));
+            drops.addAll(this.getRandomWeightedEntry(lootEntries, sumWeights).dropItems(location, showNametags));
         }
         return drops;
     }

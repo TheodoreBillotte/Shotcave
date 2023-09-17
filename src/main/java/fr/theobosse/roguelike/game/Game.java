@@ -4,6 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
+import fr.theobosse.roguelike.loot.LootTableManager;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.objects.ShopDisplay;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
@@ -579,7 +580,7 @@ public class Game {
             entities.add(entity);
         });
         pendingShopDisplays.forEach(pendingShopDisplay ->
-                entities.add(ShopDisplay.spawn(pendingShopDisplay.location, pendingShopDisplay.is, pendingShopDisplay.price)));
+                entities.add(ShopDisplay.spawn(pendingShopDisplay.location, pendingShopDisplay.lootTable, pendingShopDisplay.price)));
         pendingEnemies.clear();
     }
 
@@ -689,6 +690,6 @@ public class Game {
     }
 
     public record PendingEnemy(Enemy enemy, Location location) { }
-    public record PendingShopDisplay(Location location, ItemStack is, int price) { }
+    public record PendingShopDisplay(Location location, LootTableManager lootTable, int price) { }
 
 }

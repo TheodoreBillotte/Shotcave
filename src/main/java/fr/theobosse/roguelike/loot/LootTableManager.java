@@ -159,7 +159,10 @@ public class LootTableManager {
     }
 
     public ArrayList<Item> dropRandomItems(Location location) {
-        return this.randomLaw.dropRandomItems(this.lootEntries, location);
+        return this.dropRandomItems(location, true);
+    }
+    public ArrayList<Item> dropRandomItems(Location location, boolean showNametags) {
+        return this.randomLaw.dropRandomItems(this.lootEntries, location, showNametags);
     }
 
     public ArrayList<LootEntry> getLootEntries() {

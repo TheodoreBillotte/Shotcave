@@ -30,14 +30,13 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
             return false;
         }
 
-        if (args.length == 0) {
-            ItemStack itemStack = player.getInventory().getItemInMainHand();
-            ShopDisplay.spawn(player.getLocation(), itemStack, 30);
-        } else if (args.length >= 2) {
+        if (args.length >= 2) {
             switch (args[0]) {
                 case "spawn" -> spawnDisplay(player, args);
                 case "block" -> blockDisplay(player, args);
             }
+        } else {
+            player.sendMessage(Text.format("command.generic.invalid-number-args-help", "shopdisplay"));
         }
 
         return true;
@@ -58,14 +57,9 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
 
     private void spawnDisplay(Player player, String[] args) {
         LootTableManager lootTable = new LootTableManager(args[1]);
-        ArrayList<ItemStack> itemStacks = lootTable.getRandomItems();
-        if (itemStacks.isEmpty()) {
-            player.sendMessage("§cEmpty loot table.");
-            return;
-        }
         ShopDisplay.spawn(
                 player.getLocation(),
-                itemStacks.get(0),
+                lootTable,
                 args.length >= 3 ? Integer.parseInt(args[2]) : 30
         );
     }

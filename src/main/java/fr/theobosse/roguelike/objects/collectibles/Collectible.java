@@ -97,38 +97,52 @@ public abstract class Collectible {
     }
 
     public Item spawnItem(Location location, int amount) {
-        return spawnItem(location, amount, getItemStack());
-    }
-    public Item spawnItem(Location location, int amount, ItemStack itemStack) {
-        Item item = dropItem(location, amount, itemStack);
+        Item item = dropItem(location, amount, getItemStack());
         item.setVelocity(new Vector(0, 0, 0));
         item.teleport(location);
         return item;
     }
 
-
     public Item dropItem(Location location, int amount) {
-        return dropItem(location, amount, getItemStack());
+        return dropItem(location, amount, true);
+    }
+    public Item dropItem(Location location, int amount, boolean showNametags) {
+        return dropItem(location, amount, getItemStack(), showNametags);
     }
     public Item dropItem(Location location, int amount, ItemStack itemStack) {
+        return dropItem(location, amount, itemStack, true);
+    }
+    public Item dropItem(Location location, int amount, ItemStack itemStack, boolean showNametags) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, itemStack);
 
         item.teleport(location.clone().add(0.5, 0.5, 0.5));
-        markItemAsCollectible(item, amount);
+        markItemAsCollectible(item, amount, showNametags);
         return item;
     }
 
     public void markItemAsCollectible(Item item, int amount) {
+        markItemAsCollectible(item, amount, true);
+    }
+    public void markItemAsCollectible(Item item, int amount, boolean showNametags) {
         DataManager data = new DataManager(item);
 
         data.setString("type", "collectible-entity");
         data.setString("collectible-id", this.collectibleId);
+        data.setBoolean("is-shopdisplay", false);
         data.setInt("amount", amount);
 
         item.setGlowing(true);
         item.setInvulnerable(true);
+
         String droppedName = this.getDroppedName(this.getAmount(item));
+        item.setCustomName(droppedName);
+        item.setCustomNameVisible(false);
+
+        DebugUtil.broadcast("sn "+ showNametags);
+        if (!showNametags)
+            return;
+
         if (droppedName != null) {
             DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
                     armorStand.setCustomName(droppedName)
@@ -304,9 +318,9 @@ public abstract class Collectible {
         return collectibles.get("item").getItemStack();
     }
 
-    public static Item dropCollectibleItem(Location location, ItemStack itemStack) {
+    public static Item dropCollectibleItem(Location location, ItemStack itemStack, boolean showNametags) {
         assert collectibles.containsKey("item");
-        return collectibles.get("item").dropItem(location, 1, itemStack);
+        return collectibles.get("item").dropItem(location, 1, itemStack, showNametags);
     }
 
 }

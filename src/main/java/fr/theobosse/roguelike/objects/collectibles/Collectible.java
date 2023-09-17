@@ -144,7 +144,7 @@ public abstract class Collectible {
 
         if (droppedName != null) {
             DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
-                    armorStand.setCustomName(droppedName)
+                    armorStand.setCustomName(this.getDroppedName(this.getAmount(item)))
             );
         }
 

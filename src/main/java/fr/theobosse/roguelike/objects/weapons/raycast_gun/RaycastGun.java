@@ -185,11 +185,10 @@ public class RaycastGun extends Gun {
 
         } else if (rayTraceResult.getHitEntity() != null) {
             // Hit entity
-            Damageable hitEntity = (Damageable) rayTraceResult.getHitEntity();
-//            if (Enemy.isEnemyTypeClassToPleaseGaspard(hitEntity) && ((Mob)hitEntity).getTarget() == null){
-//                ((Mob)hitEntity).setTarget(shooter);
-//            }
-            this.onHit(shooter, hitEntity, rayTraceResult.getHitPosition().toLocation(shooter.getWorld()));
+            if (rayTraceResult.getHitEntity() instanceof Damageable hitEntity)
+                this.onHit(shooter, hitEntity, rayTraceResult.getHitPosition().toLocation(shooter.getWorld()));
+            else
+                rayTraceResult.getHitEntity().remove();
 
         }
     }

@@ -34,7 +34,7 @@ public class Game {
     private Location dungeonStart;
     private final Location dungeonLoc;
     private final GameRunnable runnable;
-    private final Player host;
+    private final OfflinePlayer host;
     private final Location dungeonSpawn;
     private final BossBar progressBossBar;
     private final Random random;
@@ -71,12 +71,29 @@ public class Game {
 
         Level startLevel = structure.getLevels().get(0);
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
-        this.dungeonSpawn = dungeonLoc.clone().subtract(1, 0, 1);
-        Location dungeonSpawn = this.dungeonSpawn.clone();
-        this.dungeonSpawn.setY(dungeonSpawn.getY() - startLevel.getRoomHeight());
+        this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getRoomHeight(), 1);
         this.random = new Random();
+        generate();
 
+        // Game rules & options
+        World world = dungeonSpawn.getWorld();
+        assert world != null;
+        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.MOB_GRIEFING, false);
+        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+        world.setGameRule(GameRule.DO_MOB_LOOT, false);
+        world.setGameRule(GameRule.DO_FIRE_TICK, false);
+        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+    }
+
+    private void generate() {
         Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
+            Level startLevel = structure.getLevels().get(0);
+            Location dungeonSpawn = this.dungeonSpawn.clone().add(0, startLevel.getRoomHeight(), 0);
+
             int i = 0;
             int startPos = 0;
             Vector3i previous = null;
@@ -111,32 +128,20 @@ public class Game {
             dungeonStart = dungeonLoc.clone().add(startPos, 1 - startLevel.getRoomHeight(), startPos);
             Bukkit.getScheduler().runTask(RogueLike.instance, () -> {
                 beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
-                join(host);
+                if (host.isOnline())
+                    join(host.getPlayer());
             });
         });
-
-        // Game rules & options
-        World world = dungeonSpawn.getWorld();
-        assert world != null;
-        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
-        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-        world.setGameRule(GameRule.MOB_GRIEFING, false);
-        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
-        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
-        world.setGameRule(GameRule.DO_MOB_LOOT, false);
-        world.setGameRule(GameRule.DO_FIRE_TICK, false);
-        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
     }
 
     private double calculateOffset() {
-        double sum = 0;
+        Game farthestGame = null;
         for (Game game : GameManager.getGames().values()) {
             if (game == this) continue;
-            if (game.getDungeonLoc().getWorld() != structure.getWorld()) continue;
-            sum += game.structure.getDungeonSize() + 50;
+            if (farthestGame == null || game.getDungeonLoc().getX() > farthestGame.getDungeonLoc().getX())
+                farthestGame = game;
         }
-        return sum;
+        return farthestGame == null ? 0 : farthestGame.getDungeonLoc().getX() + structure.getDungeonSize() + 50;
     }
 
     private Vector3i cloneVector(Vector3i vector) {
@@ -159,7 +164,7 @@ public class Game {
         return players;
     }
 
-    public Player getHost() {
+    public OfflinePlayer getHost() {
         return host;
     }
 
@@ -295,14 +300,11 @@ public class Game {
             startPos.add(0, 1, 0);
             if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
                 player.teleport(startPos);
-                player.sendMessage("§aTéléportation au prochain niveau...");
                 return;
             }
-            player.sendMessage("§cNOT FOUND AT Y: " + startPos.getY());
         }
 
         player.teleport(dungeonStart);
-        player.sendMessage("§cImpossible de vous téléporter au prochain niveau, vous avez été téléporté au début du donjon.");
     }
 
     public GamePlayer getGamePlayer(Player player) {
@@ -373,12 +375,14 @@ public class Game {
     public void start() {
         if (!generationDone) {
             queueStart = true;
-            host.sendMessage(Text.get("game.generation-not-done"));
+            if (host.isOnline())
+                Objects.requireNonNull(host.getPlayer()).sendMessage(Text.get("game.generation-not-done"));
             return;
         }
 
         if (state != GameState.WAITING) {
-            host.sendMessage(Text.get("game.already-started"));
+            if (host.isOnline())
+                Objects.requireNonNull(host.getPlayer()).sendMessage(Text.get("game.already-started"));
             return;
         }
 
@@ -412,9 +416,20 @@ public class Game {
         runnable.runTaskTimer(RogueLike.instance, 20, runnable.getDeltaTimeTicks());
     }
 
-    public void end(boolean instant) {
-        state = GameState.ENDING;
+    public void restart() {
+        end(true);
+        generate();
 
+        this.levelSpawnedMobs = 0;
+        this.remainingMobs = 0;
+        this.queueStart = false;
+        this.generationDone = false;
+        this.money = 0;
+        this.currentLevel = 0;
+        this.state = GameState.WAITING;
+    }
+
+    public void end(boolean instant) {
         clearMobs();
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
@@ -423,8 +438,9 @@ public class Game {
                 gamePlayer.corpse.cancel();
         });
 
-        if (runnable != null && !runnable.isCancelled() && state != GameState.WAITING)
+        if (runnable != null && !runnable.isCancelled() && state == GameState.IN_GAME)
             runnable.cancel();
+        state = GameState.ENDING;
 
         if (instant)
             exit();
@@ -448,7 +464,7 @@ public class Game {
         });
         players.clear();
         this.progressBossBar.removeAll();
-        GameManager.removeGame(this);
+//        GameManager.removeGame(this);
     }
 
     public void victory() {
@@ -476,6 +492,12 @@ public class Game {
 
         this.broadcast(Text.get("game.dungeon-cleared-chat"));
 
+        players.forEach(p -> {
+            Player player = p.getPlayer().getPlayer();
+            if (player == null) return;
+            player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 10f, 1.7f);
+        });
+
         // remove the 4 center room blocks
         endPos.add(level.getRoomSize() / 2D, -1, level.getRoomSize() / 2D);
         for (int x = 0; x < 2; x++) {
@@ -501,13 +523,15 @@ public class Game {
             if (player == null) return;
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
         });
-        boss = level.getBoss().spawn(endPos, this, true, null);
+        boss = level.getBoss().spawn(endPos.clone().add(0, 1, 0), this, true, null);
 
         entities.add(boss);
     }
 
     public void nextLevel() {
         currentLevel++;
+        this.remainingMobs = 0;
+        this.levelSpawnedMobs = 0;
         if (currentLevel >= structure.getLevels().size()) {
             victory();
             return;
@@ -535,7 +559,6 @@ public class Game {
                 gamePlayer.revive(null, newStart);
                 gamePlayer.refillHealth();
                 structure.getEquipments().giveItems(player);
-
             } else if (gamePlayer.state == PlayerState.FAINTED) {
                 gamePlayer.revive(null, newStart);
             }

@@ -212,4 +212,23 @@ public class EnemiesEvent implements Listener {
         itemStack.setItemMeta(potionMeta);
         potion.setItem(itemStack);
     }
+
+    @EventHandler
+    public void onShulkerBulletSpawn(EntitySpawnEvent event) {
+        if (!(event.getEntity() instanceof ShulkerBullet bullet) ||
+                !(bullet.getShooter() instanceof Shulker shulker))
+            return;
+
+        Enemy enemy = Enemy.getEnemy(shulker);
+        if (enemy == null) return;
+
+        DataManager bulletData = new DataManager(bullet);
+        bullet.setGlowing(true);
+
+        bulletData.setString("type", "enemy");
+        bulletData.setBoolean("is-alive", true);
+        bulletData.setString("id", enemy.getId());
+        bulletData.setDouble("damage", enemy.getDamage());
+        bulletData.setBoolean("is-mean", true);
+    }
 }

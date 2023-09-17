@@ -41,6 +41,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "disband" -> disbandGame(player);
             case "add" -> addGame(player, args);
             case "start" -> startGame(player);
+            case "restart" -> restartGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
             case "end" -> stopGame(player);
@@ -77,7 +78,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "disband", "add", "start", "clear", "info", "end", "next");
+            Collections.addAll(options, "create", "join", "leave", "disband", "add", "start", "restart", "clear", "info", "end", "next");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);
@@ -158,7 +159,27 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
+        if (!game.getHost().getUniqueId().equals(player.getUniqueId())) {
+            player.sendMessage(Text.get("command.game.not-host"));
+            return;
+        }
+
         game.start();
+    }
+
+    private void restartGame(Player player) {
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage(Text.get("command.game.not-in-game"));
+            return;
+        }
+
+        if (!game.getHost().getUniqueId().equals(player.getUniqueId())) {
+            player.sendMessage(Text.get("command.game.not-host"));
+            return;
+        }
+
+        game.restart();
     }
 
     private void createGame(Player player, String[] args) {
@@ -191,6 +212,11 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void addGame(Player player, String[] args) {
+        if (!player.isOp()) {
+            Text.sendMessage(player, "command.generic.no-permission");
+            return;
+        }
+
         if (args.length < 2) {
             Text.sendMessageFormat(player, "command.generic.usage", "/game add <player>");
             return;
@@ -280,6 +306,11 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
+        if (!game.getHost().getUniqueId().equals(player.getUniqueId())) {
+            Text.sendMessage(player, "command.game.not-host");
+            return;
+        }
+
         game.disband(player);
     }
 
@@ -290,7 +321,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getUniqueId().equals(player.getUniqueId())) {
             Text.sendMessage(player, "command.game.not-host");
             return;
         }

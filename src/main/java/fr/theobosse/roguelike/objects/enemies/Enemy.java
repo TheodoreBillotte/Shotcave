@@ -497,7 +497,7 @@ public abstract class Enemy {
         if (data.containsString("game")) {
             Game game = GameManager.getGame(data.getString("game"));
             if (game != null) {
-                game.getEntities().remove(entity);
+                game.getEntities().removeIf(e -> e.getUniqueId().equals(entity.getUniqueId()) || e.isDead());
                 game.getEntities().addAll(loots);
 
                 if (data.containsBoolean("is-boss") && data.getBoolean("is-boss"))
@@ -614,9 +614,8 @@ public abstract class Enemy {
             return true;
         }
 
-        if (!(victim instanceof Damageable damageableVictim)) {
+        if (!(victim instanceof Damageable || victim instanceof Projectile))
             return false;
-        }
         Enemy victimEnemy = Enemy.getEnemy(victim);
         DataManager victimData = new DataManager(victim);
         if (victimEnemy != null) {
@@ -631,7 +630,7 @@ public abstract class Enemy {
             return false;
         }
         if (hitLocation != null) {
-            if (victimEnemy != null && victimEnemy.requiresHeadshot && !victimEnemy.checkHeadshot(damageableVictim, hitLocation)) {
+            if (victimEnemy != null && victimEnemy.requiresHeadshot && !victimEnemy.checkHeadshot(victim, hitLocation)) {
                 return false;
             }
         }

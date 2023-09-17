@@ -176,6 +176,14 @@ public class ItemEvent implements Listener {
             event.setCancelled(true);
         }
     }
+
+    @EventHandler
+    public void disableCollectibleDespawn(ItemDespawnEvent event) {
+        if (Collectible.isValidCollectible(event.getEntity().getItemStack())) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler
     public void disableShopDisplayCollect(EntityPickupItemEvent event) {
         if (ShopDisplay.isShopDisplay(event.getItem())) {

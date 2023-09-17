@@ -138,6 +138,9 @@ public class GamePlayer {
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
+        player.setAllowFlight(false);
+        player.setFlying(false);
+
         for (PotionEffect effect : player.getActivePotionEffects())
             player.removePotionEffect(effect.getType());
         isGhost = false;
@@ -148,6 +151,9 @@ public class GamePlayer {
         if (player == null) return;
         player.setInvisible(true);
         player.setGlowing(false);
+        player.setAllowFlight(true);
+        player.setFlying(true);
+        player.setCollidable(false);
 
         hideToAllPlayers();
 
@@ -166,6 +172,9 @@ public class GamePlayer {
         if (player == null) return;
         player.setInvisible(false);
         player.setGlowing(true);
+        player.setAllowFlight(false);
+        player.setFlying(false);
+        player.setCollidable(true);
 
         showToAllPlayers();
 

@@ -8,6 +8,8 @@ import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.generation.Room;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.manager.GameManager;
+import fr.theobosse.roguelike.objects.collectibles.Collectible;
+import fr.theobosse.roguelike.objects.collectibles.CollectibleItem;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.objects.weapons.WeaponSlot;
 import org.bukkit.*;
@@ -126,29 +128,6 @@ public class GamePlayerEvent implements Listener {
     }
 
     @EventHandler
-    public void onWeaponDrop(PlayerDropItemEvent event) {
-        ItemStack itemStack = event.getItemDrop().getItemStack();
-        Player player = event.getPlayer();
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
-        if (itemStack.getType().equals(Material.GRAY_DYE))
-            event.setCancelled(true);
-        if (gamePlayer == null || !Weapon.isWeapon(itemStack))
-            return;
-        if (gamePlayer.isGhost()) {
-            event.setCancelled(true);
-            return;
-        }
-
-        for (int i = 0; i < gamePlayer.getGame().getStructure().getMaxWeapons(); i++) {
-            ItemStack item = player.getInventory().getItem(i);
-            if (item == null || item.getType().equals(Material.AIR)) {
-                player.getInventory().setItem(i, WeaponSlot.getItem(i));
-                return;
-            }
-        }
-    }
-
-    @EventHandler
     public void playerFallDamageEvent(EntityDamageEvent event) {
         if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL) || !(event.getEntity() instanceof Player player))
             return;
@@ -177,15 +156,48 @@ public class GamePlayerEvent implements Listener {
         gamePlayer.onDeath();
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void disableGhostPlayerDrop(PlayerDropItemEvent event) {
-        GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
-        if (gamePlayer == null) return;
+    @EventHandler
+    public void onWeaponDrop(PlayerDropItemEvent event) {
+    }
 
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void modifyPlayerDrops(PlayerDropItemEvent event) {
+        ItemStack itemStack = event.getItemDrop().getItemStack();
         Item item = event.getItemDrop();
-        item.setGlowing(true);
-        item.setInvulnerable(true);
+
+        GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
+        if (gamePlayer == null)
+            return;
+        if (gamePlayer.isGhost()) {
+            event.setCancelled(true);
+            return;
+        }
+
+        Collectible collectible = Collectible.getCollectible("item");
+        assert collectible instanceof CollectibleItem;
+        CollectibleItem collectibleItem = (CollectibleItem) collectible;
+        collectibleItem.markItemAsCollectible(item, 1);
+
         gamePlayer.getGame().getEntities().add(item);
+
+        // Dropping weapons
+        onWeaponDrop(event, itemStack, gamePlayer);
+    }
+
+    private static void onWeaponDrop(PlayerDropItemEvent event, ItemStack itemStack, GamePlayer gamePlayer) {
+        if (itemStack.getType().equals(Material.GRAY_DYE))
+            event.setCancelled(true);
+
+        Player player = event.getPlayer();
+        if (Weapon.isWeapon(itemStack)) {
+            for (int i = 0; i < gamePlayer.getGame().getStructure().getMaxWeapons(); i++) {
+                ItemStack inventoryItem = player.getInventory().getItem(i);
+                if (inventoryItem == null || inventoryItem.getType().equals(Material.AIR)) {
+                    player.getInventory().setItem(i, WeaponSlot.getItem(i));
+                    return;
+                }
+            }
+        }
     }
 
     @EventHandler

@@ -113,6 +113,13 @@ public abstract class Collectible {
     public Item dropItem(Location location, int amount, ItemStack itemStack) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, itemStack);
+
+        item.teleport(location.clone().add(0.5, 0.5, 0.5));
+        markItemAsCollectible(item, amount);
+        return item;
+    }
+
+    public void markItemAsCollectible(Item item, int amount) {
         DataManager data = new DataManager(item);
 
         data.setString("type", "collectible-entity");
@@ -120,12 +127,13 @@ public abstract class Collectible {
         data.setInt("amount", amount);
 
         item.setGlowing(true);
-        item.teleport(location.clone().add(0.5, 0.5, 0.5));
+        item.setInvulnerable(true);
         String droppedName = this.getDroppedName(this.getAmount(item));
-        if (droppedName != null)
+        if (droppedName != null) {
             DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
                     armorStand.setCustomName(droppedName)
             );
+        }
 
         if (getCollectMethod() != CollectMethod.INSTANT) {
             DisplayText.spawnFollowingText(item, new Vector3d(0, .2, 0),
@@ -138,7 +146,6 @@ public abstract class Collectible {
                 )
             );
         }
-        return item;
     }
 
     public int getAmount(Item item) {

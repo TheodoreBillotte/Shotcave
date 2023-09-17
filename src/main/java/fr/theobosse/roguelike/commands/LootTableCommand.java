@@ -30,7 +30,7 @@ public class LootTableCommand implements CommandExecutor, TabCompleter {
         if (lootTable == null)
             player.sendMessage("§cLoot table is null");
 
-        lootTable.dropRandomItems(player.getLocation());
+        lootTable.dropRandomItems(player.getLocation(), true);
         return true;
     }
 

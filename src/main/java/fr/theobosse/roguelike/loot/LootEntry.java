@@ -251,7 +251,7 @@ class LootEntryLootTable extends LootEntry {
         ArrayList<Item> drops = new ArrayList<>();
         int amount = GameMath.randint(this.minAmount, this.maxAmount);
         for (int i = 0; i < amount; i++) {
-            drops.addAll(this.lootTable.dropRandomItems(location));
+            drops.addAll(this.lootTable.dropRandomItems(location, showNametags));
         }
         return drops;
     }

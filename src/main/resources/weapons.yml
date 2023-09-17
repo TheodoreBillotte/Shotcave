@@ -16,7 +16,7 @@ TestLowAmmo:
 
 Pistol:
   category: raycast
-  max-ammo: 200
+  max-ammo: 100
   damage: 4
   cooldown: 10 #6
   range: 20.0

@@ -399,10 +399,10 @@ public class Game {
         levelSpawnedMobs = entities.size();
 
         // Scoreboard // TODO: remove ?
-        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
-        assert scoreboardManager != null;
-        Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
-        scoreboard.registerNewObjective("health-display", Criteria.HEALTH, "health");
+//        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
+//        assert scoreboardManager != null;
+//        Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
+//        scoreboard.registerNewObjective("health-display", Criteria.HEALTH, "health");
 
         // Setup players
         sendLevelTitle();

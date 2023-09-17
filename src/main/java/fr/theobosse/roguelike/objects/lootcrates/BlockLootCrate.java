@@ -25,7 +25,7 @@ public class BlockLootCrate extends LootCrate {
         }
 
         breakBlock(block);
-        List<Item> drops = lootTable.dropRandomItems(block.getLocation());
+        List<Item> drops = lootTable.dropRandomItems(block.getLocation(), true);
         for (Item drop : drops) {
             drop.setPickupDelay(0);
             drop.setVelocity(new Vector(0, .1, 0));

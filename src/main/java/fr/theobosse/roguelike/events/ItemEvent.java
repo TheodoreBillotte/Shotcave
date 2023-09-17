@@ -35,14 +35,20 @@ public class ItemEvent implements Listener {
             return;
 
         DataManager data = new DataManager(item);
+        //FIXEME: use isColelctible
         if (!data.containsString("type"))
             return;
+        if (!data.getString("type").equals("collectible-entity"))
+            return;
 
-        boolean cancelEvent = switch (data.getString("type")) {
-            case "shopdisplay" -> onShopDisplayInteract(item, player);
-            case "collectible-entity" -> onCollectibleInteract(item, player);
-            default -> false;
-        };
+        boolean cancelEvent = false;
+        if (data.getBoolean("is-shopdisplay")) {
+            cancelEvent = true;
+            onShopDisplayInteract(item, player);
+        } else {
+            cancelEvent = onCollectibleInteract(item, player);
+        }
+
         event.setCancelled(cancelEvent);
     }
 
@@ -108,7 +114,7 @@ public class ItemEvent implements Listener {
 
         Item item = event.getItem();
         DataManager itemEntData = new DataManager(item);
-        // SCOTCH: faire une classe générique pour collectible qui regroupe
+        // FIXME: SCOTCH: faire une classe générique pour collectible qui regroupe
 //        if (!Collectible.isValidCollectible(itemStack))
 //            return;
         if (!itemEntData.containsString("type")) {

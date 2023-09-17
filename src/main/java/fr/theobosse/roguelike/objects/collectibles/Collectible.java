@@ -139,7 +139,6 @@ public abstract class Collectible {
         item.setCustomName(droppedName);
         item.setCustomNameVisible(false);
 
-        DebugUtil.broadcast("sn "+ showNametags);
         if (!showNametags)
             return;
 

@@ -43,5 +43,4 @@ public class Health extends CollectibleStack {
 
         return new CollectInfo(collectedHealth);
     }
-
 }

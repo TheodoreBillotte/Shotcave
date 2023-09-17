@@ -44,6 +44,14 @@ random-collectible:
       type: KEY
       weight: 3
 
+big-heal:
+    random-type: WEIGHTED
+    entries:
+        1:
+          type: HEALTH
+          weight: 100
+          amount: 5~15
+
 #    4:
 #      type: LOOT_TABLE
 #      loot-id: random-weapon

@@ -323,10 +323,10 @@ public class Game {
     }
 
     public void leave(Player player) {
-//        if (state != GameState.WAITING) {
-//            Text.sendMessage(player, "game.cannot-leave");
-//            return;
-//        }
+        if (state != GameState.WAITING) {
+            Text.sendMessage(player, "game.cannot-leave");
+            return;
+        }
 
         if (player == host) {
             Text.sendMessage(player, "game.cannot-leave-host");
@@ -353,10 +353,10 @@ public class Game {
     }
 
     public void disband(Player player) {
-//        if (state != GameState.WAITING) {
-//            Text.sendMessage(player, "game.cannot-disband");
-//            return;
-//        }
+        if (state != GameState.WAITING) {
+            Text.sendMessage(player, "game.cannot-disband");
+            return;
+        }
 
         if (player != host) {
             Text.sendMessage(player, "game.cannot-disband-host");
@@ -397,6 +397,12 @@ public class Game {
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, level.getRoomHeight(), 0));
         spawnPending();
         levelSpawnedMobs = entities.size();
+
+        // Scoreboard // TODO: remove ?
+        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
+        assert scoreboardManager != null;
+        Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
+        scoreboard.registerNewObjective("health-display", Criteria.HEALTH, "health");
 
         // Setup players
         sendLevelTitle();
@@ -530,26 +536,25 @@ public class Game {
     }
 
     public void nextLevel() {
-        currentLevel++;
         this.remainingMobs = 0;
         this.levelSpawnedMobs = 0;
-        if (currentLevel >= structure.getLevels().size()) {
+        if (currentLevel + 1 >= structure.getLevels().size()) {
             victory();
             return;
         }
 
-        Level level = structure.getLevels().get(currentLevel);
+        Level level = structure.getLevels().get(currentLevel + 1);
 
         // Clear mobs from the previous level
         clearMobs();
 
         // Spawn mobs for the next level
-        MazeInfo info = generationInfos.get(currentLevel);
+        MazeInfo info = generationInfos.get(currentLevel + 1);
         Location dungeonLoc = this.dungeonLoc.clone();
         dungeonLoc.setY(info.entrance().y);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
+        currentLevel++;
         spawnPending();
-        levelSpawnedMobs = entities.size();
 
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.entrance().x * level.getRoomSize(), 0, info.entrance().z * level.getRoomSize());
@@ -572,16 +577,21 @@ public class Game {
         Level level = structure.getLevels().get(currentLevel);
         List<PendingEnemy> pendingEnemies = this.pendingEnemies.get(level.getName());
         List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.get(level.getName());
-        if (pendingEnemies == null) return;
 
-        pendingEnemies.forEach(pendingEnemy -> {
-            Entity entity = pendingEnemy.enemy.spawn(pendingEnemy.location);
-            if (entity == null) return;
-            entities.add(entity);
-        });
-        pendingShopDisplays.forEach(pendingShopDisplay ->
-                entities.add(ShopDisplay.spawn(pendingShopDisplay.location, pendingShopDisplay.lootTable, pendingShopDisplay.price)));
-        pendingEnemies.clear();
+        if (pendingEnemies != null) {
+            pendingEnemies.forEach(pendingEnemy -> {
+                Entity entity = pendingEnemy.enemy.spawn(pendingEnemy.location);
+                if (entity == null) return;
+                entities.add(entity);
+            });
+            pendingEnemies.clear();
+        }
+
+        if (pendingShopDisplays != null) {
+            pendingShopDisplays.forEach(pendingShopDisplay ->
+                    entities.add(ShopDisplay.spawn(pendingShopDisplay.location, pendingShopDisplay.lootTable, pendingShopDisplay.price)));
+            pendingShopDisplays.clear();
+        }
     }
 
     private void clearMobs() {

@@ -534,26 +534,26 @@ public class Game {
     }
 
     public void nextLevel() {
-        currentLevel++;
         this.remainingMobs = 0;
         this.levelSpawnedMobs = 0;
-        if (currentLevel >= structure.getLevels().size()) {
+        if (currentLevel + 1 >= structure.getLevels().size()) {
             victory();
             return;
         }
 
-        Level level = structure.getLevels().get(currentLevel);
+        Level level = structure.getLevels().get(currentLevel + 1);
 
         // Clear mobs from the previous level
         clearMobs();
 
         // Spawn mobs for the next level
-        MazeInfo info = generationInfos.get(currentLevel);
+        MazeInfo info = generationInfos.get(currentLevel + 1);
         Location dungeonLoc = this.dungeonLoc.clone();
         dungeonLoc.setY(info.entrance().y);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
         spawnPending();
         levelSpawnedMobs = entities.size();
+        currentLevel++;
 
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.entrance().x * level.getRoomSize(), 0, info.entrance().z * level.getRoomSize());

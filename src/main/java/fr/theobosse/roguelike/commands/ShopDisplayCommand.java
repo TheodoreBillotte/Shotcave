@@ -70,10 +70,22 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
         );
     }
     private void blockDisplay(Player player, String[] args) {
+        if (args.length < 3) {
+            player.sendMessage("§c/shopdisplay block <loot table> <price>");
+            return;
+        }
+
+        try {
+            Integer.parseInt(args[2]);
+        } catch (NumberFormatException e) {
+            player.sendMessage("§cInvalid price.");
+            return;
+        }
+
         player.getLocation().getBlock().setType(Material.CHEST);
         Chest chest = (Chest) player.getLocation().getBlock().getState();
-        chest.setCustomName("§6Shop Display §e>> §a§l" + args[1]);
+        chest.setCustomName("§a§l" + args[1] + " §e FOR " + args[2] + " COINS");
         DataManager dataManager = new DataManager(chest);
-        dataManager.setString("shopdisplay", args[1]);
+        dataManager.setString("shopdisplay", args[1] + "," + args[2]);
     }
 }

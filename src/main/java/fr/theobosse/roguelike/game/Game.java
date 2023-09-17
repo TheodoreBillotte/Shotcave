@@ -394,7 +394,6 @@ public class Game {
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, level.getRoomHeight(), 0));
         spawnPending();
-        levelSpawnedMobs = entities.size();
 
         // Scoreboard // TODO: remove ?
         ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
@@ -551,9 +550,8 @@ public class Game {
         Location dungeonLoc = this.dungeonLoc.clone();
         dungeonLoc.setY(info.entrance().y);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
-        spawnPending();
-        levelSpawnedMobs = entities.size();
         currentLevel++;
+        spawnPending();
 
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.entrance().x * level.getRoomSize(), 0, info.entrance().z * level.getRoomSize());
@@ -576,16 +574,21 @@ public class Game {
         Level level = structure.getLevels().get(currentLevel);
         List<PendingEnemy> pendingEnemies = this.pendingEnemies.get(level.getName());
         List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.get(level.getName());
-        if (pendingEnemies == null) return;
 
-        pendingEnemies.forEach(pendingEnemy -> {
-            Entity entity = pendingEnemy.enemy.spawn(pendingEnemy.location);
-            if (entity == null) return;
-            entities.add(entity);
-        });
-        pendingShopDisplays.forEach(pendingShopDisplay ->
-                entities.add(ShopDisplay.spawn(pendingShopDisplay.location, pendingShopDisplay.is, pendingShopDisplay.price)));
-        pendingEnemies.clear();
+        if (pendingEnemies != null) {
+            pendingEnemies.forEach(pendingEnemy -> {
+                Entity entity = pendingEnemy.enemy.spawn(pendingEnemy.location);
+                if (entity == null) return;
+                entities.add(entity);
+            });
+            pendingEnemies.clear();
+        }
+
+        if (pendingShopDisplays != null) {
+            pendingShopDisplays.forEach(pendingShopDisplay ->
+                    entities.add(ShopDisplay.spawn(pendingShopDisplay.location, pendingShopDisplay.is, pendingShopDisplay.price)));
+            pendingShopDisplays.clear();
+        }
     }
 
     private void clearMobs() {

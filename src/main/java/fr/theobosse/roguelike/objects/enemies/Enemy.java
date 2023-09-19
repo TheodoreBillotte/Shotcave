@@ -493,6 +493,7 @@ public abstract class Enemy {
 
         //((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
         List<Item> loots = getLootTableManager().dropRandomItems(entity.getLocation());
+        for (Item item : loots) item.setVelocity(new Vector(0, 0, 0));
 
         if (data.containsString("game")) {
             Game game = GameManager.getGame(data.getString("game"));

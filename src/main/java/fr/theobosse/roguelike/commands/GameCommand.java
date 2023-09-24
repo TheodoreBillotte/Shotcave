@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.game.GamePlayer;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.Configs;
+import fr.theobosse.roguelike.tools.GameUtil;
 import fr.theobosse.roguelike.translation.Text;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -27,7 +28,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        String usage = "/game <create|join|leave|add|start|clear|info|end>";
+        String usage = "/game <create|join|leave|add|start|clear|info|end|credits>";
 
         if (args.length == 0) {
             sender.sendMessage(Text.format("command.generic.usage", usage));
@@ -45,20 +46,11 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
             case "end" -> stopGame(player);
-            case "next" -> nextGame(player);
+            case "next" -> nextLevel(player);
+            case "credits" -> sendCredits(player, args);
             default -> sender.sendMessage(Text.format("command.generic.usage", usage));
         }
         return true;
-    }
-
-    private void nextGame(Player player) {
-        Game game = GameManager.getGame(player);
-        if (game == null) {
-            player.sendMessage(Text.get("command.game.not-in-game"));
-            return;
-        }
-
-        game.nextLevel();
     }
 
     /**
@@ -78,7 +70,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "disband", "add", "start", "restart", "clear", "info", "end", "next");
+            Collections.addAll(options, "create", "join", "leave", "disband", "add", "start", "restart", "clear", "info", "end", "next", "credits");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);
@@ -98,9 +90,40 @@ public class GameCommand implements CommandExecutor, TabCompleter {
                 StringUtil.copyPartialMatches(args[1], games.keySet(), completions);
                 Collections.sort(completions);
                 return completions;
+            } else if (args[0].equals("credits")) {
+                return GameUtil.getCommandCompletions(args[1], "opensource");
             }
         }
         return null;
+    }
+
+    private void sendCredits(Player player, String[] args) {
+        if (args.length == 1) {
+            player.sendMessage(" ");
+            player.sendMessage(Text.get("credits.title"));
+            player.sendMessage(" ");
+            player.sendMessage(Text.get("credits.authors"));
+            player.sendMessage(Text.get("credits.artists"));
+            player.sendMessage(Text.get("credits.playtesters"));
+            player.sendMessage(Text.get("credits.thanks"));
+            player.sendMessage(Text.get("credits.open-source"));
+        } else if (args[1].equals("opensource")) {
+            player.sendMessage(" ");
+            player.sendMessage(Text.get("licences.title"));
+            player.sendMessage(" ");
+            player.sendMessage("§l§6" + Text.get("licences.deanveloper.libraries"));
+            player.sendMessage("§7" + Text.get("licences.deanveloper.licence"));
+        }
+    }
+
+    private void nextLevel(Player player) {
+        Game game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage(Text.get("command.game.not-in-game"));
+            return;
+        }
+
+        game.nextLevel();
     }
 
     private void infoGame(Player player) {

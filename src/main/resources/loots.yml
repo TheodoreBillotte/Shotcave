@@ -182,8 +182,6 @@ barrel:
       loot-id: random-low-tier-armor
       probability: 50
 
-
-
 ########################### Enemy loot ################################
 
 loot-generic-light:
@@ -214,6 +212,9 @@ loot-boss:
       loot-id: random-weapon
       probability: 100
     3:
+      type: AMMO
+      probability: 100
+    4:
       type: MONEY
       quantity: 5~10
       probability: 100
@@ -247,6 +248,17 @@ loot-cavewarden:
       type: AMMO
       probability: 100
       amount: 100~100
+
+loot-shopkeeper:
+  entries:
+    1:
+      type: MONEY
+      amount: 50~100
+      probability: 100
+    2:
+      type: WEAPON
+      weapon-type: Shotgun
+      probability: 100
 
 ########################### random Armor ################################
 
@@ -408,3 +420,4 @@ random-wizard-armor:
       type: ARMOR
       armor-type: WizardBoots
       weight: 50
+

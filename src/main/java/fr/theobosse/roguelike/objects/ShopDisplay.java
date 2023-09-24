@@ -57,7 +57,7 @@ public class ShopDisplay {
 
         // PINNN
         // TODO: name armor stand
-        ItemMeta itemMeta = item.getItemStack().getItemMeta();
+//        ItemMeta itemMeta = item.getItemStack().getItemMeta();
 //        String itemName = (itemMeta != null && itemMeta.hasDisplayName()) ? itemMeta.getDisplayName() : "item";
         String itemName = item.getCustomName();
         DataManager itemData = new DataManager(item);

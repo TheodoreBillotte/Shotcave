@@ -26,7 +26,6 @@ public class TNTZombie extends Enemy {
 
         DataManager data = new DataManager(entity);
         data.setBoolean("has-exploded", false);
-        data.setBoolean("is-explosive", true);
 
         return entity;
     }

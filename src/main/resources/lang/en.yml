@@ -2,9 +2,17 @@ language-id: en
 language-name: English
 language-name-english: English
 
-game-name: Roguelike
+game-name: Shotcave
 
 Key: §6§lKey
+
+credits:
+  title: "§6§l   ★★★★★★★★★★ Shotcave ★★★★★★★★★★"
+  authors: "§6★ §lA Minecraft plugin by Theobosse, Yolwoocle and Gouspourd"
+  artists: "§6★ §lResource pack textures:§r§4 Alexis and Yolwoocle"
+  playtesters: "§6★ §lPlaytesters:§r§4 Alexis, Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, Milan, nawaxx, Papa_Schulz, sophiepf20, Whardel, wLxnaire_"
+  thanks: "§6★ §lSpecial thanks:§r§4 Arkanyota"
+  open-source: "§6★ §lOpen source libraries:§r§4 Spigot, SkullCreator by deanveloper (use §7/game credits opensource§4 for library licences)"
 
 world:
   coalmine: "Coal Mine"
@@ -198,7 +206,7 @@ enemy:
   HoneyPatch: "Honey Patch"
 
   CaveWarden: "Cave Warden"
-  BurningSkeleton: "Burning Coal Skeleton"
+  BurningSkeleton: "Blazing Coal Skeleton"
   Broodmother: "Broodmother"
   CorruptedMiner: "Corrupted Miner"
   BigBadMushroomSpores: "Infected Honey Slime"
@@ -347,3 +355,18 @@ ui:
   prompt-sneak-collect: "§7Sneak to collect" # Button prompt above ammo items
   prompt-right-click-collect: "§7Right click to collect" # Button prompt above ammo items
   prompt-sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
+
+licences:
+  title: "§l§6Open source licences"
+  deanveloper:
+    libraries: SkullCreator by deanveloper
+    licence: >
+      MIT License
+  
+      Copyright (c) 2017 deanveloper
+  
+      Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  
+      The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+  
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

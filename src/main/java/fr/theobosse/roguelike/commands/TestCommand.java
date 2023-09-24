@@ -9,6 +9,7 @@ import fr.theobosse.roguelike.objects.weapons.Gun;
 import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.ConfigUtils;
 import fr.theobosse.roguelike.tools.EntityUtil;
+import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
@@ -54,9 +55,24 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "display" -> cmdDisplay(player, args);
             case "displaytext" -> cmdDisplayText(player, args);
             case "item" -> cmdItem(player, args);
+            case "tpfar" -> cmdTpFar(player, args);
+            case "fire" -> cmdFire(player, args);
         }
 
         return true;
+    }
+
+    private void cmdFire(Player player, String[] args) {
+        player.getInventory().addItem(new ItemStack(Material.FIRE));
+    }
+
+    private void cmdTpFar(Player player, String[] args) {
+        int rx = GameMath.randint(10_000, 1_000_000);
+        int signx = GameMath.randint(0, 1)*2 - 1;
+        int rz = GameMath.randint(10_000, 1_000_000);
+        int signz = GameMath.randint(0, 1)*2 - 1;
+
+        player.teleport(new Location(player.getWorld(), rx * signx, player.getLocation().getY(), rz * signz));
     }
 
     private void cmdItem(Player player, String[] args) {
@@ -216,6 +232,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("display");
             possibilities.add("displaytext");
             possibilities.add("item");
+            possibilities.add("tpfar");
+            possibilities.add("fire");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

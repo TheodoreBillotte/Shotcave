@@ -3,8 +3,8 @@ package fr.theobosse.roguelike.tools;
 import org.joml.Vector2i;
 
 public class Recti {
-    private Vector2i a;
-    private Vector2i b;
+    private final Vector2i a;
+    private final Vector2i b;
 
     public Recti(Vector2i a, Vector2i b) {
         this.a = a;

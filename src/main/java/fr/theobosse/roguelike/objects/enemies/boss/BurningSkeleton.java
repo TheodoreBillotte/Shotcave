@@ -15,9 +15,12 @@ import java.util.ArrayList;
 
 public class BurningSkeleton extends RunnableEnemy {
     private int MAX_FIRE_BLOCKS = 10;
+    private boolean isFireTrailSoul;
 
     public BurningSkeleton(ConfigurationSection config) {
         super(config);
+
+        this.isFireTrailSoul = config.getBoolean("is-fire-trail-soul", false);
     }
 
     @Override
@@ -28,7 +31,7 @@ public class BurningSkeleton extends RunnableEnemy {
         DataManager data = new DataManager(entity);
 
         if (location.clone().add(0, -1, 0).getBlock().getType().isSolid() && block.getType().isAir()) {
-            block.setType(Material.FIRE);
+            block.setType(this.isFireTrailSoul ? Material.SOUL_FIRE : Material.FIRE);
 
             ArrayList<Location> fireLocations = TextUtil.getCoordinateList(data.getString("fire-blocks"), entity.getWorld());
             fireLocations.add(block.getLocation());

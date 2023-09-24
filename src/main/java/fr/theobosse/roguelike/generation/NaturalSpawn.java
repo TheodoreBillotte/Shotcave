@@ -52,7 +52,8 @@ public class NaturalSpawn {
     }
 
     public Entity spawnMob(@Nullable Game game, Location baseLoc, int floor, final DungeonGenerator.GenerationRoomType roomType) {
-        if (game.getRandom().nextInt(100) > (mobSpawnChance * game.getPlayers().size() * (roomType == DungeonGenerator.GenerationRoomType.ROOM ? 1: 1.5))) return null;
+        if (game.getRandom().nextInt(100) > (mobSpawnChance * game.getPlayers().size() * (roomType == DungeonGenerator.GenerationRoomType.ROOM ? 1: 1.5)))
+            return null;
         World world = baseLoc.getWorld();
         if (world == null) return null;
 

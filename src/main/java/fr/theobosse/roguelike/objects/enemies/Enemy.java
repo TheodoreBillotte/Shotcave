@@ -60,6 +60,7 @@ public abstract class Enemy {
     public static HashMap<String, Enemy> enemies = new HashMap<>();
     public final int damage;
     private final double life;
+    private final boolean isInvulnerable;
     private final double speed;
     private final String name;
     private final String id;
@@ -104,6 +105,7 @@ public abstract class Enemy {
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
 
+        this.isInvulnerable = config.getBoolean("is-invulnerable", false);
         this.isBaby = config.getBoolean("is-baby", false);
         this.isInvisible = config.getBoolean("is-invisible", false);
         this.isSilent = config.getBoolean("is-silent", false);
@@ -289,7 +291,6 @@ public abstract class Enemy {
         dataManager.setBoolean("is-boss", isBoss);
         dataManager.setBoolean("is-frozen", false);
         dataManager.setBoolean("is-petrolled", false);
-        dataManager.setBoolean("is-explosive", false);
 
         dataManager.setBoolean("is-shooter", false);
         dataManager.setInt("gun-cooldown", 0);
@@ -312,10 +313,11 @@ public abstract class Enemy {
         if ( entity instanceof Slime slime) {
             slime.setSize(this.size);
         }
-
         if ( entity instanceof MagmaCube magmaCube) {
             magmaCube.setSize(this.size);
         }
+
+        entity.setInvulnerable(this.isInvulnerable);
 
         if (this.isInvisible && entity instanceof LivingEntity livingEntity) {
             livingEntity.setInvisible(true);
@@ -388,7 +390,7 @@ public abstract class Enemy {
 
         if (lifespan != -1) {
             final int[] mobLifeDurationLeft = {lifeDuration};
-            DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), "§cREMAINING TIME", (as) -> {
+            DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), " ", (as) -> {
                 as.setCustomName(String.format("⌚ %.2f", (float) mobLifeDurationLeft[0] / 20));
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
@@ -396,8 +398,8 @@ public abstract class Enemy {
                     die(mob);
                 }
 
-                if (mob.getType().equals(EntityType.WOLF) && ((Wolf) mob).isSitting()) {
-                    ((Wolf) mob).setSitting(false);
+                if (mob instanceof Wolf wolf && wolf.isSitting()) {
+                    wolf.setSitting(false);
                 }
 
                 if (!isMean && (mob.getTarget() == null || mob.getTarget().isDead())) {

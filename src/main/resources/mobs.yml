@@ -444,6 +444,7 @@ SuperSilverfish:
 
 DynamiteEntity:
   hp: 5
+  is-invulnerable: true
   enemy-class: DynamiteEntity
   name: "§4Dynamite Stick"
   is-mean: false
@@ -475,17 +476,19 @@ MagmaCube:
   is-mean: true
   loot-id: loot-generic
 
-Hoglin:
+Zoglin:
   hp: 50
   size: 2
   damage: 6
   is-headshottable: false
-  entity-type: HOGLIN
+  entity-type: ZOGLIN
   is-mean: true
   loot-id: loot-generic
 
 BatEnemy:
   hp: 25
+  is-invulnerable: true
+  show-hp: false
   range: 4
   enemy-class: BatEnemy
   size: 2
@@ -505,13 +508,33 @@ WitchEnemy:
   is-mean: true
   loot-id: loot-generic
 
+
+BurningSkeletonWeak:
+  hp: 100
+  enemy-class: BurningSkeleton
+  is-fire-trail-soul: true
+  damage: 7
+  speed: 0.9
+  knockback: 0
+  particle: VILLAGER_ANGRY
+  entity-type: WITHER_SKELETON
+  is-mean: true
+  loot-id: loot-boss
+  is-fire-type: true
+  is-headshottable: true
+  head-size: 0.25
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: SoulBurningWitherHead
+
 ################# BOSSES ###################"
 
 BurningSkeleton:
   hp: 300
   enemy-class: BurningSkeleton
   damage: 7
-  speed: 1.4
+  speed: 1.1
   knockback: 0
   particle: VILLAGER_ANGRY
   entity-type: WITHER_SKELETON
@@ -538,7 +561,7 @@ Broodmother:
   speed: 1.5
   entity-type: SPIDER
   is-mean: true
-  loot-id: loot-generic
+  loot-id: loot-boss
   is-headshottable: false
   death-spawn:
     enemy-id: BabySpider
@@ -553,7 +576,7 @@ CorruptedMiner:
   particle: VILLAGER_ANGRY
   entity-type: ZOMBIE
   is-mean: true
-  loot-id: random-low-tier-armor
+  loot-id: loot-boss
   is-headshottable: true
   equipment:
     main:
@@ -575,10 +598,9 @@ CorruptedMiner:
       type: ARMOR
       armor-type: RookieBoots
 
-
 ShopKeeper:
   hp: 300
-  show-hp: false
+  show-hp: true
   enemy-class: ShopKeeper
   speed: 2
   damage: 4
@@ -586,7 +608,7 @@ ShopKeeper:
   is-headshottable: true
   head-size: 0.3125
   is-mean: true
-  loot-id: loot-generic
+  loot-id: loot-shopkeeper
 
 BabySpiderBroodmother:
   hp: 4

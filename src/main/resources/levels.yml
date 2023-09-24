@@ -2,7 +2,7 @@ coalmine_1:
   world: coalmine
   world-level-name: "1-1"
 
-  dungeon-rooms: 150
+  dungeon-rooms: 80
   room-size: 4
   room-height: 8
   branch-spawn-chance: 10
@@ -35,7 +35,7 @@ coalmine_2:
   world: coalmine
   world-level-name: "1-2"
 
-  dungeon-rooms: 150
+  dungeon-rooms: 100
   room-size: 4
   room-height: 8
   branch-spawn-chance: 10
@@ -72,7 +72,7 @@ coalmine_3:
   world: coalmine
   world-level-name: "1-3"
 
-  dungeon-rooms: 150
+  dungeon-rooms: 120
   room-size: 4
   room-height: 8
   branch-spawn-chance: 10
@@ -145,7 +145,7 @@ mushroomcave_2:
   world: mushroomcave
   world-level-name: "2-2"
 
-  dungeon-rooms: 120
+  dungeon-rooms: 100
   room-size: 4
   room-height: 12
   branch-spawn-chance: 20
@@ -179,7 +179,7 @@ mushroomcave_3:
   world: mushroomcave
   world-level-name: "2-3"
 
-  dungeon-rooms: 150
+  dungeon-rooms: 120
   room-size: 4
   room-height: 12
   branch-spawn-chance: 20
@@ -234,46 +234,9 @@ hell_1:
     - SMOOTH_BASALT
 
   mobs:
-    MushroomGuy: 30
-    ShulkerEnemy: 20
-    MotherSpider: 10
-    Slime: 20
-  #    ManEatingPlant: 20
-  #    MushroomJockey: 13
+    MagmaCube: 40
+    Zoglin: 20
+    BatEnemy: 10
+    BurningSkeletonWeak: 4
   rooms:
     - hell
-
-
-test_1:
-  world: test
-  world-level-name: "3-1"
-
-  dungeon-rooms: 30
-  room-size: 10
-  room-height: 7
-  branch-spawn-chance: 20
-  branch-size: 3
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 1
-  branch-width: 1
-  generator-type: SNAKE
-
-  mob-spawn-chance: 6 # 3
-  boss: BeeQueen
-
-  wall-pattern: LINEAR
-  wall-blocks:
-    - DARK_OAK_PLANKS
-    - WHITE_TERRACOTTA
-    - RED_TERRACOTTA
-
-  mobs:
-    MushroomGuy: 30
-    ShulkerEnemy: 20
-    MotherSpider: 10
-    Slime: 20
-#    ManEatingPlant: 20
-  #    MushroomJockey: 13
-  rooms:
-    - test

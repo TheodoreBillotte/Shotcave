@@ -4,6 +4,7 @@ EmeraldCowHead:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/bf42874d35099ace91fcc408ca31739db23ff00da17c6ae7a58283f6f283944c
 
+
 ZombieMinerHead:
   item:
     material: PLAYER_HEAD
@@ -48,6 +49,11 @@ BurningWitherHead:
   item:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/91f4f4dc3b098481d8175d84892c14637859ace6b52417d4edfedf58e6db54f9
+
+SoulBurningWitherHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/837f1617c0149a56076b3025cda257b0012f2a2fb5eada3fd7304b2fdda89fc0
 
 #TNTHead:
 #  item:

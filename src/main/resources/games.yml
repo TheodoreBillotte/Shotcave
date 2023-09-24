@@ -6,14 +6,14 @@ normal:
     x: 10003.5
     y: -35
     z: 9999.5
-  dungeon-size: 200
+  dungeon-size: 400
   levels:
     - coalmine_1
     - coalmine_2
     - coalmine_3
     - mushroomcave_1
-#    - mushroomcave_2
-#    - mushroomcave_3
+    - mushroomcave_2
+    - mushroomcave_3
 #    - hell_1
   mob-spawn-protection: 3
   max-weapons: 3
@@ -25,6 +25,13 @@ normal:
     damage-multiplier: 0
     speed-multiplier: 0
   equipment:
+    inventory:
+      0:
+        type: WEAPON
+        weapon-type: Knife
+      1:
+        type: WEAPON
+        weapon-type: Pistol
 #    helmet:
 #      type: ARMOR
 #      armor-type: AdventurerHelmet
@@ -38,10 +45,3 @@ normal:
 #      type: ARMOR
 #      armor-type: AdventurerBoots
 
-    inventory:
-      0:
-        type: WEAPON
-        weapon-type: Knife
-      1:
-        type: WEAPON
-        weapon-type: Pistol

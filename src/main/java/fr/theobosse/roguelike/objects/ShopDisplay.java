@@ -54,6 +54,9 @@ public class ShopDisplay {
         item.teleport(loc);
         item.setPickupDelay(Integer.MAX_VALUE);
         item.setVelocity(new Vector(0, 0, 0));
+        item.setGravity(false);
+        item.setInvulnerable(true);
+        item.setGlowing(true);
 
         // PINNN
         // TODO: name armor stand

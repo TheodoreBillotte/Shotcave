@@ -34,6 +34,20 @@ HeadshotZombie:
   is-headshottable: true
   requires-headshot: true
 
+TestPotatoZombie:
+  hp: 10
+  name: "Miner Zombie"
+  damage: 1
+  speed: 1
+  entity-type: ZOMBIE
+  is-mean: true
+  loot-id: loot-minerzombie
+  is-headshottable: true
+  equipment:
+    main:
+      type: WEAPON
+      weapon-type: PotatoCannon
+
 MinerZombie:
   hp: 10
   name: "Miner Zombie"
@@ -156,7 +170,7 @@ ShulkerHead:
 
   is-headshottable: true
   requires-headshot: true
-  head-size: 0.2 #0.1875
+  head-size: 0.25 #0.2 #0.1875
   particle: END_ROD
   equipment:
     helmet:
@@ -167,7 +181,23 @@ ShulkerHead:
 ShulkerEnemy:
   hp: 35
   enemy-class: ShulkerEnemy
+  shulker-color: YELLOW
   damage: 5
+  speed: 1
+  entity-type: SHULKER
+  is-mean: true
+  loot-id: loot-generic
+  is-headshottable: false
+  death-spawn:
+    enemy-id: ShulkerHead
+    amount: 1
+
+
+ShulkerEnemyStrong:
+  hp: 50
+  enemy-class: ShulkerEnemy
+  shulker-color: MAGENTA
+  damage: 7
   speed: 1
   entity-type: SHULKER
   is-mean: true
@@ -201,6 +231,21 @@ Slime:
   is-headshottable: false
   death-spawn:
     enemy-id: SlimeSmall
+    amount: 2~4
+
+
+SlimeBig:
+  hp: 60
+  enemy-class: SlimeEnemy
+  name: "Slime"
+  damage: 5
+  speed: 1
+  entity-type: SLIME
+  size: 2
+  is-mean: true
+  is-headshottable: false
+  death-spawn:
+    enemy-id: Slime
     amount: 2~4
 
 MushroomGuy:
@@ -274,7 +319,7 @@ MushroomSkeleton:
   equipment:
     main:
       type: WEAPON
-      material: EnemySlowPistol
+      weapon-type: EnemySlowPistol
     helmet:
       type: ARMOR
       armor-type: MushroomSkeletonHead
@@ -467,6 +512,15 @@ IronGolem:
   is-mean: true
   loot-id: loot-generic
 
+MagmaCubeSmall:
+  hp: 10
+  size: 1
+  damage: 3
+  is-headshottable: false
+  entity-type: MAGMA_CUBE
+  is-mean: true
+  loot-id: loot-generic
+
 MagmaCube:
   hp: 30
   size: 2
@@ -475,13 +529,15 @@ MagmaCube:
   entity-type: MAGMA_CUBE
   is-mean: true
   loot-id: loot-generic
+  death-spawn:
+    enemy-id: MagmaCubeSmall
+    amount: 2~3
 
-Zoglin:
+Hoglin:
   hp: 50
-  size: 2
-  damage: 6
+  damage: 12
   is-headshottable: false
-  entity-type: ZOGLIN
+  entity-type: HOGLIN
   is-mean: true
   loot-id: loot-generic
 
@@ -499,7 +555,7 @@ BatEnemy:
   loot-id: loot-generic
 
 WitchEnemy:
-  hp: 50
+  hp: 70
   size: 2
   enemy-class: WitchEnemy
   damage: 6
@@ -512,14 +568,13 @@ WitchEnemy:
 BurningSkeletonWeak:
   hp: 100
   enemy-class: BurningSkeleton
-  is-fire-trail-soul: true
   damage: 7
-  speed: 0.9
+  speed: 1.1
   knockback: 0
-  particle: VILLAGER_ANGRY
+  particle: SOUL_FIRE_FLAME
   entity-type: WITHER_SKELETON
   is-mean: true
-  loot-id: loot-boss
+  loot-id: loot-generic
   is-fire-type: true
   is-headshottable: true
   head-size: 0.25
@@ -527,6 +582,24 @@ BurningSkeletonWeak:
     helmet:
       type: ARMOR
       armor-type: SoulBurningWitherHead
+
+Piglin:
+  hp: 40
+  damage: 5
+  entity-type: PIGLIN
+  is-headshottable: true
+  is-mean: true
+  loot-id: loot-generic
+
+HoglinJockey:
+  hp: 30
+  show-hp: false
+  damage: 12
+  is-headshottable: false
+  entity-type: HOGLIN
+  is-mean: true
+  loot-id: loot-generic
+  passenger: Piglin
 
 ################# BOSSES ###################"
 
@@ -536,7 +609,7 @@ BurningSkeleton:
   damage: 7
   speed: 1.1
   knockback: 0
-  particle: VILLAGER_ANGRY
+  particle: FLAME
   entity-type: WITHER_SKELETON
   is-mean: true
   loot-id: loot-boss
@@ -600,10 +673,10 @@ CorruptedMiner:
 
 ShopKeeper:
   hp: 300
-  show-hp: true
+  show-hp: false
   enemy-class: ShopKeeper
   speed: 2
-  damage: 4
+  damage: 6
   entity-type: VINDICATOR
   is-headshottable: true
   head-size: 0.3125
@@ -623,7 +696,7 @@ BabySpiderBroodmother:
   is-headshottable: false
 
 BeeQueen:
-  hp: 600
+  hp: 400
   entity-type: BEE
   enemy-class: BeeQueen
   damage: 4
@@ -651,7 +724,7 @@ HoneyPatch:
     duration: 100
     amplifier: 3
 
-SlimeSpore:
+SlimeSporeBoss:
   hp: 400
   name: "§4Mushroom Spore"
   enemy-class: SporeBoss

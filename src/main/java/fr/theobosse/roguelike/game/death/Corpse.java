@@ -10,6 +10,7 @@ import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;

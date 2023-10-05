@@ -123,7 +123,7 @@ mushroomcave_1:
   generator-type: SNAKE
 
   mob-spawn-chance: 4 # 3
-  boss: BeeQueen
+  boss: MushroomJockey
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -131,12 +131,12 @@ mushroomcave_1:
     - SOUL_SOIL
 
   mobs:
+    SlimeSmall: 40
     MushroomGuy: 30
     BabySpider: 20
     ManEatingPlant: 20
     ShulkerEnemy: 20
     Slime: 20
-  #    MushroomJockey: 13
   rooms:
     - mushroomcave
 
@@ -166,7 +166,6 @@ mushroomcave_2:
 
   mobs:
     MushroomGuy: 30
-    BabySpider: 20
     ManEatingPlant: 20
     ShulkerEnemy: 20
     Slime: 20
@@ -191,7 +190,7 @@ mushroomcave_3:
   generator-type: SNAKE
 
   mob-spawn-chance: 5 # 3
-  boss: BeeQueen
+  boss: SlimeSporeBoss
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -199,12 +198,13 @@ mushroomcave_3:
     - SOUL_SOIL
 
   mobs:
+    SlimeSmall: 20
     MushroomGuy: 30
-    BabySpider: 20
     ManEatingPlant: 20
     ShulkerEnemy: 20
-    Slime: 20
-  #    MushroomJockey: 13
+    ShulkerEnemyStrong: 10
+    Slime: 30
+    SlimeBig: 10
   rooms:
     - mushroomcave
 
@@ -224,6 +224,8 @@ hell_1:
   branch-width: 1
   generator-type: SNAKE
 
+  floors: 2
+
   mob-spawn-chance: 6 # 3
   boss: BeeQueen
 
@@ -235,7 +237,8 @@ hell_1:
 
   mobs:
     MagmaCube: 40
-    Zoglin: 20
+    Hoglin: 20
+    HoglinJockey: 10
     BatEnemy: 10
     BurningSkeletonWeak: 4
   rooms:

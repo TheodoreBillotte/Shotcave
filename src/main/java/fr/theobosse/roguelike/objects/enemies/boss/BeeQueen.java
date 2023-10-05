@@ -98,7 +98,8 @@ public class BeeQueen extends BeeEnemy {
             dataManager.sub("honey-delay", deltaTimeTicks);
             if (dataManager.getInt("honey-delay") < 0) {
                 dataManager.add("honey-delay", this.honeyDelay);
-                honeyPatch.spawn(player.getLocation(), game);
+                Location spawnLocation = GameUtil.findLowestSolidBlock(player.getLocation());
+                honeyPatch.spawn(spawnLocation, game);
             }
         }
     }

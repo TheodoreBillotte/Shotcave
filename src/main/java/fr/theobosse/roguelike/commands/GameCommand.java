@@ -28,7 +28,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        String usage = "/game <create|join|leave|add|start|clear|info|end|credits>";
+        String usage = "/game <create|join|leave|add|start|quickstart|clear|info|end|credits>";
 
         if (args.length == 0) {
             sender.sendMessage(Text.format("command.generic.usage", usage));
@@ -42,6 +42,10 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "disband" -> disbandGame(player);
             case "add" -> addGame(player, args);
             case "start" -> startGame(player);
+            case "quickstart" -> {
+                createGame(player, args);
+                startGame(player);
+            }
             case "restart" -> restartGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
@@ -70,7 +74,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "disband", "add", "start", "restart", "clear", "info", "end", "next", "credits");
+            Collections.addAll(options, "create", "join", "leave", "disband", "add", "start", "quickstart", "restart", "clear", "info", "end", "next", "credits");
 
             StringUtil.copyPartialMatches(args[0], options, completions);
             Collections.sort(completions);
@@ -104,8 +108,8 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(" ");
             player.sendMessage(Text.get("credits.authors"));
             player.sendMessage(Text.get("credits.artists"));
-            player.sendMessage(Text.get("credits.playtesters"));
             player.sendMessage(Text.get("credits.thanks"));
+            player.sendMessage(Text.get("credits.playtesters"));
             player.sendMessage(Text.get("credits.open-source"));
         } else if (args[1].equals("opensource")) {
             player.sendMessage(" ");

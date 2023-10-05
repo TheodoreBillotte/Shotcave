@@ -25,6 +25,7 @@ import fr.theobosse.roguelike.tools.*;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.DisplayText;
 import fr.theobosse.roguelike.ui.UIManager;
+import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -74,7 +75,7 @@ public abstract class Enemy {
     private final double knockback;
     private final String particle;
     private final String passengerId;
-    private final boolean showLife;
+    private final boolean showHP;
 
     // Spawn entities after death
     private boolean doDeathSpawn;
@@ -88,6 +89,7 @@ public abstract class Enemy {
     private final double headSize;
     private final int size;
     private final boolean isFireType;
+    private final boolean hasSaddle;
 
     public Enemy(ConfigurationSection config) {
         this.section = config;
@@ -110,6 +112,7 @@ public abstract class Enemy {
         this.isInvisible = config.getBoolean("is-invisible", false);
         this.isSilent = config.getBoolean("is-silent", false);
         this.isFireType = config.getBoolean("is-fire-type", false);
+        this.hasSaddle = config.getBoolean("has-saddle", false);
 
         this.passengerId = config.getString("passenger", null);
 
@@ -118,7 +121,7 @@ public abstract class Enemy {
         this.headSize = config.getDouble("head-size", 0.25);
 
         this.particle = config.getString("particle", "null");
-        this.showLife = config.getBoolean("show-hp", true);
+        this.showHP = config.getBoolean("show-hp", true);
 
         this.size = config.getInt("size", 1);
 
@@ -291,6 +294,7 @@ public abstract class Enemy {
         dataManager.setBoolean("is-boss", isBoss);
         dataManager.setBoolean("is-frozen", false);
         dataManager.setBoolean("is-petrolled", false);
+        dataManager.setBoolean("show-hp", this.showHP);
 
         dataManager.setBoolean("is-shooter", false);
         dataManager.setInt("gun-cooldown", 0);
@@ -303,6 +307,7 @@ public abstract class Enemy {
             dataManager.setString("game", "[null]");
         }
 
+        // Baby / adult
         if (entity instanceof Ageable ageable) {
             if (this.isBaby)
                 ageable.setBaby();
@@ -310,6 +315,7 @@ public abstract class Enemy {
                 ageable.setAdult();
         }
 
+        // Slime / magma cube size
         if ( entity instanceof Slime slime) {
             slime.setSize(this.size);
         }
@@ -317,18 +323,36 @@ public abstract class Enemy {
             magmaCube.setSize(this.size);
         }
 
+        // Invulnerability
         entity.setInvulnerable(this.isInvulnerable);
 
+        // Use an armor stand to show invisible mobs' HP
         if (this.isInvisible && entity instanceof LivingEntity livingEntity) {
             livingEntity.setInvisible(true);
             DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ", armorStand ->
                     armorStand.setCustomName(livingEntity.getCustomName()));
         }
 
+        // Silent entities
         if (this.isSilent) {
             entity.setSilent(true);
         }
 
+        // Disable nether mob zombification
+        if (entity instanceof PiglinAbstract piglin) {
+            piglin.setImmuneToZombification(true);
+        }
+        if (entity instanceof Hoglin hoglin) {
+            hoglin.setImmuneToZombification(true);
+        }
+        if (entity instanceof Strider strider) {
+            strider.setShivering(false);
+        }
+        if (entity instanceof Steerable steerable) {
+            steerable.setSaddle(this.hasSaddle);
+        }
+
+        // Important enemies count towards the enemy count
         dataManager.setBoolean("is-important", isImportant);
         if (game != null && isImportant) {
             game.addLevelSpawnedMobs(1);
@@ -357,12 +381,15 @@ public abstract class Enemy {
         // Custom name
         this.updateName(entity);
 
+        // Attack damage
         AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
             attribute.setBaseValue(damage + (difficulty == null ? 0 : (damage * difficulty.getDamageMultiplier() * game.getCurrentLevel())));
 
+        // Speed
         this.setBaseSpeed(game, mob);
 
+        // Range
         attribute = mob.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
         if (attribute != null)
             attribute.setBaseValue(range);
@@ -372,8 +399,7 @@ public abstract class Enemy {
         mob.setNoActionTicks(0);
         mob.setRemoveWhenFarAway(false);
 
-        int lifeDuration = lifespan;
-
+        // Passengers
         if (this.passengerId != null) {
             Enemy passengerEnemy = Enemy.getEnemy(this.passengerId);
             if (passengerEnemy != null) {
@@ -385,6 +411,8 @@ public abstract class Enemy {
             }
         }
 
+        // Summoned allies lifespan
+        int lifeDuration = lifespan;
         if (summoner instanceof Player)
             lifeDuration = (int) (lifespan * (1 + Armor.getSummonLifeDuration(summoner) / 100));
 
@@ -419,9 +447,15 @@ public abstract class Enemy {
             });
         }
 
+        // Equipment
+        this.setMobEquipment(dataManager, mob);
 
+        return mob;
+    }
+
+    private void setMobEquipment(DataManager dataManager, Mob mob) {
         if (mob.getEquipment() == null)
-            return mob;
+            return;
 
         mob.getEquipment().clear();
         if (section.contains("equipment.helmet"))
@@ -454,8 +488,6 @@ public abstract class Enemy {
             mob.getEquipment().setItemInOffHand(
                     LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
             );
-
-        return mob;
     }
 
     public void setBaseSpeed(@Nullable Game game, Mob mob) {
@@ -650,8 +682,9 @@ public abstract class Enemy {
         if (!dataManager.containsDouble("life"))
             return;
 
-        entity.setCustomNameVisible(this.showLife);
-        if (!this.showLife) {
+        boolean showHP = dataManager.getBoolean("show-hp");
+        entity.setCustomNameVisible(showHP);
+        if (!showHP) {
             return;
         }
 
@@ -864,7 +897,7 @@ public abstract class Enemy {
         return requiresHeadshot;
     }
 
-    public boolean isShowLife() {
-        return showLife;
+    public boolean isShowHP() {
+        return showHP;
     }
 }

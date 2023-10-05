@@ -40,6 +40,7 @@ public class ShopKeeper extends Enemy {
 
             DataManager dataManager = new DataManager(hitEntity);
             dataManager.setBoolean("is-mad", true);
+            dataManager.setBoolean("show-hp", true);
 
             this.setBaseSpeed(null, victim);
 

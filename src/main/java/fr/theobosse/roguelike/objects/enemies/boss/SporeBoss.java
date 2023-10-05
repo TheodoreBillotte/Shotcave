@@ -39,11 +39,11 @@ public class SporeBoss extends RunnableEnemy {
         Enemy enemy = Enemy.getEnemy(entity);
         if (enemy == null)return;
 
-        if (((Mob)entity).getTarget() == null)return;
-
         if (!(entity instanceof Mob mob))return;
+        if (mob.getTarget() == null)return;
 
-        Entity target = ((Mob)entity).getTarget();
+
+        Entity target = mob.getTarget();
 
         DataManager dataManager = new DataManager(entity);
 
@@ -56,15 +56,12 @@ public class SporeBoss extends RunnableEnemy {
             dataManager.setDouble("wave-cooldown", cooldown);
 
             int nbBullet = 50;
-            Double step = (Math.PI*2)/nbBullet;
+            double step = (Math.PI*2)/nbBullet;
             for (int i = 0; i < nbBullet; i++) {
-                Double angle = step * i;
+                double angle = step * i;
                 Vector shootDirection = new Vector( Math.cos(angle), 0, Math.sin(angle));
                 Weapon weapon = Weapon.getWeapon("EnemyShotgun");
-                if (weapon == null || !(weapon instanceof RaycastGun)){
-                    return;
-                }
-                if (!(entity instanceof LivingEntity)){
+                if (!(weapon instanceof RaycastGun)){
                     return;
                 }
 
@@ -72,7 +69,7 @@ public class SporeBoss extends RunnableEnemy {
                         GameUtil.findLowestSolidBlock(location).add(0,0.3,0),
                         shootDirection,
                         15 ,
-                        (RaycastGun) Weapon.getWeapon("EnemyShotgun"),
+                        (RaycastGun) Weapon.getWeapon("SlimeShockwaveGun"),
                         (LivingEntity) entity
                 );
             }
@@ -84,12 +81,13 @@ public class SporeBoss extends RunnableEnemy {
                 if (nearbyEntity instanceof Player player){
                     int nbspawn = 3;
                     if (enemy.getLife()/3 >= dataManager.getDouble("life"))nbspawn = 5;
-                    Double step = (Math.PI*2)/nbspawn;
+                    double step = (Math.PI*2)/nbspawn;
+                    double spawnDist = 3.5;
                     for (int i = 0; i < nbspawn; i++) {
-                        Double angle = step * i;
+                        double angle = step * i;
                         Vector spawnDirection = new Vector( Math.cos(angle), 0, Math.sin(angle));
 
-                        Entity slime = Enemy.getEnemy("BabySlimeSpore").spawn(player.getLocation().clone().add(spawnDirection.multiply(3.5)));
+                        Entity slime = Enemy.getEnemy("BabySlimeSpore").spawn(player.getLocation().clone().add(spawnDirection.multiply(spawnDist)));
                         ((Mob)slime).setTarget(player);
 
                     }

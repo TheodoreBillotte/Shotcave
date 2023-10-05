@@ -19,7 +19,6 @@ import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.*;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.joml.Vector3i;
@@ -98,15 +97,27 @@ public class Game {
             int i = 0;
             int startPos = 0;
             Vector3i previous = null;
+            Vector offset = new Vector(0, 0, 0);
+            Level previousLevel = null;
 
             for (Level level : structure.getLevels()) {
                 int size = structure.getDungeonSize() / level.getRoomSize();
                 dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
                 if (previous == null)
-                    previous = new Vector3i(size / 2, dungeonSpawn.getBlockY(), size / 2);
+                    previous = new Vector3i(structure.getDungeonSize() / 2, dungeonSpawn.getBlockY(), structure.getDungeonSize() / 2);
+
+                if (previousLevel != null) {
+                    // Calculate offset to reach the previous level exit
+                    int xPosToReach = previous.x + (previousLevel.getRoomSize() / 2 - 1);
+                    int zPosToReach = previous.z + (previousLevel.getRoomSize() / 2 - 1);
+                    int xOffset = xPosToReach - (xPosToReach / level.getRoomSize() * level.getRoomSize() + (level.getRoomSize() / 2 - 1));
+                    int zOffset = zPosToReach - (zPosToReach / level.getRoomSize() * level.getRoomSize() + (level.getRoomSize() / 2 - 1));
+                    offset.setX(xOffset);
+                    offset.setZ(zOffset);
+                }
 
                 previous.y = dungeonSpawn.getBlockY();
-                MazeInfo info = level.getGenerator().generate(this, i, dungeonSpawn, size, cloneVector(previous));
+                MazeInfo info = level.getGenerator().generate(this, i, dungeonSpawn, size, cloneVector(previous), offset);
                 if (info == null)
                     continue;
 
@@ -116,13 +127,15 @@ public class Game {
                     DungeonGenerator.GenerationRoomType[][] maze = info.maze();
                     Vector3i entrance = info.entrance();
                     Bukkit.getScheduler().runTaskLater(RogueLike.instance, () ->
-                            level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x, entrance.z, Material.AIR, Material.GREEN_STAINED_GLASS), 1);
+                            level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x / level.getRoomSize(),
+                                    entrance.z / level.getRoomSize(), Material.AIR, Material.GREEN_STAINED_GLASS), 1);
                 }
 
                 generationInfos.add(info);
                 previous.x = info.exit().x;
                 previous.y = info.exit().y;
                 previous.z = info.exit().z;
+                previousLevel = level;
                 i++;
             }
 
@@ -291,10 +304,10 @@ public class Game {
     public void teleportToLevel(Player player) {
         Level level = structure.getLevels().get(currentLevel);
         MazeInfo info = generationInfos.get(currentLevel);
-        Location startPos = dungeonLoc.clone().add(
-                info.entrance().x * level.getRoomSize() + (double) level.getRoomSize() / 2 - 1,
+        Location startPos = dungeonLoc.clone().add(info.offset()).add(
+                info.entrance().x + (double) level.getRoomSize() / 2 - 1,
                 0,
-                info.entrance().z * level.getRoomSize() + (double) level.getRoomSize() / 2 - 1);
+                info.entrance().z + (double) level.getRoomSize() / 2 - 1);
 
         startPos.setY(info.entrance().y);
         for (int i = 0; i < level.getRoomHeight(); i++) {
@@ -393,7 +406,8 @@ public class Game {
         setState(GameState.IN_GAME);
         Level level = structure.getLevels().get(0);
         MazeInfo info = generationInfos.get(0);
-        level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x, info.entrance().z, Material.GREEN_STAINED_GLASS, Material.AIR);
+        level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x / level.getRoomSize(),
+                info.entrance().z / level.getRoomSize(), Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, level.getRoomHeight(), 0));
         spawnPending();
         levelSpawnedMobs = entities.size();
@@ -494,7 +508,7 @@ public class Game {
     public void levelCleared() {
         Level level = structure.getLevels().get(currentLevel);
         MazeInfo info = generationInfos.get(currentLevel);
-        Location endPos = dungeonSpawn.clone().add(info.exit().x * level.getRoomSize(), 0, info.exit().z * level.getRoomSize());
+        Location endPos = dungeonSpawn.clone().add(info.exit().x, 0, info.exit().z);
         endPos.setY(info.exit().y + 1);
 
         this.broadcast(Text.get("game.dungeon-cleared-chat"));
@@ -520,9 +534,9 @@ public class Game {
         MazeInfo info = generationInfos.get(currentLevel);
 
         Location endPos = dungeonLoc.clone().add(
-                info.exit().x * level.getRoomSize() - 1 + level.getRoomSize() / 2D,
+                info.exit().x - 1 + level.getRoomSize() / 2D,
                 0,
-                info.exit().z * level.getRoomSize() - 1 + level.getRoomSize() / 2D);
+                info.exit().z - 1 + level.getRoomSize() / 2D);
         endPos.setY(info.exit().y);
         broadcast(Text.format("game.boss.spawn", level.getBoss().getName()));
         players.forEach(gamePlayer -> {
@@ -557,7 +571,7 @@ public class Game {
         spawnPending();
 
         // Teleport players to the next level
-        Location newStart = dungeonLoc.clone().add(info.entrance().x * level.getRoomSize(), 0, info.entrance().z * level.getRoomSize());
+        Location newStart = dungeonLoc.clone().add(info.entrance().x, 0, info.entrance().z);
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;

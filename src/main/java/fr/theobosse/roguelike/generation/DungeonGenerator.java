@@ -14,6 +14,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.structure.StructureRotation;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
@@ -67,7 +68,7 @@ public class DungeonGenerator {
         mov.y = x;
     }
 
-    public MazeInfo generate(Game game, int floor, Location location, int size, Vector3i start) {
+    public MazeInfo generate(Game game, int floor, Location location, int size, Vector3i start, Vector offset) {
         GenerationRoomType[][] maze = new GenerationRoomType[size][size];
         Generator generator;
         clearMaze(maze);
@@ -80,7 +81,9 @@ public class DungeonGenerator {
             DebugUtil.warning("§cDungeonGenerator.generate: An error occurred loading the Generator of type: " + level.getGeneratorType() + "!");
             return null;
         }
+
         MazeInfo info = generator.generateMaze(maze, start, random);
+        info.offset().add(offset);
         World world = location.getWorld();
         if (world == null) return null;
 
@@ -93,7 +96,7 @@ public class DungeonGenerator {
                     else
                         roomsToSpawn.add(new Vector2i(i, j));
 
-        Location roomsLoc = location.clone();
+        Location roomsLoc = location.clone().add(offset);
         new GenerationScheduler(game, floor, this, roomsToSpawn, maze, roomsLoc).runTaskTimer(RogueLike.instance, 0, 1);
         return info;
     }

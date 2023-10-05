@@ -2,6 +2,7 @@ package fr.theobosse.roguelike.generation.generators;
 
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
+import org.bukkit.util.Vector;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
@@ -59,7 +60,7 @@ public class Traveler implements Generator {
             if (maze[x][z] == DungeonGenerator.GenerationRoomType.ROOM)
                 generateBranch(maze, x, z);
         }
-        return new MazeInfo(end, start, 0, null, maze);
+        return new MazeInfo(end, start, 0, null, maze, new Vector(0, 0, 0));
     }
 
     private void generateBranch(DungeonGenerator.GenerationRoomType[][] maze, int x, int y) {

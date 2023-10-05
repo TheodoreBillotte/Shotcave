@@ -5,6 +5,7 @@ import fr.theobosse.roguelike.generation.Level;
 import fr.theobosse.roguelike.tools.GameMath;
 import fr.theobosse.roguelike.tools.Recti;
 import org.bukkit.Axis;
+import org.bukkit.util.Vector;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
@@ -37,7 +38,7 @@ public class Dungeoner implements Generator {
         this.writeRooms(tree, maze);
 
         Vector2i end2d = tree.rightMostChild().midPoint();
-        return new MazeInfo(new Vector3i(end2d.x, end2d.y, start.z), start, 0, null, maze);
+        return new MazeInfo(new Vector3i(end2d.x, end2d.y, start.z), start, 0, null, maze, new Vector(0, 0, 0));
     }
 
     private void writeTunnels(Node tree, DungeonGenerator.GenerationRoomType[][] maze) {
@@ -119,14 +120,12 @@ public class Dungeoner implements Generator {
     }
 
     class Node {
-        private Node leftChild;
-        private Node rightChild;
-        private Axis axis;
-        private Recti rect;
+        private final Node leftChild;
+        private final Node rightChild;
+        private final Recti rect;
         public Node(Node leftChild, Node rightChild, Axis axis, Recti rect) {
             this.leftChild = leftChild;
             this.rightChild = rightChild;
-            this.axis = axis;
             this.rect = rect;
         }
 

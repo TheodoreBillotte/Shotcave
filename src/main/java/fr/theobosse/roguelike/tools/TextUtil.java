@@ -3,13 +3,14 @@ package fr.theobosse.roguelike.tools;
 import fr.theobosse.roguelike.game.GamePlayer;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
 public class TextUtil {
-    private static String[] colorCodes = {"§0", "§1", "§2", "§3", "§4", "§5", "§6", "§7", "§8", "§9", "§a", "§b", "§c", "§d", "§e", "§f"};
+    private static final String[] colorCodes = {"§0", "§1", "§2", "§3", "§4", "§5", "§6", "§7", "§8", "§9", "§a", "§b", "§c", "§d", "§e", "§f"};
 
     public static String formatGamePlayerList(List<GamePlayer> gamePlayers) {
         StringBuilder stringBuilder = new StringBuilder();
@@ -69,5 +70,9 @@ public class TextUtil {
         if (i < 0 || i >= colorCodes.length)
             return "";
         return colorCodes[i];
+    }
+
+    public static String vec3iToString(Vector3i vec) {
+        return "(" + vec.x + ", " + vec.y + ", " + vec.z + ")";
     }
 }

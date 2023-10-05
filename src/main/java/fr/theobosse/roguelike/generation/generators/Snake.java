@@ -2,6 +2,9 @@ package fr.theobosse.roguelike.generation.generators;
 
 import fr.theobosse.roguelike.generation.DungeonGenerator;
 import fr.theobosse.roguelike.generation.Level;
+import fr.theobosse.roguelike.tools.DebugUtil;
+import fr.theobosse.roguelike.tools.TextUtil;
+import org.bukkit.util.Vector;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
@@ -20,7 +23,7 @@ public class Snake implements Generator {
 
     @Override
     public MazeInfo generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start, Random random) {
-        int x = start.x, z = start.z, i;
+        int x = start.x / level.getRoomSize(), z = start.z / level.getRoomSize(), i;
         Vector2i mov = new Vector2i(1, 0);
         Vector3i end = new Vector3i(0, 0, 0);
         Stack<DungeonGenerator.MazeMove> stack = new Stack<>();
@@ -32,6 +35,8 @@ public class Snake implements Generator {
                 traveledMap[i][j] = false;
             }
         }
+
+        DebugUtil.warning("Generating maze at " + TextUtil.vec3iToString(start) + " with size " + maze.length + "x" + maze.length + " and " + level.getDungeonRooms() + " rooms");
 
         int roomsToGenerate = level.getDungeonRooms() / (level.getMainWidth() * level.getMainWidth());
         i = 0;
@@ -84,7 +89,9 @@ public class Snake implements Generator {
             if (maze[x][z] == DungeonGenerator.GenerationRoomType.ROOM)
                 treasures += Boolean.compare(generateBranch(traveledMap, maze, x, z, random), false);
         }
-        return new MazeInfo(end, start, treasures, traveledMap, maze);
+        end.x *= level.getRoomSize();
+        end.z *= level.getRoomSize();
+        return new MazeInfo(end, start, treasures, traveledMap, maze, new Vector(0, 0, 0));
     }
 
     private boolean generateBranch(boolean[][] traveledMap, DungeonGenerator.GenerationRoomType[][] maze, int x, int y, Random random) {

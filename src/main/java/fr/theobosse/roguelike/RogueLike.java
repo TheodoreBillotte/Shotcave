@@ -76,7 +76,6 @@ public final class RogueLike extends JavaPlugin {
         Objects.requireNonNull(getCommand("money")).setExecutor(new MoneyCommand());
         Objects.requireNonNull(getCommand("feed")).setExecutor(new FeedCommand());
         Objects.requireNonNull(getCommand("mob")).setExecutor(new MobCommand());
-        Objects.requireNonNull(getCommand("generate")).setExecutor(new GenerationCommand());
         Objects.requireNonNull(getCommand("room")).setExecutor(new RoomCommand());
         Objects.requireNonNull(getCommand("purge")).setExecutor(new PurgeCommand());
         Objects.requireNonNull(getCommand("spawner")).setExecutor(new SpawnerCommand());

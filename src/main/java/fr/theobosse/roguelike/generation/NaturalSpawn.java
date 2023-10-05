@@ -4,9 +4,7 @@ import fr.theobosse.roguelike.RogueLike;
 import fr.theobosse.roguelike.game.Game;
 import fr.theobosse.roguelike.generation.generators.MazeInfo;
 import fr.theobosse.roguelike.objects.enemies.Enemy;
-import fr.theobosse.roguelike.tools.DebugUtil;
 import fr.theobosse.roguelike.tools.EntityUtil;
-import fr.theobosse.roguelike.tools.TextUtil;
 import jline.internal.Nullable;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -71,16 +69,18 @@ public class NaturalSpawn {
     }
 
     public void spawnMobs(Game game, MazeInfo generation, Location loc) {
-        Location spawnLoc = loc.clone();
+        Location spawnLoc = loc.clone().add(generation.offset());
 
         Bukkit.getScheduler().runTaskAsynchronously(RogueLike.instance, () -> {
             DungeonGenerator.GenerationRoomType roomType;
             Vector3i start = generation.entrance();
             int protection = game.getStructure().getMobSpawnProtection();
+            int sx = start.x / level.getRoomSize();
+            int sz = start.z / level.getRoomSize();
 
             for (int ix = 0; ix < generation.maze().length; ix++) {
                 for (int iz = 0; iz < generation.maze().length; iz++) {
-                    if (ix >= start.x - protection && ix <= start.x + protection && iz >= start.z - protection && iz <= start.z + protection)
+                    if (ix >= sx - protection && ix <= sx + protection && iz >= sz - protection && iz <= sz + protection)
                         continue;
                     roomType = generation.maze()[ix][iz];
                     if (!(roomType == DungeonGenerator.GenerationRoomType.ROOM || roomType == DungeonGenerator.GenerationRoomType.BRANCH || roomType == DungeonGenerator.GenerationRoomType.TREASURE))

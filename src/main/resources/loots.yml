@@ -213,6 +213,7 @@ loot-boss:
       probability: 100
     3:
       type: AMMO
+      amount: 100
       probability: 100
     4:
       type: MONEY

@@ -8,13 +8,13 @@ normal:
     z: 9999.5
   dungeon-size: 400
   levels:
-    - coalmine_1
-    - coalmine_2
-    - coalmine_3
-    - mushroomcave_1
-    - mushroomcave_2
-    - mushroomcave_3
-#    - hell_1
+#    - coalmine_1
+#    - coalmine_2
+#    - coalmine_3
+#    - mushroomcave_1
+#    - mushroomcave_2
+#    - mushroomcave_3
+    - hell_1
   mob-spawn-protection: 3
   max-weapons: 3
   end-kill-percent: 90

@@ -51,7 +51,7 @@ EnemySlowPistol:
   max-ammo: 100
   bullet-speed: 4
   damage: 4
-  cooldown: 40
+  cooldown: 20
   range: 20.0
   attack-speed: 0.1
   spread: 3
@@ -121,6 +121,30 @@ Rifle:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
+
+
+SlimeShockwaveGun:
+  category: raycast
+  bullet-speed: 8
+  max-ammo: 45
+  damage: 3
+  cooldown: 30
+  range: 10.0
+  range-randomness: 1.0
+  spread: 10
+  number-bullets: 4
+  particle-size: 0.8
+  particle-color:
+    r: 190
+    g: 200
+    b: 40
+  item:
+    material: "IRON_HOE"
+  sound:
+    shoot:
+      name: "ENTITY_GENERIC_EXPLODE"
+      pitch: 1.5
+      random-offset: 0.1
 
 
 EnemyShotgun:

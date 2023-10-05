@@ -9,10 +9,10 @@ Key: §6§lKey
 credits:
   title: "§6§l   ★★★★★★★★★★ Shotcave ★★★★★★★★★★"
   authors: "§6★ §lA Minecraft plugin by Theobosse, Yolwoocle and Gouspourd"
-  artists: "§6★ §lResource pack textures:§r§4 Alexis and Yolwoocle"
-  playtesters: "§6★ §lPlaytesters:§r§4 Alexis, Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, Milan, nawaxx, Papa_Schulz, sophiepf20, Whardel, wLxnaire_"
-  thanks: "§6★ §lSpecial thanks:§r§4 Arkanyota"
-  open-source: "§6★ §lOpen source libraries:§r§4 Spigot, SkullCreator by deanveloper (use §7/game credits opensource§4 for library licences)"
+  artists: "§6★ §lResource pack textures:§r§e Alexis, Yolwoocle"
+  thanks: "§6★ §lSpecial thanks:§r§e Arkanyota, GhostvOne, targ0X"
+  playtesters: "§6★ §lPlaytesters:§r§e Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis), nawaxx, Papa_Schulz, Whardel, wLxnaire_"
+  open-source: "§6★ §lOpen source libraries:§r§e Spigot, SkullCreator by deanveloper (use /game credits opensource for library licences)"
 
 world:
   coalmine: "Coal Mine"
@@ -357,7 +357,7 @@ ui:
   prompt-sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
 
 licences:
-  title: "§l§6Open source licences"
+  title: "§l§6★ Open source licences"
   deanveloper:
     libraries: SkullCreator by deanveloper
     licence: >

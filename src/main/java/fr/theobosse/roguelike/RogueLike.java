@@ -4,7 +4,6 @@ import fr.theobosse.roguelike.commands.*;
 import fr.theobosse.roguelike.events.*;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
-import fr.theobosse.roguelike.generation.generators.Dungeoner;
 import fr.theobosse.roguelike.generation.generators.Generators;
 import fr.theobosse.roguelike.generation.generators.Snake;
 import fr.theobosse.roguelike.generation.generators.Traveler;
@@ -44,7 +43,6 @@ public final class RogueLike extends JavaPlugin {
         // GENERATORS
         Generators.addGenerator("TRAVELER", Traveler.class);
         Generators.addGenerator("SNAKE", Snake.class);
-        Generators.addGenerator("DUNGEONER", Dungeoner.class);
 
         // CONFIGS
         Text.registerTranslationFile("en");

@@ -36,8 +36,6 @@ public class Snake implements Generator {
             }
         }
 
-        DebugUtil.warning("Generating maze at " + TextUtil.vec3iToString(start) + " with size " + maze.length + "x" + maze.length + " and " + level.getDungeonRooms() + " rooms");
-
         int roomsToGenerate = level.getDungeonRooms() / (level.getMainWidth() * level.getMainWidth());
         i = 0;
         while (i < roomsToGenerate) {

@@ -17,6 +17,7 @@ credits:
 world:
   coalmine: "Coal Mine"
   mushroomcave: "Fungus Grotto"
+  hell: "Hell"
 
 weapon:
   Pistol:

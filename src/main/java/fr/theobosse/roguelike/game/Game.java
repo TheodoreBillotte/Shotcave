@@ -304,18 +304,23 @@ public class Game {
     public void teleportToLevel(Player player) {
         Level level = structure.getLevels().get(currentLevel);
         MazeInfo info = generationInfos.get(currentLevel);
-        Location startPos = dungeonLoc.clone().add(info.offset()).add(
-                info.entrance().x + (double) level.getRoomSize() / 2 - 1,
+        Location startPos = dungeonLoc.clone().add(
+                info.entrance().x + (double) (level.getRoomSize() / 2 - 1),
                 0,
-                info.entrance().z + (double) level.getRoomSize() / 2 - 1);
+                info.entrance().z + (double) (level.getRoomSize() / 2 - 1));
 
-        startPos.setY(info.entrance().y);
-        for (int i = 0; i < level.getRoomHeight(); i++) {
-            startPos.add(0, 1, 0);
+        if (currentLevel >= 6)
+            System.out.println("offset: " + info.offset());
+        Vector offset = new Vector(info.offset().getX() == 0 ? 0 : 1, 0, info.offset().getZ() == 0 ? 0 : 1);
+
+        int highestFloorHeight = level.getRoomHeight() - level.getRoomHeight() / level.getFloors();
+        startPos.subtract(offset).setY(info.entrance().y + highestFloorHeight);
+        for (int i = highestFloorHeight; i < level.getRoomHeight(); i++) {
             if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
                 player.teleport(startPos);
                 return;
             }
+            startPos.add(0, 1, 0);
         }
 
         player.teleport(dungeonStart);

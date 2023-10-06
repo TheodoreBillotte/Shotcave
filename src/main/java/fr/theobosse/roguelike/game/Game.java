@@ -112,8 +112,8 @@ public class Game {
                     int zPosToReach = previous.z + (previousLevel.getRoomSize() / 2 - 1);
                     int xOffset = xPosToReach - (xPosToReach / level.getRoomSize() * level.getRoomSize() + (level.getRoomSize() / 2 - 1));
                     int zOffset = zPosToReach - (zPosToReach / level.getRoomSize() * level.getRoomSize() + (level.getRoomSize() / 2 - 1));
-                    offset.setX(xOffset);
-                    offset.setZ(zOffset);
+                    offset.setX(offset.getX() + xOffset);
+                    offset.setZ(offset.getZ() + zOffset);
                 }
 
                 previous.y = dungeonSpawn.getBlockY();

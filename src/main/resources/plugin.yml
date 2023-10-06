@@ -8,63 +8,9 @@ description: Shotcave Roguelike Minecraft plugin by a bunch of dumb people :))))
 #website: yolwoocle.github.io
 softdepend: [ Multiverse-Core, WorldEdit ]
 commands:
-  weapon:
-    aliases: [ wp ]
-    description: Give specific weapon to a player
-  armor:
-    aliases: [ am ]
-    description: Give specific armor to a player
-  mob:
-    description: Spawn custom mobs
-  lootcrate:
-    aliases: [ lc ]
-    description: Spawn loot crate at your location
-  ammo:
-    description: Give ammo to a player
-    usage: /ammo <quantity> [player|@drop]
-  health:
-    aliases: [ hp ]
-    description: Give health collectibles to a player
-    usage: /health <quantity> [player|@drop]
-  money:
-    description: Give money collectibles to a player
-    usage: /money <quantity> [player|@drop]
-  feed:
-    description: Give full hunger to a player
-    usage: /feed [player]
-  generate:
-    aliases: [ gen ]
-    description: Generate a dungeon
-  room:
-    description: Manage rooms
-    usage: /room <dungeon> <room_type> <room_name> or /room <dungeon> ALL <x_offset> <z_offset>
-  purge:
-    description: Remove or kill all non-player entities.
-    usage: "/purge: delete all entities; /purge kill: kill all entities"
-  spawner:
-    description: Sets a dungeon spawner where you are looking at
-    usage: /spawner <enemy>
-  game:
-    description: Manages a game
-    usage: /game <create|join|leave|add|start|clear|info|stop>
-  player:
-    description: Manage players
-    usage: /player [reset]
-  rlrl:
-    usage: /rlrl
-    description: Reload all the configurations
-  language:
-    usage: /language
-    description: Manage languages
+  shotcave:
+      description: Main command
+      usage: /shotcave
   test:
     usage: /test [...]
     description: Used for testing
-  shopdisplay:
-    usage: /shopdisplay
-    description: Manage shop displays
-  key:
-    usage: /key [@drop]
-    description: Manage keys
-  loottable:
-    usage: /loottable [loot table]
-    description: Drop the contents of a loot table

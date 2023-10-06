@@ -222,6 +222,8 @@ command:
     run-by-console: "§cCommand must run by a player!"
 
     no-permission: "§cYou don't have permission to do this."
+    no-command-executor: "§cThis command has no executor !"
+    invalid-command: "§cInvalid command: '{0}'."
     invalid-number-args: "§cInvalid number of arguments."
     invalid-number-args-help: "§cInvalid number of arguments. Type /help {0} for usage." # {0} is the name of the command
     invalid-number: "§cInvalid number: '{0}'"

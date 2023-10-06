@@ -1,6 +1,8 @@
 package fr.theobosse.roguelike;
 
 import fr.theobosse.roguelike.commands.*;
+import fr.theobosse.roguelike.commands.shotcave.CommandBuilder;
+import fr.theobosse.roguelike.commands.shotcave.ShotCaveCommand;
 import fr.theobosse.roguelike.events.*;
 import fr.theobosse.roguelike.game.GameStructure;
 import fr.theobosse.roguelike.generation.Level;
@@ -17,8 +19,7 @@ import fr.theobosse.roguelike.objects.weapons.Weapon;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.translation.Text;
 import fr.theobosse.roguelike.ui.UIManager;
-import net.minecraft.world.level.storage.loot.LootContext;
-import org.bukkit.entity.EntityType;
+import org.bukkit.command.CommandExecutor;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -67,32 +68,8 @@ public final class RogueLike extends JavaPlugin {
         GameStructure.load();
 
         // COMMANDS
-        Objects.requireNonNull(getCommand("language")).setExecutor(new LanguageCommand());
-        Objects.requireNonNull(getCommand("lootcrate")).setExecutor(new LootCrateCommand());
-        Objects.requireNonNull(getCommand("weapon")).setExecutor(new WeaponCommand());
-        Objects.requireNonNull(getCommand("armor")).setExecutor(new ArmorCommand());
-        Objects.requireNonNull(getCommand("ammo")).setExecutor(new AmmoCommand());
-        Objects.requireNonNull(getCommand("health")).setExecutor(new HealthCommand());
-        Objects.requireNonNull(getCommand("money")).setExecutor(new MoneyCommand());
-        Objects.requireNonNull(getCommand("feed")).setExecutor(new FeedCommand());
-        Objects.requireNonNull(getCommand("mob")).setExecutor(new MobCommand());
-        Objects.requireNonNull(getCommand("room")).setExecutor(new RoomCommand());
-        Objects.requireNonNull(getCommand("purge")).setExecutor(new PurgeCommand());
-        Objects.requireNonNull(getCommand("spawner")).setExecutor(new SpawnerCommand());
-        Objects.requireNonNull(getCommand("game")).setExecutor(new GameCommand());
-        Objects.requireNonNull(getCommand("player")).setExecutor(new PlayerCommand());
-        Objects.requireNonNull(getCommand("rlrl")).setExecutor(new RLReloadCommand());
+        Objects.requireNonNull(getCommand("shotcave")).setExecutor(setupShotCaveCommand());
         Objects.requireNonNull(getCommand("test")).setExecutor(new TestCommand());
-        Objects.requireNonNull(getCommand("shopdisplay")).setExecutor(new ShopDisplayCommand());
-        Objects.requireNonNull(getCommand("key")).setExecutor(new KeyCommand());
-        Objects.requireNonNull(getCommand("loottable")).setExecutor(new LootTableCommand());
-
-        // Autocompletion
-        Objects.requireNonNull(getCommand("lootcrate")).setTabCompleter(new LootCrateCommand());
-        Objects.requireNonNull(getCommand("weapon")).setTabCompleter(new WeaponCommand());
-        Objects.requireNonNull(getCommand("armor")).setTabCompleter(new ArmorCommand());
-        Objects.requireNonNull(getCommand("mob")).setTabCompleter(new MobCommand());
-        Objects.requireNonNull(getCommand("spawner")).setTabCompleter(new MobCommand());
 
         // EVENTS
         pm.registerEvents(new BlockGameEvent(), this);
@@ -113,5 +90,142 @@ public final class RogueLike extends JavaPlugin {
     @Override
     public void onDisable() {
         GameManager.getGames().forEach((name, game) -> game.end(true));
+    }
+
+    private CommandExecutor setupShotCaveCommand() {
+        ShotCaveCommand command = new ShotCaveCommand();
+
+        command.registerCommand(new CommandBuilder("weapon")
+                .setUsage("/shotcave weapon <weapon>")
+                .setDescription("Give specific weapon to a player")
+                .setPermission("shotcave.weapon")
+                .setCommandExecutor(new WeaponCommand())
+                .setTabCompleter(new WeaponCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("armor")
+                .setUsage("/shotcave armor <armor>")
+                .setDescription("Give specific armor to a player")
+                .setPermission("shotcave.armor")
+                .setCommandExecutor(new ArmorCommand())
+                .setTabCompleter(new ArmorCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("ammo")
+                .setUsage("/shotcave ammo <amount> [@drop]")
+                .setDescription("Give ammo to a player")
+                .setPermission("shotcave.ammo")
+                .setCommandExecutor(new AmmoCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("mob")
+                .setUsage("/shotcave mob <mob> <amount>")
+                .setDescription("Spawn a custom mob")
+                .setPermission("shotcave.mob")
+                .setCommandExecutor(new MobCommand())
+                .setTabCompleter(new MobCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("lootcrate")
+                .setUsage("/shotcave lootcrate <lootcrate>")
+                .setDescription("Spawn loot crate at your location")
+                .setPermission("shotcave.lootcrate")
+                .setCommandExecutor(new LootCrateCommand())
+                .setTabCompleter(new LootCrateCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("health")
+                .setUsage("/shotcave health <amount> [@drop]")
+                .setDescription("Give health or drop it at your location")
+                .setPermission("shotcave.health")
+                .setCommandExecutor(new HealthCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("money")
+                .setUsage("/shotcave money <amount> [@drop]")
+                .setDescription("Give money or drop it at your location")
+                .setPermission("shotcave.money")
+                .setCommandExecutor(new MoneyCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("feed")
+                .setUsage("/shotcave feed <amount> [@drop]")
+                .setDescription("Give food or drop it at your location")
+                .setPermission("shotcave.feed")
+                .setCommandExecutor(new FeedCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("spawner")
+                .setUsage("/shotcave spawner <mob> <amount>")
+                .setDescription("Spawn a spawner where you are looking at")
+                .setPermission("shotcave.spawner")
+                .setCommandExecutor(new SpawnerCommand())
+                .setTabCompleter(new MobCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("room")
+                .setUsage("/shotcave room <room> <group_name> <room_type>")
+                .setDescription("Add a room to a group configuration")
+                .setPermission("shotcave.room")
+                .setCommandExecutor(new RoomCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("purge")
+                .setUsage("/shotcave purge")
+                .setDescription("Purge all entities in the world")
+                .setPermission("shotcave.purge")
+                .setCommandExecutor(new PurgeCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("game")
+                .setUsage("/shotcave game <game> <command>")
+                .setDescription("Manage games")
+                .setPermission("shotcave.game")
+                .setCommandExecutor(new GameCommand())
+                .setTabCompleter(new GameCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("player")
+                .setUsage("/shotcave player <player> <command>")
+                .setDescription("Manage players")
+                .setPermission("shotcave.player")
+                .setCommandExecutor(new PlayerCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("reload")
+                .setUsage("/shotcave reload")
+                .setDescription("Reload the plugin")
+                .setPermission("shotcave.reload")
+                .setCommandExecutor(new RLReloadCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("language")
+                .setUsage("/shotcave language <language>")
+                .setDescription("Change the language")
+                .setPermission("shotcave.language")
+                .setCommandExecutor(new LanguageCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("shopdisplay")
+                .setUsage("/shotcave shopdisplay <shopdisplay>")
+                .setDescription("Spawn a shop display at your location")
+                .setPermission("shotcave.shopdisplay")
+                .setCommandExecutor(new ShopDisplayCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("key")
+                .setUsage("/shotcave key [@drop]")
+                .setDescription("Give a key to a player")
+                .setPermission("shotcave.key")
+                .setCommandExecutor(new KeyCommand())
+        );
+
+        command.registerCommand(new CommandBuilder("loottable")
+                .setUsage("/shotcave loottable <loottable>")
+                .setDescription("Spawn a loottable at your location")
+                .setPermission("shotcave.loottable")
+                .setCommandExecutor(new LootTableCommand())
+        );
+        return command;
     }
 }

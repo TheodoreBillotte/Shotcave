@@ -44,6 +44,8 @@ public class GameMath {
     }
 
     public static double clamp(double val, double min, double max) {
+        if (Double.isNaN(val))
+            return min;
         return Math.min(Math.max(val, min), max);
     }
 

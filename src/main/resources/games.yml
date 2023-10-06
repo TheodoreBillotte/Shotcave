@@ -15,6 +15,8 @@ normal:
     - mushroomcave_2
     - mushroomcave_3
     - hell_1
+    - hell_2
+    - hell_3
   mob-spawn-protection: 3
   max-weapons: 3
   end-kill-percent: 90

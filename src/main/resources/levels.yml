@@ -210,8 +210,80 @@ mushroomcave_3:
 
 
 hell_1:
-  world: test
+  world: hell
   world-level-name: "4-1"
+
+  dungeon-rooms: 30
+  room-size: 6
+  room-height: 15
+  branch-spawn-chance: 20
+  branch-size: 3
+  main-rotation-chance: 25
+  branch-rotation-chance: 15 # 50
+  main-width: 1
+  branch-width: 1
+  generator-type: SNAKE
+
+  floors: 2
+
+  mob-spawn-chance: 6 # 3
+  boss: BeeQueen
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - NETHERRACK
+    - SOUL_SOIL
+    - SMOOTH_BASALT
+
+  mobs:
+    MagmaCube: 40
+    Hoglin: 20
+    HoglinJockey: 10
+    BatEnemy: 10
+    BurningSkeletonWeak: 4
+  rooms:
+    - hell
+
+
+hell_2:
+  world: hell
+  world-level-name: "4-2"
+
+  dungeon-rooms: 30
+  room-size: 6
+  room-height: 15
+  branch-spawn-chance: 20
+  branch-size: 3
+  main-rotation-chance: 25
+  branch-rotation-chance: 15 # 50
+  main-width: 1
+  branch-width: 1
+  generator-type: SNAKE
+
+  floors: 2
+
+  mob-spawn-chance: 6 # 3
+  boss: BeeQueen
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - NETHERRACK
+    - SOUL_SOIL
+    - SMOOTH_BASALT
+
+  mobs:
+    MagmaCube: 40
+    Hoglin: 20
+    HoglinJockey: 10
+    BatEnemy: 10
+    BurningSkeletonWeak: 4
+  rooms:
+    - hell
+
+
+hell_3:
+  world: hell
+  world-level-name: "4-3"
 
   dungeon-rooms: 30
   room-size: 6

@@ -1,0 +1,233 @@
+package fr.theobosse.shotcave.game;
+
+import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.game.death.Corpse;
+import fr.theobosse.shotcave.game.death.Death;
+import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.objects.weapons.Weapon;
+import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.EntityUtil;
+import fr.theobosse.shotcave.translation.Text;
+import org.bukkit.*;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Mob;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+
+import javax.annotation.Nullable;
+import java.util.HashMap;
+
+public class GamePlayer {
+
+    public final OfflinePlayer player;
+    public final Game game;
+    public PlayerState state;
+    public Corpse corpse;
+    public boolean isGhost;
+
+    public GamePlayer(Player player, Game game) {
+        this.player = player;
+        this.game = game;
+        this.state = PlayerState.ALIVE;
+        this.corpse = null;
+    }
+
+    public Game getGame() {
+        return game;
+    }
+
+    public OfflinePlayer getPlayer() {
+        return player;
+    }
+
+    public static boolean isPlayerGhost(Entity entity) {
+        if (!(entity instanceof Player player))
+            return false;
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        return gamePlayer != null && gamePlayer.isGhost();
+    }
+
+    public void onFaint() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
+        this.state = PlayerState.FAINTED;
+        this.corpse = Death.onFaint(player);
+
+        if (this.game.getPlayers().size() > 1)
+            this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), Death.FAINT_TIME_MILLIS / 1000));
+        this.enableGhostMode();
+    }
+
+    public void onDeath() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
+        this.state = PlayerState.DEAD;
+        this.corpse = null;
+
+        enableGhostMode();
+        player.hidePlayer(Shotcave.instance, player);
+    }
+
+    public void revive(@Nullable Player reviver, Location reviveLocation) {
+        revive(reviver, reviveLocation, 2.0);
+    }
+
+    public void revive(@Nullable Player reviver, Location reviveLocation, double reviveHealth) {
+        this.state = PlayerState.ALIVE;
+
+        Player player = this.player.getPlayer();
+        if (player == null) {
+            DebugUtil.warning("GamePlayer.revive: attempt to revive offline player");
+            return;
+        }
+
+        player.setHealth(reviveHealth);
+        if (reviver != null) {
+            game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
+            player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20 * 3, 4, false, false));
+            reviver.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));
+        }
+
+        if (this.corpse != null) {
+            player.getInventory().setContents(this.corpse.getInventory());
+            this.corpse.cancel();
+            this.corpse = null;
+        }
+
+        disableGhostMode();
+        reset();
+        player.teleport(reviveLocation);
+    }
+
+    public void refillHealth() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
+        player.setHealth(EntityUtil.getMaxHeath(player));
+    }
+
+    public boolean isAlive() {
+        return this.state == PlayerState.ALIVE;
+    }
+
+    public static boolean isAttackablePlayer(Entity entity) {
+        return entity instanceof Player player && isAttackable(player);
+    }
+    public static boolean isAttackable(Player player) {
+        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null)
+            return player.getGameMode().equals(GameMode.ADVENTURE) || player.getGameMode().equals(GameMode.SURVIVAL);
+
+        return gamePlayer.isAlive();
+    }
+
+    public void reset() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
+
+        this.state = PlayerState.ALIVE;
+
+        disableGhostMode();
+        player.setFoodLevel(20);
+        player.setSaturation(20);
+        player.setWalkSpeed(0.2f);
+        player.setInvisible(false);
+        player.setGlowing(false);
+        if (player.getGameMode() != GameMode.SPECTATOR)
+            player.setAllowFlight(false);
+        player.setFlying(false);
+
+        for (PotionEffect effect : player.getActivePotionEffects())
+            player.removePotionEffect(effect.getType());
+        isGhost = false;
+    }
+
+    public void enableGhostMode() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
+        player.setInvisible(true);
+        player.setGlowing(false);
+        player.setAllowFlight(true);
+        player.setFlying(true);
+        player.setCollidable(false);
+
+        hideToAllPlayers();
+
+        isGhost = true;
+
+        Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> {
+            for (Entity entity : player.getWorld().getEntities()) {
+                if (entity instanceof Mob mob && mob.getTarget() != null && mob.getTarget().getUniqueId() == player.getUniqueId())
+                    mob.setTarget(null);
+            }
+        }, 3);
+    }
+
+    public void disableGhostMode() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
+        player.setInvisible(false);
+        player.setGlowing(true);
+        player.setAllowFlight(false);
+        player.setFlying(false);
+        player.setCollidable(true);
+
+        showToAllPlayers();
+        isGhost = false;
+    }
+
+    public void hideToAllPlayers() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers())
+            onlinePlayer.hidePlayer(Shotcave.instance, player);
+    }
+
+    public void showToAllPlayers() {
+        Player player = this.player.getPlayer();
+        if (player == null) return;
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers())
+            onlinePlayer.showPlayer(Shotcave.instance, player);
+    }
+
+    public boolean isGhost() {
+        return this.isGhost;
+    }
+
+    public PlayerState getState() {
+        return this.state;
+    }
+
+    public boolean giveWeapon(ItemStack itemStack) {
+        int maxWeapons = this.getGame().getStructure().getMaxWeapons();
+        Player player = this.getPlayer().getPlayer();
+        if (player == null)
+            return false;
+
+        for (int i = 0; i < maxWeapons; i++) {
+            ItemStack item = player.getInventory().getItem(i);
+            if (item == null || item.getType().equals(Material.GRAY_DYE)) {
+                player.getInventory().setItem(i, itemStack);
+                player.playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1, 1);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
+    public boolean giveItem(ItemStack itemStack) {
+        if (Weapon.isWeapon(itemStack))
+            return this.giveWeapon(itemStack);
+
+        Player player = this.getPlayer().getPlayer();
+
+        if (player == null || !this.isAlive())
+            return false;
+
+        HashMap<Integer, ItemStack> result = player.getInventory().addItem(itemStack);
+        return result.isEmpty();
+    }
+}

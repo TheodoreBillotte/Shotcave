@@ -1,0 +1,40 @@
+package fr.theobosse.shotcave.objects.collectibles;
+
+import fr.theobosse.shotcave.tools.EntityUtil;
+import fr.theobosse.shotcave.tools.GameMath;
+import fr.theobosse.shotcave.translation.Text;
+import fr.theobosse.shotcave.ui.UIManager;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+
+public class Health extends CollectibleStack {
+
+    public Health() {
+        super("health", Material.APPLE, CollectMethod.SNEAK);
+    }
+
+    @Override
+    public String getDroppedName(int amount) {
+        return Text.format("health.label", amount);
+    }
+
+    @Override
+    public CollectInfo giveItem(Item item, Player player) {
+        if (!Collectible.isValidCollectible(item, "health"))
+            return null;
+
+        double maxHealth = EntityUtil.getMaxHeath(player);
+        int collectedHealth = this.getPickupAmount(item, (int) Math.round(player.getHealth()), (int) maxHealth);
+        if (collectedHealth == 0)
+            return null;
+        player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
+        UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
+
+        // Particles & Sound
+        playEffects(player, "health.collected-popup", collectedHealth, Sound.ENTITY_GENERIC_EAT);
+
+        return new CollectInfo(collectedHealth);
+    }
+}

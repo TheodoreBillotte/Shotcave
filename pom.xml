@@ -5,13 +5,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>fr.theobosse</groupId>
-    <artifactId>RogueLike</artifactId>
+    <artifactId>Shotcave</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>RogueLike</name>
+    <name>Shotcave</name>
 
-    <description>Plugin de RogueLike sur Minecraft par des gens cons :))))</description>
+    <description>A Roguelike plugin in Minecraft using the Spigot API.</description>
     <properties>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -43,7 +43,7 @@
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>fr.theobosse.roguelike.RogueLike</mainClass>
+                                    <mainClass>fr.theobosse.shotcave.Shotcave</mainClass>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ApacheLicenseResourceTransformer"/>
                             </transformers>

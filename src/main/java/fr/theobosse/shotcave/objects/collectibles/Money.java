@@ -1,0 +1,55 @@
+package fr.theobosse.shotcave.objects.collectibles;
+
+import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.translation.Text;
+import fr.theobosse.shotcave.ui.UIManager;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+
+/**
+ * Class that manages abstract Ammo (rather than individual items).
+ */
+public class Money extends CollectibleStack {
+
+    public Money() {
+        super("money", Material.EMERALD, CollectMethod.INSTANT);
+    }
+
+    @Override
+    public String getDroppedName(int amount) {
+        return Text.format("money.label", amount);
+    }
+
+    @Override
+    public CollectInfo giveItem(Item item, Player player) {
+        DataManager itemDataManager = new DataManager(item);
+
+        if (!Collectible.isValidCollectible(item, "money"))
+            return null;
+
+        Game game = GameManager.getGame(player);
+        if (game == null)
+            return null;
+
+        // Collect item
+        int collectedAmount = itemDataManager.getInt("amount");
+        game.addMoney(collectedAmount);
+        UIManager.newNotification(player, Text.format("money.collected-notif", collectedAmount));
+
+        // Particles & Sound
+        Location playerLocation = player.getLocation();
+        player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
+        player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        player.getWorld().playSound(playerLocation, Sound.ITEM_ARMOR_EQUIP_CHAIN, 1.0f, 1.0f);
+
+        spawnFloatingText(player, "money.collected-popup", collectedAmount, playerLocation);
+
+        return new CollectInfo(collectedAmount);
+    }
+}

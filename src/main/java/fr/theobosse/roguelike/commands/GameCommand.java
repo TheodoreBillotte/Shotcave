@@ -107,10 +107,10 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(Text.get("credits.title"));
             player.sendMessage(" ");
             player.sendMessage(Text.get("credits.authors"));
-            player.sendMessage(Text.get("credits.artists"));
-            player.sendMessage(Text.get("credits.thanks"));
-            player.sendMessage(Text.get("credits.playtesters"));
-            player.sendMessage(Text.get("credits.open-source"));
+            player.sendMessage(Text.get("credits.artists.title") + Text.get("credits.artists.list"));
+            player.sendMessage(Text.get("credits.thanks.title") + Text.get("credits.thanks.list"));
+            player.sendMessage(Text.get("credits.playtesters.title") + Text.get("credits.playtesters.list"));
+            player.sendMessage(Text.get("credits.open-source.title") + Text.get("credits.open-source.list"));
         } else if (args[1].equals("opensource")) {
             player.sendMessage(" ");
             player.sendMessage(Text.get("licences.title"));

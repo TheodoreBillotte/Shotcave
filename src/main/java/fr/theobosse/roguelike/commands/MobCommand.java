@@ -42,6 +42,26 @@ public class MobCommand implements CommandExecutor, TabCompleter {
         }
 
         if (1 <= args.length && args.length <= 2) {
+            if (args[0].equals("@list")) {
+                YamlConfiguration config = Configs.getConfig("mobs");
+                if (config != null) {
+                    ArrayList<String> mobs = new ArrayList<>(config.getKeys(false));
+                    Collections.sort(mobs);
+
+                    player.sendMessage(" ");
+                    player.sendMessage("Shotcave mobs:");
+                    for (String mobName: mobs) {
+                        player.sendMessage("- " + mobName);
+                    }
+                    player.sendMessage(" ");
+
+                } else {
+                    player.sendMessage("§cNo mobs config found.");
+
+                }
+                return true;
+            }
+
             String id = args[0];
             Enemy enemy = Enemy.getEnemy(id);
             Entity entity = null;
@@ -84,6 +104,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             YamlConfiguration config = Configs.getConfig("mobs");
             if (config == null) return null;
             ArrayList<String> mobs = new ArrayList<>(config.getKeys(false));
+            mobs.add("@list");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], mobs, completions);

@@ -6,6 +6,7 @@ import fr.theobosse.roguelike.manager.GameManager;
 import fr.theobosse.roguelike.tools.DataManager;
 import fr.theobosse.roguelike.tools.GameUtil;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -37,8 +38,10 @@ public class BatEnemy extends RunnableEnemy {
 
     private void convertToWitch(Entity entity) {
         Enemy witchEnemy = Enemy.getEnemy("WitchEnemy");
+        assert witchEnemy != null;
+
         Location spawnLoc = GameUtil.findLowestSolidBlock(entity.getLocation());
-        Entity spawnedEnt = witchEnemy.spawn(spawnLoc);
+        Entity spawnedEnt = witchEnemy.spawn(spawnLoc, GameManager.getGame(entity), true);
         assert spawnedEnt instanceof Witch;
         Witch witch = (Witch) spawnedEnt;
         entity.getWorld().spawnParticle(

@@ -23,7 +23,7 @@ public class ShotCaveCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage("""
                 §e★★★★★★★★★★ §6§lShotcave §e★★★★★★★★★★
                 
-                §bA Minecraft plugin by §a§lTheobosse§b, §a§lYolwoocle §band §a§lGouspourd
+                §bA Minecraft plugin by §a§lTheobosse§b, §a§lYolwoocle §band §a§lGouspourd§b
                 
                 §bVersion: §a§l1.0.0
                 

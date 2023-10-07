@@ -9,15 +9,24 @@ Key: §6§lKey
 credits:
   title: "§6§l   ★★★★★★★★★★ Shotcave ★★★★★★★★★★"
   authors: "§6★ §lA Minecraft plugin by Theobosse, Yolwoocle and Gouspourd"
-  artists: "§6★ §lResource pack textures:§r§e Alexis, Yolwoocle"
-  thanks: "§6★ §lSpecial thanks:§r§e Arkanyota, GhostvOne, targ0X"
-  playtesters: "§6★ §lPlaytesters:§r§e Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis), nawaxx, Papa_Schulz, Whardel, wLxnaire_"
-  open-source: "§6★ §lOpen source libraries:§r§e Spigot, SkullCreator by deanveloper (use /game credits opensource for library licences)"
+  artists:
+    title: "§6★ §lResource pack textures:§r§e "
+    list: "Alexis, Yolwoocle"
+  thanks:
+    title: "§6★ §lSpecial thanks:§r§e "
+    list: "ArkanYota, GhostvOne, targ0X"
+  playtesters:
+    title: "§6★ §lPlaytesters:§r§e "
+    list: "Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis), nawaxx, Papa_Schulz, Whardel, wLxnaire_"
+  open-source:
+    title: "§6★ §lOpen source libraries:§r§e "
+    list: "Spigot, SkullCreator by deanveloper (use §6/game credits opensource§e for library licences)"
 
 world:
   coalmine: "Coal Mine"
   mushroomcave: "Fungus Grotto"
-  hell: "Hell"
+  aquifer: "Glittering Aquifer"
+  hell: "Scorching Depths" # tectonic depths ?
 
 weapon:
   Pistol:
@@ -222,7 +231,7 @@ command:
     run-by-console: "§cCommand must run by a player!"
 
     no-permission: "§cYou don't have permission to do this."
-    no-command-executor: "§cThis command has no executor !"
+    no-command-executor: "§cThis command has no executor!"
     invalid-command: "§cInvalid command: '{0}'."
     invalid-number-args: "§cInvalid number of arguments."
     invalid-number-args-help: "§cInvalid number of arguments. Type /help {0} for usage." # {0} is the name of the command

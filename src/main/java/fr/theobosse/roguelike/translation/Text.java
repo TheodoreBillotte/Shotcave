@@ -1,11 +1,13 @@
 package fr.theobosse.roguelike.translation;
 
 import fr.theobosse.roguelike.RogueLike;
+import fr.theobosse.roguelike.configs.GeneralConfig;
 import fr.theobosse.roguelike.tools.Configs;
 import fr.theobosse.roguelike.tools.DebugUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
+import java.io.File;
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,14 +22,43 @@ public class Text {
     public static String defaultLanguageId;
     public static Language defaultLanguage;
 
+    public static void registerTranslations() {
+        File langFolder = new File(RogueLike.instance.getDataFolder(), "lang");
+        if (!langFolder.exists()) {
+            DebugUtil.warning("Text.registerTranslations: lang folder doesn't exist. Creating it...");
+            if (!langFolder.mkdirs()) {
+                DebugUtil.warning("Text.registerTranslations: failed to create lang folder.");
+                return;
+            }
+
+            registerTranslationFile("en");
+            return;
+        }
+
+        File[] files = langFolder.listFiles();
+        if (files == null) {
+            DebugUtil.warning("Text.registerTranslations: failed to list files in lang folder.");
+            return;
+        }
+
+        for (File file: files) {
+            if (file.getName().endsWith(".yml")) {
+                String languageId = file.getName().replace(".yml", "");
+                registerTranslationFile(languageId);
+            }
+        }
+    }
+
     public static void registerTranslationFile(String languageId) {
         RogueLike.instance.saveResource("lang/" + languageId + ".yml", true);
         languageIds.add(languageId);
         Configs.register("lang/" + languageId);
     }
 
-    public static void load(String defLanguageId) {
+    public static void load() {
+        String defLanguageId = GeneralConfig.getConfig().getLanguage();
         languages = new HashMap<>();
+
         for (String languageId: languageIds) {
             ConfigurationSection langConfig = Configs.getConfig("lang/" + languageId);
             if (langConfig == null) {
@@ -96,10 +127,6 @@ public class Text {
         }
         currentLanguageId = languageId;
         currentLanguage = language;
-    }
-
-    public static Language getLanguage(String languageId) {
-        return languages.get(languageId);
     }
 
     public static boolean hasLanguage(String languageId) {

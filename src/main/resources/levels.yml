@@ -167,8 +167,9 @@ mushroomcave_2:
   mobs:
     MushroomGuy: 30
     ManEatingPlant: 20
-    ShulkerEnemy: 20
+    ShulkerEnemy: 10
     Slime: 20
+    SlimeSmall: 10
   #    MushroomJockey: 13
   rooms:
     - mushroomcave
@@ -201,8 +202,8 @@ mushroomcave_3:
     SlimeSmall: 20
     MushroomGuy: 30
     ManEatingPlant: 20
-    ShulkerEnemy: 20
-    ShulkerEnemyStrong: 10
+    ShulkerEnemy: 10
+    ShulkerEnemyStrong: 5
     Slime: 30
     SlimeBig: 10
   rooms:

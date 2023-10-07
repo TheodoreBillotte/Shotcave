@@ -30,11 +30,11 @@ world:
 
 weapon:
   Pistol:
-    name: "§ePistol"
+    name: "§eDart Launcher"
     description: "Pew pew pew"
   Rifle:
-    name: "§eAssault Rifle"
-    description: "Pew pew pew"
+    name: "§eMagical Unicorn"
+    description: "★❤.★❤'"
   Shotgun:
     name: "§eShotgun"
     description: "Bang!!!"
@@ -79,19 +79,19 @@ weapon:
     description: "§7Les piques, ça pique."
   Hammer:
     name: "§eHammer"
-    description: "§7BONG !"
+    description: "§7BONG!"
   SpeedItem:
     name: "§eFast boi"
     description: "§7Gotta go fast"
   ShamanWand:
     name: "§eShaman Wand"
-    description: "§7TRO BO"
+    description: "§7Woof woof!"
   WandOfTheHusk:
     name: "§eMummified Wand"
-    description: "§7TRO BO"
+    description: "§7Buuuuhhh"
   WandOfTheSilverfish:
     name: "§eWand Of The Silverfish"
-    description: "§7TRO BO"
+    description: "§7What noises do they even make?"
   Dynamite:
     name: "§eDynamite Sticks"
     description: "§7Boom!"
@@ -103,7 +103,7 @@ weapon:
     description: hello
   EnemySlowPistol:
     name: Enemy's Slow Pistol
-    description: you're such a hacker
+    description: look at you, hacker, you're so good at video games
 
   lore:
     ammo: "§6⛄ §lAmmo§r§6: §f{0}/{1} {2}"

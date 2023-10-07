@@ -229,6 +229,8 @@ command:
     invalid-number: "§cInvalid number: '{0}'"
     invalid-player: "§cInvalid player: '{0}'"
     invalid-target: "§cInvalid target: '{0}'"
+  help:
+    invalid-page: "§cInvalid page number: '{0}'"
   ammo:
     invalid-weapon-held: "§cNo weapon or invalid weapon held in hand. Please hold a valid weapon."
     weapon-charged-max: "§aWeapon charged to max."

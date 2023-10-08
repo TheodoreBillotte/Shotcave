@@ -140,8 +140,8 @@ public class GameRunnable extends BukkitRunnable {
             game.getProgressBossBar().setProgress(GameMath.clamp(percentageKilled, 0, 1));
             game.getProgressBossBar().setColor(BarColor.YELLOW);
             game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getRemainingMobs()));
-
         }
+
         if (state.equals(LevelState.BOSS)) {
             Enemy enemy = Enemy.getEnemy(game.getBoss());
 

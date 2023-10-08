@@ -239,13 +239,79 @@ command:
     invalid-player: "§cInvalid player: '{0}'"
     invalid-target: "§cInvalid target: '{0}'"
   help:
-    invalid-page: "§cInvalid page number: '{0}'"
+    usage: "/shotcave help §a[page]"
+    description: "Displays the help page."
+    invalid-page: "§cInvalid page number: '{0}'."
+    title: "§6§lShotcave Help"
+    left-decoration: "§6§m---------------§6[   "
+    right-decoration: "   §6]§m---------------"
+    prefix: "§b★  " # The symbol in front of each help entry
+    suffix: "§7 - §e {0}" # The symbol after each help entry. {0} is the description of the command
+    usage-color: "§6" # The color of the command usage
+    page: "  §aPage §e{0}§a/§e{1}  "
+    previous-page: "§a§l<<"
+    previous-page-hover: "§eClick to go to the previous page"
+    next-page: "§a§l>>"
+    next-page-hover: "§eClick to go to the next page"
+    command-hover: "§eClick to run command"
+  weapon:
+    usage: "/shotcave weapon <weapon>"
+    description: "Give specific weapon to a player."
   ammo:
+    usage: "/shotcave ammo <amount> [@drop]"
+    description: "Give ammo to a player."
     invalid-weapon-held: "§cNo weapon or invalid weapon held in hand. Please hold a valid weapon."
     weapon-charged-max: "§aWeapon charged to max."
+  mob:
+    usage: "/shotcave mob <mob>"
+    description: "Spawn a mob."
+    not-found: "§cMob not found: '{0}'"
+  lootcrate:
+    usage: "/shotcave lootcrate <lootcrate>"
+    description: "Spawn loot crate at your location."
+    not-found: "§cLootcrate not found: '{0}'"
   armor:
+    usage: "/shotcave armor <armor>"
+    description: "Give specific armor to a player."
     not-found: "§cArmor not found: '{0}'"
+  health:
+    usage: "/shotcave health <amount> [@drop]"
+    description: "Give health to a player."
+  money:
+    usage: "/shotcave money <amount> [@drop]"
+    description: "Give money to a player."
+  feed:
+    usage: "/shotcave feed"
+    description: "Feed a player."
+  spawner:
+    usage: "/shotcave spawner <mob>"
+    description: "Spawn a mob spawner at your location."
+    not-found: "§cMob not found: '{0}'"
+  room:
+    usage: "/shotcave room <room> <group_name> <room_type>"
+    description: "Add a room to a group configuration."
+  purge:
+    usage: "/shotcave purge"
+    description: "Purge all entities in the world."
+  player:
+    usage: "/shotcave player [reset | info | revive]"
+    description: "Manage a game player (for admins)."
+  reload:
+    usage: "/shotcave reload"
+    description: "Reload the plugin."
+  shopdisplay:
+    usage: "/shotcave shopdisplay <shopdisplay>"
+    description: "Spawn a shop display block at your location."
+  key:
+    usage: "/shotcave key [@drop]"
+    description: "Give a key to a player."
+  loottable:
+    usage: "/shotcave loottable <loottable>"
+    description: "Spawn a loot table at your location."
+    not-found: "§cLoot table not found: '{0}'"
   game:
+    usage: "/shotcave game <command>"
+    description: "Manage a game, use /shotcave game help for more info."
     not-in-game: "§cYou are not in a game."
     not-in-game-other: "§cThis player is not in a game."
     already-in-game: "§cYou are already in a game."
@@ -276,6 +342,8 @@ command:
     leave-game-you: "§a★ You left {0}'s game."
     leave-game-other: "§a★ {0} left the game."
   language:
+    usage: "/shotcave language <language>"
+    description: "Set your language."
     confirm: "§aLanguage set to {0}."
     invalid-language: "§cInvalid language id."
 

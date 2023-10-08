@@ -24,7 +24,7 @@ public class SpawnerCommand implements CommandExecutor {
             return true;
         }
 
-        Block block = player.getTargetBlock(null, 10);
+        Block block = player.getLocation().getBlock();
         block.setType(Material.SPAWNER);
         TileState tileState = (TileState) block.getState();
         DataManager dataManager = new DataManager(tileState);

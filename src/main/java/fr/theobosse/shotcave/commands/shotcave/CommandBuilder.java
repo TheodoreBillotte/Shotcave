@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.commands.shotcave;
 
 import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 
 public class CommandBuilder {
@@ -14,6 +15,10 @@ public class CommandBuilder {
 
     public CommandBuilder(String name) {
         this.name = name;
+    }
+
+    public boolean canExecute(CommandSender sender) {
+        return permission == null || sender.hasPermission(permission);
     }
 
     public CommandBuilder setDescription(String description) {

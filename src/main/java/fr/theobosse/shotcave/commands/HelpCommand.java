@@ -11,13 +11,9 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class HelpCommand implements CommandExecutor {
-
-    private final HashMap<CommandBuilder, TextComponent> helpMessages = new HashMap<>();
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
@@ -37,33 +33,25 @@ public class HelpCommand implements CommandExecutor {
         return true;
     }
 
-    private HashMap<CommandBuilder, TextComponent> getHelpMessages() {
-        HashMap<CommandBuilder, TextComponent> messages = helpMessages;
-        if (!messages.isEmpty())
-            return messages;
+    private List<TextComponent> getPlayerHelpMessages(Player player) {
+        List<TextComponent> messages = new ArrayList<>();
 
         for (CommandBuilder commandBuilder: ShotCaveCommand.getCommands()) {
+            if (!commandBuilder.canExecute(player))
+                continue;
+
             TextComponent component = new TextComponent();
-            component.setText("§7>>  ");
+            component.setText(Text.get("command.help.prefix"));
             component.addExtra(
-                    new ComponentBuilder("§6" + commandBuilder.getUsage())
-                            .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new net.md_5.bungee.api.chat.hover.content.Text("§aClick to run command")))
+                    new ComponentBuilder(Text.get("command.help.usage-color") + Text.get(commandBuilder.getUsage()))
+                            .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new net.md_5.bungee.api.chat.hover.content.Text(Text.get("command.help.command-hover"))))
                             .event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/shotcave " + commandBuilder.getName()))
                             .create()[0]
             );
-            component.addExtra("§7 - §e" + commandBuilder.getDescription());
-            messages.put(commandBuilder, component);
+            component.addExtra(Text.format("command.help.suffix", Text.get(commandBuilder.getDescription())));
+            messages.add(component);
         }
-        return messages;
-    }
 
-    private List<TextComponent> getPlayerHelpMessages(Player player) {
-        List<TextComponent> messages = new ArrayList<>();
-        for (Map.Entry<CommandBuilder, TextComponent> entry: getHelpMessages().entrySet()) {
-            if (entry.getKey().getPermission() != null && !player.hasPermission(entry.getKey().getPermission()))
-                continue;
-            messages.add(entry.getValue());
-        }
         return messages;
     }
 
@@ -77,7 +65,7 @@ public class HelpCommand implements CommandExecutor {
             return;
         }
 
-        player.sendMessage("§6★★★★★★★★★★   §c§lHELP   §6★★★★★★★★★★");
+        player.sendMessage(Text.format("command.help.left-decoration") + Text.format("command.help.title") + Text.format("command.help.right-decoration"));
         for (int i = 0; i < HELP_PER_PAGE; i++) {
             int index = (page - 1) * HELP_PER_PAGE + i;
             if (index >= messages.size())
@@ -86,26 +74,26 @@ public class HelpCommand implements CommandExecutor {
         }
 
         TextComponent component = new TextComponent();
-        component.setText("§6★★★★★★★★★★");
+        component.setText(Text.format("command.help.left-decoration"));
         if (page > 1)
             component.addExtra(previousPage(page));
-        component.addExtra(" §e§lPAGE §a" + page + "§e/§a" + maxPage + " ");
+        component.addExtra(Text.format("command.help.page", page, maxPage));
         if (page < maxPage)
             component.addExtra(nextPage(page));
-        component.addExtra("§6 ★★★★★★★★★★");
+        component.addExtra(Text.format("command.help.right-decoration"));
         player.spigot().sendMessage(component);
     }
 
     private BaseComponent nextPage(int page) {
-        return new ComponentBuilder(" §6§l>> ")
-                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new net.md_5.bungee.api.chat.hover.content.Text("§aClick to go to next page")))
+        return new ComponentBuilder(Text.get("command.help.next-page"))
+                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new net.md_5.bungee.api.chat.hover.content.Text(Text.get("command.help.next-page-hover"))))
                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/shotcave help " + (page + 1)))
                 .create()[0];
     }
 
     private BaseComponent previousPage(int page) {
-        return new ComponentBuilder(" §6§l<< ")
-                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new net.md_5.bungee.api.chat.hover.content.Text("§aClick to go to previous page")))
+        return new ComponentBuilder(Text.get("command.help.previous-page"))
+                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new net.md_5.bungee.api.chat.hover.content.Text(Text.get("command.help.previous-page-hover"))))
                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/shotcave help " + (page - 1)))
                 .create()[0];
     }

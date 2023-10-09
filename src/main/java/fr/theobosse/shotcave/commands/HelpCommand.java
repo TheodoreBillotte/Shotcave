@@ -24,12 +24,12 @@ public class HelpCommand implements CommandExecutor {
             } catch (NumberFormatException ignored) {}
         }
 
-        if (!(sender instanceof Player)) {
+        if (!(sender instanceof Player player)) {
             sender.sendMessage(Text.format("command.generic.run-by-console"));
             return true;
         }
 
-        sendHelpMessage((Player) sender, page);
+        sendHelpMessage(player, page);
         return true;
     }
 

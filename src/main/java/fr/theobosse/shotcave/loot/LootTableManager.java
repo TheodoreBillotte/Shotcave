@@ -1,5 +1,11 @@
 package fr.theobosse.shotcave.loot;
 
+import fr.theobosse.shotcave.api.loots.ILootEntry;
+import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.loots.IRandomLaw;
+import fr.theobosse.shotcave.loot.loot_entries.*;
+import fr.theobosse.shotcave.loot.random_laws.RandomLawDrop;
+import fr.theobosse.shotcave.loot.random_laws.RandomLawWeighted;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.DebugUtil;
@@ -16,10 +22,10 @@ import java.util.ArrayList;
 /**
  * Manages a loot table, for mob drops, crate drops, etc.
  */
-public class LootTableManager {
+public class LootTableManager implements ILootTableManager {
     private final String name;
-    private final ArrayList<LootEntry> lootEntries;
-    private final RandomLaw randomLaw;
+    private final ArrayList<ILootEntry> lootEntries;
+    private final IRandomLaw randomLaw;
 
     public LootTableManager(String lootId) {
         this(LootTableManager.getLootTableConfigById(lootId));
@@ -61,7 +67,7 @@ public class LootTableManager {
             DebugUtil.warning("Loot table '" + this.name + "' contains 'name' field, did you mean random-type ?");
         }
 
-        RandomLaw law = null;
+        IRandomLaw law = null;
         switch (randomType) {
             case DROP -> law = new RandomLawDrop();
             case WEIGHTED -> {
@@ -80,11 +86,11 @@ public class LootTableManager {
         this.randomLaw = new RandomLawDrop();
     }
 
-    public static LootEntry getLootEntry(ConfigurationSection lootConfig) {
+    public static ILootEntry getLootEntry(ConfigurationSection lootConfig) {
         // Load loot entry
-        if (!lootConfig.contains("type")) {
+        if (!lootConfig.contains("type"))
             DebugUtil.warning("LootEntry.getLootEntry: no type found, defaulting to item");
-        }
+
         LootType lootType = LootType.valueOf(lootConfig.getString("type", "item"));
 
         switch (lootType) {
@@ -128,7 +134,7 @@ public class LootTableManager {
      * @return The ItemStack corresponding to the configuration section
      */
     public static ItemStack getItemFromLootEntry(ConfigurationSection entryConfig) {
-        LootEntry lootEntry = getLootEntry(entryConfig);
+        ILootEntry lootEntry = getLootEntry(entryConfig);
         if (lootEntry == null) {
             DebugUtil.warning("LootTableManager.getItemFromLootEntry: Loot entry is null");
             return null;
@@ -165,11 +171,11 @@ public class LootTableManager {
         return this.randomLaw.dropRandomItems(this.lootEntries, location, showNametags);
     }
 
-    public ArrayList<LootEntry> getLootEntries() {
+    public ArrayList<ILootEntry> getLootEntries() {
         return lootEntries;
     }
 
-    public RandomLaw getRandomLaw() {
+    public IRandomLaw getRandomLaw() {
         return randomLaw;
     }
 

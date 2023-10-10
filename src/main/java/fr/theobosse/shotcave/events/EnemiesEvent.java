@@ -70,7 +70,7 @@ public class EnemiesEvent implements Listener {
 
         } else {
             // Other natural damage causes
-            victimEnemy.onDamage(damageableVictim, null, damage, DamageReason.NATURAL, null, false);
+            victimEnemy.damage(damageableVictim, null, damage, DamageReason.NATURAL, null, false);
         }
 
         event.setDamage(0);
@@ -94,7 +94,7 @@ public class EnemiesEvent implements Listener {
 
         } else {
             // Enemy damaged by non-enemy
-            victimEnemy.onDamage(damageableVictim, damager, damage, DamageReason.NONPLAYER, null, false);
+            victimEnemy.damage(damageableVictim, damager, damage, DamageReason.NONPLAYER, null, false);
         }
         return true;
     }
@@ -130,7 +130,7 @@ public class EnemiesEvent implements Listener {
         ExtraDamageInfo damageInfo = victimEnemy.computeExtraDamage(victim, player, damage, damageReason, damageLocation);
         damage = damageInfo.amount();
 
-        victimEnemy.onDamage(
+        victimEnemy.damage(
                 damageableVictim, player, damage, damageReason, damageLocation, damageInfo.isBonusDamage()
         );
 

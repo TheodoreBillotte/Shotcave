@@ -77,7 +77,7 @@ public class CustomEffectCloud extends RunnableEnemy {
         if (!dataManager.getString("cloud-uuid").equals("[null]")) {
             Entity cloudEnt = EntityUtil.getEntityFromDataManager(dataManager, "cloud-uuid");
             if (cloudEnt == null || cloudEnt.isDead())
-                this.die(entity);
+                this.kill(entity);
         }
     }
 

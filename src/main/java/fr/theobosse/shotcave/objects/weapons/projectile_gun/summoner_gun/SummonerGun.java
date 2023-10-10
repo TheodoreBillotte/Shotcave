@@ -45,7 +45,7 @@ public class SummonerGun extends ProjectileGun {
 
         itemLore.add(Text.get("weapon.lore.ally.title"), 12); // 4cd
         itemLore.add(Text.format("weapon.lore.ally.damage", this.mob.getDamage()), 12);
-        itemLore.add(Text.format("weapon.lore.ally.health", (int) this.mob.getLife()), 12);
+        itemLore.add(Text.format("weapon.lore.ally.health", (int) this.mob.getMaxHealth()), 12);
         itemLore.add(Text.format("weapon.lore.ally.lifespan", ((double) this.mob.getLifespan() / 20)), 12);
     }
 

@@ -1,0 +1,78 @@
+package fr.theobosse.shotcave.loot.random_laws;
+
+import fr.theobosse.shotcave.api.loots.ILootEntry;
+import fr.theobosse.shotcave.api.loots.IRandomLaw;
+import fr.theobosse.shotcave.loot.loot_entries.LootEntryLootTable;
+import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.GameMath;
+import org.bukkit.Location;
+import org.bukkit.entity.Item;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+
+public class RandomLawWeighted implements IRandomLaw {
+    private final int minQuantity;
+    private final int maxQuantity;
+
+    public RandomLawWeighted(int minQuantity, int maxQuantity) {
+        if (minQuantity == 0 && maxQuantity == 0) {
+            DebugUtil.warning("RandomLawWeighted.<init>: called with quantity of 0");
+        }
+        this.minQuantity = minQuantity;
+        this.maxQuantity = maxQuantity;
+    }
+
+    public ArrayList<ItemStack> getRandomItems(ArrayList<ILootEntry> lootEntries) {
+        ArrayList<ItemStack> itemStackList = new ArrayList<>();
+        int sumWeights = 0;
+        for (ILootEntry lootEntry : lootEntries) {
+            sumWeights += lootEntry.getWeight();
+        }
+
+        if (sumWeights == 0) {
+            DebugUtil.warning("RandomLawWeighted.getRandomItems: sum of loot weights is 0");
+            return itemStackList;
+        }
+
+        int quantity = GameMath.randint(this.minQuantity, this.maxQuantity);
+        for (int i = 0; i < quantity; i++) {
+            ILootEntry lootEntry = this.getRandomWeightedEntry(lootEntries, sumWeights);
+            if (lootEntry instanceof LootEntryLootTable lootTable) {
+                itemStackList.addAll(lootTable.getItemStackList());
+            } else {
+                itemStackList.add(lootEntry.getItemStack());
+            }
+        }
+
+        return itemStackList;
+    }
+
+    public ArrayList<Item> dropRandomItems(ArrayList<ILootEntry> lootEntries, Location location, boolean showNametags) {
+        ArrayList<Item> drops = new ArrayList<>();
+        int sumWeights = 0;
+        for (ILootEntry lootEntry : lootEntries)
+            sumWeights += lootEntry.getWeight();
+
+        int quantity = GameMath.randint(this.minQuantity, this.maxQuantity);
+        for (int i = 0; i < quantity; i++) {
+            drops.addAll(this.getRandomWeightedEntry(lootEntries, sumWeights).dropItems(location, showNametags));
+        }
+        return drops;
+    }
+
+    private ILootEntry getRandomWeightedEntry(ArrayList<ILootEntry> lootEntries, int sumWeights) {
+        int randomValue = GameMath.randint(1, sumWeights);
+        int cursor = 0;
+        for (ILootEntry lootEntry : lootEntries) {
+            int currentWeight = lootEntry.getWeight();
+            if (cursor < randomValue && randomValue <= cursor + currentWeight)
+                return lootEntry;
+            cursor += currentWeight;
+        }
+
+        // Loot table getRandomItem exceeded bounds: this should NEVER happen!
+        DebugUtil.warning("RandomLawWeighted.getRandomWeightedEntry: random weighted exceeded bounds; this should NOT happen!! Returning first loot entry in list.");
+        return lootEntries.get(0);
+    }
+}

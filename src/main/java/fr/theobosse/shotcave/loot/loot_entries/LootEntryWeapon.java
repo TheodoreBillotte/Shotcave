@@ -1,0 +1,24 @@
+package fr.theobosse.shotcave.loot.loot_entries;
+
+import fr.theobosse.shotcave.objects.weapons.Weapon;
+import fr.theobosse.shotcave.tools.DebugUtil;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.inventory.ItemStack;
+
+public class LootEntryWeapon extends LootEntryCollectibleItem {
+    private final String weaponType;
+
+    public LootEntryWeapon(ConfigurationSection config) {
+        super(config);
+        this.weaponType = config.getString("weapon-type", "Pistol");
+    }
+
+    public ItemStack getItemStack() {
+        Weapon weapon = Weapon.getWeapon(this.weaponType);
+        if (weapon == null) {
+            DebugUtil.warning("LootEntryWeapon.getItemStack: weapon of type '" + this.weaponType + "' is null. Returning null.");
+            return null;
+        }
+        return weapon.build(); // /!\ may be null
+    }
+}

@@ -33,8 +33,8 @@ public class ShopKeeper extends Enemy {
     }
 
     @Override
-    public void onDamage(@NotNull Damageable hitEntity, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
-        super.onDamage(hitEntity, attacker, amount, reason, damageLocation, isBonusDamage);
+    public void damage(@NotNull Damageable hitEntity, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
+        super.damage(hitEntity, attacker, amount, reason, damageLocation, isBonusDamage);
 
         if (attacker instanceof Player && hitEntity instanceof Mob victim) {
 

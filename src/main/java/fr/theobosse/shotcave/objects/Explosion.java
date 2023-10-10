@@ -65,7 +65,7 @@ public class Explosion {
                 }
 
                 if (enemy instanceof TNTZombie) {
-                    enemy.die(ent);
+                    enemy.kill(ent);
                 }
             }
         }

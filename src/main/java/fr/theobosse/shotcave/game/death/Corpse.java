@@ -160,7 +160,7 @@ class CorpseRunnable extends BukkitRunnable {
         // Kill player after delay is over AND no player is reviving
         if (remainingTime < 0 && !hasPlayerReviving) {
             game.broadcast(Text.format("game.player-died", faintedPlayer.getDisplayName()));
-            faintedGamePlayer.onDeath();
+            faintedGamePlayer.killPlayer();
 
             this.stop();
         }

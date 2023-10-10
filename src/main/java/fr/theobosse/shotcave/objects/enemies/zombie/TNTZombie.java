@@ -31,8 +31,8 @@ public class TNTZombie extends Enemy {
     }
 
     @Override
-    public boolean die(Entity entity) {
-        boolean success = super.die(entity);
+    public boolean kill(Entity entity) {
+        boolean success = super.kill(entity);
 
         if (!success) return false;
 

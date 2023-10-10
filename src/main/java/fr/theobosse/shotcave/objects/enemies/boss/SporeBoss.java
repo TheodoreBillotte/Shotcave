@@ -48,7 +48,7 @@ public class SporeBoss extends RunnableEnemy {
         if (location.distance(target.getLocation()) <= 15 && dataManager.getDouble("wave-cooldown") <= 0){
             int cooldown = 20 * 7;
 
-            if (enemy.getLife() / 2 >= dataManager.getDouble("life"))
+            if (enemy.getMaxHealth() / 2 >= dataManager.getDouble("life"))
                 cooldown = 20 * 4;
 
             dataManager.setDouble("wave-cooldown", cooldown);
@@ -73,13 +73,13 @@ public class SporeBoss extends RunnableEnemy {
             }
         }
 
-        if (dataManager.getDouble("slime-cooldown") <= 0 && enemy.getLife()*2/3 >= dataManager.getDouble("life")){
+        if (dataManager.getDouble("slime-cooldown") <= 0 && enemy.getMaxHealth()*2/3 >= dataManager.getDouble("life")){
             dataManager.setDouble("slime-cooldown", 20*10);
 
             for (Entity nearbyEntity : entity.getNearbyEntities(15, 2, 15)) {
                 if (nearbyEntity instanceof Player player){
                     int nbspawn = 3;
-                    if (enemy.getLife()/3 >= dataManager.getDouble("life"))
+                    if (enemy.getMaxHealth()/3 >= dataManager.getDouble("life"))
                         nbspawn = 5;
 
                     double step = (Math.PI * 2) / nbspawn;

@@ -44,8 +44,8 @@ public class BurningSkeleton extends RunnableEnemy {
     }
 
     @Override
-    public boolean die(Entity entity) {
-        boolean success = super.die(entity);
+    public boolean kill(Entity entity) {
+        boolean success = super.kill(entity);
 
         DataManager data = new DataManager(entity);
         ArrayList<Location> fireLocations = TextUtil.getCoordinateList(data.getString("fire-blocks"), entity.getWorld());

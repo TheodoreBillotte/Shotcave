@@ -44,6 +44,6 @@ public class BatEnemy extends RunnableEnemy {
                 witch.getWidth()/2, witch.getHeight()/2, witch.getWidth()/2, 0
         );
 
-        this.die(entity);
+        this.kill(entity);
     }
 }

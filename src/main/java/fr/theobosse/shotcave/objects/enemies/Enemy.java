@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.objects.enemies;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IEnemy;
 import fr.theobosse.shotcave.game.Game;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.loot.LootTableManager;
@@ -53,7 +54,7 @@ import java.util.Objects;
  * "Abstract" class for an enemy. Does not store value for a specific entity, but rather generic data about a
  * type of enemy. For data specific to an entity, use a DataManager.
  */
-public abstract class Enemy {
+public abstract class Enemy implements IEnemy {
     public static final double HEADSHOT_MULTIPLIER = 1.5;
     private static final double FIRE_TYPE_FROST_DAMAGE_MULTIPLIER = 2;
 
@@ -66,13 +67,13 @@ public abstract class Enemy {
     private final String id;
     private final EntityType entityType;
     private final ConfigurationSection section;
-    private final Boolean isMean;
+    private final boolean isMean;
     private final boolean isBaby;
     private final boolean isInvisible;
     private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
-    private final String particle;
+    private final Particle particle;
     private final String passengerId;
     private final boolean showHP;
 
@@ -91,6 +92,7 @@ public abstract class Enemy {
     private final boolean hasSaddle;
 
     public Enemy(ConfigurationSection config) {
+        Particle particleValue;
         this.section = config;
 
         this.id = config.getCurrentPath();
@@ -119,7 +121,13 @@ public abstract class Enemy {
         this.requiresHeadshot = config.getBoolean("requires-headshot", false);
         this.headSize = config.getDouble("head-size", 0.25);
 
-        this.particle = config.getString("particle", "null");
+        try {
+            particleValue = Particle.valueOf(config.getString("particle", "null"));
+        } catch (IllegalArgumentException ignored) {
+            particleValue = null;
+        }
+
+        this.particle = particleValue;
         this.showHP = config.getBoolean("show-hp", true);
 
         this.size = config.getInt("size", 1);
@@ -282,7 +290,7 @@ public abstract class Enemy {
         return assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
     }
 
-    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
+    protected Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
         DataManager dataManager = new DataManager(entity);
         GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
         dataManager.setString("type", "enemy");
@@ -359,12 +367,11 @@ public abstract class Enemy {
         }
 
 
-        if (!Objects.equals(particle, "null")) {
-            Particle.valueOf(particle);
+        if (particle != null) {
             new BukkitRunnable() {
                 @Override
                 public void run() {
-                    entity.getWorld().spawnParticle(Particle.valueOf(particle), entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
+                    entity.getWorld().spawnParticle(particle, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
                     if (entity.isDead()) {
                         this.cancel();
                     }
@@ -423,7 +430,7 @@ public abstract class Enemy {
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
                     as.remove();
-                    die(mob);
+                    kill(mob);
                 }
 
                 if (mob instanceof Wolf wolf && wolf.isSitting()) {
@@ -505,7 +512,7 @@ public abstract class Enemy {
             DebugUtil.warning("Enemy.setBaseSpeed: no movement speed attribute is present");
     }
 
-    public boolean die(Entity entity) {
+    public boolean kill(Entity entity) {
         if (entity.isDead()) return false;
 
         DataManager data = new DataManager(entity);
@@ -549,7 +556,7 @@ public abstract class Enemy {
     }
 
     private void spawnDeathMobs(Location loc, boolean isImportant, Game game) {
-        if (!isDoDeathSpawn()) return;
+        if (!doDeathSpawn()) return;
         int spawnAmount = GameMath.randint(getMinEnemyDeathSpawn(), getMaxEnemyDeathSpawn());
         for (int i = 0; i < spawnAmount; i++) {
             this.enemyDeathSpawn.spawn(loc.clone().add(GameMath.randomDouble() * 0.1, 0, GameMath.randomDouble() * 0.1), game, false, null, isImportant);
@@ -572,26 +579,10 @@ public abstract class Enemy {
 
         damageable.damage(amount);
         damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        this.onDamage(damageable, attacker, amount, reason, damageLocation, damageInfo.isBonusDamage());
+        damage(damageable, attacker, amount, reason, damageLocation, damageInfo.isBonusDamage());
     }
 
-    public ExtraDamageInfo computeExtraDamage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
-        boolean isBonusDamage = false;
-        if (!this.requiresHeadshot && this.checkHeadshot(victim, damageLocation)) {
-            amount *= HEADSHOT_MULTIPLIER;
-            isBonusDamage = true;
-        }
-
-        if (reason == DamageReason.FROST && this.isFireType) {
-            amount *= FIRE_TYPE_FROST_DAMAGE_MULTIPLIER;
-            isBonusDamage = true;
-        }
-
-        // TODO: deal more ice damage to fire type enemies
-        return new ExtraDamageInfo(amount, isBonusDamage);
-    }
-
-    public void onDamage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
+    public void damage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
         if (attacker != null)
             Enemy.knockback(attacker, victim);
 
@@ -621,7 +612,7 @@ public abstract class Enemy {
         // Kill
         this.updateName(victim);
         if (life - amount <= 0) {
-            this.die(victim);
+            this.kill(victim);
         }
 
         // Effect interactions TODO: create an effect system
@@ -637,6 +628,22 @@ public abstract class Enemy {
             if (isBonusDamage) hitSoundPitch = 1.4f;
             player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, hitSoundPitch);
         }
+    }
+
+    public ExtraDamageInfo computeExtraDamage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        boolean isBonusDamage = false;
+        if (!this.requiresHeadshot && this.checkHeadshot(victim, damageLocation)) {
+            amount *= HEADSHOT_MULTIPLIER;
+            isBonusDamage = true;
+        }
+
+        if (reason == DamageReason.FROST && this.isFireType) {
+            amount *= FIRE_TYPE_FROST_DAMAGE_MULTIPLIER;
+            isBonusDamage = true;
+        }
+
+        // TODO: deal more ice damage to fire type enemies
+        return new ExtraDamageInfo(amount, isBonusDamage);
     }
 
     public static boolean isDamageInteractionLegal(@Nullable Entity attacker, @NotNull Entity victim) {
@@ -827,7 +834,7 @@ public abstract class Enemy {
         return lifespan;
     }
 
-    public double getLife() {
+    public double getMaxHealth() {
         return life;
     }
 
@@ -855,7 +862,7 @@ public abstract class Enemy {
         return maxEnemyDeathSpawn;
     }
 
-    public boolean isDoDeathSpawn() {
+    public boolean doDeathSpawn() {
         return doDeathSpawn;
     }
 
@@ -863,7 +870,7 @@ public abstract class Enemy {
         return range;
     }
 
-    public Boolean getMean() {
+    public boolean isMean() {
         return isMean;
     }
 
@@ -871,7 +878,7 @@ public abstract class Enemy {
         return headSize;
     }
 
-    public String getParticle() {
+    public Particle getParticle() {
         return particle;
     }
 
@@ -897,5 +904,21 @@ public abstract class Enemy {
 
     public boolean isShowHP() {
         return showHP;
+    }
+
+    public boolean isInvulnerable() {
+        return isInvulnerable;
+    }
+
+    public boolean isFireType() {
+        return isFireType;
+    }
+
+    public boolean isSilent() {
+        return isSilent;
+    }
+
+    public int getSize() {
+        return size;
     }
 }

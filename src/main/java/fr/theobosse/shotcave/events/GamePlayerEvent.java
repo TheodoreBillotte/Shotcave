@@ -42,7 +42,7 @@ public class GamePlayerEvent implements Listener {
         event.setDeathMessage(null);
 
         Location deathLocation = event.getEntity().getLocation();
-        gamePlayer.onFaint();
+        gamePlayer.faintPlayer();
         player.spigot().respawn();
         Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> player.teleport(deathLocation), 4);
     }
@@ -153,7 +153,7 @@ public class GamePlayerEvent implements Listener {
         GamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null) return;
         player.setGameMode(GameMode.ADVENTURE);
-        gamePlayer.onDeath();
+        gamePlayer.killPlayer();
     }
 
     @EventHandler

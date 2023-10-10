@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
 import fr.theobosse.shotcave.manager.GameManager;
@@ -19,7 +20,7 @@ import org.bukkit.potion.PotionEffectType;
 import javax.annotation.Nullable;
 import java.util.HashMap;
 
-public class GamePlayer {
+public class GamePlayer implements IGamePlayer {
 
     public final OfflinePlayer player;
     public final Game game;
@@ -49,7 +50,7 @@ public class GamePlayer {
         return gamePlayer != null && gamePlayer.isGhost();
     }
 
-    public void onFaint() {
+    public void faintPlayer() {
         Player player = this.player.getPlayer();
         if (player == null) return;
         this.state = PlayerState.FAINTED;
@@ -60,7 +61,7 @@ public class GamePlayer {
         this.enableGhostMode();
     }
 
-    public void onDeath() {
+    public void killPlayer() {
         Player player = this.player.getPlayer();
         if (player == null) return;
         this.state = PlayerState.DEAD;

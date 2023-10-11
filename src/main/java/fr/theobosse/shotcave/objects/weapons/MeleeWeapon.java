@@ -3,7 +3,6 @@ package fr.theobosse.shotcave.objects.weapons;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.tools.DebugUtil;
-import fr.theobosse.shotcave.tools.ItemBuilder;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;

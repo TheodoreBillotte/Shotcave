@@ -7,10 +7,10 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 
 import javax.annotation.Nullable;
 import java.util.UUID;
-import org.bukkit.entity.EntityType;
 
 public class EntityUtil {
 

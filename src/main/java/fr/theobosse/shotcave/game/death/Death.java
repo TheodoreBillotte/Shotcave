@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.game.death;
 
-import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.DebugUtil;
@@ -23,7 +23,7 @@ public class Death {
     public static double REVIVE_TIME_MILLIS = 5_000;
 
     public static Corpse onFaint(Player player) {
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null) {
             DebugUtil.warning("Death.onFaint: function called on player that is not in a game");
             return null;

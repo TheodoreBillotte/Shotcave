@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.generation.roomblocks;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.game.PendingEnemy;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.tools.DataManager;
@@ -18,11 +19,11 @@ public class SpawnerBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(Game game, Level level, Location loc, String data, Vector3i pos) {
+    public void spawnBlock(IGame game, Level level, Location loc, String data, Vector3i pos) {
         loc.getBlock().setType(Material.AIR);
         Enemy enemy = Enemy.getEnemy(data);
         if (enemy == null) return;
-        game.addPendingEnemy(level, new Game.PendingEnemy(enemy, loc.clone().add(.5, 0, .5)));
+        game.addPendingEnemy(level, new PendingEnemy(enemy, loc.clone().add(.5, 0, .5)));
     }
 
     @Override

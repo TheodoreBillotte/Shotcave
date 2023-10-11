@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.DamageReason;
@@ -117,7 +117,7 @@ public abstract class Gun extends Weapon {
 
         // Update lore
         this.update(itemStack);
-        Game game = GameManager.getGame(shooter);
+        IGame game = GameManager.getGame(shooter);
         Random random = game == null ? new Random() : game.getRandom();
 
         // Shoot bullet(s) (i.e. raycast, projectile, ...)

@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.generation.roomblocks;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.game.PendingShopDisplay;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.tools.DataManager;
@@ -19,7 +20,7 @@ public class ShopDisplayBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(Game game, Level level, Location loc, String data, Vector3i pos) {
+    public void spawnBlock(IGame game, Level level, Location loc, String data, Vector3i pos) {
         String[] split = data.split(",");
 
         String lootTableId = split[0];
@@ -39,7 +40,7 @@ public class ShopDisplayBlock implements RoomBlock {
             DebugUtil.warning("ShopDisplayBlock.spawnBlock: failed to get random items from loot table: " + lootTableId);
             return;
         }
-        game.addPendingShopDisplay(level, new Game.PendingShopDisplay(loc.clone().add(.5, 0, .5), lootTable, price));
+        game.addPendingShopDisplay(level, new PendingShopDisplay(loc.clone().add(.5, 0, .5), lootTable, price));
     }
 
     @Override

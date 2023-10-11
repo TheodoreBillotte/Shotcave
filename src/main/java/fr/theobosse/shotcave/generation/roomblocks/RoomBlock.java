@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.generation.roomblocks;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.generation.Level;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -10,7 +10,7 @@ public interface RoomBlock {
 
     String getNamespace();
 
-    void spawnBlock(Game game, Level level, Location loc, String data, Vector3i pos);
+    void spawnBlock(IGame game, Level level, Location loc, String data, Vector3i pos);
 
     String getData(Block block);
 

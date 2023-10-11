@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies.boss;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.enemies.RunnableEnemy;
 import fr.theobosse.shotcave.objects.enemies.custom_entities.ClimblessSpider;
@@ -18,7 +18,7 @@ public class Broodmother extends RunnableEnemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity spider = ClimblessSpider.spawn(loc);
         assignProperties(spider, game, isBoss, summoner, isImportant);
 
@@ -30,7 +30,7 @@ public class Broodmother extends RunnableEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Game game, Entity entity){
+    public void run(int deltaTimeTicks, IGame game, Entity entity){
         Location location = entity.getLocation();
 
         if (!(entity instanceof Mob mob) || mob.getTarget() == null)

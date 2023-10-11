@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
 import fr.theobosse.shotcave.manager.GameManager;
@@ -22,11 +23,11 @@ import java.util.HashMap;
 
 public class GamePlayer implements IGamePlayer {
 
-    public final OfflinePlayer player;
-    public final Game game;
-    public PlayerState state;
-    public Corpse corpse;
-    public boolean isGhost;
+    private final OfflinePlayer player;
+    private final Game game;
+    private PlayerState state;
+    private Corpse corpse;
+    private boolean isGhost;
 
     public GamePlayer(Player player, Game game) {
         this.player = player;
@@ -35,7 +36,7 @@ public class GamePlayer implements IGamePlayer {
         this.corpse = null;
     }
 
-    public Game getGame() {
+    public IGame getGame() {
         return game;
     }
 
@@ -43,11 +44,27 @@ public class GamePlayer implements IGamePlayer {
         return player;
     }
 
+    public Corpse getCorpse() {
+        return corpse;
+    }
+
+    public String getName() {
+        return player.getName();
+    }
+
     public static boolean isPlayerGhost(Entity entity) {
         if (!(entity instanceof Player player))
             return false;
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
         return gamePlayer != null && gamePlayer.isGhost();
+    }
+
+    public void setGhost(boolean ghost) {
+        isGhost = ghost;
+    }
+
+    public void setState(PlayerState state) {
+        this.state = state;
     }
 
     public void faintPlayer() {
@@ -116,7 +133,7 @@ public class GamePlayer implements IGamePlayer {
         return entity instanceof Player player && isAttackable(player);
     }
     public static boolean isAttackable(Player player) {
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null)
             return player.getGameMode().equals(GameMode.ADVENTURE) || player.getGameMode().equals(GameMode.SURVIVAL);
 

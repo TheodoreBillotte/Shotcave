@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies.boss;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.objects.enemies.BeeEnemy;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
@@ -44,7 +44,7 @@ public class BeeQueen extends BeeEnemy {
     }
 
     @Override
-    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
+    public Entity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
         Entity newEntity = super.assignProperties(entity, game, isBoss, summoner, isImportant);
         assert newEntity instanceof Bee;
         Bee bee = (Bee) newEntity;
@@ -62,7 +62,7 @@ public class BeeQueen extends BeeEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Game game, Entity entity) {
+    public void run(int deltaTimeTicks, IGame game, Entity entity) {
         super.run(deltaTimeTicks, game, entity);
 
         if (!(entity instanceof Bee bee))
@@ -85,7 +85,7 @@ public class BeeQueen extends BeeEnemy {
         }
     }
 
-    private void spawnHoney(Game game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
+    private void spawnHoney(IGame game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
         Enemy honeyPatch = Enemy.getEnemy("HoneyPatch");
         assert honeyPatch != null;
 
@@ -104,7 +104,7 @@ public class BeeQueen extends BeeEnemy {
         }
     }
 
-    private void spawnSwarm(Game game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
+    private void spawnSwarm(IGame game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
         Enemy swarmEnemy = Enemy.getEnemy(swarmEnemyId);
         assert swarmEnemy != null;
 
@@ -118,7 +118,7 @@ public class BeeQueen extends BeeEnemy {
         }
     }
 
-    private void shootDarts(Game game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
+    private void shootDarts(IGame game, int deltaTimeTicks, Bee bee, DataManager dataManager) {
         dataManager.sub("dart-delay", deltaTimeTicks);
 
         Weapon dartWeapon = Weapon.getWeapon(this.dartWeaponId);

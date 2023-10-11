@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects;
 
-import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.collectibles.CollectInfo;
@@ -91,8 +91,8 @@ public class ShopDisplay {
             return false;
 
         int price = itemData.getInt("price");
-        GamePlayer gameBuyer = GameManager.getGamePlayer(buyer);
-        Game game = gameBuyer.getGame();
+        IGamePlayer gameBuyer = GameManager.getGamePlayer(buyer);
+        IGame game = gameBuyer.getGame();
         if (game == null) {
             UIManager.newNotification(buyer, Text.get("command.game.not-in-game"));
             return false;
@@ -120,7 +120,7 @@ public class ShopDisplay {
         return false;
     }
 
-    private static boolean attemptToGiveItem(GamePlayer gameBuyer, Item item) {
+    private static boolean attemptToGiveItem(IGamePlayer gameBuyer, Item item) {
         Player buyer = gameBuyer.getPlayer().getPlayer();
         if (buyer == null)
             return false;

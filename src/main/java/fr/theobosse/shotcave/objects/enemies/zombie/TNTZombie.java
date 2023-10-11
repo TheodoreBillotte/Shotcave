@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies.zombie;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.Explosion;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.tools.DataManager;
@@ -21,7 +21,7 @@ public class TNTZombie extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
 
         DataManager data = new DataManager(entity);

@@ -1,6 +1,7 @@
-package fr.theobosse.shotcave.generation.generators;
+package fr.theobosse.shotcave.api.generation;
 
 import fr.theobosse.shotcave.generation.DungeonGenerator;
+import fr.theobosse.shotcave.generation.generators.MazeInfo;
 import org.joml.Vector3i;
 
 import java.util.Random;

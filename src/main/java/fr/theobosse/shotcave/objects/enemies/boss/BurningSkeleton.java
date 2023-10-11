@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies.boss;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.enemies.RunnableEnemy;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.TextUtil;
@@ -23,7 +23,7 @@ public class BurningSkeleton extends RunnableEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Game game, Entity entity) {
+    public void run(int deltaTimeTicks, IGame game, Entity entity) {
         Location location = entity.getLocation();
         Block block = entity.getLocation().getBlock();
 
@@ -57,7 +57,7 @@ public class BurningSkeleton extends RunnableEnemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
 
         DataManager data = new DataManager(entity);

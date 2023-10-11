@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.events;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.DamageReason;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
@@ -73,7 +73,7 @@ public class ProjectileLandingEvent implements Listener {
         if (player == null) return;
         if (enemy == null) return;
 
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         Entity ally = enemy.spawn(location, game, player);
 
         if (ally instanceof Tameable tameable) {

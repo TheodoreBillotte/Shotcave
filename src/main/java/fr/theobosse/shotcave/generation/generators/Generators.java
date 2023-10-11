@@ -1,5 +1,7 @@
 package fr.theobosse.shotcave.generation.generators;
 
+import fr.theobosse.shotcave.api.generation.Generator;
+
 import java.util.HashMap;
 
 public class Generators {

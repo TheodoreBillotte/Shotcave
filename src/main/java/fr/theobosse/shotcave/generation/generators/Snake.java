@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.generation.generators;
 
+import fr.theobosse.shotcave.api.generation.Generator;
 import fr.theobosse.shotcave.generation.DungeonGenerator;
 import fr.theobosse.shotcave.generation.Level;
 import org.bukkit.util.Vector;

@@ -1,13 +1,16 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.game.GameState;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.game.PendingEnemy;
+import fr.theobosse.shotcave.api.game.PendingShopDisplay;
 import fr.theobosse.shotcave.generation.DungeonGenerator;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.generation.generators.MazeInfo;
-import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.EntityUtil;
@@ -25,16 +28,16 @@ import org.joml.Vector3i;
 
 import java.util.*;
 
-public class Game {
+public class Game implements IGame {
 
     private final List<MazeInfo> generationInfos = new ArrayList<>();
     private final List<Entity> entities = new ArrayList<>();
     private final GameStructure structure;
-    private final List<GamePlayer> players;
+    private final List<IGamePlayer> players;
     private Location dungeonStart;
     private final Location dungeonLoc;
     private final GameRunnable runnable;
-    private final OfflinePlayer host;
+    private final GamePlayer host;
     private final Location dungeonSpawn;
     private final BossBar progressBossBar;
     private final Random random;
@@ -61,7 +64,7 @@ public class Game {
         this.structure = structure;
         this.scoreboardManager = new GameScoreboardManager(this);
         this.players = new ArrayList<>();
-        this.host = host;
+        this.host = new GamePlayer(host, this);
         this.state = GameState.WAITING;
         this.currentLevel = 0;
         this.runnable = new GameRunnable(this);
@@ -142,15 +145,20 @@ public class Game {
             dungeonStart = dungeonLoc.clone().add(startPos, 1 - startLevel.getRoomHeight(), startPos);
             Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
                 beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
-                if (host.isOnline())
-                    join(host.getPlayer());
+                addGamePlayer(this.host);
+                if (host.getPlayer().isOnline()) {
+                    Player player = host.getPlayer().getPlayer();
+                    if (player == null) return;
+                    teleportToLevel(player);
+                    player.setGameMode(GameMode.ADVENTURE);
+                }
             });
         });
     }
 
     private double calculateOffset() {
-        Game farthestGame = null;
-        for (Game game : GameManager.getGames().values()) {
+        IGame farthestGame = null;
+        for (IGame game : GameManager.getGames().values()) {
             if (game == this) continue;
             if (farthestGame == null || game.getDungeonLoc().getX() > farthestGame.getDungeonLoc().getX())
                 farthestGame = game;
@@ -174,16 +182,12 @@ public class Game {
         return structure;
     }
 
-    public List<GamePlayer> getPlayers() {
+    public List<IGamePlayer> getPlayers() {
         return players;
     }
 
-    public OfflinePlayer getHost() {
+    public IGamePlayer getHost() {
         return host;
-    }
-
-    public GameRunnable getRunnable() {
-        return runnable;
     }
 
     public int getCurrentLevel() {
@@ -280,6 +284,14 @@ public class Game {
         players.add(gamePlayer);
     }
 
+    private void addGamePlayer(GamePlayer gamePlayer) {
+        GameManager.addPlayer(gamePlayer);
+        gamePlayer.reset();
+        players.add(gamePlayer);
+        if (gamePlayer.getPlayer().getPlayer() != null)
+            gamePlayer.getPlayer().getPlayer().getInventory().clear();
+    }
+
     public void addEntity(Entity entity) {
         entities.add(entity);
     }
@@ -289,9 +301,9 @@ public class Game {
     }
 
     public void removePlayer(Player player) {
-        Optional<GamePlayer> optionalGamePlayer = players.stream().filter(filter -> filter.getPlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
+        Optional<IGamePlayer> optionalGamePlayer = players.stream().filter(filter -> filter.getPlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
         if (optionalGamePlayer.isEmpty()) return;
-        GamePlayer gamePlayer = optionalGamePlayer.get();
+        IGamePlayer gamePlayer = optionalGamePlayer.get();
         GameManager.removePlayer(gamePlayer);
         players.remove(gamePlayer);
 
@@ -326,8 +338,8 @@ public class Game {
         player.teleport(dungeonStart);
     }
 
-    public GamePlayer getGamePlayer(Player player) {
-        for (GamePlayer gamePlayer : players) {
+    public IGamePlayer getGamePlayer(Player player) {
+        for (IGamePlayer gamePlayer : players) {
             if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
                 return gamePlayer;
         }
@@ -346,7 +358,7 @@ public class Game {
             return;
         }
 
-        if (player == host) {
+        if (player == host.getPlayer()) {
             Text.sendMessage(player, "game.cannot-leave-host");
             return;
         }
@@ -354,7 +366,7 @@ public class Game {
         removePlayer(player);
         player.teleport(structure.getLobby());
 
-        Player hostPlayer = getHost().getPlayer();
+        Player hostPlayer = getHost().getPlayer().getPlayer();
         players.forEach(gamePlayer -> {
             if (!gamePlayer.getPlayer().isOnline()) return;
             Player receiver = gamePlayer.getPlayer().getPlayer();
@@ -376,7 +388,7 @@ public class Game {
             return;
         }
 
-        if (player != host) {
+        if (player != host.getPlayer()) {
             Text.sendMessage(player, "game.cannot-disband-host");
             return;
         }
@@ -392,16 +404,16 @@ public class Game {
     }
 
     public void start() {
+        Player host = this.host.getPlayer().getPlayer();
+        if (host == null) return;
         if (!generationDone) {
             queueStart = true;
-            if (host.isOnline())
-                Objects.requireNonNull(host.getPlayer()).sendMessage(Text.get("game.generation-not-done"));
+            host.sendMessage(Text.get("game.generation-not-done"));
             return;
         }
 
         if (state != GameState.WAITING) {
-            if (host.isOnline())
-                Objects.requireNonNull(host.getPlayer()).sendMessage(Text.get("game.already-started"));
+            host.sendMessage(Text.get("game.already-started"));
             return;
         }
 
@@ -460,8 +472,8 @@ public class Game {
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
             gamePlayer.refillHealth();
-            if (gamePlayer.corpse != null)
-                gamePlayer.corpse.cancel();
+            if (gamePlayer.getCorpse() != null)
+                gamePlayer.getCorpse().cancel();
         });
 
         if (runnable != null && !runnable.isCancelled() && state == GameState.IN_GAME)
@@ -477,8 +489,8 @@ public class Game {
     private void exit() {
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
-            if (gamePlayer.corpse != null)
-                gamePlayer.corpse.cancel();
+            if (gamePlayer.getCorpse() != null)
+                gamePlayer.getCorpse().cancel();
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
             player.teleport(structure.getLobby());
@@ -580,11 +592,11 @@ public class Game {
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
-            if (gamePlayer.state == PlayerState.DEAD) {
+            if (gamePlayer.getState() == PlayerState.DEAD) {
                 gamePlayer.revive(null, newStart);
                 gamePlayer.refillHealth();
                 structure.getEquipments().giveItems(player);
-            } else if (gamePlayer.state == PlayerState.FAINTED) {
+            } else if (gamePlayer.getState() == PlayerState.FAINTED) {
                 gamePlayer.revive(null, newStart);
             }
             teleportToLevel(player);
@@ -599,7 +611,7 @@ public class Game {
 
         if (pendingEnemies != null) {
             pendingEnemies.forEach(pendingEnemy -> {
-                Entity entity = pendingEnemy.enemy.spawn(pendingEnemy.location);
+                Entity entity = pendingEnemy.enemy().spawn(pendingEnemy.location());
                 if (entity == null) return;
                 entities.add(entity);
             });
@@ -608,12 +620,12 @@ public class Game {
 
         if (pendingShopDisplays != null) {
             pendingShopDisplays.forEach(pendingShopDisplay ->
-                    entities.add(ShopDisplay.spawn(pendingShopDisplay.location, pendingShopDisplay.lootTable, pendingShopDisplay.price)));
+                    entities.add(ShopDisplay.spawn(pendingShopDisplay.location(), pendingShopDisplay.lootTable(), pendingShopDisplay.price())));
             pendingShopDisplays.clear();
         }
     }
 
-    private void clearMobs() {
+    public void clearMobs() {
         entities.forEach(e -> {
             if (e != null) e.remove();
         });
@@ -651,9 +663,9 @@ public class Game {
         sendTitle("§l§6" + Text.format("game.level-title", level.getWorldLevelName()), "§7" + level.getWorldName());
     }
 
-    public List<GamePlayer> getAlivePlayers() {
-        List<GamePlayer> list = new ArrayList<>();
-        for (GamePlayer player : players) {
+    public List<IGamePlayer> getAlivePlayers() {
+        List<IGamePlayer> list = new ArrayList<>();
+        for (IGamePlayer player : players) {
             if (player.getState() == PlayerState.ALIVE) {
                 list.add(player);
             }
@@ -710,15 +722,5 @@ public class Game {
     public boolean isQueueStart() {
         return queueStart;
     }
-
-    public enum GameState {
-        WAITING,
-        STARTING,
-        IN_GAME,
-        ENDING
-    }
-
-    public record PendingEnemy(Enemy enemy, Location location) { }
-    public record PendingShopDisplay(Location location, LootTableManager lootTable, int price) { }
 
 }

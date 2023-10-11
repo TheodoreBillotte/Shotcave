@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons.raycast_gun;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.objects.weapons.Gun;
@@ -76,7 +76,7 @@ public class RaycastGun extends Gun {
      */
     public void shootTravellingBullet(LivingEntity shooter, Vector shootDirection) {
         Location eyeLocation = shooter.getEyeLocation();
-        Game game = GameManager.getGame(shooter);
+        IGame game = GameManager.getGame(shooter);
 
         if (game != null) {
             game.newTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);

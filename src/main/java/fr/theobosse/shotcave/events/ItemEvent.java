@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.events;
 
-import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.objects.collectibles.CollectMethod;
@@ -14,7 +14,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.ItemDespawnEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.RayTraceResult;
 
 public class ItemEvent implements Listener {
@@ -94,7 +93,7 @@ public class ItemEvent implements Listener {
             return;
 
         // Check if player is not ghost
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer != null && gamePlayer.isGhost()) {
             event.setCancelled(true);
             return;

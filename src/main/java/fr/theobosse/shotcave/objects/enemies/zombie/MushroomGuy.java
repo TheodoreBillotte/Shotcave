@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies.zombie;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.DamageReason;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
@@ -39,7 +39,7 @@ public class MushroomGuy extends Enemy {
                 return;
             }
 
-            Game game = data.containsString("game") ? GameManager.getGame(data.getString("game")) : null;
+            IGame game = data.containsString("game") ? GameManager.getGame(data.getString("game")) : null;
             boolean isImportant = data.containsString("important") && data.getBoolean("important");
 
             sporeEnemy.spawn(victim.getLocation(), game, false, null, isImportant);

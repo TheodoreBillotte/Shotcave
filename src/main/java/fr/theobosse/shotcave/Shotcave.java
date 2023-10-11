@@ -1,5 +1,7 @@
 package fr.theobosse.shotcave;
 
+import fr.theobosse.shotcave.api.IShotcave;
+import fr.theobosse.shotcave.api.generation.Generator;
 import fr.theobosse.shotcave.commands.*;
 import fr.theobosse.shotcave.commands.shotcave.CommandBuilder;
 import fr.theobosse.shotcave.commands.shotcave.ShotCaveCommand;
@@ -26,7 +28,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Objects;
 
-public final class Shotcave extends JavaPlugin {
+public final class Shotcave extends JavaPlugin implements IShotcave {
 
     public static Shotcave instance;
 
@@ -36,15 +38,15 @@ public final class Shotcave extends JavaPlugin {
         PluginManager pm = getServer().getPluginManager();
 
         // ROOM BLOCKS
-        RoomBlocks.register(new ShopDisplayBlock());
-        RoomBlocks.register(new SpawnerBlock());
-        RoomBlocks.register(new LootcrateBlock());
-        RoomBlocks.register(new MinecraftBlock());
-        RoomBlocks.register(new SkullBlock());
+        registerRoomBlock(new ShopDisplayBlock());
+        registerRoomBlock(new SpawnerBlock());
+        registerRoomBlock(new LootcrateBlock());
+        registerRoomBlock(new MinecraftBlock());
+        registerRoomBlock(new SkullBlock());
 
         // GENERATORS
-        Generators.addGenerator("TRAVELER", Traveler.class);
-        Generators.addGenerator("SNAKE", Snake.class);
+        addGenerator("TRAVELER", Traveler.class);
+        addGenerator("SNAKE", Snake.class);
 
         // CONFIGS
         Configs.register("config");
@@ -79,7 +81,6 @@ public final class Shotcave extends JavaPlugin {
         pm.registerEvents(new BlockGameEvent(), this);
         pm.registerEvents(new GamePlayerEvent(), this);
         pm.registerEvents(new GhostEvent(), this);
-        pm.registerEvents(new PlayerInventoryEvent(), this);
         pm.registerEvents(new LootCrateEvent(), this);
         pm.registerEvents(new EnemiesEvent(), this);
         pm.registerEvents(new WeaponEvent(), this);
@@ -118,7 +119,7 @@ public final class Shotcave extends JavaPlugin {
         registerNewCommand("loottable", new LootTableCommand());
     }
 
-    private void registerNewCommand(String name, CommandExecutor executor) {
+    public void registerNewCommand(String name, CommandExecutor executor) {
         CommandBuilder builder = new CommandBuilder(name)
                 .setUsage("command." + name + ".usage")
                 .setDescription("command." + name + ".description")
@@ -129,5 +130,13 @@ public final class Shotcave extends JavaPlugin {
             builder.setTabCompleter((TabCompleter) executor);
 
         ShotCaveCommand.registerCommand(builder);
+    }
+
+    public void addGenerator(String name, Class<? extends Generator> generator) {
+        Generators.addGenerator(name, generator);
+    }
+
+    public void registerRoomBlock(RoomBlock roomBlock) {
+        RoomBlocks.register(roomBlock);
     }
 }

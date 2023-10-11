@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies.effectcloud;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.Game;
 import fr.theobosse.shotcave.objects.enemies.RunnableEnemy;
 import fr.theobosse.shotcave.tools.ConfigUtils;
@@ -57,7 +58,7 @@ public class CustomEffectCloud extends RunnableEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Game game, Entity entity) {
+    public void run(int deltaTimeTicks, IGame game, Entity entity) {
         DataManager dataManager = new DataManager(entity);
 
         if (!(entity instanceof BlockDisplay display))

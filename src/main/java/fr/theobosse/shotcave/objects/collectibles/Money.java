@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.translation.Text;
@@ -33,7 +33,7 @@ public class Money extends CollectibleStack {
         if (!Collectible.isValidCollectible(item, "money"))
             return null;
 
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null)
             return null;
 

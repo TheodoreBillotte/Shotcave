@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.ui;
 
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.tools.TextUtil;
@@ -74,15 +74,15 @@ public class GameScoreboardManager {
         ));
         newLines.add(" ");
 
-        for (GamePlayer gamePlayer: game.getPlayers()) {
+        for (IGamePlayer gamePlayer: game.getPlayers()) {
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null)
                 continue;
 
-            switch (gamePlayer.state) {
+            switch (gamePlayer.getState()) {
                 case ALIVE -> newLines.add(player.getName() + "§r " + Text.format("health.label", (int) Math.round(player.getHealth())));
                 case REVIVING -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.reviving"));
-                case FAINTED -> newLines.add(player.getName() + "§r " + Text.format("game.sidebar.fainted", (int) (gamePlayer.corpse.getTimeLeftMillis()/1000) ));
+                case FAINTED -> newLines.add(player.getName() + "§r " + Text.format("game.sidebar.fainted", (int) (gamePlayer.getCorpse().getTimeLeftMillis()/1000) ));
                 case DEAD -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.dead"));
                 case SPECTATOR -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.spectator"));
             }

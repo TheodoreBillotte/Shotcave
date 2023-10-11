@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.events;
 
-import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.DebugUtil;
@@ -27,7 +27,7 @@ public class LootCrateEvent implements Listener {
             return;
         }
 
-        GamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
         if (gamePlayer == null)
             return;
         if (gamePlayer.isGhost())

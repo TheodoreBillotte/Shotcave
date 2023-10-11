@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies.spider;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.enemies.custom_entities.ClimblessSpider;
 import org.bukkit.Location;
@@ -14,7 +14,7 @@ public class MotherSpider extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity spider = ClimblessSpider.spawn(loc);
         assignProperties(spider, game, isBoss, summoner, isImportant);
 

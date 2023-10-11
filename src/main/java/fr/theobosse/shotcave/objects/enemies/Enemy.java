@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.objects.enemies;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IEnemy;
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.GameManager;
@@ -262,11 +262,11 @@ public abstract class Enemy implements IEnemy {
         return spawn(loc, null, isBoss, null);
     }
 
-    public Entity spawn(Location loc, Game game) {
+    public Entity spawn(Location loc, IGame game) {
         return spawn(loc, game, false, null);
     }
 
-    public Entity spawn(Location loc, Game game, boolean isImportant) {
+    public Entity spawn(Location loc, IGame game, boolean isImportant) {
         return spawn(loc, game, false, null, isImportant);
     }
 
@@ -274,15 +274,15 @@ public abstract class Enemy implements IEnemy {
         return spawn(loc, null, false, summoner);
     }
 
-    public Entity spawn(Location loc, Game game, LivingEntity summoner) {
+    public Entity spawn(Location loc, IGame game, LivingEntity summoner) {
         return spawn(loc, game, false, summoner);
     }
 
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner) {
+    public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
         return spawn(loc, game, isBoss, summoner, false);
     }
 
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         if (loc.getWorld() == null)
             return null;
 
@@ -290,7 +290,7 @@ public abstract class Enemy implements IEnemy {
         return assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
     }
 
-    protected Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
+    protected Entity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
         DataManager dataManager = new DataManager(entity);
         GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
         dataManager.setString("type", "enemy");
@@ -497,11 +497,11 @@ public abstract class Enemy implements IEnemy {
             );
     }
 
-    public void setBaseSpeed(@Nullable Game game, Mob mob) {
+    public void setBaseSpeed(@Nullable IGame game, Mob mob) {
         this.setSpeed(game, mob, this.speed);
     }
 
-    public void setSpeed(Game game, Mob mob, double speed) {
+    public void setSpeed(IGame game, Mob mob, double speed) {
         GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
 
         AttributeInstance attribute;
@@ -537,7 +537,7 @@ public abstract class Enemy implements IEnemy {
         for (Item item : loots) item.setVelocity(new Vector(0, 0, 0));
 
         if (data.containsString("game")) {
-            Game game = GameManager.getGame(data.getString("game"));
+            IGame game = GameManager.getGame(data.getString("game"));
             if (game != null) {
                 game.getEntities().removeIf(e -> e.getUniqueId().equals(entity.getUniqueId()) || e.isDead());
                 game.getEntities().addAll(loots);
@@ -555,7 +555,7 @@ public abstract class Enemy implements IEnemy {
         return true;
     }
 
-    private void spawnDeathMobs(Location loc, boolean isImportant, Game game) {
+    private void spawnDeathMobs(Location loc, boolean isImportant, IGame game) {
         if (!doDeathSpawn()) return;
         int spawnAmount = GameMath.randint(getMinEnemyDeathSpawn(), getMaxEnemyDeathSpawn());
         for (int i = 0; i < spawnAmount; i++) {

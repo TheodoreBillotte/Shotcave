@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
 import org.bukkit.Bukkit;
@@ -43,7 +44,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                 }
             }
             case "info" -> {
-                GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+                IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
                 if (gamePlayer == null) {
                     player.sendMessage("§cYou are not in a game!");
                     return false;
@@ -53,7 +54,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                 player.sendMessage("state: " + gamePlayer.getState());
             }
             case "revive" -> {
-                GamePlayer target = null;
+                IGamePlayer target = null;
                 if (args.length == 1) {
                     target = GameManager.getGamePlayer(player);
                     if (target == null)

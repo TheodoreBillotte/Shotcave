@@ -1,8 +1,9 @@
 package fr.theobosse.shotcave.generation;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.generation.Generator;
 import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.generation.generators.Generator;
 import fr.theobosse.shotcave.generation.generators.Generators;
 import fr.theobosse.shotcave.generation.generators.MazeInfo;
 import fr.theobosse.shotcave.tools.DebugUtil;
@@ -282,7 +283,7 @@ public class DungeonGenerator {
         }
     }
 
-    public static void spawnRoom(Game game, Level level, Room room, int rotation, Location loc, int roomPosX, int roomPosZ) {
+    public static void spawnRoom(IGame game, Level level, Room room, int rotation, Location loc, int roomPosX, int roomPosZ) {
         int x = loc.getBlockX();
         int y = loc.getBlockY();
         int z = loc.getBlockZ();

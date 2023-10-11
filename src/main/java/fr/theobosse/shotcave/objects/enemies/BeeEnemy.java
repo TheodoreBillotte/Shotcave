@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -14,7 +14,7 @@ public class BeeEnemy extends RunnableEnemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
         assert entity instanceof Bee;
         Bee bee = (Bee) entity;
@@ -26,7 +26,7 @@ public class BeeEnemy extends RunnableEnemy {
     }
 
     @Override
-    public void run(int deltaTimeTicks, Game game, Entity entity) {
+    public void run(int deltaTimeTicks, IGame game, Entity entity) {
         if (!(entity instanceof Bee bee))
             return;
 

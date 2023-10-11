@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -17,7 +17,7 @@ public class SlimeEnemy extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
         if (!(entity instanceof Slime slime))
             return entity;

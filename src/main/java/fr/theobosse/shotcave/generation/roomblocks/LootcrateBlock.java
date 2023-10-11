@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.generation.roomblocks;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import org.bukkit.Location;
@@ -15,7 +15,7 @@ public class LootcrateBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(Game game, Level level, Location loc, String data, Vector3i pos) {
+    public void spawnBlock(IGame game, Level level, Location loc, String data, Vector3i pos) {
         LootCrate lootCrate = LootCrate.getLootCrate(data);
         if (lootCrate == null) return;
         lootCrate.create(loc);

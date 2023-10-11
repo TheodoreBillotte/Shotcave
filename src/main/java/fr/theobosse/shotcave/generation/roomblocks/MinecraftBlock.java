@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.generation.roomblocks;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.tools.DebugUtil;
 import org.bukkit.Bukkit;
@@ -18,7 +18,7 @@ public class MinecraftBlock implements RoomBlock {
     }
 
     @Override
-    public void spawnBlock(Game game, Level level, Location loc, String data, Vector3i pos) {
+    public void spawnBlock(IGame game, Level level, Location loc, String data, Vector3i pos) {
         try {
             BlockData blockData = Bukkit.createBlockData("minecraft:" + data);
             if (isWallBlock(blockData)) {

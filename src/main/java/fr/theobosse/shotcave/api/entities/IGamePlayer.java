@@ -1,7 +1,8 @@
 package fr.theobosse.shotcave.api.entities;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.PlayerState;
+import fr.theobosse.shotcave.game.death.Corpse;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -11,8 +12,16 @@ import javax.annotation.Nullable;
 
 public interface IGamePlayer {
 
-    Game getGame();
+    IGame getGame();
     OfflinePlayer getPlayer();
+    Corpse getCorpse();
+    PlayerState getState();
+    String getName();
+    boolean isGhost();
+    boolean isAlive();
+
+    void setGhost(boolean ghost);
+    void setState(PlayerState state);
 
     void faintPlayer();
     void killPlayer();
@@ -28,9 +37,6 @@ public interface IGamePlayer {
 
     void hideToAllPlayers();
     void showToAllPlayers();
-
-    boolean isGhost();
-    PlayerState getState();
 
     boolean giveWeapon(ItemStack itemStack);
     boolean giveItem(ItemStack itemStack);

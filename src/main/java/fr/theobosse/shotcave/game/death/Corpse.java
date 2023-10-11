@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.game.death;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.PlayerState;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.translation.Text;
@@ -52,7 +52,7 @@ class CorpseRunnable extends BukkitRunnable {
     private final HashMap<Player, Long> revivingPlayers;
     private final ItemStack[] inventory;
 
-    private final Game game;
+    private final IGame game;
 
     public CorpseRunnable(Player player, ArmorStand armorStand, double deathTime, Location deathLocation) {
         this.faintedPlayer = player;
@@ -86,7 +86,7 @@ class CorpseRunnable extends BukkitRunnable {
     @Override
     public void run() {
         // Sanity checks
-        GamePlayer faintedGamePlayer = GameManager.getGamePlayer(faintedPlayer);
+        IGamePlayer faintedGamePlayer = GameManager.getGamePlayer(faintedPlayer);
         if (faintedGamePlayer == null) {
             this.stop();
             return;
@@ -119,7 +119,7 @@ class CorpseRunnable extends BukkitRunnable {
         for (Map.Entry<Player, Long> entry : this.revivingPlayers.entrySet()) {
             double playerReviveBeginning = entry.getValue();
             Player reviver = entry.getKey();
-            GamePlayer reviverGamePlayer = GameManager.getGamePlayer(reviver);
+            IGamePlayer reviverGamePlayer = GameManager.getGamePlayer(reviver);
 
             if (playerReviveBeginning != -1L && reviverGamePlayer != null && !reviverGamePlayer.isGhost()) {
                 hasPlayerReviving = true;
@@ -138,7 +138,7 @@ class CorpseRunnable extends BukkitRunnable {
 
                 // Revive fainted player
                 if (reviveProgress >= Death.REVIVE_TIME_MILLIS) {
-                    faintedGamePlayer.state = PlayerState.ALIVE;
+                    faintedGamePlayer.setState(PlayerState.ALIVE);
                     revivePlayer(faintedGamePlayer, reviver);
                     this.stop();
                     return;
@@ -148,9 +148,9 @@ class CorpseRunnable extends BukkitRunnable {
 
         // Set player state
         if (hasPlayerReviving)
-            faintedGamePlayer.state = PlayerState.REVIVING;
+            faintedGamePlayer.setState(PlayerState.REVIVING);
         else
-            faintedGamePlayer.state = PlayerState.FAINTED;
+            faintedGamePlayer.setState(PlayerState.FAINTED);
 
         this.armorStand.setCustomNameVisible(!hasPlayerReviving);
 
@@ -166,19 +166,19 @@ class CorpseRunnable extends BukkitRunnable {
         }
     }
 
-    private void revivePlayer(GamePlayer faintedGamePlayer, Player reviver) {
+    private void revivePlayer(IGamePlayer faintedGamePlayer, Player reviver) {
         reviver.resetTitle();
         faintedPlayer.resetTitle();
         faintedGamePlayer.revive(reviver, deathLocation);
-        faintedGamePlayer.state = PlayerState.ALIVE;
+        faintedGamePlayer.setState(PlayerState.ALIVE);
     }
 
     private void updateCrouchTimers(ArrayList<Entity> nearbySneakingPlayers) {
-        Game faintedGame = GameManager.getGame(faintedPlayer);
+        IGame faintedGame = GameManager.getGame(faintedPlayer);
 
         if (faintedGame == null) return;
 
-        for (GamePlayer iGamePlayer : faintedGame.getPlayers()) {
+        for (IGamePlayer iGamePlayer : faintedGame.getPlayers()) {
             Player iPlayer = iGamePlayer.getPlayer().getPlayer();
             if (iPlayer == null) continue;
             if (nearbySneakingPlayers.contains(iPlayer)) {

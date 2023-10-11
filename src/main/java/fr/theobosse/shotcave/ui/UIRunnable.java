@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.ui;
 
-import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
@@ -35,7 +35,7 @@ public class UIRunnable extends BukkitRunnable {
     public void run() {
         Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
         for (Player player : playerList) {
-            GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+            IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
 
             // Being a ghost overwrites everything
             StringBuilder message = new StringBuilder();

@@ -1,7 +1,9 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.game.GameState;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tools.Configs;
@@ -90,7 +92,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
                     return completions;
                 }
                 case "join", "info" -> {
-                    HashMap<String, Game> games = GameManager.getGames();
+                    HashMap<String, IGame> games = GameManager.getGames();
                     StringUtil.copyPartialMatches(args[1], games.keySet(), completions);
                     Collections.sort(completions);
                     return completions;
@@ -123,7 +125,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void nextLevel(Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -133,7 +135,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void infoGame(Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -146,14 +148,14 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         player.sendMessage(Text.format("command.game.info-mobs", game.getEntities().size()));
     }
 
-    private static String formatGamePlayers(List<GamePlayer> gamePlayers) {
+    private static String formatGamePlayers(List<IGamePlayer> gamePlayers) {
         //TOAD
         StringBuilder stringBuilder = new StringBuilder();
         for (int i = 0; i < gamePlayers.size(); i++) {
-            GamePlayer gamePlayer = gamePlayers.get(i);
+            IGamePlayer gamePlayer = gamePlayers.get(i);
             stringBuilder.append("§2").append(gamePlayer.getPlayer().getName());
 
-            if (gamePlayer.game.getHost() == gamePlayer.player.getPlayer())
+            if (gamePlayer.getGame().getHost() == gamePlayer)
                 stringBuilder.append(" ").append(Text.get("command.game.player-list-host"));
 
             if (i != gamePlayers.size()-1)
@@ -163,7 +165,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void clearGame(Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -182,13 +184,13 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void startGame(Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
         }
 
-        if (!game.getHost().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
             player.sendMessage(Text.get("command.game.not-host"));
             return;
         }
@@ -197,13 +199,13 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void restartGame(Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
         }
 
-        if (!game.getHost().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
             player.sendMessage(Text.get("command.game.not-host"));
             return;
         }
@@ -217,7 +219,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game != null) {
             player.sendMessage(Text.get("command.game.already-in-game"));
             return;
@@ -251,7 +253,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
             return;
@@ -286,7 +288,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game != null) {
             Text.sendMessage(player, "command.game.already-in-game");
             return;
@@ -304,7 +306,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (!game.getState().equals(Game.GameState.WAITING)) {
+        if (!game.getState().equals(GameState.WAITING)) {
             player.sendMessage("§cThis game has already started !");
             return;
         }
@@ -319,7 +321,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void leaveGame(Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
             return;
@@ -329,13 +331,13 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void disbandGame(Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
             return;
         }
 
-        if (!game.getHost().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
             Text.sendMessage(player, "command.game.not-host");
             return;
         }
@@ -344,18 +346,18 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void stopGame(Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
             return;
         }
 
-        if (!game.getHost().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
             Text.sendMessage(player, "command.game.not-host");
             return;
         }
 
-        if (game.getState().equals(Game.GameState.WAITING)) {
+        if (game.getState().equals(GameState.WAITING)) {
             Text.sendMessage(player, "command.game.not-started");
             return;
         }

@@ -1,11 +1,14 @@
 package fr.theobosse.shotcave.api.entities;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.DamageReason;
 import fr.theobosse.shotcave.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import org.bukkit.Location;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Damageable;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,15 +25,15 @@ public interface IEnemy extends IGameLivingEntity {
 
     Entity spawn(Location loc);
     Entity spawn(Location loc, boolean isBoss);
-    Entity spawn(Location loc, Game game);
-    Entity spawn(Location loc, Game game, boolean isImportant);
+    Entity spawn(Location loc, IGame game);
+    Entity spawn(Location loc, IGame game, boolean isImportant);
     Entity spawn(Location loc, LivingEntity summoner);
-    Entity spawn(Location loc, Game game, LivingEntity summoner);
-    Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner);
-    Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant);
+    Entity spawn(Location loc, IGame game, LivingEntity summoner);
+    Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner);
+    Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant);
 
-    void setBaseSpeed(@Nullable Game game, Mob mob);
-    void setSpeed(Game game, Mob mob, double speed);
+    void setBaseSpeed(@Nullable IGame game, Mob mob);
+    void setSpeed(IGame game, Mob mob, double speed);
     boolean kill(Entity entity);
 
     void damage(@NotNull Entity victim, @Nullable Entity attacker, double amount, DamageReason reason);

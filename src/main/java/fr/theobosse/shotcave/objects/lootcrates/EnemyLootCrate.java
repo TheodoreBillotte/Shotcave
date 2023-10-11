@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.lootcrates;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.tools.ConfigUtils;
@@ -34,7 +34,7 @@ public class EnemyLootCrate extends BlockLootCrate {
         int number = GameMath.randint(spawnNumberRange.x, spawnNumberRange.y);
         for (int i = 0; i < number; i++) {
             Entity spawned = this.spawnEnemy(block, opener);
-            Game game = GameManager.getGame(opener);
+            IGame game = GameManager.getGame(opener);
             if (spawned != null && game != null)
                 game.addEntity(spawned);
         }

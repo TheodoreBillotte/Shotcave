@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.DamageReason;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.DataManager;
@@ -21,7 +21,7 @@ public class ShopKeeper extends Enemy {
     }
 
     @Override
-    public Entity assignProperties(Entity entity, @Nullable Game game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
+    public Entity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
         Entity newEntity = super.assignProperties(entity, game, isBoss, summoner, false);
 
         DataManager dataManager = new DataManager(newEntity);

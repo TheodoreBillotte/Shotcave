@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
-import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
@@ -34,7 +34,7 @@ public class CollectibleItem extends Collectible {
 
     @Override
     public CollectInfo giveItem(Item item, Player player) {
-        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null) {
             player.getInventory().addItem(item.getItemStack());
         } else {

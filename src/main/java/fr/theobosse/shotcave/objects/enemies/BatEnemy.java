@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tools.GameUtil;
@@ -22,7 +22,7 @@ public class BatEnemy extends RunnableEnemy {
 //    }
 
     @Override
-    public void run(int deltaTimeTicks, Game game, Entity entity) {
+    public void run(int deltaTimeTicks, IGame game, Entity entity) {
         for (Entity nearbyEnt: entity.getNearbyEntities(this.getRange(), this.getRange(), this.getRange())) {
             if (nearbyEnt instanceof Player player && GamePlayer.isAttackable(player)) {
                 this.convertToWitch(entity);

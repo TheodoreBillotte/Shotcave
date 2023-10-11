@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.DamageReason;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
@@ -123,7 +123,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdKillBoss(Player player, String[] args) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null)
             return;
 
@@ -187,7 +187,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdTpBoss(Player player, String[] args) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
         if (game == null)
             return;
 

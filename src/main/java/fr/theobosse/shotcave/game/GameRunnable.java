@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.game;
 
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.generation.generators.MazeInfo;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
@@ -121,9 +122,9 @@ public class GameRunnable extends BukkitRunnable {
 
         if (state == LevelState.CLEARED) {
             MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
-            for (GamePlayer gamePlayer : game.getPlayers()) {
+            for (IGamePlayer gamePlayer : game.getPlayers()) {
                 Player player = gamePlayer.getPlayer().getPlayer();
-                if (player == null || player.isDead() || gamePlayer.isGhost)
+                if (player == null || player.isDead() || gamePlayer.isGhost())
                     continue;
                 if (player.getLocation().getBlockY() < info.exit().y - 1) {
                     state = LevelState.CLEARING;

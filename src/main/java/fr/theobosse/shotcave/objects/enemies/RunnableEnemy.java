@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.enemies;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 
@@ -12,5 +12,5 @@ public abstract class RunnableEnemy extends Enemy {
         this.isRunning = true;
     }
 
-    public abstract void run(int deltaTimeTicks, Game game, Entity entity);
+    public abstract void run(int deltaTimeTicks, IGame game, Entity entity);
 }

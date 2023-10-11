@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.enemies;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.Explosion;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.GameUtil;
@@ -13,7 +13,6 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
 import org.joml.Vector3f;
@@ -32,7 +31,7 @@ public class DynamiteEntity extends Enemy {
     }
 
     @Override
-    public Entity spawn(Location baseLoc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public Entity spawn(Location baseLoc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         Location sourceLoc = GameUtil.findLowestSolidBlock(baseLoc);
         sourceLoc = sourceLoc.clone().add(0, 0.1, 0);
 

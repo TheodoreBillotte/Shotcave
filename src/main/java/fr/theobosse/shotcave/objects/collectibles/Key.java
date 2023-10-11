@@ -1,10 +1,12 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
-import net.minecraft.nbt.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
@@ -29,7 +31,7 @@ public class Key extends CollectibleStack {
 
     @Override
     public CollectInfo giveItem(Item item, Player player) {
-        Game game = GameManager.getGame(player);
+        IGame game = GameManager.getGame(player);
 
         if (game != null) {
             int maxWeapons = game.getStructure().getMaxWeapons();

@@ -1,7 +1,8 @@
 package fr.theobosse.shotcave;
 
 import fr.theobosse.shotcave.api.IShotcave;
-import fr.theobosse.shotcave.api.generation.Generator;
+import fr.theobosse.shotcave.api.generation.generator.IGenerator;
+import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.commands.*;
 import fr.theobosse.shotcave.commands.shotcave.CommandBuilder;
 import fr.theobosse.shotcave.commands.shotcave.ShotCaveCommand;
@@ -132,11 +133,11 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         ShotCaveCommand.registerCommand(builder);
     }
 
-    public void addGenerator(String name, Class<? extends Generator> generator) {
+    public void addGenerator(String name, Class<? extends IGenerator> generator) {
         Generators.addGenerator(name, generator);
     }
 
-    public void registerRoomBlock(RoomBlock roomBlock) {
+    public void registerRoomBlock(IRoomBlock roomBlock) {
         RoomBlocks.register(roomBlock);
     }
 }

@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.objects;
+package fr.theobosse.shotcave.api.objects;
 
 public enum DamageReason {
     MELEE,

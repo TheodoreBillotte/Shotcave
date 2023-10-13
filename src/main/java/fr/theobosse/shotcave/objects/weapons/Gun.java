@@ -2,9 +2,11 @@ package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.objects.sounds.ISoundPlayer;
+import fr.theobosse.shotcave.api.objects.weapons.IGun;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.Armor;
-import fr.theobosse.shotcave.objects.DamageReason;
+import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tools.DataManager;
@@ -27,7 +29,7 @@ import java.util.Random;
 /**
  * Weapon that is capable of shooting and holding ammo.
  */
-public abstract class Gun extends Weapon {
+public abstract class Gun extends Weapon implements IGun {
     private final int maxAmmo;
     private final int ammoPerShot;
     private final boolean displayDamagePerSec;
@@ -261,11 +263,11 @@ public abstract class Gun extends Weapon {
         return burstDelay;
     }
 
-    public SoundPlayer getShootSound() {
+    public ISoundPlayer getShootSound() {
         return shootSound;
     }
 
-    public SoundPlayer getNoAmmoSound() {
+    public ISoundPlayer getNoAmmoSound() {
         return noAmmoSound;
     }
 }

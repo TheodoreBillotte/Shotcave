@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.objects;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.objects.IArmor;
 import fr.theobosse.shotcave.tools.*;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
@@ -11,12 +12,12 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
-public class Armor extends ItemStack {
+public class Armor extends ItemStack implements IArmor {
 
     public static final HashMap<String, Armor> armors = new HashMap<>();
     private final ConfigurationSection configSection;
@@ -31,7 +32,7 @@ public class Armor extends ItemStack {
     private final double summonLifeDuration;
     private final String id;
     private String name;
-    private ArrayList<String> lore;
+    private List<String> lore;
 
 
     public Armor(ConfigurationSection config) {
@@ -47,6 +48,7 @@ public class Armor extends ItemStack {
         this.cooldownReduction = config.getDouble("cooldown-reduction", 0);
         this.attackSpeed = config.getDouble("attack-speed", 0);
         this.summonLifeDuration = config.getDouble("summon-life-duration", 0);
+        this.lore = config.getStringList("lore");
 
         ConfigurationSection itemSection = config.getConfigurationSection("item");
 
@@ -274,7 +276,7 @@ public class Armor extends ItemStack {
         return itemStack;
     }
 
-    private double getDefense() {
+    public double getDefense() {
         return defense;
     }
 
@@ -306,7 +308,7 @@ public class Armor extends ItemStack {
         return maxHealth;
     }
 
-    public ArrayList<String> getLore() {
+    public List<String> getLore() {
         return lore;
     }
 

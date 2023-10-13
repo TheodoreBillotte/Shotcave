@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.events;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
-import fr.theobosse.shotcave.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.tools.DataManager;
 import org.bukkit.entity.Item;

@@ -2,13 +2,9 @@ package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.game.GameState;
-import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.game.PendingEnemy;
-import fr.theobosse.shotcave.api.game.PendingShopDisplay;
-import fr.theobosse.shotcave.generation.DungeonGenerator;
-import fr.theobosse.shotcave.generation.Level;
-import fr.theobosse.shotcave.generation.generators.MazeInfo;
+import fr.theobosse.shotcave.api.game.*;
+import fr.theobosse.shotcave.api.generation.MazeInfo;
+import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
@@ -72,7 +68,7 @@ public class Game implements IGame {
         this.money = 0;
         GameManager.addGame(this);
 
-        Level startLevel = structure.getLevels().get(0);
+        ILevel startLevel = structure.getLevels().get(0);
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getRoomHeight(), 1);
         this.random = new Random();
@@ -94,16 +90,16 @@ public class Game implements IGame {
 
     private void generate() {
         Bukkit.getScheduler().runTaskAsynchronously(Shotcave.instance, () -> {
-            Level startLevel = structure.getLevels().get(0);
+            ILevel startLevel = structure.getLevels().get(0);
             Location dungeonSpawn = this.dungeonSpawn.clone().add(0, startLevel.getRoomHeight(), 0);
 
             int i = 0;
             int startPos = 0;
             Vector3i previous = null;
             Vector offset = new Vector(0, 0, 0);
-            Level previousLevel = null;
+            ILevel previousLevel = null;
 
-            for (Level level : structure.getLevels()) {
+            for (ILevel level : structure.getLevels()) {
                 int size = structure.getDungeonSize() / level.getRoomSize();
                 dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
                 if (previous == null)
@@ -127,7 +123,7 @@ public class Game implements IGame {
                 if (i == 0) {
                     startPos = size / 2 * level.getRoomSize() + 1;
                     Location barrierPos = dungeonSpawn.clone();
-                    DungeonGenerator.GenerationRoomType[][] maze = info.maze();
+                    GenerationRoomType[][] maze = info.maze();
                     Vector3i entrance = info.entrance();
                     Bukkit.getScheduler().runTaskLater(Shotcave.instance, () ->
                             level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x / level.getRoomSize(),
@@ -250,12 +246,12 @@ public class Game implements IGame {
         this.levelSpawnedMobs += amount;
     }
 
-    public void addPendingEnemy(Level level, PendingEnemy pendingEnemy) {
+    public void addPendingEnemy(ILevel level, PendingEnemy pendingEnemy) {
         List<PendingEnemy> pendingEnemies = this.pendingEnemies.computeIfAbsent(level.getName(), k -> new ArrayList<>());
         pendingEnemies.add(pendingEnemy);
     }
 
-    public void addPendingShopDisplay(Level level, PendingShopDisplay pendingShopDisplay) {
+    public void addPendingShopDisplay(ILevel level, PendingShopDisplay pendingShopDisplay) {
         List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.computeIfAbsent(level.getName(), k -> new ArrayList<>());
         pendingShopDisplays.add(pendingShopDisplay);
     }
@@ -314,7 +310,7 @@ public class Game implements IGame {
     }
 
     public void teleportToLevel(Player player) {
-        Level level = structure.getLevels().get(currentLevel);
+        ILevel level = structure.getLevels().get(currentLevel);
         MazeInfo info = generationInfos.get(currentLevel);
         Location startPos = dungeonLoc.clone().add(
                 info.entrance().x + (double) (level.getRoomSize() / 2 - 1),
@@ -421,7 +417,7 @@ public class Game implements IGame {
         this.beginningStartTutorial.remove();
 
         setState(GameState.IN_GAME);
-        Level level = structure.getLevels().get(0);
+        ILevel level = structure.getLevels().get(0);
         MazeInfo info = generationInfos.get(0);
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x / level.getRoomSize(),
                 info.entrance().z / level.getRoomSize(), Material.GREEN_STAINED_GLASS, Material.AIR);
@@ -523,7 +519,7 @@ public class Game implements IGame {
     }
 
     public void levelCleared() {
-        Level level = structure.getLevels().get(currentLevel);
+        ILevel level = structure.getLevels().get(currentLevel);
         MazeInfo info = generationInfos.get(currentLevel);
         Location endPos = dungeonSpawn.clone().add(info.exit().x, 0, info.exit().z);
         endPos.setY(info.exit().y + 1);
@@ -547,7 +543,7 @@ public class Game implements IGame {
     }
 
     public void spawnBoss() {
-        Level level = structure.getLevels().get(currentLevel);
+        ILevel level = structure.getLevels().get(currentLevel);
         MazeInfo info = generationInfos.get(currentLevel);
 
         Location endPos = dungeonLoc.clone().add(
@@ -574,7 +570,7 @@ public class Game implements IGame {
             return;
         }
 
-        Level level = structure.getLevels().get(currentLevel + 1);
+        ILevel level = structure.getLevels().get(currentLevel + 1);
 
         // Clear mobs from the previous level
         clearMobs();
@@ -605,7 +601,7 @@ public class Game implements IGame {
     }
 
     private void spawnPending() {
-        Level level = structure.getLevels().get(currentLevel);
+        ILevel level = structure.getLevels().get(currentLevel);
         List<PendingEnemy> pendingEnemies = this.pendingEnemies.get(level.getName());
         List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.get(level.getName());
 
@@ -659,7 +655,7 @@ public class Game implements IGame {
     }
 
     private void sendLevelTitle() {
-        Level level = structure.getLevels().get(currentLevel);
+        ILevel level = structure.getLevels().get(currentLevel);
         sendTitle("§l§6" + Text.format("game.level-title", level.getWorldLevelName()), "§7" + level.getWorldName());
     }
 

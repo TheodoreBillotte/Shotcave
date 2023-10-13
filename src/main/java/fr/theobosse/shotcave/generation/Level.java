@@ -1,5 +1,12 @@
 package fr.theobosse.shotcave.generation;
 
+import fr.theobosse.shotcave.api.entities.IEnemy;
+import fr.theobosse.shotcave.api.game.ILevel;
+import fr.theobosse.shotcave.api.generation.INaturalSpawn;
+import fr.theobosse.shotcave.api.generation.WallPattern;
+import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
+import fr.theobosse.shotcave.api.generation.rooms.IRoom;
+import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.GameMath;
@@ -16,15 +23,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
 
-public class Level {
+public class Level implements ILevel {
 
     private static final HashMap<String, Level> levels = new HashMap<>();
 
 
-    private final DungeonGenerator generator;
+    private final IDungeonGenerator generator;
     private final String name;
     private final String worldNameId;
-    private final Enemy boss;
+    private final IEnemy boss;
     private final int dungeonRooms;
     private final int roomSize;
     private final int roomHeight;
@@ -37,7 +44,7 @@ public class Level {
     private final int branchWidth;
     private final String generatorType;
     private final Material[] dungeonBlocks;
-    private final List<Room>[] rooms = new List[Room.RoomType.values().length];
+    private final List<IRoom>[] rooms = new List[RoomType.values().length];
     private final WallPattern wallPattern;
     private final int treasureSpawnChance;
     private final PerlinNoiseGenerator noiseGenerator;
@@ -139,7 +146,7 @@ public class Level {
         return levels.get(name);
     }
 
-    public DungeonGenerator getGenerator() {
+    public IDungeonGenerator getGenerator() {
         return generator;
     }
 
@@ -147,7 +154,7 @@ public class Level {
         return name;
     }
 
-    public NaturalSpawn getNaturalSpawn() {
+    public INaturalSpawn getNaturalSpawn() {
         return naturalSpawn;
     }
 
@@ -187,11 +194,11 @@ public class Level {
         return dungeonBlocks;
     }
 
-    public List<Room>[] getRooms() {
+    public List<IRoom>[] getRooms() {
         return rooms;
     }
 
-    public Enemy getBoss() {
+    public IEnemy getBoss() {
         return boss;
     }
 
@@ -238,10 +245,4 @@ public class Level {
         return worldLevelName;
     }
 
-    public enum WallPattern {
-        PERLIN_NOISE,
-        RANDOM,
-        LINEAR,
-        STRIPES,
-    }
 }

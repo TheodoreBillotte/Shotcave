@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.game;
+package fr.theobosse.shotcave.api.game;
 
 public enum PlayerState {
     ALIVE, FAINTED, REVIVING, DEAD, SPECTATOR

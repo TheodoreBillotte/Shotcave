@@ -1,6 +1,8 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
+import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.translation.Text;

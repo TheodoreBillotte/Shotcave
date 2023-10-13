@@ -1,11 +1,8 @@
 package fr.theobosse.shotcave.api.game;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.game.GameStructure;
-import fr.theobosse.shotcave.generation.Level;
-import fr.theobosse.shotcave.generation.generators.MazeInfo;
+import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
-import fr.theobosse.shotcave.ui.GameScoreboardManager;
 import org.bukkit.Location;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.ArmorStand;
@@ -23,10 +20,9 @@ public interface IGame {
     //     GETTERS     //
     /////////////////////
 
-
     String getName();
     GameState getState();
-    GameStructure getStructure();
+    IGameStructure getStructure();
     List<IGamePlayer> getPlayers();
     IGamePlayer getHost();
     int getCurrentLevel();
@@ -46,7 +42,7 @@ public interface IGame {
     int getLastCollectedMoneyAmount();
     long getLastCollectedMoneyTimeMillis();
     ArmorStand getBeginningStartTutorial();
-    GameScoreboardManager getScoreboardManager();
+    IGameScoreboardManager getScoreboardManager();
     Location getDungeonSpawn();
     long getStartTimeMillis();
     boolean isQueueStart();
@@ -71,8 +67,8 @@ public interface IGame {
 
     void addLevelSpawnedMobs(int amount);
     void subLevelSpawnedMobs(int amount);
-    void addPendingEnemy(Level level, PendingEnemy pendingEnemy);
-    void addPendingShopDisplay(Level level, PendingShopDisplay pendingShopDisplay);
+    void addPendingEnemy(ILevel level, PendingEnemy pendingEnemy);
+    void addPendingShopDisplay(ILevel level, PendingShopDisplay pendingShopDisplay);
     void addRemainingMobs(int amount);
     void subRemainingMobs(int amount);
     void addPlayer(Player player);

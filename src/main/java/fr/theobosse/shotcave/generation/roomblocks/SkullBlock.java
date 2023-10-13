@@ -1,7 +1,8 @@
 package fr.theobosse.shotcave.generation.roomblocks;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.generation.Level;
+import fr.theobosse.shotcave.api.game.ILevel;
+import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.tools.SkullCreator;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -14,14 +15,14 @@ import org.joml.Vector3i;
 
 import java.net.URL;
 
-public class SkullBlock implements RoomBlock {
+public class SkullBlock implements IRoomBlock {
     @Override
     public String getNamespace() {
         return "skull";
     }
 
     @Override
-    public void spawnBlock(IGame game, Level level, Location loc, String data, Vector3i pos) {
+    public void spawnBlock(IGame game, ILevel level, Location loc, String data, Vector3i pos) {
         String[] split = data.split(";");
         Block block = loc.getBlock();
         block.setType(split[0].equals("skull") ? Material.PLAYER_HEAD : Material.PLAYER_WALL_HEAD);

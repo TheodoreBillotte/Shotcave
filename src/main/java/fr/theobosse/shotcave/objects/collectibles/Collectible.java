@@ -1,5 +1,8 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
+import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
+import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.DebugUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -13,7 +16,7 @@ import org.joml.Vector3d;
 
 import java.util.HashMap;
 
-public abstract class Collectible {
+public abstract class Collectible implements ICollectible {
     public static HashMap<String, Collectible> collectibles = new HashMap<>();
     private final Material material;
     private final String collectibleId;
@@ -225,26 +228,6 @@ public abstract class Collectible {
         return amountPerItem * item.getItemStack().getAmount();
     }
 
-
-    public static void playEffects(Player player, String popupTextId, int collectedAmount, Sound extraPickupSound) {
-        Location location = player.getLocation();
-        World world = location.getWorld();
-        assert world != null;
-        world.spawnParticle(Particle.CRIT, location, 10);
-        world.playSound(location, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        world.playSound(location, extraPickupSound, 1.0f, 1.0f);
-
-        // Spawn floating text
-        spawnFloatingText(player, popupTextId, collectedAmount, location);
-    }
-
-    public static void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
-        Vector playerDirection = player.getLocation().getDirection();
-        Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
-        forward.normalize().multiply(1.5);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format(textId, collectedAmount), 0.0, 30);
-    } //
-
     public String getCollectibleId() {
         return collectibleId;
     }
@@ -255,9 +238,9 @@ public abstract class Collectible {
 
 
 
-    ////////////////////////////////////////////
-    // STATIC METHODS
-    ////////////////////////////////////////////
+      /////////////////////////////
+     //     STATIC METHODS      //
+    /////////////////////////////
 
 
     public static ItemStack getAmmoItem() {
@@ -323,6 +306,26 @@ public abstract class Collectible {
     public static Item dropCollectibleItem(Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("item");
         return collectibles.get("item").dropItem(location, 1, itemStack, showNameTags);
+    }
+
+
+    public static void playEffects(Player player, String popupTextId, int collectedAmount, Sound extraPickupSound) {
+        Location location = player.getLocation();
+        World world = location.getWorld();
+        assert world != null;
+        world.spawnParticle(Particle.CRIT, location, 10);
+        world.playSound(location, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+        world.playSound(location, extraPickupSound, 1.0f, 1.0f);
+
+        // Spawn floating text
+        spawnFloatingText(player, popupTextId, collectedAmount, location);
+    }
+
+    public static void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
+        Vector playerDirection = player.getLocation().getDirection();
+        Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
+        forward.normalize().multiply(1.5);
+        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format(textId, collectedAmount), 0.0, 30);
     }
 
 }

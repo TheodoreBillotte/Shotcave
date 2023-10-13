@@ -1,6 +1,9 @@
 package fr.theobosse.shotcave.generation;
 
-import fr.theobosse.shotcave.generation.roomblocks.RoomBlock;
+import fr.theobosse.shotcave.api.generation.rooms.IRoom;
+import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
+import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
+import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.generation.roomblocks.RoomBlocks;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.DebugUtil;
@@ -14,7 +17,7 @@ import org.joml.Vector3i;
 
 import java.util.HashMap;
 
-public class Room {
+public class Room implements IRoom {
 
     private final String name;
     private final int weight;
@@ -92,11 +95,11 @@ public class Room {
                     BlockData blockData = block.getBlockData();
                     if (blockData.getMaterial().equals(Material.AIR)) continue;
 
-                    RoomBlock roomBlock = RoomBlocks.get(block);
+                    IRoomBlock roomBlock = RoomBlocks.get(block);
                     if (roomBlock == null) continue;
                     RoomBlockData roomBlockData = new RoomBlockData(roomBlock, roomBlock.getData(block));
                     blocks.put(vector, roomBlockData);
-                    section.set(vector.x + "," + vector.y + "," + vector.z, roomBlock.getNamespace() + ":" + roomBlockData.data);
+                    section.set(vector.x + "," + vector.y + "," + vector.z, roomBlock.getNamespace() + ":" + roomBlockData.data());
                 }
             }
         }
@@ -117,23 +120,6 @@ public class Room {
 
     public int getWeight() {
         return weight;
-    }
-
-    public enum RoomType {
-        ENTRY,
-        BOSS,
-        OPEN_SPACE,
-        ONE_WALL,
-        TUNNEL,
-        CORNER,
-        DEAD_END,
-        DOOR_CLOSED,
-        DOOR_OPEN,
-        TREASURE,
-        SHOP
-    }
-
-    public record RoomBlockData(RoomBlock block, String data) {
     }
 
 }

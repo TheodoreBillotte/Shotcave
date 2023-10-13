@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.objects.collectibles;
+package fr.theobosse.shotcave.api.objects.collectibles;
 
 public enum CollectMethod {
     INSTANT,

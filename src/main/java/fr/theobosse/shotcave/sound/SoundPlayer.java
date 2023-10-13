@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.sound;
 
+import fr.theobosse.shotcave.api.objects.sounds.ISoundPlayer;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.World;
@@ -8,7 +9,7 @@ import org.bukkit.entity.Player;
 
 import java.util.Random;
 
-public class SoundPlayer {
+public class SoundPlayer implements ISoundPlayer {
     private final Sound sound;
     double volume;
     double pitch;

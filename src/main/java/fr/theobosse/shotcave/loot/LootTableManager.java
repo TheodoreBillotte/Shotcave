@@ -1,8 +1,6 @@
 package fr.theobosse.shotcave.loot;
 
-import fr.theobosse.shotcave.api.loots.ILootEntry;
-import fr.theobosse.shotcave.api.loots.ILootTableManager;
-import fr.theobosse.shotcave.api.loots.IRandomLaw;
+import fr.theobosse.shotcave.api.loots.*;
 import fr.theobosse.shotcave.loot.loot_entries.*;
 import fr.theobosse.shotcave.loot.random_laws.RandomLawDrop;
 import fr.theobosse.shotcave.loot.random_laws.RandomLawWeighted;

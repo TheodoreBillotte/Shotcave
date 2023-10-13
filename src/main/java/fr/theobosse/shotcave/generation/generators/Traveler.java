@@ -1,6 +1,9 @@
 package fr.theobosse.shotcave.generation.generators;
 
-import fr.theobosse.shotcave.api.generation.Generator;
+import fr.theobosse.shotcave.api.generation.MazeInfo;
+import fr.theobosse.shotcave.api.generation.generator.IGenerator;
+import fr.theobosse.shotcave.api.generation.generator.MazeMove;
+import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.generation.DungeonGenerator;
 import fr.theobosse.shotcave.generation.Level;
 import org.bukkit.util.Vector;
@@ -10,7 +13,7 @@ import org.joml.Vector3i;
 import java.util.Random;
 import java.util.Stack;
 
-public class Traveler implements Generator {
+public class Traveler implements IGenerator {
 
     private final DungeonGenerator generator;
     private final Level level;
@@ -21,31 +24,31 @@ public class Traveler implements Generator {
     }
 
     @Override
-    public MazeInfo generateMaze(DungeonGenerator.GenerationRoomType[][] maze, Vector3i start, Random random) {
+    public MazeInfo generateMaze(GenerationRoomType[][] maze, Vector3i start, Random random) {
         int x = start.x, z = start.z, i = 0;
         Vector2i mov = new Vector2i(1, 0);
         Vector3i end = new Vector3i(0, 0, 0);
-        Stack<DungeonGenerator.MazeMove> stack = new Stack<>();
+        Stack<MazeMove> stack = new Stack<>();
 
         while (i < level.getDungeonRooms()) {
-            maze[x][z] = (i == 0) ? DungeonGenerator.GenerationRoomType.START : DungeonGenerator.GenerationRoomType.ROOM;
+            maze[x][z] = (i == 0) ? GenerationRoomType.START : GenerationRoomType.ROOM;
 
             if (!findValidMove(maze, mov, x, z, false)) {
                 if (stack.empty()) {
                     break;
                 } else {
-                    DungeonGenerator.MazeMove move = stack.pop();
-                    maze[x][z] = DungeonGenerator.GenerationRoomType.VOID;
+                    MazeMove move = stack.pop();
+                    maze[x][z] = GenerationRoomType.VOID;
                     x = move.x;
                     z = move.y;
                 }
             } else {
-                stack.push(new DungeonGenerator.MazeMove(x, z));
+                stack.push(new MazeMove(x, z));
                 x += mov.x;
                 z += mov.y;
                 i++;
                 if (i == level.getDungeonRooms()) {
-                    maze[x][z] = DungeonGenerator.GenerationRoomType.END;
+                    maze[x][z] = GenerationRoomType.END;
                     end.x = x;
                     end.y = start.y;
                     end.z = z;
@@ -53,18 +56,18 @@ public class Traveler implements Generator {
             }
         }
 
-        for (DungeonGenerator.MazeMove move : stack) {
+        for (MazeMove move : stack) {
             int rnd = generator.getRandom().nextInt(100);
             if (rnd < 100 - level.getBranchSpawnChance()) continue;
             x = move.x;
             z = move.y;
-            if (maze[x][z] == DungeonGenerator.GenerationRoomType.ROOM)
+            if (maze[x][z] == GenerationRoomType.ROOM)
                 generateBranch(maze, x, z);
         }
         return new MazeInfo(end, start, 0, null, maze, new Vector(0, 0, 0));
     }
 
-    private void generateBranch(DungeonGenerator.GenerationRoomType[][] maze, int x, int y) {
+    private void generateBranch(GenerationRoomType[][] maze, int x, int y) {
         Vector2i mov = new Vector2i(1, 0);
         int newX, newY;
 
@@ -73,13 +76,13 @@ public class Traveler implements Generator {
                 return;
             newX = x + mov.x;
             newY = y + mov.y;
-            maze[newX][newY] = DungeonGenerator.GenerationRoomType.BRANCH;
+            maze[newX][newY] = GenerationRoomType.BRANCH;
             x = newX;
             y = newY;
         }
     }
 
-    private boolean findValidMove(DungeonGenerator.GenerationRoomType[][] maze, Vector2i mov, int x, int y, boolean isBranch) {
+    private boolean findValidMove(GenerationRoomType[][] maze, Vector2i mov, int x, int y, boolean isBranch) {
         if (isBranch)
             generator.findNewBranchDir(mov);
         else
@@ -89,7 +92,7 @@ public class Traveler implements Generator {
         int newY = y + mov.y;
 
         for (int i = 0; i < 3; i++) {
-            if (newX < 0 || newX >= maze.length || newY < 0 || newY >= maze.length || maze[newX][newY] != DungeonGenerator.GenerationRoomType.VOID) {
+            if (newX < 0 || newX >= maze.length || newY < 0 || newY >= maze.length || maze[newX][newY] != GenerationRoomType.VOID) {
                 generator.rotateRight(mov);
                 newX = x + mov.x;
                 newY = y + mov.y;

@@ -1,8 +1,9 @@
 package fr.theobosse.shotcave.ui;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.game.IGameScoreboardManager;
+import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.tools.TextUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -12,7 +13,7 @@ import org.bukkit.scoreboard.*;
 
 import java.util.ArrayList;
 
-public class GameScoreboardManager {
+public class GameScoreboardManager implements IGameScoreboardManager {
     private final Scoreboard serverMainBoard;
     private final Scoreboard board;
     private final Game game;
@@ -63,7 +64,7 @@ public class GameScoreboardManager {
 
         newLines.add("   ");
 
-        Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
+        ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
         newLines.add("§l§6" + Text.format("game.level-title", level.getWorldLevelName()));
         newLines.add("§7" + level.getWorldName());
 

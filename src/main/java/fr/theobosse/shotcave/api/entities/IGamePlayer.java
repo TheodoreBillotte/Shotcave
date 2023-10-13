@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.entities;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.game.PlayerState;
+import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.game.death.Corpse;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;

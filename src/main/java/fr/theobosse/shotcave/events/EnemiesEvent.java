@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.events;
 
-import fr.theobosse.shotcave.objects.DamageReason;
-import fr.theobosse.shotcave.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.api.objects.DamageReason;
+import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.enemies.WitchEnemy;
 import fr.theobosse.shotcave.objects.weapons.MeleeWeapon;

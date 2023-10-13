@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.game;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
 import fr.theobosse.shotcave.manager.GameManager;

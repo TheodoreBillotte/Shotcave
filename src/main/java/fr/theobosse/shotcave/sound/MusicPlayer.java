@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.sound;
 
+import fr.theobosse.shotcave.api.objects.sounds.IMusicPlayer;
 import fr.theobosse.shotcave.tools.DebugUtil;
 import org.bukkit.Location;
 import org.bukkit.Sound;
@@ -8,7 +9,7 @@ import java.util.ArrayList;
 
 //import static net.minecraft.world.level.block.NoteBlock.getPitchFromNote;
 
-public class MusicPlayer {
+public class MusicPlayer implements IMusicPlayer {
     private final ArrayList<Float> pitchList;
     public int musicLength;
     public Sound sound;

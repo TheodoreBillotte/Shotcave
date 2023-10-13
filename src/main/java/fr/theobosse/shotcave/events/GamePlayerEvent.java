@@ -4,10 +4,12 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.game.ILevel;
+import fr.theobosse.shotcave.api.generation.MazeInfo;
+import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
+import fr.theobosse.shotcave.api.generation.rooms.IRoom;
+import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.generation.DungeonGenerator;
-import fr.theobosse.shotcave.generation.Level;
-import fr.theobosse.shotcave.generation.Room;
-import fr.theobosse.shotcave.generation.generators.MazeInfo;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
@@ -222,11 +224,12 @@ public class GamePlayerEvent implements Listener {
         Location dungeonLoc = game.getDungeonSpawn().clone();
         if (mazeInfo == null) return;
         Vector2i relativePos = new Vector2i((block.getX() - dungeonLoc.getBlockX()) / 4, (block.getZ() - dungeonLoc.getBlockZ()) / 4);
-        if (relativePos.x < 0 || relativePos.y < 0 || relativePos.x >= mazeInfo.maze().length || relativePos.y >= mazeInfo.maze().length || mazeInfo.maze()[relativePos.x][relativePos.y] != DungeonGenerator.GenerationRoomType.DOOR)
+        if (relativePos.x < 0 || relativePos.y < 0 || relativePos.x >= mazeInfo.maze().length || relativePos.y >= mazeInfo.maze().length ||
+                mazeInfo.maze()[relativePos.x][relativePos.y] != GenerationRoomType.DOOR)
             return;
-        Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
+        ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
         MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
-        Room room = level.getRooms()[Room.RoomType.DOOR_OPEN.ordinal()].get(0);
+        IRoom room = level.getRooms()[RoomType.DOOR_OPEN.ordinal()].get(0);
 
         int rotation = getRotation(relativePos, mazeInfo);
         dungeonLoc.setY(info.entrance().y);
@@ -236,12 +239,12 @@ public class GamePlayerEvent implements Listener {
     }
 
     private static int getRotation(Vector2i relativePos, MazeInfo mazeInfo) {
-        if ((relativePos.x == mazeInfo.maze().length - 1 || mazeInfo.maze()[relativePos.x + 1][relativePos.y] == DungeonGenerator.GenerationRoomType.VOID) &&
-                (relativePos.x == 0 || mazeInfo.maze()[relativePos.x - 1][relativePos.y] == DungeonGenerator.GenerationRoomType.VOID)) {
-            if (mazeInfo.maze()[relativePos.x][relativePos.y + 1] == DungeonGenerator.GenerationRoomType.ROOM) return 0;
+        if ((relativePos.x == mazeInfo.maze().length - 1 || mazeInfo.maze()[relativePos.x + 1][relativePos.y] == GenerationRoomType.VOID) &&
+                (relativePos.x == 0 || mazeInfo.maze()[relativePos.x - 1][relativePos.y] == GenerationRoomType.VOID)) {
+            if (mazeInfo.maze()[relativePos.x][relativePos.y + 1] == GenerationRoomType.ROOM) return 0;
             return 2;
         }
-            if (mazeInfo.maze()[relativePos.x + 1][relativePos.y] == DungeonGenerator.GenerationRoomType.ROOM) return 3;
+            if (mazeInfo.maze()[relativePos.x + 1][relativePos.y] == GenerationRoomType.ROOM) return 3;
             return 1;
     }
 }

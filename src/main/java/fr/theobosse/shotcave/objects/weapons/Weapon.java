@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.PotatoCannon;
@@ -29,7 +30,7 @@ import java.util.HashMap;
 import java.util.Objects;
 import java.util.function.Predicate;
 
-public abstract class Weapon extends CollectibleItem {
+public abstract class Weapon extends CollectibleItem implements IWeapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
     public static final HashMap<String, Weapon> weapons = new HashMap<>();

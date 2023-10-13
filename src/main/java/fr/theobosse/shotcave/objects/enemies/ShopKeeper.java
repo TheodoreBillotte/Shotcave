@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.enemies;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.objects.DamageReason;
+import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.DebugUtil;

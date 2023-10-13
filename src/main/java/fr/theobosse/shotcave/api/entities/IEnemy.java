@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.api.entities;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.objects.DamageReason;
-import fr.theobosse.shotcave.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.api.objects.DamageReason;
+import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import org.bukkit.Location;
 import org.bukkit.entity.Damageable;

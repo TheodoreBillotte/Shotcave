@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.objects.enemies.zombie;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
-import fr.theobosse.shotcave.objects.DamageReason;
+import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.DebugUtil;

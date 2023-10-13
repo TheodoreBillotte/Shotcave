@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.GameManager;
-import fr.theobosse.shotcave.objects.collectibles.CollectInfo;
+import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.DebugUtil;

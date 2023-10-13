@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.generation.Level;
-import fr.theobosse.shotcave.generation.generators.MazeInfo;
+import fr.theobosse.shotcave.api.game.ILevel;
+import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.enemies.RunnableEnemy;
 import fr.theobosse.shotcave.objects.weapons.Gun;
@@ -87,7 +87,7 @@ public class GameRunnable extends BukkitRunnable {
             }
 
             if (isCleared(percentageLeft) && !justCleared) {
-                Level level = game.getStructure().getLevels().get(game.getCurrentLevel());
+                ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
                 if (level.getBoss() != null) {
                     // Boss
                     state = LevelState.BOSS;

@@ -5,6 +5,7 @@ import com.sk89q.worldedit.LocalSession;
 import com.sk89q.worldedit.WorldEdit;
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.Region;
+import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.generation.Room;
 import fr.theobosse.shotcave.tools.Configs;
@@ -50,10 +51,10 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
     }
 
     public void saveRoom(Player player, Level level, String[] args) {
-        Room.RoomType type;
+        RoomType type;
         String groupName = args[1];
         try {
-            type = Room.RoomType.valueOf(args[2].toUpperCase());
+            type = RoomType.valueOf(args[2].toUpperCase());
         } catch (IllegalArgumentException e) {
             player.sendMessage("§cThe entered room type was not found."); // Le type de salle entré n'a pas été trouvé
             return;
@@ -96,7 +97,7 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        Room.RoomType[] types = {Room.RoomType.OPEN_SPACE, Room.RoomType.ONE_WALL, Room.RoomType.CORNER, Room.RoomType.TUNNEL, Room.RoomType.DEAD_END};
+        RoomType[] types = {RoomType.OPEN_SPACE, RoomType.ONE_WALL, RoomType.CORNER, RoomType.TUNNEL, RoomType.DEAD_END};
 
         int x_offset;
         int z_offset;
@@ -147,7 +148,7 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
             for (int z = 0; z < dist.getBlockZ(); z += level.getRoomSize() + z_offset) {
                 int typeIndex = moveSide == 1 ? x / (level.getRoomSize() + x_offset) : z / (level.getRoomSize() + z_offset);
                 int roomIndex = moveSide == 1 ? z / (level.getRoomSize() + z_offset) : x / (level.getRoomSize() + x_offset);
-                Room.RoomType type = types[typeIndex];
+                RoomType type = types[typeIndex];
                 Location minPos = new Location(player.getWorld(),
                         min.getBlockX() + x, min.getBlockY(), min.getBlockZ() + z);
                 String name = "room_" + type.name().toLowerCase() + "_" + Math.abs(roomIndex);

@@ -3,13 +3,13 @@ package fr.theobosse.shotcave.objects.enemies;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IEnemy;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.game.GameStructure;
+import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.Armor;
-import fr.theobosse.shotcave.objects.DamageReason;
+import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.objects.Explosion;
-import fr.theobosse.shotcave.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.objects.enemies.boss.BeeQueen;
 import fr.theobosse.shotcave.objects.enemies.boss.Broodmother;
 import fr.theobosse.shotcave.objects.enemies.boss.BurningSkeleton;
@@ -292,7 +292,7 @@ public abstract class Enemy implements IEnemy {
 
     protected Entity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) {
         DataManager dataManager = new DataManager(entity);
-        GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
+        IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
         dataManager.setString("type", "enemy");
         dataManager.setString("id", id);
         dataManager.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
@@ -502,7 +502,7 @@ public abstract class Enemy implements IEnemy {
     }
 
     public void setSpeed(IGame game, Mob mob, double speed) {
-        GameStructure.GameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
+        IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
 
         AttributeInstance attribute;
         attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);

@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.objects.lootcrates;
 
+import fr.theobosse.shotcave.api.objects.lootcrates.ILootCrate;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tools.Configs;
@@ -19,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public abstract class LootCrate {
+public abstract class LootCrate  implements ILootCrate {
     public static ArrayList<LootCrate> lootCrates = new ArrayList<>();
     private final String id;
     private final String lootTableId;

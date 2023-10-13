@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.objects;
 
+import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.enemies.zombie.TNTZombie;

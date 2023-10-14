@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerFaintEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.game.death.Corpse;
@@ -77,6 +78,8 @@ public class GamePlayer implements IGamePlayer {
         if (this.game.getPlayers().size() > 1)
             this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), Death.FAINT_TIME_MILLIS / 1000));
         this.enableGhostMode();
+
+        Bukkit.getPluginManager().callEvent(new GamePlayerFaintEvent(this, this.corpse));
     }
 
     public void killPlayer() {
@@ -111,7 +114,7 @@ public class GamePlayer implements IGamePlayer {
 
         if (this.corpse != null) {
             player.getInventory().setContents(this.corpse.getInventory());
-            this.corpse.cancel();
+            this.corpse.getRunnable().stop();
             this.corpse = null;
         }
 

@@ -16,40 +16,51 @@ import java.util.Random;
 
 public interface IGame {
 
-    /////////////////////
-    //     GETTERS     //
+      /////////////////////
+     //     GETTERS     //
     /////////////////////
 
     String getName();
-    GameState getState();
-    IGameStructure getStructure();
-    List<IGamePlayer> getPlayers();
-    IGamePlayer getHost();
+
+
     int getCurrentLevel();
-    boolean isGenerationDone();
-    List<MazeInfo> getGenerationInfos();
-    Location getDungeonLoc();
-    Location getDungeonStart();
-    List<Entity> getEntities();
-    Random getRandom();
-    Entity getBoss();
     int getLevelSpawnedMobs();
     int getRemainingMobs();
-    BossBar getProgressBossBar();
-    IGamePlayer getGamePlayer(Player player);
-    List<IGamePlayer> getAlivePlayers();
-    int getMoney();
     int getLastCollectedMoneyAmount();
-    long getLastCollectedMoneyTimeMillis();
-    ArmorStand getBeginningStartTutorial();
-    IGameScoreboardManager getScoreboardManager();
-    Location getDungeonSpawn();
+    int getMoney();
+
     long getStartTimeMillis();
+    long getLastCollectedMoneyTimeMillis();
+
+    boolean isGenerationDone();
     boolean isQueueStart();
 
+    Random getRandom();
 
-    /////////////////////
-    //     SETTERS     //
+
+    Location getDungeonLoc();
+    Location getDungeonStart();
+    Location getDungeonSpawn();
+    Entity getBoss();
+    BossBar getProgressBossBar();
+    ArmorStand getBeginningStartTutorial();
+
+    IGamePlayer getGamePlayer(Player player);
+    IGameScoreboardManager getScoreboardManager();
+    GameState getState();
+    IGameStructure getStructure();
+    IGamePlayer getHost();
+    ILevel getLevel();
+
+
+    List<Entity> getEntities();
+    List<IGamePlayer> getPlayers();
+    List<MazeInfo> getGenerationInfos();
+    List<IGamePlayer> getAlivePlayers();
+
+
+      /////////////////////
+     //     SETTERS     //
     /////////////////////
 
     void setState(GameState state);
@@ -61,8 +72,8 @@ public interface IGame {
     void setMoney(int amount);
 
 
-    /////////////////////////////
-    //     ADDERS / REMOVERS   //
+      /////////////////////////////
+     //     ADDERS / REMOVERS   //
     /////////////////////////////
 
     void addLevelSpawnedMobs(int amount);
@@ -78,8 +89,8 @@ public interface IGame {
     void subMoney(int amount);
 
 
-    /////////////////////////////
-    //     IMPLEMENTATIONS     //
+      /////////////////////////////
+     //     IMPLEMENTATIONS     //
     /////////////////////////////
 
     void teleportToLevel(Player player);

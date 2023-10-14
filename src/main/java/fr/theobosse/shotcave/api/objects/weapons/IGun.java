@@ -8,8 +8,8 @@ import org.bukkit.util.Vector;
 
 public interface IGun extends IWeapon {
 
-      /////////////////////
-     //     GETTERS     //
+    /////////////////////
+    //     GETTERS     //
     /////////////////////
 
     int getMaxAmmo();
@@ -23,8 +23,8 @@ public interface IGun extends IWeapon {
     ISoundPlayer getNoAmmoSound();
 
 
-      /////////////////////////////
-     //     IMPLEMENTATIONS     //
+    /////////////////////////////
+    //     IMPLEMENTATIONS     //
     /////////////////////////////
 
     boolean shoot(LivingEntity shooter);

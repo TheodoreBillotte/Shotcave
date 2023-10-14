@@ -238,6 +238,11 @@ public class Game implements IGame {
         return remainingMobs;
     }
 
+    @Override
+    public ILevel getLevel() {
+        return structure.getLevels().get(currentLevel);
+    }
+
     public void setLevelSpawnedMobs(int levelSpawnedMobs) {
         this.levelSpawnedMobs = levelSpawnedMobs;
     }
@@ -469,7 +474,7 @@ public class Game implements IGame {
             gamePlayer.reset();
             gamePlayer.refillHealth();
             if (gamePlayer.getCorpse() != null)
-                gamePlayer.getCorpse().cancel();
+                gamePlayer.getCorpse().getRunnable().stop();
         });
 
         if (runnable != null && !runnable.isCancelled() && state == GameState.IN_GAME)
@@ -486,7 +491,7 @@ public class Game implements IGame {
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
             if (gamePlayer.getCorpse() != null)
-                gamePlayer.getCorpse().cancel();
+                gamePlayer.getCorpse().getRunnable().stop();
             Player player = gamePlayer.getPlayer().getPlayer();
             if (player == null) return;
             player.teleport(structure.getLobby());

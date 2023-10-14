@@ -8,6 +8,7 @@ import org.jetbrains.annotations.NotNull;
 public class GameEvent extends Event {
 
     private final IGame game;
+    private static final HandlerList HANDLERS = new HandlerList();
 
     public GameEvent(IGame game) {
         this.game = game;
@@ -16,7 +17,11 @@ public class GameEvent extends Event {
     @NotNull
     @Override
     public HandlerList getHandlers() {
-        return new HandlerList();
+        return HANDLERS;
+    }
+    
+    public static HandlerList getHandlerList() {
+        return HANDLERS;
     }
 
     public IGame getGame() {

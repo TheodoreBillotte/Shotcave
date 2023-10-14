@@ -136,6 +136,7 @@ public class GamePlayer implements IGamePlayer {
     public static boolean isAttackablePlayer(Entity entity) {
         return entity instanceof Player player && isAttackable(player);
     }
+
     public static boolean isAttackable(Player player) {
         IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null)

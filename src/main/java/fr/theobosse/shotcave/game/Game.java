@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.game.*;
 import fr.theobosse.shotcave.api.game.*;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
@@ -66,12 +67,21 @@ public class Game implements IGame {
         this.runnable = new GameRunnable(this);
         this.progressBossBar = Bukkit.createBossBar("Remaining enemies", BarColor.RED, BarStyle.SEGMENTED_20);
         this.money = 0;
-        GameManager.addGame(this);
 
         ILevel startLevel = structure.getLevels().get(0);
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getRoomHeight(), 1);
         this.random = new Random();
+
+        // Call the creation event
+        GameCreateEvent event = new GameCreateEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return;
+
+        // Register the game
+        GameManager.addGame(this);
+
+        // Start the generation
         generate();
 
         // Game rules & options
@@ -405,6 +415,11 @@ public class Game implements IGame {
     }
 
     public void start() {
+        // Call the start event
+        GameStartEvent event = new GameStartEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return;
+
         Player host = this.host.getPlayer().getPlayer();
         if (host == null) return;
         if (!generationDone) {
@@ -456,7 +471,7 @@ public class Game implements IGame {
     }
 
     public void restart() {
-        end(true);
+        end(true, EndCause.RESTART);
         generate();
 
         this.levelSpawnedMobs = 0;
@@ -468,7 +483,7 @@ public class Game implements IGame {
         this.state = GameState.WAITING;
     }
 
-    public void end(boolean instant) {
+    public void end(boolean instant, EndCause cause) {
         clearMobs();
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
@@ -480,6 +495,10 @@ public class Game implements IGame {
         if (runnable != null && !runnable.isCancelled() && state == GameState.IN_GAME)
             runnable.cancel();
         state = GameState.ENDING;
+
+        // Call the end event
+        GameEndEvent event = new GameEndEvent(this, cause);
+        Bukkit.getPluginManager().callEvent(event);
 
         if (instant)
             exit();
@@ -508,19 +527,19 @@ public class Game implements IGame {
 
     public void victory() {
         sendTitle(Text.get("game.victory.title"), Text.get("game.victory.subtitle"), 10, 70, 20);
-        end(false);
+        end(false, EndCause.WIN);
     }
 
     public void fail() {
         sendTitle(Text.get("game.failure.title"), Text.get("game.failure.subtitle"), 10, 70, 20);
         broadcast(Text.get("game.failure.broadcast"));
-        end(false);
+        end(false, EndCause.DEFEAT);
     }
 
     public void stop() {
         sendTitle(Text.get("game.stop.title"), Text.get("game.stop.subtitle"), 10, 70, 20);
         broadcast(Text.get("game.stop.broadcast"));
-        end(false);
+        end(false, EndCause.STOP);
     }
 
     public void levelCleared() {
@@ -545,6 +564,10 @@ public class Game implements IGame {
                 endPos.clone().subtract(x, 1, z).getBlock().setType(Material.AIR);
             }
         }
+
+        // Call the level cleared event
+        GameLevelClearedEvent event = new GameLevelClearedEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
     }
 
     public void spawnBoss() {
@@ -603,6 +626,10 @@ public class Game implements IGame {
             teleportToLevel(player);
         });
         sendLevelTitle();
+
+        // Call the next level event
+        GameNextLevelEvent event = new GameNextLevelEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
     }
 
     private void spawnPending() {

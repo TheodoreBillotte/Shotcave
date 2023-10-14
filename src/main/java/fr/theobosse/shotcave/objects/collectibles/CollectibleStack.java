@@ -1,8 +1,12 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tools.DataManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -15,6 +19,8 @@ public abstract class CollectibleStack extends Collectible {
     @Override
     public boolean collect(Item item, Player player) {
         DataManager itemData = new DataManager(item);
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+
         if (!Collectible.isValidCollectible(item)) {
             return false;
         }
@@ -22,6 +28,10 @@ public abstract class CollectibleStack extends Collectible {
         CollectInfo collectInfo = this.giveItem(item, player);
 
         if (collectInfo != null) {
+            // Call the event
+            GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(gamePlayer, this, collectInfo.amount());
+            Bukkit.getPluginManager().callEvent(event);
+
             int totalItemAmount = getTotalItemAmount(item);
             if (collectInfo.amount() >= itemData.getInt("amount"))
                 item.remove();

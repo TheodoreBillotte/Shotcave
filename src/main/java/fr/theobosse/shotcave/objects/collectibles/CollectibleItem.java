@@ -1,9 +1,11 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.manager.GameManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -26,8 +28,14 @@ public class CollectibleItem extends Collectible {
 
     @Override
     public boolean collect(Item item, Player player) {
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+
         CollectInfo collectInfo = this.giveItem(item, player);
         if (collectInfo != null) {
+            // Call the event
+            GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(gamePlayer, this, collectInfo.amount());
+            Bukkit.getPluginManager().callEvent(event);
+
             item.remove();
             return true;
         }

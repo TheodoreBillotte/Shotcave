@@ -67,7 +67,6 @@ public class EnemiesEvent implements Listener {
             // For now, this intentionally does nothing.
             // For the onDamage call, see Enemy.damage
             assert true;
-
         } else {
             // Other natural damage causes
             victimEnemy.damage(damageableVictim, null, damage, DamageReason.NATURAL, null, false);

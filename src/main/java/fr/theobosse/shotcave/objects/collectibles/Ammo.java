@@ -1,16 +1,16 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -33,6 +33,7 @@ public class Ammo extends Collectible {
     public boolean collect(Item item, Player player) {
         ItemStack itemStack = item.getItemStack();
         Weapon weapon = Weapon.getWeapon(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
 
         // Prevent guns with full ammo from being picked up
         if (weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo()) {
@@ -43,6 +44,10 @@ public class Ammo extends Collectible {
         CollectInfo collectInfo = giveItem(item, player);
 
         if (collectInfo != null) {
+            // Call the event
+            GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(gamePlayer, this, collectInfo.amount());
+            Bukkit.getPluginManager().callEvent(event);
+
             if (itemStack.getAmount() <= 1)
                 item.remove();
             else {

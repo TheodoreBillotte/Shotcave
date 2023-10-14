@@ -1,11 +1,12 @@
 package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.DebugUtil;
+import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
-import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.Player;
@@ -47,7 +48,12 @@ public class LootCrateEvent implements Listener {
             return;
         }
 
-        Location location = tileState.getLocation();
-        lootCrate.open(location.getBlock(), player);
+        // Call the open lootcrate event
+        GamePlayerOpenLootCrateEvent openLootCrateEvent = new GamePlayerOpenLootCrateEvent(gamePlayer, lootCrate, clickedBlock);
+        Bukkit.getPluginManager().callEvent(openLootCrateEvent);
+        if (openLootCrateEvent.isCancelled()) return;
+
+        // Open the lootcrate
+        lootCrate.open(clickedBlock, player);
     }
 }

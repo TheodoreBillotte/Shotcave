@@ -1,9 +1,14 @@
 package fr.theobosse.shotcave.events;
 
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerHitEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerShootEvent;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.ActionUtil;
 import fr.theobosse.shotcave.tools.DataManager;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -31,8 +36,15 @@ public class WeaponEvent implements Listener {
         Weapon weapon = Weapon.getWeapon(player);
         if (weapon == null)
             return;
-        if (weapon instanceof Gun gun)
+        if (weapon instanceof Gun gun) {
+            // Call the shoot event
+            IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+            GamePlayerShootEvent shootEvent = new GamePlayerShootEvent(gamePlayer, gun);
+            Bukkit.getPluginManager().callEvent(shootEvent);
+            if (shootEvent.isCancelled()) return;
+
             gun.shoot(player);
+        }
     }
 
     @EventHandler(priority = EventPriority.LOW)
@@ -43,8 +55,14 @@ public class WeaponEvent implements Listener {
 
         Player player = event.getPlayer();
         Weapon weapon = Weapon.getWeapon(player);
-        if (weapon == null)
+        if (weapon == null || weapon instanceof Gun)
             return;
+
+        // Call the shoot event
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        GamePlayerHitEvent hitEvent = new GamePlayerHitEvent(gamePlayer, weapon);
+        Bukkit.getPluginManager().callEvent(hitEvent);
+        if (hitEvent.isCancelled()) return;
 
         weapon.onMeleeAttack(player, null);
     }
@@ -58,11 +76,13 @@ public class WeaponEvent implements Listener {
     public void onWeaponPlace(BlockPlaceEvent event) {
         ItemStack item = event.getItemInHand();
         DataManager data = new DataManager(item);
-        if (data.contains("type", PersistentDataType.STRING)) {
-            String type = data.get("type", PersistentDataType.STRING);
-            if (type.equals("weapon"))
-                event.setCancelled(true);
-        }
+
+        if (!data.contains("type", PersistentDataType.STRING))
+            return;
+
+        String type = data.get("type", PersistentDataType.STRING);
+        if (type.equals("weapon"))
+            event.setCancelled(true);
     }
 
 }

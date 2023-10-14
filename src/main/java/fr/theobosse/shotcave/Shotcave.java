@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave;
 
 import fr.theobosse.shotcave.api.IShotcave;
+import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.generation.generator.IGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.commands.*;
@@ -95,7 +96,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public void onDisable() {
-        GameManager.getGames().forEach((name, game) -> game.end(true));
+        GameManager.getGames().forEach((name, game) -> game.end(true, EndCause.SERVER_SHUTDOWN));
     }
 
     private void setupShotCaveCommand() {

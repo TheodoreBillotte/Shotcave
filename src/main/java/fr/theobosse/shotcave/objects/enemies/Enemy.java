@@ -2,14 +2,21 @@ package fr.theobosse.shotcave.objects.enemies;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IEnemy;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageLivingEntityEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerDamageGameEntityEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
+import fr.theobosse.shotcave.api.objects.DamageReason;
+import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.Armor;
-import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.objects.Explosion;
-import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.objects.enemies.boss.BeeQueen;
 import fr.theobosse.shotcave.objects.enemies.boss.Broodmother;
 import fr.theobosse.shotcave.objects.enemies.boss.BurningSkeleton;
@@ -26,10 +33,8 @@ import fr.theobosse.shotcave.tools.*;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import org.apache.commons.lang.NotImplementedException;
+import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
@@ -242,7 +247,7 @@ public abstract class Enemy implements IEnemy {
                 dataManager.getBoolean("is-mean");
     }
 
-    public static boolean isEnemyTypeClassToPleaseGaspard(Entity entity) {
+    public static boolean isEnemy(Entity entity) {
         if (entity == null)
             return false;
         DataManager dataManager = new DataManager(entity);
@@ -285,6 +290,10 @@ public abstract class Enemy implements IEnemy {
     public Entity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         if (loc.getWorld() == null)
             return null;
+
+        // Call the event
+        GameEntitySpawnEvent event = new GameEntitySpawnEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
 
         Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType, false);
         return assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
@@ -532,9 +541,9 @@ public abstract class Enemy implements IEnemy {
         data.setBoolean("is-alive", false);
         Location loc = entity.getLocation();
 
-        //((ExperienceOrb) entity.getWorld().spawn(loc, Objects.requireNonNull(EntityType.EXPERIENCE_ORB.getEntityClass()))).setExperience(section.getInt("xp"));
-        List<Item> loots = getLootTableManager().dropRandomItems(entity.getLocation());
-        for (Item item : loots) item.setVelocity(new Vector(0, 0, 0));
+        List<Item> loots = getLootTableManager().dropRandomItems(entity.getLocation().add(.5, 0, .5));
+        for (Item item : loots)
+            item.setVelocity(new Vector(0, 0, 0));
 
         if (data.containsString("game")) {
             IGame game = GameManager.getGame(data.getString("game"));
@@ -583,9 +592,6 @@ public abstract class Enemy implements IEnemy {
     }
 
     public void damage(@NotNull Damageable victim, @Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
-        if (attacker != null)
-            Enemy.knockback(attacker, victim);
-
         Location loc = victim.getLocation();
 
         DataManager entDataManager = new DataManager(victim);
@@ -593,6 +599,34 @@ public abstract class Enemy implements IEnemy {
             DebugUtil.warning("Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
             return;
         }
+
+        IGamePlayer gamePlayer = null;
+        IEnemy enemy = null;
+        if (attacker instanceof Player player) {
+            gamePlayer = GameManager.getGamePlayer(player);
+
+            if (gamePlayer != null) {
+                // Call game player damage entity event
+                GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
+                Bukkit.getPluginManager().callEvent(event);
+                if (event.isCancelled()) return;
+            }
+        } else {
+            enemy = Enemy.getEnemy(attacker);
+
+            // Call entity damage entity event
+            GameLivingEntityDamageLivingEntityEvent event = new GameLivingEntityDamageLivingEntityEvent(this, enemy, amount);
+            Bukkit.getPluginManager().callEvent(event);
+            if (event.isCancelled()) return;
+        }
+
+        // Call the game entity damaged event
+        GameLivingEntityDamagedEvent event = new GameLivingEntityDamagedEvent(this, gamePlayer, enemy, reason, amount);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return;
+
+        if (attacker != null)
+            Enemy.knockback(attacker, victim);
 
         // Subtract life
         double life = entDataManager.getDouble("life");
@@ -613,6 +647,16 @@ public abstract class Enemy implements IEnemy {
         this.updateName(victim);
         if (life - amount <= 0) {
             this.kill(victim);
+
+            // Call the death event
+            GameLivingEntityDeathEvent deathEvent = new GameLivingEntityDeathEvent(this, gamePlayer);
+            Bukkit.getPluginManager().callEvent(deathEvent);
+
+            if (gamePlayer != null) {
+                // Call the kill event
+                GamePlayerKillGameLivingEntityEvent killEvent = new GamePlayerKillGameLivingEntityEvent(gamePlayer, this);
+                Bukkit.getPluginManager().callEvent(killEvent);
+            }
         }
 
         // Effect interactions TODO: create an effect system
@@ -920,5 +964,10 @@ public abstract class Enemy implements IEnemy {
 
     public int getSize() {
         return size;
+    }
+
+    @Override
+    public IGame getGame() {
+        throw new NotImplementedException("Enemy.getGame: not implemented refacto WIP");
     }
 }

@@ -99,7 +99,7 @@ public interface IGame {
     void disband(Player player);
     void start();
     void restart();
-    void end(boolean instant);
+    void end(boolean instant, EndCause cause);
     void victory();
     void fail();
     void stop();

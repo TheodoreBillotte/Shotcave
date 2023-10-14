@@ -1,7 +1,12 @@
 package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IEnemy;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGamePlayerEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerDropEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerOpenDoorEvent;
 import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.ILevel;
@@ -13,11 +18,13 @@ import fr.theobosse.shotcave.generation.DungeonGenerator;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
+import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.objects.weapons.WeaponSlot;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -143,11 +150,35 @@ public class GamePlayerEvent implements Listener {
     public void playerDamageGameEnded(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player))
             return;
+
         IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null) return;
-        if (!gamePlayer.getGame().getState().equals(GameState.IN_GAME)) {
+
+        event.setCancelled(!gamePlayer.getGame().getState().equals(GameState.IN_GAME));
+    }
+
+    @EventHandler
+    public void playerDamagedByEnemy(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Player player) || !(event.getDamager() instanceof LivingEntity damager))
+            return;
+
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IEnemy enemy = Enemy.getEnemy(damager);
+        if (gamePlayer == null || enemy == null) return;
+
+        // Call the damage event
+        GamePlayerDamagedByGameLivingEntityEvent damageEvent = new GamePlayerDamagedByGameLivingEntityEvent(gamePlayer, enemy, event.getDamage());
+        Bukkit.getPluginManager().callEvent(damageEvent);
+        if (damageEvent.isCancelled()) {
             event.setCancelled(true);
+            return;
         }
+
+        // Call the enemy damage event
+        GameLivingEntityDamageGamePlayerEvent enemyDamageEvent = new GameLivingEntityDamageGamePlayerEvent(enemy, gamePlayer, event.getDamage());
+        Bukkit.getPluginManager().callEvent(enemyDamageEvent);
+        if (enemyDamageEvent.isCancelled())
+            event.setCancelled(true);
     }
 
     @EventHandler
@@ -155,12 +186,21 @@ public class GamePlayerEvent implements Listener {
         Player player = event.getPlayer();
         IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
         if (gamePlayer == null) return;
+        IGame game = gamePlayer.getGame();
+
         player.setGameMode(GameMode.ADVENTURE);
+        game.getScoreboardManager().addPlayer(player);
+        game.getProgressBossBar().addPlayer(player);
+        game.teleportToLevel(player);
         gamePlayer.killPlayer();
     }
 
     @EventHandler
-    public void onWeaponDrop(PlayerDropItemEvent event) {
+    public void gamePlayerLeaveEvent(PlayerQuitEvent event) {
+        Player player = event.getPlayer();
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        if (gamePlayer == null) return;
+        gamePlayer.killPlayer();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -185,6 +225,9 @@ public class GamePlayerEvent implements Listener {
 
         // Dropping weapons
         onWeaponDrop(event, itemStack, gamePlayer);
+
+        // call event
+        Bukkit.getPluginManager().callEvent(new GamePlayerDropEvent(gamePlayer, collectible, item));
     }
 
     private static void onWeaponDrop(PlayerDropItemEvent event, ItemStack itemStack, IGamePlayer gamePlayer) {
@@ -216,17 +259,26 @@ public class GamePlayerEvent implements Listener {
         Block block = event.getClickedBlock();
         if (block == null || !event.getAction().equals(Action.RIGHT_CLICK_BLOCK) || !block.getType().equals(Material.LEVER))
             return;
+
+        Block behindBlock = block.getRelative(event.getBlockFace().getOppositeFace());
+        if (!behindBlock.getType().equals(Material.PUMPKIN)) // PUMPKIN is the lock
+            return;
+
         IGamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
         if (gamePlayer == null) return;
+
         IGame game = gamePlayer.getGame();
         if (game == null) return;
+
         MazeInfo mazeInfo = game.getGenerationInfos().get(game.getCurrentLevel());
         Location dungeonLoc = game.getDungeonSpawn().clone();
         if (mazeInfo == null) return;
+
         Vector2i relativePos = new Vector2i((block.getX() - dungeonLoc.getBlockX()) / 4, (block.getZ() - dungeonLoc.getBlockZ()) / 4);
         if (relativePos.x < 0 || relativePos.y < 0 || relativePos.x >= mazeInfo.maze().length || relativePos.y >= mazeInfo.maze().length ||
                 mazeInfo.maze()[relativePos.x][relativePos.y] != GenerationRoomType.DOOR)
             return;
+
         ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
         MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
         IRoom room = level.getRooms()[RoomType.DOOR_OPEN.ordinal()].get(0);
@@ -236,6 +288,9 @@ public class GamePlayerEvent implements Listener {
         DungeonGenerator.spawnRoom(game, level, room, rotation, dungeonLoc, relativePos.x, relativePos.y);
         block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
         Bukkit.getScheduler().runTask(Shotcave.instance, () -> block.setType(Material.AIR));
+
+        // call event
+        Bukkit.getPluginManager().callEvent(new GamePlayerOpenDoorEvent(gamePlayer));
     }
 
     private static int getRotation(Vector2i relativePos, MazeInfo mazeInfo) {

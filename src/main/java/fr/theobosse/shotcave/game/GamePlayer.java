@@ -2,7 +2,9 @@ package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerDeathEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerFaintEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerReviveEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.game.death.Corpse;
@@ -77,7 +79,7 @@ public class GamePlayer implements IGamePlayer {
 
         if (this.game.getPlayers().size() > 1)
             this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), Death.FAINT_TIME_MILLIS / 1000));
-        this.enableGhostMode();
+        enableGhostMode();
 
         Bukkit.getPluginManager().callEvent(new GamePlayerFaintEvent(this, this.corpse));
     }
@@ -90,6 +92,8 @@ public class GamePlayer implements IGamePlayer {
 
         enableGhostMode();
         player.hidePlayer(Shotcave.instance, player);
+
+        Bukkit.getPluginManager().callEvent(new GamePlayerDeathEvent(this));
     }
 
     public void revive(@Nullable Player reviver, Location reviveLocation) {
@@ -121,6 +125,9 @@ public class GamePlayer implements IGamePlayer {
         disableGhostMode();
         reset();
         player.teleport(reviveLocation);
+
+        IGamePlayer reviverGamePlayer = GameManager.getGamePlayer(reviver);
+        Bukkit.getPluginManager().callEvent(new GamePlayerReviveEvent(this, reviverGamePlayer));
     }
 
     public void refillHealth() {

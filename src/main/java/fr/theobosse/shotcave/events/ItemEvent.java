@@ -30,16 +30,13 @@ public class ItemEvent implements Listener {
             return;
 
         DataManager data = new DataManager(item);
-        //FIXEME: use isColelctible
-        if (!data.containsString("type"))
-            return;
-        if (!data.getString("type").equals("collectible-entity"))
+        if (!Collectible.isValidCollectible(item))
             return;
 
         boolean cancelEvent;
         if (data.getBoolean("is-shopdisplay")) {
             cancelEvent = true;
-            onShopDisplayInteract(item, player);
+            ShopDisplay.buy(item, player);
         } else {
             cancelEvent = onCollectibleInteract(item, player);
         }
@@ -57,34 +54,6 @@ public class ItemEvent implements Listener {
 
         return collectible.collect(item, player);
     }
-
-    private void onShopDisplayInteract(Item item, Player player) {
-        ShopDisplay.buy(item, player);
-    }
-
-//
-//    @EventHandler(priority = EventPriority.LOW)
-//    public void limitWeaponSlots(EntityPickupItemEvent event) {
-//        if (!(event.getEntity() instanceof Player player))
-//            return;
-//
-//        GamePlayer gamePlayer = GameManager.getGamePlayer(player);
-//        ItemStack itemStack = event.getItem().getItemStack();
-//
-//        // Check if player item is weapon
-//        if (gamePlayer == null || !Weapon.isWeapon(itemStack))
-//            return;
-//        if (gamePlayer.isGhost()) {
-//            event.setCancelled(true);
-//            return;
-//        }
-//
-//        event.setCancelled(true);
-//        boolean success = gamePlayer.giveWeapon(itemStack);
-//        if (success) {
-//            event.getItem().remove();
-//        }
-//    }
 
 
     @EventHandler(priority = EventPriority.LOW)

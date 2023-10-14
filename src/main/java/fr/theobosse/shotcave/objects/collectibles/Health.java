@@ -1,11 +1,15 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerRegenerateEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Item;
@@ -31,6 +35,12 @@ public class Health extends CollectibleStack {
         int collectedHealth = this.getPickupAmount(item, (int) Math.round(player.getHealth()), (int) maxHealth);
         if (collectedHealth == 0)
             return null;
+
+        // Call the player heal event
+        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        GamePlayerRegenerateEvent event = new GamePlayerRegenerateEvent(gamePlayer, this, collectedHealth);
+        Bukkit.getPluginManager().callEvent(event);
+
         player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
         UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
 

@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.objects;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerBuyEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.GameManager;
@@ -97,12 +98,16 @@ public class ShopDisplay {
             UIManager.newNotification(buyer, Text.get("command.game.not-in-game"));
             return false;
         }
-        if (!gameBuyer.isAlive())
-            return false;
-        if (game.getMoney() < price)
+
+        if (!gameBuyer.isAlive() || game.getMoney() < price)
             return false;
 
         itemData.setBoolean("is-sold", true);
+
+        GamePlayerBuyEvent event = new GamePlayerBuyEvent(gameBuyer, item, price);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return false;
+
         boolean success = attemptToGiveItem(gameBuyer, item);
 
         if (success) {

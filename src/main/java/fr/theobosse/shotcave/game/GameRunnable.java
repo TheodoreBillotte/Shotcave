@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.objects.enemies.Enemy;
@@ -43,7 +44,7 @@ public class GameRunnable extends BukkitRunnable {
         updateBossBar(GameMath.clamp(percentageLeft, 0.0, 1.0));
 
         if (game.getPlayers().isEmpty()) {
-            game.end(false);
+            game.end(false, EndCause.QUIT);
             return;
         }
 

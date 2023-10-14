@@ -1,23 +1,35 @@
 package fr.theobosse.shotcave.api.event.player;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import org.bukkit.entity.Item;
+import org.bukkit.event.Cancellable;
 
-public class GamePlayerBuyEvent extends GamePlayerEvent {
-    private final Collectible boughtCollectible;
+public class GamePlayerBuyEvent extends GamePlayerEvent implements Cancellable {
+    private final Item buyingItem;
     private final int price;
+    private boolean cancel = false;
 
-    public GamePlayerBuyEvent(IGamePlayer gamePlayer, Collectible boughtCollectible, int price) {
+    public GamePlayerBuyEvent(IGamePlayer gamePlayer, Item buyingItem, int price) {
         super(gamePlayer);
-        this.boughtCollectible = boughtCollectible;
+        this.buyingItem = buyingItem;
         this.price = price;
     }
 
-    public Collectible getBoughtCollectible() {
-        return boughtCollectible;
+    public Item getBuyingItem() {
+        return buyingItem;
     }
 
     public int getPrice() {
         return price;
+    }
+
+    @Override
+    public boolean isCancelled() {
+        return cancel;
+    }
+
+    @Override
+    public void setCancelled(boolean cancel) {
+        this.cancel = cancel;
     }
 }

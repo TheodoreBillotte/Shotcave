@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.game.death;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.event.player.GamePlayerRevivingEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.game.death.ICorpseRunnable;
@@ -135,6 +136,13 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
 
         // Set progress bar name tag
         setProgressNameTag(remainingTime, hasPlayerReviving, bestReviveProgressBar, bestRevivePlayer);
+
+        // Call the reviving event
+        if (hasPlayerReviving) {
+            IGamePlayer bestReviveGamePlayer = GameManager.getGamePlayer(bestRevivePlayer);
+            GamePlayerRevivingEvent event = new GamePlayerRevivingEvent(faintedGamePlayer, bestReviveGamePlayer, (long) remainingTime);
+            Bukkit.getPluginManager().callEvent(event);
+        }
 
         // Kill player after delay is over AND no player is reviving
         if (remainingTime < 0 && !hasPlayerReviving) {

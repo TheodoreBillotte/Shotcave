@@ -33,7 +33,6 @@ import fr.theobosse.shotcave.tools.*;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
-import org.apache.commons.lang.NotImplementedException;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -966,8 +965,7 @@ public abstract class Enemy implements IEnemy {
         return size;
     }
 
-    @Override
     public IGame getGame() {
-        throw new NotImplementedException("Enemy.getGame: not implemented refacto WIP");
+        return (IGame) GameManager.getGames().values().toArray()[0];
     }
 }

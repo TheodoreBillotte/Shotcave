@@ -23,6 +23,7 @@ import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.objects.weapons.WeaponSlot;
 import org.bukkit.*;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.type.Switch;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -260,8 +261,9 @@ public class GamePlayerEvent implements Listener {
         if (block == null || !event.getAction().equals(Action.RIGHT_CLICK_BLOCK) || !block.getType().equals(Material.LEVER))
             return;
 
-        Block behindBlock = block.getRelative(event.getBlockFace().getOppositeFace());
-        if (!behindBlock.getType().equals(Material.PUMPKIN)) // PUMPKIN is the lock
+        Switch leverBlock = (Switch) block.getBlockData();
+        Block behindBlock = block.getRelative(leverBlock.getFacing().getOppositeFace());
+        if (!behindBlock.getType().equals(Material.CARVED_PUMPKIN)) // PUMPKIN is the lock
             return;
 
         IGamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());

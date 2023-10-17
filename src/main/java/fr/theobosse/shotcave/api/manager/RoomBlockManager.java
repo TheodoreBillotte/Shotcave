@@ -1,8 +1,9 @@
 package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
-import fr.theobosse.shotcave.generation.roomblocks.MinecraftBlock;
+import fr.theobosse.shotcave.api.generation.rooms.room_block.MinecraftBlock;
 import org.bukkit.block.Block;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -20,8 +21,7 @@ public class RoomBlockManager {
         return blocks.get(namespace);
     }
 
-    @Nullable
-    public static IRoomBlock get(Block block) {
+    public static @NotNull IRoomBlock get(Block block) {
         for (IRoomBlock roomBlock : blocks.values()) {
             if (roomBlock.getData(block) != null)
                 return roomBlock;

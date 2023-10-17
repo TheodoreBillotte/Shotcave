@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.configs.MobConfig;

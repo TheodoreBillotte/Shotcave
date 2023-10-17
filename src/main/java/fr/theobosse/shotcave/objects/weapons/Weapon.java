@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.objects.weapons;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.PotatoCannon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;

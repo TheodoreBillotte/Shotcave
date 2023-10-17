@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.manager.RoomBlockManager;
+import fr.theobosse.shotcave.api.manager.RoomBlockManager;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;

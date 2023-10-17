@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.manager;
+package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.generation.roomblocks.MinecraftBlock;

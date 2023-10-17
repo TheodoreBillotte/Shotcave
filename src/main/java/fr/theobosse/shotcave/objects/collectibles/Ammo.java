@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.DataManager;

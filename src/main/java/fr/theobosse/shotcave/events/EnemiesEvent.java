@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.configs.MobConfig;
-import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.entities.random_enemy_class.WitchEnemy;
 import fr.theobosse.shotcave.objects.weapons.MeleeWeapon;

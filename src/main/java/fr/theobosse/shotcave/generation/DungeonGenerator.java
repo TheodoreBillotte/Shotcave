@@ -11,7 +11,7 @@ import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.manager.GeneratorManager;
+import fr.theobosse.shotcave.api.manager.GeneratorManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;

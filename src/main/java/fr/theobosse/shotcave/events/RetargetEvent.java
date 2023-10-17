@@ -2,9 +2,7 @@ package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
-import fr.theobosse.shotcave.configs.MobConfig;
-import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
+import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.objects.entities.random_enemy_class.ShopKeeper;
 import fr.theobosse.shotcave.tools.DataManager;
 import org.bukkit.Bukkit;

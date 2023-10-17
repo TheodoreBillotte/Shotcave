@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.objects.entities.random_enemy_class;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.GamePlayer;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.entities.RunnableEnemy;
 import fr.theobosse.shotcave.tools.GameUtil;

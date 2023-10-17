@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.DataManager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;

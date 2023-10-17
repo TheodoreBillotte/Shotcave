@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.generation;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
@@ -14,7 +15,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Entity;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
@@ -53,7 +53,7 @@ public class NaturalSpawn implements INaturalSpawn {
         throw new IllegalStateException("No mob found");
     }
 
-    public Entity spawnMob(@Nullable IGame game, Location baseLoc, int floor, final GenerationRoomType roomType) {
+    public IGameEntity spawnMob(@Nullable IGame game, Location baseLoc, int floor, final GenerationRoomType roomType) {
         if (game.getRandom().nextInt(100) > (mobSpawnChance * game.getPlayers().size() * (roomType == GenerationRoomType.ROOM ? 1: 1.5)))
             return null;
         World world = baseLoc.getWorld();

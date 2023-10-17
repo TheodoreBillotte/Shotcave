@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.objects.weapons.projectile_gun;
 
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.DataManager;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
@@ -28,12 +28,12 @@ public class PotatoCannon extends ProjectileGun {
 
         DataManager weaponDataManager = Weapon.getWeaponData(shooter);
         if (weaponDataManager == null){
-            DebugUtil.warning("PotatoCannon.shootProjectile: weaponDataManager is null");
+            LoggerUtil.warning("PotatoCannon.shootProjectile: weaponDataManager is null");
             return super.shootProjectile(shooter, direction, projectileMaterial , projectileDamage);
         }
 
         if (!weaponDataManager.containsDouble("special-shot-count")){
-            DebugUtil.warning("PotatoCannon.shootProjectile: special-shot-count not found");
+            LoggerUtil.warning("PotatoCannon.shootProjectile: special-shot-count not found");
         }
 
         if (weaponDataManager.getDouble("special-shot-count") == specialShotCount){

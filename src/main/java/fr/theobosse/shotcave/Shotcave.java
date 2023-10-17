@@ -10,14 +10,15 @@ import fr.theobosse.shotcave.commands.shotcave.ShotCaveCommand;
 import fr.theobosse.shotcave.events.*;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.generation.Level;
-import fr.theobosse.shotcave.generation.generators.Generators;
+import fr.theobosse.shotcave.manager.GeneratorManager;
 import fr.theobosse.shotcave.generation.generators.Snake;
 import fr.theobosse.shotcave.generation.generators.Traveler;
 import fr.theobosse.shotcave.generation.roomblocks.*;
 import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.RoomBlockManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.Configs;
@@ -43,7 +44,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         registerRoomBlock(new ShopDisplayBlock());
         registerRoomBlock(new SpawnerBlock());
         registerRoomBlock(new LootcrateBlock());
-        registerRoomBlock(new MinecraftBlock());
         registerRoomBlock(new SkullBlock());
 
         // GENERATORS
@@ -66,7 +66,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.load();
         Collectible.load();
         Armor.load();
-        Enemy.load();
+        MobConfig.load();
         Weapon.load();
         LootCrate.load();
         Level.load();
@@ -109,7 +109,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         registerNewCommand("health", new HealthCommand());
         registerNewCommand("money", new MoneyCommand());
         registerNewCommand("feed", new FeedCommand());
-        registerNewCommand("spawner", new SpawnerCommand());
+        registerNewCommand("spawner", new SpawnerCommand(), new MobCommand());
         registerNewCommand("room", new RoomCommand());
         registerNewCommand("purge", new PurgeCommand());
         registerNewCommand("game", new GameCommand());
@@ -134,11 +134,22 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         ShotCaveCommand.registerCommand(builder);
     }
 
+    public void registerNewCommand(String name, CommandExecutor executor, TabCompleter tabCompleter) {
+        CommandBuilder builder = new CommandBuilder(name)
+                .setUsage("command." + name + ".usage")
+                .setDescription("command." + name + ".description")
+                .setPermission("command.shotcave." + name)
+                .setCommandExecutor(executor)
+                .setTabCompleter(tabCompleter);
+
+        ShotCaveCommand.registerCommand(builder);
+    }
+
     public void addGenerator(String name, Class<? extends IGenerator> generator) {
-        Generators.addGenerator(name, generator);
+        GeneratorManager.addGenerator(name, generator);
     }
 
     public void registerRoomBlock(IRoomBlock roomBlock) {
-        RoomBlocks.register(roomBlock);
+        RoomBlockManager.register(roomBlock);
     }
 }

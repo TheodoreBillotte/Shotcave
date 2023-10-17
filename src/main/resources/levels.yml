@@ -57,14 +57,14 @@ coalmine_2:
     - BROWN_TERRACOTTA
 
   mobs:
-    MinerZombie: 20     #40 # 20 # 0
-    AngryMinerZombie: 20 #0  # 20 # 40
-    TNTZombie: 5       #0  # 5  # 10
+    MinerZombie: 20         #40 # 20 # 0
+    AngryMinerZombie: 20    #0  # 20 # 40
+    TNTZombie: 5            #0  # 5  # 10
     MinerSkeleton: 6        #20 # 10 # 0
-    AngryMinerSkeleton: 4    #0  # 10 # 20
+    AngryMinerSkeleton: 4   #0  # 10 # 20
     BabySpider: 50          #35 # 50 # 50
-    MotherSpider: 20    #0  # 20 # 25
-    Rookie: 1           #0  # 1  # 2
+    MotherSpider: 20        #0  # 20 # 25
+    Rookie: 1               #0  # 1  # 2
   rooms:
     - coalmine
 

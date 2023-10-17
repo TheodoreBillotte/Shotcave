@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.objects.lootcrates;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
 import org.bukkit.block.Block;
@@ -12,14 +12,14 @@ import org.bukkit.entity.LivingEntity;
 import org.joml.Vector2i;
 
 public class EnemyLootCrate extends BlockLootCrate {
-    protected Enemy enemyToSpawn;
+    protected MobConfig enemyToSpawn;
     protected Vector2i spawnNumberRange;
 
     public EnemyLootCrate(ConfigurationSection lootTableConfig) {
         super(lootTableConfig);
 
         String enemyString = lootTableConfig.getString("enemy.id", "[null]");
-        this.enemyToSpawn = Enemy.getEnemy(enemyString);
+        this.enemyToSpawn = MobConfig.getConfigEntity(enemyString);
         if (this.enemyToSpawn == null) {
             throw new IllegalStateException("EnemyLootCrate.<init>: enemy provided ('" + enemyString + "') is invalid");
         }

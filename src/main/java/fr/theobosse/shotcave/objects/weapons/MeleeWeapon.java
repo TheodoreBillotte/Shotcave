@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.objects.Armor;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
@@ -25,7 +25,7 @@ public class MeleeWeapon extends Weapon {
         ItemStack itemStack = super.build();
         ConfigurationSection itemSection = this.getConfigSection().getConfigurationSection("item");
         if (itemSection == null) {
-            DebugUtil.warning("MeleeWeapon.build: config section for '" + this.getId() + "' has null item section, please create it or verify if it is valid");
+            LoggerUtil.warning("MeleeWeapon.build: config section for '" + this.getId() + "' has null item section, please create it or verify if it is valid");
             return null;
         }
 
@@ -41,7 +41,7 @@ public class MeleeWeapon extends Weapon {
         player.setCooldown(itemStack.getType(), (int) Math.max(getCooldown() * (1 - Armor.getAttackSpeedIncrease(player) / 100), 0));
 
         // Apply effects
-        Enemy enemy = Enemy.getEnemy(victim);
+        MobConfig enemy = MobConfig.getConfigEntity(victim);
         if (enemy != null) {
             this.applyEffects(enemy, victim);
         }

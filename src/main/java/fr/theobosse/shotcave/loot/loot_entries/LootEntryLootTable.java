@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.loot.loot_entries;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -29,21 +29,21 @@ public class LootEntryLootTable extends LootEntry {
 
         String lootTableId = config.getString("loot-id");
         if (lootTableId == null) {
-            DebugUtil.warning("LootEntryLootTable.<init>: loot table id is null. Aborting.");
+            LoggerUtil.warning("LootEntryLootTable.<init>: loot table id is null. Aborting.");
             return;
         }
 
         YamlConfiguration yamlConfig = Configs.getConfig("loots");
         if (yamlConfig == null) {
-            DebugUtil.warning("LootEntryLootTable.<init>: cannot find loots.yml. Aborting.");
+            LoggerUtil.warning("LootEntryLootTable.<init>: cannot find loots.yml. Aborting.");
             return;
         }
         if (!yamlConfig.contains(lootTableId)) {
-            DebugUtil.warning("LootEntryLootTable.<init>: cannot find '" + lootTableId + "' field in '" + config.getName() + "'. Aborting.");
+            LoggerUtil.warning("LootEntryLootTable.<init>: cannot find '" + lootTableId + "' field in '" + config.getName() + "'. Aborting.");
             return;
         }
         if (yamlConfig.getConfigurationSection(lootTableId) == null) {
-            DebugUtil.warning("LootEntryLootTable.<init>: config section '" + lootTableId + "' returns null in '" + config.getName() + "'. Aborting.");
+            LoggerUtil.warning("LootEntryLootTable.<init>: config section '" + lootTableId + "' returns null in '" + config.getName() + "'. Aborting.");
             return;
         }
 
@@ -52,7 +52,7 @@ public class LootEntryLootTable extends LootEntry {
 
     public ItemStack getItemStack() {
         // TODO: make getItemStack return a List instead of this madness
-        DebugUtil.warning("LootEntryLootTable.getItemStack called; returning null, please call getItemStackList instead.");
+        LoggerUtil.warning("LootEntryLootTable.getItemStack called; returning null, please call getItemStackList instead.");
         return null;
     }
 

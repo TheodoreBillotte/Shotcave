@@ -1,13 +1,15 @@
 package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.api.objects.sounds.ISoundPlayer;
 import fr.theobosse.shotcave.api.objects.weapons.IGun;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.Armor;
-import fr.theobosse.shotcave.api.objects.DamageReason;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.ItemLore;
@@ -226,16 +228,14 @@ public abstract class Gun extends Weapon implements IGun {
 
     @Override
     public void onHit(LivingEntity shooter, Damageable victim, Location hitLocation) {
-        Enemy enemy = Enemy.getEnemy(victim);
+        IGameEntity enemy = EntityManager.getGameEntity(victim);
+        if (!(enemy instanceof IGameLivingEntity livingEnemy))
+            return;
 
         double damageVal = this.computeExtraDamage(shooter);
 
-        if (enemy != null) {
-            enemy.damage(victim, shooter, damageVal, DamageReason.RAYCAST, hitLocation);
-            this.applyEffects(enemy, victim);
-        } else {
-            victim.damage(damageVal);
-        }
+        livingEnemy.damage(shooter, damageVal, DamageReason.RAYCAST, hitLocation);
+        this.applyEffects(livingEnemy, victim);
     }
 
     @Override

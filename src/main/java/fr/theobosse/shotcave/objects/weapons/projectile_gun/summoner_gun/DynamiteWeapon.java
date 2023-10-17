@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun;
 
-import fr.theobosse.shotcave.objects.enemies.DynamiteEntity;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.objects.entities.random_enemy_class.DynamiteEntity;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -15,7 +15,7 @@ public class DynamiteWeapon extends SummonerGun {
         super.initLore();
 
         if (!(this.mob instanceof DynamiteEntity dyn)) {
-            DebugUtil.warning("DynamiteWeapon.initLore: summoned enemy isn't DynamiteEntity");
+            LoggerUtil.warning("DynamiteWeapon.initLore: summoned enemy isn't DynamiteEntity");
             return;
         }
 

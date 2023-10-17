@@ -48,7 +48,7 @@ public class Configs {
     public static YamlConfiguration getConfig(String config) {
         YamlConfiguration yamlConfig = configs.get(config);
         if (yamlConfig == null) {
-            DebugUtil.warning("Config file '" + config + "' doesn't exist or cannot be accessed.");
+            LoggerUtil.warning("Config file '" + config + "' doesn't exist or cannot be accessed.");
         }
         return yamlConfig;
     }

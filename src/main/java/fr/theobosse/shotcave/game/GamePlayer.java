@@ -11,7 +11,7 @@ import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;
@@ -105,7 +105,7 @@ public class GamePlayer implements IGamePlayer {
 
         Player player = this.player.getPlayer();
         if (player == null) {
-            DebugUtil.warning("GamePlayer.revive: attempt to revive offline player");
+            LoggerUtil.warning("GamePlayer.revive: attempt to revive offline player");
             return;
         }
 

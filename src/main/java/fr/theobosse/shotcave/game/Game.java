@@ -1,6 +1,8 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.game.*;
 import fr.theobosse.shotcave.api.game.*;
@@ -8,6 +10,7 @@ import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
+import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.EntityUtil;
@@ -41,7 +44,7 @@ public class Game implements IGame {
     private boolean generationDone = false;
     private int currentLevel;
     private GameState state;
-    private Entity boss = null;
+    private IGameLivingEntity boss = null;
     private int levelSpawnedMobs = 0;
     private int remainingMobs = 0;
     private int money;
@@ -232,11 +235,11 @@ public class Game implements IGame {
         return random;
     }
 
-    public Entity getBoss() {
+    public IGameLivingEntity getBoss() {
         return boss;
     }
 
-    public void setBoss(Entity boss) {
+    public void setBoss(IGameLivingEntity boss) {
         this.boss = boss;
     }
 
@@ -585,9 +588,8 @@ public class Game implements IGame {
             if (player == null) return;
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
         });
-        boss = level.getBoss().spawn(endPos.clone().add(0, 1, 0), this, true, null);
-
-        entities.add(boss);
+        boss = (GameLivingEntity) level.getBoss().spawn(endPos.clone().add(0, 1, 0), this, true, null);
+        entities.add(boss.getEntity());
     }
 
     public void nextLevel() {
@@ -639,9 +641,9 @@ public class Game implements IGame {
 
         if (pendingEnemies != null) {
             pendingEnemies.forEach(pendingEnemy -> {
-                Entity entity = pendingEnemy.enemy().spawn(pendingEnemy.location());
+                IGameEntity entity = pendingEnemy.enemy().spawn(pendingEnemy.location());
                 if (entity == null) return;
-                entities.add(entity);
+                entities.add(entity.getEntity());
             });
             pendingEnemies.clear();
         }
@@ -660,7 +662,7 @@ public class Game implements IGame {
         entities.clear();
 
         if (boss != null) {
-            boss.remove();
+            boss.getEntity().remove();
             boss = null;
         }
     }

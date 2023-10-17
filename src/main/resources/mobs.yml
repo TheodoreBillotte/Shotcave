@@ -4,7 +4,7 @@ Zombie:
   damage: 1
   speed: 1
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   is-headshottable: true
 
@@ -15,7 +15,7 @@ Dummy:
   speed: 0
   knockback: 0
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   is-headshottable: true
   equipment:
@@ -29,7 +29,7 @@ HeadshotZombie:
   damage: 1
   speed: 0
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   is-headshottable: true
   requires-headshot: true
@@ -40,7 +40,7 @@ TestPotatoZombie:
   damage: 1
   speed: 1
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-minerzombie
   is-headshottable: true
   equipment:
@@ -54,7 +54,7 @@ MinerZombie:
   damage: 1
   speed: 1
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-minerzombie
   is-headshottable: true
   equipment:
@@ -83,7 +83,7 @@ AngryMinerZombie:
   damage: 1.5
   speed: 1.2
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-minerzombie
   is-headshottable: true
   equipment:
@@ -137,7 +137,7 @@ MinerSkeleton:
   damage: 5
   speed: 1
   entity-type: SKELETON
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   is-headshottable: true
   equipment:
@@ -162,7 +162,7 @@ ShulkerHead:
   damage: 2
   speed: 1
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   is-baby: true
   is-invisible: true
   is-silent: true
@@ -185,7 +185,7 @@ ShulkerEnemy:
   damage: 5
   speed: 1
   entity-type: SHULKER
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   is-headshottable: false
   death-spawn:
@@ -200,7 +200,7 @@ ShulkerEnemyStrong:
   damage: 7
   speed: 1
   entity-type: SHULKER
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   is-headshottable: false
   death-spawn:
@@ -215,7 +215,7 @@ SlimeSmall:
   speed: 1
   entity-type: SLIME
   size: 1
-  is-mean: true
+  is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
 
@@ -227,7 +227,7 @@ Slime:
   speed: 1
   entity-type: SLIME
   size: 2
-  is-mean: true
+  is-enemy: true
   is-headshottable: false
   death-spawn:
     enemy-id: SlimeSmall
@@ -242,7 +242,7 @@ SlimeBig:
   speed: 1
   entity-type: SLIME
   size: 2
-  is-mean: true
+  is-enemy: true
   is-headshottable: false
   death-spawn:
     enemy-id: Slime
@@ -254,7 +254,7 @@ MushroomGuy:
   damage: 3
   speed: 1
   entity-type: HUSK
-  is-mean: true
+  is-enemy: true
   is-headshottable: true
   loot-id: loot-generic
   equipment:
@@ -283,7 +283,7 @@ MushroomSpore:
   damage: 1
   speed: 0.4
   entity-type: HUSK
-  is-mean: true
+  is-enemy: true
   is-baby: true
   is-headshottable: true
   loot-id: loot-generic-light
@@ -312,7 +312,7 @@ MushroomSkeleton:
   damage: 4
   speed: 1
   entity-type: SKELETON
-  is-mean: true
+  is-enemy: true
   is-baby: true
   is-headshottable: true
   loot-id: loot-generic
@@ -332,7 +332,7 @@ MushroomJockey:
   is-baby: true
   is-headshottable: false
   entity-type: MUSHROOM_COW
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   passenger: MushroomSkeleton
 
@@ -342,7 +342,7 @@ ManEatingPlant:
   damage: 5
   speed: 0
   entity-type: CREEPER
-  is-mean: true
+  is-enemy: true
   is-baby: true
   is-headshottable: false
   loot-id: loot-generic
@@ -356,7 +356,7 @@ BeeSmall:
   entity-type: BEE
   enemy-class: BeeEnemy
   damage: 1
-  is-mean: true
+  is-enemy: true
   is-baby: true
   is-headshottable: false
   loot-id: loot-generic
@@ -367,7 +367,7 @@ AngryMinerSkeleton:
   damage: 7
   speed: 1
   entity-type: STRAY
-  is-mean: true
+  is-enemy: true
   is-headshottable: true
   loot-id: loot-generic
   equipment:
@@ -394,7 +394,7 @@ Rookie:
   speed: 1.5
   knockback: 0
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   is-headshottable: true
   loot-id: random-low-tier-armor
   equipment:
@@ -419,7 +419,7 @@ BabySpider:
   damage: 1
   speed: 1
   entity-type: CAVE_SPIDER
-  is-mean: true
+  is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
 
@@ -430,7 +430,7 @@ MotherSpider:
   damage: 4
   speed: 1
   entity-type: SPIDER
-  is-mean: true
+  is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
   death-spawn:
@@ -444,7 +444,7 @@ CaveWarden:
   speed: 1.40
   entity-type: WARDEN
   knockback: 0
-  is-mean: true
+  is-enemy: true
   is-headshottable: true
   head-size: 0.5
   loot-id: loot-cavewarden
@@ -455,7 +455,7 @@ SuperWolf:
   damage: 1
   speed: 1.75
   entity-type: WOLF
-  is-mean: false
+  is-enemy: false
   is-headshottable: false
   mob-life-duration: 200
 
@@ -465,7 +465,7 @@ SuperHusk:
   damage: 3
   speed: 2
   entity-type: HUSK
-  is-mean: false
+  is-enemy: false
   mob-life-duration: 1000
   is-headshottable: true
   main:
@@ -482,7 +482,7 @@ SuperSilverfish:
   damage: 1
   speed: 1.5
   entity-type: SILVERFISH
-  is-mean: false
+  is-enemy: false
   mob-life-duration: 200
   is-headshottable: false
 
@@ -492,7 +492,7 @@ DynamiteEntity:
   is-invulnerable: true
   enemy-class: DynamiteEntity
   name: "§4Dynamite Stick"
-  is-mean: false
+  is-enemy: false
   damage: 20
   range: 5
   fuse-time: 1000
@@ -509,7 +509,7 @@ IronGolem:
   is-headshottable: true
   head-size: 0.3125
   entity-type: IRON_GOLEM
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
 
 MagmaCubeSmall:
@@ -518,7 +518,7 @@ MagmaCubeSmall:
   damage: 3
   is-headshottable: false
   entity-type: MAGMA_CUBE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
 
 MagmaCube:
@@ -527,7 +527,7 @@ MagmaCube:
   damage: 6
   is-headshottable: false
   entity-type: MAGMA_CUBE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   death-spawn:
     enemy-id: MagmaCubeSmall
@@ -538,7 +538,7 @@ Hoglin:
   damage: 12
   is-headshottable: false
   entity-type: HOGLIN
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
 
 BatEnemy:
@@ -551,7 +551,7 @@ BatEnemy:
   damage: 6
   is-headshottable: false
   entity-type: BAT
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
 
 WitchEnemy:
@@ -561,7 +561,7 @@ WitchEnemy:
   damage: 6
   is-headshottable: false
   entity-type: WITCH
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
 
 
@@ -573,7 +573,7 @@ BurningSkeletonWeak:
   knockback: 0
   particle: SOUL_FIRE_FLAME
   entity-type: WITHER_SKELETON
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   is-fire-type: true
   is-headshottable: true
@@ -588,7 +588,7 @@ Piglin:
   damage: 5
   entity-type: PIGLIN
   is-headshottable: true
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
 
 HoglinJockey:
@@ -597,7 +597,7 @@ HoglinJockey:
   damage: 12
   is-headshottable: false
   entity-type: HOGLIN
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   passenger: Piglin
 
@@ -611,7 +611,7 @@ BurningSkeleton:
   knockback: 0
   particle: FLAME
   entity-type: WITHER_SKELETON
-  is-mean: true
+  is-enemy: true
   loot-id: loot-boss
   is-fire-type: true
   is-headshottable: true
@@ -633,7 +633,7 @@ Broodmother:
   particle: VILLAGER_ANGRY
   speed: 1.5
   entity-type: SPIDER
-  is-mean: true
+  is-enemy: true
   loot-id: loot-boss
   is-headshottable: false
   death-spawn:
@@ -648,7 +648,7 @@ CorruptedMiner:
   knockback: 0
   particle: VILLAGER_ANGRY
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: loot-boss
   is-headshottable: true
   equipment:
@@ -680,7 +680,7 @@ ShopKeeper:
   entity-type: VINDICATOR
   is-headshottable: true
   head-size: 0.3125
-  is-mean: true
+  is-enemy: true
   loot-id: loot-shopkeeper
 
 BabySpiderBroodmother:
@@ -690,7 +690,7 @@ BabySpiderBroodmother:
   damage: 2
   speed: 1.5
   entity-type: CAVE_SPIDER
-  is-mean: true
+  is-enemy: true
   loot-id: loot-generic
   mob-life-duration: 250
   is-headshottable: false
@@ -700,7 +700,7 @@ BeeQueen:
   entity-type: BEE
   enemy-class: BeeQueen
   damage: 4
-  is-mean: true
+  is-enemy: true
   loot-id: loot-boss
   is-headshottable: false
 
@@ -734,7 +734,7 @@ SlimeSporeBoss:
   speed: 1.5
   entity-type: SLIME
   size: 5
-  is-mean: true
+  is-enemy: true
   loot-id: loot-boss
   is-headshottable: false
 
@@ -747,7 +747,7 @@ BabySlimeSpore:
   speed: 3
   entity-type: SLIME
   slime-size: 2
-  is-mean: true
+  is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
   mob-life-duration: 250

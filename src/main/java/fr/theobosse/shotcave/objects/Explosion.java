@@ -2,8 +2,8 @@ package fr.theobosse.shotcave.objects;
 
 import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.game.GamePlayer;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
-import fr.theobosse.shotcave.objects.enemies.zombie.TNTZombie;
+import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.objects.entities.zombie.TNTZombie;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.GameMath;
 import org.bukkit.Location;
@@ -57,7 +57,7 @@ public class Explosion {
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
             if (filter.test(ent) && !GamePlayer.isPlayerGhost(ent)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
-                Enemy enemy = Enemy.getEnemy(ent);
+                MobConfig enemy = MobConfig.getConfigEntity(ent);
 
                 if (enemy != null) {
                     enemy.damage(ent, null, dmg, DamageReason.EXPLOSION);

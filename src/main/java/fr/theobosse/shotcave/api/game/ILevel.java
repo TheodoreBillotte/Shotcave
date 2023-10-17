@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.game;
 
-import fr.theobosse.shotcave.api.entities.IEnemy;
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
@@ -26,7 +26,7 @@ public interface ILevel {
 
     IDungeonGenerator getGenerator();
     INaturalSpawn getNaturalSpawn();
-    IEnemy getBoss();
+    IMobConfig getBoss();
     Material[] getDungeonBlocks();
     List<IRoom>[] getRooms();
     WallPattern getWallPattern();

@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.block.Block;
@@ -44,7 +44,7 @@ public class LootCrateEvent implements Listener {
         TileState tileState = (TileState) clickedBlock.getState();
         LootCrate lootCrate = LootCrate.getLootCrate(tileState);
         if (lootCrate == null) {
-            DebugUtil.warning("LootCrateEvent.opened: lootCrate is null");
+            LoggerUtil.warning("LootCrateEvent.opened: lootCrate is null");
             return;
         }
 

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.sound;
 
 import fr.theobosse.shotcave.api.objects.sounds.IMusicPlayer;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 
@@ -35,7 +35,7 @@ public class MusicPlayer implements IMusicPlayer {
 
     public void playNote(int i, Location location) {
         if (location.getWorld() == null) {
-            DebugUtil.warning("MusicPlayer.playNote: location world is null");
+            LoggerUtil.warning("MusicPlayer.playNote: location world is null");
             return;
         }
         location.getWorld().playSound(location, sound, 1.0f, getPitch(i));
@@ -77,7 +77,7 @@ public class MusicPlayer implements IMusicPlayer {
             default -> -1.0;
         };
         if (pitch == -1.0) {
-            DebugUtil.warning("MusicPlayer.getPitchFromNote: unknown note '" + note + "' (note must be between f#2 and f#4)");
+            LoggerUtil.warning("MusicPlayer.getPitchFromNote: unknown note '" + note + "' (note must be between f#2 and f#4)");
             return 1.0f;
         }
         return (float) pitch;

@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.generation.roomblocks;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -28,7 +28,7 @@ public class MinecraftBlock implements IRoomBlock {
                 loc.getBlock().setBlockData(blockData, false);
             }
         } catch (Exception e) {
-            DebugUtil.warning("MinecraftBlock.spawnBlock: Can't spawn block " + data + "!");
+            LoggerUtil.warning("MinecraftBlock.spawnBlock: Can't spawn block " + data + "!");
             e.fillInStackTrace();
         }
     }

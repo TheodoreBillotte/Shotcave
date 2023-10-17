@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.loot.random_laws;
 import fr.theobosse.shotcave.api.loots.ILootEntry;
 import fr.theobosse.shotcave.api.loots.IRandomLaw;
 import fr.theobosse.shotcave.loot.loot_entries.LootEntryLootTable;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.tools.GameMath;
 import org.bukkit.Location;
 import org.bukkit.entity.Item;
@@ -17,7 +17,7 @@ public class RandomLawWeighted implements IRandomLaw {
 
     public RandomLawWeighted(int minQuantity, int maxQuantity) {
         if (minQuantity == 0 && maxQuantity == 0) {
-            DebugUtil.warning("RandomLawWeighted.<init>: called with quantity of 0");
+            LoggerUtil.warning("RandomLawWeighted.<init>: called with quantity of 0");
         }
         this.minQuantity = minQuantity;
         this.maxQuantity = maxQuantity;
@@ -31,7 +31,7 @@ public class RandomLawWeighted implements IRandomLaw {
         }
 
         if (sumWeights == 0) {
-            DebugUtil.warning("RandomLawWeighted.getRandomItems: sum of loot weights is 0");
+            LoggerUtil.warning("RandomLawWeighted.getRandomItems: sum of loot weights is 0");
             return itemStackList;
         }
 
@@ -72,7 +72,7 @@ public class RandomLawWeighted implements IRandomLaw {
         }
 
         // Loot table getRandomItem exceeded bounds: this should NEVER happen!
-        DebugUtil.warning("RandomLawWeighted.getRandomWeightedEntry: random weighted exceeded bounds; this should NOT happen!! Returning first loot entry in list.");
+        LoggerUtil.warning("RandomLawWeighted.getRandomWeightedEntry: random weighted exceeded bounds; this should NOT happen!! Returning first loot entry in list.");
         return lootEntries.get(0);
     }
 }

@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.translation;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.configs.GeneralConfig;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
@@ -25,9 +25,9 @@ public class Text {
     public static void registerTranslations() {
         File langFolder = new File(Shotcave.instance.getDataFolder(), "lang");
         if (!langFolder.exists()) {
-            DebugUtil.warning("Text.registerTranslations: lang folder doesn't exist. Creating it...");
+            LoggerUtil.warning("Text.registerTranslations: lang folder doesn't exist. Creating it...");
             if (!langFolder.mkdirs()) {
-                DebugUtil.warning("Text.registerTranslations: failed to create lang folder.");
+                LoggerUtil.warning("Text.registerTranslations: failed to create lang folder.");
                 return;
             }
 
@@ -37,7 +37,7 @@ public class Text {
 
         File[] files = langFolder.listFiles();
         if (files == null) {
-            DebugUtil.warning("Text.registerTranslations: failed to list files in lang folder.");
+            LoggerUtil.warning("Text.registerTranslations: failed to list files in lang folder.");
             return;
         }
 
@@ -62,7 +62,7 @@ public class Text {
         for (String languageId: languageIds) {
             ConfigurationSection langConfig = Configs.getConfig("lang/" + languageId);
             if (langConfig == null) {
-                DebugUtil.warning("Text.load: config file for '" + languageId + "' doesn't exist.");
+                LoggerUtil.warning("Text.load: config file for '" + languageId + "' doesn't exist.");
                 continue;
             }
             languages.put(languageId, new Language(languageId, langConfig));
@@ -73,7 +73,7 @@ public class Text {
         currentLanguageId = defLanguageId;
         currentLanguage = languages.get(defLanguageId);
         if (currentLanguage == null) {
-            DebugUtil.warning("Text.load: no file provided for default language '" + currentLanguageId + "'. Please create a file as lang/" + currentLanguageId + ".yml");
+            LoggerUtil.warning("Text.load: no file provided for default language '" + currentLanguageId + "'. Please create a file as lang/" + currentLanguageId + ".yml");
         }
 
         verifyMissingTranslations(defaultLanguageId);
@@ -84,7 +84,7 @@ public class Text {
         for (String textId: defLang.getFields().keySet()) {
             for (Language lang: languages.values()) {
                 if (lang != defLang && !lang.getFields().containsKey(textId)) {
-                    DebugUtil.warning("Text.verifyMissingTranslations: Missing translation for '" + lang.getId() + "/" + textId + "'");
+                    LoggerUtil.warning("Text.verifyMissingTranslations: Missing translation for '" + lang.getId() + "/" + textId + "'");
                 }
             }
         }
@@ -98,11 +98,11 @@ public class Text {
 
         text = defaultLanguage.get(textId);
         if (text != null) {
-            DebugUtil.warning("Text.get: failed getting translation '" + currentLanguageId +"/"+ textId + "'. Defaulting to '" + defaultLanguageId + "' language.");
+            LoggerUtil.warning("Text.get: failed getting translation '" + currentLanguageId +"/"+ textId + "'. Defaulting to '" + defaultLanguageId + "' language.");
             return text;
         }
 
-        DebugUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "' OR default language (" + defaultLanguageId + ").");
+        LoggerUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "' OR default language (" + defaultLanguageId + ").");
         return textId;
     }
 
@@ -122,7 +122,7 @@ public class Text {
     public static void setLanguage(String languageId) {
         Language language = languages.get(languageId);
         if (language == null) {
-            DebugUtil.warning("Text.setLanguage: no language called '" + languageId + "' exists.");
+            LoggerUtil.warning("Text.setLanguage: no language called '" + languageId + "' exists.");
             return;
         }
         currentLanguageId = languageId;

@@ -1,9 +1,12 @@
 package fr.theobosse.shotcave.events;
 
+import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
-import fr.theobosse.shotcave.objects.enemies.WitchEnemy;
+import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
+import fr.theobosse.shotcave.objects.entities.random_enemy_class.WitchEnemy;
 import fr.theobosse.shotcave.objects.weapons.MeleeWeapon;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.DataManager;
@@ -19,6 +22,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.projectiles.ProjectileSource;
+import org.bukkit.util.Vector;
 
 import java.util.Collection;
 
@@ -34,7 +38,7 @@ public class EnemiesEvent implements Listener {
             if (!(event.getEntity() instanceof Player)) return;
 
             DataManager data = new DataManager(mob);
-            Enemy enemy = data.getEnemy();
+            MobConfig enemy = data.getEnemy();
 
             if (enemy == null) return;
             event.setDamage(enemy.getDamage());
@@ -46,14 +50,11 @@ public class EnemiesEvent implements Listener {
         if (event.isCancelled()) return;
 
         Entity victim = event.getEntity();
-        Enemy victimEnemy = Enemy.getEnemy(victim);
+        IGameEntity victimEnemy = EntityManager.getGameEntity(victim);
         double damage = event.getFinalDamage();
 
-        if (!(victim instanceof Damageable damageableVictim))
+        if (!(victim instanceof Damageable damageableVictim) || !(victimEnemy instanceof GameLivingEntity livingVictim))
             return;
-        if (victimEnemy == null) {
-            return;
-        }
 
         // MELEE ATTACKS
         if (event instanceof EntityDamageByEntityEvent entityEvent) {
@@ -69,21 +70,21 @@ public class EnemiesEvent implements Listener {
             assert true;
         } else {
             // Other natural damage causes
-            victimEnemy.damage(damageableVictim, null, damage, DamageReason.NATURAL, null, false);
+            livingVictim.damage(damageableVictim, damage, DamageReason.NATURAL, null, false);
         }
 
         event.setDamage(0);
     }
 
     private static boolean onEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Entity victim, double damage) {
-        Enemy victimEnemy = Enemy.getEnemy(victim);
-        assert victimEnemy != null;
-
-        Damageable damageableVictim = (Damageable) victim;
+        IGameEntity victimEnemy = EntityManager.getGameEntity(victim);
         Entity damager = event.getDamager();
 
+        if (!(victimEnemy instanceof GameLivingEntity livingVictim))
+            return false;
+
         // Friendly fire
-        if (!Enemy.isDamageInteractionLegal(damager, victim) ) {
+        if (!livingVictim.isDamageInteractionLegal(damager) ) {
             event.setCancelled(true);
             return false;
         }
@@ -93,16 +94,15 @@ public class EnemiesEvent implements Listener {
 
         } else {
             // Enemy damaged by non-enemy
-            victimEnemy.damage(damageableVictim, damager, damage, DamageReason.NONPLAYER, null, false);
+            livingVictim.damage(damager, damage, DamageReason.NONPLAYER, null, false);
         }
         return true;
     }
 
     private static boolean onEntityDamageByPlayerEvent(EntityDamageByEntityEvent entityEvent, Entity victim, Player player) {
-        Enemy victimEnemy = Enemy.getEnemy(victim);
-        assert victimEnemy != null;
-
-        Damageable damageableVictim = (Damageable) victim;
+        IGameEntity victimEnemy = EntityManager.getGameEntity(victim);
+        if (!(victimEnemy instanceof GameLivingEntity livingVictim))
+            return false;
 
         double damage;
         // Disable melee attacks from non-weapons
@@ -126,12 +126,10 @@ public class EnemiesEvent implements Listener {
         weapon.onMeleeAttack(player, victim);
         damage = weapon.computeExtraDamage(player);
 
-        ExtraDamageInfo damageInfo = victimEnemy.computeExtraDamage(victim, player, damage, damageReason, damageLocation);
+        ExtraDamageInfo damageInfo = livingVictim.computeExtraDamage(player, damage, damageReason, damageLocation);
         damage = damageInfo.amount();
 
-        victimEnemy.damage(
-                damageableVictim, player, damage, damageReason, damageLocation, damageInfo.isBonusDamage()
-        );
+        livingVictim.damage(player, damage, damageReason, damageLocation, damageInfo.isBonusDamage());
 
         return true;
     }
@@ -145,30 +143,25 @@ public class EnemiesEvent implements Listener {
         Entity damager = event.getDamager();
         if (damager instanceof CaveSpider || damager instanceof WitherSkeleton ||
                 damager instanceof ShulkerBullet || damager instanceof Bee) {
-            event.setCancelled(true);
             damageableVictim.damage(event.getDamage());
-
-            Enemy.knockback(damager, victim);
+            knockBackAnyEntity(damageableVictim, damager);
+            event.setCancelled(true);
         }
     }
 
+    private void knockBackAnyEntity(Damageable victim, Entity damager) {
+        Location attackerLoc = damager.getLocation();
+        double multiplier = 0.5;
 
-    @EventHandler
-    public void disableWitherSkeletonDamage(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof Player player && event.getDamager() instanceof CaveSpider spider))
-            return;
-
-        event.setCancelled(true);
-        player.damage(event.getDamage());
-
-        Enemy.knockback(spider, player);
+        Vector knockback = attackerLoc.toVector().subtract(victim.getLocation().toVector());
+        victim.setVelocity(knockback.normalize().multiply(-1 * multiplier));
     }
 
     @EventHandler
     public void onEnemyDeath(EntityDeathEvent event) {
-        if (!Enemy.isMean(event.getEntity())) {
+        IGameEntity enemy = EntityManager.getGameEntity(event.getEntity());
+        if (enemy == null)
             return;
-        }
 
         event.getDrops().clear();
     }
@@ -191,7 +184,7 @@ public class EnemiesEvent implements Listener {
         ProjectileSource projectileSource = potion.getShooter();
         if (!(projectileSource instanceof Witch witch))
             return;
-        Enemy enemy = Enemy.getEnemy(witch);
+        MobConfig enemy = MobConfig.getConfigEntity(witch);
         if (!(enemy instanceof WitchEnemy witchEnemy))
             return;
 
@@ -214,7 +207,7 @@ public class EnemiesEvent implements Listener {
                 !(bullet.getShooter() instanceof Shulker shulker))
             return;
 
-        Enemy enemy = Enemy.getEnemy(shulker);
+        MobConfig enemy = MobConfig.getConfigEntity(shulker);
         if (enemy == null) return;
 
         DataManager bulletData = new DataManager(bullet);
@@ -224,6 +217,6 @@ public class EnemiesEvent implements Listener {
         bulletData.setBoolean("is-alive", true);
         bulletData.setString("id", enemy.getId());
         bulletData.setDouble("damage", enemy.getDamage());
-        bulletData.setBoolean("is-mean", true);
+        bulletData.setBoolean("is-enemy", true);
     }
 }

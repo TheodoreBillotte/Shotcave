@@ -6,7 +6,7 @@ import fr.theobosse.shotcave.loot.random_laws.RandomLawDrop;
 import fr.theobosse.shotcave.loot.random_laws.RandomLawWeighted;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -31,7 +31,7 @@ public class LootTableManager implements ILootTableManager {
 
     public LootTableManager(ConfigurationSection configSection) {
         if (configSection == null) {
-            DebugUtil.warning("LootTableManager.<init>: null configuration section");
+            LoggerUtil.warning("LootTableManager.<init>: null configuration section");
         }
         assert configSection != null;
         ConfigurationSection entriesConfig = configSection.getConfigurationSection("entries");
@@ -44,7 +44,7 @@ public class LootTableManager implements ILootTableManager {
         for (String entryName : entriesConfig.getKeys(false)) {
             ConfigurationSection lootConfig = entriesConfig.getConfigurationSection(entryName);
             if (lootConfig == null) {
-                DebugUtil.warning("LootTableManager.<init>: loot entry '" + entryName + "' is null");
+                LoggerUtil.warning("LootTableManager.<init>: loot entry '" + entryName + "' is null");
                 continue;
             }
             lootEntries.add(getLootEntry(lootConfig));
@@ -62,7 +62,7 @@ public class LootTableManager implements ILootTableManager {
         }
 
         if (configSection.contains("type")) {
-            DebugUtil.warning("Loot table '" + this.name + "' contains 'name' field, did you mean random-type ?");
+            LoggerUtil.warning("Loot table '" + this.name + "' contains 'name' field, did you mean random-type ?");
         }
 
         IRandomLaw law = null;
@@ -72,7 +72,7 @@ public class LootTableManager implements ILootTableManager {
                 Vector2i quantity = ConfigUtils.getRange(configSection, "quantity", 1);
                 law = new RandomLawWeighted(quantity.x, quantity.y);
             }
-            default -> DebugUtil.warning("LootTableManager.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
+            default -> LoggerUtil.warning("LootTableManager.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
         }
         randomLaw = law;
     }
@@ -87,7 +87,7 @@ public class LootTableManager implements ILootTableManager {
     public static ILootEntry getLootEntry(ConfigurationSection lootConfig) {
         // Load loot entry
         if (!lootConfig.contains("type"))
-            DebugUtil.warning("LootEntry.getLootEntry: no type found, defaulting to item");
+            LoggerUtil.warning("LootEntry.getLootEntry: no type found, defaulting to item");
 
         LootType lootType = LootType.valueOf(lootConfig.getString("type", "item"));
 
@@ -120,7 +120,7 @@ public class LootTableManager implements ILootTableManager {
                 return new LootEntryLootTable(lootConfig);
             }
             default -> {
-                DebugUtil.warning("LootTableManager.getLootEntry: provided loot type is invalid (" + lootType + "), in configuration section '" + lootConfig.getName() + "'.");
+                LoggerUtil.warning("LootTableManager.getLootEntry: provided loot type is invalid (" + lootType + "), in configuration section '" + lootConfig.getName() + "'.");
                 return null;
             }
         }
@@ -134,7 +134,7 @@ public class LootTableManager implements ILootTableManager {
     public static ItemStack getItemFromLootEntry(ConfigurationSection entryConfig) {
         ILootEntry lootEntry = getLootEntry(entryConfig);
         if (lootEntry == null) {
-            DebugUtil.warning("LootTableManager.getItemFromLootEntry: Loot entry is null");
+            LoggerUtil.warning("LootTableManager.getItemFromLootEntry: Loot entry is null");
             return null;
         }
 
@@ -144,11 +144,11 @@ public class LootTableManager implements ILootTableManager {
     public static ConfigurationSection getLootTableConfigById(String id) {
         YamlConfiguration config = Configs.getConfig("loots");
         if (config == null) {
-            DebugUtil.warning("LootTableManager.getLootConfigById: 'loots.yml' cannot be found");
+            LoggerUtil.warning("LootTableManager.getLootConfigById: 'loots.yml' cannot be found");
             return null;
         }
         if (!config.contains(id)) {
-            DebugUtil.warning("LootTableManager.getLootConfigById: field '" + id + "' does not exist in loots.yml");
+            LoggerUtil.warning("LootTableManager.getLootConfigById: field '" + id + "' does not exist in loots.yml");
             return null;
         }
         return config.getConfigurationSection(id);
@@ -156,7 +156,7 @@ public class LootTableManager implements ILootTableManager {
 
     public ArrayList<ItemStack> getRandomItems() {
         if (this.randomLaw == null) {
-            DebugUtil.warning("LootTableManager.getRandomItems: randomLaw is null for '" + this.name + "'");
+            LoggerUtil.warning("LootTableManager.getRandomItems: randomLaw is null for '" + this.name + "'");
             return null;
         }
         return this.randomLaw.getRandomItems(this.lootEntries);

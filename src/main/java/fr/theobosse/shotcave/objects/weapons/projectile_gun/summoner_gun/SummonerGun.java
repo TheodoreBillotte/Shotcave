@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun;
 
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
 import fr.theobosse.shotcave.tools.DataManager;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 public class SummonerGun extends ProjectileGun {
-    public final Enemy mob;
+    public final MobConfig mob;
     private final String subCategory;
     private final String mobName;
     private double range;
@@ -23,7 +23,7 @@ public class SummonerGun extends ProjectileGun {
     public SummonerGun(ConfigurationSection section) {
         super(section);
         this.mobName = section.getString("summon-mob", "Zombie");
-        this.mob = Enemy.getEnemy(mobName);
+        this.mob = MobConfig.getConfigEntity(mobName);
         this.subCategory = section.getString("sub-category");
         if (subCategory == null) return;
 
@@ -35,7 +35,7 @@ public class SummonerGun extends ProjectileGun {
         }
 
         if (mob == null) {
-            DebugUtil.warning("SummonerGun.<init>: Invalid Mob name " + mobName);
+            LoggerUtil.warning("SummonerGun.<init>: Invalid Mob name " + mobName);
         }
     }
 

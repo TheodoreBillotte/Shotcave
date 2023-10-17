@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -58,7 +58,7 @@ public class GameStructure implements IGameStructure {
             levelWorld = Bukkit.getWorld(worldName);
 
         if (levelWorld == null) {
-            DebugUtil.warning("GameStructure.<init>: cannot find world '" + worldName + "'");
+            LoggerUtil.warning("GameStructure.<init>: cannot find world '" + worldName + "'");
             levelWorld = Bukkit.getWorlds().get(0);
         }
         this.world = levelWorld;
@@ -71,7 +71,7 @@ public class GameStructure implements IGameStructure {
     public static void load() {
         YamlConfiguration gameConfig = Configs.getConfig("games");
         if (gameConfig == null) {
-            DebugUtil.warning("GameStructure.load: Unable to load game config");
+            LoggerUtil.warning("GameStructure.load: Unable to load game config");
             return;
         }
         structures.clear();

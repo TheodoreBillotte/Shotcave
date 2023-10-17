@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.configs;
 
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 public class GeneralConfig {
@@ -13,7 +13,7 @@ public class GeneralConfig {
     public GeneralConfig() {
         YamlConfiguration config = Configs.getConfig("config");
         if (config == null) {
-            DebugUtil.warning("GeneralConfig: config file doesn't exist.");
+            LoggerUtil.warning("GeneralConfig: config file doesn't exist.");
             return;
         }
 

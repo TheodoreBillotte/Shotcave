@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.tools.DataManager;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -18,7 +18,7 @@ public class SpawnerCommand implements CommandExecutor {
         if (!(sender instanceof Player player)) return false;
 
         if (args.length != 1) return false;
-        Enemy enemy = Enemy.getEnemy(args[0]);
+        MobConfig enemy = MobConfig.getConfigEntity(args[0]);
         if (enemy == null) {
             player.sendMessage("§cInvalid enemy id.");
             return true;

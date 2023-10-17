@@ -52,7 +52,9 @@ public class ProjectileGun extends Gun {
         DataManager dataManager = new DataManager(projectileEntity);
         dataManager.setString("type", "projectile");
         dataManager.setString("weapon-id", this.getId());
-        dataManager.setString("shooter-id", shooter.getUniqueId().toString());
+
+        projectileEntity.setShooter(shooter);
+
         double damage;
         if (shooter instanceof Player) {
             damage = this.computeExtraDamage(shooter);

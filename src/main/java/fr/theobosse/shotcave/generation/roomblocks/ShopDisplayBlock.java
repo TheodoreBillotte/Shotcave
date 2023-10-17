@@ -6,7 +6,7 @@ import fr.theobosse.shotcave.api.game.PendingShopDisplay;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.tools.DataManager;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -31,14 +31,14 @@ public class ShopDisplayBlock implements IRoomBlock {
             try {
                 price = Integer.parseInt(split[1]);
             } catch (NumberFormatException ignored) {
-                DebugUtil.warning("ShopDisplayBlock.spawnBlock: failed to parse price: " + split[1]);
+                LoggerUtil.warning("ShopDisplayBlock.spawnBlock: failed to parse price: " + split[1]);
             }
         }
 
         loc.getBlock().setType(Material.AIR);
         LootTableManager lootTable = new LootTableManager(lootTableId);
         if (lootTable.getRandomItems().isEmpty()) {
-            DebugUtil.warning("ShopDisplayBlock.spawnBlock: failed to get random items from loot table: " + lootTableId);
+            LoggerUtil.warning("ShopDisplayBlock.spawnBlock: failed to get random items from loot table: " + lootTableId);
             return;
         }
         game.addPendingShopDisplay(level, new PendingShopDisplay(loc.clone().add(.5, 0, .5), lootTable, price));

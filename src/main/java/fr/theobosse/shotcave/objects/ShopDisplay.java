@@ -8,7 +8,7 @@ import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.tools.DataManager;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -42,7 +42,7 @@ public class ShopDisplay {
         Item item;
         if (items.isEmpty()) {
             item = world.dropItem(bufferLoc, new ItemStack(Material.BARRIER));
-            DebugUtil.warning("ShopDisplay.spawn: the loot table '" + lootTable.getName() + "' dropped nothing, defaulting to a barrier item");
+            LoggerUtil.warning("ShopDisplay.spawn: the loot table '" + lootTable.getName() + "' dropped nothing, defaulting to a barrier item");
         } else {
             item = items.get(0);
             for (int i = 2; i < items.size(); i++) {

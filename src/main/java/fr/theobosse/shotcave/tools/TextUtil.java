@@ -32,7 +32,7 @@ public class TextUtil {
             if (location != null) {
                 coordsArrList.add(location);
             } else {
-                DebugUtil.warning("TextUtil.getCoordinateList: invalid argument '" + str + "'.");
+                LoggerUtil.warning("TextUtil.getCoordinateList: invalid argument '" + str + "'.");
             }
         }
 
@@ -42,7 +42,7 @@ public class TextUtil {
     public static Location textToLocation(String coordStr, World world) {
         String[] xyz = coordStr.split(",");
         if (xyz.length != 3) {
-            DebugUtil.warning("TextUtil.textToLocation: invalid coordinates: '" + coordStr);
+            LoggerUtil.warning("TextUtil.textToLocation: invalid coordinates: '" + coordStr);
             return null;
         }
         return new Location(world, Double.parseDouble(xyz[0]), Double.parseDouble(xyz[1]), Double.parseDouble(xyz[2]));

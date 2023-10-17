@@ -46,7 +46,7 @@ Les attributs suivants peuvent être définis pour chaque mob :
 
 7. `entity-type` : (Chaîne de caractères) Spécifie le type d'entité Minecraft pour le mob. Cela détermine l'apparence et le comportement du mob.
 
-8. `is-mean` : (Booléen) Indique si le mob est un ennemi (hostile) ou non. True signifie que c'est un ennemi, et False signifie qu'il n'est pas hostile.
+8. `is-enemy` : (Booléen) Indique si le mob est un ennemi (hostile) ou non. True signifie que c'est un ennemi, et False signifie qu'il n'est pas hostile.
 
 9. `loot-id` : (Chaîne de caractères) Spécifie l'ID de la table de butin pour le mob, définie dans `loots.yml`. Cela définit les objets que le mob laisse tomber en mourant.
 
@@ -81,7 +81,7 @@ NomDuMob:
   speed: 1.5
   xp: 15
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: ma-table-de-butin-personnalisee
   equipment:
     main:

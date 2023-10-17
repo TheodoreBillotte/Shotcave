@@ -11,8 +11,8 @@ import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.generation.generators.Generators;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.manager.GeneratorManager;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -83,9 +83,9 @@ public class DungeonGenerator implements IDungeonGenerator {
         shopToSpawn = 1;
 
         try {
-            generator = Generators.getGenerator(level.getGeneratorType()).getConstructor(DungeonGenerator.class).newInstance(this);
+            generator = GeneratorManager.getGenerator(level.getGeneratorType()).getConstructor(DungeonGenerator.class).newInstance(this);
         } catch (Exception ignored) {
-            DebugUtil.warning("§cDungeonGenerator.generate: An error occurred loading the Generator of type: " + level.getGeneratorType() + "!");
+            LoggerUtil.warning("§cDungeonGenerator.generate: An error occurred loading the Generator of type: " + level.getGeneratorType() + "!");
             return null;
         }
 
@@ -202,7 +202,7 @@ public class DungeonGenerator implements IDungeonGenerator {
         IRoom spawnedRoom = getRoomToSpawn(type);
 
         if (spawnedRoom == null) {
-            DebugUtil.warning("§cDungeonGenerator.spawnRoom: An error occurred loading the Room of type: " + type + "!");
+            LoggerUtil.warning("§cDungeonGenerator.spawnRoom: An error occurred loading the Room of type: " + type + "!");
             return;
         }
 

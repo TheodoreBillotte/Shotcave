@@ -4,8 +4,8 @@ import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
-import fr.theobosse.shotcave.objects.enemies.RunnableEnemy;
+import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.objects.entities.RunnableEnemy;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.DataManager;
@@ -58,7 +58,7 @@ public class GameRunnable extends BukkitRunnable {
             if (entity.isDead())
                 continue;
 
-            Enemy enemy = Enemy.getEnemy(entity);
+            MobConfig enemy = MobConfig.getConfigEntity(entity);
             if (enemy instanceof RunnableEnemy runnableEnemy) {
                 runnableEnemy.run(deltaTimeTicks, game, entity);
             }
@@ -67,7 +67,7 @@ public class GameRunnable extends BukkitRunnable {
             if (entity instanceof Mob mob && mob.getEquipment() != null) {
                 Weapon weapon = Weapon.getWeapon(mob);
                 DataManager weaponData = Weapon.getWeaponData(mob.getEquipment().getItemInMainHand());
-                DataManager entityData = Enemy.getData(entity);
+                DataManager entityData = MobConfig.getData(entity);
 
                 if (weapon instanceof Gun gun && weaponData != null && mob.getTarget() != null) {
                     entityData.sub("gun-cooldown", deltaTimeTicks);
@@ -145,13 +145,13 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         if (state.equals(LevelState.BOSS)) {
-            Enemy enemy = Enemy.getEnemy(game.getBoss());
+            MobConfig enemy = MobConfig.getConfigEntity(game.getBoss());
 
             if (enemy != null && game.getBoss() instanceof Mob mob) {
-                DataManager dataManager = Enemy.getData(mob);
+                DataManager dataManager = MobConfig.getData(mob);
 
                 game.getProgressBossBar().setColor(BarColor.RED);
-                game.getProgressBossBar().setProgress(dataManager.getDouble("life") / dataManager.getDouble("max-life"));
+                game.getProgressBossBar().setProgress(dataManager.getDouble("life") / enemy.getMaxHealth());
                 game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤");
             } else {
                 game.getProgressBossBar().setColor(BarColor.RED);

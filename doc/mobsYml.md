@@ -45,7 +45,7 @@ The following attributes can be defined for each mob:
 
 7. `entity-type`: (String) Specifies the Minecraft entity type for the mob. This determines the appearance and behavior of the mob.
 
-8. `is-mean`: (Boolean) Indicates whether the mob is an enemy (hostile) or not. True means it's an enemy, and False means it's not hostile.
+8. `is-enemy`: (Boolean) Indicates whether the mob is an enemy (hostile) or not. True means it's an enemy, and False means it's not hostile.
 
 9. `loot-id`: (String) Specifies the loot table ID for the mob, defined in `loots.yml`. This defines the items that the mob drops upon defeat.
 
@@ -80,7 +80,7 @@ MobName:
   speed: 1.5
   xp: 15
   entity-type: ZOMBIE
-  is-mean: true
+  is-enemy: true
   loot-id: my-custom-loot-table
   equipment:
     main:

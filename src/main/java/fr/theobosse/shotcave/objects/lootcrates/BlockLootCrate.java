@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.objects.lootcrates;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.GameManager;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
@@ -20,7 +20,7 @@ public class BlockLootCrate extends LootCrate {
     public void open(Block block, LivingEntity opener) {
         LootTableManager lootTable = this.getLootTable();
         if (lootTable == null) {
-            DebugUtil.warning("LootCrateEvent.opened: loot table not found (is null). Aborting.");
+            LoggerUtil.warning("LootCrateEvent.opened: loot table not found (is null). Aborting.");
             return;
         }
 

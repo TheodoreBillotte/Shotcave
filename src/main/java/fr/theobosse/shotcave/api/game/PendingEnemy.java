@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.game;
 
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import org.bukkit.Location;
 
-public record PendingEnemy(Enemy enemy, Location location) { }
+public record PendingEnemy(MobConfig enemy, Location location) { }

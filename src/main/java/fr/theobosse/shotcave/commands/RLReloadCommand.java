@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.Configs;
@@ -23,7 +23,7 @@ public class RLReloadCommand implements CommandExecutor {
         // Reload all util classes
         Collectible.load();
         Armor.load();
-        Enemy.load();
+        MobConfig.load();
         Weapon.load();
         LootCrate.load();
         Level.load();

@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.objects.weapons.raycast_gun;
 
 import fr.theobosse.shotcave.sound.MusicPlayer;
 import fr.theobosse.shotcave.tools.DataManager;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
@@ -85,7 +85,7 @@ public class InstrumentWeapon extends RaycastGun {
             this.musicPlayer.playNote(data.getInt("note"), location);
             data.setInt("note", (data.getInt("note") + 1) % musicPlayer.musicLength);
         } else {
-            DebugUtil.warning("InstrumentWeapon.playShootSound: attempt to play sound while no 'note' attribute is defined ");
+            LoggerUtil.warning("InstrumentWeapon.playShootSound: attempt to play sound while no 'note' attribute is defined ");
         }
     }
 }

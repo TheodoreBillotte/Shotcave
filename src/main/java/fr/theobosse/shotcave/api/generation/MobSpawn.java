@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.generation;
 
 
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 
-public record MobSpawn(Enemy enemy, int chance) {
+public record MobSpawn(IMobConfig enemy, int chance) {
 }

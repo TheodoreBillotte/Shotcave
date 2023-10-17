@@ -146,12 +146,12 @@ public class EntityUtil {
         if (damageable instanceof Attributable attributable) {
             AttributeInstance attribute = attributable.getAttribute(Attribute.GENERIC_MAX_HEALTH);
             if (attribute == null) {
-                DebugUtil.warning("EntityUtil.getMaxHeath: Attempt to get max health of entity without GENERIC_MAX_HEALTH attribute");
+                LoggerUtil.warning("EntityUtil.getMaxHeath: Attempt to get max health of entity without GENERIC_MAX_HEALTH attribute");
                 return -1.0;
             }
             return attribute.getValue();
         } else {
-            DebugUtil.warning("EntityUtil.getMaxHeath: Attempt to get max health of non attributable entity");
+            LoggerUtil.warning("EntityUtil.getMaxHeath: Attempt to get max health of non attributable entity");
             return -1.0;
         }
     }

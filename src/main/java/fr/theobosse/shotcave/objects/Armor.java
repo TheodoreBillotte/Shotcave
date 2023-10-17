@@ -65,7 +65,7 @@ public class Armor extends ItemStack implements IArmor {
     public static Armor getArmor(String id) {
         if (id == null) return null;
         if (!armors.containsKey(id)) {
-            DebugUtil.warning("Armor.getArmor: cannot find armor with id '" + id + "', returning null");
+            LoggerUtil.warning("Armor.getArmor: cannot find armor with id '" + id + "', returning null");
             return null;
         }
         return armors.get(id);
@@ -74,7 +74,7 @@ public class Armor extends ItemStack implements IArmor {
     public static void load() {
         YamlConfiguration config = Configs.getConfig("armors");
         if (config == null) {
-            DebugUtil.warning("Armor.load: no armors.yml file found. Aborting loading of armors.");
+            LoggerUtil.warning("Armor.load: no armors.yml file found. Aborting loading of armors.");
             return;
         }
         armors.clear();

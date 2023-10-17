@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.tools;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import org.bukkit.NamespacedKey;
@@ -75,8 +75,8 @@ public class DataManager {
         return Weapon.getWeapon(get("id", PersistentDataType.STRING));
     }
 
-    public Enemy getEnemy() {
-        return Enemy.getEnemy(get("id", PersistentDataType.STRING));
+    public MobConfig getEnemy() {
+        return MobConfig.getConfigEntity(get("id", PersistentDataType.STRING));
     }
 
     public LootCrate getLootCrate() {

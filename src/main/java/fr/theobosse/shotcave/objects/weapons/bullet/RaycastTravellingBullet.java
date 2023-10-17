@@ -45,8 +45,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
         Vector tickVelocity = bulletDir.clone().multiply(tickVelAmount); // Amount to travel during this iteration
 
         RayTraceResult rayTraceResult = this.world.rayTrace(bulletLoc.clone(), bulletDir.clone(), tickVelAmount,
-            FluidCollisionMode.NEVER, true, 0.2, weapon.getHitCondition(this.shooter)
-        );
+            FluidCollisionMode.NEVER, true, 0.2, weapon.getHitCondition(shooter));
     
         if (rayTraceResult != null) {
             weapon.onRaytraceHit(rayTraceResult, bulletLoc, shooter);

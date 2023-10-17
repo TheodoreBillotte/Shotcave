@@ -1,13 +1,13 @@
 package fr.theobosse.shotcave.generation;
 
-import fr.theobosse.shotcave.api.entities.IEnemy;
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.translation.Text;
@@ -31,7 +31,7 @@ public class Level implements ILevel {
     private final IDungeonGenerator generator;
     private final String name;
     private final String worldNameId;
-    private final IEnemy boss;
+    private final IMobConfig boss;
     private final int dungeonRooms;
     private final int roomSize;
     private final int roomHeight;
@@ -69,7 +69,7 @@ public class Level implements ILevel {
         this.mainWidth = section.getInt("main-width", 2);
         this.branchWidth = section.getInt("branch-width", 1);
         this.generatorType = section.getString("generator-type", "TRAVELER");
-        this.boss = Enemy.getEnemy(section.getString("boss", ""));
+        this.boss = MobConfig.getConfigEntity(section.getString("boss", ""));
         this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
         this.noiseGenerator = new PerlinNoiseGenerator(42);
         this.floors = section.getInt("floors", 1);
@@ -198,7 +198,7 @@ public class Level implements ILevel {
         return rooms;
     }
 
-    public IEnemy getBoss() {
+    public IMobConfig getBoss() {
         return boss;
     }
 

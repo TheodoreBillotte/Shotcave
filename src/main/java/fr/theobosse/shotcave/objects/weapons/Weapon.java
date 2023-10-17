@@ -1,9 +1,10 @@
 package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.PotatoCannon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.DynamiteWeapon;
@@ -69,7 +70,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         this.name = Text.get("weapon." + section.getName() + ".name"); // Doesn't seem to be used, remove?
         this.description = Text.get("weapon." + section.getName() + ".description");
         if (!section.contains("category")) {
-            DebugUtil.warning("Weapon.<init>: no category provided for '" +
+            LoggerUtil.warning("Weapon.<init>: no category provided for '" +
                     ((section.getCurrentPath() == null) ? "[null]" : section.getCurrentPath())
                     + "' weapon. Aborting constructor of Weapon."
             );
@@ -96,11 +97,11 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
     @Nullable
     public static Weapon getWeapon(String id) {
         if (id == null) {
-            DebugUtil.warning("Weapon.getWeapon: attempt to get weapon with id null, returning null");
+            LoggerUtil.warning("Weapon.getWeapon: attempt to get weapon with id null, returning null");
             return null;
         }
         if (!weapons.containsKey(id)) {
-            DebugUtil.warning("Weapon.getWeapon: cannot find weapon with id '" + id + "', returning null");
+            LoggerUtil.warning("Weapon.getWeapon: cannot find weapon with id '" + id + "', returning null");
             return null;
         }
 
@@ -132,7 +133,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
     public static void load() {
         YamlConfiguration config = Configs.getConfig("weapons");
         if (config == null) {
-            DebugUtil.warning("Weapon.load: no weapons.yml file found. Aborting loading of weapons.");
+            LoggerUtil.warning("Weapon.load: no weapons.yml file found. Aborting loading of weapons.");
             return;
         }
         weapons.clear();
@@ -152,7 +153,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
                 case "instrument" -> new InstrumentWeapon(configSection);
                 case "potato-cannon" -> new PotatoCannon(configSection);
                 default -> {
-                    DebugUtil.warning("Weapon.load: invalid category provided for '" + id + "' weapon: '" + categoryString + "'");
+                    LoggerUtil.warning("Weapon.load: invalid category provided for '" + id + "' weapon: '" + categoryString + "'");
                     yield new MeleeWeapon(configSection);
                 }
             };
@@ -258,20 +259,32 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         player.setCooldown(itemStack.getType(), Weapon.DEFAULT_MELEE_COOLDOWN);
     }
 
-    public void applyEffects(Enemy enemy, Entity victim) {
+    public void applyEffects(IGameLivingEntity enemy, Entity victim) {
         if (this.isFire()) {
             victim.setFireTicks(getFireLen());
         }
         if (this.isIce()) {
-            enemy.applyIceEffect(victim, this);
+            enemy.applyIceEffect(this);
         }
         if (this.isPetrol()) {
-            enemy.applyPetrolEffect(victim, this);
+            enemy.applyPetrolEffect(this);
         }
     }
 
-    public Predicate<Entity> getHitCondition(Entity attacker) {
-        return (victim) -> victim != attacker && Enemy.isDamageInteractionLegal(attacker, victim);
+    public Predicate<Entity> getHitCondition(LivingEntity attacker) {
+        return (victim) -> {
+            if (victim == attacker)
+                return false;
+
+            if (victim instanceof Player)
+                return !(attacker instanceof Player);
+
+            IGameLivingEntity livingVictim = EntityManager.getGameLivingEntity(victim);
+            if (livingVictim == null)
+                return false;
+
+            return livingVictim.isDamageInteractionLegal(attacker);
+        };
     }
 
     public double computeExtraDamage(LivingEntity attacker) {

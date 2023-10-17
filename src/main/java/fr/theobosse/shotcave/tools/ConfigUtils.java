@@ -109,7 +109,7 @@ public class ConfigUtils {
 
         PotionEffectType effectType = PotionEffectType.getByName(effectName);
         if (effectType == null) {
-            DebugUtil.warning("GameUtil.newPotionEffect: no PotionEffectType found with name '" + effectName + "'.");
+            LoggerUtil.warning("GameUtil.newPotionEffect: no PotionEffectType found with name '" + effectName + "'.");
             return null;
         }
 

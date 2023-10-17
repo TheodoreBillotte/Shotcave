@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
 import fr.theobosse.shotcave.tools.DataManager;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import org.bukkit.*;
@@ -61,11 +61,11 @@ public abstract class Collectible implements ICollectible {
         if (!itemDataManager.containsString("type")) return false;
         if (!itemDataManager.getString("type").equals("collectible-entity")) return false;
         if (!itemDataManager.containsString("collectible-id")) {
-            DebugUtil.warning("Collectible.isValidCollectible: item of type collectible doesn't contain collectible-id property");
+            LoggerUtil.warning("Collectible.isValidCollectible: item of type collectible doesn't contain collectible-id property");
             return false;
         }
         if (!Collectible.collectibleExists(itemDataManager.getString("collectible-id"))) {
-            DebugUtil.warning("Collectible.isValidCollectible: Collectible's collectible-id property is not valid: '" + itemDataManager.getString("collectible-id") + "'");
+            LoggerUtil.warning("Collectible.isValidCollectible: Collectible's collectible-id property is not valid: '" + itemDataManager.getString("collectible-id") + "'");
             return false;
         }
         return true;
@@ -81,11 +81,11 @@ public abstract class Collectible implements ICollectible {
 
     public static Collectible getCollectible(String id) {
         if (id == null) {
-            DebugUtil.warning("Collectible.getCollectible: Attempt to get collectible with null id");
+            LoggerUtil.warning("Collectible.getCollectible: Attempt to get collectible with null id");
             return null;
         }
         if (!collectibles.containsKey(id)) {
-            DebugUtil.warning("Collectible.getCollectible: Attempt to get invalid collectible '" + id + "'");
+            LoggerUtil.warning("Collectible.getCollectible: Attempt to get invalid collectible '" + id + "'");
             return null;
         }
         return collectibles.get(id);
@@ -173,7 +173,7 @@ public abstract class Collectible implements ICollectible {
     public int getAmount(Item item) {
         DataManager data = new DataManager(item);
         if (!Collectible.isValidCollectible(item)) {
-            DebugUtil.warning("Collectible.getAmount: attempt to get amount of non-collectible");
+            LoggerUtil.warning("Collectible.getAmount: attempt to get amount of non-collectible");
             return -1;
         }
         return data.getInt("amount") * item.getItemStack().getAmount();
@@ -205,7 +205,7 @@ public abstract class Collectible implements ICollectible {
 
         int stackSize = item.getItemStack().getAmount();
         if (stackSize == 0) {
-            DebugUtil.warning("Collectible.pickupItem: attempt to collect item with stack size 0");
+            LoggerUtil.warning("Collectible.pickupItem: attempt to collect item with stack size 0");
             return 0;
         }
         int amountPerItem = itemDataManager.getInt("amount");

@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -25,14 +25,14 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
 
         if (args.length == 1) {
             if (Configs.getConfig("loot-crates") == null) {
-                DebugUtil.warnSenderAndLogger(sender, "§cloot-crates.yml doesn't exist, or cannot be accessed.");
+                LoggerUtil.warnSenderAndLogger(sender, "§cloot-crates.yml doesn't exist, or cannot be accessed.");
                 return false;
             }
 
             String id = args[0];
             LootCrate lootCrate = LootCrate.getLootCrate(id);
             if (lootCrate == null) {
-                DebugUtil.warnSenderAndLogger(sender, "§cLoot crate '" + id + "' not found.");
+                LoggerUtil.warnSenderAndLogger(sender, "§cLoot crate '" + id + "' not found.");
                 return false;
             }
             lootCrate.create(player.getLocation());

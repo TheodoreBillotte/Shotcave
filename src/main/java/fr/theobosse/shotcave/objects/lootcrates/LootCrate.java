@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.DataManager;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -36,7 +36,7 @@ public abstract class LootCrate  implements ILootCrate {
             this.lootTableId = lootTableConfig.getString("loot-id");
             this.lootTable = new LootTableManager(this.lootTableId);
         } else {
-            DebugUtil.warning("LootCrate constructor: No loot table id provided for '" + this.id + "'");
+            LoggerUtil.warning("LootCrate constructor: No loot table id provided for '" + this.id + "'");
             this.lootTableId = "INVALID_ID";
             this.lootTable = new LootTableManager();
         }
@@ -53,7 +53,7 @@ public abstract class LootCrate  implements ILootCrate {
     public static void load() {
         YamlConfiguration config = Configs.getConfig("loot-crates");
         if (config == null) {
-            DebugUtil.warning("LootCrate.load: loot-crates.yml not found");
+            LoggerUtil.warning("LootCrate.load: loot-crates.yml not found");
             return;
         }
         lootCrates.clear();
@@ -66,7 +66,7 @@ public abstract class LootCrate  implements ILootCrate {
                     case "ENEMY" -> new EnemyLootCrate(configurationSection);
                     case "BEEHIVE" -> new BeehiveLootCrate(configurationSection);
                     default -> {
-                        DebugUtil.warning("LootCrate.load: loot crate '" + id + "' was provided invalid crate-type: '" + crateType + "'");
+                        LoggerUtil.warning("LootCrate.load: loot crate '" + id + "' was provided invalid crate-type: '" + crateType + "'");
                         yield new BlockLootCrate(configurationSection);
                     }
                 }
@@ -77,12 +77,12 @@ public abstract class LootCrate  implements ILootCrate {
     @Nullable
     public static LootCrate getLootCrate(String id) {
         if (id == null) {
-            DebugUtil.warning("LootCrate.getLootCrate: id provided is null");
+            LoggerUtil.warning("LootCrate.getLootCrate: id provided is null");
             return null;
         }
         for (LootCrate lootCrate : lootCrates)
             if (lootCrate.getId().equals(id)) return lootCrate;
-        DebugUtil.warning("LootCrate.getLootCrate: loot crate with id '" + id + "' not found.");
+        LoggerUtil.warning("LootCrate.getLootCrate: loot crate with id '" + id + "' not found.");
         return null;
     }
 
@@ -120,7 +120,7 @@ public abstract class LootCrate  implements ILootCrate {
     public static void onShot(Block block, LivingEntity source) {
         LootCrate lootCrate = getLootCrate(block);
         if (lootCrate == null) {
-            DebugUtil.warning("LootCrate.onShot: lootCrate.getLootCrate returned null. Aborting.");
+            LoggerUtil.warning("LootCrate.onShot: lootCrate.getLootCrate returned null. Aborting.");
             return;
         }
         lootCrate.open(block, source);
@@ -135,7 +135,7 @@ public abstract class LootCrate  implements ILootCrate {
 
         Block block = loc.getBlock();
         if (!(block.getState() instanceof TileState tileState)) {
-            DebugUtil.warning("LootCrate.create: loot crate block material is not of type TileState! Please " +
+            LoggerUtil.warning("LootCrate.create: loot crate block material is not of type TileState! Please " +
                     "use a block in the 'loot-crates.yml' config file that is an instance of TileState, like a barrel, " +
                     "chest, etc. Aborting creation of loot crate.");
             return;

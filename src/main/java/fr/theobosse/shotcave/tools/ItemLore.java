@@ -37,7 +37,7 @@ public class ItemLore {
     public void applyLore(ItemStack itemStack, boolean clearLore) {
         ItemMeta itemMeta = itemStack.getItemMeta();
         if (itemMeta == null) {
-            DebugUtil.warning("ItemLore.applyLore: attempt to get null ItemMeta of ItemStack '" + itemStack + "'");
+            LoggerUtil.warning("ItemLore.applyLore: attempt to get null ItemMeta of ItemStack '" + itemStack + "'");
             return;
         }
 

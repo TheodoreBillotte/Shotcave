@@ -1,7 +1,8 @@
 package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.entities.IEnemy;
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGamePlayerEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
@@ -15,10 +16,10 @@ import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.generation.DungeonGenerator;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.objects.weapons.WeaponSlot;
 import org.bukkit.*;
@@ -163,11 +164,11 @@ public class GamePlayerEvent implements Listener {
             return;
 
         IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
-        IEnemy enemy = Enemy.getEnemy(damager);
-        if (gamePlayer == null || enemy == null) return;
+        IGameEntity enemy = EntityManager.getGameEntity(damager);
+        if (gamePlayer == null || !(enemy instanceof IGameLivingEntity livingEntity)) return;
 
         // Call the damage event
-        GamePlayerDamagedByGameLivingEntityEvent damageEvent = new GamePlayerDamagedByGameLivingEntityEvent(gamePlayer, enemy, event.getDamage());
+        GamePlayerDamagedByGameLivingEntityEvent damageEvent = new GamePlayerDamagedByGameLivingEntityEvent(gamePlayer, livingEntity, event.getDamage());
         Bukkit.getPluginManager().callEvent(damageEvent);
         if (damageEvent.isCancelled()) {
             event.setCancelled(true);
@@ -175,7 +176,7 @@ public class GamePlayerEvent implements Listener {
         }
 
         // Call the enemy damage event
-        GameLivingEntityDamageGamePlayerEvent enemyDamageEvent = new GameLivingEntityDamageGamePlayerEvent(enemy, gamePlayer, event.getDamage());
+        GameLivingEntityDamageGamePlayerEvent enemyDamageEvent = new GameLivingEntityDamageGamePlayerEvent(livingEntity, gamePlayer, event.getDamage());
         Bukkit.getPluginManager().callEvent(enemyDamageEvent);
         if (enemyDamageEvent.isCancelled())
             event.setCancelled(true);

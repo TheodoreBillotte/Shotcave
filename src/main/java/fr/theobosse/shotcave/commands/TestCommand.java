@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.ConfigUtils;
@@ -128,7 +128,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             return;
 
         Entity entity = game.getBoss();
-        Enemy enemy = Enemy.getEnemy(entity);
+        MobConfig enemy = MobConfig.getConfigEntity(entity);
         if (entity != null && enemy != null)
             enemy.damage(entity, null, 20000, DamageReason.UNKNOWN);
     }

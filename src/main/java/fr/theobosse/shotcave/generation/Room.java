@@ -4,9 +4,9 @@ import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.generation.roomblocks.RoomBlocks;
+import fr.theobosse.shotcave.manager.RoomBlockManager;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DebugUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -42,18 +42,18 @@ public class Room implements IRoom {
                 y = Integer.parseInt(coords[1]);
                 z = Integer.parseInt(coords[2]);
             } catch (NumberFormatException e) {
-                DebugUtil.warning("Room.<init>: Invalid vector in room " + name + " of type " + type.name() + ": " + vector);
+                LoggerUtil.warning("Room.<init>: Invalid vector in room " + name + " of type " + type.name() + ": " + vector);
                 continue;
             }
 
             String data = section.getString(vector);
             if (data == null) {
-                DebugUtil.warning("Room.<init>: Invalid vector to load data in room " + name + " of type " + type.name());
+                LoggerUtil.warning("Room.<init>: Invalid vector to load data in room " + name + " of type " + type.name());
                 continue;
             }
 
             String[] split = data.split(":");
-            blocks.put(new Vector3i(x, y, z), new RoomBlockData(RoomBlocks.get(split[0]), split[1]));
+            blocks.put(new Vector3i(x, y, z), new RoomBlockData(RoomBlockManager.get(split[0]), split[1]));
         }
     }
 
@@ -70,7 +70,7 @@ public class Room implements IRoom {
         Configs.loadConfig(configPath, false);
         ConfigurationSection section = Configs.getConfig(configPath);
         if (section == null) {
-            DebugUtil.warning("Room.<init>: Unable to load levels config");
+            LoggerUtil.warning("Room.<init>: Unable to load levels config");
             return;
         }
 
@@ -95,7 +95,7 @@ public class Room implements IRoom {
                     BlockData blockData = block.getBlockData();
                     if (blockData.getMaterial().equals(Material.AIR)) continue;
 
-                    IRoomBlock roomBlock = RoomBlocks.get(block);
+                    IRoomBlock roomBlock = RoomBlockManager.get(block);
                     if (roomBlock == null) continue;
                     RoomBlockData roomBlockData = new RoomBlockData(roomBlock, roomBlock.getData(block));
                     blocks.put(vector, roomBlockData);

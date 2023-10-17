@@ -1,12 +1,13 @@
 package fr.theobosse.shotcave.generation;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.MobSpawn;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
-import fr.theobosse.shotcave.objects.enemies.Enemy;
+import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import jline.internal.Nullable;
 import org.bukkit.Bukkit;
@@ -35,7 +36,7 @@ public class NaturalSpawn implements INaturalSpawn {
         if (mobsSection == null) return;
 
         for (String mobName : mobsSection.getKeys(false)) {
-            Enemy enemy = Enemy.getEnemy(mobName);
+            MobConfig enemy = MobConfig.getConfigEntity(mobName);
             if (enemy == null) continue;
             int chance = mobsSection.getInt(mobName, 1);
             mobs.add(new MobSpawn(enemy, chance));
@@ -43,7 +44,7 @@ public class NaturalSpawn implements INaturalSpawn {
         this.totalChance = mobs.stream().mapToInt(MobSpawn::chance).sum();
     }
 
-    private Enemy getRandomMob(IGame game) {
+    private IMobConfig getRandomMob(IGame game) {
         int random = game.getRandom().nextInt(totalChance);
         for (MobSpawn mob : mobs) {
             random -= mob.chance();
@@ -60,7 +61,7 @@ public class NaturalSpawn implements INaturalSpawn {
 
         Location loc = baseLoc.clone().add(.5, 0, .5);
         int floorHeight = level.getRoomHeight() / level.getFloors();
-        Enemy enemy = getRandomMob(game);
+        IMobConfig enemy = getRandomMob(game);
         for (int y = 0; y < floorHeight - 2; y++) {
             int yPos = baseLoc.getBlockY() + (floor * floorHeight) + y;
             loc.setY(yPos);

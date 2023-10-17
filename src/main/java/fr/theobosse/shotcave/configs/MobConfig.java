@@ -4,6 +4,8 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
@@ -45,6 +47,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
 
@@ -57,6 +60,12 @@ public class MobConfig implements IMobConfig {
     public static final double FIRE_TYPE_FROST_DAMAGE_MULTIPLIER = 2;
 
     public static HashMap<String, MobConfig> enemies = new HashMap<>();
+
+
+    public final ArrayList<GameEntityModule> modules = new ArrayList<>();
+    public final ArrayList<GameEntityUpdateModule> updateModules = new ArrayList<>();
+
+
     public final int damage;
     private final double life;
     private final boolean isInvulnerable;
@@ -587,6 +596,16 @@ public class MobConfig implements IMobConfig {
 
     public int getSize() {
         return size;
+    }
+
+    @Override
+    public ArrayList<GameEntityModule> getModules() {
+        return modules;
+    }
+
+    @Override
+    public ArrayList<GameEntityUpdateModule> getUpdateModules() {
+        return updateModules;
     }
 
 }

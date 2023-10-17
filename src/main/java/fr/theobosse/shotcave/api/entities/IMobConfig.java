@@ -1,5 +1,7 @@
 package fr.theobosse.shotcave.api.entities;
 
+import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import org.bukkit.Location;
@@ -7,6 +9,8 @@ import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
+
+import java.util.ArrayList;
 
 public interface IMobConfig {
 
@@ -36,6 +40,9 @@ public interface IMobConfig {
     boolean isFireType();
     boolean isSilent();
     int getSize();
+
+    ArrayList<GameEntityModule> getModules();
+    ArrayList<GameEntityUpdateModule> getUpdateModules();
 
     EntityType getEntityType();
     Particle getParticle();

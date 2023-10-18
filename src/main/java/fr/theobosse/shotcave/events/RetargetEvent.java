@@ -27,19 +27,17 @@ public class RetargetEvent implements Listener {
         }
 
         IGameLivingEntity gameTarget = EntityManager.getGameLivingEntity(target);
-        if (gameTarget == null)
-            return;
-
-        if (gameTarget.getMobConfig() instanceof ShopKeeper) {
-            DataManager data = new DataManager(entity);
-            if (!data.getBoolean("is-mad")) {
-                event.setCancelled(true);
-                return;
+        if (gameTarget != null) {
+            if (gameTarget.getMobConfig() instanceof ShopKeeper) {
+                DataManager data = new DataManager(entity);
+                if (!data.getBoolean("is-mad")) {
+                    event.setCancelled(true);
+                }
             }
         }
 
         // Call the retarget event
-        GameLivingEntityChangeTargetEvent retargetEvent = new GameLivingEntityChangeTargetEvent(attackerEnemy, target);
+        GameLivingEntityChangeTargetEvent retargetEvent = new GameLivingEntityChangeTargetEvent(gameEntity, target);
         Bukkit.getPluginManager().callEvent(retargetEvent);
         if (retargetEvent.isCancelled())
             event.setCancelled(true);

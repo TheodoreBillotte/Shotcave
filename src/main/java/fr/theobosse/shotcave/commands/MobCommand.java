@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.configs.MobConfig;
@@ -11,7 +12,6 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.StringUtil;
@@ -64,7 +64,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
 
             String id = args[0];
             MobConfig enemy = MobConfig.getConfigEntity(id);
-            Entity entity;
+            IGameEntity entity;
 
             if (enemy == null) {
                 player.sendMessage("§cEnemy '" + id + "' not found.");
@@ -76,12 +76,12 @@ public class MobCommand implements CommandExecutor, TabCompleter {
                 entity = enemy.spawn(player.getLocation(), game);
 
                 if (enemy instanceof RunnableEnemy runnableEnemy && entity != null) {
-                    Entity finalEntity = entity;
+                    IGameEntity finalEntity = entity;
                     new BukkitRunnable() {
                         @Override
                         public void run() {
-                            runnableEnemy.run(2, game, finalEntity);
-                            if (finalEntity.isDead()) {
+                            runnableEnemy.run(2, game, finalEntity.getEntity());
+                            if (finalEntity.getEntity().isDead()) {
                                 this.cancel();
                             }
                         }

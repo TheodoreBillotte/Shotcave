@@ -9,9 +9,10 @@ import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
+import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.api.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.loot.LootTableManager;
-import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.entities.boss.BeeQueen;
@@ -158,6 +159,17 @@ public class MobConfig implements IMobConfig {
             this.minEnemyDeathSpawn = amountRange.x;
             this.maxEnemyDeathSpawn = amountRange.y;
             this.doDeathSpawn = true;
+        }
+
+        // Modules
+        for (String module : GameEntityModuleManager.getModuleNames()) {
+            if (config.contains(module)) {
+                GameEntityModule moduleInstance = GameEntityModuleManager.getModule(module, config.getConfigurationSection(module));
+                this.modules.add(moduleInstance);
+
+                if (moduleInstance instanceof GameEntityUpdateModule updateModule)
+                    this.updateModules.add(updateModule);
+            }
         }
     }
 

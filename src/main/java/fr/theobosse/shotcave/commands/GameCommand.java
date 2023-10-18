@@ -176,7 +176,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         game.setRemainingMobs(0);
 
         if (game.getBoss() != null) {
-            game.getBoss().remove();
+            game.getBoss().getEntity().remove();
             game.setBoss(null);
         }
 

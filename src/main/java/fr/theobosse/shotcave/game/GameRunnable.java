@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
@@ -145,7 +146,7 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         if (state.equals(LevelState.BOSS)) {
-            MobConfig enemy = MobConfig.getConfigEntity(game.getBoss());
+            IMobConfig enemy = game.getBoss().getMobConfig();
 
             if (enemy != null && game.getBoss() instanceof Mob mob) {
                 DataManager dataManager = MobConfig.getData(mob);

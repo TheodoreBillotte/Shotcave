@@ -1,3 +1,15 @@
+test:
+  hp: 50
+  name: "§4Test"
+  damage: 5
+  speed: 1
+  entity-type: ZOMBIE
+  is-enemy: true
+  loot-id: loot-generic
+  is-headshottable: true
+  test:
+    message: "§5§lTHIS IS A TEST :D"
+
 Zombie:
   hp: 10
   name: "Zombie"

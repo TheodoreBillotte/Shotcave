@@ -3,12 +3,12 @@ package fr.theobosse.shotcave.api.event.entities.living_entity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import org.bukkit.event.Cancellable;
 
-public class GameLivingEntityDamageLivingEntityEvent extends GameLivingEntityEvent implements Cancellable {
+public class GameLivingEntityDamageGameLivingEntityEvent extends GameLivingEntityEvent implements Cancellable {
     private final IGameLivingEntity victim;
     private boolean cancel = false;
     private double damage;
 
-    public GameLivingEntityDamageLivingEntityEvent(IGameLivingEntity gameLivingEntity, IGameLivingEntity victim, double damage) {
+    public GameLivingEntityDamageGameLivingEntityEvent(IGameLivingEntity gameLivingEntity, IGameLivingEntity victim, double damage) {
         super(gameLivingEntity);
         this.victim = victim;
         this.damage = damage;

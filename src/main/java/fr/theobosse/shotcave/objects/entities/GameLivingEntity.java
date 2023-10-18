@@ -4,9 +4,9 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageLivingEntityEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
-import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDieEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDamageGameEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.game.IGame;
@@ -305,7 +305,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             enemy = EntityManager.getGameEntity(attacker);
             if (enemy instanceof IGameLivingEntity livingEnemy) {
                 // Call entity damage entity event
-                GameLivingEntityDamageLivingEntityEvent event = new GameLivingEntityDamageLivingEntityEvent(this, livingEnemy, amount);
+                GameLivingEntityDamageGameLivingEntityEvent event = new GameLivingEntityDamageGameLivingEntityEvent(this, livingEnemy, amount);
                 Bukkit.getPluginManager().callEvent(event);
                 if (event.isCancelled()) return;
             }
@@ -339,7 +339,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             kill();
 
             // Call the death event
-            GameLivingEntityDieEvent deathEvent = new GameLivingEntityDieEvent(this, gamePlayer);
+            GameLivingEntityDeathEvent deathEvent = new GameLivingEntityDeathEvent(this, gamePlayer);
             Bukkit.getPluginManager().callEvent(deathEvent);
 
             if (gamePlayer != null) {

@@ -4,12 +4,12 @@ import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import jline.internal.Nullable;
 
-public class GameLivingEntityDieEvent extends GameLivingEntityEvent {
+public class GameLivingEntityDeathEvent extends GameLivingEntityEvent {
 
 
     private final IGamePlayer killer;
 
-    public GameLivingEntityDieEvent(IGameLivingEntity gameLivingEntity, @Nullable IGamePlayer killer) {
+    public GameLivingEntityDeathEvent(IGameLivingEntity gameLivingEntity, @Nullable IGamePlayer killer) {
         super(gameLivingEntity);
         this.killer = killer;
     }

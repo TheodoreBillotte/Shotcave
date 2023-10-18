@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.generation.generator.IGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
+import fr.theobosse.shotcave.api.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.commands.*;
 import fr.theobosse.shotcave.commands.shotcave.CommandBuilder;
 import fr.theobosse.shotcave.commands.shotcave.ShotCaveCommand;
@@ -19,6 +20,7 @@ import fr.theobosse.shotcave.api.manager.RoomBlockManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.objects.entities.modules.TestEntityModule;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.Configs;
@@ -49,6 +51,9 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         // GENERATORS
         addGenerator("TRAVELER", Traveler.class);
         addGenerator("SNAKE", Snake.class);
+
+        // ENTITY MODULES
+        GameEntityModuleManager.addModule("test", TestEntityModule.class);
 
         // CONFIGS
         Configs.register("config");

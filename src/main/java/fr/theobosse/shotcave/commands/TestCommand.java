@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.ConfigUtils;
@@ -127,10 +127,9 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         if (game == null)
             return;
 
-        Entity entity = game.getBoss();
-        MobConfig enemy = MobConfig.getConfigEntity(entity);
-        if (entity != null && enemy != null)
-            enemy.damage(entity, null, 20000, DamageReason.UNKNOWN);
+        IGameLivingEntity entity = game.getBoss();
+        if (entity != null)
+            entity.damage(null, 20000, DamageReason.UNKNOWN);
     }
 
     private void cmdTrims(Player player, String[] args) {
@@ -191,9 +190,9 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         if (game == null)
             return;
 
-        Entity entity = game.getBoss();
+        IGameLivingEntity entity = game.getBoss();
         if (entity != null)
-            player.teleport(entity.getLocation());
+            player.teleport(entity.getEntity().getLocation());
     }
 
     private void cmdNotif(Player player, String[] args) {

@@ -74,13 +74,12 @@ public class ProjectileLandingEvent implements Listener {
         if (enemy == null) return;
 
         IGame game = GameManager.getGame(player);
-        Entity ally = enemy.spawn(location, game, player);
+        IGameEntity ally = enemy.spawn(location, game, player);
 
-        if (ally instanceof Tameable tameable) {
+        if (ally.getEntity() instanceof Tameable tameable) {
             tameable.setOwner(player);
         }
 
         projectileEntity.remove();
-
     }
 }

@@ -16,11 +16,11 @@ public abstract class GameEntityModule {
      //     ENTITY EVENTS     //
     ///////////////////////////
     public void onSpawn(GameEntitySpawnEvent event) {}
-    public void onDeath(GameLivingEntityDieEvent event) {}
+    public void onDeath(GameLivingEntityDeathEvent event) {}
     public void onDamaged(GameLivingEntityDamagedEvent event) {}
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event) {}
     public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event) {}
-    public void onDamagingGameEntity(GameLivingEntityDamageLivingEntityEvent event) {}
+    public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event) {}
 
     public ConfigurationSection getSection() {
         return section;

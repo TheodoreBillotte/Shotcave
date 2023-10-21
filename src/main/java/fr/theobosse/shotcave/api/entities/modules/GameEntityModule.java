@@ -2,7 +2,10 @@ package fr.theobosse.shotcave.api.entities.modules;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
+import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 
 public abstract class GameEntityModule {
 
@@ -21,6 +24,12 @@ public abstract class GameEntityModule {
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event) {}
     public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event) {}
     public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event) {}
+
+      ///////////////////////////
+     //     GETTER/SETTER     //
+    ///////////////////////////
+
+    public Entity getSpawnedEntity(EntityType type, Location location) { return null; }
 
     public ConfigurationSection getSection() {
         return section;

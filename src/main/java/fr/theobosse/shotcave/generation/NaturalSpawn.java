@@ -8,6 +8,7 @@ import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.MobSpawn;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import jline.internal.Nullable;
@@ -36,7 +37,7 @@ public class NaturalSpawn implements INaturalSpawn {
         if (mobsSection == null) return;
 
         for (String mobName : mobsSection.getKeys(false)) {
-            MobConfig enemy = MobConfig.getConfigEntity(mobName);
+            MobConfig enemy = MobConfigManager.getConfigEntity(mobName);
             if (enemy == null) continue;
             int chance = mobsSection.getInt(mobName, 1);
             mobs.add(new MobSpawn(enemy, chance));

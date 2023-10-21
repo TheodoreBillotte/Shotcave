@@ -26,10 +26,7 @@ public interface IMobConfig {
 
     int getDamage();
     int getLifespan();
-    int getMinEnemyDeathSpawn();
-    int getMaxEnemyDeathSpawn();
 
-    boolean doDeathSpawn();
     boolean isEnemy();
     boolean isBaby();
     boolean isHeadshottable();
@@ -39,20 +36,18 @@ public interface IMobConfig {
     boolean isInvulnerable();
     boolean isFireType();
     boolean isSilent();
-    int getSize();
 
     ArrayList<GameEntityModule> getModules();
     ArrayList<GameEntityUpdateModule> getUpdateModules();
 
+    void addModule(GameEntityModule module);
+    void addUpdateModule(GameEntityModule module);
+
     EntityType getEntityType();
     Particle getParticle();
     ILootTableManager getLootTableManager();
-    IMobConfig getEnemyDeathSpawn();
 
-    IGameEntity spawn(Location loc);
     IGameEntity spawn(Location loc, IGame game);
-    IGameEntity spawn(Location loc, boolean isBoss);
-    IGameEntity spawn(Location loc, LivingEntity summoner);
     IGameEntity spawn(Location loc, IGame game, boolean isImportant);
     IGameEntity spawn(Location loc, IGame game, LivingEntity summoner);
     IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner);

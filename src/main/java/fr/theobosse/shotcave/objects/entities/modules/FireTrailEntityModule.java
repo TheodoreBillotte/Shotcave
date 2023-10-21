@@ -1,0 +1,63 @@
+package fr.theobosse.shotcave.objects.entities.modules;
+
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.tools.TextUtil;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
+
+import java.util.ArrayList;
+
+public class FireTrailEntityModule extends GameEntityUpdateModule {
+
+
+    private final int maxFireTrail;
+
+    public FireTrailEntityModule(ConfigurationSection section) {
+        super(section);
+
+        this.maxFireTrail = section.getInt("max-fire-trail", 10);
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event) {
+        IDataContainer data = event.getGameEntity().getDataContainer();
+        data.setString("fire-trail", "");
+    }
+
+    @Override
+    public void onUpdate(IGameEntity gameEntity) {
+        Entity entity = gameEntity.getEntity();
+        Location location = entity.getLocation();
+        Block block = entity.getLocation().getBlock();
+        IDataContainer data = gameEntity.getDataContainer();
+
+        if (!(location.clone().add(0, -1, 0).getBlock().getType().isSolid() && block.getType().isAir()))
+            return;
+
+        block.setType(Material.FIRE);
+
+        ArrayList<Location> fireLocations = TextUtil.getCoordinateList(data.getString("fire-trail"), entity.getWorld());
+        fireLocations.add(block.getLocation());
+        if (fireLocations.size() > maxFireTrail) {
+            fireLocations.get(0).getBlock().setType(Material.AIR);
+            fireLocations.remove(0);
+        }
+        data.setString("fire-trail", TextUtil.coordinateListToString(fireLocations));
+    }
+
+    @Override
+    public void onDeath(GameLivingEntityDeathEvent event) {
+        IDataContainer data = event.getGameEntity().getDataContainer();
+        Entity entity = event.getGameEntity().getEntity();
+
+        ArrayList<Location> fireLocations = TextUtil.getCoordinateList(data.getString("fire-trail"), entity.getWorld());
+        fireLocations.forEach(l -> l.getBlock().setType(Material.AIR));
+    }
+}

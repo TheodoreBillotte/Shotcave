@@ -2,8 +2,9 @@ package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.api.objects.DamageReason;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
@@ -203,7 +204,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     private void cmdShoot(Player player, String[] args) {
         for (Entity entity: player.getWorld().getEntities()) {
             if (entity instanceof LivingEntity livingEntity) {
-                Weapon weapon = Weapon.getWeapon(livingEntity);
+                Weapon weapon = WeaponConfigManager.getWeapon(livingEntity);
                 if (weapon instanceof Gun gun)
                     gun.shoot(livingEntity);
             }

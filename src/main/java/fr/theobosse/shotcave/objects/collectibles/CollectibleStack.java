@@ -4,8 +4,8 @@ import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
@@ -18,7 +18,7 @@ public abstract class CollectibleStack extends Collectible {
 
     @Override
     public boolean collect(Item item, Player player) {
-        DataManager itemData = new DataManager(item);
+        DataContainer itemData = new DataContainer(item);
         IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
 
         if (!Collectible.isValidCollectible(item)) {

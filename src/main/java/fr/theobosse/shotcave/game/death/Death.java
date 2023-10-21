@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.game.death;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.GameUtil;
@@ -34,10 +34,10 @@ public class Death {
         double deathTime = System.currentTimeMillis();
 
         ArmorStand corpse = summonArmorStand(deathLocation, player);
-        DataManager dataManager = new DataManager(corpse);
-        dataManager.setString("type", "corpse");
-        dataManager.setString("player", player.getUniqueId().toString());
-        dataManager.setDouble("death-time", System.currentTimeMillis());
+        DataContainer dataContainer = new DataContainer(corpse);
+        dataContainer.setString("type", "corpse");
+        dataContainer.setString("player", player.getUniqueId().toString());
+        dataContainer.setDouble("death-time", System.currentTimeMillis());
 
         return new Corpse(player, corpse, deathTime, deathLocation);
     }

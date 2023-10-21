@@ -8,7 +8,7 @@ import fr.theobosse.shotcave.api.event.game.*;
 import fr.theobosse.shotcave.api.game.*;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
@@ -334,9 +334,6 @@ public class Game implements IGame {
                 info.entrance().x + (double) (level.getRoomSize() / 2 - 1),
                 0,
                 info.entrance().z + (double) (level.getRoomSize() / 2 - 1));
-
-        if (currentLevel >= 6)
-            System.out.println("offset: " + info.offset());
         Vector offset = new Vector(info.offset().getX() == 0 ? 0 : 1, 0, info.offset().getZ() == 0 ? 0 : 1);
 
         int highestFloorHeight = level.getRoomHeight() - level.getRoomHeight() / level.getFloors();
@@ -641,7 +638,7 @@ public class Game implements IGame {
 
         if (pendingEnemies != null) {
             pendingEnemies.forEach(pendingEnemy -> {
-                IGameEntity entity = pendingEnemy.enemy().spawn(pendingEnemy.location());
+                IGameEntity entity = pendingEnemy.enemy().spawn(pendingEnemy.location(), this);
                 if (entity == null) return;
                 entities.add(entity.getEntity());
             });

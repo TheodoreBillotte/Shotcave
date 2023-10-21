@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.objects;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.objects.IArmor;
 import fr.theobosse.shotcave.tools.*;
 import fr.theobosse.shotcave.translation.Text;
@@ -89,10 +90,10 @@ public class Armor extends ItemStack implements IArmor {
     }
 
     public static boolean isArmor(ItemStack itemStack) {
-        DataManager dataManager = new DataManager(itemStack);
-        if (!dataManager.containsString("type"))
+        DataContainer dataContainer = new DataContainer(itemStack);
+        if (!dataContainer.containsString("type"))
             return false;
-        return dataManager.getString("type").equals("armor");
+        return dataContainer.getString("type").equals("armor");
     }
 
     @Nullable
@@ -124,8 +125,8 @@ public class Armor extends ItemStack implements IArmor {
         if (itemStack == null || !Armor.isArmor(itemStack))
             return null;
 
-        DataManager dataManager = new DataManager(itemStack);
-        String id = dataManager.getString("id");
+        DataContainer dataContainer = new DataContainer(itemStack);
+        String id = dataContainer.getString("id");
 
         if (id == null)
             return null;
@@ -134,40 +135,40 @@ public class Armor extends ItemStack implements IArmor {
     }
 
     @Nullable
-    public static DataManager getHelmetData(LivingEntity entity) {
+    public static DataContainer getHelmetData(LivingEntity entity) {
         if (entity.getEquipment() == null) return null;
         ItemStack itemStack = entity.getEquipment().getHelmet();
         return getArmorData(itemStack);
     }
 
     @Nullable
-    public static DataManager getChestplateData(LivingEntity entity) {
+    public static DataContainer getChestplateData(LivingEntity entity) {
         if (entity.getEquipment() == null) return null;
         ItemStack itemStack = entity.getEquipment().getChestplate();
         return getArmorData(itemStack);
     }
 
     @Nullable
-    public static DataManager getLeggingsData(LivingEntity entity) {
+    public static DataContainer getLeggingsData(LivingEntity entity) {
         if (entity.getEquipment() == null) return null;
         ItemStack itemStack = entity.getEquipment().getLeggings();
         return getArmorData(itemStack);
     }
 
     @Nullable
-    public static DataManager getBootsData(LivingEntity entity) {
+    public static DataContainer getBootsData(LivingEntity entity) {
         if (entity.getEquipment() == null) return null;
         ItemStack itemStack = entity.getEquipment().getBoots();
         return getArmorData(itemStack);
     }
 
     @Nullable
-    public static DataManager getArmorData(ItemStack itemStack) {
+    public static DataContainer getArmorData(ItemStack itemStack) {
         if (itemStack == null) return null;
         ItemMeta itemMeta = itemStack.getItemMeta();
         if (itemMeta == null || !isArmor(itemStack))
             return null;
-        return new DataManager(itemStack);
+        return new DataContainer(itemStack);
     }
 
     private static double getArmorPropertySum(LivingEntity entity, Function<Armor, Double> damageFunction) {
@@ -268,10 +269,10 @@ public class Armor extends ItemStack implements IArmor {
 
         itemLore.applyLore(itemStack);
 
-        DataManager dataManager = new DataManager(itemStack);
-        dataManager.setString("type", "armor");
-        dataManager.setString("id", id);
-        dataManager.setBoolean("picked-up", false);
+        DataContainer dataContainer = new DataContainer(itemStack);
+        dataContainer.setString("type", "armor");
+        dataContainer.setString("id", id);
+        dataContainer.setBoolean("picked-up", false);
 
         return itemStack;
     }

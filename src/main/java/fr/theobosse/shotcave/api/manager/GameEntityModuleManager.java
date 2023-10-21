@@ -1,6 +1,8 @@
 package fr.theobosse.shotcave.api.manager;
 
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.lang.reflect.InvocationTargetException;
@@ -13,6 +15,17 @@ public class GameEntityModuleManager {
 
     public static void addModule(String name, Class<? extends GameEntityModule> module) {
         modules.put(name, module);
+
+        for (IMobConfig mobConfig : MobConfigManager.getMobConfigs()) {
+            if (!mobConfig.getSection().contains(name))
+                continue;
+            ConfigurationSection section = mobConfig.getSection().getConfigurationSection(name);
+            GameEntityModule moduleInstance = GameEntityModuleManager.getModule(name, section != null ? section : mobConfig.getSection());
+            mobConfig.addModule(moduleInstance);
+
+            if (moduleInstance instanceof GameEntityUpdateModule updateModule)
+                mobConfig.addUpdateModule(updateModule);
+        }
     }
 
     public static void removeModule(String name) {

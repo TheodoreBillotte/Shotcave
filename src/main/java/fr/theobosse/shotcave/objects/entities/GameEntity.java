@@ -3,10 +3,12 @@ package fr.theobosse.shotcave.objects.entities;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
@@ -14,12 +16,12 @@ public class GameEntity implements IGameEntity {
 
     protected final MobConfig mobConfig;
     protected final Entity entity;
-    protected final DataManager data;
+    protected final DataContainer data;
     protected final IGame game;
 
     public GameEntity(Entity entity) throws NotAGameEntityException {
-        this.mobConfig = MobConfig.getConfigEntity(entity);
-        this.data = new DataManager(entity);
+        this.mobConfig = MobConfigManager.getConfigEntity(entity);
+        this.data = new DataContainer(entity);
         this.entity = entity;
         this.game = GameManager.getGame(data.getString("game"));
 
@@ -90,7 +92,22 @@ public class GameEntity implements IGameEntity {
     }
 
     @Override
+    public void remove() {
+        entity.remove();
+        game.getEntities().removeIf(e -> e == null || e.isDead() || e.getUniqueId().equals(entity.getUniqueId()));
+        if (isBoss())
+            game.setBoss(null);
+        if (isImportant())
+            game.subRemainingMobs(1);
+    }
+
+    @Override
     public IMobConfig getMobConfig() {
         return mobConfig;
+    }
+
+    @Override
+    public IDataContainer getDataContainer() {
+        return data;
     }
 }

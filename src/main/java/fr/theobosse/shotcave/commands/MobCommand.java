@@ -3,7 +3,8 @@ package fr.theobosse.shotcave.commands;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.entities.RunnableEnemy;
 import fr.theobosse.shotcave.tools.Configs;
@@ -63,7 +64,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
 
             String id = args[0];
-            MobConfig enemy = MobConfig.getConfigEntity(id);
+            MobConfig enemy = MobConfigManager.getConfigEntity(id);
             IGameEntity entity;
 
             if (enemy == null) {

@@ -2,13 +2,14 @@ package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.objects.DamageReason;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
@@ -45,7 +46,7 @@ public class ProjectileLandingEvent implements Listener {
             }
         }
 
-        DataManager projData = new DataManager(projectileEntity);
+        DataContainer projData = new DataContainer(projectileEntity);
 
         if (!projData.containsString("type")) return;
         if (!projData.getString("type").equals("projectile")) return;
@@ -67,7 +68,7 @@ public class ProjectileLandingEvent implements Listener {
 
         if (!projData.containsString("summon-mob")) return;
 
-        MobConfig enemy = MobConfig.getConfigEntity(projData.getString("summon-mob"));
+        MobConfig enemy = MobConfigManager.getConfigEntity(projData.getString("summon-mob"));
         Player player = shooter instanceof Player ? (Player) shooter : null;
 
         if (player == null) return;

@@ -3,11 +3,12 @@ package fr.theobosse.shotcave.events;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerHitEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerShootEvent;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.ActionUtil;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -33,15 +34,17 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        Weapon weapon = Weapon.getWeapon(player);
+        Weapon weapon = WeaponConfigManager.getWeapon(player);
         if (weapon == null)
             return;
         if (weapon instanceof Gun gun) {
             // Call the shoot event
             IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
-            GamePlayerShootEvent shootEvent = new GamePlayerShootEvent(gamePlayer, gun);
-            Bukkit.getPluginManager().callEvent(shootEvent);
-            if (shootEvent.isCancelled()) return;
+            if (gamePlayer != null) {
+                GamePlayerShootEvent shootEvent = new GamePlayerShootEvent(gamePlayer, gun);
+                Bukkit.getPluginManager().callEvent(shootEvent);
+                if (shootEvent.isCancelled()) return;
+            }
 
             gun.shoot(player);
         }
@@ -54,7 +57,7 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        Weapon weapon = Weapon.getWeapon(player);
+        Weapon weapon = WeaponConfigManager.getWeapon(player);
         if (weapon == null || weapon instanceof Gun)
             return;
 
@@ -75,7 +78,7 @@ public class WeaponEvent implements Listener {
     @EventHandler
     public void onWeaponPlace(BlockPlaceEvent event) {
         ItemStack item = event.getItemInHand();
-        DataManager data = new DataManager(item);
+        DataContainer data = new DataContainer(item);
 
         if (!data.contains("type", PersistentDataType.STRING))
             return;

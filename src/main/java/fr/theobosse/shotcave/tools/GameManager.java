@@ -1,9 +1,9 @@
-package fr.theobosse.shotcave.api.manager;
+package fr.theobosse.shotcave.tools;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.game.GamePlayer;
-import fr.theobosse.shotcave.tools.DataManager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
@@ -51,7 +51,7 @@ public class GameManager {
         if (entity instanceof Player player) {
             return getGame(player);
         } else {
-            DataManager data = new DataManager(entity);
+            DataContainer data = new DataContainer(entity);
             String gameName = data.getString("game");
             if (gameName == null)
                 return null;

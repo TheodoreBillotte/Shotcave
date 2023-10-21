@@ -3,8 +3,6 @@ package fr.theobosse.shotcave.events;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.objects.entities.random_enemy_class.ShopKeeper;
-import fr.theobosse.shotcave.tools.DataManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.event.EventHandler;
@@ -26,15 +24,15 @@ public class RetargetEvent implements Listener {
             return;
         }
 
-        IGameLivingEntity gameTarget = EntityManager.getGameLivingEntity(target);
-        if (gameTarget != null) {
-            if (gameTarget.getMobConfig() instanceof ShopKeeper) {
-                DataManager data = new DataManager(entity);
-                if (!data.getBoolean("is-mad")) {
-                    event.setCancelled(true);
-                }
-            }
-        }
+//        IGameLivingEntity gameTarget = EntityManager.getGameLivingEntity(target);
+//        if (gameTarget != null) {
+//            if (gameTarget.getMobConfig() instanceof ShopKeeper) {
+//                DataManager data = new DataManager(entity);
+//                if (!data.getBoolean("is-mad")) {
+//                    event.setCancelled(true);
+//                }
+//            }
+//        }
 
         // Call the retarget event
         GameLivingEntityChangeTargetEvent retargetEvent = new GameLivingEntityChangeTargetEvent(gameEntity, target);

@@ -7,10 +7,11 @@ import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.entities.GameAlly;
 import fr.theobosse.shotcave.objects.entities.GameEnemy;
 import fr.theobosse.shotcave.objects.entities.GameEntity;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import jline.internal.Nullable;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 
 public class EntityManager {
 
@@ -22,13 +23,16 @@ public class EntityManager {
      */
     @Nullable
     public static IGameEntity getGameEntity(Entity entity) {
-        MobConfig configEnemy = MobConfig.getConfigEntity(entity);
-        DataManager data = new DataManager(entity);
+        if (entity == null)
+            return null;
+
+        MobConfig configEnemy = MobConfigManager.getConfigEntity(entity);
+        DataContainer data = new DataContainer(entity);
 
         try {
             if (configEnemy == null || GameManager.getGame(data.getString("game")) == null)
                 return null;
-            if (configEnemy.getMaxHealth() != -1)
+            if (configEnemy.getMaxHealth() != -1 && entity instanceof LivingEntity)
                 if (configEnemy.isEnemy())
                     return new GameEnemy(entity);
                 else

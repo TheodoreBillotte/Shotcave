@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerRevivingEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.game.death.ICorpseRunnable;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;

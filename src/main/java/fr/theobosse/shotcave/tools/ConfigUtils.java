@@ -9,8 +9,10 @@ import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
+import org.joml.Vector3f;
 
 public class ConfigUtils {
 
@@ -37,6 +39,16 @@ public class ConfigUtils {
                 section.getDouble("z", 0),
                 (float) section.getDouble("yaw", 0),
                 (float) section.getDouble("pitch", 0)
+        );
+    }
+
+    public static Vector getVector(ConfigurationSection section) {
+        if (section == null)
+            return new Vector(0, 0, 0);
+        return new Vector(
+                section.getDouble("x", 0),
+                section.getDouble("y", 0),
+                section.getDouble("z", 0)
         );
     }
 
@@ -114,5 +126,15 @@ public class ConfigUtils {
         }
 
         return new PotionEffect(effectType, effectDuration, effectAmplifier, isEffectAmbient, isEffectShowParticle);
+    }
+
+    public static Vector3f getVector3f(ConfigurationSection section) {
+        if (section == null)
+            return new Vector3f(0, 0, 0);
+        return new Vector3f(
+                (float) section.getDouble("x", 0),
+                (float) section.getDouble("y", 0),
+                (float) section.getDouble("z", 0)
+        );
     }
 }

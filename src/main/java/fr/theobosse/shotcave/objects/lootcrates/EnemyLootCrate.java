@@ -2,7 +2,8 @@ package fr.theobosse.shotcave.objects.lootcrates;
 
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
@@ -19,7 +20,7 @@ public class EnemyLootCrate extends BlockLootCrate {
         super(lootTableConfig);
 
         String enemyString = lootTableConfig.getString("enemy.id", "[null]");
-        this.enemyToSpawn = MobConfig.getConfigEntity(enemyString);
+        this.enemyToSpawn = MobConfigManager.getConfigEntity(enemyString);
         if (this.enemyToSpawn == null) {
             throw new IllegalStateException("EnemyLootCrate.<init>: enemy provided ('" + enemyString + "') is invalid");
         }
@@ -30,17 +31,17 @@ public class EnemyLootCrate extends BlockLootCrate {
     @Override
     public void open(Block block, LivingEntity opener) {
         super.open(block, opener);
+        IGame game = GameManager.getGame(opener);
 
         int number = GameMath.randint(spawnNumberRange.x, spawnNumberRange.y);
         for (int i = 0; i < number; i++) {
-            IGameEntity spawned = this.spawnEnemy(block, opener);
-            IGame game = GameManager.getGame(opener);
+            IGameEntity spawned = this.spawnEnemy(block, opener, game);
             if (spawned != null && game != null)
                 game.addEntity(spawned.getEntity());
         }
     }
 
-    protected IGameEntity spawnEnemy(Block block, LivingEntity crateOpener) {
-        return this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5)); // ADD GAME?
+    protected IGameEntity spawnEnemy(Block block, LivingEntity crateOpener, IGame game) {
+        return this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5), game, crateOpener); // ADD GAME?
     }
 }

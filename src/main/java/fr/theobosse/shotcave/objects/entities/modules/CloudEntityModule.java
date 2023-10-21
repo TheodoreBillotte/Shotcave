@@ -1,74 +1,67 @@
-package fr.theobosse.shotcave.objects.entities.effectcloud;
+package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.objects.entities.RunnableEnemy;
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.tools.ConfigUtils;
-import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import org.bukkit.Color;
-import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
 
-public class CustomEffectCloud extends RunnableEnemy {
-    private final double cloudRadiusOnUse;
-    private final double radiusPerTick;
-    private final Color cloudColor;
+public class CloudEntityModule extends GameEntityUpdateModule {
+    private final PotionEffect potionEffect;
     private final int cloudMaxSpawnDelay;
+    private final Color cloudColor;
     private final int cloudDuration;
     private final double cloudRadius;
     private final int cloudDurationOnUse;
-//    private final Particle cloudParticle;
     private final boolean cloudIsSingleUse;
-    private final PotionEffect potionEffect;
+    private final double cloudRadiusOnUse;
+    private final double radiusPerTick;
 
-    public CustomEffectCloud(ConfigurationSection config) {
-        super(config);
-        this.potionEffect = ConfigUtils.getPotionEffect(config.getConfigurationSection("effect"));
-        this.cloudMaxSpawnDelay = config.getInt("cloud.spawn-delay", 20);
-//        if (config.contains("cloud.particle"))
-//            this.cloudParticle = Particle.valueOf(config.getString("cloud.particle", "SPELL"));
-//        else
-//            this.cloudParticle = null;
-        this.cloudColor = ConfigUtils.getColor(config.getConfigurationSection("cloud.color"));
-        this.cloudDuration = config.getInt("cloud.duration", 200);
-        this.cloudRadius = config.getDouble("cloud.radius", 3);
-        this.cloudDurationOnUse = config.getInt("cloud.duration-on-use", 20*5);
-        this.cloudIsSingleUse = config.getBoolean("cloud.is-single-use", false);
-        this.cloudRadiusOnUse = config.getDouble("cloud.radius-on-use", 0.5);
-        this.radiusPerTick = config.getDouble("cloud.radius-per-tick", 0);
-    }
+    public CloudEntityModule(ConfigurationSection section) {
+        super(section);
 
-    public Entity spawn(Location loc, Game game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
-        Entity entity = super.spawn(loc, game, isBoss, summoner, isImportant);
-
-        DataManager dataManager = new DataManager(entity);
-        dataManager.setInt("spawn-delay", this.cloudMaxSpawnDelay);
-        dataManager.setString("cloud-uuid", "[null]");
-        dataManager.setBoolean("is-spawned", false);
-
-        return entity;
+        this.potionEffect = ConfigUtils.getPotionEffect(section.getConfigurationSection("effect"));
+        this.cloudMaxSpawnDelay = section.getInt("spawn-delay", 20);
+        this.cloudColor = ConfigUtils.getColor(section.getConfigurationSection("color"));
+        this.cloudDuration = section.getInt("duration", 200);
+        this.cloudRadius = section.getDouble("radius", 3);
+        this.cloudDurationOnUse = section.getInt("duration-on-use", 20 * 5);
+        this.cloudIsSingleUse = section.getBoolean("is-single-use", false);
+        this.cloudRadiusOnUse = section.getDouble("radius-on-use", 0.5);
+        this.radiusPerTick = section.getDouble("radius-per-tick", 0);
     }
 
     @Override
-    public void run(int deltaTimeTicks, IGame game, Entity entity) {
-        DataManager dataManager = new DataManager(entity);
+    public void onSpawn(GameEntitySpawnEvent event) {
+        IDataContainer dataManager = event.getGameEntity().getDataContainer();
+
+        dataManager.setInt("spawn-delay", this.cloudMaxSpawnDelay);
+        dataManager.setString("cloud-uuid", "[null]");
+        dataManager.setBoolean("is-spawned", false);
+    }
+
+    @Override
+    public void onUpdate(IGameEntity gameEntity) {
+        IDataContainer dataManager = gameEntity.getDataContainer();
+        Entity entity = gameEntity.getEntity();
 
         if (!(entity instanceof BlockDisplay display))
             return;
 
         if (!dataManager.getBoolean("is-spawned")) {
-            dataManager.sub("spawn-delay", deltaTimeTicks);
+            dataManager.sub("spawn-delay", 1);
             entity.getWorld().spawnParticle(Particle.CRIT, entity.getLocation(), 30);
 
-            if (dataManager.getInt("spawn-delay") < 0) {
+            if (dataManager.getInt("spawn-delay") <= 0) {
                 AreaEffectCloud cloud = spawnAreaEffectCloud(display);
                 dataManager.setBoolean("is-spawned", true);
                 dataManager.setString("cloud-uuid", cloud.getUniqueId().toString());

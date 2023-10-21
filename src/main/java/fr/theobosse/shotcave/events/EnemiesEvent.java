@@ -1,30 +1,25 @@
 package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.DamageReason;
+import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.configs.MobConfig;
-import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
-import fr.theobosse.shotcave.objects.entities.random_enemy_class.WitchEnemy;
 import fr.theobosse.shotcave.objects.weapons.MeleeWeapon;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.*;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.PotionMeta;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.util.Vector;
-
-import java.util.Collection;
 
 
 public class EnemiesEvent implements Listener {
@@ -37,7 +32,7 @@ public class EnemiesEvent implements Listener {
             if (!(arrow.getShooter() instanceof Mob mob)) return;
             if (!(event.getEntity() instanceof Player)) return;
 
-            DataManager data = new DataManager(mob);
+            DataContainer data = new DataContainer(mob);
             MobConfig enemy = data.getEnemy();
 
             if (enemy == null) return;
@@ -107,8 +102,8 @@ public class EnemiesEvent implements Listener {
         double damage;
         // Disable melee attacks from non-weapons
         ItemStack itemStack = player.getInventory().getItemInMainHand();
-        Weapon weapon = Weapon.getWeapon(player);
-        DataManager weaponData = Weapon.getWeaponData(player);
+        Weapon weapon = WeaponConfigManager.getWeapon(player);
+        DataContainer weaponData = WeaponConfigManager.getWeaponData(player);
         if (weapon == null || weaponData == null) {
             entityEvent.setCancelled(true);
             return false;
@@ -149,12 +144,15 @@ public class EnemiesEvent implements Listener {
         }
     }
 
-    private void knockBackAnyEntity(Damageable victim, Entity damager) {
-        Location attackerLoc = damager.getLocation();
-        double multiplier = 0.5;
+    private void knockBackAnyEntity(Damageable entity, Entity attacker) {
+        Location attackerLoc = attacker.getLocation();
+        Location entityLoc = entity.getLocation();
 
-        Vector knockback = attackerLoc.toVector().subtract(victim.getLocation().toVector());
-        victim.setVelocity(knockback.normalize().multiply(-1 * multiplier));
+        Vector knockback = entityLoc.toVector().subtract(attackerLoc.toVector()).normalize().multiply(.3);
+        try {
+            entity.setVelocity(knockback);
+        } catch (IllegalArgumentException ignored) {
+        }
     }
 
     @EventHandler
@@ -176,30 +174,30 @@ public class EnemiesEvent implements Listener {
         event.setCancelled(true);
     }
 
-    @EventHandler
-    public void modifyWitchPotions(ProjectileLaunchEvent event) {
-        Projectile projectile = event.getEntity();
-        if (!(projectile instanceof ThrownPotion potion))
-            return;
-        ProjectileSource projectileSource = potion.getShooter();
-        if (!(projectileSource instanceof Witch witch))
-            return;
-        MobConfig enemy = MobConfig.getConfigEntity(witch);
-        if (!(enemy instanceof WitchEnemy witchEnemy))
-            return;
-
-        ItemStack itemStack = new ItemStack(Material.SPLASH_POTION);
-        Collection<PotionEffect> newEffects = witchEnemy.getRandomPotionEffects(potion.getEffects());
-        if (!(itemStack.getItemMeta() instanceof PotionMeta potionMeta))
-            return;
-
-        for (PotionEffect newEffect: newEffects) {
-            potionMeta.addCustomEffect(newEffect, true);
-        }
-
-        itemStack.setItemMeta(potionMeta);
-        potion.setItem(itemStack);
-    }
+//    @EventHandler
+//    public void modifyWitchPotions(ProjectileLaunchEvent event) {
+//        Projectile projectile = event.getEntity();
+//        if (!(projectile instanceof ThrownPotion potion))
+//            return;
+//        ProjectileSource projectileSource = potion.getShooter();
+//        if (!(projectileSource instanceof Witch witch))
+//            return;
+//        MobConfig enemy = MobConfig.getConfigEntity(witch);
+//        if (!(enemy instanceof WitchEnemy witchEnemy))
+//            return;
+//
+//        ItemStack itemStack = new ItemStack(Material.SPLASH_POTION);
+//        Collection<PotionEffect> newEffects = witchEnemy.getRandomPotionEffects(potion.getEffects());
+//        if (!(itemStack.getItemMeta() instanceof PotionMeta potionMeta))
+//            return;
+//
+//        for (PotionEffect newEffect: newEffects) {
+//            potionMeta.addCustomEffect(newEffect, true);
+//        }
+//
+//        itemStack.setItemMeta(potionMeta);
+//        potion.setItem(itemStack);
+//    }
 
     @EventHandler
     public void onShulkerBulletSpawn(EntitySpawnEvent event) {
@@ -207,10 +205,10 @@ public class EnemiesEvent implements Listener {
                 !(bullet.getShooter() instanceof Shulker shulker))
             return;
 
-        MobConfig enemy = MobConfig.getConfigEntity(shulker);
+        MobConfig enemy = MobConfigManager.getConfigEntity(shulker);
         if (enemy == null) return;
 
-        DataManager bulletData = new DataManager(bullet);
+        DataContainer bulletData = new DataContainer(bullet);
         bullet.setGlowing(true);
 
         bulletData.setString("type", "enemy");

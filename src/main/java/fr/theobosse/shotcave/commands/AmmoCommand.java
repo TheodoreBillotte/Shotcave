@@ -1,9 +1,10 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -23,8 +24,8 @@ public class AmmoCommand implements CommandExecutor {
         }
 
         if (args.length == 0) {
-            Weapon weapon = Weapon.getWeapon(player);
-            DataManager weaponData = Weapon.getWeaponData(player);
+            Weapon weapon = WeaponConfigManager.getWeapon(player);
+            DataContainer weaponData = WeaponConfigManager.getWeaponData(player);
             if (weaponData == null || !(weapon instanceof Gun gun)) {
                 commandSender.sendMessage(Text.get("command.ammo.invalid-weapon-held"));
                 return false;

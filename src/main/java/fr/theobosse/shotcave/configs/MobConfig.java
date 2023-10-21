@@ -3,34 +3,22 @@ package fr.theobosse.shotcave.configs;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
-import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.GameEntityModuleManager;
+import fr.theobosse.shotcave.api.manager.*;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
-import fr.theobosse.shotcave.objects.entities.boss.BeeQueen;
-import fr.theobosse.shotcave.objects.entities.boss.Broodmother;
-import fr.theobosse.shotcave.objects.entities.boss.BurningSkeleton;
-import fr.theobosse.shotcave.objects.entities.boss.SporeBoss;
-import fr.theobosse.shotcave.objects.entities.effectcloud.CustomEffectCloud;
-import fr.theobosse.shotcave.objects.entities.effectcloud.HoneyPatch;
-import fr.theobosse.shotcave.objects.entities.random_enemy_class.*;
-import fr.theobosse.shotcave.objects.entities.spider.BabySpider;
-import fr.theobosse.shotcave.objects.entities.spider.MotherSpider;
-import fr.theobosse.shotcave.objects.entities.zombie.MushroomGuy;
-import fr.theobosse.shotcave.objects.entities.zombie.TNTZombie;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.ConfigUtils;
-import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -40,17 +28,13 @@ import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector2i;
 import org.joml.Vector3d;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Objects;
 
 /**
  * class for an enemy. Does not store value for a specific entity, but rather generic data about a
@@ -59,8 +43,6 @@ import java.util.Objects;
 public class MobConfig implements IMobConfig {
     public static final double HEADSHOT_MULTIPLIER = 1.5;
     public static final double FIRE_TYPE_FROST_DAMAGE_MULTIPLIER = 2;
-
-    public static HashMap<String, MobConfig> enemies = new HashMap<>();
 
 
     public final ArrayList<GameEntityModule> modules = new ArrayList<>();
@@ -84,18 +66,11 @@ public class MobConfig implements IMobConfig {
     private final Particle particle;
     private final String passengerId;
     private final boolean showHP;
-
-    // Spawn entities after death
-    private boolean doDeathSpawn;
-    private MobConfig enemyDeathSpawn;
-    private int minEnemyDeathSpawn;
-    private int maxEnemyDeathSpawn;
     private final double range;
     private final boolean isHeadshottable;
     private final boolean isSilent;
     private final boolean requiresHeadshot;
     private final double headSize;
-    private final int size;
     private final boolean isFireType;
     private final boolean hasSaddle;
 
@@ -138,8 +113,6 @@ public class MobConfig implements IMobConfig {
         this.particle = particleValue;
         this.showHP = config.getBoolean("show-hp", true);
 
-        this.size = config.getInt("size", 1);
-
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
             assert lootConfig != null;
@@ -148,23 +121,11 @@ public class MobConfig implements IMobConfig {
             this.lootTableManager = new LootTableManager();
         }
 
-        this.doDeathSpawn = false;
-        ConfigurationSection deathSpawnConfig = config.getConfigurationSection("death-spawn");
-        if (config.contains("death-spawn") && deathSpawnConfig != null) {
-            this.enemyDeathSpawn = MobConfig.getConfigEntity(deathSpawnConfig.getString("enemy-id"));
-            if (this.enemyDeathSpawn == null) {
-                LoggerUtil.warning("Enemy.<init>: no enemy with id '" + deathSpawnConfig.getString("enemy-id") + "' in death-spawn.enemy-id for enemy '" + this.id + "'");
-            }
-            Vector2i amountRange = ConfigUtils.getRange(deathSpawnConfig, "amount");
-            this.minEnemyDeathSpawn = amountRange.x;
-            this.maxEnemyDeathSpawn = amountRange.y;
-            this.doDeathSpawn = true;
-        }
-
         // Modules
         for (String module : GameEntityModuleManager.getModuleNames()) {
             if (config.contains(module)) {
-                GameEntityModule moduleInstance = GameEntityModuleManager.getModule(module, config.getConfigurationSection(module));
+                ConfigurationSection section = config.getConfigurationSection(module);
+                GameEntityModule moduleInstance = GameEntityModuleManager.getModule(module, section != null ? section : config);
                 this.modules.add(moduleInstance);
 
                 if (moduleInstance instanceof GameEntityUpdateModule updateModule)
@@ -173,88 +134,12 @@ public class MobConfig implements IMobConfig {
         }
     }
 
-    public static MobConfig getConfigEntity(String id) {
-        if (!enemies.containsKey(id))
-            return null;
-        return enemies.get(id);
-    }
-
-    @Nullable
-    public static MobConfig getConfigEntity(Entity entity) {
-        if (entity == null)
-            return null;
-        DataManager dataManager = new DataManager(entity);
-        if (!(dataManager.containsString("type") && dataManager.getString("type").equals("enemy"))) {
-            return null;
-        }
-        return getConfigEntity(dataManager.getString("id"));
-    }
-
-    public static void load() {
-        YamlConfiguration config = Configs.getConfig("mobs");
-        if (config == null) {
-            LoggerUtil.warning("Enemy.load: mobs.yml not found");
-            return;
-        }
-        enemies.clear();
-        for (String id : config.getKeys(false)) {
-            ConfigurationSection enemyConfig = Objects.requireNonNull(config.getConfigurationSection(id));
-            MobConfig enemy;
-
-            switch (enemyConfig.getString("enemy-class", "Enemy")) {
-                case "Enemy" ->           enemy = new MobEnemy(enemyConfig);
-                case "BabySpider" ->      enemy = new BabySpider(enemyConfig);
-                case "MotherSpider" ->    enemy = new MotherSpider(enemyConfig);
-                case "Broodmother" ->     enemy = new Broodmother(enemyConfig);
-                case "SporeBoss" ->       enemy = new SporeBoss(enemyConfig);
-                case "DynamiteEntity" ->  enemy = new DynamiteEntity(enemyConfig);
-                case "TNTZombie" ->       enemy = new TNTZombie(enemyConfig);
-                case "BurningSkeleton" -> enemy = new BurningSkeleton(enemyConfig);
-                case "MushroomGuy" ->     enemy = new MushroomGuy(enemyConfig);
-                case "ShopKeeper" ->      enemy = new ShopKeeper(enemyConfig);
-                case "ShulkerEnemy" ->    enemy = new ShulkerEnemy(enemyConfig);
-                case "SlimeEnemy" ->      enemy = new SlimeEnemy(enemyConfig);
-                case "BeeEnemy" ->        enemy = new BeeEnemy(enemyConfig);
-                case "BeeQueen" ->        enemy = new BeeQueen(enemyConfig);
-                case "CustomEffectCloud" -> enemy = new CustomEffectCloud(enemyConfig);
-                case "HoneyPatch" ->      enemy = new HoneyPatch(enemyConfig);
-                case "BatEnemy" ->        enemy = new BatEnemy(enemyConfig);
-                case "WitchEnemy" ->      enemy = new WitchEnemy(enemyConfig);
-                default -> {
-                    LoggerUtil.warning("Enemy.load: enemy-class '" +
-                            enemyConfig.getString("enemy-class", "Enemy") + "' in '" + id + "' doesn't " +
-                            "exist or is not defined."
-                    );
-                    enemy = new MobEnemy(enemyConfig);
-                }
-            }
-
-            enemies.put(id, enemy);
-        }
-    }
-
-    public static DataManager getData(Entity entity) {
-        return new DataManager(entity);
-    }
-
-    public IGameEntity spawn(Location loc) {
-        return spawn(loc, null, false, null);
-    }
-
-    public IGameEntity spawn(Location loc, boolean isBoss) {
-        return spawn(loc, null, isBoss, null);
-    }
-
     public IGameEntity spawn(Location loc, IGame game) {
         return spawn(loc, game, false, null);
     }
 
     public IGameEntity spawn(Location loc, IGame game, boolean isImportant) {
         return spawn(loc, game, false, null, isImportant);
-    }
-
-    public IGameEntity spawn(Location loc, LivingEntity summoner) {
-        return spawn(loc, null, false, summoner);
     }
 
     public IGameEntity spawn(Location loc, IGame game, LivingEntity summoner) {
@@ -269,7 +154,15 @@ public class MobConfig implements IMobConfig {
         if (loc.getWorld() == null)
             return null;
 
-        Entity spawnedEntity = loc.getWorld().spawnEntity(loc, entityType, false);
+        Entity spawnedEntity = null;
+        for (GameEntityModule module : this.modules) {
+            spawnedEntity = module.getSpawnedEntity(entityType, loc);
+            if (spawnedEntity != null)
+                break;
+        }
+
+        if (spawnedEntity == null)
+            spawnedEntity = loc.getWorld().spawnEntity(loc, entityType, false);
 
         try {
             IGameEntity propertiesAssigned = assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
@@ -285,26 +178,26 @@ public class MobConfig implements IMobConfig {
     }
 
     protected IGameEntity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) throws NotAGameEntityException {
-        DataManager dataManager = new DataManager(entity);
+        DataContainer dataContainer = new DataContainer(entity);
         IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
-        dataManager.setString("type", "enemy");
-        dataManager.setString("id", id);
-        dataManager.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
-        dataManager.setBoolean("is-enemy", isEnemy);
-        dataManager.setBoolean("is-boss", isBoss);
-        dataManager.setBoolean("is-frozen", false);
-        dataManager.setBoolean("is-petrolled", false);
-        dataManager.setBoolean("show-hp", this.showHP);
+        dataContainer.setString("type", "enemy");
+        dataContainer.setString("id", id);
+        dataContainer.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
+        dataContainer.setBoolean("is-enemy", isEnemy);
+        dataContainer.setBoolean("is-boss", isBoss);
+        dataContainer.setBoolean("is-frozen", false);
+        dataContainer.setBoolean("is-petrolled", false);
+        dataContainer.setBoolean("show-hp", this.showHP);
 
-        dataManager.setBoolean("is-shooter", false);
-        dataManager.setInt("gun-cooldown", 0);
+        dataContainer.setBoolean("is-shooter", false);
+        dataContainer.setInt("gun-cooldown", 0);
 
-        dataManager.setBoolean("is-alive", true);
+        dataContainer.setBoolean("is-alive", true);
         if (game != null) {
-            dataManager.setString("game", game.getHost().getName());
+            dataContainer.setString("game", game.getHost().getName());
             game.getEntities().add(entity);
         } else {
-            dataManager.setString("game", "[null]");
+            dataContainer.setString("game", "[null]");
         }
 
         // Baby / adult
@@ -313,14 +206,6 @@ public class MobConfig implements IMobConfig {
                 ageable.setBaby();
             else
                 ageable.setAdult();
-        }
-
-        // Slime / magma cube size
-        if (entity instanceof Slime slime) {
-            slime.setSize(this.size);
-        }
-        if (entity instanceof MagmaCube magmaCube) {
-            magmaCube.setSize(this.size);
         }
 
         // Invulnerability
@@ -353,7 +238,7 @@ public class MobConfig implements IMobConfig {
         }
 
         // Important enemies count towards the enemy count
-        dataManager.setBoolean("is-important", isImportant);
+        dataContainer.setBoolean("is-important", isImportant);
         if (game != null && isImportant) {
             game.addLevelSpawnedMobs(1);
             game.addRemainingMobs(1);
@@ -403,7 +288,7 @@ public class MobConfig implements IMobConfig {
 
         // Passengers
         if (this.passengerId != null) {
-            MobConfig passengerEnemy = MobConfig.getConfigEntity(this.passengerId);
+            MobConfig passengerEnemy = MobConfigManager.getConfigEntity(this.passengerId);
             if (passengerEnemy != null) {
                 IGameEntity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
                 entity.addPassenger(passenger.getEntity());
@@ -413,10 +298,15 @@ public class MobConfig implements IMobConfig {
             }
         }
 
+        IGamePlayer gameSummoner;
         // Summoned allies lifespan
         int lifeDuration = lifespan;
-        if (summoner instanceof Player)
+        if (summoner instanceof Player player) {
             lifeDuration = (int) (lifespan * (1 + Armor.getSummonLifeDuration(summoner) / 100));
+            gameSummoner = GameManager.getGamePlayer(player);
+        } else {
+            gameSummoner = null;
+        }
 
         if (lifespan != -1) {
             final int[] mobLifeDurationLeft = {lifeDuration};
@@ -425,7 +315,7 @@ public class MobConfig implements IMobConfig {
                 mobLifeDurationLeft[0]--;
                 if (mobLifeDurationLeft[0] <= 0) {
                     as.remove();
-                    gameLivingEntity.kill();
+                    gameLivingEntity.kill(gameSummoner, DamageReason.NATURAL);
                 }
 
                 if (mob instanceof Wolf wolf && wolf.isSitting()) {
@@ -457,11 +347,11 @@ public class MobConfig implements IMobConfig {
         }
 
         // Equipment
-        this.setMobEquipment(dataManager, mob);
+        this.setMobEquipment(dataContainer, mob);
         return gameEntity;
     }
 
-    private void setMobEquipment(DataManager dataManager, Mob mob) {
+    private void setMobEquipment(DataContainer dataContainer, Mob mob) {
         if (mob.getEquipment() == null)
             return;
 
@@ -486,10 +376,10 @@ public class MobConfig implements IMobConfig {
             ItemStack handItem = LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.main"));
             mob.getEquipment().setItemInMainHand(handItem);
 
-            Weapon weapon = Weapon.getWeapon(handItem);
+            Weapon weapon = WeaponConfigManager.getWeapon(handItem);
             if (weapon instanceof Gun) {
-                dataManager.setBoolean("is-shooter", true);
-                dataManager.setInt("gun-cooldown", 0);
+                dataContainer.setBoolean("is-shooter", true);
+                dataContainer.setInt("gun-cooldown", 0);
             }
         }
         if (section.contains("equipment.offhand"))
@@ -536,22 +426,6 @@ public class MobConfig implements IMobConfig {
 
     public LootTableManager getLootTableManager() {
         return lootTableManager;
-    }
-
-    public MobConfig getEnemyDeathSpawn() {
-        return enemyDeathSpawn;
-    }
-
-    public int getMinEnemyDeathSpawn() {
-        return minEnemyDeathSpawn;
-    }
-
-    public int getMaxEnemyDeathSpawn() {
-        return maxEnemyDeathSpawn;
-    }
-
-    public boolean doDeathSpawn() {
-        return doDeathSpawn;
     }
 
     public double getRange() {
@@ -606,10 +480,6 @@ public class MobConfig implements IMobConfig {
         return isSilent;
     }
 
-    public int getSize() {
-        return size;
-    }
-
     @Override
     public ArrayList<GameEntityModule> getModules() {
         return modules;
@@ -618,6 +488,16 @@ public class MobConfig implements IMobConfig {
     @Override
     public ArrayList<GameEntityUpdateModule> getUpdateModules() {
         return updateModules;
+    }
+
+    @Override
+    public void addModule(GameEntityModule module) {
+        this.modules.add(module);
+    }
+
+    @Override
+    public void addUpdateModule(GameEntityModule module) {
+        this.updateModules.add((GameEntityUpdateModule) module);
     }
 
 }

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons.raycast_gun;
 
 import fr.theobosse.shotcave.sound.MusicPlayer;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -34,8 +34,8 @@ public class InstrumentWeapon extends RaycastGun {
     public ItemStack build() {
         ItemStack itemStack = super.build();
 
-        DataManager dataManager = new DataManager(itemStack);
-        dataManager.setInt("note", 0);
+        DataContainer dataContainer = new DataContainer(itemStack);
+        dataContainer.setInt("note", 0);
 
         return itemStack;
     }
@@ -80,7 +80,7 @@ public class InstrumentWeapon extends RaycastGun {
     public void playShootSound(Location location, ItemStack itemStack) {
         assert location.getWorld() != null;
 
-        DataManager data = new DataManager(itemStack);
+        DataContainer data = new DataContainer(itemStack);
         if (data.containsInt("note")) {
             this.musicPlayer.playNote(data.getInt("note"), location);
             data.setInt("note", (data.getInt("note") + 1) % musicPlayer.musicLength);

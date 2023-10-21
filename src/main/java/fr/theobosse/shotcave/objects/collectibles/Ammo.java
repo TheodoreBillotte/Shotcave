@@ -2,12 +2,13 @@ package fr.theobosse.shotcave.objects.collectibles;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.*;
@@ -32,7 +33,7 @@ public class Ammo extends Collectible {
     @Override
     public boolean collect(Item item, Player player) {
         ItemStack itemStack = item.getItemStack();
-        Weapon weapon = Weapon.getWeapon(player);
+        Weapon weapon = WeaponConfigManager.getWeapon(player);
         IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
 
         // Prevent guns with full ammo from being picked up
@@ -62,31 +63,31 @@ public class Ammo extends Collectible {
     @Override
     public CollectInfo giveItem(Item item, Player player) {
         // Check if player item is a valid weapon
-        DataManager weaponDataManager = Weapon.getWeaponData(player);
-        Weapon weapon = Weapon.getWeapon(player);
-        if (weaponDataManager == null || weapon == null)
+        DataContainer weaponDataContainer = WeaponConfigManager.getWeaponData(player);
+        Weapon weapon = WeaponConfigManager.getWeapon(player);
+        if (weaponDataContainer == null || weapon == null)
             return null;
         if (!(weapon instanceof Gun gun))
             return null;
 
         // Add ammo
-        DataManager itemDataManager = new DataManager(item);
+        DataContainer itemDataContainer = new DataContainer(item);
 
         if (!Collectible.isValidCollectible(item, "ammo")) return null;
-        if (!weaponDataManager.containsInt("ammo")) return null;
+        if (!weaponDataContainer.containsInt("ammo")) return null;
 
-        int weaponAmmo = weaponDataManager.getInt("ammo");
+        int weaponAmmo = weaponDataContainer.getInt("ammo");
         if (weaponAmmo == gun.getMaxAmmo()) return null;
 
         // Collect item
-        int collectedAmount = (int) Math.ceil(gun.getMaxAmmo() * ((double) itemDataManager.getInt("amount") / 100));
+        int collectedAmount = (int) Math.ceil(gun.getMaxAmmo() * ((double) itemDataContainer.getInt("amount") / 100));
         if (weaponAmmo + collectedAmount > gun.getMaxAmmo()) {
             collectedAmount = gun.getMaxAmmo() - weaponAmmo;
         }
 
-        weaponDataManager.add("ammo", collectedAmount);
-        weaponDataManager.setDouble("last-collected-ammo-time", System.currentTimeMillis());
-        weaponDataManager.setInt("last-collected-ammo-amount", collectedAmount);
+        weaponDataContainer.add("ammo", collectedAmount);
+        weaponDataContainer.setDouble("last-collected-ammo-time", System.currentTimeMillis());
+        weaponDataContainer.setInt("last-collected-ammo-amount", collectedAmount);
         UIManager.newNotification(player, Text.format("ammo.collected-notif", collectedAmount));
 
         gun.update(player.getInventory().getItemInMainHand());

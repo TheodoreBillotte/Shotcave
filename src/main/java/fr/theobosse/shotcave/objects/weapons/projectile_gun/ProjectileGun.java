@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun;
 
 import fr.theobosse.shotcave.objects.weapons.Gun;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -49,9 +49,9 @@ public class ProjectileGun extends Gun {
             fireball.setYield(0);
         }
 
-        DataManager dataManager = new DataManager(projectileEntity);
-        dataManager.setString("type", "projectile");
-        dataManager.setString("weapon-id", this.getId());
+        DataContainer dataContainer = new DataContainer(projectileEntity);
+        dataContainer.setString("type", "projectile");
+        dataContainer.setString("weapon-id", this.getId());
 
         projectileEntity.setShooter(shooter);
 
@@ -61,7 +61,7 @@ public class ProjectileGun extends Gun {
         }else{
             damage = projectileDamage;
         }
-        dataManager.setDouble("damage", damage);
+        dataContainer.setDouble("damage", damage);
 
         return projectileEntity;
     }

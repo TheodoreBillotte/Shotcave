@@ -3,8 +3,8 @@ package fr.theobosse.shotcave.objects.collectibles;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Location;
@@ -30,7 +30,7 @@ public class Money extends CollectibleStack {
 
     @Override
     public CollectInfo giveItem(Item item, Player player) {
-        DataManager itemDataManager = new DataManager(item);
+        DataContainer itemDataContainer = new DataContainer(item);
 
         if (!Collectible.isValidCollectible(item, "money"))
             return null;
@@ -40,7 +40,7 @@ public class Money extends CollectibleStack {
             return null;
 
         // Collect item
-        int collectedAmount = itemDataManager.getInt("amount");
+        int collectedAmount = itemDataContainer.getInt("amount");
         game.addMoney(collectedAmount);
         UIManager.newNotification(player, Text.format("money.collected-notif", collectedAmount));
 

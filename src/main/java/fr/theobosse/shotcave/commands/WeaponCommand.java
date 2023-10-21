@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.translation.Text;
@@ -41,11 +42,11 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
 
         if (args.length >= 1) {
             if (args[0].equals("*")) {
-                for (String wpKey: Weapon.weapons.keySet())
-                    target.getInventory().addItem(Weapon.weapons.get(wpKey).build());
+                for (String wpKey: WeaponConfigManager.weapons.keySet())
+                    target.getInventory().addItem(WeaponConfigManager.weapons.get(wpKey).build());
                 return true;
             }
-            weapon = Weapon.getWeapon(args[0]);
+            weapon = WeaponConfigManager.getWeapon(args[0]);
         }
 
         if (args.length == 0)

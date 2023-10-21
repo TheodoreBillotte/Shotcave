@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.entities;
 
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
-import fr.theobosse.shotcave.api.objects.DamageReason;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import org.bukkit.Location;
@@ -46,12 +46,13 @@ public interface IGameLivingEntity extends IGameEntity {
     void setPetrolled(boolean petrolled);
     void setFrozen(boolean iced);
     void setHealth(double health);
+    void setShowHP(boolean showHP);
 
     void addHealth(double health);
 
     void subHealth(double health);
 
-    boolean kill();
+    boolean kill(@Nullable IGamePlayer gamePlayer, DamageReason reason);
 
     void damage(@Nullable Entity attacker, double amount, DamageReason reason);
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation);

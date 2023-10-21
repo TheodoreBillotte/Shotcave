@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.tools;
 
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attributable;
@@ -191,9 +192,9 @@ public class EntityUtil {
 
 
     @Nullable
-    public static Entity getEntityFromDataManager(DataManager dataManager, String fieldName) {
+    public static Entity getEntityFromDataManager(IDataContainer dataContainer, String fieldName) {
         try {
-            return Bukkit.getEntity(UUID.fromString(dataManager.getString(fieldName)));
+            return Bukkit.getEntity(UUID.fromString(dataContainer.getString(fieldName)));
         } catch (Exception e) {
             return null;
         }

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun;
 
-import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -26,22 +26,22 @@ public class PotatoCannon extends ProjectileGun {
     @Override
     protected Projectile shootProjectile(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
 
-        DataManager weaponDataManager = Weapon.getWeaponData(shooter);
-        if (weaponDataManager == null){
+        DataContainer weaponDataContainer = WeaponConfigManager.getWeaponData(shooter);
+        if (weaponDataContainer == null){
             LoggerUtil.warning("PotatoCannon.shootProjectile: weaponDataManager is null");
             return super.shootProjectile(shooter, direction, projectileMaterial , projectileDamage);
         }
 
-        if (!weaponDataManager.containsDouble("special-shot-count")){
+        if (!weaponDataContainer.containsDouble("special-shot-count")){
             LoggerUtil.warning("PotatoCannon.shootProjectile: special-shot-count not found");
         }
 
-        if (weaponDataManager.getDouble("special-shot-count") == specialShotCount){
-            weaponDataManager.setDouble("special-shot-count" , 1);
+        if (weaponDataContainer.getDouble("special-shot-count") == specialShotCount){
+            weaponDataContainer.setDouble("special-shot-count" , 1);
             return super.shootProjectile(shooter, direction, specialShotMaterial, specialShotDamage);
 
         } else {
-            weaponDataManager.add("special-shot-count" , 1);
+            weaponDataContainer.add("special-shot-count" , 1);
             return super.shootProjectile(shooter, direction, projectileMaterial , projectileDamage);
         }
     }
@@ -50,8 +50,8 @@ public class PotatoCannon extends ProjectileGun {
     public ItemStack build() {
         ItemStack itemStack = super.build();
 
-        DataManager dataManager = new DataManager(itemStack);
-        dataManager.setDouble("special-shot-count", 1);
+        DataContainer dataContainer = new DataContainer(itemStack);
+        dataContainer.setDouble("special-shot-count", 1);
 
         return itemStack;
     }

@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -29,7 +29,7 @@ public class ItemEvent implements Listener {
         if (result == null || !(result.getHitEntity() instanceof Item item))
             return;
 
-        DataManager data = new DataManager(item);
+        DataContainer data = new DataContainer(item);
         if (!Collectible.isValidCollectible(item))
             return;
 
@@ -70,7 +70,7 @@ public class ItemEvent implements Listener {
 
         // Check if player item is collectible
         Item item = event.getItem();
-        DataManager itemEntData = new DataManager(item);
+        DataContainer itemEntData = new DataContainer(item);
         // FIXME: SCOTCH: faire une classe générique pour collectible qui regroupe
 //        if (!Collectible.isValidCollectible(itemStack))
 //            return;

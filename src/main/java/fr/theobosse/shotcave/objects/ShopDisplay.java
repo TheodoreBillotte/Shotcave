@@ -4,10 +4,10 @@ import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerBuyEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.loot.LootTableManager;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -60,7 +60,7 @@ public class ShopDisplay {
         // PINNN
         // TODO: name armor stand
         String itemName = item.getCustomName();
-        DataManager itemData = new DataManager(item);
+        DataContainer itemData = new DataContainer(item);
         if (Collectible.isValidCollectible(item)) {
             Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
@@ -82,12 +82,12 @@ public class ShopDisplay {
         // TODO: move this to GameEntity
         if (entity == null)
             return false;
-        DataManager data = new DataManager(entity);
+        DataContainer data = new DataContainer(entity);
         return data.containsString("type") && data.getBoolean("is-shopdisplay");
     }
 
     public static boolean buy(Item item, Player buyer) {
-        DataManager itemData = new DataManager(item);
+        DataContainer itemData = new DataContainer(item);
         if (itemData.getBoolean("is-sold"))
             return false;
 
@@ -131,7 +131,7 @@ public class ShopDisplay {
             return false;
 
         if (Collectible.isValidCollectible(item)) {
-            DataManager itemData = new DataManager(item);
+            DataContainer itemData = new DataContainer(item);
             Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
 
@@ -144,7 +144,7 @@ public class ShopDisplay {
         }
     }
 
-    private static ArmorStand getArmorStand(DataManager data, String id) {
+    private static ArmorStand getArmorStand(DataContainer data, String id) {
         try {
             Entity entity = Bukkit.getEntity(UUID.fromString(data.getString(id)));
             if (entity instanceof ArmorStand armorStand)

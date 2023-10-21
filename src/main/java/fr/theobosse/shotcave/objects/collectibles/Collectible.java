@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.objects.collectibles;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -50,29 +50,29 @@ public abstract class Collectible implements ICollectible {
     public static boolean isValidCollectible(Item item, String collectibleId) {
         if (isValidCollectible(item))
             return true;
-        DataManager itemDataManager = new DataManager(item);
-        return itemDataManager.getString("collectible-id").equals(collectibleId);
+        DataContainer itemDataContainer = new DataContainer(item);
+        return itemDataContainer.getString("collectible-id").equals(collectibleId);
     }
 
     public static boolean isValidCollectible(Item item) {
         if (item == null) return false;
 
-        DataManager itemDataManager = new DataManager(item);
-        if (!itemDataManager.containsString("type")) return false;
-        if (!itemDataManager.getString("type").equals("collectible-entity")) return false;
-        if (!itemDataManager.containsString("collectible-id")) {
+        DataContainer itemDataContainer = new DataContainer(item);
+        if (!itemDataContainer.containsString("type")) return false;
+        if (!itemDataContainer.getString("type").equals("collectible-entity")) return false;
+        if (!itemDataContainer.containsString("collectible-id")) {
             LoggerUtil.warning("Collectible.isValidCollectible: item of type collectible doesn't contain collectible-id property");
             return false;
         }
-        if (!Collectible.collectibleExists(itemDataManager.getString("collectible-id"))) {
-            LoggerUtil.warning("Collectible.isValidCollectible: Collectible's collectible-id property is not valid: '" + itemDataManager.getString("collectible-id") + "'");
+        if (!Collectible.collectibleExists(itemDataContainer.getString("collectible-id"))) {
+            LoggerUtil.warning("Collectible.isValidCollectible: Collectible's collectible-id property is not valid: '" + itemDataContainer.getString("collectible-id") + "'");
             return false;
         }
         return true;
     }
 
     public static Collectible getCollectible(Item item) {
-        DataManager data = new DataManager(item);
+        DataContainer data = new DataContainer(item);
         if (!data.containsString("type"))  return null;
         if (!data.getString("type").equals("collectible-entity"))  return null;
         if (!data.containsString("collectible-id"))  return null;
@@ -134,7 +134,7 @@ public abstract class Collectible implements ICollectible {
         markItemAsCollectible(item, amount, true);
     }
     public void markItemAsCollectible(Item item, int amount, boolean showNametags) {
-        DataManager data = new DataManager(item);
+        DataContainer data = new DataContainer(item);
 
         data.setString("type", "collectible-entity");
         data.setString("collectible-id", this.collectibleId);
@@ -171,7 +171,7 @@ public abstract class Collectible implements ICollectible {
     }
 
     public int getAmount(Item item) {
-        DataManager data = new DataManager(item);
+        DataContainer data = new DataContainer(item);
         if (!Collectible.isValidCollectible(item)) {
             LoggerUtil.warning("Collectible.getAmount: attempt to get amount of non-collectible");
             return -1;
@@ -201,14 +201,14 @@ public abstract class Collectible implements ICollectible {
      */
     public int getPickupAmount(Item item, int collectorAmount, int collectorMaxAmount) {
         // TODO: unit tests
-        DataManager itemDataManager = new DataManager(item);
+        DataContainer itemDataContainer = new DataContainer(item);
 
         int stackSize = item.getItemStack().getAmount();
         if (stackSize == 0) {
             LoggerUtil.warning("Collectible.pickupItem: attempt to collect item with stack size 0");
             return 0;
         }
-        int amountPerItem = itemDataManager.getInt("amount");
+        int amountPerItem = itemDataContainer.getInt("amount");
         int totalItemAmount = amountPerItem * stackSize;
 
         int collectorMissingAmount = collectorMaxAmount - collectorAmount;
@@ -223,8 +223,8 @@ public abstract class Collectible implements ICollectible {
     }
 
     public int getTotalItemAmount(Item item) {
-        DataManager itemDataManager = new DataManager(item);
-        int amountPerItem = itemDataManager.getInt("amount");
+        DataContainer itemDataContainer = new DataContainer(item);
+        int amountPerItem = itemDataContainer.getInt("amount");
         return amountPerItem * item.getItemStack().getAmount();
     }
 

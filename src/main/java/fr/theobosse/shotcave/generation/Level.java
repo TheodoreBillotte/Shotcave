@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.translation.Text;
@@ -69,7 +69,7 @@ public class Level implements ILevel {
         this.mainWidth = section.getInt("main-width", 2);
         this.branchWidth = section.getInt("branch-width", 1);
         this.generatorType = section.getString("generator-type", "TRAVELER");
-        this.boss = MobConfig.getConfigEntity(section.getString("boss", ""));
+        this.boss = MobConfigManager.getConfigEntity(section.getString("boss", ""));
         this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
         this.noiseGenerator = new PerlinNoiseGenerator(42);
         this.floors = section.getInt("floors", 1);

@@ -1,0 +1,50 @@
+package fr.theobosse.shotcave.objects.entities.modules;
+
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.tools.ConfigUtils;
+import fr.theobosse.shotcave.tools.GameMath;
+import fr.theobosse.shotcave.tools.GameUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Player;
+import org.joml.Vector2i;
+
+public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
+    private final MobConfig mob;
+    private final int cooldown;
+    private final Vector2i amount;
+    private final double spawnChance;
+    private final int range;
+
+    public SpawnAtPlayerEntityModule(ConfigurationSection section) {
+        super(section);
+
+        this.mob = MobConfigManager.getConfigEntity(section.getString("mob-id", "[NO ID]"));
+        this.cooldown = section.getInt("cooldown", 60);
+        this.amount = ConfigUtils.getRange(section, "amount");
+        this.spawnChance = section.getDouble("spawn-chance", 1);
+        this.range = section.getInt("range", 15);
+
+        if (mob == null) {
+            LoggerUtil.warning("Mob " + section.getString("mob-id") + " not found");
+        }
+    }
+
+    @Override
+    public void onUpdate(IGameEntity gameEntity) {
+        if (mob == null) return;
+        if (gameEntity.getEntity().getTicksLived() % cooldown != 0) return;
+        if (Math.random() > spawnChance) return;
+
+        Player nearbyPlayer = GameUtil.getNearestAttackablePlayer(gameEntity.getEntity(), range);
+        if (nearbyPlayer == null) return;
+
+        int amount = GameMath.randint(this.amount);
+        for (int i = 0; i < amount; i++) {
+            mob.spawn(nearbyPlayer.getLocation(), gameEntity.getGame(), gameEntity.isBoss(), null, gameEntity.isImportant());
+        }
+    }
+}

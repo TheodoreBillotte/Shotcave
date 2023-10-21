@@ -4,14 +4,15 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.objects.DamageReason;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.sounds.ISoundPlayer;
 import fr.theobosse.shotcave.api.objects.weapons.IGun;
 import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.sound.SoundPlayer;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.ItemLore;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -76,10 +77,10 @@ public abstract class Gun extends Weapon implements IGun {
      * @return The ammo of the gun, or -1 if no gun is held
      */
     public static int getAmmo(Player player) {
-        Weapon weapon = Weapon.getWeapon(player);
-        DataManager dataManager = Weapon.getWeaponData(player);
-        if (weapon instanceof Gun && dataManager != null && dataManager.containsInt("ammo")) {
-            return dataManager.getInt("ammo");
+        Weapon weapon = WeaponConfigManager.getWeapon(player);
+        DataContainer dataContainer = WeaponConfigManager.getWeaponData(player);
+        if (weapon instanceof Gun && dataContainer != null && dataContainer.containsInt("ammo")) {
+            return dataContainer.getInt("ammo");
         }
         return -1;
     }
@@ -89,35 +90,35 @@ public abstract class Gun extends Weapon implements IGun {
             return false;
 
         ItemStack itemStack = shooter.getEquipment().getItemInMainHand();
-        DataManager container = getWeaponData(shooter);
+        DataContainer container = WeaponConfigManager.getWeaponData(shooter);
         if (container == null) {
             return false;
         }
 
         String id = container.getString("id");
-        if (!(Weapon.getWeapon(id) instanceof Gun weapon))
+        if (!(WeaponConfigManager.getWeapon(id) instanceof Gun weapon))
             return false;
 
-        DataManager weaponDataManager = Weapon.getWeaponData(shooter);
+        DataContainer weaponDataContainer = WeaponConfigManager.getWeaponData(shooter);
         Location playerLocation = shooter.getLocation();
 
         // check for Cooldown and Ammo
         if (shooter instanceof Player player) {
-            if (player.getCooldown(itemStack.getType()) > 0 || weaponDataManager == null)
+            if (player.getCooldown(itemStack.getType()) > 0 || weaponDataContainer == null)
                 return false;
         }
 
-        if (weaponDataManager == null)
+        if (weaponDataContainer == null)
             return false;
 
-        int ammo = weaponDataManager.getInt("ammo");
+        int ammo = weaponDataContainer.getInt("ammo");
         if (ammo < weapon.getAmmoPerShot()) {
             weapon.noAmmoSound.play(playerLocation);
             return false;
         }
 
         // Remove ammo
-        weaponDataManager.sub("ammo", weapon.getAmmoPerShot());
+        weaponDataContainer.sub("ammo", weapon.getAmmoPerShot());
 
         // Update lore
         this.update(itemStack);
@@ -154,17 +155,17 @@ public abstract class Gun extends Weapon implements IGun {
     }
 
     public void update(ItemStack itemStack) {
-        DataManager weaponDataManager = new DataManager(itemStack);
+        DataContainer weaponDataContainer = new DataContainer(itemStack);
 
         // Update lore
-        int ammo = weaponDataManager.getInt("ammo");
+        int ammo = weaponDataContainer.getInt("ammo");
         double ratio = ((double) ammo) / ((double) getMaxAmmo());
 
         this.getItemLore().clearBucket(1);
         this.getItemLore().add(
                 Text.format("weapon.lore.ammo",
                         ammo, getMaxAmmo(),
-                        UIManager.getBar(weaponDataManager.getInt("ammo"), getMaxAmmo(), 25)
+                        UIManager.getBar(weaponDataContainer.getInt("ammo"), getMaxAmmo(), 25)
                 ), 1);
 
         this.getItemLore().applyLore(itemStack, true);
@@ -186,10 +187,10 @@ public abstract class Gun extends Weapon implements IGun {
     public ItemStack build() {
         ItemStack itemStack = super.build();
 
-        DataManager dataManager = new DataManager(itemStack);
-        dataManager.setInt("ammo", this.getMaxAmmo());
-        dataManager.setDouble("last-collected-ammo-time", 0.0);
-        dataManager.setInt("last-collected-ammo-amount", 0);
+        DataContainer dataContainer = new DataContainer(itemStack);
+        dataContainer.setInt("ammo", this.getMaxAmmo());
+        dataContainer.setDouble("last-collected-ammo-time", 0.0);
+        dataContainer.setInt("last-collected-ammo-amount", 0);
 
         update(itemStack);
 

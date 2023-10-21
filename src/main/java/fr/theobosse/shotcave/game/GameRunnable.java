@@ -1,15 +1,17 @@
 package fr.theobosse.shotcave.game;
 
+import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.configs.MobConfig;
-import fr.theobosse.shotcave.objects.entities.RunnableEnemy;
+import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.DataManager;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.boss.BarColor;
@@ -17,6 +19,8 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+
+import java.util.List;
 
 public class GameRunnable extends BukkitRunnable {
 
@@ -40,8 +44,6 @@ public class GameRunnable extends BukkitRunnable {
 
         // Update boss bar
         double percentageLeft = ((double) game.getRemainingMobs() / (double) game.getLevelSpawnedMobs());
-//        if (percentageLeft < 0.0 || percentageLeft > 1.0)
-//            DebugUtil.warning("GameRunnable.run: percentageLeft not in range [0, 1]");
         updateBossBar(GameMath.clamp(percentageLeft, 0.0, 1.0));
 
         if (game.getPlayers().isEmpty()) {
@@ -54,21 +56,21 @@ public class GameRunnable extends BukkitRunnable {
             return;
         }
 
-        for (Entity entity: game.getEntities()) {
-            // Runnable entities
-            if (entity.isDead())
+        game.getEntities().removeIf(e -> e == null || e.isDead());
+        List<Entity> entities = game.getEntities().stream().toList();
+        for (Entity entity: entities) {
+            IGameEntity gameEntity = EntityManager.getGameEntity(entity);
+            if (gameEntity == null)
                 continue;
 
-            MobConfig enemy = MobConfig.getConfigEntity(entity);
-            if (enemy instanceof RunnableEnemy runnableEnemy) {
-                runnableEnemy.run(deltaTimeTicks, game, entity);
-            }
+            // Update entity modules
+            gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
 
             // Make enemies use guns
             if (entity instanceof Mob mob && mob.getEquipment() != null) {
-                Weapon weapon = Weapon.getWeapon(mob);
-                DataManager weaponData = Weapon.getWeaponData(mob.getEquipment().getItemInMainHand());
-                DataManager entityData = MobConfig.getData(entity);
+                Weapon weapon = WeaponConfigManager.getWeapon(mob);
+                DataContainer weaponData = WeaponConfigManager.getWeaponData(mob.getEquipment().getItemInMainHand());
+                DataContainer entityData = MobConfigManager.getData(entity);
 
                 if (weapon instanceof Gun gun && weaponData != null && mob.getTarget() != null) {
                     entityData.sub("gun-cooldown", deltaTimeTicks);
@@ -146,14 +148,14 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         if (state.equals(LevelState.BOSS)) {
+            if (game.getBoss() == null)
+                return;
             IMobConfig enemy = game.getBoss().getMobConfig();
 
-            if (enemy != null && game.getBoss() instanceof Mob mob) {
-                DataManager dataManager = MobConfig.getData(mob);
-
+            if (enemy != null && game.getBoss() instanceof Mob) {
                 game.getProgressBossBar().setColor(BarColor.RED);
-                game.getProgressBossBar().setProgress(dataManager.getDouble("life") / enemy.getMaxHealth());
-                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) dataManager.getDouble("life") + " ❤");
+                game.getProgressBossBar().setProgress(game.getBoss().getHealth() / enemy.getMaxHealth());
+                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) game.getBoss().getHealth() + " ❤");
             } else {
                 game.getProgressBossBar().setColor(BarColor.RED);
                 game.getProgressBossBar().setProgress(0);

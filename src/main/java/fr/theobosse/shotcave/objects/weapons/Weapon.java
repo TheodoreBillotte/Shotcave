@@ -2,39 +2,32 @@ package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
-import fr.theobosse.shotcave.objects.weapons.projectile_gun.PotatoCannon;
-import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
-import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.DynamiteWeapon;
-import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.SummonerGun;
-import fr.theobosse.shotcave.objects.weapons.raycast_gun.InstrumentWeapon;
-import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
-import fr.theobosse.shotcave.tools.*;
+import fr.theobosse.shotcave.tools.ItemBuilder;
+import fr.theobosse.shotcave.tools.ItemLore;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Objects;
 import java.util.function.Predicate;
 
 public abstract class Weapon extends CollectibleItem implements IWeapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
-    public static final HashMap<String, Weapon> weapons = new HashMap<>();
     private final ConfigurationSection configSection;
     public ItemLore itemLore;
     private String category;
@@ -94,98 +87,6 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         this.itemLore = new ItemLore();
     }
 
-    @Nullable
-    public static Weapon getWeapon(String id) {
-        if (id == null) {
-            LoggerUtil.warning("Weapon.getWeapon: attempt to get weapon with id null, returning null");
-            return null;
-        }
-        if (!weapons.containsKey(id)) {
-            LoggerUtil.warning("Weapon.getWeapon: cannot find weapon with id '" + id + "', returning null");
-            return null;
-        }
-
-        return weapons.get(id);
-    }
-
-    @Nullable
-    public static Weapon getWeapon(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        return getWeapon(entity.getEquipment().getItemInMainHand());
-    }
-
-    @Nullable
-    public static Weapon getWeapon(ItemStack itemStack) {
-        if (itemStack == null) {
-            return null;
-        }
-        if (!Weapon.isWeapon(itemStack)) {
-            return null;
-        }
-        DataManager dataManager = new DataManager(itemStack);
-        String id = dataManager.getString("id");
-        if (id == null) {
-            return null;
-        }
-        return getWeapon(id);
-    }
-
-    public static void load() {
-        YamlConfiguration config = Configs.getConfig("weapons");
-        if (config == null) {
-            LoggerUtil.warning("Weapon.load: no weapons.yml file found. Aborting loading of weapons.");
-            return;
-        }
-        weapons.clear();
-        for (String id : config.getKeys(false)) {
-            ConfigurationSection configSection = config.getConfigurationSection(id);
-            Weapon weapon;
-            if (configSection == null)
-                continue;
-
-            String categoryString = configSection.getString("category", "");
-            weapon = switch (categoryString) {
-                case "raycast" -> new RaycastGun(configSection);
-                case "projectile" -> new ProjectileGun(configSection);
-                case "summoner" -> new SummonerGun(configSection);
-                case "melee" -> new MeleeWeapon(configSection);
-                case "dynamite" -> new DynamiteWeapon(configSection);
-                case "instrument" -> new InstrumentWeapon(configSection);
-                case "potato-cannon" -> new PotatoCannon(configSection);
-                default -> {
-                    LoggerUtil.warning("Weapon.load: invalid category provided for '" + id + "' weapon: '" + categoryString + "'");
-                    yield new MeleeWeapon(configSection);
-                }
-            };
-            weapons.put(id, weapon);
-        }
-    }
-
-    public static boolean isWeapon(ItemStack itemStack) {
-        DataManager dataManager = new DataManager(itemStack);
-        if (!dataManager.containsString("type"))
-            return false;
-        return dataManager.getString("type").equals("weapon");
-    }
-
-    @Nullable
-    public static DataManager getWeaponData(LivingEntity shooter) {
-        if (shooter.getEquipment() == null)
-            return null;
-
-        ItemStack itemStack = shooter.getEquipment().getItemInMainHand();
-        return getWeaponData(itemStack);
-    }
-
-    @Nullable
-    public static DataManager getWeaponData(ItemStack itemStack) {
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null || !isWeapon(itemStack))
-            return null;
-
-        return new DataManager(itemStack);
-    }
-
     public static double getLowAmmoPercentage() {
         return LOW_AMMO_PERCENTAGE;
     }
@@ -221,9 +122,9 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         this.initLore();
         itemLore.applyLore(itemStack);
 
-        DataManager dataManager = new DataManager(itemStack);
-        dataManager.setString("type", "weapon");
-        dataManager.setString("id", id);
+        DataContainer dataContainer = new DataContainer(itemStack);
+        dataContainer.setString("type", "weapon");
+        dataContainer.setString("id", id);
 
         return itemStack;
     }

@@ -1,8 +1,9 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun;
 
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;
@@ -23,7 +24,7 @@ public class SummonerGun extends ProjectileGun {
     public SummonerGun(ConfigurationSection section) {
         super(section);
         this.mobName = section.getString("summon-mob", "Zombie");
-        this.mob = MobConfig.getConfigEntity(mobName);
+        this.mob = MobConfigManager.getConfigEntity(mobName);
         this.subCategory = section.getString("sub-category");
         if (subCategory == null) return;
 
@@ -44,6 +45,10 @@ public class SummonerGun extends ProjectileGun {
         super.initLore();
 
         itemLore.add(Text.get("weapon.lore.ally.title"), 12); // 4cd
+        if (mob == null) {
+            itemLore.add(Text.get("weapon.lore.ally.invalid"), 12);
+            return;
+        }
         itemLore.add(Text.format("weapon.lore.ally.damage", this.mob.getDamage()), 12);
         itemLore.add(Text.format("weapon.lore.ally.health", (int) this.mob.getMaxHealth()), 12);
         itemLore.add(Text.format("weapon.lore.ally.lifespan", ((double) this.mob.getLifespan() / 20)), 12);
@@ -53,8 +58,8 @@ public class SummonerGun extends ProjectileGun {
     protected Projectile shootProjectile(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
         Projectile projectileEntity = super.shootProjectile(shooter, direction, projectileMaterial, projectileDamage);
 
-        DataManager dataManager = new DataManager(projectileEntity);
-        dataManager.setString("summon-mob", mobName);
+        DataContainer dataContainer = new DataContainer(projectileEntity);
+        dataContainer.setString("summon-mob", mobName);
 
         return projectileEntity;
     }

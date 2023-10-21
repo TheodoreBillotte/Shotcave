@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.commands;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;
@@ -77,7 +77,7 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
         player.getLocation().getBlock().setType(Material.CHEST);
         Chest chest = (Chest) player.getLocation().getBlock().getState();
         chest.setCustomName("§a§l" + args[1] + " §e FOR " + args[2] + " COINS");
-        DataManager dataManager = new DataManager(chest);
-        dataManager.setString("shopdisplay", args[1] + "," + args[2]);
+        DataContainer dataContainer = new DataContainer(chest);
+        dataContainer.setString("shopdisplay", args[1] + "," + args[2]);
     }
 }

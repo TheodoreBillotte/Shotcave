@@ -15,9 +15,10 @@ import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.generation.DungeonGenerator;
 import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
@@ -237,7 +238,7 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
 
         Player player = event.getPlayer();
-        if (Weapon.isWeapon(itemStack)) {
+        if (WeaponConfigManager.isWeapon(itemStack)) {
             for (int i = 0; i < gamePlayer.getGame().getStructure().getMaxWeapons(); i++) {
                 ItemStack inventoryItem = player.getInventory().getItem(i);
                 if (inventoryItem == null || inventoryItem.getType().equals(Material.AIR)) {
@@ -250,7 +251,7 @@ public class GamePlayerEvent implements Listener {
 
     @EventHandler
     public void disableItemDurability(PlayerItemDamageEvent event) {
-        Weapon weapon = Weapon.getWeapon(event.getPlayer());
+        Weapon weapon = WeaponConfigManager.getWeapon(event.getPlayer());
         if (weapon != null) {
             event.setCancelled(true);
         }

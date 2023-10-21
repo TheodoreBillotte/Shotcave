@@ -1,6 +1,7 @@
-package fr.theobosse.shotcave.tools;
+package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
@@ -12,14 +13,14 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
-public class DataManager {
+public class DataContainer implements IDataContainer {
 
     private TileState tile;
     private PersistentDataContainer container;
     private ItemStack is;
     private ItemMeta im;
 
-    public DataManager(ItemStack is) {
+    public DataContainer(ItemStack is) {
         this.is = is;
         this.im = is.getItemMeta();
 
@@ -27,12 +28,12 @@ public class DataManager {
         this.container = im.getPersistentDataContainer();
     }
 
-    public DataManager(TileState tile) {
+    public DataContainer(TileState tile) {
         this.container = tile.getPersistentDataContainer();
         this.tile = tile;
     }
 
-    public DataManager(Entity entity) {
+    public DataContainer(Entity entity) {
         this.container = entity.getPersistentDataContainer();
     }
 
@@ -72,11 +73,11 @@ public class DataManager {
     }
 
     public Weapon getWeapon() {
-        return Weapon.getWeapon(get("id", PersistentDataType.STRING));
+        return WeaponConfigManager.getWeapon(get("id", PersistentDataType.STRING));
     }
 
     public MobConfig getEnemy() {
-        return MobConfig.getConfigEntity(get("id", PersistentDataType.STRING));
+        return MobConfigManager.getConfigEntity(get("id", PersistentDataType.STRING));
     }
 
     public LootCrate getLootCrate() {

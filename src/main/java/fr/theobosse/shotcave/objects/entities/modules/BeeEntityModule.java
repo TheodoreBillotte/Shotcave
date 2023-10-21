@@ -1,0 +1,60 @@
+package fr.theobosse.shotcave.objects.entities.modules;
+
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
+import fr.theobosse.shotcave.tools.GameUtil;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Bee;
+import org.bukkit.entity.Player;
+
+public class BeeEntityModule extends GameEntityUpdateModule {
+    private final boolean anger;
+    private final boolean hive;
+    private final boolean sting;
+    private final boolean nectar;
+
+    public BeeEntityModule(ConfigurationSection section) {
+        super(section);
+
+        this.anger = section.getBoolean("anger", true);
+        this.hive = section.getBoolean("hive", false);
+        this.sting = section.getBoolean("sting", true);
+        this.nectar = section.getBoolean("nectar", true);
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event) {
+        if (!(event.getGameEntity() instanceof IGameLivingEntity gameEntity)) return;
+        if (!(gameEntity.getEntity() instanceof Bee bee)) return;
+
+        bee.setFlower(null);
+        bee.setHive(null);
+
+        if (anger)
+            bee.setAnger(Integer.MAX_VALUE);
+        if (!hive)
+            bee.setCannotEnterHiveTicks(Integer.MAX_VALUE);
+        bee.setHasStung(sting);
+        bee.setHasNectar(nectar);
+    }
+
+    @Override
+    public void onTargetChanged(GameLivingEntityChangeTargetEvent event) {
+        if (event.getTarget() instanceof Player) return;
+        IGameLivingEntity entity = event.getGameLivingEntity();
+
+        if (!(entity.getEntity() instanceof Bee bee)) return;
+        bee.setTarget(GameUtil.getNearestAttackablePlayer(entity.getEntity(), entity.getMobConfig().getRange()));
+    }
+
+    @Override
+    public void onUpdate(IGameEntity gameEntity) {
+        if (!(gameEntity.getEntity() instanceof Bee bee)) return;
+        if (bee.getTarget() instanceof Player) return;
+
+        bee.setTarget(GameUtil.getNearestAttackablePlayer(bee, gameEntity.getMobConfig().getRange()));
+    }
+}

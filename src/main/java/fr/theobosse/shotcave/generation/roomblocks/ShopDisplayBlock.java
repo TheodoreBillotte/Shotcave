@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.game.PendingShopDisplay;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.loot.LootTableManager;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -48,7 +48,7 @@ public class ShopDisplayBlock implements IRoomBlock {
     public String getData(Block block) {
         if (!(block.getState() instanceof Chest chest))
             return null;
-        DataManager dataManager = new DataManager(chest);
-        return dataManager.getString("shopdisplay");
+        DataContainer dataContainer = new DataContainer(chest);
+        return dataContainer.getString("shopdisplay");
     }
 }

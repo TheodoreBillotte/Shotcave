@@ -4,26 +4,25 @@ import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.generation.generator.IGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
-import fr.theobosse.shotcave.api.manager.GameEntityModuleManager;
+import fr.theobosse.shotcave.api.manager.*;
 import fr.theobosse.shotcave.commands.*;
 import fr.theobosse.shotcave.commands.shotcave.CommandBuilder;
 import fr.theobosse.shotcave.commands.shotcave.ShotCaveCommand;
 import fr.theobosse.shotcave.events.*;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.generation.Level;
-import fr.theobosse.shotcave.api.manager.GeneratorManager;
 import fr.theobosse.shotcave.generation.generators.Snake;
 import fr.theobosse.shotcave.generation.generators.Traveler;
-import fr.theobosse.shotcave.generation.roomblocks.*;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.api.manager.RoomBlockManager;
+import fr.theobosse.shotcave.generation.roomblocks.LootcrateBlock;
+import fr.theobosse.shotcave.generation.roomblocks.ShopDisplayBlock;
+import fr.theobosse.shotcave.generation.roomblocks.SkullBlock;
+import fr.theobosse.shotcave.generation.roomblocks.SpawnerBlock;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.configs.MobConfig;
-import fr.theobosse.shotcave.objects.entities.modules.TestEntityModule;
+import fr.theobosse.shotcave.objects.entities.modules.*;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.command.CommandExecutor;
@@ -52,9 +51,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         addGenerator("TRAVELER", Traveler.class);
         addGenerator("SNAKE", Snake.class);
 
-        // ENTITY MODULES
-        GameEntityModuleManager.addModule("test", TestEntityModule.class);
-
         // CONFIGS
         Configs.register("config");
         Configs.register("weapons");
@@ -71,8 +67,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.load();
         Collectible.load();
         Armor.load();
-        MobConfig.load();
-        Weapon.load();
+        MobConfigManager.load();
+        WeaponConfigManager.load();
         LootCrate.load();
         Level.load();
         GameStructure.load();
@@ -95,8 +91,34 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         pm.registerEvents(new TeleportEvent(), this);
         pm.registerEvents(new RetargetEvent(), this);
         pm.registerEvents(new ItemEvent(), this);
+        pm.registerEvents(new GameEntityModuleEvents(), this);
 
         UIManager.load();
+
+        // ENTITY MODULES
+        // UTILS
+        GameEntityModuleManager.addModule("climbless", ClimblessEntityModule.class);
+        GameEntityModuleManager.addModule("size", SizeEntityModule.class);
+        GameEntityModuleManager.addModule("color", ColorableEntityModule.class);
+        GameEntityModuleManager.addModule("bee", BeeEntityModule.class);
+        GameEntityModuleManager.addModule("display", DisplayEntityModule.class);
+
+        // SKILLS
+        GameEntityModuleManager.addModule("death-spawn", DeathSpawnEntityModule.class);
+        GameEntityModuleManager.addModule("explosive", ExplosiveEntityModule.class);
+        GameEntityModuleManager.addModule("shopkeeper", ShopKeeperEntityModule.class);
+        GameEntityModuleManager.addModule("metamorphosis", MetamorphosisEntityModule.class);
+        GameEntityModuleManager.addModule("damaged-spawn", DamagedSpawnEntityModule.class);
+        GameEntityModuleManager.addModule("fire-trail", FireTrailEntityModule.class);
+        GameEntityModuleManager.addModule("leap", LeapEntityModule.class);
+        GameEntityModuleManager.addModule("shoot", ShootEntityModule.class);
+        GameEntityModuleManager.addModule("spawn", SpawnEntityModule.class);
+        GameEntityModuleManager.addModule("player-spawn", SpawnAtPlayerEntityModule.class);
+        GameEntityModuleManager.addModule("dynamite", DynamiteEntityModule.class);
+        GameEntityModuleManager.addModule("cloud", CloudEntityModule.class);
+
+        // PHASES
+        GameEntityModuleManager.addModule("time-phases", TimePhaseEntityModule.class);
     }
 
     @Override

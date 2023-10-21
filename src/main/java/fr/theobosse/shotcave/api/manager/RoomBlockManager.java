@@ -10,6 +10,8 @@ import java.util.HashMap;
 
 public class RoomBlockManager {
 
+    private static final MinecraftBlock MINECRAFT_BLOCK = new MinecraftBlock();
+
     private static final HashMap<String, IRoomBlock> blocks = new HashMap<>();
 
     public static void register(IRoomBlock block) {
@@ -18,15 +20,15 @@ public class RoomBlockManager {
 
     @Nullable
     public static IRoomBlock get(String namespace) {
-        return blocks.get(namespace);
+        IRoomBlock block = blocks.get(namespace);
+        return block == null ? MINECRAFT_BLOCK : block;
     }
 
     public static @NotNull IRoomBlock get(Block block) {
-        for (IRoomBlock roomBlock : blocks.values()) {
+        for (IRoomBlock roomBlock : blocks.values())
             if (roomBlock.getData(block) != null)
                 return roomBlock;
-        }
-        return new MinecraftBlock();
+        return MINECRAFT_BLOCK;
     }
 
 }

@@ -1,10 +1,11 @@
 package fr.theobosse.shotcave.ui;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.translation.Text;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -106,8 +107,8 @@ public class UIRunnable extends BukkitRunnable {
 
     private void showAmmoInXpBar(Player player, StringBuilder message) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
-        Weapon weapon          = Weapon.getWeapon(itemStack);
-        DataManager weaponData = Weapon.getWeaponData(itemStack);
+        Weapon weapon = WeaponConfigManager.getWeapon(itemStack);
+        DataContainer weaponData = WeaponConfigManager.getWeaponData(itemStack);
         if (weaponData != null && weapon instanceof Gun gun) {
             int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
             int maxAmmo = gun.getMaxAmmo();
@@ -126,7 +127,7 @@ public class UIRunnable extends BukkitRunnable {
         }
     }
 
-    private void appendGunAmmoBar(StringBuilder message, DataManager weaponData, Gun gun) {
+    private void appendGunAmmoBar(StringBuilder message, DataContainer weaponData, Gun gun) {
         int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
         int maxAmmo = gun.getMaxAmmo();
         double ratio = ((double) ammo) / ((double) maxAmmo);

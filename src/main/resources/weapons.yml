@@ -78,10 +78,10 @@ BeeBossDartGun:
   max-ammo: 100
   bullet-speed: 4
   damage: 1
-  cooldown: 40
+  cooldown: 1
   range: 20.0
   attack-speed: 0.1
-  spread: 3
+  spread: 10
   particle-color:
     r: 200
     g: 200
@@ -149,10 +149,11 @@ SlimeShockwaveGun:
 
 EnemyShotgun:
   category: raycast
+  speed: 0.1
   bullet-speed: 8
   max-ammo: 45
   damage: 6
-  cooldown: 30
+  cooldown: 60
   range: 10.0
   range-randomness: 1.0
   spread: 10

@@ -321,6 +321,11 @@ public class DungeonGenerator implements IDungeonGenerator {
                     data = room.getBlocks().get(rotatedPos);
                     Block block = world.getBlockAt(blockX, blockY, blockZ);
                     if (data != null) {
+                        if (data.block() == null) {
+                            LoggerUtil.warning("§cDungeonGenerator.spawnRoom: An error occurred loading the RoomBlock of type: " + data.data() + ", in the room: " + room.getName() + "!");
+                            continue;
+                        }
+
                         data.block().spawnBlock(game, level, block.getLocation(), data.data(), rotatedPos);
                         BlockData blockData = block.getBlockData();
                         blockData.rotate(StructureRotation.values()[rotation]);

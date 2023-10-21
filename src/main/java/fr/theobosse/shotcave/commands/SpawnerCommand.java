@@ -1,7 +1,8 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.configs.MobConfig;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.CreatureSpawner;
@@ -18,7 +19,7 @@ public class SpawnerCommand implements CommandExecutor {
         if (!(sender instanceof Player player)) return false;
 
         if (args.length != 1) return false;
-        MobConfig enemy = MobConfig.getConfigEntity(args[0]);
+        MobConfig enemy = MobConfigManager.getConfigEntity(args[0]);
         if (enemy == null) {
             player.sendMessage("§cInvalid enemy id.");
             return true;
@@ -27,9 +28,9 @@ public class SpawnerCommand implements CommandExecutor {
         Block block = player.getLocation().getBlock();
         block.setType(Material.SPAWNER);
         TileState tileState = (TileState) block.getState();
-        DataManager dataManager = new DataManager(tileState);
-        dataManager.setString("type", "spawner");
-        dataManager.setString("spawner-id", enemy.getId());
+        DataContainer dataContainer = new DataContainer(tileState);
+        dataContainer.setString("type", "spawner");
+        dataContainer.setString("spawner-id", enemy.getId());
 
         CreatureSpawner spawner = (CreatureSpawner) block.getBlockData();
         spawner.setSpawnedType(enemy.getEntityType());

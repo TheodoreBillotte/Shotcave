@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.api.entities.modules;
 
+import fr.theobosse.shotcave.api.entities.IGameEntity;
 import org.bukkit.configuration.ConfigurationSection;
 
 public abstract class GameEntityUpdateModule extends GameEntityModule {
@@ -7,6 +8,6 @@ public abstract class GameEntityUpdateModule extends GameEntityModule {
         super(section);
     }
 
-    public void onUpdateAsync(int deltaTimeTicks) {}
+    public void onUpdate(IGameEntity gameEntity) {}
 
 }

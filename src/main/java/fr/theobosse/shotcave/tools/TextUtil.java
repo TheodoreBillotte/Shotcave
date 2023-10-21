@@ -26,6 +26,8 @@ public class TextUtil {
     public static ArrayList<Location> getCoordinateList(String str, World world) {
         String[] coords = str.split(";");
 
+        if (str.isEmpty())
+            return new ArrayList<>();
         ArrayList<Location> coordsArrList = new ArrayList<>();
         for (String coordStr: coords) {
             Location location = textToLocation(coordStr, world);
@@ -63,6 +65,8 @@ public class TextUtil {
             separator = true;
         }
 
+        if (stringBuilder.isEmpty())
+            return "";
         return stringBuilder.toString();
     }
 

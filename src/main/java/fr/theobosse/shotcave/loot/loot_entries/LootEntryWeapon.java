@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.loot.loot_entries;
 
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -14,7 +15,7 @@ public class LootEntryWeapon extends LootEntryCollectibleItem {
     }
 
     public ItemStack getItemStack() {
-        Weapon weapon = Weapon.getWeapon(this.weaponType);
+        Weapon weapon = WeaponConfigManager.getWeapon(this.weaponType);
         if (weapon == null) {
             LoggerUtil.warning("LootEntryWeapon.getItemStack: weapon of type '" + this.weaponType + "' is null. Returning null.");
             return null;

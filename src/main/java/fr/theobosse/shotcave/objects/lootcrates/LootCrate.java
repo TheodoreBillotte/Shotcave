@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.objects.lootcrates.ILootCrate;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -88,14 +88,14 @@ public abstract class LootCrate  implements ILootCrate {
 
     @Nullable
     public static LootCrate getLootCrate(TileState tileState) {
-        DataManager dataManager = new DataManager(tileState);
-        if (!dataManager.containsString("type"))
+        DataContainer dataContainer = new DataContainer(tileState);
+        if (!dataContainer.containsString("type"))
             return null;
-        if (!dataManager.getString("type").equals("loot-crate"))
+        if (!dataContainer.getString("type").equals("loot-crate"))
             return null;
-        if (!dataManager.containsString("loot-crate-id"))
+        if (!dataContainer.containsString("loot-crate-id"))
             return null;
-        return getLootCrate(dataManager.getString("loot-crate-id"));
+        return getLootCrate(dataContainer.getString("loot-crate-id"));
     }
 
     @Nullable
@@ -111,10 +111,10 @@ public abstract class LootCrate  implements ILootCrate {
         if (!(block.getState() instanceof TileState tileState)) {
             return false;
         }
-        DataManager dataManager = new DataManager(tileState);
-        if (!dataManager.containsString("type"))
+        DataContainer dataContainer = new DataContainer(tileState);
+        if (!dataContainer.containsString("type"))
             return false;
-        return dataManager.getString("type").equals("loot-crate");
+        return dataContainer.getString("type").equals("loot-crate");
     }
 
     public static void onShot(Block block, LivingEntity source) {
@@ -141,7 +141,7 @@ public abstract class LootCrate  implements ILootCrate {
             return;
         }
 
-        DataManager data = new DataManager(tileState);
+        DataContainer data = new DataContainer(tileState);
         data.setString("type", "loot-crate");
         data.setString("loot-crate-id", this.getId());
         data.setString("loot-table-id", this.lootTableId);

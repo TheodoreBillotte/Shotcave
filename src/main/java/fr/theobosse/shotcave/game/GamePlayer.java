@@ -7,12 +7,12 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerFaintEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerReviveEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.tools.EntityUtil;
+import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
@@ -249,7 +249,7 @@ public class GamePlayer implements IGamePlayer {
 
 
     public boolean giveItem(ItemStack itemStack) {
-        if (Weapon.isWeapon(itemStack))
+        if (WeaponConfigManager.isWeapon(itemStack))
             return this.giveWeapon(itemStack);
 
         Player player = this.getPlayer().getPlayer();

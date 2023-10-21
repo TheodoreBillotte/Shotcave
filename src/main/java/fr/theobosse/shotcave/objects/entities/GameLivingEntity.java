@@ -7,20 +7,21 @@ import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDamageGameEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
-import fr.theobosse.shotcave.api.objects.DamageReason;
+import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.errors.NotAGameLivingEntityException;
-import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.objects.Explosion;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.DataManager;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -111,7 +112,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public void setSpeed(double speed) {
-        if (!(entity instanceof Mob mob))
+        if (!(entity instanceof LivingEntity mob))
             return;
 
         IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
@@ -140,6 +141,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
+    public void setShowHP(boolean showHP) {
+        data.setBoolean("show-hp", showHP);
+    }
+
+    @Override
     public void addHealth(double health) {
         double currentHealth = getHealth();
         setHealth(Math.min(currentHealth + health, getMaxHealth()));
@@ -152,10 +158,10 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public boolean kill() {
+    public boolean kill(@Nullable IGamePlayer gamePlayer, DamageReason reason) {
         if (entity.isDead()) return false;
 
-        DataManager data = new DataManager(entity);
+        DataContainer data = new DataContainer(entity);
         if (!data.containsBoolean("is-alive") || !data.getBoolean("is-alive"))
             return false;
 
@@ -170,8 +176,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         }
 
         data.setBoolean("is-alive", false);
-        Location loc = entity.getLocation();
-
         List<Item> loots = getLootTableManager().dropRandomItems(entity.getLocation().add(.5, 0, .5));
         for (Item item : loots)
             item.setVelocity(new Vector(0, 0, 0));
@@ -187,24 +191,24 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
                 if (data.containsBoolean("is-important") && data.getBoolean("is-important"))
                     game.subRemainingMobs(1);
-
-                spawnDeathMobs(loc, data.containsBoolean("is-important") && data.getBoolean("is-important"), game);
             }
-        } else
-            spawnDeathMobs(loc, false, null);
+        }
+
+        // Call the death event
+        GameLivingEntityDeathEvent deathEvent = new GameLivingEntityDeathEvent(this, gamePlayer, reason);
+        Bukkit.getPluginManager().callEvent(deathEvent);
+
+        if (gamePlayer != null) {
+            // Call the kill event
+            GamePlayerKillGameLivingEntityEvent killEvent = new GamePlayerKillGameLivingEntityEvent(gamePlayer, this, reason);
+            Bukkit.getPluginManager().callEvent(killEvent);
+        }
         return true;
     }
 
     @Override
     public void damage(@Nullable Entity attacker, double amount, DamageReason reason) {
         damage(attacker, amount, reason, null);
-    }
-
-    private void spawnDeathMobs(Location loc, boolean isImportant, IGame game) {
-        if (!mobConfig.doDeathSpawn()) return;
-        int spawnAmount = GameMath.randint(mobConfig.getMinEnemyDeathSpawn(), mobConfig.getMaxEnemyDeathSpawn());
-        for (int i = 0; i < spawnAmount; i++)
-            mobConfig.getEnemyDeathSpawn().spawn(loc.clone().add(GameMath.randomDouble() * 0.1, 0, GameMath.randomDouble() * 0.1), game, false, null, isImportant);
     }
 
     @Override
@@ -218,7 +222,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             return true;
 
         if (!(entity instanceof Damageable || entity instanceof Projectile) || !isAlive() ||
-                (attacker instanceof Player player && Weapon.getWeapon(player) == null))
+                (attacker instanceof Player player && WeaponConfigManager.getWeapon(player) == null))
             return false;
 
         if (hitLocation != null) {
@@ -249,7 +253,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     public boolean isAlly(Entity entity) {
         if (entity instanceof Player)
             return true;
-        DataManager data = new DataManager(entity);
+        DataContainer data = new DataContainer(entity);
         return data.containsBoolean("is-ally") && data.getBoolean("is-ally");
     }
 
@@ -260,11 +264,16 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public void knockback(Entity attacker, double multiplier) {
+        if (!(attacker instanceof LivingEntity))
+            return;
         Location attackerLoc = attacker.getLocation();
-        //attackerLoc.setPitch(attackerLoc.getPitch() + 15);
+        Location entityLoc = entity.getLocation();
 
-        Vector knockback = attackerLoc.toVector().subtract(entity.getLocation().toVector());
-        entity.setVelocity(knockback.normalize().multiply(-1 * multiplier));
+        Vector knockback = entityLoc.toVector().subtract(attackerLoc.toVector()).normalize().multiply(multiplier);
+        try {
+            entity.setVelocity(knockback);
+        } catch (IllegalArgumentException ignored) {
+        }
     }
 
     @Override
@@ -335,19 +344,8 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
         // Kill
         this.updateName();
-        if (getHealth() <= 0) {
-            kill();
-
-            // Call the death event
-            GameLivingEntityDeathEvent deathEvent = new GameLivingEntityDeathEvent(this, gamePlayer);
-            Bukkit.getPluginManager().callEvent(deathEvent);
-
-            if (gamePlayer != null) {
-                // Call the kill event
-                GamePlayerKillGameLivingEntityEvent killEvent = new GamePlayerKillGameLivingEntityEvent(gamePlayer, this);
-                Bukkit.getPluginManager().callEvent(killEvent);
-            }
-        }
+        if (getHealth() <= 0)
+            kill(gamePlayer, reason);
 
         // Effect interactions TODO: create an effect system
         if (entity.getFireTicks() > 0 && isPetrolled()) {

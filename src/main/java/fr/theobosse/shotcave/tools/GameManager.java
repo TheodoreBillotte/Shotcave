@@ -63,6 +63,10 @@ public class GameManager {
         return games;
     }
 
+    public static HashMap<UUID, IGamePlayer> getPlayers() {
+        return players;
+    }
+
     public static void addPlayer(GamePlayer player) {
         players.put(player.getPlayer().getUniqueId(), player);
     }

@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.objects.entities.modules;
 
 import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import org.bukkit.Color;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.DyeColor;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -16,11 +16,18 @@ public class ColorableEntityModule extends GameEntityModule {
     public ColorableEntityModule(ConfigurationSection section) {
         super(section);
 
-        Color c = section.getColor("color", null);
-        if (c == null)
-            this.color = null;
+        DyeColor c;
+        String colorStr = section.getString("color", null);
+        if (colorStr == null)
+            c = null;
         else
-            this.color = DyeColor.getByColor(c);
+            try {
+                c = DyeColor.valueOf(colorStr);
+            } catch (Exception ignored) {
+                c = null;
+                LoggerUtil.warning("ColorableEntityModule :: Color " + colorStr + " not found");
+            }
+        this.color = c;
     }
 
     @Override

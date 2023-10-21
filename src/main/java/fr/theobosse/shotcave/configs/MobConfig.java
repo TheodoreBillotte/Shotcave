@@ -36,10 +36,6 @@ import org.joml.Vector3d;
 
 import java.util.ArrayList;
 
-/**
- * class for an enemy. Does not store value for a specific entity, but rather generic data about a
- * type of enemy. For data specific to an entity, use a DataManager.
- */
 public class MobConfig implements IMobConfig {
     public static final double HEADSHOT_MULTIPLIER = 1.5;
     public static final double FIRE_TYPE_FROST_DAMAGE_MULTIPLIER = 2;

@@ -4,7 +4,6 @@ import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.MagmaCube;
 import org.bukkit.entity.Phantom;
 import org.bukkit.entity.Slime;
 
@@ -23,8 +22,6 @@ public class SizeEntityModule extends GameEntityUpdateModule {
         Entity entity = event.getGameEntity().getEntity();
         if (entity instanceof Slime slime)
             slime.setSize(size);
-        if (entity instanceof MagmaCube magmaCube)
-            magmaCube.setSize(size);
         if (entity instanceof Phantom phantom)
             phantom.setSize(size);
     }

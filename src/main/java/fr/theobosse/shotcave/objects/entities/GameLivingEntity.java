@@ -37,7 +37,6 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
@@ -258,7 +257,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public void knockback(@NotNull Entity attacker) {
+    public void knockback(Entity attacker) {
         knockback(attacker, mobConfig.getKnockback());
     }
 
@@ -386,13 +385,14 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             return;
 
         double life = getHealth();
+        double maxHp = getMaxHealth();
         int lifeInt = (int) Math.ceil(life);
         entity.setCustomName(Text.format("ui.health-bar",
                 (isEnemy() ? "§r" : "§a") + lifeInt,
                 UIManager.getBar(
-                        (int) Math.round(life), (int) life,
-                        GameMath.clamp((int) (life / 4), 5, 50),
-                        (life <= life * 0.2) ? "§c" : (isEnemy() ? "§r" : "§a")
+                        (int) Math.round(life), (int) maxHp,
+                        GameMath.clamp((int) (maxHp / 4), 5, 50),
+                        (life <= maxHp * 0.2) ? "§c" : (isEnemy() ? "§r" : "§a")
                 )
         ));
 

@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.objects;
 
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.GameMath;

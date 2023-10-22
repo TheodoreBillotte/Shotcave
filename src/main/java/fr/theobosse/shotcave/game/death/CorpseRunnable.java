@@ -166,7 +166,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
         if (faintedGame == null) return;
 
         for (IGamePlayer iGamePlayer : faintedGame.getPlayers()) {
-            Player iPlayer = iGamePlayer.getPlayer().getPlayer();
+            Player iPlayer = iGamePlayer.getPlayer();
             if (iPlayer == null) continue;
             if (nearbySneakingPlayers.contains(iPlayer)) {
                 if (iPlayer.isSneaking()) {

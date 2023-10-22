@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.objects.lootcrates;
 
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.objects.lootcrates.ILootCrate;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public abstract class LootCrate  implements ILootCrate {
-    public static ArrayList<LootCrate> lootCrates = new ArrayList<>();
+    public static final ArrayList<LootCrate> lootCrates = new ArrayList<>();
     private final String id;
     private final String lootTableId;
     private final Material blockMaterial;

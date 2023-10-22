@@ -18,7 +18,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class GameUtil {
-    static double maxRaytraceDistance = 32;
+    static final double maxRaytraceDistance = 32;
 
     public static Location findLowestSolidBlock(Location location) {
         World world = location.getWorld();

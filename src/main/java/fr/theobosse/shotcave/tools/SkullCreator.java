@@ -107,7 +107,9 @@ public class SkullCreator {
         notNull(name, "name");
 
         SkullMeta meta = (SkullMeta) item.getItemMeta();
-        meta.setOwner(name);
+        if (meta != null) {
+            meta.setOwner(name);
+        }
         item.setItemMeta(meta);
 
         return item;
@@ -125,7 +127,9 @@ public class SkullCreator {
         notNull(id, "id");
 
         SkullMeta meta = (SkullMeta) item.getItemMeta();
-        meta.setOwningPlayer(Bukkit.getOfflinePlayer(id));
+        if (meta != null) {
+            meta.setOwningPlayer(Bukkit.getOfflinePlayer(id));
+        }
         item.setItemMeta(meta);
 
         return item;

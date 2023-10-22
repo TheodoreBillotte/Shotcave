@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.tools.GameManager;
-import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Location;

@@ -12,39 +12,4 @@ public class GameEnemy extends GameLivingEntity implements IGameEnemy {
         if (!isEnemy())
             throw new NotAnEnemyException("Entity " + entity.getName() + " (" + entity.getType() + ") is not an enemy");
     }
-
-    @Override
-    public IGameEnemy getEnemyDeathSpawn() {
-        return null;
-    }
-
-    @Override
-    public int getMinEnemyDeathSpawn() {
-        return 0;
-    }
-
-    @Override
-    public int getMaxEnemyDeathSpawn() {
-        return 0;
-    }
-
-    @Override
-    public boolean doDeathSpawn() {
-        return false;
-    }
-
-    @Override
-    public double getRange() {
-        return 0;
-    }
-
-    @Override
-    public double getHeadSize() {
-        return 0;
-    }
-
-    @Override
-    public boolean requiresHeadshot() {
-        return false;
-    }
 }

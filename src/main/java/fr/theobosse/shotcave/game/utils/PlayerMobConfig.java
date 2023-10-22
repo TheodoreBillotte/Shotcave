@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.tools.EntityUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
@@ -44,7 +45,7 @@ public class PlayerMobConfig implements IMobConfig {
 
     @Override
     public double getMaxHealth() {
-        return player.getMaxHealth();
+        return EntityUtil.getMaxHeath(player);
     }
 
     @Override

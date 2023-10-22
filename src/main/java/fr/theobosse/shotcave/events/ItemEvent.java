@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.tools.GameManager;
-import fr.theobosse.shotcave.objects.ShopDisplay;
-import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.objects.ShopDisplay;
+import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import fr.theobosse.shotcave.tools.GameManager;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

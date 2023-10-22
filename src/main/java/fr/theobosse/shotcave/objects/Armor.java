@@ -3,7 +3,10 @@ package fr.theobosse.shotcave.objects;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.objects.IArmor;
-import fr.theobosse.shotcave.tools.*;
+import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.tools.ItemBuilder;
+import fr.theobosse.shotcave.tools.ItemLore;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -33,7 +36,7 @@ public class Armor extends ItemStack implements IArmor {
     private final double summonLifeDuration;
     private final String id;
     private String name;
-    private List<String> lore;
+    private final List<String> lore;
 
 
     public Armor(ConfigurationSection config) {
@@ -213,7 +216,7 @@ public class Armor extends ItemStack implements IArmor {
     public static double getSummonLifeDuration(LivingEntity entity) {
         if (entity == null)
             return 0;
-        return getArmorPropertySum(entity, (armor -> armor.getSummonLifeDuration()) );
+        return getArmorPropertySum(entity, (IArmor::getSummonLifeDuration) );
     }
 
     public ItemStack build() {

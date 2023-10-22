@@ -61,7 +61,7 @@ public class Configs {
         try {
             configs.get(config).save(configsFile.get(config));
         } catch (IOException e) {
-            e.printStackTrace();
+            LoggerUtil.warning("Can't save the config " + config + ": " + e);
         }
     }
 

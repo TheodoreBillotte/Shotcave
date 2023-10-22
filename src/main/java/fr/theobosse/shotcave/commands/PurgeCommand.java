@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

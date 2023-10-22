@@ -18,7 +18,6 @@ public class RoomBlockManager {
         blocks.put(block.getNamespace(), block);
     }
 
-    @Nullable
     public static IRoomBlock get(String namespace) {
         IRoomBlock block = blocks.get(namespace);
         return block == null ? MINECRAFT_BLOCK : block;

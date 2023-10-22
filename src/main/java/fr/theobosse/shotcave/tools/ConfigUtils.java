@@ -84,7 +84,6 @@ public class ConfigUtils {
             case "IRON" -> TrimMaterial.IRON;
             case "LAPIS" -> TrimMaterial.LAPIS;
             case "NETHERITE" -> TrimMaterial.NETHERITE;
-            case "QUARTZ" -> TrimMaterial.QUARTZ;
             case "REDSTONE" -> TrimMaterial.REDSTONE;
             default -> TrimMaterial.QUARTZ;
         };
@@ -92,7 +91,6 @@ public class ConfigUtils {
 
     public static TrimPattern getTrimPattern(String trimPattern) {
         return switch (trimPattern) {
-            case "COAST" -> TrimPattern.COAST;
             case "DUNE" -> TrimPattern.DUNE;
             case "EYE" -> TrimPattern.EYE;
             case "RIB" -> TrimPattern.RIB;

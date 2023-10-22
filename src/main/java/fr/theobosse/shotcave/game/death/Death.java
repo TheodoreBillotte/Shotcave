@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.game.death;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.api.manager.DataContainer;
-import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.GameUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -19,8 +19,8 @@ import org.bukkit.util.Vector;
 
 
 public class Death {
-    public static double FAINT_TIME_MILLIS = 30_000;
-    public static double REVIVE_TIME_MILLIS = 5_000;
+    public static final double FAINT_TIME_MILLIS = 30_000;
+    public static final double REVIVE_TIME_MILLIS = 5_000;
 
     public static Corpse onFaint(Player player) {
         IGamePlayer gamePlayer = GameManager.getGamePlayer(player);

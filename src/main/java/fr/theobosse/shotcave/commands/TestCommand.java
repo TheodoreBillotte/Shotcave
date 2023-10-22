@@ -33,6 +33,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class TestCommand implements CommandExecutor, TabCompleter {
 
@@ -65,7 +66,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
 
     private void cmdDropArmors(Player player, String[] args) {
         YamlConfiguration config = Configs.getConfig("armors");
-        for (String id : config.getKeys(false)) {
+        for (String id : Objects.requireNonNull(config).getKeys(false)) {
             player.getWorld().dropItem(player.getLocation(), Armor.armors.get(id).build());
         }
     }
@@ -166,22 +167,22 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             ItemStack boo = new ItemStack(Material.IRON_BOOTS);
 
             ArmorMeta helMeta = (ArmorMeta) hel.getItemMeta();
-            helMeta.setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
+            Objects.requireNonNull(helMeta).setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
             hel.setItemMeta(helMeta);
 
             ArmorMeta cheMeta = (ArmorMeta) che.getItemMeta();
-            cheMeta.setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
+            Objects.requireNonNull(cheMeta).setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
             che.setItemMeta(cheMeta);
 
             ArmorMeta legMeta = (ArmorMeta) leg.getItemMeta();
-            legMeta.setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
+            Objects.requireNonNull(legMeta).setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
             leg.setItemMeta(legMeta);
 
             ArmorMeta booMeta = (ArmorMeta) boo.getItemMeta();
-            booMeta.setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
+            Objects.requireNonNull(booMeta).setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
             boo.setItemMeta(booMeta);
 
-            armorStand.getEquipment().setHelmet(hel);
+            Objects.requireNonNull(armorStand.getEquipment()).setHelmet(hel);
             armorStand.getEquipment().setChestplate(che);
             armorStand.getEquipment().setLeggings(leg);
             armorStand.getEquipment().setBoots(boo);

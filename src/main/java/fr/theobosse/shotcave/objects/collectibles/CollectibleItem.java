@@ -55,9 +55,4 @@ public class CollectibleItem extends Collectible {
 
         return new CollectInfo(item.getItemStack().getAmount()); // TODO: adapt number collected
     }
-
-//    @Override
-//    public ItemStack getItemStack() {
-//        return SkullCreator.itemFromUrl("http://textures.minecraft.net/texture/601018c11df6c3de73ca99cd181fcb5ae09a7d0af73cb5c10f9e6831433751e");
-//    }
 }

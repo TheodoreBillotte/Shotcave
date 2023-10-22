@@ -16,10 +16,10 @@ public class TextUtil {
         StringBuilder stringBuilder = new StringBuilder();
         for (int i = 0; i < gamePlayers.size()-1; i++) {
             GamePlayer gamePlayer = gamePlayers.get(i);
-            stringBuilder.append(gamePlayer.getPlayer().getName());
+            stringBuilder.append(gamePlayer.getOfflinePlayer().getName());
             stringBuilder.append(", ");
         }
-        stringBuilder.append(gamePlayers.get(gamePlayers.size()-1).getPlayer().getName());
+        stringBuilder.append(gamePlayers.get(gamePlayers.size()-1).getOfflinePlayer().getName());
         return stringBuilder.toString();
     }
 

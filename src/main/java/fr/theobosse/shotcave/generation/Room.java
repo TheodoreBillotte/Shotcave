@@ -96,7 +96,6 @@ public class Room implements IRoom {
                     if (blockData.getMaterial().equals(Material.AIR)) continue;
 
                     IRoomBlock roomBlock = RoomBlockManager.get(block);
-                    if (roomBlock == null) continue;
                     RoomBlockData roomBlockData = new RoomBlockData(roomBlock, roomBlock.getData(block));
                     blocks.put(vector, roomBlockData);
                     section.set(vector.x + "," + vector.y + "," + vector.z, roomBlock.getNamespace() + ":" + roomBlockData.data());

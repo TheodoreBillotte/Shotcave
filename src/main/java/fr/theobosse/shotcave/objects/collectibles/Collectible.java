@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
-import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -17,7 +17,7 @@ import org.joml.Vector3d;
 import java.util.HashMap;
 
 public abstract class Collectible implements ICollectible {
-    public static HashMap<String, Collectible> collectibles = new HashMap<>();
+    public static final HashMap<String, Collectible> collectibles = new HashMap<>();
     private final Material material;
     private final String collectibleId;
     private final CollectMethod collectMethod;

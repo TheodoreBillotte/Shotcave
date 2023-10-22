@@ -14,7 +14,7 @@ import java.util.HashMap;
 
 public class Text {
 
-    public static ArrayList<String> languageIds = new ArrayList<>();
+    public static final ArrayList<String> languageIds = new ArrayList<>();
     public static HashMap<String, Language> languages = new HashMap<>();
 
     public static String currentLanguageId;

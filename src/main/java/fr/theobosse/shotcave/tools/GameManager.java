@@ -68,10 +68,10 @@ public class GameManager {
     }
 
     public static void addPlayer(GamePlayer player) {
-        players.put(player.getPlayer().getUniqueId(), player);
+        players.put(player.getOfflinePlayer().getUniqueId(), player);
     }
 
     public static void removePlayer(IGamePlayer player) {
-        players.remove(player.getPlayer().getUniqueId());
+        players.remove(player.getOfflinePlayer().getUniqueId());
     }
 }

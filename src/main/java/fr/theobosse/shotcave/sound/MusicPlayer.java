@@ -11,9 +11,9 @@ import java.util.ArrayList;
 
 public class MusicPlayer implements IMusicPlayer {
     private final ArrayList<Float> pitchList;
-    public int musicLength;
-    public Sound sound;
-    public String melody;
+    public final int musicLength;
+    public final Sound sound;
+    public final String melody;
 
     public MusicPlayer(String melody, Sound sound) {
         this.sound = sound;
@@ -48,8 +48,7 @@ public class MusicPlayer implements IMusicPlayer {
     private float getPitchFromNote(String note) {
         // https://minecraft.fandom.com/wiki/Note_Block
         double pitch = switch (note) {
-            case "." -> 0.5;
-            case "f#2" -> 0.5;
+            case ".", "f#2" -> 0.5;
             case "g2" -> 0.529731547179648;
             case "g#2" -> 0.561231024154687;
             case "a2" -> 0.594603557501361;

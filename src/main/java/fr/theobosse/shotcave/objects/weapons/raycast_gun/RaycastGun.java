@@ -2,10 +2,10 @@ package fr.theobosse.shotcave.objects.weapons.raycast_gun;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;
 import org.bukkit.block.Block;

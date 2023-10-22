@@ -3,9 +3,9 @@ package fr.theobosse.shotcave.objects.lootcrates;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.tools.ConfigUtils;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.GameMath;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -13,7 +13,7 @@ import org.bukkit.entity.LivingEntity;
 import org.joml.Vector2i;
 
 public class EnemyLootCrate extends BlockLootCrate {
-    protected MobConfig enemyToSpawn;
+    protected final MobConfig enemyToSpawn;
     protected Vector2i spawnNumberRange;
 
     public EnemyLootCrate(ConfigurationSection lootTableConfig) {

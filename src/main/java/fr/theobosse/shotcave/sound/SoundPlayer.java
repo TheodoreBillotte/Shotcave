@@ -11,9 +11,9 @@ import java.util.Random;
 
 public class SoundPlayer implements ISoundPlayer {
     private final Sound sound;
-    double volume;
-    double pitch;
-    double randomOffset;
+    final double volume;
+    final double pitch;
+    final double randomOffset;
 
     public SoundPlayer() {
         this.sound = Sound.ENTITY_CAT_AMBIENT;

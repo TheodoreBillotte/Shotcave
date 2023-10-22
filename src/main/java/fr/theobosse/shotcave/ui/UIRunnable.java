@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.ui;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;

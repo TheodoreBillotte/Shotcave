@@ -55,13 +55,7 @@ public class GameScoreboardManager implements IGameScoreboardManager {
 
 
     private ArrayList<String> setSidebarLines() {
-//        for (Player player: Bukkit.getOnlinePlayers()) {
-//            Score score = this.objTabBar.getScore(player.getPlayerListName());
-//            score.setScore(69);
-//        }
-
         ArrayList<String> newLines = new ArrayList<>();
-
         newLines.add("   ");
 
         ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
@@ -76,7 +70,7 @@ public class GameScoreboardManager implements IGameScoreboardManager {
         newLines.add(" ");
 
         for (IGamePlayer gamePlayer: game.getPlayers()) {
-            Player player = gamePlayer.getPlayer().getPlayer();
+            Player player = gamePlayer.getPlayer();
             if (player == null)
                 continue;
 

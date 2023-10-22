@@ -9,15 +9,12 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 
 abstract class LootEntryCollectible extends LootEntry {
-    private final String collectibleId;
     private final Collectible collectible;
 
     public LootEntryCollectible(ConfigurationSection config, String collectibleId) {
         super(config);
 
-        this.collectibleId = collectibleId;
-
-        assert Collectible.collectibles.containsKey(this.collectibleId);
+        assert Collectible.collectibles.containsKey(collectibleId);
         this.collectible = Collectible.collectibles.get(collectibleId);
     }
 

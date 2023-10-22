@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.entities.GameAlly;
 import fr.theobosse.shotcave.objects.entities.GameEnemy;
@@ -12,6 +12,7 @@ import fr.theobosse.shotcave.tools.LoggerUtil;
 import jline.internal.Nullable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 
 public class EntityManager {
 
@@ -26,7 +27,10 @@ public class EntityManager {
         if (entity == null)
             return null;
 
-        MobConfig configEnemy = MobConfigManager.getConfigEntity(entity);
+        if (entity instanceof Player)
+            return GameManager.getGamePlayer((Player) entity);
+
+        IMobConfig configEnemy = MobConfigManager.getConfigEntity(entity);
         DataContainer data = new DataContainer(entity);
 
         try {

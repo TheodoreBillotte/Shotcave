@@ -1,11 +1,14 @@
 package fr.theobosse.shotcave.api.manager;
 
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.game.utils.PlayerMobConfig;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -22,10 +25,13 @@ public class MobConfigManager {
     }
 
     @Nullable
-    public static MobConfig getConfigEntity(Entity entity) {
+    public static IMobConfig getConfigEntity(Entity entity) {
         if (entity == null)
             return null;
         DataContainer dataContainer = new DataContainer(entity);
+        if (entity instanceof Player)
+            return new PlayerMobConfig((Player) entity);
+
         if (!(dataContainer.containsString("type") && dataContainer.getString("type").equals("enemy"))) {
             return null;
         }

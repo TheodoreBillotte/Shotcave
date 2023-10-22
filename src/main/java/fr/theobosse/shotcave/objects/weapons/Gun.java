@@ -236,7 +236,6 @@ public abstract class Gun extends Weapon implements IGun {
         double damageVal = this.computeExtraDamage(shooter);
 
         livingEnemy.damage(shooter, damageVal, DamageReason.RAYCAST, hitLocation);
-        this.applyEffects(livingEnemy, victim);
     }
 
     @Override

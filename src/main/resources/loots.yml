@@ -220,7 +220,7 @@ loot-boss:
       quantity: 5~10
       probability: 100
 
-loot-minerzombie:
+loot-miner-zombie:
   entries:
     1:
       type: LOOT_TABLE
@@ -229,6 +229,17 @@ loot-minerzombie:
     2:
       type: LOOT_TABLE
       loot-id: random-miner-armor
+      probability: 5
+
+loot-miner-skeleton:
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-collectible
+      probability: 10
+    2:
+      type: LOOT_TABLE
+      loot-id: random-high-vis-armor
       probability: 5
 
 loot-cavewarden:
@@ -261,7 +272,7 @@ loot-shopkeeper:
       weapon-type: Shotgun
       probability: 100
 
-########################### random Armor ################################
+########################### Random Armor groups ################################
 
 random-low-tier-armor:
   random-type: WEIGHTED
@@ -279,9 +290,9 @@ random-low-tier-armor:
       loot-id: random-rookie-armor
       weight: 50
     4:
-      type: ARMOR
-      armor-type: HighVisChestplate
-      weight: 12
+      type: LOOT_TABLE
+      loot-id: random-high-vis-armor
+      weight: 50
 
 random-medium-tier-armor:
   random-type: WEIGHTED
@@ -422,3 +433,23 @@ random-wizard-armor:
       armor-type: WizardBoots
       weight: 50
 
+
+random-high-vis-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: HighVisHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: HighVisChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: HighVisLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: HighVisBoots
+      weight: 50

@@ -1,16 +1,14 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.tools.GameManager;
-import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.ConfigUtils;
-import fr.theobosse.shotcave.tools.EntityUtil;
-import fr.theobosse.shotcave.tools.GameMath;
+import fr.theobosse.shotcave.tools.*;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -21,6 +19,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ArmorMeta;
@@ -45,6 +44,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "droparmors" -> cmdDropArmors(player, args);
             case "shoot" -> cmdShoot(player, args);
             case "notif" -> cmdNotif(player, args);
             case "tpboss" -> cmdTpBoss(player, args);
@@ -61,6 +61,13 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdDropArmors(Player player, String[] args) {
+        YamlConfiguration config = Configs.getConfig("armors");
+        for (String id : config.getKeys(false)) {
+            player.getWorld().dropItem(player.getLocation(), Armor.armors.get(id).build());
+        }
     }
 
     private void cmdFire(Player player, String[] args) {
@@ -222,6 +229,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("droparmors");
             possibilities.add("shoot");
             possibilities.add("notif");
             possibilities.add("tpboss");

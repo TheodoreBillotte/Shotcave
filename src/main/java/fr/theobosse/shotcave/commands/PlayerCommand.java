@@ -1,8 +1,10 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -32,7 +34,12 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
         switch (args[0]) {
             case "reset" -> {
                 if (args.length == 1) {
-                    (new GamePlayer(player, null)).reset(); // this is ugly
+                    try {
+                        (new GamePlayer(player, null)).reset(); // this is ugly
+                    } catch (NotAGameEntityException e) {
+                        LoggerUtil.warning("PlayerCommand.onCommand.reset: " + e.getMessage());
+                        return false;
+                    }
                     return true;
                 }
                 if (args.length == 2) {
@@ -40,7 +47,12 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                     if (p == null) {
                         player.sendMessage("§cInvalid player. Usage: /player <reset> [player]");
                     }
-                    (new GamePlayer(player, null)).reset(); // this is ugly
+                    try {
+                        (new GamePlayer(player, null)).reset(); // this is ugly
+                    } catch (NotAGameEntityException e) {
+                        LoggerUtil.warning("PlayerCommand.onCommand.reset: " + e.getMessage());
+                        return false;
+                    }
                 }
             }
             case "info" -> {
@@ -57,15 +69,26 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                 IGamePlayer target = null;
                 if (args.length == 1) {
                     target = GameManager.getGamePlayer(player);
-                    if (target == null)
-                        target = (new GamePlayer(player, null)); // this is ugly
+                    if (target == null) {
+                        try {
+                            target = (new GamePlayer(player, null)); // this is ugly
+                        } catch (NotAGameEntityException e) {
+                            LoggerUtil.warning("PlayerCommand.onCommand.revive: " + e.getMessage());
+                            return false;
+                        }
+                    }
                 }
                 if (args.length == 2) {
                     Player p = Bukkit.getPlayer(args[1]);
                     if (p == null) {
                         player.sendMessage("§cInvalid player. Usage: /player <reset> [player]");
                     } else {
-                        target = new GamePlayer(player, null); // this is ugly
+                        try {
+                            target = new GamePlayer(player, null); // this is ugly
+                        } catch (NotAGameEntityException e) {
+                            LoggerUtil.warning("PlayerCommand.onCommand.revive: " + e.getMessage());
+                            return false;
+                        }
                     }
                 }
                 if (target != null)

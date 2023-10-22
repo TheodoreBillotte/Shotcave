@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun;
 
-import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.objects.weapons.Gun;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -17,6 +17,7 @@ public class ProjectileGun extends Gun {
     private final double projectileSpeed;
     private final double projectileDamage;
     private final Material projectileMaterial;
+//    private final ItemStack projectileMaterial;
 
     public ProjectileGun(ConfigurationSection section) {
         super(section);
@@ -40,7 +41,7 @@ public class ProjectileGun extends Gun {
         projectileEntity.setVelocity(direction.clone().multiply(this.getProjectileSpeed()));
 
         // NMS begin
-        if (projectileEntity instanceof ThrowableProjectile) {
+        if (projectileEntity instanceof Snowball) {
             CraftThrowableProjectile craftProjectile = (CraftThrowableProjectile) projectileEntity;
             craftProjectile.getHandle().setItem(CraftItemStack.asNMSCopy(new ItemStack(projectileMaterial)));
         }

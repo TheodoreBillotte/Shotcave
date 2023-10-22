@@ -9,19 +9,16 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-import java.util.UUID;
-
 public class RaycastTravellingBullet extends BukkitRunnable {
-    double distanceTravelled;
-    double particleProgress = 0.0;
+    private double distanceTravelled;
+    private double particleProgress = 0.0;
 
-    World world;
-    Location bulletLoc;
-    Vector bulletDir;
-    double range;
-    RaycastGun weapon;
-    LivingEntity shooter;
-    UUID uuid;
+    private final World world;
+    private final Location bulletLoc;
+    private final Vector bulletDir;
+    private final double range;
+    private final RaycastGun weapon;
+    private final LivingEntity shooter;
 
 
     public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, LivingEntity shooter) {
@@ -34,8 +31,6 @@ public class RaycastTravellingBullet extends BukkitRunnable {
         this.bulletLoc = bulletLoc.clone();
         this.bulletDir = bulletDir.clone();
         this.range = range;
-
-        this.uuid = UUID.randomUUID();
     }
     
     @Override

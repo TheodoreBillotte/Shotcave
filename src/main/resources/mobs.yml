@@ -41,7 +41,7 @@ TestPotatoZombie:
   speed: 1
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: loot-minerzombie
+  loot-id: loot-miner-zombie
   is-headshottable: true
   equipment:
     main:
@@ -55,7 +55,7 @@ MinerZombie:
   speed: 1
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: loot-minerzombie
+  loot-id: loot-miner-zombie
   is-headshottable: true
   equipment:
     main:
@@ -84,7 +84,7 @@ AngryMinerZombie:
   speed: 1.2
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: loot-minerzombie
+  loot-id: loot-miner-zombie
   is-headshottable: true
   equipment:
     main:
@@ -138,7 +138,7 @@ MinerSkeleton:
   speed: 1
   entity-type: SKELETON
   is-enemy: true
-  loot-id: loot-generic
+  loot-id: loot-miner-skeleton
   is-headshottable: true
   equipment:
     main:

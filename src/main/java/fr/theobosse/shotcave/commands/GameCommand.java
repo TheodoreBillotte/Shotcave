@@ -5,10 +5,11 @@ import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.Game;
 import fr.theobosse.shotcave.game.GameStructure;
-import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
+import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -16,7 +17,6 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -54,6 +54,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "end" -> stopGame(player);
             case "next" -> nextLevel(player);
             case "credits" -> sendCredits(player, args);
+            case "kick" -> kickPlayer(player, args);
             default -> sender.sendMessage(Text.format("command.generic.usage", usage));
         }
         return true;
@@ -72,30 +73,34 @@ public class GameCommand implements CommandExecutor, TabCompleter {
      */
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        ArrayList<String> completions = new ArrayList<>();
-
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
-            Collections.addAll(options, "create", "join", "leave", "disband", "add", "start", "quickstart", "restart", "clear", "info", "end", "next", "credits");
-
-            StringUtil.copyPartialMatches(args[0], options, completions);
-            Collections.sort(completions);
-            return completions;
+            Collections.addAll(options,
+                    "create", "join", "leave", "disband", "add", "start", "quickstart", "restart", "clear", "info",
+                    "end", "next", "credits", "kick"
+            );
+            return GameUtil.getCommandCompletions(args[0], options);
 
         } else if (args.length == 2) {
             switch (args[0]) {
                 case "create" -> {
                     YamlConfiguration config = Configs.getConfig("games");
                     if (config == null) return null;
-                    StringUtil.copyPartialMatches(args[1], config.getKeys(false), completions);
-                    Collections.sort(completions);
-                    return completions;
+                    return GameUtil.getCommandCompletions(args[1], config.getKeys(false));
                 }
                 case "join", "info" -> {
                     HashMap<String, IGame> games = GameManager.getGames();
-                    StringUtil.copyPartialMatches(args[1], games.keySet(), completions);
-                    Collections.sort(completions);
-                    return completions;
+                    return GameUtil.getCommandCompletions(args[1], games.keySet());
+                }
+                case "kick" -> {
+                    if (!(sender instanceof Player player))
+                        return new ArrayList<>();
+                    IGame game = GameManager.getGame(player);
+                    if (game == null)
+                        return new ArrayList<>();
+                    List<String> playerNames = game.getPlayerNames();
+                    playerNames.remove(player.getName());
+                    return GameUtil.getCommandCompletions(args[1], playerNames);
                 }
                 case "credits" -> {
                     return GameUtil.getCommandCompletions(args[1], "opensource");
@@ -103,6 +108,29 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             }
         }
         return null;
+    }
+
+    private void kickPlayer(Player player, String[] args) {
+        IGame game = GameManager.getGame(player);
+        if (game == null) {
+            player.sendMessage(Text.get("command.game.not-in-game"));
+            return;
+        }
+        if (args.length <= 1) {
+            player.sendMessage(Text.get("command.generic.no-player-specified"));
+            return;
+        }
+        Player targetPlayer = Bukkit.getPlayer(args[1]);
+        if (targetPlayer == null) {
+            player.sendMessage(Text.format("command.generic.invalid-player", args[1]));
+            return;
+        }
+        IGamePlayer targetGamePlayer = game.getGamePlayer(targetPlayer);
+        if (targetGamePlayer == null) {
+            player.sendMessage(Text.format("command.game.not-in-your-game-other"));
+            return;
+        }
+        game.leave(targetPlayer);
     }
 
     private void sendCredits(Player player, String[] args) {
@@ -153,7 +181,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         StringBuilder stringBuilder = new StringBuilder();
         for (int i = 0; i < gamePlayers.size(); i++) {
             IGamePlayer gamePlayer = gamePlayers.get(i);
-            stringBuilder.append("§2").append(gamePlayer.getPlayer().getName());
+            stringBuilder.append("§2").append(gamePlayer.getOfflinePlayer().getName());
 
             if (gamePlayer.getGame().getHost() == gamePlayer)
                 stringBuilder.append(" ").append(Text.get("command.game.player-list-host"));
@@ -190,7 +218,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getOfflinePlayer().getUniqueId().equals(player.getUniqueId())) {
             player.sendMessage(Text.get("command.game.not-host"));
             return;
         }
@@ -205,7 +233,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getOfflinePlayer().getUniqueId().equals(player.getUniqueId())) {
             player.sendMessage(Text.get("command.game.not-host"));
             return;
         }
@@ -272,8 +300,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         game.join(target);
         game.getPlayers().forEach(gamePlayer -> {
-            if (!gamePlayer.getPlayer().isOnline()) return;
-            Player receiver = gamePlayer.getPlayer().getPlayer();
+            Player receiver = gamePlayer.getPlayer();
             if (receiver == null) return;
             if (gamePlayer.getPlayer().getUniqueId().equals(target.getUniqueId()))
                 Text.sendMessageFormat(player, "command.game.join-game-you", player.getName());
@@ -313,10 +340,10 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         game.join(player);
         game.getPlayers().forEach(gamePlayer -> {
-            if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
+            if (gamePlayer.getOfflinePlayer().getUniqueId().equals(player.getUniqueId()))
                 Text.sendMessageFormat(player, "command.game.join-game-you", target.getName());
-            else if (gamePlayer.getPlayer().isOnline())
-                Text.sendMessageFormat(Objects.requireNonNull(gamePlayer.getPlayer().getPlayer()), "command.game.join-game-other", player.getName());
+            else if (gamePlayer.getOfflinePlayer().isOnline())
+                Text.sendMessageFormat(Objects.requireNonNull(gamePlayer.getPlayer()), "command.game.join-game-other", player.getName());
         });
     }
 
@@ -337,7 +364,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getOfflinePlayer().getUniqueId().equals(player.getUniqueId())) {
             Text.sendMessage(player, "command.game.not-host");
             return;
         }
@@ -352,7 +379,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (!game.getHost().getPlayer().getUniqueId().equals(player.getUniqueId())) {
+        if (!game.getHost().getOfflinePlayer().getUniqueId().equals(player.getUniqueId())) {
             Text.sendMessage(player, "command.game.not-host");
             return;
         }

@@ -61,11 +61,11 @@ public class GamePlayerEvent implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOW)
-    public void playerDamaged(EntityDamageByEntityEvent event) {
+    public void playerDamagedByPlayer(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player && event.getEntity() instanceof Player victim))
             return;
 
-        event.setCancelled(GameManager.getGame(victim) != null);
+        event.setCancelled(GameManager.getPlayers().get(victim.getUniqueId()) != null);
     }
 
     @EventHandler
@@ -141,13 +141,7 @@ public class GamePlayerEvent implements Listener {
     public void playerFallDamageEvent(EntityDamageEvent event) {
         if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL) || !(event.getEntity() instanceof Player player))
             return;
-        System.out.println("OK FALL");
-        System.out.println("GAME PLAYERS:");
-        for (IGamePlayer gamePlayer : GameManager.getPlayers().values())
-            System.out.println(gamePlayer.getPlayer().getName() + " " + gamePlayer.getPlayer().getUniqueId());
-        System.out.println("PLAYER: " + player.getName() + " " + player.getUniqueId());
-        System.out.println("IS GAME PLAYER: " + GameManager.getPlayers().get(player.getUniqueId()));
-        event.setCancelled(GameManager.isGamePlayer(player));
+        event.setCancelled(GameManager.getPlayers().get(player.getUniqueId()) != null);
     }
 
     @EventHandler

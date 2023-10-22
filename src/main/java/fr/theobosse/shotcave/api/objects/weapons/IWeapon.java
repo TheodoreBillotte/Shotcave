@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.api.objects.weapons;
 
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
 import fr.theobosse.shotcave.tools.ItemLore;
 import org.bukkit.Location;
@@ -55,7 +54,6 @@ public interface IWeapon extends ICollectible {
     ItemStack build();
     void initLore();
     void onMeleeAttack(@NotNull Player player, @Nullable Entity attacked);
-    void applyEffects(IGameLivingEntity enemy, Entity victim);
     double computeExtraDamage(LivingEntity attacker);
     void onHit(LivingEntity shooter, Damageable victim, Location hitLocation);
     

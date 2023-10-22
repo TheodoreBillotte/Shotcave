@@ -1,7 +1,5 @@
 package fr.theobosse.shotcave.objects.weapons;
 
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
@@ -40,12 +38,6 @@ public class MeleeWeapon extends Weapon {
         }
 
         player.setCooldown(itemStack.getType(), (int) Math.max(getCooldown() * (1 - Armor.getAttackSpeedIncrease(player) / 100), 0));
-
-        // Apply effects
-        IGameLivingEntity enemy = EntityManager.getGameLivingEntity(victim);
-        if (enemy != null) {
-            this.applyEffects(enemy, victim);
-        }
     }
 
     @Override

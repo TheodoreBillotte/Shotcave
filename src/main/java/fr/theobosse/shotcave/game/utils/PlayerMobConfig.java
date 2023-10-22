@@ -1,0 +1,184 @@
+package fr.theobosse.shotcave.game.utils;
+
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.IMobConfig;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+
+public class PlayerMobConfig implements IMobConfig {
+    private final Player player;
+
+    public PlayerMobConfig(Player player) {
+        this.player = player;
+    }
+
+    @Override
+    public String getId() {
+        return "player";
+    }
+
+    @Override
+    public String getName() {
+        return player.getName();
+    }
+
+    @Override
+    public String getPassengerId() {
+        return null;
+    }
+
+    @Override
+    public double getSpeed() {
+        return player.getWalkSpeed();
+    }
+
+    @Override
+    public double getMaxHealth() {
+        return player.getMaxHealth();
+    }
+
+    @Override
+    public double getKnockback() {
+        return 0;
+    }
+
+    @Override
+    public double getRange() {
+        return 0;
+    }
+
+    @Override
+    public double getHeadSize() {
+        return .5;
+    }
+
+    @Override
+    public int getDamage() {
+        return 0;
+    }
+
+    @Override
+    public int getLifespan() {
+        return 0;
+    }
+
+    @Override
+    public boolean isEnemy() {
+        return false;
+    }
+
+    @Override
+    public boolean isBaby() {
+        return false;
+    }
+
+    @Override
+    public boolean isHeadshottable() {
+        return true;
+    }
+
+    @Override
+    public boolean isInvisible() {
+        return player.isInvisible();
+    }
+
+    @Override
+    public boolean requiresHeadshot() {
+        return false;
+    }
+
+    @Override
+    public boolean isShowHP() {
+        return false;
+    }
+
+    @Override
+    public boolean isInvulnerable() {
+        return player.isInvulnerable();
+    }
+
+    @Override
+    public boolean isFireType() {
+        return false;
+    }
+
+    @Override
+    public boolean isSilent() {
+        return false;
+    }
+
+    @Override
+    public ArrayList<GameEntityModule> getModules() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public ArrayList<GameEntityUpdateModule> getUpdateModules() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public void addModule(GameEntityModule module) {
+
+    }
+
+    @Override
+    public void addUpdateModule(GameEntityModule module) {
+
+    }
+
+    @Override
+    public EntityType getEntityType() {
+        return null;
+    }
+
+    @Override
+    public Particle getParticle() {
+        return null;
+    }
+
+    @Override
+    public ILootTableManager getLootTableManager() {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game) {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game, boolean isImportant) {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game, LivingEntity summoner) {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+        return null;
+    }
+
+    @Override
+    public ConfigurationSection getSection() {
+        return null;
+    }
+}

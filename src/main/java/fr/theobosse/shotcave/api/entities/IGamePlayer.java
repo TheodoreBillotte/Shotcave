@@ -10,13 +10,28 @@ import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
 
-public interface IGamePlayer {
+public interface IGamePlayer extends IGameLivingEntity {
 
     IGame getGame();
-    OfflinePlayer getPlayer();
+
+    @Override
+    boolean isHeadshottable();
+
+    @Override
+    boolean isInvisible();
+
+    @Override
+    boolean isEnemy();
+
+    @Override
+    boolean isBoss();
+
+    OfflinePlayer getOfflinePlayer();
+    @Nullable Player getPlayer();
     Corpse getCorpse();
     PlayerState getState();
     String getName();
+
     boolean isGhost();
     boolean isAlive();
 

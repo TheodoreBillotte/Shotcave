@@ -3,18 +3,18 @@ package fr.theobosse.shotcave.objects.entities;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.configs.MobConfig;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.tools.GameManager;
-import fr.theobosse.shotcave.api.manager.DataContainer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
 
 public class GameEntity implements IGameEntity {
 
-    protected final MobConfig mobConfig;
+    protected final IMobConfig mobConfig;
     protected final Entity entity;
     protected final DataContainer data;
     protected final IGame game;
@@ -31,6 +31,17 @@ public class GameEntity implements IGameEntity {
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
     }
 
+    public GameEntity(Entity entity, IGame game) throws NotAGameEntityException {
+        this.mobConfig = MobConfigManager.getConfigEntity(entity);
+        this.data = new DataContainer(entity);
+        this.entity = entity;
+        this.game = game;
+
+        if (this.mobConfig == null)
+            throw new NotAGameEntityException("ConfigEntity is null for entity " + entity.getName() + " (" + entity.getType() + ")");
+        if (game == null)
+            throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
+    }
     @Override
     public String getName() {
         return mobConfig.getName();
@@ -109,5 +120,18 @@ public class GameEntity implements IGameEntity {
     @Override
     public IDataContainer getDataContainer() {
         return data;
+    }
+
+    @Override
+    public boolean isAlly() {
+        return (entity instanceof Player || !isEnemy());
+    }
+
+    @Override
+    public boolean isAlly(Entity entity) {
+        if (entity instanceof Player)
+            return true;
+        DataContainer data = new DataContainer(entity);
+        return data.containsBoolean("is-ally") && data.getBoolean("is-ally");
     }
 }

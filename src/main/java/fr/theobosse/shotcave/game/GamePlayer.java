@@ -8,8 +8,10 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerReviveEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
+import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
@@ -25,7 +27,7 @@ import org.bukkit.potion.PotionEffectType;
 import javax.annotation.Nullable;
 import java.util.HashMap;
 
-public class GamePlayer implements IGamePlayer {
+public class GamePlayer extends GameLivingEntity implements IGamePlayer {
 
     private final OfflinePlayer player;
     private final Game game;
@@ -33,7 +35,9 @@ public class GamePlayer implements IGamePlayer {
     private Corpse corpse;
     private boolean isGhost;
 
-    public GamePlayer(Player player, Game game) {
+    public GamePlayer(Player player, Game game) throws NotAGameEntityException {
+        super(player, game);
+
         this.player = player;
         this.game = game;
         this.state = PlayerState.ALIVE;
@@ -44,8 +48,14 @@ public class GamePlayer implements IGamePlayer {
         return game;
     }
 
-    public OfflinePlayer getPlayer() {
+    public OfflinePlayer getOfflinePlayer() {
         return player;
+    }
+
+    public @Nullable Player getPlayer() {
+        if (this.player.isOnline())
+            return this.player.getPlayer();
+        return null;
     }
 
     public Corpse getCorpse() {
@@ -72,7 +82,7 @@ public class GamePlayer implements IGamePlayer {
     }
 
     public void faintPlayer() {
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) return;
         this.state = PlayerState.FAINTED;
         this.corpse = Death.onFaint(player);
@@ -85,7 +95,7 @@ public class GamePlayer implements IGamePlayer {
     }
 
     public void killPlayer() {
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) return;
         this.state = PlayerState.DEAD;
         this.corpse = null;
@@ -103,7 +113,7 @@ public class GamePlayer implements IGamePlayer {
     public void revive(@Nullable Player reviver, Location reviveLocation, double reviveHealth) {
         this.state = PlayerState.ALIVE;
 
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) {
             LoggerUtil.warning("GamePlayer.revive: attempt to revive offline player");
             return;
@@ -112,6 +122,7 @@ public class GamePlayer implements IGamePlayer {
         player.setHealth(reviveHealth);
         if (reviver != null) {
             game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
+            player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 20 * 10, 4, false, false));
             player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20 * 3, 4, false, false));
             reviver.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));
         }
@@ -131,17 +142,13 @@ public class GamePlayer implements IGamePlayer {
     }
 
     public void refillHealth() {
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) return;
         player.setHealth(EntityUtil.getMaxHeath(player));
     }
 
     public boolean isAlive() {
         return this.state == PlayerState.ALIVE;
-    }
-
-    public static boolean isAttackablePlayer(Entity entity) {
-        return entity instanceof Player player && isAttackable(player);
     }
 
     public static boolean isAttackable(Player player) {
@@ -153,7 +160,7 @@ public class GamePlayer implements IGamePlayer {
     }
 
     public void reset() {
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) return;
 
         this.state = PlayerState.ALIVE;
@@ -164,9 +171,10 @@ public class GamePlayer implements IGamePlayer {
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
-        if (player.getGameMode() != GameMode.SPECTATOR)
+        if (player.getGameMode() == GameMode.ADVENTURE) {
             player.setAllowFlight(false);
-        player.setFlying(false);
+            player.setFlying(false);
+        }
 
         for (PotionEffect effect : player.getActivePotionEffects())
             player.removePotionEffect(effect.getType());
@@ -174,7 +182,7 @@ public class GamePlayer implements IGamePlayer {
     }
 
     public void enableGhostMode() {
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) return;
         player.setInvisible(true);
         player.setGlowing(false);
@@ -195,7 +203,7 @@ public class GamePlayer implements IGamePlayer {
     }
 
     public void disableGhostMode() {
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) return;
         player.setInvisible(false);
         player.setGlowing(true);
@@ -208,14 +216,14 @@ public class GamePlayer implements IGamePlayer {
     }
 
     public void hideToAllPlayers() {
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) return;
         for (Player onlinePlayer : Bukkit.getOnlinePlayers())
             onlinePlayer.hidePlayer(Shotcave.instance, player);
     }
 
     public void showToAllPlayers() {
-        Player player = this.player.getPlayer();
+        Player player = getPlayer();
         if (player == null) return;
         for (Player onlinePlayer : Bukkit.getOnlinePlayers())
             onlinePlayer.showPlayer(Shotcave.instance, player);
@@ -231,7 +239,7 @@ public class GamePlayer implements IGamePlayer {
 
     public boolean giveWeapon(ItemStack itemStack) {
         int maxWeapons = this.getGame().getStructure().getMaxWeapons();
-        Player player = this.getPlayer().getPlayer();
+        Player player = this.getPlayer();
         if (player == null)
             return false;
 
@@ -252,12 +260,39 @@ public class GamePlayer implements IGamePlayer {
         if (WeaponConfigManager.isWeapon(itemStack))
             return this.giveWeapon(itemStack);
 
-        Player player = this.getPlayer().getPlayer();
-
+        Player player = this.getPlayer();
         if (player == null || !this.isAlive())
             return false;
 
         HashMap<Integer, ItemStack> result = player.getInventory().addItem(itemStack);
         return result.isEmpty();
+    }
+
+    @Override
+    public double getHealth() {
+        Player player = getPlayer();
+        if (player == null) return -1;
+        return player.getHealth();
+    }
+
+    @Override
+    public double getMaxHealth() {
+        Player player = getPlayer();
+        if (player == null) return -1;
+        return EntityUtil.getMaxHeath(player);
+    }
+
+    @Override
+    public void setHealth(double health) {
+        Player player = getPlayer();
+        if (player == null) return;
+        player.setHealth(health);
+    }
+
+    @Override
+    public double getSpeed() {
+        Player player = getPlayer();
+        if (player == null) return -1;
+        return player.getWalkSpeed();
     }
 }

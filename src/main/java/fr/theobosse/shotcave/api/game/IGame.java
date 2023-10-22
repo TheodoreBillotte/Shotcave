@@ -56,6 +56,7 @@ public interface IGame {
 
     List<Entity> getEntities();
     List<IGamePlayer> getPlayers();
+    List<String> getPlayerNames();
     List<MazeInfo> getGenerationInfos();
     List<IGamePlayer> getAlivePlayers();
 

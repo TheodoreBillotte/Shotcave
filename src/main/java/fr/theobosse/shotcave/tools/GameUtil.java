@@ -5,6 +5,7 @@ import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.StringUtil;
@@ -51,17 +52,17 @@ public class GameUtil {
 
     /**
      * Does a raytrace to determine the location of melee damage on a specific entity
-     * @param player The player
+     * @param damager The player
      * @param victim The victim
      * @return The location of the damage or `null` if no point was found
      */
     @Nullable
-    public static Location raytraceDamageLocation(Player player, Entity victim) {
-        RayTraceResult result = player.getWorld().rayTraceEntities(
-                player.getEyeLocation(), player.getEyeLocation().getDirection(), 5, 0, (ent) -> (ent == victim)
+    public static Location raytraceDamageLocation(LivingEntity damager, Entity victim) {
+        RayTraceResult result = damager.getWorld().rayTraceEntities(
+                damager.getEyeLocation(), damager.getEyeLocation().getDirection(), 5, 0, (ent) -> (ent == victim)
         );
         if (result != null) {
-            return result.getHitPosition().toLocation(player.getWorld());
+            return result.getHitPosition().toLocation(damager.getWorld());
         }
         return null;
     }

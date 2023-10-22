@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.objects.entities;
 
-import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
@@ -19,29 +18,24 @@ import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.errors.NotAGameLivingEntityException;
-import fr.theobosse.shotcave.objects.Explosion;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
-import org.bukkit.*;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3d;
 
 import java.util.List;
-import java.util.Objects;
 
 import static fr.theobosse.shotcave.configs.MobConfig.FIRE_TYPE_FROST_DAMAGE_MULTIPLIER;
 import static fr.theobosse.shotcave.configs.MobConfig.HEADSHOT_MULTIPLIER;
@@ -51,6 +45,16 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     public GameLivingEntity(Entity entity) throws NotAGameEntityException {
         super(entity);
+
+        if (!(entity instanceof LivingEntity livingEntity))
+            throw new NotAGameLivingEntityException("Entity " + entity.getName() + " (" + entity.getType() + ") is not a living entity");
+        if (mobConfig.getMaxHealth() == -1)
+            throw new NotAGameLivingEntityException("Mob hp property is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
+        this.livingEntity = livingEntity;
+    }
+
+    public GameLivingEntity(Entity entity, IGame game) throws NotAGameEntityException {
+        super(entity, game);
 
         if (!(entity instanceof LivingEntity livingEntity))
             throw new NotAGameLivingEntityException("Entity " + entity.getName() + " (" + entity.getType() + ") is not a living entity");
@@ -85,13 +89,25 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public boolean isFrozen() {
-        return data.containsBoolean("is-frozen") && data.getBoolean("is-frozen");
+    public boolean isDamageInteractionLegal(@Nullable Entity attacker) {
+        return isDamageInteractionLegal(attacker, null);
     }
 
     @Override
-    public boolean isPetrolled() {
-        return data.containsBoolean("is-petrolled") && data.getBoolean("is-petrolled");
+    public boolean isDamageInteractionLegal(@Nullable Entity attacker, @Nullable Location hitLocation) {
+        if (attacker == null)
+            return true;
+
+        if (!(entity instanceof Damageable || entity instanceof Projectile) || !isAlive() ||
+                (attacker instanceof Player player && WeaponConfigManager.getWeapon(player) == null))
+            return false;
+
+        if (hitLocation != null) {
+            if (mobConfig.requiresHeadshot() && !checkHeadshot(hitLocation))
+                return false;
+        }
+
+        return isAlly(attacker) != isAlly();
     }
 
     @Override
@@ -125,16 +141,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public void setPetrolled(boolean petrolled) {
-
-    }
-
-    @Override
-    public void setFrozen(boolean iced) {
-        data.setBoolean("is-frozen", iced);
-    }
-
-    @Override
     public void setHealth(double health) {
         data.setDouble("life", health);
     }
@@ -161,7 +167,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         if (entity.isDead()) return false;
 
         DataContainer data = new DataContainer(entity);
-        if (!data.containsBoolean("is-alive") || !data.getBoolean("is-alive"))
+        if (!isAlive())
             return false;
 
         if (entity instanceof Tameable tameable) {
@@ -179,18 +185,15 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         for (Item item : loots)
             item.setVelocity(new Vector(0, 0, 0));
 
-        if (data.containsString("game")) {
-            IGame game = GameManager.getGame(data.getString("game"));
-            if (game != null) {
-                game.getEntities().removeIf(e -> e.getUniqueId().equals(entity.getUniqueId()) || e.isDead());
-                game.getEntities().addAll(loots);
+        if (game != null) {
+            game.getEntities().removeIf(e -> e.getUniqueId().equals(entity.getUniqueId()) || e.isDead());
+            game.getEntities().addAll(loots);
 
-                if (data.containsBoolean("is-boss") && data.getBoolean("is-boss"))
-                    game.setBoss(null);
+            if (isBoss())
+                game.setBoss(null);
 
-                if (data.containsBoolean("is-important") && data.getBoolean("is-important"))
-                    game.subRemainingMobs(1);
-            }
+            if (isImportant())
+                game.subRemainingMobs(1);
         }
 
         // Call the death event
@@ -211,28 +214,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public boolean isDamageInteractionLegal(@Nullable Entity attacker) {
-        return isDamageInteractionLegal(attacker, null);
-    }
-
-    @Override
-    public boolean isDamageInteractionLegal(@Nullable Entity attacker, @Nullable Location hitLocation) {
-        if (attacker == null)
-            return true;
-
-        if (!(entity instanceof Damageable || entity instanceof Projectile) || !isAlive() ||
-                (attacker instanceof Player player && WeaponConfigManager.getWeapon(player) == null))
-            return false;
-
-        if (hitLocation != null) {
-            if (mobConfig.requiresHeadshot() && !checkHeadshot(hitLocation))
-                return false;
-        }
-
-        return isAlly(attacker) != isAlly();
-    }
-
-    @Override
     public boolean checkHeadshot(Location hitLocation) {
         if (!mobConfig.isHeadshottable() || hitLocation == null)
             return false;
@@ -241,19 +222,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             return (hitLocation.getY() - 0.25 <= y && y <= hitLocation.getY() + 0.25);
         }
         return false;
-    }
-
-    @Override
-    public boolean isAlly() {
-        return (entity instanceof Player || !isEnemy());
-    }
-
-    @Override
-    public boolean isAlly(Entity entity) {
-        if (entity instanceof Player)
-            return true;
-        DataContainer data = new DataContainer(entity);
-        return data.containsBoolean("is-ally") && data.getBoolean("is-ally");
     }
 
     @Override
@@ -293,13 +261,13 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
         Location loc = entity.getLocation();
 
-        if (!data.containsDouble("life")) {
+        if (getHealth() < 0) {
             LoggerUtil.warning("Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
             return;
         }
 
         IGamePlayer gamePlayer = null;
-        IGameEntity enemy = null;
+        IGameEntity enemy;
         if (attacker instanceof Player player) {
             gamePlayer = GameManager.getGamePlayer(player);
 
@@ -309,14 +277,14 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                 Bukkit.getPluginManager().callEvent(event);
                 if (event.isCancelled()) return;
             }
-        } else {
-            enemy = EntityManager.getGameEntity(attacker);
-            if (enemy instanceof IGameLivingEntity livingEnemy) {
-                // Call entity damage entity event
-                GameLivingEntityDamageGameLivingEntityEvent event = new GameLivingEntityDamageGameLivingEntityEvent(this, livingEnemy, amount);
-                Bukkit.getPluginManager().callEvent(event);
-                if (event.isCancelled()) return;
-            }
+        }
+
+        enemy = EntityManager.getGameEntity(attacker);
+        if (enemy instanceof IGameLivingEntity livingEnemy) {
+            // Call entity damage entity event
+            GameLivingEntityDamageGameLivingEntityEvent event = new GameLivingEntityDamageGameLivingEntityEvent(this, livingEnemy, amount);
+            Bukkit.getPluginManager().callEvent(event);
+            if (event.isCancelled()) return;
         }
 
         // Call the game entity damaged event
@@ -346,13 +314,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         if (getHealth() <= 0)
             kill(gamePlayer, reason);
 
-        // Effect interactions TODO: create an effect system
-        if (entity.getFireTicks() > 0 && isPetrolled()) {
-            setPetrolled(false);
-            entity.setVelocity(entity.getVelocity().clone().add(new Vector(GameMath.randomDouble() * 2, 2, GameMath.randomDouble() * 2)));
-            Explosion.spawn(entity.getLocation(), 5, 20, true);
-        }
-
         // Sounds
         if (attacker instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE)) {
             float hitSoundPitch = 1.0f;
@@ -374,6 +335,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             isBonusDamage = true;
         }
 
+        if (reason == DamageReason.MELEE_WEAK) {
+            amount = 1;
+            isBonusDamage = false;
+        }
+
         // TODO: deal more ice damage to fire type enemies
         return new ExtraDamageInfo(amount, isBonusDamage);
     }
@@ -384,108 +350,18 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         if (!isShowHP())
             return;
 
-        double life = getHealth();
-        double maxHp = getMaxHealth();
-        int lifeInt = (int) Math.ceil(life);
+        double health = getHealth();
+        double maxHealth = getMaxHealth();
+        int roundHealth = (int) Math.ceil(health);
+
         entity.setCustomName(Text.format("ui.health-bar",
-                (isEnemy() ? "§r" : "§a") + lifeInt,
+                (isEnemy() ? "§r" : "§a") + roundHealth,
                 UIManager.getBar(
-                        (int) Math.round(life), (int) maxHp,
-                        GameMath.clamp((int) (maxHp / 4), 5, 50),
-                        (life <= maxHp * 0.2) ? "§c" : (isEnemy() ? "§r" : "§a")
+                        (int) Math.round(health), (int) maxHealth,
+                        GameMath.clamp((int) (maxHealth / 4), 5, 50),
+                        (health <= maxHealth * 0.2) ? "§c" : (isEnemy() ? "§r" : "§a")
                 )
         ));
-
-    }
-
-    @Override
-    public void applyIceEffect(Weapon weapon) {
-        if (!(entity instanceof LivingEntity entity))
-            return;
-
-        long startTime = System.currentTimeMillis();
-        int iceLenTicks = weapon.getIceLen();
-        long iceLenMillis = (long) weapon.getIceLen() * 50; // 50 == 1000 / 20
-
-        entity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, iceLenTicks, 3, true, false));
-
-        if (isFrozen())
-            return;
-        setFrozen(true);
-
-        ArmorStand armorStand = DisplayText.spawnFollowingText(
-                entity,
-                new Vector3d(0, entity.getHeight() - 1.9, 0),
-                "",
-                (stand) -> {
-                    stand.setGravity(false);
-                    Objects.requireNonNull(stand.getEquipment()).setHelmet(new ItemStack(Material.ICE));
-                    stand.setRotation(entity.getLocation().getYaw(), entity.getLocation().getPitch());
-                }
-        );
-
-        if (armorStand == null)
-            return;
-
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                if (entity.isDead()) {
-                    this.cancel();
-                    return;
-                }
-                long timeRun = System.currentTimeMillis() - startTime;
-                if (timeRun >= iceLenMillis) {
-                    this.cancel();
-                    setFrozen(false);
-                    armorStand.remove();
-                    entity.removePotionEffect(PotionEffectType.SLOW);
-                    return;
-                }
-
-                damage(entity, 1, DamageReason.FROST);
-                entity.getWorld().spawnParticle(Particle.SNOWFLAKE, entity.getLocation().clone().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
-            }
-        }.runTaskTimer(Shotcave.instance, 0, 10);
-    }
-
-    @Override
-    public void applyPetrolEffect(Weapon weapon) {
-        if (!(entity instanceof LivingEntity entity))
-            return;
-
-        long startTime = System.currentTimeMillis();
-        int iceLenTicks = weapon.getPetrolLen();
-        long iceLenMillis = (long) weapon.getPetrolLen() * 50; // 50 == 1000 / 20
-
-        entity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, iceLenTicks, 1, true, false));
-
-        if (isPetrolled())
-            return;
-        setPetrolled(true);
-
-        // Remove target
-        if (entity instanceof Mob mob && mob.getTarget() != null)
-            mob.setTarget(null);
-
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                if (entity.isDead()) {
-                    this.cancel();
-                    return;
-                }
-                long timeRun = System.currentTimeMillis() - startTime;
-                if (timeRun >= iceLenMillis || !isPetrolled()) {
-                    this.cancel();
-                    setPetrolled(false);
-                    entity.removePotionEffect(PotionEffectType.SLOW);
-                    return;
-                }
-
-                entity.getWorld().spawnParticle(Particle.SQUID_INK, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
-            }
-        }.runTaskTimer(Shotcave.instance, 0, 5);
     }
 
     @Override

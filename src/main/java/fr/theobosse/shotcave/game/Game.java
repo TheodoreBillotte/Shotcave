@@ -8,12 +8,14 @@ import fr.theobosse.shotcave.api.event.game.*;
 import fr.theobosse.shotcave.api.game.*;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
-import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.EntityUtil;
+import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.GameScoreboardManager;
@@ -27,6 +29,7 @@ import org.bukkit.util.Vector;
 import org.joml.Vector3i;
 
 import java.util.*;
+import java.util.logging.Level;
 
 public class Game implements IGame {
 
@@ -59,12 +62,19 @@ public class Game implements IGame {
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
 
     public Game(GameStructure structure, Player host) {
+        GamePlayer h;
         this.queueStart = false;
 
         this.structure = structure;
         this.scoreboardManager = new GameScoreboardManager(this);
         this.players = new ArrayList<>();
-        this.host = new GamePlayer(host, this);
+        try {
+            h = new GamePlayer(host, this);
+        } catch (NotAGameEntityException e) {
+            h = null;
+            LoggerUtil.log(Level.SEVERE, "Failed to create game: " + e.getMessage());
+        }
+        this.host = h;
         this.state = GameState.WAITING;
         this.currentLevel = 0;
         this.runnable = new GameRunnable(this);
@@ -155,12 +165,10 @@ public class Game implements IGame {
             Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
                 beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
                 addGamePlayer(this.host);
-                if (host.getPlayer().isOnline()) {
-                    Player player = host.getPlayer().getPlayer();
-                    if (player == null) return;
-                    teleportToLevel(player);
-                    player.setGameMode(GameMode.ADVENTURE);
-                }
+                Player player = host.getPlayer();
+                if (player == null) return;
+                teleportToLevel(player);
+                player.setGameMode(GameMode.ADVENTURE);
             });
         });
     }
@@ -173,6 +181,14 @@ public class Game implements IGame {
                 farthestGame = game;
         }
         return farthestGame == null ? 0 : farthestGame.getDungeonLoc().getX() + structure.getDungeonSize() + 50;
+    }
+
+    public List<String> getPlayerNames() {
+        ArrayList<String> playerNames = new ArrayList<>(players.size());
+        for (IGamePlayer gamePlayer: players) {
+            playerNames.add(gamePlayer.getName());
+        }
+        return playerNames;
     }
 
     private Vector3i cloneVector(Vector3i vector) {
@@ -291,7 +307,13 @@ public class Game implements IGame {
     }
 
     public void addPlayer(Player player) {
-        GamePlayer gamePlayer = new GamePlayer(player, this);
+        GamePlayer gamePlayer;
+        try {
+            gamePlayer = new GamePlayer(player, this);
+        } catch (NotAGameEntityException e) {
+            LoggerUtil.log(Level.SEVERE, "Failed to add player to game: " + e.getMessage());
+            return;
+        }
         GameManager.addPlayer(gamePlayer);
         gamePlayer.reset();
         player.getInventory().clear();
@@ -302,8 +324,8 @@ public class Game implements IGame {
         GameManager.addPlayer(gamePlayer);
         gamePlayer.reset();
         players.add(gamePlayer);
-        if (gamePlayer.getPlayer().getPlayer() != null)
-            gamePlayer.getPlayer().getPlayer().getInventory().clear();
+        if (gamePlayer.getPlayer() != null)
+            gamePlayer.getPlayer().getInventory().clear();
     }
 
     public void addEntity(Entity entity) {
@@ -315,7 +337,7 @@ public class Game implements IGame {
     }
 
     public void removePlayer(Player player) {
-        Optional<IGamePlayer> optionalGamePlayer = players.stream().filter(filter -> filter.getPlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
+        Optional<IGamePlayer> optionalGamePlayer = players.stream().filter(filter -> filter.getOfflinePlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
         if (optionalGamePlayer.isEmpty()) return;
         IGamePlayer gamePlayer = optionalGamePlayer.get();
         GameManager.removePlayer(gamePlayer);
@@ -351,7 +373,7 @@ public class Game implements IGame {
 
     public IGamePlayer getGamePlayer(Player player) {
         for (IGamePlayer gamePlayer : players) {
-            if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
+            if (gamePlayer.getOfflinePlayer().getUniqueId().equals(player.getUniqueId()))
                 return gamePlayer;
         }
         return null;
@@ -377,9 +399,9 @@ public class Game implements IGame {
         removePlayer(player);
         player.teleport(structure.getLobby());
 
-        Player hostPlayer = getHost().getPlayer().getPlayer();
+        Player hostPlayer = getHost().getPlayer();
         players.forEach(gamePlayer -> {
-            if (!gamePlayer.getPlayer().isOnline()) return;
+            if (gamePlayer.getPlayer() == null) return;
             Player receiver = gamePlayer.getPlayer().getPlayer();
             if (receiver == null) return;
             if (hostPlayer != null)
@@ -405,7 +427,7 @@ public class Game implements IGame {
         }
 
         players.forEach(gamePlayer -> {
-            Player receiver = gamePlayer.getPlayer().getPlayer();
+            Player receiver = gamePlayer.getPlayer();
             if (receiver == null) return;
             Text.sendMessage(receiver, "game.disband");
             receiver.teleport(structure.getLobby());
@@ -420,7 +442,7 @@ public class Game implements IGame {
         Bukkit.getPluginManager().callEvent(event);
         if (event.isCancelled()) return;
 
-        Player host = this.host.getPlayer().getPlayer();
+        Player host = this.host.getPlayer();
         if (host == null) return;
         if (!generationDone) {
             queueStart = true;
@@ -454,7 +476,7 @@ public class Game implements IGame {
         // Setup players
         sendLevelTitle();
         players.forEach(gamePlayer -> {
-            Player player = gamePlayer.getPlayer().getPlayer();
+            Player player = gamePlayer.getPlayer();
             if (player == null) return;
 
             teleportToLevel(player);
@@ -511,7 +533,7 @@ public class Game implements IGame {
             gamePlayer.reset();
             if (gamePlayer.getCorpse() != null)
                 gamePlayer.getCorpse().getRunnable().stop();
-            Player player = gamePlayer.getPlayer().getPlayer();
+            Player player = gamePlayer.getPlayer();
             if (player == null) return;
             player.teleport(structure.getLobby());
             player.setGlowing(false);
@@ -551,7 +573,7 @@ public class Game implements IGame {
         this.broadcast(Text.get("game.dungeon-cleared-chat"));
 
         players.forEach(p -> {
-            Player player = p.getPlayer().getPlayer();
+            Player player = p.getPlayer();
             if (player == null) return;
             player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 10f, 1.7f);
         });
@@ -581,7 +603,7 @@ public class Game implements IGame {
         endPos.setY(info.exit().y);
         broadcast(Text.format("game.boss.spawn", level.getBoss().getName()));
         players.forEach(gamePlayer -> {
-            Player player = gamePlayer.getPlayer().getPlayer();
+            Player player = gamePlayer.getPlayer();
             if (player == null) return;
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
         });
@@ -613,7 +635,7 @@ public class Game implements IGame {
         // Teleport players to the next level
         Location newStart = dungeonLoc.clone().add(info.entrance().x, 0, info.entrance().z);
         players.forEach(gamePlayer -> {
-            Player player = gamePlayer.getPlayer().getPlayer();
+            Player player = gamePlayer.getPlayer();
             if (player == null) return;
             if (gamePlayer.getState() == PlayerState.DEAD) {
                 gamePlayer.revive(null, newStart);
@@ -666,7 +688,7 @@ public class Game implements IGame {
 
     public void broadcast(String message) {
         players.forEach(gamePlayer -> {
-            Player player = gamePlayer.getPlayer().getPlayer();
+            Player player = gamePlayer.getPlayer();
             if (player == null) return;
             player.sendMessage(message);
         });
@@ -678,7 +700,7 @@ public class Game implements IGame {
 
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
         players.forEach(gamePlayer -> {
-                Player player = gamePlayer.getPlayer().getPlayer();
+                Player player = gamePlayer.getPlayer();
                 if (player == null) return;
                 player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
             }

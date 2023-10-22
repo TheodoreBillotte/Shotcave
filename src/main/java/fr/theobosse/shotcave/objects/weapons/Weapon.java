@@ -12,10 +12,7 @@ import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -160,18 +157,6 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         player.setCooldown(itemStack.getType(), Weapon.DEFAULT_MELEE_COOLDOWN);
     }
 
-    public void applyEffects(IGameLivingEntity enemy, Entity victim) {
-        if (this.isFire()) {
-            victim.setFireTicks(getFireLen());
-        }
-        if (this.isIce()) {
-            enemy.applyIceEffect(this);
-        }
-        if (this.isPetrol()) {
-            enemy.applyPetrolEffect(this);
-        }
-    }
-
     public Predicate<Entity> getHitCondition(LivingEntity attacker) {
         return (victim) -> {
             if (victim == attacker)
@@ -179,6 +164,9 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
 
             if (victim instanceof Player)
                 return !(attacker instanceof Player);
+
+            if (victim instanceof Projectile)
+                return true;
 
             IGameLivingEntity livingVictim = EntityManager.getGameLivingEntity(victim);
             if (livingVictim == null)

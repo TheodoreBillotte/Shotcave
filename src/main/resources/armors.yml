@@ -4,11 +4,15 @@ EmeraldCowHead:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/bf42874d35099ace91fcc408ca31739db23ff00da17c6ae7a58283f6f283944c
 
-
 ZombieMinerHead:
   item:
     material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
+
+CorruptedZombieMinerHead:
+  item:
+    material: PLAYER_HEAD
+    skull-url: https://textures.minecraft.net/texture/b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
 
 PlantHead:
   item:
@@ -66,8 +70,8 @@ SoulBurningWitherHead:
 TNTChestplate:
   defense: 3
   item:
-    material: LEATHER_CHESTPLATE
     name: "§6TNT Chestplate"
+    material: LEATHER_CHESTPLATE
     color:
       r: 193
       g: 60
@@ -89,9 +93,9 @@ TNTBoots:
     material: LEATHER_BOOTS
     name: "§6TNT Boots"
     color:
-      r: 128
-      g: 0
-      b: 0
+      r: 193
+      g: 60
+      b: 20
 
 ########################### Red Mushroom Armor ################################
 
@@ -127,9 +131,23 @@ RedMushroomBoots:
 
 ########################### High Vis Armor ################################
 
+HighVisHelmet:
+  defense: 5
+  speed: 5
+  item:
+    material: LEATHER_HELMET
+    name: "§6High Visibility chestplate"
+    color:
+      r: 240
+      g: 110
+      b: 0
+    trim:
+      pattern: COAST
+      material: IRON
+
 HighVisChestplate:
   defense: 5
-  speed: 20
+  speed: 15
   item:
     material: LEATHER_CHESTPLATE
     name: "§6High Visibility chestplate"
@@ -143,6 +161,7 @@ HighVisChestplate:
 
 HighVisLeggings:
   defense: 2
+  speed: 10
   item:
     material: LEATHER_LEGGINGS
     name: "§6High Visibility leggings"
@@ -157,6 +176,7 @@ HighVisLeggings:
 
 HighVisBoots:
   defense: 1
+  speed: 5
   item:
     material: LEATHER_BOOTS
     name: "§6High Visibility boots"
@@ -176,7 +196,7 @@ MinerHead:
     skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
 
 MinerHelmet:
-  defense: 2
+  defense: 1
   item:
     material: LEATHER_HELMET
     name: "§6Miner helmet"
@@ -185,11 +205,11 @@ MinerHelmet:
       g: 67
       b: 54
     trim:
-      pattern: SENTRY
+      pattern: TIDE
       material: GOLD
 
 MinerChestplate:
-  defense: 4
+  defense: 3
   item:
     material: LEATHER_CHESTPLATE
     name: "§6Miner chestplate"
@@ -199,7 +219,7 @@ MinerChestplate:
       b: 46
 
 MinerLeggings:
-  defense: 3
+  defense: 2
   item:
     material: LEATHER_LEGGINGS
     name: "§6Miner leggings"
@@ -209,7 +229,7 @@ MinerLeggings:
       b: 88
 
 MinerBoots:
-  defense: 2
+  defense: 1
   item:
     material: LEATHER_BOOTS
     name: "§6Miner boots"
@@ -224,25 +244,25 @@ AdventurerHelmet:
   item:
     material: CHAINMAIL_HELMET
     name: "§6Adventurer Helmet"
-  defense: 1
+  defense: 2
 
 AdventurerChestplate:
   item:
     material: CHAINMAIL_CHESTPLATE
     name: "§6Adventurer Chestplate"
-  defense: 3
+  defense: 4
 
 AdventurerLeggings:
   item:
     material: CHAINMAIL_LEGGINGS
     name: "§6Adventurer Leggings"
-  defense: 2
+  defense: 3
 
 AdventurerBoots:
   item:
     material: CHAINMAIL_BOOTS
     name: "§6Adventurer Boots"
-  defense: 1
+  defense: 2
 
 ########################### Rookie Armor ################################
 
@@ -292,29 +312,41 @@ RookieBoots:
 
 GunnerHelmet:
   item:
-    material: GOLDEN_HELMET
+    material: IRON_HELMET
     name: "§6Gunner Helmet"
+    trim:
+      pattern: RIB
+      material: REDSTONE
   defense: 2
   bullet-damage: 5
 
 GunnerChestplate:
   item:
-    material: GOLDEN_CHESTPLATE
+    material: IRON_CHESTPLATE
     name: "§6Gunner Chestplate"
+    trim:
+      pattern: EYE
+      material: REDSTONE
   defense: 5
   bullet-damage: 15
 
 GunnerLeggings:
   item:
-    material: GOLDEN_LEGGINGS
+    material: IRON_LEGGINGS
     name: "§6Gunner Leggings"
+    trim:
+      pattern: RIB
+      material: REDSTONE
   defense: 4
   bullet-damage: 10
 
 GunnerBoots:
   item:
-    material: GOLDEN_BOOTS
+    material: IRON_BOOTS
     name: "§6Gunner Boots"
+    trim:
+      pattern: RIB
+      material: REDSTONE
   defense: 1
   bullet-damage: 5
 
@@ -322,121 +354,189 @@ GunnerBoots:
 
 TacticianHelmet:
   item:
-    material: IRON_HELMET
     name: "§6Tactician Helmet"
+    material: LEATHER_HELMET
+    color:
+      r: 40
+      g: 73
+      b: 105
+    trim:
+      pattern: WILD
+      material: LAPIS
   defense: 2
-  cooldown-reduction: 5
+  cooldown-reduction: 10
 
 TacticianChestplate:
   item:
-    material: IRON_CHESTPLATE
     name: "§6Tactician Chestplate"
+    material: LEATHER_CHESTPLATE
+    color:
+      r: 34
+      g: 55
+      b: 92
+    trim:
+      pattern: WILD
+      material: LAPIS
   defense: 5
-  attack-speed: 15
+  cooldown-reduction: 25
+#  attack-speed: 15
 
 TacticianLeggings:
   item:
-    material: IRON_LEGGINGS
     name: "§6Tactician Leggings"
+    material: LEATHER_LEGGINGS
+    color:
+      r: 34
+      g: 55
+      b: 92
+    trim:
+      pattern: WILD
+      material: LAPIS
   defense: 4
-  speed: 10
-  cooldown-reduction: 7
+#  speed: 10
+  cooldown-reduction: 10
 
 TacticianBoots:
   item:
-    material: IRON_BOOTS
     name: "§6Tactician Boots"
+    material: LEATHER_BOOTS
+    color:
+      r: 26
+      g: 36
+      b: 64
+    trim:
+      pattern: WILD
+      material: LAPIS
   defense: 1
-  speed: 5
-  attack-speed: 10
+  cooldown-reduction: 5
+#  speed: 5
+#  attack-speed: 5
 
 ########################### Berserker Armor ################################
 
 BerserkerHelmet:
   item:
-    material: IRON_HELMET
+    material: LEATHER_HELMET
     name: "§6Berserker Helmet"
+    color:
+      r: 59
+      g: 35
+      b: 15
     trim:
       pattern: DUNE
       material: QUARTZ
   defense: 3
-  defense-toughness: 1
+#  defense-toughness: 1
   max-health: 2
+  melee-damage: 5
 
 BerserkerChestplate:
   item:
-    material: IRON_CHESTPLATE
+    material: LEATHER_CHESTPLATE
     name: "§6Berserker Chestplate"
+    color:
+      r: 59
+      g: 35
+      b: 15
     trim:
       pattern: DUNE
       material: QUARTZ
   defense: 8
-  defense-toughness: 1
+#  defense-toughness: 1
   max-health: 4
+  melee-damage: 15
 
 BerserkerLeggings:
   item:
-    material: IRON_LEGGINGS
+    material: LEATHER_LEGGINGS
     name: "§6Berserker Leggings"
+    color:
+      r: 59
+      g: 35
+      b: 15
     trim:
       pattern: DUNE
       material: QUARTZ
   defense: 5
-  melee-damage: 20
+  max-health: 2
+  melee-damage: 10
 
 BerserkerBoots:
   item:
-    material: IRON_BOOTS
+    material: LEATHER_BOOTS
     name: "§6Berserker Boots"
+    color:
+      r: 48
+      g: 25
+      b: 11
     trim:
       pattern: DUNE
       material: QUARTZ
   defense: 2
-  melee-damage: 15
+  max-health: 2
+  melee-damage: 5
 
 ########################### Wizard Armor ################################
 
 WizardHelmet:
   item:
-    material: IRON_HELMET
     name: "§6Wizard Helmet"
+    material: LEATHER_HELMET
+    color:
+      r: 40
+      g: 22
+      b: 66
     trim:
       pattern: VEX
-      material: LAPIS
+      material: AMETHYST
   defense: 1
   cooldown-reduction: 5
+  summon-life-duration: 3
 
 WizardChestplate:
   item:
-    material: IRON_CHESTPLATE
     name: "§6Wizard Chestplate"
+    material: LEATHER_CHESTPLATE
+    color:
+      r: 40
+      g: 22
+      b: 66
     trim:
       pattern: VEX
-      material: LAPIS
+      material: AMETHYST
   defense: 3
   cooldown-reduction: 10
+  summon-life-duration: 10
 
 WizardLeggings:
   item:
-    material: IRON_LEGGINGS
     name: "§6Wizard Leggings"
+    material: LEATHER_LEGGINGS
+    color:
+      r: 40
+      g: 22
+      b: 66
     trim:
       pattern: VEX
-      material: LAPIS
+      material: AMETHYST
   defense: 2
   speed: 10
-  summon-life-duration: 12
+  summon-life-duration: 5
 
 WizardBoots:
   item:
-    material: IRON_BOOTS
     name: "§6Wizard Boots"
+    material: LEATHER_BOOTS
+    color:
+      r: 40
+      g: 22
+      b: 66
     trim:
       pattern: VEX
-      material: LAPIS
+      material: AMETHYST
   defense: 1
   speed: 5
-  summon-life-duration: 7
+  summon-life-duration: 3
 
 ########################### Debug Armor ################################
 

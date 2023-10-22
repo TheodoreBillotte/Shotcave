@@ -385,6 +385,27 @@ PotatoCannon:
       pitch: 1.5
       random-offset: 0.2
 
+PotatoCannonTest:
+  category: projectile
+  projectile: SNOWBALL
+  projectile-material: TRIDENT
+  projectile-speed: 0.5
+  max-ammo: 150
+  damage: 1
+  cooldown: 8
+  number-bullets: 100
+  spread: 400
+  is-ice: true
+  ice-len: 60
+  item:
+    material: "GOLDEN_SHOVEL"
+  sound:
+    shoot:
+      name: ENTITY_GENERIC_EXPLODE
+      volume: 1.0
+      pitch: 1.5
+      random-offset: 0.2
+
 
 FireballLauncher:
   category: projectile

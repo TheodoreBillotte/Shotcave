@@ -1,20 +1,17 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.configs.MobConfig;
-import fr.theobosse.shotcave.objects.entities.RunnableEnemy;
 import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.tools.GameManager;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -75,22 +72,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             for (int i = 1; i <= nbMobSpawned; i++) {
                 IGame game = GameManager.getGame(player);
                 entity = enemy.spawn(player.getLocation(), game);
-
-                if (enemy instanceof RunnableEnemy runnableEnemy && entity != null) {
-                    IGameEntity finalEntity = entity;
-                    new BukkitRunnable() {
-                        @Override
-                        public void run() {
-                            runnableEnemy.run(2, game, finalEntity.getEntity());
-                            if (finalEntity.getEntity().isDead()) {
-                                this.cancel();
-                            }
-                        }
-                    }.runTaskTimer(Shotcave.instance, 0, 2);
-                    player.sendMessage("§6[" + i + "] Warning: this enemy is a runnable enemy, please do not use /mob to summon too many to avoid lag.");
-                }
             }
-
             return true;
         } else {
             player.sendMessage("§cInvalid number of arguments. Usage: /mob [enemy] [number]");

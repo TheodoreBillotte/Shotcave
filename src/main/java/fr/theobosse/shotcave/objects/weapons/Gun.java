@@ -212,9 +212,7 @@ public abstract class Gun extends Weapon implements IGun {
                 itemLore.add(Text.format("weapon.lore.damage-per-shot", getDamage() * this.numberBullets, this.numberBullets, getDamage()), 2);
             }
         }
-//        if (this.numberBullets > 1) {
-//            itemLore.add("§c☃ Bullets per shot: §a" + (int) this.numberBullets);
-//        }
+
         if (this.burstCount > 1 && !this.displayDamagePerSec) {
             itemLore.add(Text.format("weapon.lore.burst", this.burstCount, ((double) this.burstDelay / 20)), 3);
         }

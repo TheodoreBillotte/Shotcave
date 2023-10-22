@@ -178,7 +178,12 @@ public class ItemBuilder {
         }
 
         if (section.contains("trim")) {
-            ((ArmorMeta) meta).setTrim(new ArmorTrim(ConfigUtils.getTrimMaterial(section.getString("trim.material")), ConfigUtils.getTrimPattern(section.getString("trim.pattern"))));
+            ((ArmorMeta) meta).setTrim(
+                    new ArmorTrim(
+                            ConfigUtils.getTrimMaterial(Objects.requireNonNull(Objects.requireNonNull(section.getString("trim.material")))),
+                            ConfigUtils.getTrimPattern(Objects.requireNonNull(Objects.requireNonNull(section.getString("trim.pattern"))))
+                    )
+            );
         }
 
         item.setItemMeta(meta);

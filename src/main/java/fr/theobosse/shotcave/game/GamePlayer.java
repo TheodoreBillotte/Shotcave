@@ -11,7 +11,7 @@ import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
-import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
+import fr.theobosse.shotcave.objects.entities.GameAlly;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import fr.theobosse.shotcave.tools.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
@@ -27,7 +27,7 @@ import org.bukkit.potion.PotionEffectType;
 import javax.annotation.Nullable;
 import java.util.HashMap;
 
-public class GamePlayer extends GameLivingEntity implements IGamePlayer {
+public class GamePlayer extends GameAlly implements IGamePlayer {
 
     private final OfflinePlayer player;
     private final Game game;
@@ -147,6 +147,7 @@ public class GamePlayer extends GameLivingEntity implements IGamePlayer {
         player.setHealth(EntityUtil.getMaxHeath(player));
     }
 
+    @Override
     public boolean isAlive() {
         return this.state == PlayerState.ALIVE;
     }
@@ -189,6 +190,7 @@ public class GamePlayer extends GameLivingEntity implements IGamePlayer {
         player.setAllowFlight(true);
         player.setFlying(true);
         player.setCollidable(false);
+        player.setInvulnerable(true);
 
         hideToAllPlayers();
 
@@ -207,9 +209,12 @@ public class GamePlayer extends GameLivingEntity implements IGamePlayer {
         if (player == null) return;
         player.setInvisible(false);
         player.setGlowing(true);
-        player.setAllowFlight(false);
-        player.setFlying(false);
+        if (player.getGameMode() == GameMode.ADVENTURE) {
+            player.setAllowFlight(false);
+            player.setFlying(false);
+        }
         player.setCollidable(true);
+        player.setInvulnerable(false);
 
         showToAllPlayers();
         isGhost = false;

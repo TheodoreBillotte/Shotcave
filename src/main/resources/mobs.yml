@@ -171,7 +171,17 @@ ShulkerHead:
   is-headshottable: true
   requires-headshot: true
   head-size: 0.25 #0.2 #0.1875
-  particle: END_ROD
+  particle:
+    type: END_ROD
+    offset:
+      x: 0
+      y: 0.5
+      z: 0
+    location:
+      x: 0
+      y: 0.5
+      z: 0
+    count: 7
   equipment:
     helmet:
       type: ITEM
@@ -486,7 +496,7 @@ SuperSilverfish:
   speed: 1.5
   entity-type: SILVERFISH
   is-enemy: false
-  mob-life-duration: 200
+  lifespan: 200
   is-headshottable: false
 
 
@@ -574,7 +584,17 @@ BurningSkeletonWeak:
   damage: 7
   speed: 1.1
   knockback: 0
-  particle: SOUL_FIRE_FLAME
+  particle:
+    type: SOUL_FIRE_FLAME
+    offset:
+      x: .25
+      y: .75
+      z: .25
+    location:
+      x: 0
+      y: 2
+      z: 0
+    count: 10
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-generic
@@ -613,7 +633,17 @@ BurningSkeleton:
   damage: 7
   speed: 1.1
   knockback: 0
-  particle: FLAME
+  particle:
+    type: FLAME
+    offset:
+      x: .25
+      y: .75
+      z: .25
+    location:
+      x: 0
+      y: 2
+      z: 0
+    count: 7
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-boss
@@ -633,7 +663,17 @@ Broodmother:
   name: "§4Broodmother"
   damage: 5
   knockback: 0
-  particle: VILLAGER_ANGRY
+  particle:
+    type: VILLAGER_ANGRY
+    offset:
+      x: .5
+      y: .5
+      z: .5
+    location:
+      x: 0
+      y: .25
+      z: 0
+    count: 12
   speed: 1.5
   entity-type: SPIDER
   climbless: true
@@ -659,13 +699,24 @@ Broodmother:
   death-spawn:
     mob-id: BabySpider
     amount: 15~20
+
 CorruptedMiner:
   hp: 250
   name: "§4Corrupted Miner"
   damage: 5
   speed: 1.5
   knockback: 0
-  particle: VILLAGER_ANGRY
+  particle:
+    type: VILLAGER_ANGRY
+    offset:
+      x: .25
+      y: 1
+      z: .25
+    location:
+      x: 0
+      y: 1.25
+      z: 0
+    count: 7
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-boss
@@ -778,14 +829,23 @@ SlimeSporeBoss:
   enemy-class: SporeBoss
   damage: 10
   knockback: 0
-  particle: VILLAGER_ANGRY
+  particle:
+    type: VILLAGER_ANGRY
+    offset:
+      x: 2
+      y: 2
+      z: 2
+    location:
+      x: 0
+      y: 2
+      z: 0
+    count: 20
   speed: 1.5
   entity-type: SLIME
   size: 5
   is-enemy: true
   loot-id: loot-boss
   is-headshottable: false
-
 
 BabySlimeSpore:
   hp: 5

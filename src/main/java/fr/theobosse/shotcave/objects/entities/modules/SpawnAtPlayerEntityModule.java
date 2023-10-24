@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
+import fr.theobosse.shotcave.api.entities.IGameAlly;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
@@ -9,7 +10,6 @@ import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Player;
 import org.joml.Vector2i;
 
 public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
@@ -39,12 +39,12 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
         if (gameEntity.getEntity().getTicksLived() % cooldown != 0) return;
         if (Math.random() > spawnChance) return;
 
-        Player nearbyPlayer = GameUtil.getNearestAttackablePlayer(gameEntity.getEntity(), range);
-        if (nearbyPlayer == null) return;
+        IGameAlly nearbyAlly = GameUtil.getNearestAttackableAlly(gameEntity.getEntity(), range);
+        if (nearbyAlly == null) return;
 
         int amount = GameMath.randint(this.amount);
         for (int i = 0; i < amount; i++) {
-            mob.spawn(nearbyPlayer.getLocation(), gameEntity.getGame(), gameEntity.isBoss(), null, gameEntity.isImportant());
+            mob.spawn(nearbyAlly.getEntity().getLocation(), gameEntity.getGame(), gameEntity.isBoss(), null, gameEntity.isImportant());
         }
     }
 }

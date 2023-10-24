@@ -116,6 +116,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModule("player-spawn", SpawnAtPlayerEntityModule.class);
         GameEntityModuleManager.addModule("dynamite", DynamiteEntityModule.class);
         GameEntityModuleManager.addModule("cloud", CloudEntityModule.class);
+        GameEntityModuleManager.addModule("particle", ParticleEntityModule.class);
+        GameEntityModuleManager.addModule("lifespan", LifespanEntityModule.class);
 
         // PHASES
         GameEntityModuleManager.addModule("time-phases", TimePhaseEntityModule.class);

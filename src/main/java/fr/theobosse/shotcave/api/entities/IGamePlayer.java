@@ -10,7 +10,7 @@ import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
 
-public interface IGamePlayer extends IGameLivingEntity {
+public interface IGamePlayer extends IGameAlly {
 
     IGame getGame();
 

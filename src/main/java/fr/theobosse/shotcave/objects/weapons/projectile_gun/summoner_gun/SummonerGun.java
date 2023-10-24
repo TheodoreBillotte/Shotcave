@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun;
 import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.objects.entities.modules.LifespanEntityModule;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -46,9 +47,20 @@ public class SummonerGun extends ProjectileGun {
             itemLore.add(Text.get("weapon.lore.ally.invalid"), 12);
             return;
         }
+
+        int lifespan = 0;
+        if (mob.getModules() != null) {
+            for (int i = 0; i < mob.getModules().size(); i++) {
+                if (mob.getModules().get(i) instanceof LifespanEntityModule) {
+                    lifespan = ((LifespanEntityModule) mob.getModules().get(i)).getLifespan();
+                    break;
+                }
+            }
+        }
+
         itemLore.add(Text.format("weapon.lore.ally.damage", this.mob.getDamage()), 12);
         itemLore.add(Text.format("weapon.lore.ally.health", (int) this.mob.getMaxHealth()), 12);
-        itemLore.add(Text.format("weapon.lore.ally.lifespan", ((double) this.mob.getLifespan() / 20)), 12);
+        itemLore.add(Text.format("weapon.lore.ally.lifespan", ((double) lifespan / 20)), 12);
     }
 
     @Override

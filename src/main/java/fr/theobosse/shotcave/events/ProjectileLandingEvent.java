@@ -66,21 +66,20 @@ public class ProjectileLandingEvent implements Listener {
             }
         }
 
-        if (!projData.containsString("summon-mob")) return;
+        if (!projData.containsString("summon-mob"))
+            return;
 
         MobConfig enemy = MobConfigManager.getConfigEntity(projData.getString("summon-mob"));
         Player player = shooter instanceof Player ? (Player) shooter : null;
 
-        if (player == null) return;
-        if (enemy == null) return;
+        if (player == null || enemy == null)
+            return;
 
         IGame game = GameManager.getGame(player);
         IGameEntity ally = enemy.spawn(location, game, player);
 
-        if (ally != null && ally.getEntity() instanceof Tameable tameable) {
+        if (ally != null && ally.getEntity() instanceof Tameable tameable)
             tameable.setOwner(player);
-        }
-
         projectileEntity.remove();
     }
 }

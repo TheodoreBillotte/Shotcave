@@ -10,7 +10,6 @@ import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.tools.GameManager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
 
 public class GameEntity implements IGameEntity {
 
@@ -84,7 +83,7 @@ public class GameEntity implements IGameEntity {
 
     @Override
     public boolean isEnemy() {
-        return data.getBoolean("is-enemy");
+        return mobConfig.isEnemy();
     }
 
     @Override
@@ -124,14 +123,6 @@ public class GameEntity implements IGameEntity {
 
     @Override
     public boolean isAlly() {
-        return (entity instanceof Player || !isEnemy());
-    }
-
-    @Override
-    public boolean isAlly(Entity entity) {
-        if (entity instanceof Player)
-            return true;
-        DataContainer data = new DataContainer(entity);
-        return data.containsBoolean("is-ally") && data.getBoolean("is-ally");
+        return !isEnemy();
     }
 }

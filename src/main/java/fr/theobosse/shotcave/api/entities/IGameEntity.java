@@ -20,17 +20,10 @@ public interface IGameEntity {
     boolean isHeadshottable();
     boolean isInvisible();
     boolean isEnemy();
+    boolean isAlly();
     boolean isBoss();
     boolean isAlive();
     boolean isImportant();
-
-
-    /*
-     *   If true, the entity will be an Enemy
-     *   If false, the entity will be an Ally
-     */
-    boolean isAlly();
-    boolean isAlly(Entity entity);
 
     void remove();
 }

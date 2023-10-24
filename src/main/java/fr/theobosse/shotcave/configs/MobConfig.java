@@ -1,20 +1,16 @@
 package fr.theobosse.shotcave.configs;
 
-import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGameAlly;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.manager.*;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.loot.LootTableManager;
-import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
@@ -30,7 +26,6 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
@@ -56,10 +51,8 @@ public class MobConfig implements IMobConfig {
     private final boolean isEnemy;
     private final boolean isBaby;
     private final boolean isInvisible;
-    private final int lifespan;
     private final LootTableManager lootTableManager;
     private final double knockback;
-    private final Particle particle;
     private final String passengerId;
     private final boolean showHP;
     private final double range;
@@ -81,7 +74,6 @@ public class MobConfig implements IMobConfig {
         this.isEnemy = config.getBoolean("is-enemy", true);
 
         this.life = config.getInt("hp", -1);
-        this.lifespan = config.getInt("mob-life-duration", -1);
         this.damage = config.getInt("damage", 1);
         this.speed = config.getDouble("speed", 1.0);
         this.knockback = config.getDouble("knockback", .4);
@@ -106,7 +98,6 @@ public class MobConfig implements IMobConfig {
             particleValue = null;
         }
 
-        this.particle = particleValue;
         this.showHP = config.getBoolean("show-hp", true);
 
         if (config.contains("loot-id")) {
@@ -179,10 +170,7 @@ public class MobConfig implements IMobConfig {
         dataContainer.setString("type", "enemy");
         dataContainer.setString("id", id);
         dataContainer.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
-        dataContainer.setBoolean("is-enemy", isEnemy);
         dataContainer.setBoolean("is-boss", isBoss);
-        dataContainer.setBoolean("is-frozen", false);
-        dataContainer.setBoolean("is-petrolled", false);
         dataContainer.setBoolean("show-hp", this.showHP);
 
         dataContainer.setBoolean("is-shooter", false);
@@ -240,17 +228,6 @@ public class MobConfig implements IMobConfig {
             game.addRemainingMobs(1);
         }
 
-        if (particle != null) {
-            new BukkitRunnable() {
-                @Override
-                public void run() {
-                    entity.getWorld().spawnParticle(particle, entity.getLocation().add(0, entity.getHeight() / 2, 0), 7, 0.25, entity.getHeight() / 2, 0.25, 0);
-                    if (entity.isDead()) {
-                        this.cancel();
-                    }
-                }
-            }.runTaskTimer(Shotcave.instance, 0, 5);
-        }
         ////////////////////////////////////////////////
         // From this point on, only properties of Mob //
         ////////////////////////////////////////////////
@@ -258,8 +235,9 @@ public class MobConfig implements IMobConfig {
         if (gameEntity == null)
             throw new NotAGameEntityException("Entity '" + entity.getType() + "' is not a GameEntity");
 
-        if (!(entity instanceof Mob mob) || !(gameEntity instanceof GameLivingEntity gameLivingEntity))
+        if (!(gameEntity instanceof GameLivingEntity gameLivingEntity))
             return gameEntity;
+        LivingEntity mob = gameLivingEntity.getLivingEntity();
 
         // Custom name
         gameLivingEntity.updateName();
@@ -288,66 +266,21 @@ public class MobConfig implements IMobConfig {
             if (passengerEnemy != null) {
                 IGameEntity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
                 entity.addPassenger(passenger.getEntity());
-
             } else {
                 LoggerUtil.warning("Enemy.spawn: passenger for enemy '" + this.name + "' cannot be found ('" + this.passengerId + "')");
             }
         }
 
-        IGamePlayer gameSummoner;
         // Summoned allies lifespan
-        int lifeDuration = lifespan;
-        if (summoner instanceof Player player) {
-            lifeDuration = (int) (lifespan * (1 + Armor.getSummonLifeDuration(summoner) / 100));
-            gameSummoner = GameManager.getGamePlayer(player);
-        } else {
-            gameSummoner = null;
-        }
-
-        if (lifespan != -1) {
-            final int[] mobLifeDurationLeft = {lifeDuration};
-            DisplayText.spawnFollowingText(mob, new Vector3d(0, mob.getHeight() + .3, 0), " ", (as) -> {
-                as.setCustomName(String.format("⌚ %.2f", (float) mobLifeDurationLeft[0] / 20));
-                mobLifeDurationLeft[0]--;
-                if (mobLifeDurationLeft[0] <= 0) {
-                    as.remove();
-                    gameLivingEntity.kill(gameSummoner, DamageReason.NATURAL);
-                }
-
-                if (mob instanceof Wolf wolf && wolf.isSitting()) {
-                    wolf.setSitting(false);
-                }
-
-                if (!isEnemy && (mob.getTarget() == null || mob.getTarget().isDead())) {
-
-                    Entity closestEnemy = null;
-                    double distMin = 100;
-
-                    for (Entity nearbyEntity : mob.getNearbyEntities(10, 2, 10)) {
-                        double newdist = nearbyEntity.getLocation().distance(mob.getLocation());
-
-                        if (newdist > distMin || !(nearbyEntity instanceof LivingEntity) || nearbyEntity == mob
-                                || nearbyEntity.isDead() || nearbyEntity instanceof Player)
-                            continue;
-
-                        IGameLivingEntity nearbyEnemy = EntityManager.getGameLivingEntity(nearbyEntity);
-
-                        if (nearbyEnemy != null && nearbyEnemy.isEnemy()) {
-                            distMin = newdist;
-                            closestEnemy = nearbyEntity;
-                        }
-                        mob.setTarget((LivingEntity) closestEnemy);
-                    }
-                }
-            });
-        }
+        if (summoner instanceof Player player && gameLivingEntity instanceof IGameAlly ally)
+            ally.setSummoner(GameManager.getGamePlayer(player));
 
         // Equipment
         this.setMobEquipment(dataContainer, mob);
         return gameEntity;
     }
 
-    private void setMobEquipment(DataContainer dataContainer, Mob mob) {
+    private void setMobEquipment(DataContainer dataContainer, LivingEntity mob) {
         if (mob.getEquipment() == null)
             return;
 
@@ -404,10 +337,6 @@ public class MobConfig implements IMobConfig {
         return damage;
     }
 
-    public int getLifespan() {
-        return lifespan;
-    }
-
     public double getMaxHealth() {
         return life;
     }
@@ -434,10 +363,6 @@ public class MobConfig implements IMobConfig {
 
     public double getHeadSize() {
         return headSize;
-    }
-
-    public Particle getParticle() {
-        return particle;
     }
 
     public String getPassengerId() {

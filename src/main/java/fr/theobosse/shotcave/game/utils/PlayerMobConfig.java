@@ -8,7 +8,6 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -65,12 +64,7 @@ public class PlayerMobConfig implements IMobConfig {
 
     @Override
     public int getDamage() {
-        return 0;
-    }
-
-    @Override
-    public int getLifespan() {
-        return 0;
+        return 1;
     }
 
     @Override
@@ -129,23 +123,14 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public void addModule(GameEntityModule module) {
-
-    }
+    public void addModule(GameEntityModule module) {  }
 
     @Override
-    public void addUpdateModule(GameEntityModule module) {
-
-    }
+    public void addUpdateModule(GameEntityModule module) {  }
 
     @Override
     public EntityType getEntityType() {
-        return null;
-    }
-
-    @Override
-    public Particle getParticle() {
-        return null;
+        return EntityType.PLAYER;
     }
 
     @Override

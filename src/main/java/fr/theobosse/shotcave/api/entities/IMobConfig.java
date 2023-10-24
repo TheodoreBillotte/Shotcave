@@ -5,7 +5,6 @@ import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -25,7 +24,6 @@ public interface IMobConfig {
     double getHeadSize();
 
     int getDamage();
-    int getLifespan();
 
     boolean isEnemy();
     boolean isBaby();
@@ -44,7 +42,6 @@ public interface IMobConfig {
     void addUpdateModule(GameEntityModule module);
 
     EntityType getEntityType();
-    Particle getParticle();
     ILootTableManager getLootTableManager();
 
     IGameEntity spawn(Location loc, IGame game);

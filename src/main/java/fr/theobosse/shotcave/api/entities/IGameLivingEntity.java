@@ -4,7 +4,6 @@ import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
@@ -22,13 +21,6 @@ public interface IGameLivingEntity extends IGameEntity {
 
     LivingEntity getLivingEntity();
     ILootTableManager getLootTableManager();
-
-
-    /*
-    *   Particles that will be spawned around the entity
-    */
-    Particle getParticle();
-
 
     void setBaseSpeed();
     void setSpeed(double speed);

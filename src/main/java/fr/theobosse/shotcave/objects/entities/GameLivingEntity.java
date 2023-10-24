@@ -107,17 +107,13 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                 return false;
         }
 
-        return isAlly(attacker) != isAlly();
+        IGameEntity gameEntity = EntityManager.getGameEntity(attacker);
+        return gameEntity != null && gameEntity.isAlly() != isAlly();
     }
 
     @Override
     public ILootTableManager getLootTableManager() {
         return mobConfig.getLootTableManager();
-    }
-
-    @Override
-    public Particle getParticle() {
-        return mobConfig.getParticle();
     }
 
     @Override

@@ -1,12 +1,14 @@
 package fr.theobosse.shotcave.tools;
 
-import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.api.entities.IGameAlly;
+import fr.theobosse.shotcave.api.entities.IGameEnemy;
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.manager.EntityManager;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.StringUtil;
 import org.bukkit.util.Vector;
@@ -76,20 +78,39 @@ public class GameUtil {
         return inputLoc.clone().setDirection(direction);
     }
 
-    public static Player getNearestAttackablePlayer(Entity entity, double range) {
-        Player nearest = null;
+    public static IGameAlly getNearestAttackableAlly(Entity entity, double range) {
+        IGameAlly nearest = null;
         double nearestDist = Double.POSITIVE_INFINITY;
+
         for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
-            if (!(nearbyEnt instanceof Player player))
-                continue;
-            if (!GamePlayer.isAttackable(player))
-                continue;
-            double distSqr = player.getLocation().distanceSquared(entity.getLocation());
-            if (distSqr > range*range)
+            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntity(nearbyEnt);
+            if (!(nearbyGameEnt instanceof IGameAlly ally) || !ally.isAlive())
                 continue;
 
+            double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
+
             if (distSqr < nearestDist) {
-                nearest = player;
+                nearest = ally;
+                nearestDist = distSqr;
+            }
+        }
+        return nearest;
+    }
+
+    public static IGameEnemy getNearestAttackableEnemy(Entity entity, double range)
+    {
+        IGameEnemy nearest = null;
+        double nearestDist = Double.POSITIVE_INFINITY;
+
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntity(nearbyEnt);
+            if (!(nearbyGameEnt instanceof IGameEnemy enemy) || !nearbyGameEnt.isAlive())
+                continue;
+
+            double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
+
+            if (distSqr < nearestDist) {
+                nearest = enemy;
                 nearestDist = distSqr;
             }
         }

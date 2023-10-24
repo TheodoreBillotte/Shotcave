@@ -47,7 +47,7 @@ public class ShootEntityModule extends GameEntityUpdateModule {
         if (!(gameEntity.getEntity() instanceof Mob mob)) return;
 
         Location dartLocation = mob.getLocation().clone();
-        Entity target = GameUtil.getNearestAttackablePlayer(mob, range);
+        Entity target = GameUtil.getNearestAttackableAlly(mob, range).getEntity();
         if (target == null) return;
 
         dartLocation = GameUtil.getLocationPointingAt(dartLocation, target);

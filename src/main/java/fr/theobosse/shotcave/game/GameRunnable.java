@@ -1,8 +1,6 @@
 package fr.theobosse.shotcave.game;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.entities.IMobConfig;
+import fr.theobosse.shotcave.api.entities.*;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
@@ -13,6 +11,7 @@ import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.GameMath;
+import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.boss.BarColor;
 import org.bukkit.entity.Entity;
@@ -65,6 +64,12 @@ public class GameRunnable extends BukkitRunnable {
 
             // Update entity modules
             gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
+
+            if (gameEntity instanceof IGameAlly ally && entity instanceof Mob mob) {
+                IGameLivingEntity target = EntityManager.getGameLivingEntity(mob.getTarget());
+                if (target == null || target.isAlly())
+                    mob.setTarget(GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange()).getLivingEntity());
+            }
 
             // Make enemies use guns
             if (entity instanceof Mob mob && mob.getEquipment() != null) {
@@ -130,6 +135,7 @@ public class GameRunnable extends BukkitRunnable {
                 Player player = gamePlayer.getPlayer();
                 if (player == null || player.isDead() || gamePlayer.isGhost())
                     continue;
+
                 if (player.getLocation().getBlockY() < info.exit().y - 1) {
                     state = LevelState.CLEARING;
                     game.nextLevel();
@@ -140,7 +146,6 @@ public class GameRunnable extends BukkitRunnable {
     }
 
     private void updateBossBar(double percentageKilled) {
-
         if (state.equals(LevelState.CLEARING)) {
             game.getProgressBossBar().setProgress(GameMath.clamp(percentageKilled, 0, 1));
             game.getProgressBossBar().setColor(BarColor.YELLOW);
@@ -150,14 +155,14 @@ public class GameRunnable extends BukkitRunnable {
         if (state.equals(LevelState.BOSS)) {
             if (game.getBoss() == null)
                 return;
-            IMobConfig enemy = game.getBoss().getMobConfig();
 
-            if (enemy != null && game.getBoss() instanceof Mob) {
-                game.getProgressBossBar().setColor(BarColor.RED);
+            IMobConfig enemy = game.getBoss().getMobConfig();
+            game.getProgressBossBar().setColor(BarColor.RED);
+
+            if (enemy != null && game.getBoss() != null) {
                 game.getProgressBossBar().setProgress(game.getBoss().getHealth() / enemy.getMaxHealth());
                 game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) game.getBoss().getHealth() + " ❤");
             } else {
-                game.getProgressBossBar().setColor(BarColor.RED);
                 game.getProgressBossBar().setProgress(0);
                 game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));
             }

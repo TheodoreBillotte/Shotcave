@@ -231,6 +231,7 @@ public class MobConfig implements IMobConfig {
         ////////////////////////////////////////////////
         // From this point on, only properties of Mob //
         ////////////////////////////////////////////////
+
         IGameEntity gameEntity = EntityManager.getGameEntity(entity);
         if (gameEntity == null)
             throw new NotAGameEntityException("Entity '" + entity.getType() + "' is not a GameEntity");

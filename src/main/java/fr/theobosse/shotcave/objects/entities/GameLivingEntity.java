@@ -14,7 +14,6 @@ import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.api.manager.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.errors.NotAGameLivingEntityException;
@@ -98,8 +97,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         if (attacker == null)
             return true;
 
-        if (!(entity instanceof Damageable || entity instanceof Projectile) || !isAlive() ||
-                (attacker instanceof Player player && WeaponConfigManager.getWeapon(player) == null))
+        if (!(entity instanceof Damageable || entity instanceof Projectile) || !isAlive())
             return false;
 
         if (hitLocation != null) {

@@ -67,8 +67,6 @@ public class EnemiesEvent implements Listener {
             boolean success = onEntityDamageByEntityEvent(entityEvent, victim, damage);
             if (!success)
                 return;
-
-
         } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
             // Called when Enemy.damage is called manually (for example, a raycast gun shoots a player, etc.)
             // For now, this intentionally does nothing.
@@ -101,11 +99,11 @@ public class EnemiesEvent implements Listener {
             return false;
         }
 
-        // Disable melee attacks from non-weapons
+        // Check if damager has a weapon
         Weapon weapon = WeaponConfigManager.getWeapon(damager);
         if (weapon == null) {
-            event.setCancelled(true);
-            return false;
+            victimEnemy.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);
+            return true;
         }
 
         // Cancel damage event if cooldown still active

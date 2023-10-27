@@ -11,13 +11,16 @@ import org.bukkit.entity.Shulker;
 
 public class ColorableEntityModule extends GameEntityModule {
 
-    private final DyeColor color;
+    private DyeColor color;
 
     public ColorableEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
+    @Override
+    public void onLoad() {
         DyeColor c;
-        String colorStr = section.getString("color", null);
+        String colorStr = getSection().getString("color", null);
         if (colorStr == null)
             c = null;
         else

@@ -9,12 +9,15 @@ import org.bukkit.entity.Entity;
 import org.joml.Vector3d;
 
 public class LifespanEntityModule extends GameEntityUpdateModule {
-    private final int lifespan;
+    private int lifespan;
 
     public LifespanEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.lifespan = section.getInt("lifespan", 100);
+    @Override
+    public void onLoad() {
+        this.lifespan = getSection().getInt("lifespan", 100);
     }
 
     @Override

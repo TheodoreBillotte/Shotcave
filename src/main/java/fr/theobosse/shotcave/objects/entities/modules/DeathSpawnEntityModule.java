@@ -12,15 +12,18 @@ import org.bukkit.entity.LivingEntity;
 import org.joml.Vector2i;
 
 public class DeathSpawnEntityModule extends GameEntityModule {
-    private final MobConfig mobToSPawn;
-    private final Vector2i amountRange;
+    private MobConfig mobToSPawn;
+    private Vector2i amountRange;
 
     public DeathSpawnEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.mobToSPawn = MobConfigManager.getConfigEntity(section.getString("mob-id", "[NO ID]"));
+    @Override
+    public void onLoad() {
+        this.mobToSPawn = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[NO ID]"));
         if (mobToSPawn == null) {
-            LoggerUtil.warning("Mob id " + section.getString("mob-id") + " not found for DeathSpawnEntityModule");
+            LoggerUtil.warning("Mob id " + getSection().getString("mob-id") + " not found for DeathSpawnEntityModule");
         }
         this.amountRange = ConfigUtils.getRange(getSection(), "amount");
     }

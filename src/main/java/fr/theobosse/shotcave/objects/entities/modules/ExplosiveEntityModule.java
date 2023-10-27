@@ -10,16 +10,19 @@ import fr.theobosse.shotcave.objects.Explosion;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class ExplosiveEntityModule extends GameEntityModule {
-    private final double explosionRange;
-    private final double explosionDamage;
-    private final boolean chainReaction;
+    private double explosionRange;
+    private double explosionDamage;
+    private boolean chainReaction;
 
     public ExplosiveEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.explosionRange = section.getDouble("range", 5.0);
-        this.explosionDamage = section.getDouble("damage", 15.0);
-        this.chainReaction = section.getBoolean("chain-reaction", false);
+    @Override
+    public void onLoad() {
+        this.explosionRange = getSection().getDouble("range", 5.0);
+        this.explosionDamage = getSection().getDouble("damage", 15.0);
+        this.chainReaction = getSection().getBoolean("chain-reaction", false);
     }
 
     @Override

@@ -107,18 +107,6 @@ public class MobConfig implements IMobConfig {
         } else {
             this.lootTableManager = new LootTableManager();
         }
-
-        // Modules
-        for (String module : GameEntityModuleManager.getModuleNames()) {
-            if (config.contains(module)) {
-                ConfigurationSection section = config.getConfigurationSection(module);
-                GameEntityModule moduleInstance = GameEntityModuleManager.getModule(module, section != null ? section : config);
-                this.modules.add(moduleInstance);
-
-                if (moduleInstance instanceof GameEntityUpdateModule updateModule)
-                    this.updateModules.add(updateModule);
-            }
-        }
     }
 
     public IGameEntity spawn(Location loc, IGame game) {
@@ -422,4 +410,22 @@ public class MobConfig implements IMobConfig {
         this.updateModules.add((GameEntityUpdateModule) module);
     }
 
+    @Override
+    public void loadModule(Class<? extends GameEntityModule> moduleClass) {
+        for (GameEntityModule module : this.modules) {
+            if (module.getClass().equals(moduleClass)) {
+                module.onLoad();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public boolean hasModule(Class<? extends GameEntityModule> moduleClass) {
+        for (GameEntityModule module : this.modules) {
+            if (module.getClass().equals(moduleClass))
+                return true;
+        }
+        return false;
+    }
 }

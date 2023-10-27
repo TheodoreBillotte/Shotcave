@@ -123,10 +123,20 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
+    public boolean hasModule(Class<? extends GameEntityModule> moduleClass) {
+        return false;
+    }
+
+    @Override
     public void addModule(GameEntityModule module) {  }
 
     @Override
     public void addUpdateModule(GameEntityModule module) {  }
+
+    @Override
+    public void loadModule(Class<? extends GameEntityModule> moduleClass) {
+
+    }
 
     @Override
     public EntityType getEntityType() {

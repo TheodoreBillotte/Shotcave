@@ -19,37 +19,40 @@ import org.joml.Vector2i;
 
 public class LeapEntityModule extends GameEntityUpdateModule {
 
-    private final int cooldown;
-    private final int range;
-    private final Vector2i amount;
-    private final MobConfig mobToSpawn;
+    private int cooldown;
+    private int range;
+    private Vector2i amount;
+    private MobConfig mobToSpawn;
 
-    private final double spawnedHeight;
-    private final double spawnedVelocity;
+    private double spawnedHeight;
+    private double spawnedVelocity;
 
-    private final double entityHeight;
-    private final double entityVelocity;
+    private double entityHeight;
+    private double entityVelocity;
 
-    private final Vector spawnOffset;
+    private Vector spawnOffset;
 
     public LeapEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.cooldown = section.getInt("cooldown", 100);
-        this.range = section.getInt("range", 5);
-        this.mobToSpawn = MobConfigManager.getConfigEntity(section.getString("mob-id", "[mob-id]"));
-        this.amount = ConfigUtils.getRange(section, "amount");
+    @Override
+    public void onLoad() {
+        this.cooldown = getSection().getInt("cooldown", 100);
+        this.range = getSection().getInt("range", 5);
+        this.mobToSpawn = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[mob-id]"));
+        this.amount = ConfigUtils.getRange(getSection(), "amount");
 
-        this.spawnedHeight = section.getDouble("power.spawned.height", 2);
-        this.spawnedVelocity = section.getDouble("power.spawned.velocity", 1.4);
+        this.spawnedHeight = getSection().getDouble("power.spawned.height", 2);
+        this.spawnedVelocity = getSection().getDouble("power.spawned.velocity", 1.4);
 
-        this.entityHeight = section.getDouble("power.entity.height", 2);
-        this.entityVelocity = section.getDouble("power.entity.velocity", 1.4);
+        this.entityHeight = getSection().getDouble("power.entity.height", 2);
+        this.entityVelocity = getSection().getDouble("power.entity.velocity", 1.4);
 
-        this.spawnOffset = ConfigUtils.getVector(section.getConfigurationSection("spawn-offset"));
+        this.spawnOffset = ConfigUtils.getVector(getSection().getConfigurationSection("spawn-offset"));
 
         if (mobToSpawn == null) {
-            LoggerUtil.warning("LeapEntityModule: mob-id is not valid for " + section.getCurrentPath());
+            LoggerUtil.warning("LeapEntityModule: mob-id is not valid for " + getSection().getCurrentPath());
         }
     }
 

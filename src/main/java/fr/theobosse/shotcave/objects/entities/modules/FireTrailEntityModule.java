@@ -17,12 +17,15 @@ import java.util.ArrayList;
 public class FireTrailEntityModule extends GameEntityUpdateModule {
 
 
-    private final int maxFireTrail;
+    private int maxFireTrail;
 
     public FireTrailEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.maxFireTrail = section.getInt("max-fire-trail", 10);
+    @Override
+    public void onLoad() {
+        this.maxFireTrail = getSection().getInt("max-fire-trail", 10);
     }
 
     @Override

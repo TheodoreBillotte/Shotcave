@@ -12,12 +12,15 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 
 public class ShopKeeperEntityModule extends GameEntityModule {
-    private final Weapon weapon;
+    private Weapon weapon;
 
     public ShopKeeperEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.weapon = WeaponConfigManager.getWeapon(section.getString("weapon", "none"));
+    @Override
+    public void onLoad() {
+        this.weapon = WeaponConfigManager.getWeapon(getSection().getString("weapon", "none"));
     }
 
     @Override

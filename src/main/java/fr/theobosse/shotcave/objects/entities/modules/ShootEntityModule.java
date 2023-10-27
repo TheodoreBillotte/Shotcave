@@ -14,25 +14,24 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 
 public class ShootEntityModule extends GameEntityUpdateModule {
-    private final RaycastGun weapon;
-    private final int cooldown;
-    private final double spread;
-    private final double range;
+    private RaycastGun weapon = null;
+    private int cooldown = 0;
+    private double spread = 0;
+    private double range = 0;
 
     public ShootEntityModule(ConfigurationSection section) {
         super(section);
-        Weapon wp = WeaponConfigManager.getWeapon(section.getString("shoot"));
+    }
+
+    @Override
+    public void onLoad() {
+        Weapon wp = WeaponConfigManager.getWeapon(getSection().getString("shoot"));
         if (wp instanceof RaycastGun gun) {
             this.weapon = gun;
-        } else {
-            this.weapon = null;
         }
 
         if (weapon == null) {
-            LoggerUtil.warning("Weapon " + section.getString("shoot") + " not found");
-            this.cooldown = 0;
-            this.spread = 0;
-            this.range = 0;
+            LoggerUtil.warning("Weapon " + getSection().getString("shoot") + " not found");
         } else {
             this.cooldown = weapon.getCooldown();
             this.spread = weapon.getSpread();

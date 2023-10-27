@@ -14,12 +14,10 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 
 public class ClimblessEntityModule extends GameEntityUpdateModule {
-    private final boolean isActivated;
+    private boolean isActivated;
 
     public ClimblessEntityModule(ConfigurationSection section) {
         super(section);
-
-        this.isActivated = section.getBoolean("climbless", false);
     }
 
     public Entity getSpawnedEntity(EntityType type, Location location) {
@@ -41,6 +39,11 @@ public class ClimblessEntityModule extends GameEntityUpdateModule {
         spider.setClimbing(false);
 
         return spider.getBukkitEntity();
+    }
+
+    @Override
+    public void onLoad() {
+        this.isActivated = getSection().getBoolean("climbless", false);
     }
 
     @Override

@@ -16,19 +16,22 @@ import java.util.List;
 
 public class MetamorphosisEntityModule extends GameEntityUpdateModule {
 
-    private final int range;
-    private final MobConfig mob;
-    private final boolean spawnOnGround;
+    private int range;
+    private MobConfig mob;
+    private boolean spawnOnGround;
 
     public MetamorphosisEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.range = section.getInt("range", 5);
-        this.mob = MobConfigManager.getConfigEntity(section.getString("mob-id", "[mob-id]"));
-        this.spawnOnGround = section.getBoolean("on-ground", false);
+    @Override
+    public void onLoad() {
+        this.range = getSection().getInt("range", 5);
+        this.mob = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[mob-id]"));
+        this.spawnOnGround = getSection().getBoolean("on-ground", false);
 
         if (mob == null) {
-            throw new IllegalArgumentException("MetamorphosisEntityModule: mob-id is not valid for " + section.getCurrentPath());
+            throw new IllegalArgumentException("MetamorphosisEntityModule: mob-id is not valid for " + getSection().getCurrentPath());
         }
     }
 

@@ -492,7 +492,7 @@ SuperHusk:
 SuperSilverfish:
   hp: 1
   name: "§dSuper Silverfish"
-  damage: 1
+  damage: 3
   speed: 1.5
   entity-type: SILVERFISH
   is-enemy: false
@@ -524,6 +524,7 @@ IronGolem:
   is-enemy: true
   loot-id: loot-generic
 
+
 MagmaCubeSmall:
   hp: 10
   size: 1
@@ -532,6 +533,7 @@ MagmaCubeSmall:
   entity-type: MAGMA_CUBE
   is-enemy: true
   loot-id: loot-generic
+
 
 MagmaCube:
   hp: 30
@@ -545,6 +547,7 @@ MagmaCube:
     mob-id: MagmaCubeSmall
     amount: 2~3
 
+
 Hoglin:
   hp: 50
   damage: 12
@@ -552,6 +555,7 @@ Hoglin:
   entity-type: HOGLIN
   is-enemy: true
   loot-id: loot-generic
+
 
 BatEnemy:
   hp: 25
@@ -567,6 +571,7 @@ BatEnemy:
   entity-type: BAT
   is-enemy: true
   loot-id: loot-generic
+
 
 WitchEnemy:
   hp: 70
@@ -826,9 +831,27 @@ HoneyPatch:
 SlimeSporeBoss:
   hp: 400
   name: "§4Mushroom Spore"
-  enemy-class: SporeBoss
   damage: 10
   knockback: 0
+  health-phases:
+    10:
+      test: 1
+    20:
+      test: 2
+    30:
+      test: 3
+    40:
+      test: 4
+    50:
+      test: 5
+    60:
+      test: 6
+    70:
+      test: 7
+    90:
+      test: 8
+    100:
+      test: 9
   particle:
     type: VILLAGER_ANGRY
     offset:

@@ -19,17 +19,20 @@ import org.bukkit.util.Vector;
 import org.joml.Vector3f;
 
 public class DynamiteEntityModule extends GameEntityUpdateModule {
-    private final long fuseTime;
-    private final long fuseRandomness;
-    private final double range;
+    private long fuseTime;
+    private long fuseRandomness;
+    private double range;
 
 
     public DynamiteEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.fuseTime = (long) section.getDouble("fuse-time", 60);
-        this.fuseRandomness = (long) section.getDouble("fuse-randomness", 10);
-        this.range = section.getParent() == null ? 5 : section.getParent().getDouble("range", 5);
+    @Override
+    public void onLoad() {
+        this.fuseTime = (long) getSection().getDouble("fuse-time", 60);
+        this.fuseRandomness = (long) getSection().getDouble("fuse-randomness", 10);
+        this.range = getSection().getParent() == null ? 5 : getSection().getParent().getDouble("range", 5);
     }
 
     @Override

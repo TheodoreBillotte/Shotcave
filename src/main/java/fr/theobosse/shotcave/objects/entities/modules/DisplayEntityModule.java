@@ -11,18 +11,21 @@ import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
 
 public class DisplayEntityModule extends GameEntityModule {
-    private final Material material;
-    private final Vector3f translation;
-    private final Vector3f scale;
-    private final boolean visible;
+    private Material material;
+    private Vector3f translation;
+    private Vector3f scale;
+    private boolean visible;
 
     public DisplayEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.material = Material.getMaterial(section.getString("material", "").toUpperCase());
-        this.translation = ConfigUtils.getVector3f(section.getConfigurationSection("translation"));
-        this.scale = ConfigUtils.getVector3f(section.getConfigurationSection("scale"));
-        this.visible = section.getBoolean("visible", true);
+    @Override
+    public void onLoad() {
+        this.material = Material.getMaterial(getSection().getString("material", "").toUpperCase());
+        this.translation = ConfigUtils.getVector3f(getSection().getConfigurationSection("translation"));
+        this.scale = ConfigUtils.getVector3f(getSection().getConfigurationSection("scale"));
+        this.visible = getSection().getBoolean("visible", true);
     }
 
     @Override

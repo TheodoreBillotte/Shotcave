@@ -15,17 +15,24 @@ import java.util.List;
 
 public class TimePhaseEntityModule extends GameEntityUpdateModule {
 
+    private final String PHASE_PROPERTY = "time-phase";
+
     private final List<Phase> phases = new ArrayList<>();
-    private final int phaseDelay;
+    private int phaseDelay;
 
     public TimePhaseEntityModule(ConfigurationSection section) {
         super(section);
-        this.phaseDelay = section.getInt("phase-delay", 20);
+    }
 
-        for (String key : section.getKeys(false)) {
+    @Override
+    public void onLoad() {
+        this.phaseDelay = getSection().getInt("phase-delay", 20);
+
+        phases.clear();
+        for (String key : getSection().getKeys(false)) {
             if (key.equals("phase-delay")) continue;
 
-            ConfigurationSection phaseSection = section.getConfigurationSection(key);
+            ConfigurationSection phaseSection = getSection().getConfigurationSection(key);
             if (phaseSection == null) continue;
 
             Phase phase = new Phase();
@@ -38,6 +45,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
                 if (module == null)
                     continue;
                 phase.addModule(module);
+                module.onLoad();
             }
             phases.add(phase);
         }
@@ -46,20 +54,20 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     @Override
     public void onSpawn(GameEntitySpawnEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        data.setInt("phase", 0);
+        data.setInt(PHASE_PROPERTY, 0);
     }
 
     @Override
     public void onUpdate(IGameEntity gameEntity) {
         IDataContainer data = gameEntity.getDataContainer();
-        int currentPhase = data.getInt("phase");
+        int currentPhase = getPhase(data);
 
         if (gameEntity.getEntity().getTicksLived() % phaseDelay == 0) {
             currentPhase = (currentPhase + 1) % phases.size();
             data.setInt("phase", currentPhase);
         }
 
-        for (GameEntityUpdateModule module : phases.get(data.getInt("phase")).getUpdateModules()) {
+        for (GameEntityUpdateModule module : phases.get(currentPhase).getUpdateModules()) {
             module.onUpdate(gameEntity);
         }
     }
@@ -67,7 +75,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(data.getInt("phase")).getModules()) {
+        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
             module.onDamaged(event);
         }
     }
@@ -75,7 +83,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     @Override
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(data.getInt("phase")).getModules()) {
+        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
             module.onTargetChanged(event);
         }
     }
@@ -83,7 +91,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     @Override
     public void onDeath(GameLivingEntityDeathEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(data.getInt("phase")).getModules()) {
+        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
             module.onDeath(event);
         }
     }
@@ -91,7 +99,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     @Override
     public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(data.getInt("phase")).getModules()) {
+        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
             module.onDamagingGameLivingEntity(event);
         }
     }
@@ -99,8 +107,12 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     @Override
     public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(data.getInt("phase")).getModules()) {
+        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
             module.onDamagingGamePlayer(event);
         }
+    }
+
+    public int getPhase(IDataContainer data) {
+        return data.getInt(PHASE_PROPERTY);
     }
 }

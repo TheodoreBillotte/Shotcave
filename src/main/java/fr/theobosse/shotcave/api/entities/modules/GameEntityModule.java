@@ -34,4 +34,10 @@ public abstract class GameEntityModule {
     public ConfigurationSection getSection() {
         return section;
     }
+
+       //////////////////////////////
+     //     ABSTRACT METHODS     //
+    /////////////////////////////
+
+    abstract public void onLoad();
 }

@@ -37,9 +37,11 @@ public interface IMobConfig {
 
     ArrayList<GameEntityModule> getModules();
     ArrayList<GameEntityUpdateModule> getUpdateModules();
+    boolean hasModule(Class<? extends GameEntityModule> moduleClass);
 
     void addModule(GameEntityModule module);
     void addUpdateModule(GameEntityModule module);
+    void loadModule(Class<? extends GameEntityModule> moduleClass);
 
     EntityType getEntityType();
     ILootTableManager getLootTableManager();
@@ -51,5 +53,4 @@ public interface IMobConfig {
     IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant);
 
     ConfigurationSection getSection();
-
 }

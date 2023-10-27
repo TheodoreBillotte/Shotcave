@@ -11,16 +11,19 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector2i;
 
 public class DamagedSpawnEntityModule extends GameEntityModule {
-    private final MobConfig mob;
-    private final double spawnChance;
-    private final Vector2i amount;
+    private MobConfig mob;
+    private double spawnChance;
+    private Vector2i amount;
 
     public DamagedSpawnEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.mob = MobConfigManager.getConfigEntity(section.getString("mob-id", "[NO  ID]"));
-        this.spawnChance = section.getDouble("spawn-chance", 1);
-        this.amount = ConfigUtils.getRange(section, "amount");
+    @Override
+    public void onLoad() {
+        this.mob = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[NO  ID]"));
+        this.spawnChance = getSection().getDouble("spawn-chance", 1);
+        this.amount = ConfigUtils.getRange(getSection(), "amount");
     }
 
     @Override

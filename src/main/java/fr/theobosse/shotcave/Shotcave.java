@@ -96,31 +96,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         UIManager.load();
 
         // ENTITY MODULES
-        // UTILS
-        GameEntityModuleManager.addModule("climbless", ClimblessEntityModule.class);
-        GameEntityModuleManager.addModule("size", SizeEntityModule.class);
-        GameEntityModuleManager.addModule("color", ColorableEntityModule.class);
-        GameEntityModuleManager.addModule("bee", BeeEntityModule.class);
-        GameEntityModuleManager.addModule("display", DisplayEntityModule.class);
-
-        // SKILLS
-        GameEntityModuleManager.addModule("death-spawn", DeathSpawnEntityModule.class);
-        GameEntityModuleManager.addModule("explosive", ExplosiveEntityModule.class);
-        GameEntityModuleManager.addModule("shopkeeper", ShopKeeperEntityModule.class);
-        GameEntityModuleManager.addModule("metamorphosis", MetamorphosisEntityModule.class);
-        GameEntityModuleManager.addModule("damaged-spawn", DamagedSpawnEntityModule.class);
-        GameEntityModuleManager.addModule("fire-trail", FireTrailEntityModule.class);
-        GameEntityModuleManager.addModule("leap", LeapEntityModule.class);
-        GameEntityModuleManager.addModule("shoot", ShootEntityModule.class);
-        GameEntityModuleManager.addModule("spawn", SpawnEntityModule.class);
-        GameEntityModuleManager.addModule("player-spawn", SpawnAtPlayerEntityModule.class);
-        GameEntityModuleManager.addModule("dynamite", DynamiteEntityModule.class);
-        GameEntityModuleManager.addModule("cloud", CloudEntityModule.class);
-        GameEntityModuleManager.addModule("particle", ParticleEntityModule.class);
-        GameEntityModuleManager.addModule("lifespan", LifespanEntityModule.class);
-
-        // PHASES
-        GameEntityModuleManager.addModule("time-phases", TimePhaseEntityModule.class);
+        loadGameEntityModules();
     }
 
     @Override
@@ -143,11 +119,44 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         registerNewCommand("purge", new PurgeCommand());
         registerNewCommand("game", new GameCommand());
         registerNewCommand("player", new PlayerCommand());
-        registerNewCommand("reload", new RLReloadCommand());
+        registerNewCommand("reload", new ReloadCommand());
         registerNewCommand("language", new LanguageCommand());
         registerNewCommand("shopdisplay", new ShopDisplayCommand());
         registerNewCommand("key", new KeyCommand());
         registerNewCommand("loottable", new LootTableCommand());
+    }
+
+    private void loadGameEntityModules() {
+        // PHASES
+        GameEntityModuleManager.addModule("time-phases", TimePhaseEntityModule.class);
+        GameEntityModuleManager.addModule("health-phases", HealthPhaseEntityModule.class);
+
+        // UTILS
+        GameEntityModuleManager.addModule("climbless", ClimblessEntityModule.class);
+        GameEntityModuleManager.addModule("size", SizeEntityModule.class);
+        GameEntityModuleManager.addModule("color", ColorableEntityModule.class);
+        GameEntityModuleManager.addModule("bee", BeeEntityModule.class);
+        GameEntityModuleManager.addModule("display", DisplayEntityModule.class);
+
+        // SKILLS
+        GameEntityModuleManager.addModule("death-spawn", DeathSpawnEntityModule.class);
+        GameEntityModuleManager.addModule("explosive", ExplosiveEntityModule.class);
+        GameEntityModuleManager.addModule("shopkeeper", ShopKeeperEntityModule.class);
+        GameEntityModuleManager.addModule("metamorphosis", MetamorphosisEntityModule.class);
+        GameEntityModuleManager.addModule("damaged-spawn", DamagedSpawnEntityModule.class);
+        GameEntityModuleManager.addModule("fire-trail", FireTrailEntityModule.class);
+        GameEntityModuleManager.addModule("leap", LeapEntityModule.class);
+        GameEntityModuleManager.addModule("shoot", ShootEntityModule.class);
+        GameEntityModuleManager.addModule("spawn", SpawnEntityModule.class);
+        GameEntityModuleManager.addModule("player-spawn", SpawnAtPlayerEntityModule.class);
+        GameEntityModuleManager.addModule("dynamite", DynamiteEntityModule.class);
+        GameEntityModuleManager.addModule("cloud", CloudEntityModule.class);
+        GameEntityModuleManager.addModule("particle", ParticleEntityModule.class);
+        GameEntityModuleManager.addModule("lifespan", LifespanEntityModule.class);
+        GameEntityModuleManager.addModule("test", TestEntityModule.class);
+
+        // LOAD
+        GameEntityModuleManager.load();
     }
 
     public void registerNewCommand(String name, CommandExecutor executor) {

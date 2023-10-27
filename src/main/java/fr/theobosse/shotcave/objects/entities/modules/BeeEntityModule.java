@@ -11,18 +11,21 @@ import org.bukkit.entity.Bee;
 import org.bukkit.entity.Player;
 
 public class BeeEntityModule extends GameEntityUpdateModule {
-    private final boolean anger;
-    private final boolean hive;
-    private final boolean sting;
-    private final boolean nectar;
+    private boolean anger;
+    private boolean hive;
+    private boolean sting;
+    private boolean nectar;
 
     public BeeEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.anger = section.getBoolean("anger", true);
-        this.hive = section.getBoolean("hive", false);
-        this.sting = section.getBoolean("sting", true);
-        this.nectar = section.getBoolean("nectar", true);
+    @Override
+    public void onLoad() {
+        this.anger = getSection().getBoolean("anger", true);
+        this.hive = getSection().getBoolean("hive", false);
+        this.sting = getSection().getBoolean("sting", true);
+        this.nectar = getSection().getBoolean("nectar", true);
     }
 
     @Override

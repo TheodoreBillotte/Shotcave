@@ -16,28 +16,31 @@ import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
 
 public class CloudEntityModule extends GameEntityUpdateModule {
-    private final PotionEffect potionEffect;
-    private final int cloudMaxSpawnDelay;
-    private final Color cloudColor;
-    private final int cloudDuration;
-    private final double cloudRadius;
-    private final int cloudDurationOnUse;
-    private final boolean cloudIsSingleUse;
-    private final double cloudRadiusOnUse;
-    private final double radiusPerTick;
+    private PotionEffect potionEffect;
+    private int cloudMaxSpawnDelay;
+    private Color cloudColor;
+    private int cloudDuration;
+    private double cloudRadius;
+    private int cloudDurationOnUse;
+    private boolean cloudIsSingleUse;
+    private double cloudRadiusOnUse;
+    private double radiusPerTick;
 
     public CloudEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.potionEffect = ConfigUtils.getPotionEffect(section.getConfigurationSection("effect"));
-        this.cloudMaxSpawnDelay = section.getInt("spawn-delay", 20);
-        this.cloudColor = ConfigUtils.getColor(section.getConfigurationSection("color"));
-        this.cloudDuration = section.getInt("duration", 200);
-        this.cloudRadius = section.getDouble("radius", 3);
-        this.cloudDurationOnUse = section.getInt("duration-on-use", 20 * 5);
-        this.cloudIsSingleUse = section.getBoolean("is-single-use", false);
-        this.cloudRadiusOnUse = section.getDouble("radius-on-use", 0.5);
-        this.radiusPerTick = section.getDouble("radius-per-tick", 0);
+    @Override
+    public void onLoad() {
+        this.potionEffect = ConfigUtils.getPotionEffect(getSection().getConfigurationSection("effect"));
+        this.cloudMaxSpawnDelay = getSection().getInt("spawn-delay", 20);
+        this.cloudColor = ConfigUtils.getColor(getSection().getConfigurationSection("color"));
+        this.cloudDuration = getSection().getInt("duration", 200);
+        this.cloudRadius = getSection().getDouble("radius", 3);
+        this.cloudDurationOnUse = getSection().getInt("duration-on-use", 20 * 5);
+        this.cloudIsSingleUse = getSection().getBoolean("is-single-use", false);
+        this.cloudRadiusOnUse = getSection().getDouble("radius-on-use", 0.5);
+        this.radiusPerTick = getSection().getDouble("radius-per-tick", 0);
     }
 
     @Override

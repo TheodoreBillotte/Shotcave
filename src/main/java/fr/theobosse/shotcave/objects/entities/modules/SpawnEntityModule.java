@@ -13,21 +13,24 @@ import org.joml.Vector2i;
 
 public class SpawnEntityModule extends GameEntityUpdateModule {
 
-    private final MobConfig mob;
-    private final int cooldown;
-    private final Vector2i amount;
-    private final double spawnChance;
+    private MobConfig mob;
+    private int cooldown;
+    private Vector2i amount;
+    private double spawnChance;
 
     public SpawnEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.mob = MobConfigManager.getConfigEntity(section.getString("mob-id", "[NO ID]"));
-        this.cooldown = section.getInt("cooldown", 60);
-        this.amount = ConfigUtils.getRange(section, "amount");
-        this.spawnChance = section.getDouble("spawn-chance", 1);
+    @Override
+    public void onLoad() {
+        this.mob = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[NO ID]"));
+        this.cooldown = getSection().getInt("cooldown", 60);
+        this.amount = ConfigUtils.getRange(getSection(), "amount");
+        this.spawnChance = getSection().getDouble("spawn-chance", 1);
 
         if (mob == null) {
-            LoggerUtil.warning("Mob " + section.getString("mob-id") + " not found");
+            LoggerUtil.warning("Mob " + getSection().getString("mob-id") + " not found");
         }
     }
 

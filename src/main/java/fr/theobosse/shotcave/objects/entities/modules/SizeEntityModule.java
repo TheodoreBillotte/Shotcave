@@ -9,12 +9,15 @@ import org.bukkit.entity.Slime;
 
 public class SizeEntityModule extends GameEntityUpdateModule {
 
-    private final int size;
+    private int size;
 
     public SizeEntityModule(ConfigurationSection section) {
         super(section);
+    }
 
-        this.size = section.getInt("size", 1);
+    @Override
+    public void onLoad() {
+        this.size = getSection().getInt("size", 1);
     }
 
     @Override

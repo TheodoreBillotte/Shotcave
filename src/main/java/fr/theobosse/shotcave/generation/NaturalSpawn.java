@@ -9,7 +9,7 @@ import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.MobSpawn;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import jline.internal.Nullable;
 import org.bukkit.Bukkit;

@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
 import org.bukkit.configuration.ConfigurationSection;

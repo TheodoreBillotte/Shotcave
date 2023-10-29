@@ -1,10 +1,14 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.api.entities.*;
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
@@ -85,6 +89,11 @@ public class GameRunnable extends BukkitRunnable {
                         entityData.add("gun-cooldown", weapon.getCooldown());
                     }
                 }
+            }
+
+            // Apply effects
+            if (gameEntity instanceof IGameLivingEntity gameLivingEntity) {
+                gameLivingEntity.updateEffects();
             }
         }
 

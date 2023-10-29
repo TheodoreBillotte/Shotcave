@@ -9,6 +9,7 @@ import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.generation.Room;
 import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -20,9 +21,8 @@ import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.io.File;
+import java.util.*;
 
 public class RoomCommand implements CommandExecutor, TabCompleter {
 
@@ -162,16 +162,40 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
     @Nullable
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if (args.length == 1) {
-            YamlConfiguration config = Configs.getConfig("levels");
-            assert config != null;
-            ArrayList<String> possibilities = new ArrayList<>(config.getKeys(false));
-            ArrayList<String> completions = new ArrayList<>();
+        if (args.length == 0)
+            return null;
 
-            StringUtil.copyPartialMatches(args[0], possibilities, completions);
-            Collections.sort(completions);
-            return completions;
-        }
-        return null;
+        Collection<String> possibilities = switch (args.length) {
+            case 1 -> {
+                YamlConfiguration config = Configs.getConfig("levels");
+                assert config != null;
+                yield config.getKeys(false);
+            }
+            case 2 -> {
+                File[] files = GameUtil.listChildFiles("rooms");
+                if (files == null)
+                    yield null;
+
+                Set<String> rooms = new HashSet<>();
+                for (File file: files) {
+                    rooms.add(file.getName().replace(".yml", ""));
+                }
+                yield rooms;
+            }
+            case 3 -> {
+                ArrayList<String> completions = new ArrayList<>();
+
+                for (RoomType roomType: RoomType.values()) {
+                    completions.add(roomType.name());
+                }
+                completions.add("ALL");
+                yield completions;
+            }
+            default -> null;
+        };
+        if (possibilities == null)
+            return new ArrayList<>();
+
+        return GameUtil.getCommandCompletions(args[args.length - 1], possibilities);
     }
 }

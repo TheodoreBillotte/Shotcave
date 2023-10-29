@@ -13,7 +13,7 @@ import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
 import fr.theobosse.shotcave.objects.entities.GameAlly;
 import fr.theobosse.shotcave.tools.EntityUtil;
-import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;

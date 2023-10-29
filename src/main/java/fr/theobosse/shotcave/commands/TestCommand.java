@@ -3,6 +3,8 @@ package fr.theobosse.shotcave.commands;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
@@ -59,9 +61,21 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "item" -> cmdItem(player, args);
             case "tpfar" -> cmdTpFar(player, args);
             case "fire" -> cmdFire(player, args);
+            case "effects" -> cmdEffects(player, args);
         }
 
         return true;
+    }
+
+    private void cmdEffects(Player player, String[] args) {
+        for (Entity nearbyEnt: player.getNearbyEntities(10, 10, 10)) {
+            if (!(nearbyEnt instanceof LivingEntity livingEntity))
+                continue;
+            if (nearbyEnt == player)
+                continue;
+            IGameLivingEntity gameLivingEntity = EntityManager.getGameLivingEntity(livingEntity);
+            player.sendMessage("Effects : " + new ArrayList<>(gameLivingEntity.getEffectIds().stream().map(s -> "'" + s + "'").toList()));
+        }
     }
 
     private void cmdDropArmors(Player player, String[] args) {
@@ -243,6 +257,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("item");
             possibilities.add("tpfar");
             possibilities.add("fire");
+            possibilities.add("effects");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

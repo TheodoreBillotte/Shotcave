@@ -12,21 +12,21 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEven
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.manager.ChemManager;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.errors.NotAGameLivingEntityException;
-import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.chemistry.Element;
+import fr.theobosse.shotcave.chemistry.GameEffect;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.*;
@@ -34,10 +34,13 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.logging.Logger;
 
-import static fr.theobosse.shotcave.configs.MobConfig.FIRE_TYPE_FROST_DAMAGE_MULTIPLIER;
-import static fr.theobosse.shotcave.configs.MobConfig.HEADSHOT_MULTIPLIER;
+import static fr.theobosse.shotcave.config.MobConfig.FIRE_TYPE_FROST_DAMAGE_MULTIPLIER;
+import static fr.theobosse.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
 
 public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     private final LivingEntity livingEntity;
@@ -219,6 +222,70 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
+    public void applyEffect(GameEffect effect, int durationTicks) {
+        if (this.hasEffect(effect.getId())) {
+            return;
+        }
+
+        effect.startEffect(this, durationTicks);
+        for (Element myElement: this.mobConfig.getElements()) {
+            for (Element effectElement: effect.getElements()) {
+                ChemManager.applyReaction(this, myElement, effectElement);
+            }
+        }
+    }
+
+    @Override
+    public void updateEffects() {
+        String[] effects = data.getStringArray("effects");
+
+        for (String effectName: effects) {
+            GameEffect effect = ChemManager.getEffect(effectName);
+            if (effect == null) {
+                LoggerUtil.warning("GameLivingEntity.updateEffects: gameEntity '" + this.getName() + "' has invalid effect '" +effectName + "'");
+                continue;
+            }
+            long timeElapsed = System.currentTimeMillis() - data.getLong(effectName + ".start-time");
+            int iterations = data.getInt(effectName + ".iterations");
+            if (timeElapsed > iterations * effect.getIntervalMillis()) {
+                effect.update(this);
+            }
+            if (timeElapsed > data.getLong(effectName + ".duration")) {
+                this.removeEffect(effectName);
+            }
+        }
+    }
+
+    @Override
+    public void removeEffect(String effectId) {
+        this.removeEffect(ChemManager.getEffect(effectId));
+    }
+    @Override
+    public void removeEffect(GameEffect effect) {
+        if (effect == null)
+            return;
+
+        effect.endEffect(this);
+        data.removeString("effects", effect.getId());
+    }
+
+    @Override
+    public boolean hasEffect(String effectId) {
+        String[] effects = data.getStringArray("effects");
+        return Arrays.asList(effects).contains(effectId);
+    }
+
+    @Override
+    public List<String> getEffectIds() {
+        return Arrays.stream(data.getStringArray("effects")).toList();
+    }
+
+    @Override
+    public List<GameEffect> getEffects() {
+        return Arrays.stream(data.getStringArray("effects")).map(s -> ChemManager.getEffect(s)).toList();
+    }
+
+    @Override
     public void knockback(Entity attacker) {
         knockback(attacker, mobConfig.getKnockback());
     }
@@ -294,6 +361,9 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         subHealth(amount);
 
         String floatingTextPrefix = "§c";
+        if (reason == DamageReason.FROST) {
+            floatingTextPrefix = "§b";
+        }
         if (isBonusDamage) {
             Location ptcLoc = damageLocation == null ? entity.getLocation().clone().add(0, entity.getHeight(), 0) : damageLocation;
             entity.getWorld().spawnParticle(Particle.CRIT, ptcLoc, 12, 0, 0, 0, 0.4);

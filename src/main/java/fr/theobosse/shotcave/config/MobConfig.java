@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.configs;
+package fr.theobosse.shotcave.config;
 
 import fr.theobosse.shotcave.api.entities.IGameAlly;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
@@ -9,12 +9,14 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.manager.*;
+import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.chemistry.Element;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -62,6 +64,7 @@ public class MobConfig implements IMobConfig {
     private final double headSize;
     private final boolean isFireType;
     private final boolean hasSaddle;
+    private final ArrayList<Element> elements;
 
     public MobConfig(ConfigurationSection config) {
         Particle particleValue;
@@ -91,6 +94,8 @@ public class MobConfig implements IMobConfig {
         this.isHeadshottable = config.getBoolean("is-headshottable", false);
         this.requiresHeadshot = config.getBoolean("requires-headshot", false);
         this.headSize = config.getDouble("head-size", 0.25);
+
+        this.elements = ChemManager.getElements(config.getStringList("elements"));
 
         try {
             particleValue = Particle.valueOf(config.getString("particle", "null"));
@@ -163,6 +168,8 @@ public class MobConfig implements IMobConfig {
 
         dataContainer.setBoolean("is-shooter", false);
         dataContainer.setInt("gun-cooldown", 0);
+
+        dataContainer.setStringArray("effects", new ArrayList<>());
 
         dataContainer.setBoolean("is-alive", true);
         if (game != null) {
@@ -388,6 +395,11 @@ public class MobConfig implements IMobConfig {
 
     public boolean isSilent() {
         return isSilent;
+    }
+
+    @Override
+    public ArrayList<Element> getElements() {
+        return elements;
     }
 
     @Override

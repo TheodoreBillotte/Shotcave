@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.translation;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.configs.GeneralConfig;
+import fr.theobosse.shotcave.config.GeneralConfig;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -81,11 +81,15 @@ public class Text {
 
     private static void verifyMissingTranslations(String defaultLangId) {
         Language defLang = languages.get(defaultLangId);
-        for (String textId: defLang.getFields().keySet()) {
-            for (Language lang: languages.values()) {
+        for (Language lang: languages.values()) {
+            int missingFieldNumber = 0;
+            for (String textId: defLang.getFields().keySet()) {
                 if (lang != defLang && !lang.getFields().containsKey(textId)) {
-                    LoggerUtil.warning("Text.verifyMissingTranslations: Missing translation for '" + lang.getId() + "/" + textId + "'");
+                    missingFieldNumber++;
                 }
+            }
+            if (missingFieldNumber > 0) {
+                LoggerUtil.warning("Text.verifyMissingTranslations: " + missingFieldNumber + " missing translation" + (missingFieldNumber > 1 ? "s" : "") + " for language '"+ lang.getId() +"'");
             }
         }
     }

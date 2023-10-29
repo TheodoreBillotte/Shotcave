@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.game.PendingShopDisplay;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;

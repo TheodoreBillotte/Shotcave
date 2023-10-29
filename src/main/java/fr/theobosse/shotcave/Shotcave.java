@@ -22,7 +22,7 @@ import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.entities.modules.*;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.command.CommandExecutor;
@@ -60,8 +60,13 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Configs.register("levels");
         Configs.register("loot-crates");
         Configs.register("games");
+        Configs.register("chemistry/elements");
+        Configs.register("chemistry/reactions");
+        Configs.register("chemistry/effects");
         Text.registerTranslations();
         Configs.load();
+
+        ChemManager.load();
 
         // LOAD CLASSES
         Text.load();
@@ -124,6 +129,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         registerNewCommand("shopdisplay", new ShopDisplayCommand());
         registerNewCommand("key", new KeyCommand());
         registerNewCommand("loottable", new LootTableCommand());
+        registerNewCommand("chem", new ChemCommand());
     }
 
     private void loadGameEntityModules() {

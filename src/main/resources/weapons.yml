@@ -314,7 +314,6 @@ IceCannon:
   ray-particle: SNOWFLAKE
   effects:
     frost:
-      damage: 1
       duration: 60
   item:
     material: "DIAMOND_AXE"

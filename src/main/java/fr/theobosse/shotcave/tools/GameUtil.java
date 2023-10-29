@@ -1,11 +1,14 @@
 package fr.theobosse.shotcave.tools;
 
+import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.api.entities.IGameAlly;
 import fr.theobosse.shotcave.api.entities.IGameEnemy;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -14,13 +17,54 @@ import org.bukkit.util.StringUtil;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import java.io.File;
+import java.util.*;
 
 public class GameUtil {
     static final double maxRaytraceDistance = 32;
+
+    public static void spawnParticleAtBoundingBox(Entity entity) {
+        spawnParticleAtBoundingBox(entity, 7);
+    }
+    public static void spawnParticleAtBoundingBox(Entity entity, int count) {
+        entity.getWorld().spawnParticle(
+                Particle.SNOWFLAKE,
+                entity.getLocation().clone().add(0, entity.getHeight() / 2, 0),
+                count,
+                entity.getWidth()/2,
+                entity.getHeight() / 2,
+                entity.getWidth()/2,
+                0
+        );
+    }
+
+    /**
+     * Returns an array of the child files for a given `path`.
+     * @param path The folder to look for.
+     * @return An array of the child files of the folder, or `null` if the folder doesn't exist, or if no files were found.
+     */
+    @Nullable
+    public static File[] listChildFiles(String path) {
+        File folder = new File(Shotcave.instance.getDataFolder(), path);
+        if (!folder.exists()) {
+            return null;
+        }
+        return folder.listFiles();
+    }
+
+    @Nullable
+    public static Set<String> listChildFileNames(String path) {
+        File[] files = listChildFiles(path);
+        if (files == null)
+            return null;
+
+        Set<String> fileNames = new HashSet<>();
+        for (File file: files) {
+            fileNames.add(file.getName().split("\\.")[0]);
+        }
+        return fileNames;
+    }
+
 
     public static Location findLowestSolidBlock(Location location) {
         World world = location.getWorld();
@@ -115,5 +159,9 @@ public class GameUtil {
             }
         }
         return nearest;
+    }
+
+    public static long ticksToMillis(int ticks) {
+        return (1000L * ((long) ticks)) / 20L;
     }
 }

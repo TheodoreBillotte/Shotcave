@@ -1,0 +1,25 @@
+package fr.theobosse.shotcave.chemistry.consequences;
+
+import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.objects.Explosion;
+import fr.theobosse.shotcave.chemistry.ReactionConsequence;
+import org.bukkit.configuration.ConfigurationSection;
+
+public class ExplosionConsequence extends ReactionConsequence {
+    private final double range;
+    private final double damage;
+    private final boolean isPlayerFriendly;
+
+    public ExplosionConsequence(ConfigurationSection config) {
+        super(config);
+
+        this.range = config.getDouble("range", 5);
+        this.damage = config.getDouble("damage", 20);
+        this.isPlayerFriendly = config.getBoolean("player-friendly", false);
+    }
+
+    @Override
+    public void onReact(IGameEntity gameEntity) {
+        Explosion.spawn(gameEntity.getEntity().getLocation(), range, damage, isPlayerFriendly);
+    };
+}

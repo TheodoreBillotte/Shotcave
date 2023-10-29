@@ -1,10 +1,8 @@
-package fr.theobosse.shotcave.api.manager;
+package fr.theobosse.shotcave.api.tools;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.configs.MobConfig;
-import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.Entity;
@@ -12,6 +10,11 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
 
 public class DataContainer implements IDataContainer {
 
@@ -35,6 +38,9 @@ public class DataContainer implements IDataContainer {
 
     public DataContainer(Entity entity) {
         this.container = entity.getPersistentDataContainer();
+    }
+    public DataContainer(PersistentDataContainer dataContainer) {
+        this.container = dataContainer;
     }
 
     public static NamespacedKey getKey(String data) {
@@ -68,41 +74,62 @@ public class DataContainer implements IDataContainer {
             set(data, PersistentDataType.DOUBLE, get(data, PersistentDataType.DOUBLE) + value);
     }
 
+    public void appendString(String data, String value) {
+        if (!containsStringArray(data))
+            return;
+
+        ArrayList<String> strings = new ArrayList<>(Arrays.asList(getStringArray(data))); // why must we suffer like this
+        strings.add(value);
+        setStringArray(data, strings);
+    }
+    public void removeString(String data, String value) {
+        if (!containsStringArray(data))
+            return;
+
+        ArrayList<String> strings = new ArrayList<>(Arrays.asList(getStringArray(data)));
+        strings.remove(value);
+        setStringArray(data, strings);
+    }
+
     public void sub(String data, double value) {
         add(data, -value);
     }
 
-    public Weapon getWeapon() {
-        return WeaponConfigManager.getWeapon(get("id", PersistentDataType.STRING));
-    }
-
-    public MobConfig getEnemy() {
-        return MobConfigManager.getConfigEntity(get("id", PersistentDataType.STRING));
-    }
-
-    public LootCrate getLootCrate() {
-        return LootCrate.getLootCrate(get("id", PersistentDataType.STRING));
-    }
+    // GET
 
     public int getInt(String data) {
         return get(data, PersistentDataType.INTEGER);
     }
-
     public double getDouble(String data) {
         return get(data, PersistentDataType.DOUBLE);
     }
-
+    public long getLong(String data) {
+        return get(data, PersistentDataType.LONG);
+    }
     public float getFloat(String data) {
         return get(data, PersistentDataType.FLOAT);
     }
-
     public String getString(String data) {
         return get(data, PersistentDataType.STRING);
     }
-
+    public String[] getStringArray(String data) {
+        String string = get(data, PersistentDataType.STRING);
+        if (string.length() == 0)
+            return new String[]{};
+        return string.split("\\$");
+    }
+    public DataContainer getDataContainer(String data) {
+        return new DataContainer(get(data, PersistentDataType.TAG_CONTAINER));
+    }
+    public List<DataContainer> getDataContainerArray(String data) {
+        PersistentDataContainer[] persistentDataContainers = get(data, PersistentDataType.TAG_CONTAINER_ARRAY);
+        return Arrays.stream(persistentDataContainers).map(DataContainer::new).toList();
+    }
     public boolean getBoolean(String data) {
         return get(data, PersistentDataType.BOOLEAN);
     }
+
+    // SET
 
     public void setInt(String data, int value) {
         set(data, PersistentDataType.INTEGER, value);
@@ -115,14 +142,30 @@ public class DataContainer implements IDataContainer {
     public void setFloat(String data, float value) {
         set(data, PersistentDataType.FLOAT, value);
     }
-
+    public void setLong(String data, long value) {
+        set(data, PersistentDataType.LONG, value);
+    }
     public void setString(String data, String value) {
         set(data, PersistentDataType.STRING, value);
+    }
+    public void setStringArray(String data, Collection<String> values) {
+        set(data, PersistentDataType.STRING, String.join("$", values));
     }
 
     public void setBoolean(String data, boolean value) {
         set(data, PersistentDataType.BOOLEAN, value);
     }
+
+    public void setDataContainer(String data, DataContainer value) {
+        set(data, PersistentDataType.TAG_CONTAINER, value.container);
+    }
+    public void setDataContainerArray(String data, Collection<DataContainer> values) {
+        // "This is so much verbose that is hurts me inside." – Natix, from StackOverflow
+        PersistentDataContainer[] persistentDataContainers = (PersistentDataContainer[]) values.stream().map(dataContainer -> dataContainer.container).toArray();
+        set(data, PersistentDataType.TAG_CONTAINER_ARRAY, persistentDataContainers);
+    }
+
+    // CONTAINS
 
     public boolean containsInt(String name) {
         return contains(name, PersistentDataType.INTEGER);
@@ -135,12 +178,30 @@ public class DataContainer implements IDataContainer {
     public boolean containsFloat(String name) {
         return contains(name, PersistentDataType.FLOAT);
     }
+    public boolean containsLong(String name) {
+        return contains(name, PersistentDataType.LONG);
+    }
 
     public boolean containsString(String name) {
+        return contains(name, PersistentDataType.STRING);
+    }
+    public boolean containsStringArray(String name) {
         return contains(name, PersistentDataType.STRING);
     }
 
     public boolean containsBoolean(String name) {
         return contains(name, PersistentDataType.BOOLEAN);
+    }
+    public boolean containsDataContainer(String name) {
+        return contains(name, PersistentDataType.TAG_CONTAINER);
+    }
+    public boolean containsDataContainerArray(String name) {
+        return contains(name, PersistentDataType.TAG_CONTAINER_ARRAY);
+    }
+
+    ////
+
+    protected PersistentDataContainer getContainer() {
+        return container;
     }
 }

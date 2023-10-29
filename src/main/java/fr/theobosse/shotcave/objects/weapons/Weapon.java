@@ -1,10 +1,16 @@
 package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.manager.ChemManager;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.chemistry.Element;
+import fr.theobosse.shotcave.chemistry.GameEffect;
+import fr.theobosse.shotcave.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
 import fr.theobosse.shotcave.tools.ItemBuilder;
 import fr.theobosse.shotcave.tools.ItemLore;
@@ -42,6 +48,8 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
     private int iceLen;
     private boolean isPetrol;
     private int petrolLen;
+    private ArrayList<Element> elements;
+    private ArrayList<GameEffectParameters> effects;
 
     public Weapon(ConfigurationSection section) {
         this.configSection = section;
@@ -80,6 +88,9 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         this.iceLen = section.getInt("ice-len", 1);
         this.isPetrol = section.getBoolean("is-petrol", false);
         this.petrolLen = section.getInt("petrol-len", 1);
+
+        this.elements = ChemManager.getElements(section.getStringList("elements"));
+        this.effects = ChemManager.buildEffectParameterList(section.getConfigurationSection("effects"));
 
         this.itemLore = new ItemLore();
     }
@@ -182,7 +193,18 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         return getDamage() * (1 + (armorDamageBoost / 100));
     }
 
-    abstract public void onHit(LivingEntity shooter, Damageable victim, Location hitLocation);
+    public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
+        IGameEntity enemy = EntityManager.getGameEntity(victim);
+        if (!(enemy instanceof IGameLivingEntity gameLivingEntity))
+            return;
+
+        double damageVal = this.computeExtraDamage(damager);
+
+        for (GameEffectParameters effectParam: this.effects) {
+            gameLivingEntity.applyEffect(effectParam.effect(), effectParam.durationTicks());
+        }
+        gameLivingEntity.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
+    };
 
     protected double getArmorDamageBoost(LivingEntity shooter) {
         // Should be overridden in child classes

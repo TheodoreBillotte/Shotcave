@@ -1,7 +1,9 @@
 frost:
   elements: [ice]
   damage: 1
-  interval: 20
+  interval: 10
+  slowness: 2
+  block: ICE
 
 burn:
   elements: [fire]

@@ -4,12 +4,12 @@ import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
-import fr.theobosse.shotcave.configs.MobConfig;
+import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.MeleeWeapon;
@@ -43,11 +43,10 @@ public class EnemiesEvent implements Listener {
             if (!(arrow.getShooter() instanceof Mob mob)) return;
             if (!(event.getEntity() instanceof Player)) return;
 
-            DataContainer data = new DataContainer(mob);
-            MobConfig enemy = data.getEnemy();
+            IMobConfig enemyConfig = MobConfigManager.getConfigEntity(mob);
 
-            if (enemy == null) return;
-            event.setDamage(enemy.getDamage());
+            if (enemyConfig == null) return;
+            event.setDamage(enemyConfig.getDamage());
         }
     }
 

@@ -41,8 +41,9 @@ public class MeleeWeapon extends Weapon {
     }
 
     @Override
-    public void onHit(LivingEntity shooter, Damageable victim, Location hitLocation) {
-        // TODO
+    public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
+        // Do nothing
+        // What ??
     }
 
     @Override

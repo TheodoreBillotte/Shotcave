@@ -6,7 +6,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.Game;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;

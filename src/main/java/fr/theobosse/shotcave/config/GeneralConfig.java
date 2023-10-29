@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.configs;
+package fr.theobosse.shotcave.config;
 
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;

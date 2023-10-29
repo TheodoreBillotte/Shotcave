@@ -1,8 +1,8 @@
-package fr.theobosse.shotcave.tools;
+package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.api.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.game.GamePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;

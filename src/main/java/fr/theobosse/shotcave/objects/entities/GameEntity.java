@@ -3,11 +3,11 @@ package fr.theobosse.shotcave.objects.entities;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
-import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 

@@ -3,10 +3,14 @@ package fr.theobosse.shotcave.api.entities;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.chemistry.GameEffect;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public interface IGameLivingEntity extends IGameEntity {
 
@@ -14,6 +18,15 @@ public interface IGameLivingEntity extends IGameEntity {
 
     double getSpeed();
     double getMaxHealth();
+
+    void applyEffect(GameEffect effect, int durationTicks);
+    void updateEffects();
+    boolean hasEffect(String effectID);
+    void removeEffect(String effectId);
+    void removeEffect(GameEffect effect);
+    List<String> getEffectIds();
+    List<GameEffect> getEffects();
+
     double getHealth();
     double getKnockback();
 

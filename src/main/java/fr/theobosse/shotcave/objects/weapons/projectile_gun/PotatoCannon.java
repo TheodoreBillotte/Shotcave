@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun;
 
-import fr.theobosse.shotcave.api.manager.DataContainer;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Material;

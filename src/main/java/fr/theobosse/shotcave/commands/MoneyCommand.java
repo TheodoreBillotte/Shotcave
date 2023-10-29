@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.tools.GameManager;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

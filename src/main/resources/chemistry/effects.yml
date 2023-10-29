@@ -1,0 +1,12 @@
+frost:
+  elements: [ice]
+  damage: 1
+  interval: 20
+
+burn:
+  elements: [fire]
+  duration: 80
+
+petrol-soak:
+  elements: [petrol]
+  duration: 200

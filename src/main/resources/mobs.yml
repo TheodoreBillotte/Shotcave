@@ -1,14 +1,4 @@
-Zombie:
-  hp: 10
-  name: "Zombie"
-  damage: 1
-  speed: 1
-  entity-type: ZOMBIE
-  is-enemy: true
-  loot-id: loot-generic
-  is-headshottable: true
-
-Dummy:
+TestDummy:
   hp: 5000000000
   show-hp: false
   damage: 1
@@ -23,7 +13,23 @@ Dummy:
       type: ARMOR
       armor-type: ZombieMinerHead
 
-HeadshotZombie:
+
+TestPetrolZombie:
+  hp: 30
+  damage: 1
+  speed: 0
+  knockback: 0
+  entity-type: ZOMBIE
+  is-enemy: true
+  loot-id: loot-generic
+  is-headshottable: true
+  elements: [petrol]
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: ZombieMinerHead
+
+TestHeadshotZombie:
   hp: 10
   name: "Zombie"
   damage: 1
@@ -603,7 +609,7 @@ BurningSkeletonWeak:
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-generic
-  is-fire-type: true
+  elements: [fire]
   is-headshottable: true
   head-size: 0.25
   equipment:
@@ -652,7 +658,7 @@ BurningSkeleton:
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-boss
-  is-fire-type: true
+  elements: [fire]
   is-headshottable: true
   head-size: 0.25
   equipment:

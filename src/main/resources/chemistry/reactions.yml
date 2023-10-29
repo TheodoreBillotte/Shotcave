@@ -1,0 +1,8 @@
+explosive-petrol:
+  base: petrol
+  outside: fire
+  consequence:
+    id: explosion
+    range: 5
+    damage: 20
+    player-friendly: false

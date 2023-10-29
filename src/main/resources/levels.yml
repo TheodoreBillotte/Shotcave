@@ -251,7 +251,7 @@ hell_1:
 
   dungeon-rooms: 30
   room-size: 6
-  room-height: 15
+  room-height: 16
   branch-spawn-chance: 20
   branch-size: 3
   main-rotation-chance: 25
@@ -287,7 +287,7 @@ hell_2:
 
   dungeon-rooms: 30
   room-size: 6
-  room-height: 15
+  room-height: 16
   branch-spawn-chance: 20
   branch-size: 3
   main-rotation-chance: 25
@@ -323,7 +323,7 @@ hell_3:
 
   dungeon-rooms: 30
   room-size: 6
-  room-height: 15
+  room-height: 16
   branch-spawn-chance: 20
   branch-size: 3
   main-rotation-chance: 25

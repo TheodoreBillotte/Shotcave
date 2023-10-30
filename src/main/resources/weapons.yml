@@ -152,7 +152,7 @@ EnemyShotgun:
   speed: 0.1
   bullet-speed: 8
   max-ammo: 45
-  damage: 6
+  damage: 2
   cooldown: 60
   range: 10.0
   range-randomness: 1.0
@@ -250,12 +250,13 @@ FlameThrower:
   ammo-per-shot: 1
   bullet-speed: 6.0
   ray-particle: FLAME
+  particle-spacing: 0.8
 
   display-damage-per-sec: true
-  is-fire: true
-  fire-len: 60
 
-  particle-spacing: 0.8
+  effects:
+    burn:
+      duration: 60
   item:
     material: "GOLDEN_AXE"
   sound:
@@ -305,8 +306,6 @@ IceCannon:
   category: raycast
   max-ammo: 50
   damage: 8
-  is-ice: true
-  ice-len: 80
   spread: 1
   cooldown: 30
   range: 10.0
@@ -314,7 +313,7 @@ IceCannon:
   ray-particle: SNOWFLAKE
   effects:
     frost:
-      duration: 60
+      duration: 80
   item:
     material: "DIAMOND_AXE"
   sound:
@@ -323,12 +322,36 @@ IceCannon:
       pitch: 1.5
       random-offset: 0.5
 
-PetrolHose:
+SnowCannon:
+  category: projectile
+  max-ammo: 50
+  damage: 3
+  spread: 1
+  cooldown: 4
+  range: 10.0
+  range-randomness: 1.0
+
+  projectile: SNOWBALL
+  projectile-material: SNOWBALL
+  projectile-speed: 1.75
+  effects:
+    frost:
+      duration: 80
+  item:
+    material: "DIAMOND_AXE"
+  sound:
+    shoot:
+      name: "ENTITY_ZOMBIE_VILLAGER_CURE"
+      pitch: 1.5
+      random-offset: 0.5
+
+PetroleumHose:
   category: raycast
   max-ammo: 100
   damage: 3
-  is-petrol: true
-  petrol-len: 900 #45 sec
+  effects:
+    petroleum-soak:
+      duration: 400 # = 20 sec
   spread: 1
   cooldown: 12
   range: 10.0
@@ -347,10 +370,6 @@ DebugGun:
   cooldown: 1
   speed: 0.1
   attack-speed: 1
-  is-fire: true
-  fire-len: 100
-  is-ice: true
-  ice-len: 100
   burst-count: 3
   burst-delay: 2
   max-ammo: 500000
@@ -358,6 +377,11 @@ DebugGun:
   spread: 1
   number-bullets: 5
   range: 30
+  effects:
+    frost:
+      duration: 100
+    burn:
+      duration: 100
   item:
     material: "WOODEN_HOE"
   sound:
@@ -398,8 +422,9 @@ PotatoCannonTest:
   cooldown: 8
   number-bullets: 100
   spread: 400
-  is-ice: true
-  ice-len: 60
+  effects:
+    frost:
+      duration: 60
   item:
     material: "GOLDEN_SHOVEL"
   sound:
@@ -442,24 +467,26 @@ IceSaber:
   damage: 4
   #  attack-speed: 0.1
   cooldown: 8
-  is-ice: true
-  ice-len: 60
+  effects:
+    frost:
+      duration: 60
   item:
     material: "DIAMOND_SWORD"
 
 FireSaber:
   category: melee
   damage: 5
-  is-fire: true
-  fire-len: 60
   cooldown: 8
+  effects:
+    burn:
+      duration: 60
   item:
     material: "GOLDEN_SWORD"
 
 MinerPickaxe:
   category: melee
   damage: 6
-  cooldown: 12
+  cooldown: 10
   item:
     material: "STONE_PICKAXE"
 

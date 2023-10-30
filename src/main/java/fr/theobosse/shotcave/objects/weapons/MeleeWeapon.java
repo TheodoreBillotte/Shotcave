@@ -1,6 +1,12 @@
 package fr.theobosse.shotcave.objects.weapons;
 
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.objects.Armor;
+import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
+import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -31,19 +37,25 @@ public class MeleeWeapon extends Weapon {
         return itemStack;
     }
 
-    public void onMeleeAttack(@NotNull Player player, @Nullable Entity victim) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-        if (player.getCooldown(itemStack.getType()) > 0) {
-            return;
-        }
+//    @Override
+//    public void onMeleeAttack(@NotNull Player damager, @Nullable Damageable victim, double damage) {
+//
+//    }
 
-        player.setCooldown(itemStack.getType(), (int) Math.max(getCooldown() * (1 - Armor.getAttackSpeedIncrease(player) / 100), 0));
+    @Override
+    protected DamageReason getMeleeDamageReason() {
+        return DamageReason.MELEE;
     }
 
     @Override
-    public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
-        // Do nothing
-        // What ??
+    public int getMeleeCooldown() {
+        return getCooldown();
+    }
+
+    @Override
+    public void hit(LivingEntity damager, Damageable victim, Location hitLocation) {
+        // Do nothing, damage is dealt in onMeleeAttack
+        assert true;
     }
 
     @Override

@@ -1,6 +1,10 @@
 package fr.theobosse.shotcave.api.objects.weapons;
 
+import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
+import fr.theobosse.shotcave.chemistry.Element;
+import fr.theobosse.shotcave.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.tools.ItemLore;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -35,16 +39,11 @@ public interface IWeapon extends ICollectible {
     double getDamage();
 
     int getCooldown();
-    int getFireLen();
-    int getIceLen();
-    int getPetrolLen();
-
-    boolean isFire();
-    boolean isIce();
-    boolean isPetrol();
 
     ItemLore getItemLore();
     Predicate<Entity> getHitCondition(LivingEntity attacker);
+    ArrayList<Element> getElements();
+    ArrayList<GameEffectParameters> getEffects();
 
 
       /////////////////////////////
@@ -53,8 +52,9 @@ public interface IWeapon extends ICollectible {
 
     ItemStack build();
     void initLore();
-    void onMeleeAttack(@NotNull Player player, @Nullable Entity attacked);
+    void onMeleeAttack(@NotNull Player player, @Nullable Damageable attacked, double damage);
     double computeExtraDamage(LivingEntity attacker);
-    void onHit(LivingEntity shooter, Damageable victim, Location hitLocation);
-    
+    void hit(LivingEntity damager, Damageable victim, Location hitLocation);
+    void onHit(LivingEntity damager, Damageable victim, Location hitLocation);
+
 }

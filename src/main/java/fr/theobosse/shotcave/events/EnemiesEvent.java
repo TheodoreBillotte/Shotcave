@@ -15,6 +15,7 @@ import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.MeleeWeapon;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.GameUtil;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.*;
@@ -84,16 +85,21 @@ public class EnemiesEvent implements Listener {
     }
 
     private boolean onEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Entity victim, double damage) {
-        IGameLivingEntity victimEnemy = EntityManager.getGameLivingEntity(victim);
-        IGameLivingEntity damagerEnemy = EntityManager.getGameLivingEntity(event.getDamager());
+        IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntity(victim);
+        IGameLivingEntity damagerGameLivEnt = EntityManager.getGameLivingEntity(event.getDamager());
 
-        if (victimEnemy == null || damagerEnemy == null)
+        if (!(victim instanceof Damageable damageableVictim)) {
+            LoggerUtil.warning("EnemiesEvent.onEntityDamageByEntityEvent: event was called on a non damageable, this is NOT normal!");
+            return false;
+        }
+
+        if (victimGameLivEnt == null || damagerGameLivEnt == null)
             return false;
 
-        LivingEntity damager = damagerEnemy.getLivingEntity();
+        LivingEntity damager = damagerGameLivEnt.getLivingEntity();
 
         // Friendly fire
-        if (!victimEnemy.isDamageInteractionLegal(damager) ) {
+        if (!victimGameLivEnt.isDamageInteractionLegal(damager) ) {
             event.setCancelled(true);
             return false;
         }
@@ -101,7 +107,7 @@ public class EnemiesEvent implements Listener {
         // Check if damager has a weapon
         Weapon weapon = WeaponConfigManager.getWeapon(damager);
         if (weapon == null) {
-            victimEnemy.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);
+            victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);
             return true;
         }
 
@@ -111,20 +117,10 @@ public class EnemiesEvent implements Listener {
             if (player.getCooldown(itemStack.getType()) > 0) {
                 event.setCancelled(true);
                 return false;
-            } else {
-                player.setCooldown(itemStack.getType(), (int) Math.max(weapon.getCooldown() * (1 - Armor.getAttackSpeedIncrease(player) / 100), 0));
             }
+            weapon.onMeleeAttack(player, damageableVictim, damage);
         }
 
-        Location damageLocation = GameUtil.raytraceDamageLocation(damager, victim);
-        DamageReason damageReason = (weapon instanceof MeleeWeapon) ? DamageReason.MELEE : DamageReason.MELEE_WEAK;
-
-        damage = weapon.computeExtraDamage(damager);
-
-        ExtraDamageInfo damageInfo = victimEnemy.computeExtraDamage(damager, damage, damageReason, damageLocation);
-        damage = damageInfo.amount();
-
-        victimEnemy.damage(damager, damage, damageReason, damageLocation, damageInfo.isBonusDamage());
         return true;
     }
 

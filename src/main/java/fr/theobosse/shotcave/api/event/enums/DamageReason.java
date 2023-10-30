@@ -10,6 +10,7 @@ public enum DamageReason {
      * Damage from a raycast gun
      */
     RAYCAST,
+    FIRE,
     EXPLOSION,
     NATURAL,
     FROST,

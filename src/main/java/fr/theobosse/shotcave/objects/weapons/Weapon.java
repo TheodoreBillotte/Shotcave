@@ -5,13 +5,16 @@ import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.manager.ChemManager;
+import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.chemistry.Element;
 import fr.theobosse.shotcave.chemistry.GameEffect;
 import fr.theobosse.shotcave.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
+import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.tools.ItemBuilder;
 import fr.theobosse.shotcave.tools.ItemLore;
 import fr.theobosse.shotcave.tools.LoggerUtil;
@@ -42,12 +45,6 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
     private double speed;
     private double attackSpeed;
     private ArrayList<String> lore;
-    private boolean isFire;
-    private int fireLen;
-    private boolean isIce;
-    private int iceLen;
-    private boolean isPetrol;
-    private int petrolLen;
     private ArrayList<Element> elements;
     private ArrayList<GameEffectParameters> effects;
 
@@ -80,14 +77,6 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         this.cooldown = section.getInt("cooldown", 1);
         this.speed = section.getDouble("speed", 0.0d);
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
-
-        // Effects
-        this.isFire = section.getBoolean("is-fire", false);
-        this.fireLen = section.getInt("fire-len", 1);
-        this.isIce = section.getBoolean("is-ice", false);
-        this.iceLen = section.getInt("ice-len", 1);
-        this.isPetrol = section.getBoolean("is-petrol", false);
-        this.petrolLen = section.getInt("petrol-len", 1);
 
         this.elements = ChemManager.getElements(section.getStringList("elements"));
         this.effects = ChemManager.buildEffectParameterList(section.getConfigurationSection("effects"));
@@ -151,21 +140,39 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         if (getCooldown() != 0) {
             itemLore.add(Text.format("weapon.lore.cooldown", ((double) getCooldown() / 20)), 5);
         }
-        if (isFire()) {
-            itemLore.add(Text.format("weapon.lore.fire-duration", (double) getFireLen() / 20), 7);
-        }
-        if (isIce()) {
-            itemLore.add(Text.format("weapon.lore.freeze-duration", (double) getIceLen() / 20), 7);
+        for (GameEffectParameters effectParams: this.effects) {
+            GameEffect effect = effectParams.effect();
+            itemLore.add(effect.getLoreText(effectParams), 7);
         }
     }
 
-    public void onMeleeAttack(@NotNull Player player, @Nullable Entity attacked) {
-        ItemStack itemStack = player.getInventory().getItemInMainHand();
-
-        if (player.getCooldown(itemStack.getType()) > 0) {
+    @Override
+    public void onMeleeAttack(@NotNull Player damager, @Nullable Damageable victim, double damage) {
+        ItemStack itemStack = damager.getInventory().getItemInMainHand();
+        if (damager.getCooldown(itemStack.getType()) > 0) {
             return;
         }
-        player.setCooldown(itemStack.getType(), Weapon.DEFAULT_MELEE_COOLDOWN);
+
+        damager.setCooldown(itemStack.getType(), (int) Math.max(getMeleeCooldown() * (1 - Armor.getAttackSpeedIncrease(damager) / 100), 0));
+
+        Location damageLocation = GameUtil.raytraceDamageLocation(damager, victim);
+        DamageReason damageReason = this.getMeleeDamageReason();
+
+        damage = this.computeExtraDamage(damager);
+
+        IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntity(victim);
+        if (victimGameLivEnt == null)
+            return;
+        ExtraDamageInfo damageInfo = victimGameLivEnt.computeExtraDamage(damager, damage, damageReason, damageLocation);
+        damage = damageInfo.amount();
+
+        victimGameLivEnt.damage(damager, damage, damageReason, damageLocation, damageInfo.isBonusDamage());
+
+        this.onHit(damager, victim, null);
+    }
+
+    protected DamageReason getMeleeDamageReason() {
+        return DamageReason.MELEE_WEAK;
     }
 
     public Predicate<Entity> getHitCondition(LivingEntity attacker) {
@@ -193,17 +200,25 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         return getDamage() * (1 + (armorDamageBoost / 100));
     }
 
-    public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
-        IGameEntity enemy = EntityManager.getGameEntity(victim);
-        if (!(enemy instanceof IGameLivingEntity gameLivingEntity))
+    public void hit(LivingEntity damager, Damageable victim, Location hitLocation) {
+        IGameEntity gameEntity = EntityManager.getGameEntity(victim);
+        if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
             return;
 
         double damageVal = this.computeExtraDamage(damager);
+        gameLivingEntity.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
+
+        this.onHit(damager, victim, hitLocation);
+    };
+
+    public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
+        IGameEntity gameEntity = EntityManager.getGameEntity(victim);
+        if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
+            return;
 
         for (GameEffectParameters effectParam: this.effects) {
             gameLivingEntity.applyEffect(effectParam.effect(), effectParam.durationTicks());
         }
-        gameLivingEntity.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
     };
 
     protected double getArmorDamageBoost(LivingEntity shooter) {
@@ -231,14 +246,6 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         return id;
     }
 
-    public int getFireLen() {
-        return fireLen;
-    }
-
-    public boolean isFire() {
-        return isFire;
-    }
-
     public double getDamage() {
         return damage;
     }
@@ -251,20 +258,8 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         return cooldown;
     }
 
-    public boolean isIce() {
-        return isIce;
-    }
-
-    public int getIceLen() {
-        return iceLen;
-    }
-
-    public boolean isPetrol() {
-        return isPetrol;
-    }
-
-    public int getPetrolLen() {
-        return petrolLen;
+    public int getMeleeCooldown() {
+        return DEFAULT_MELEE_COOLDOWN;
     }
 
     public String getDescription() {
@@ -277,5 +272,13 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
 
     public String getCategory() {
         return category;
+    }
+
+    public ArrayList<Element> getElements() {
+        return elements;
+    }
+
+    public ArrayList<GameEffectParameters> getEffects() {
+        return effects;
     }
 }

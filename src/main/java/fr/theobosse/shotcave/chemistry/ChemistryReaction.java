@@ -1,3 +1,5 @@
 package fr.theobosse.shotcave.chemistry;
 
-public record ChemistryReaction(Element baseReactant, Element outsideReactant, ReactionConsequence consequence) {};
+import java.util.ArrayList;
+
+public record ChemistryReaction(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences) {};

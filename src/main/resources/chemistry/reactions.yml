@@ -1,8 +1,10 @@
-explosive-petrol:
-  base: petrol
+explosive-petroleum:
+  base: petroleum
   outside: fire
-  consequence:
-    id: explosion
-    range: 5
-    damage: 20
-    player-friendly: false
+  consequences:
+    explosion:
+      range: 5
+      damage: 20
+      player-friendly: false
+    remove-effect:
+      remove: petroleum-soak

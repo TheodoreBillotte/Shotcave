@@ -3,7 +3,10 @@ package fr.theobosse.shotcave.api.manager;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.chemistry.*;
 import fr.theobosse.shotcave.chemistry.consequences.ExplosionConsequence;
+import fr.theobosse.shotcave.chemistry.consequences.RemoveEffectConsequence;
+import fr.theobosse.shotcave.chemistry.effects.BurnEffect;
 import fr.theobosse.shotcave.chemistry.effects.FrostEffect;
+import fr.theobosse.shotcave.chemistry.effects.PetroleumSoakEffect;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -57,28 +60,27 @@ public class ChemManager {
         String baseReactantName = reactionConfig.getString("base");
         String outsideReactantName = reactionConfig.getString("outside");
 
-        ConfigurationSection consequenceConfig = reactionConfig.getConfigurationSection("consequence");
-        if (consequenceConfig == null) {
-            LoggerUtil.warning("ChemistryManager.loadReactions: consequence '" + reactionConfig.getName() + "' has no consequence.");
+        ConfigurationSection consequencesConfig = reactionConfig.getConfigurationSection("consequences");
+        if (consequencesConfig == null) {
+            LoggerUtil.warning("ChemistryManager.loadReactions: consequence '" + reactionConfig.getName() + "' has no consequences.");
             return;
         }
 
         addReaction(
             getElement(baseReactantName), getElement(outsideReactantName),
-            newReactionConsequence(
-                consequenceConfig.getString("id"), consequenceConfig
-            )
+            newReactionConsequenceList(consequencesConfig)
         );
+
     }
 
     public static void addReaction(ChemistryReaction reaction) {
-        addReaction(reaction.baseReactant(), reaction.outsideReactant(), reaction.consequence());
+        addReaction(reaction.baseReactant(), reaction.outsideReactant(), reaction.consequences());
     }
 
-    public static void addReaction(Element baseReactant, Element outsideReactant, ReactionConsequence consequence) {
+    public static void addReaction(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences) {
         if (baseReactant == null || outsideReactant == null)
             return;
-        ChemistryReaction reaction = new ChemistryReaction(baseReactant, outsideReactant, consequence);
+        ChemistryReaction reaction = new ChemistryReaction(baseReactant, outsideReactant, consequences);
         reactions.get(baseReactant).put(outsideReactant, reaction);
     }
 
@@ -106,10 +108,10 @@ public class ChemManager {
     }
 
     public static void applyReaction(IGameEntity gameEntity, Element baseReactant, Element outsideReactant) {
-        ReactionConsequence consequence = getConsequence(baseReactant, outsideReactant);
-        if (consequence == null)
+        ArrayList<ReactionConsequence> consequences = getConsequences(baseReactant, outsideReactant);
+        if (consequences == null)
             return;
-        consequence.onReact(gameEntity);
+        consequences.forEach((conseq) -> conseq.onReact(gameEntity));
     }
 
     ///////////////////////////////
@@ -117,20 +119,20 @@ public class ChemManager {
     ///////////////////////////////
 
 
-    public static ReactionConsequence getConsequence(String baseReactantName, String outsideReactantName) {
+    public static ArrayList<ReactionConsequence> getConsequences(String baseReactantName, String outsideReactantName) {
         Element baseReactant = getElement(baseReactantName);
         Element outsideReactant = getElement(outsideReactantName);
         if (baseReactant == null || outsideReactant == null)
             return null;
-        return getConsequence(baseReactant, outsideReactant);
+        return getConsequences(baseReactant, outsideReactant);
     }
 
-    public static ReactionConsequence getConsequence(Element baseReactant, Element outsideReactant) {
+    public static ArrayList<ReactionConsequence> getConsequences(Element baseReactant, Element outsideReactant) {
         ChemistryReaction reaction = getReaction(baseReactant, outsideReactant);
         if (reaction == null)
             return null;
 
-        return reaction.consequence();
+        return reaction.consequences();
     }
 
     public static ReactionConsequence newReactionConsequence(String consequenceId, ConfigurationSection config) {
@@ -147,10 +149,20 @@ public class ChemManager {
         }
     }
 
+    public static ArrayList<ReactionConsequence> newReactionConsequenceList(ConfigurationSection allConsequencesConfig) {
+        ArrayList<ReactionConsequence> consequences = new ArrayList<>();
+        for (String consequenceId: allConsequencesConfig.getKeys(false)) {
+            ConfigurationSection consequenceConfig = allConsequencesConfig.getConfigurationSection(consequenceId);
+            consequences.add(newReactionConsequence(consequenceId, consequenceConfig));
+        }
+        return consequences;
+    }
+
     private static void loadReactionConsequences() {
         reactionConsequenceClasses = new HashMap<>();
 
         reactionConsequenceClasses.put("explosion", ExplosionConsequence.class);
+        reactionConsequenceClasses.put("remove-effect", RemoveEffectConsequence.class);
     }
 
     ///////////////////////////////////////
@@ -166,6 +178,8 @@ public class ChemManager {
 
         effects = new HashMap<>();
         effects.put("frost", new FrostEffect(effectsFile.getConfigurationSection("frost")));
+        effects.put("burn", new BurnEffect(effectsFile.getConfigurationSection("burn")));
+        effects.put("petroleum-soak", new PetroleumSoakEffect(effectsFile.getConfigurationSection("petroleum-soak")));
 
         return true;
     }
@@ -199,9 +213,11 @@ public class ChemManager {
             return false;
         }
 
+        List<String> elementsSection = elementsFile.getStringList("elements");
+
         elements = new HashMap<>();
         int elementId = 0;
-        for (String elementName : elementsFile.getKeys(false)) {
+        for (String elementName: elementsSection) {
             elements.put(elementName, new Element(elementId, elementName));
             elementId++;
         }

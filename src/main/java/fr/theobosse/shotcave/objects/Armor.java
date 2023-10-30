@@ -178,7 +178,6 @@ public class Armor extends ItemStack implements IArmor {
         double bulletDamage = 0;
         Armor helmet = getHelmet(entity);
         if (helmet != null) {
-//            bulletDamage += helmet.getBulletDamage();
             bulletDamage += damageFunction.apply(helmet);
         }
         Armor chestplate = getChestplate(entity);

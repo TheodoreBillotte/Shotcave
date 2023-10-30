@@ -34,7 +34,7 @@ weapon:
     description: "Pew pew pew"
   Rifle:
     name: "§eMagical Unicorn"
-    description: "★❤.★❤'"
+    description: "★❤★whEEEhhEEEhehehee★❤★"
   Shotgun:
     name: "§eShotgun"
     description: "Bang!!!"
@@ -53,8 +53,8 @@ weapon:
   IceCannon:
     name: "§eFreezinator"
     description: "Pshiooooshhhoooo"
-  PetrolHose:
-    name: "§ePetrol Hose"
+  PetroleumHose:
+    name: "§ePetroleum Hose"
     description: "Blublblblublublubl"
   DebugGun:
     name: "§eDebug Gun"
@@ -117,8 +117,10 @@ weapon:
     range-single: "§9\uD83C\uDFF9 Range: §a{0}m"
     range-double: "§9\uD83C\uDFF9 Range: §a{0}m §7-§a {1}m"
     bullet-speed: "§9☄ Bullet speed: §a{0}m/s"
-    fire-duration: "§e\uD83D\uDD25 Fire duration: §a{0}s"
-    freeze-duration: "§b❄ Freeze duration: §a{0}s"
+    effect:
+      burn: "§e\uD83D\uDD25 Burn effect: §a{0} ❤ §7(over {1}s)"
+      frost: "§b❄ Frost effect: §a{0} ❤ §7(over {1}s)"
+      petroleum-soak: "§9⚗ Petroleum soak: §a{0}s"
     explosion:
       title:     "§c☀ Explosion:"
       damage:    "  §c☠ Damage: §a{0} ❤"

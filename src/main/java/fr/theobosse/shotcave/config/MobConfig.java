@@ -11,6 +11,7 @@ import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.manager.*;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.chemistry.Element;
+import fr.theobosse.shotcave.chemistry.GameEffect;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
@@ -35,7 +36,6 @@ import java.util.ArrayList;
 
 public class MobConfig implements IMobConfig {
     public static final double HEADSHOT_MULTIPLIER = 1.5;
-    public static final double FIRE_TYPE_FROST_DAMAGE_MULTIPLIER = 2;
 
 
     public final ArrayList<GameEntityModule> modules = new ArrayList<>();

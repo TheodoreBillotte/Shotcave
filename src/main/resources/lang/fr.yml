@@ -27,7 +27,7 @@ weapon:
   IceCannon:
     name: "§eGlaciator"
     description: "Pshioouushoouuuuuu"
-  PetrolHose:
+  PetroleumHose:
     name: "§eTuyau d'essence"
     description: "Blublblblublublub"
   DebugGun:

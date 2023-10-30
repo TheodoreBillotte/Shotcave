@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.tools;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.api.entities.IGameAlly;
 import fr.theobosse.shotcave.api.entities.IGameEnemy;
@@ -10,6 +11,7 @@ import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.World;
+import org.bukkit.block.data.type.Bed;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.RayTraceResult;
@@ -23,17 +25,17 @@ import java.util.*;
 public class GameUtil {
     static final double maxRaytraceDistance = 32;
 
-    public static void spawnParticleAtBoundingBox(Entity entity) {
-        spawnParticleAtBoundingBox(entity, 7);
+    public static void spawnParticleAtBoundingBox(Entity entity, Particle particle) {
+        spawnParticleAtBoundingBox(entity, particle, 7);
     }
-    public static void spawnParticleAtBoundingBox(Entity entity, int count) {
+    public static void spawnParticleAtBoundingBox(Entity entity, Particle particle, int count) {
         entity.getWorld().spawnParticle(
-                Particle.SNOWFLAKE,
+                particle,
                 entity.getLocation().clone().add(0, entity.getHeight() / 2, 0),
                 count,
-                entity.getWidth()/2,
+                entity.getWidth() / 2,
                 entity.getHeight() / 2,
-                entity.getWidth()/2,
+                entity.getWidth() / 2,
                 0
         );
     }
@@ -163,5 +165,9 @@ public class GameUtil {
 
     public static long ticksToMillis(int ticks) {
         return (1000L * ((long) ticks)) / 20L;
+    }
+
+    public static double ticksToSeconds(int ticks) {
+        return ((double) ticks) / 20;
     }
 }

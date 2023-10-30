@@ -67,7 +67,7 @@ public class WeaponEvent implements Listener {
         Bukkit.getPluginManager().callEvent(hitEvent);
         if (hitEvent.isCancelled()) return;
 
-        weapon.onMeleeAttack(player, null);
+        weapon.onMeleeAttack(player, null, 0);
     }
 
     /**

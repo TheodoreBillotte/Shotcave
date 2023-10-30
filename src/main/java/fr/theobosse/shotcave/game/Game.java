@@ -62,12 +62,12 @@ public class Game implements IGame {
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
 
     public Game(GameStructure structure, Player host) {
-        GamePlayer h;
         this.queueStart = false;
 
         this.structure = structure;
         this.scoreboardManager = new GameScoreboardManager(this);
         this.players = new ArrayList<>();
+        GamePlayer h;
         try {
             h = new GamePlayer(host, this);
         } catch (NotAGameEntityException e) {
@@ -93,9 +93,11 @@ public class Game implements IGame {
 
         // Register the game
         GameManager.addGame(this);
+    }
 
+    public void generateLevel() {
         // Start the generation
-        generate();
+        this.generate();
 
         // Game rules & options
         World world = dungeonSpawn.getWorld();

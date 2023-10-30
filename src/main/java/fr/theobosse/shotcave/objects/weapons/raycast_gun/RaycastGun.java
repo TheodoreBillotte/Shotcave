@@ -177,7 +177,7 @@ public class RaycastGun extends Gun {
         } else if (rayTraceResult.getHitEntity() != null) {
             // Hit entity
             if (rayTraceResult.getHitEntity() instanceof Damageable hitEntity)
-                this.onHit(shooter, hitEntity, rayTraceResult.getHitPosition().toLocation(shooter.getWorld()));
+                this.hit(shooter, hitEntity, rayTraceResult.getHitPosition().toLocation(shooter.getWorld()));
             else
                 rayTraceResult.getHitEntity().remove();
 

@@ -22,10 +22,11 @@ public abstract class GameEffect {
 
     public abstract void startEffect(IGameLivingEntity gameLivingEntity, int durationTicks);
 
-    public abstract void endEffect(IGameLivingEntity gameLivingEntity);
+    public abstract void onEffectEnd(IGameLivingEntity gameLivingEntity);
 
     public abstract void update(IGameLivingEntity gameLivingEntity);
 
+    public abstract String getLoreText(GameEffectParameters effectParameters);
 
     protected void assignEffectData(IGameLivingEntity gameLivingEntity, int durationTicks) {
         IDataContainer data = gameLivingEntity.getDataContainer();
@@ -43,6 +44,9 @@ public abstract class GameEffect {
     public long getIntervalMillis() {
         return intervalMillis;
     }
+    public double getIntervalSeconds() {
+        return ((double) intervalMillis) / 1000;
+    }
 
     public String getId() {
         return id;
@@ -52,4 +56,5 @@ public abstract class GameEffect {
     public String toString() {
         return "gameeffect:" + this.id;
     }
+
 }

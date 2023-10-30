@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.api.entities;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.chemistry.Element;
 import fr.theobosse.shotcave.chemistry.GameEffect;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
@@ -10,7 +11,9 @@ import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.function.Consumer;
 
 public interface IGameLivingEntity extends IGameEntity {
 
@@ -47,8 +50,17 @@ public interface IGameLivingEntity extends IGameEntity {
     boolean kill(@Nullable IGamePlayer gamePlayer, DamageReason reason);
 
     void damage(@Nullable Entity attacker, double amount, DamageReason reason);
+    void damage(@Nullable Entity attacker, double amount, DamageReason reason, boolean isBonusDamage);
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation);
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage);
+
+    HashSet<Element> getTotalElements();
+    ArrayList<Element> getElements();
+    boolean hasElement(Element element);
+    boolean hasElement(String elementName);
+
+
+    void forAllTotalElements(Consumer<Element> consumer);
 
     void knockback(@Nullable Entity attacker);
     void knockback(@Nullable Entity attacker, double multiplier);

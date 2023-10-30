@@ -264,7 +264,8 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        new Game(structure, player);
+        Game newGame = new Game(structure, player);
+        newGame.generateLevel();
         player.sendMessage(Text.get("command.game.created-confirm"));
         player.sendMessage(Text.format("command.game.created-join", player.getName()));
         player.sendMessage(Text.get("command.game.generating"));

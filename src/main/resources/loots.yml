@@ -96,7 +96,7 @@ random-weapon:
       amount: 1~1
     4_2:
       type: WEAPON
-      weapon-type: PetrolHose
+      weapon-type: PetroleumHose
       weight: 50
       amount: 1~1
     4_3:

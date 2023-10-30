@@ -3,14 +3,15 @@ package fr.theobosse.shotcave.chemistry.effects;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.chemistry.GameEffect;
+import fr.theobosse.shotcave.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.tools.GameUtil;
-import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import org.bukkit.Material;
+import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Transformation;
@@ -21,6 +22,7 @@ public class FrostEffect extends GameEffect {
     private final double damage;
     private final int slownessAmplifier;
     private final Material block;
+    private final double FIRE_DAMAGE_MULTIPLIER = 2;
     public FrostEffect(ConfigurationSection config) {
         super(config);
 
@@ -38,7 +40,7 @@ public class FrostEffect extends GameEffect {
 
         LivingEntity livingEntity = gameLivingEntity.getLivingEntity();
 
-        livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, durationTicks, slownessAmplifier));
+        livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, durationTicks, slownessAmplifier, false, false));
 
         float width = (float) livingEntity.getWidth() + 0.1f;
         DisplayText.spawnFollowingBlockDisplay(
@@ -62,16 +64,29 @@ public class FrostEffect extends GameEffect {
     }
 
     @Override
-    public void endEffect(IGameLivingEntity gameLivingEntity) {
+    public void onEffectEnd(IGameLivingEntity gameLivingEntity) {
 
     }
 
     @Override
     public void update(IGameLivingEntity gameLivingEntity) {
-        gameLivingEntity.damage(null, getDamage(), DamageReason.FROST);
+        boolean hasFire = gameLivingEntity.hasElement("fire");
+        gameLivingEntity.damage(
+                null,
+                getDamage() * (hasFire ? FIRE_DAMAGE_MULTIPLIER : 1),
+                DamageReason.FROST,
+                hasFire
+        );
 
         LivingEntity livingEntity = gameLivingEntity.getLivingEntity();
-        GameUtil.spawnParticleAtBoundingBox(livingEntity, 7);
+        GameUtil.spawnParticleAtBoundingBox(livingEntity, Particle.SNOWFLAKE, 7);
+    }
+
+    @Override
+    public String getLoreText(GameEffectParameters effectParameters) {
+        double duration = GameUtil.ticksToSeconds(effectParameters.durationTicks());
+        double totalDamage = duration * (damage / getIntervalSeconds());
+        return Text.format("weapon.lore.effect.frost", totalDamage, duration);
     }
 
     public double getDamage() {

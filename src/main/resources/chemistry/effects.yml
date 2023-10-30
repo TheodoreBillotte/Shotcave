@@ -7,8 +7,10 @@ frost:
 
 burn:
   elements: [fire]
-  duration: 80
+  interval: 20
+#  duration: 100
 
-petrol-soak:
-  elements: [petrol]
+petroleum-soak:
+  elements: [petroleum]
   duration: 200
+  interval: 10

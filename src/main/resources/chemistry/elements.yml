@@ -1,6 +1,4 @@
-ice:
-  test: 0
-fire:
-  test: 0
-petrol:
-  test: 0
+elements:
+  - ice
+  - fire
+  - petroleum

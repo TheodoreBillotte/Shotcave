@@ -1,6 +1,6 @@
 TestDummy:
   hp: 5000000000
-  show-hp: false
+  show-hp: true
   damage: 1
   speed: 0
   knockback: 0
@@ -14,7 +14,7 @@ TestDummy:
       armor-type: ZombieMinerHead
 
 
-TestPetrolZombie:
+TestPetroleumZombie:
   hp: 30
   damage: 1
   speed: 0
@@ -23,7 +23,7 @@ TestPetrolZombie:
   is-enemy: true
   loot-id: loot-generic
   is-headshottable: true
-  elements: [petrol]
+  elements: [petroleum]
   equipment:
     helmet:
       type: ARMOR

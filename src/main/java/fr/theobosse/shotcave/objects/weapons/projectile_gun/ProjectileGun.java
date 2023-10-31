@@ -56,12 +56,7 @@ public class ProjectileGun extends Gun {
 
         projectileEntity.setShooter(shooter);
 
-        double damage;
-        if (shooter instanceof Player) {
-            damage = this.computeExtraDamage(shooter);
-        }else{
-            damage = projectileDamage;
-        }
+        double damage = this.computeExtraDamage(shooter);
         dataContainer.setDouble("damage", damage);
 
         return projectileEntity;

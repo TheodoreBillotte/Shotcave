@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.event.player;
 
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import org.bukkit.event.Cancellable;
 

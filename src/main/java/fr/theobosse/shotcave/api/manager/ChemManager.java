@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.manager;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.chemistry.*;
 import fr.theobosse.shotcave.chemistry.consequences.ExplosionConsequence;
 import fr.theobosse.shotcave.chemistry.consequences.RemoveEffectConsequence;

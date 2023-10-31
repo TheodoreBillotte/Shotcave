@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.objects.entities;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
@@ -21,6 +21,7 @@ import fr.theobosse.shotcave.errors.NotAGameLivingEntityException;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.chemistry.Element;
 import fr.theobosse.shotcave.chemistry.GameEffect;
+import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -34,7 +35,10 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
 import java.util.function.Consumer;
 
 import static fr.theobosse.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
@@ -344,20 +348,15 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public void knockback(Entity attacker) {
-        knockback(attacker, mobConfig.getKnockback());
-    }
-
-    @Override
-    public void knockback(Entity attacker, double multiplier) {
+    public void knockback(Entity attacker, double amount) {
         if (!(attacker instanceof LivingEntity))
             return;
         Location attackerLoc = attacker.getLocation();
         Location entityLoc = entity.getLocation();
 
-        Vector knockback = entityLoc.toVector().subtract(attackerLoc.toVector()).normalize().multiply(multiplier);
+        Vector knockbackVec = entityLoc.toVector().subtract(attackerLoc.toVector()).normalize().multiply(amount);
         try {
-            entity.setVelocity(knockback);
+            entity.setVelocity(knockbackVec);
         } catch (IllegalArgumentException ignored) {
         }
     }
@@ -369,6 +368,10 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        this.damage(attacker, amount, reason, damageLocation, null);
+    }
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, Weapon weapon) {
         if (!isDamageInteractionLegal(attacker, damageLocation))
             return;
 
@@ -378,11 +381,16 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
         damageable.damage(amount);
         damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        damage(attacker, amount, reason, damageLocation, damageInfo.isBonusDamage());
+        damage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
     }
 
     @Override
     public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
+        this.damage(attacker, amount, reason, damageLocation, null, isBonusDamage);
+    }
+
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, Weapon weapon, boolean isBonusDamage) {
         Location loc = entity.getLocation();
 
         if (getHealth() < 0) {
@@ -417,8 +425,13 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         Bukkit.getPluginManager().callEvent(event);
         if (event.isCancelled()) return;
 
-        if (attacker != null)
-            knockback(attacker);
+        if (attacker != null) {
+            if (weapon != null) {
+                this.knockback(attacker, mobConfig.getKnockback() * weapon.getKnockback());
+            } else {
+                this.knockback(attacker, mobConfig.getKnockback());
+            }
+        }
 
         // Subtract life
         subHealth(amount);

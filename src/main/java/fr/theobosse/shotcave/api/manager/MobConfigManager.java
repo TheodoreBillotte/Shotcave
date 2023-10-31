@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.manager;
 
-import fr.theobosse.shotcave.api.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.game.utils.PlayerMobConfig;

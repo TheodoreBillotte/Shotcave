@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.game;
 
-import fr.theobosse.shotcave.api.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;

@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.Game;
@@ -38,16 +38,13 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
-            case "create" -> createGame(player, args);
+            case "create" -> createGame(player, args, false);
             case "join" -> joinGame(player, args);
             case "leave" -> leaveGame(player);
             case "disband" -> disbandGame(player);
             case "add" -> addGame(player, args);
             case "start" -> startGame(player);
-            case "quickstart" -> {
-                createGame(player, args);
-                startGame(player);
-            }
+            case "quickstart" -> createGame(player, args, true);
             case "restart" -> restartGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
@@ -55,35 +52,25 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "next" -> nextLevel(player);
             case "credits" -> sendCredits(player, args);
             case "kick" -> kickPlayer(player, args);
+            case "list" -> listGames(player, args);
             default -> sender.sendMessage(Text.format("command.generic.usage", usage));
         }
         return true;
     }
 
-    /**
-     * Tab completion for the /game command
-     * @param sender  Source of the command.  For players tab-completing a
-     *                command inside of a command block, this will be the player, not
-     *                the command block.
-     * @param command Command which was executed
-     * @param label   Alias of the command which was used
-     * @param args    The arguments passed to the command, including final
-     *                partial argument to be completed
-     * @return        A list of possible completions for the final argument, or null
-     */
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> options = new ArrayList<>();
             Collections.addAll(options,
-                    "create", "join", "leave", "disband", "add", "start", "quickstart", "restart", "clear", "info",
-                    "end", "next", "credits", "kick"
+                    "create", "join", "leave", "disband", "add", "start", "quickstart",
+                    "restart", "clear", "info", "end", "next", "credits", "kick", "list"
             );
             return GameUtil.getCommandCompletions(args[0], options);
 
         } else if (args.length == 2) {
             switch (args[0]) {
-                case "create" -> {
+                case "create", "quickstart" -> {
                     YamlConfiguration config = Configs.getConfig("games");
                     if (config == null) return null;
                     return GameUtil.getCommandCompletions(args[1], config.getKeys(false));
@@ -108,6 +95,22 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             }
         }
         return null;
+    }
+
+    private void listGames(Player player, String[] args) {
+        HashMap<String, IGame> games = GameManager.getGames();
+        List<String> gameNames = games.keySet().stream().sorted().toList();
+        if (gameNames.size() == 0) {
+            player.sendMessage(Text.get("command.game.list.no-games"));
+            return;
+        }
+
+        player.sendMessage(Text.format("command.game.list.list-title"));
+        for (String gameName: gameNames) {
+            IGame game = games.get(gameName);
+            player.sendMessage(Text.format("command.game.list.list-item", formatGamePlayers(game.getPlayers())));
+        }
+        player.sendMessage("");
     }
 
     private void kickPlayer(Player player, String[] args) {
@@ -169,11 +172,11 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        player.sendMessage(Text.get("command.game.info"));
-        player.sendMessage(Text.format("command.game.info-name", game.getHost().getName()));
-        player.sendMessage(Text.format("command.game.info-structure", game.getStructure().getName()));
-        player.sendMessage(Text.format("command.game.info-players" ,game.getPlayers().size(), formatGamePlayers(game.getPlayers())));
-        player.sendMessage(Text.format("command.game.info-mobs", game.getEntities().size()));
+        player.sendMessage(Text.get("command.game.info.title"));
+        player.sendMessage(Text.format("command.game.info.name", game.getHost().getName()));
+        player.sendMessage(Text.format("command.game.info.structure", game.getStructure().getName()));
+        player.sendMessage(Text.format("command.game.info.players" ,game.getPlayers().size(), formatGamePlayers(game.getPlayers())));
+        player.sendMessage(Text.format("command.game.info.mobs", game.getEntities().size()));
     }
 
     private static String formatGamePlayers(List<IGamePlayer> gamePlayers) {
@@ -184,7 +187,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             stringBuilder.append("§2").append(gamePlayer.getOfflinePlayer().getName());
 
             if (gamePlayer.getGame().getHost() == gamePlayer)
-                stringBuilder.append(" ").append(Text.get("command.game.player-list-host"));
+                stringBuilder.append(" ").append(Text.get("command.game.info.player-list-host"));
 
             if (i != gamePlayers.size()-1)
                 stringBuilder.append("§2, ");
@@ -241,7 +244,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         game.restart();
     }
 
-    private void createGame(Player player, String[] args) {
+    private void createGame(Player player, String[] args, boolean quickStart) {
         if (args.length < 1) {
             player.sendMessage(Text.format("command.generic.usage", "/game create <game>"));
             return;
@@ -264,7 +267,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        Game newGame = new Game(structure, player);
+        Game newGame = new Game(structure, player, quickStart);
         newGame.generateLevel();
         player.sendMessage(Text.get("command.game.created-confirm"));
         player.sendMessage(Text.format("command.game.created-join", player.getName()));

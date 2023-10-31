@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.game.*;
 import fr.theobosse.shotcave.api.game.*;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
@@ -62,7 +62,11 @@ public class Game implements IGame {
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
 
     public Game(GameStructure structure, Player host) {
-        this.queueStart = false;
+        this(structure, host, false);
+    }
+
+    public Game(GameStructure structure, Player host, boolean queueStart) {
+        this.queueStart = queueStart;
 
         this.structure = structure;
         this.scoreboardManager = new GameScoreboardManager(this);

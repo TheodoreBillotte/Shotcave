@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.event.player;
 
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.death.ICorpse;
 
 public class GamePlayerFaintEvent extends GamePlayerEvent {

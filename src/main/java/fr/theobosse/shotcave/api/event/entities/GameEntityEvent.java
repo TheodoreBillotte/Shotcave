@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.event.entities;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.event.game.GameEvent;
 
 public class GameEntityEvent extends GameEvent {

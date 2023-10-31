@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDeathEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerFaintEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerReviveEvent;

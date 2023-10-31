@@ -1,8 +1,9 @@
 package fr.theobosse.shotcave.events;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
@@ -10,6 +11,7 @@ import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.objects.weapons.Weapon;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
@@ -48,20 +50,26 @@ public class ProjectileLandingEvent implements Listener {
 
         DataContainer projData = new DataContainer(projectileEntity);
 
+        // Sanity checks
         if (!projData.containsString("type")) return;
         if (!projData.getString("type").equals("projectile")) return;
+        assert projData.containsString("weapon-id"): "Projectile doesn't have weapon-id property";
+        Weapon sourceWeapon = WeaponConfigManager.getWeapon(projData.getString("weapon-id"));
+        assert (sourceWeapon != null): "Projectile doesn't have a valid Weapon associated with it";
 
         if (projData.containsDouble("damage")) {
             double damage = projData.getDouble("damage");
             Entity hitEntity = event.getHitEntity();
-            IGameEntity hitEnemy = EntityManager.getGameEntity(hitEntity);
-            if (hitEnemy instanceof GameLivingEntity livingEnemy) {
-                if (hitEntity instanceof Damageable damageable && livingEnemy.isDamageInteractionLegal(shooter, location)) {
-                    if (livingEnemy.isEnemy()) {
-                        livingEnemy.damage(shooter, damage, DamageReason.PROJECTILE, location);
-                    } else {
-                        damageable.damage(damage);
-                    }
+            IGameEntity hitGameEnt = EntityManager.getGameEntity(hitEntity);
+            if (hitGameEnt instanceof GameLivingEntity hitLivingGameEnt) {
+                if (hitEntity instanceof Damageable hitDamageable && hitLivingGameEnt.isDamageInteractionLegal(shooter, location)) {
+                    hitLivingGameEnt.damage(shooter, damage, DamageReason.PROJECTILE, location);
+                    sourceWeapon.onHit(shooter, hitDamageable, location);
+//                    if (hitLivingGameEnt.isEnemy()) {
+//                        hitLivingGameEnt.damage(shooter, damage, DamageReason.PROJECTILE, location);
+//                    } else {
+//                        hitDamageable.damage(damage);
+//                    }
                 }
             }
         }

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.tools.ConfigUtils;
@@ -13,7 +13,7 @@ import org.joml.Vector2i;
 
 public class SpawnEntityModule extends GameEntityUpdateModule {
 
-    private MobConfig mob;
+    private MobConfig mobToSpawn;
     private int cooldown;
     private Vector2i amount;
     private double spawnChance;
@@ -24,19 +24,19 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        this.mob = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[NO ID]"));
+        this.mobToSpawn = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[NO ID]"));
         this.cooldown = getSection().getInt("cooldown", 60);
         this.amount = ConfigUtils.getRange(getSection(), "amount");
         this.spawnChance = getSection().getDouble("spawn-chance", 1);
 
-        if (mob == null) {
+        if (mobToSpawn == null) {
             LoggerUtil.warning("Mob " + getSection().getString("mob-id") + " not found");
         }
     }
 
     @Override
     public void onUpdate(IGameEntity gameEntity) {
-        if (mob == null) return;
+        if (mobToSpawn == null) return;
         if (gameEntity.getEntity().getTicksLived() % cooldown != 0) return;
         if (Math.random() > spawnChance) return;
 
@@ -47,7 +47,7 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
 
         int amount = GameMath.randint(this.amount);
         for (int i = 0; i < amount; i++) {
-            mob.spawn(gameEntity.getEntity().getLocation(), gameEntity.getGame(), gameEntity.isBoss(), living, gameEntity.isImportant());
+            mobToSpawn.spawn(gameEntity.getEntity().getLocation(), gameEntity.getGame(), gameEntity.isBoss(), living, gameEntity.isImportant());
         }
     }
 }

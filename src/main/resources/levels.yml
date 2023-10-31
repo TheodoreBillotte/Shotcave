@@ -214,8 +214,8 @@ aquifer_1:
   world-level-name: "3-1"
 
   dungeon-rooms: 30
-  room-size: 6
-  room-height: 15
+  room-size: 8
+  room-height: 10
   branch-spawn-chance: 20
   branch-size: 3
   main-rotation-chance: 25

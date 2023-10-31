@@ -1,6 +1,6 @@
-package fr.theobosse.shotcave.api.entities.modules;
+package fr.theobosse.shotcave.api.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import org.bukkit.configuration.ConfigurationSection;
 
 public abstract class GameEntityUpdateModule extends GameEntityModule {
@@ -9,5 +9,4 @@ public abstract class GameEntityUpdateModule extends GameEntityModule {
     }
 
     public void onUpdate(IGameEntity gameEntity) {}
-
 }

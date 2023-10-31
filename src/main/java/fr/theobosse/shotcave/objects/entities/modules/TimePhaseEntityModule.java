@@ -1,9 +1,8 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
@@ -49,12 +48,6 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
             }
             phases.add(phase);
         }
-    }
-
-    @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        data.setInt(PHASE_PROPERTY, 0);
     }
 
     @Override

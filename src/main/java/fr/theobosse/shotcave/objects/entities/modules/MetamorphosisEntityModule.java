@@ -1,18 +1,15 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
+import fr.theobosse.shotcave.api.entities.IGameAlly;
 import fr.theobosse.shotcave.api.entities.IGameEntity;
 import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-
-import java.util.List;
 
 public class MetamorphosisEntityModule extends GameEntityUpdateModule {
 
@@ -41,11 +38,11 @@ public class MetamorphosisEntityModule extends GameEntityUpdateModule {
         if (entity.getTicksLived() % 20 != 0 || (!(gameEntity instanceof IGameLivingEntity livingEntity)))
             return;
 
-        List<Entity> entities = entity.getNearbyEntities(range, range, range).stream()
-                .filter(e -> e instanceof Player).toList();
-        if (entities.isEmpty()) return;
+        IGameAlly enemy = GameUtil.getNearestAttackableAlly(entity, range);
+        if (enemy == null)
+            return;
 
-        livingEntity.kill(null, DamageReason.UNKNOWN);
+        livingEntity.remove();
         Location location = entity.getLocation();
         if (spawnOnGround)
             location = GameUtil.findLowestSolidBlock(entity.getLocation());

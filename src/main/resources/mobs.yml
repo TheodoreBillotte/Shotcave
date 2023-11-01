@@ -476,7 +476,7 @@ SuperWolf:
   entity-type: WOLF
   is-enemy: false
   is-headshottable: false
-  mob-life-duration: 200
+  lifetime: 200
 
 SuperHusk:
   hp: 30
@@ -485,7 +485,7 @@ SuperHusk:
   speed: 2
   entity-type: HUSK
   is-enemy: false
-  mob-life-duration: 1000
+  lifetime: 1000
   is-headshottable: true
   main:
     type: WEAPON
@@ -774,7 +774,7 @@ BabySpiderBroodmother:
   entity-type: CAVE_SPIDER
   is-enemy: true
   loot-id: loot-generic
-  mob-life-duration: 250
+  lifetime: 250
   is-headshottable: false
 
 BeeQueen:
@@ -887,4 +887,4 @@ BabySlimeSpore:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  mob-life-duration: 250
+  lifetime: 250

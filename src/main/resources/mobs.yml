@@ -635,7 +635,7 @@ HoglinJockey:
   loot-id: loot-generic
   passenger: Piglin
 
-################# BOSSES ###################"
+################# BOSSES ###################
 
 BurningSkeleton:
   hp: 300

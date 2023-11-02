@@ -15,11 +15,13 @@ import org.bukkit.util.Vector;
 
 public class GooRicochet extends RaycastGun  {
     private final int numberOfRicochet;
+    private final double ricochetRange;
 
     public GooRicochet(ConfigurationSection section) {
         super(section);
 
         this.numberOfRicochet = section.getInt("number-of-ricochet", 3) - 1;
+        this.ricochetRange = section.getDouble("number-of-ricochet", 4.5);
 
     }
 
@@ -30,7 +32,7 @@ public class GooRicochet extends RaycastGun  {
         int maxDistIndex = 0;
         int numberOfElementsInList = 0;
         Tuple<Double , IGameEnemy>[] nearList = new Tuple[numberOfRicochet];
-        int range = 3;
+        Double range = ricochetRange;
 
         for (Entity nearbyEnt: victim.getNearbyEntities(range, range, range)) {
             IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntity(nearbyEnt);
@@ -67,7 +69,7 @@ public class GooRicochet extends RaycastGun  {
 
             IGameEnemy victimHit = nearList[i].getB();
             Location victimHitLocation = victimHit.getLivingEntity().getLocation();
-            Vector vector = nearList[i+1].getB().getLivingEntity().getLocation().subtract(victimHitLocation).toVector();
+            Vector vector = nearList[i+1].getB().getLivingEntity().getLocation().add(0,nearList[i+1].getB().getLivingEntity().getHeight()/2,0).subtract(victimHitLocation.add(0,victimHit.getLivingEntity().getHeight()/2,0)).toVector();
             double length = vector.length();
             Vector normalized = vector.normalize();
 
@@ -81,7 +83,7 @@ public class GooRicochet extends RaycastGun  {
 
             IGameEnemy victimHit = nearList[0].getB();
             Location victimHitLocation = victimHit.getLivingEntity().getLocation();
-            Vector vector = victim.getLocation().subtract(victimHitLocation).toVector();
+            Vector vector = victim.getLocation().add(0,victim.getHeight()/2,0).subtract(victimHitLocation.add(0,victimHit.getLivingEntity().getHeight()/2,0)).toVector();
             double length = vector.length();
             Vector normalized = vector.normalize();
             spawnParticlesLine(victimHitLocation.add(0,victimHit.getLivingEntity().getHeight()/2,0), normalized ,length);

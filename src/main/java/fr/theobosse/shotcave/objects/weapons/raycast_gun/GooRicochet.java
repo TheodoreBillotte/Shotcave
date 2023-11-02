@@ -21,7 +21,7 @@ public class GooRicochet extends RaycastGun  {
         super(section);
 
         this.numberOfRicochet = section.getInt("number-of-ricochet", 3) - 1;
-        this.ricochetRange = section.getDouble("number-of-ricochet", 4.5);
+        this.ricochetRange = section.getDouble("number-of-ricochet", 3);
 
     }
 
@@ -67,26 +67,27 @@ public class GooRicochet extends RaycastGun  {
 
         for (int i = 0 ; i<numberOfElementsInList-1 ; i++){
 
-            IGameEnemy victimHit = nearList[i].getB();
-            Location victimHitLocation = victimHit.getLivingEntity().getLocation();
-            Vector vector = nearList[i+1].getB().getLivingEntity().getLocation().add(0,nearList[i+1].getB().getLivingEntity().getHeight()/2,0).subtract(victimHitLocation.add(0,victimHit.getLivingEntity().getHeight()/2,0)).toVector();
+            LivingEntity victimHit = nearList[i].getB().getLivingEntity();
+            LivingEntity ricocheVictim = nearList[i+1].getB().getLivingEntity();
+            Location victimHitLocation = victimHit.getLocation();
+            Vector vector = ricocheVictim.getLocation().add(0,ricocheVictim.getHeight()/3,0).subtract(victimHitLocation.add(0,victimHit.getHeight()/3,0)).toVector();
             double length = vector.length();
             Vector normalized = vector.normalize();
 
-            victimHit.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
-            spawnParticlesLine(victimHitLocation.add(0,victimHit.getLivingEntity().getHeight()/2,0), normalized ,length);
+            nearList[i].getB().damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
+            spawnParticlesLine(victimHitLocation.add(0,victimHit.getHeight()/3,0), normalized ,length);
 
         }
 
         if (numberOfElementsInList != 0){
             nearList[numberOfElementsInList-1].getB().damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
 
-            IGameEnemy victimHit = nearList[0].getB();
-            Location victimHitLocation = victimHit.getLivingEntity().getLocation();
-            Vector vector = victim.getLocation().add(0,victim.getHeight()/2,0).subtract(victimHitLocation.add(0,victimHit.getLivingEntity().getHeight()/2,0)).toVector();
+            LivingEntity victimHit = nearList[0].getB().getLivingEntity();
+            Location victimHitLocation = victimHit.getLocation();
+            Vector vector = victim.getLocation().add(0,victim.getHeight()/3,0).subtract(victimHitLocation.add(0,victimHit.getHeight()/3,0)).toVector();
             double length = vector.length();
             Vector normalized = vector.normalize();
-            spawnParticlesLine(victimHitLocation.add(0,victimHit.getLivingEntity().getHeight()/2,0), normalized ,length);
+            spawnParticlesLine(victimHitLocation.add(0,victimHit.getHeight()/3,0), normalized ,length);
         }
 
 

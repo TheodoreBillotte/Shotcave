@@ -635,6 +635,7 @@ GooRicochet:
   spread: 1
   cooldown: 8
   range: 10.0
+  ray-particle: ELECTRIC_SPARK
   range-randomness: 1.0
   item:
     material: "NETHERITE_SHOVEL"

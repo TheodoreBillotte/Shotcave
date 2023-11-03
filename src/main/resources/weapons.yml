@@ -670,3 +670,20 @@ Dynamite:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 1.9
       random-offset: 0.1
+
+GooRicochet:
+  category: goo-ricochet
+  max-ammo: 100
+  damage: 6
+  spread: 1
+  cooldown: 8
+  range: 10.0
+  ray-particle: ELECTRIC_SPARK
+  range-randomness: 1.0
+  item:
+    material: "NETHERITE_SHOVEL"
+  sound:
+    shoot:
+      name: "ENTITY_GENERIC_EXPLODE"
+      pitch: 1.9
+      random-offset: 0.1

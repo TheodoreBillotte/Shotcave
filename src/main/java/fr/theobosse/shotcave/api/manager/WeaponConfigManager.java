@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.objects.weapons.projectile_gun.PotatoCannon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.DynamiteWeapon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.SummonerGun;
+import fr.theobosse.shotcave.objects.weapons.raycast_gun.GooRicochet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.InstrumentWeapon;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.Configs;
@@ -82,6 +83,7 @@ public class WeaponConfigManager {
                 case "instrument" -> new InstrumentWeapon(configSection);
                 case "potato-cannon" -> new PotatoCannon(configSection);
                 case "dynamite" -> new DynamiteWeapon(configSection);
+                case "goo-ricochet" -> new GooRicochet(configSection);
                 default -> {
                     LoggerUtil.warning("Weapon.load: invalid category provided for '" + id + "' weapon: '" + categoryString + "'");
                     yield new MeleeWeapon(configSection);

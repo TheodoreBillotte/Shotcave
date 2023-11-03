@@ -17,7 +17,6 @@ import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.generation.DungeonGenerator;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
@@ -284,7 +283,7 @@ public class GamePlayerEvent implements Listener {
 
         int rotation = getRotation(relativePos, mazeInfo);
         dungeonLoc.setY(info.entrance().y);
-        DungeonGenerator.spawnRoom(game, level, room, rotation, dungeonLoc, relativePos.x, relativePos.y);
+        level.getGenerator().spawnRoom(game, level, room, rotation, dungeonLoc, relativePos.x, relativePos.y);
         block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
         Bukkit.getScheduler().runTask(Shotcave.instance, () -> block.setType(Material.AIR));
 

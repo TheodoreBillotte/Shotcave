@@ -23,8 +23,6 @@ public interface IGameStructure {
 
     int getDungeonSize();
 
-    double getEndKillPercentage();
-
     boolean isFriendlyFire();
 
     int getDungeonHeight();

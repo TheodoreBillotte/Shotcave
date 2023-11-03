@@ -7,8 +7,6 @@ import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import jline.internal.Nullable;
 import org.bukkit.Location;
 
-import java.util.ArrayList;
-
 public interface INaturalSpawn {
 
     /////////////////////
@@ -16,9 +14,6 @@ public interface INaturalSpawn {
     /////////////////////
 
     ILevel getLevel();
-    int getMobSpawnChance();
-    int getTotalChance();
-    ArrayList<MobSpawn> getMobs();
 
 
     /////////////////////////////

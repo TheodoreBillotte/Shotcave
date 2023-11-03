@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
+import fr.theobosse.shotcave.generation.LevelFloor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.joml.Vector3i;
@@ -19,7 +20,6 @@ public interface ILevel {
     /////////////////////
 
     String getName();
-    String getGeneratorType();
     String getWorldNameId();
     String getWorldName();
     String getWorldLevelName();
@@ -31,20 +31,10 @@ public interface ILevel {
     List<IRoom>[] getRooms();
     WallPattern getWallPattern();
 
-    int getMainRotationChance();
-    int getDungeonRooms();
-    int getBranchSpawnChance();
-    int getBranchRotationChance();
-    int getTreasureSpawnChance();
-    int getBranchSize();
-    int getRoomSize();
-    int getRoomHeight();
-    int getFloors();
-    int getBranchWidth();
-    int getMainWidth();
-    int getPathWidth(boolean isMain);
+    List<LevelFloor> getFloors();
 
     long getWorldTime();
+    double getEndKillPercentage();
 
 
     /////////////////////////////

@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.entities.IGameAlly;
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.Location;

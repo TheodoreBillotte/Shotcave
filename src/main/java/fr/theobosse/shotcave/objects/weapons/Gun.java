@@ -2,13 +2,13 @@ package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.sounds.ISoundPlayer;
 import fr.theobosse.shotcave.api.objects.weapons.IGun;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.sound.SoundPlayer;
-import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.ItemLore;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -126,8 +126,9 @@ public abstract class Gun extends Weapon implements IGun {
 
                 for (int i = 0; i < weapon.numberBullets; i++) {
                     Location location = shooter.getLocation().clone();
-                    location.setPitch((float) (location.getPitch() + (random.nextFloat(2) - 1) * weapon.getSpread()));
-                    location.setYaw((float) (location.getYaw() + (new Random().nextDouble(2) - 1.0f) * weapon.getSpread()));
+
+                    location.setPitch((float) (location.getPitch() + (random.nextFloat(2) - 1F) * weapon.getSpread()));
+                    location.setYaw((float) (location.getYaw() + (random.nextFloat(2) - 1F) * weapon.getSpread()));
                     weapon.shootBullet(shooter, location.getDirection());
 
                     if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {

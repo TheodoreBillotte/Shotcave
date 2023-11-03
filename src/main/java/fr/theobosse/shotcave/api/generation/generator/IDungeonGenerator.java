@@ -1,7 +1,10 @@
 package fr.theobosse.shotcave.api.generation.generator;
 
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
+import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.game.Game;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -18,6 +21,23 @@ public interface IDungeonGenerator {
     /////////////////////
 
     Random getRandom();
+    ILevel getLevel();
+
+    String getGeneratorType();
+    int getDungeonRooms();
+    int getRoomSize();
+    int getRoomHeight();
+    int getMainWidth();
+    int getMainRotationChance();
+    int getBranchSpawnChance();
+    int getBranchWidth();
+    int getPathWidth(boolean isBranch);
+    int getBranchRotationChance();
+    int getBranchSize();
+    int getTreasureSpawnChance();
+    int getBranchDepth();
+    boolean isBranchCollision();
+    boolean isMainCollision();
 
 
     /////////////////////////////
@@ -25,6 +45,7 @@ public interface IDungeonGenerator {
     /////////////////////////////
 
     MazeInfo generate(Game game, int floor, Location location, int size, Vector3i start, Vector offset);
+    void spawnRoom(IGame game, ILevel level, IRoom room, int rotation, Location loc, int roomPosX, int roomPosZ);
     void spawnRoom(Game game, GenerationRoomType[][] maze, Location loc, int roomPosX, int roomPosZ);
     void spawnWalls(GenerationRoomType[][] maze, Location loc, int i, int j);
     void spawnBarriers(GenerationRoomType[][] maze, Location loc, int i, int j, Material toReplace, Material material);

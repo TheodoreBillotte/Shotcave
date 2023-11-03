@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.generation;
 
+import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
@@ -63,6 +64,7 @@ public class Room implements IRoom {
         this.blocks = new HashMap<>();
         this.weight = 1;
         String configPath = "rooms/" + groupName;
+        IDungeonGenerator generator = level.getGenerator();
 
         World world = loc.getWorld();
         if (world == null) return;
@@ -84,11 +86,11 @@ public class Room implements IRoom {
         section = section.createSection(name);
         Vector3i vector = new Vector3i();
 
-        for (int ix = 0; ix < level.getRoomSize(); ix++) {
+        for (int ix = 0; ix < generator.getRoomSize(); ix++) {
             vector.x = ix;
-            for (int iy = 0; iy < level.getRoomHeight(); iy++) {
+            for (int iy = 0; iy < generator.getRoomHeight(); iy++) {
                 vector.y = iy;
-                for (int iz = 0; iz < level.getRoomSize(); iz++) {
+                for (int iz = 0; iz < generator.getRoomSize(); iz++) {
                     vector.z = iz;
 
                     Block block = world.getBlockAt(loc.getBlockX() + ix, loc.getBlockY() + iy, loc.getBlockZ() + iz);

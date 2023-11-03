@@ -2,7 +2,7 @@ package fr.theobosse.shotcave;
 
 import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.game.EndCause;
-import fr.theobosse.shotcave.api.generation.generator.IGenerator;
+import fr.theobosse.shotcave.api.generation.generator.Generator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.api.manager.*;
 import fr.theobosse.shotcave.commands.*;
@@ -12,7 +12,6 @@ import fr.theobosse.shotcave.events.*;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.generation.generators.Snake;
-import fr.theobosse.shotcave.generation.generators.Traveler;
 import fr.theobosse.shotcave.generation.roomblocks.LootcrateBlock;
 import fr.theobosse.shotcave.generation.roomblocks.ShopDisplayBlock;
 import fr.theobosse.shotcave.generation.roomblocks.SkullBlock;
@@ -48,7 +47,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         registerRoomBlock(new SkullBlock());
 
         // GENERATORS
-        addGenerator("TRAVELER", Traveler.class);
         addGenerator("SNAKE", Snake.class);
 
         // CONFIGS
@@ -190,7 +188,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         ShotCaveCommand.registerCommand(builder);
     }
 
-    public void addGenerator(String name, Class<? extends IGenerator> generator) {
+    public void addGenerator(String name, Class<? extends Generator> generator) {
         GeneratorManager.addGenerator(name, generator);
     }
 

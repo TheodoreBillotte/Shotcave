@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.game.*;
 import fr.theobosse.shotcave.api.game.*;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
+import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.ShopDisplay;
@@ -87,7 +88,7 @@ public class Game implements IGame {
 
         ILevel startLevel = structure.getLevels().get(0);
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
-        this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getRoomHeight(), 1);
+        this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getGenerator().getRoomHeight(), 1);
         this.random = new Random();
 
         // Call the creation event
@@ -97,7 +98,7 @@ public class Game implements IGame {
 
         // Register the game
         GameManager.addGame(this);
-²    }
+    }
 
     public void generateLevel() {
         // Start the generation
@@ -120,7 +121,8 @@ public class Game implements IGame {
     private void generate() {
         Bukkit.getScheduler().runTaskAsynchronously(Shotcave.instance, () -> {
             ILevel startLevel = structure.getLevels().get(0);
-            Location dungeonSpawn = this.dungeonSpawn.clone().add(0, startLevel.getRoomHeight(), 0);
+            IDungeonGenerator startGenerator = startLevel.getGenerator();
+            Location dungeonSpawn = this.dungeonSpawn.clone().add(0, startGenerator.getRoomHeight(), 0);
 
             int i = 0;
             int startPos = 0;
@@ -129,17 +131,20 @@ public class Game implements IGame {
             ILevel previousLevel = null;
 
             for (ILevel level : structure.getLevels()) {
-                int size = structure.getDungeonSize() / level.getRoomSize();
-                dungeonSpawn.subtract(0, level.getRoomHeight(), 0);
+                IDungeonGenerator generator = level.getGenerator();
+                int size = structure.getDungeonSize() / startGenerator.getRoomSize();
+                dungeonSpawn.subtract(0, startGenerator.getRoomHeight(), 0);
                 if (previous == null)
                     previous = new Vector3i(structure.getDungeonSize() / 2, dungeonSpawn.getBlockY(), structure.getDungeonSize() / 2);
 
                 if (previousLevel != null) {
+                    IDungeonGenerator previousGenerator = previousLevel.getGenerator();
+
                     // Calculate offset to reach the previous level exit
-                    int xPosToReach = previous.x + (previousLevel.getRoomSize() / 2 - 1);
-                    int zPosToReach = previous.z + (previousLevel.getRoomSize() / 2 - 1);
-                    int xOffset = xPosToReach - (xPosToReach / level.getRoomSize() * level.getRoomSize() + (level.getRoomSize() / 2 - 1));
-                    int zOffset = zPosToReach - (zPosToReach / level.getRoomSize() * level.getRoomSize() + (level.getRoomSize() / 2 - 1));
+                    int xPosToReach = previous.x + (previousGenerator.getRoomSize() / 2 - 1);
+                    int zPosToReach = previous.z + (previousGenerator.getRoomSize() / 2 - 1);
+                    int xOffset = xPosToReach - (xPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2 - 1));
+                    int zOffset = zPosToReach - (zPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2 - 1));
                     offset.setX(offset.getX() + xOffset);
                     offset.setZ(offset.getZ() + zOffset);
                 }
@@ -150,13 +155,13 @@ public class Game implements IGame {
                     continue;
 
                 if (i == 0) {
-                    startPos = size / 2 * level.getRoomSize() + 1;
+                    startPos = size / 2 * generator.getRoomSize() + 1;
                     Location barrierPos = dungeonSpawn.clone();
                     GenerationRoomType[][] maze = info.maze();
                     Vector3i entrance = info.entrance();
                     Bukkit.getScheduler().runTaskLater(Shotcave.instance, () ->
-                            level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x / level.getRoomSize(),
-                                    entrance.z / level.getRoomSize(), Material.AIR, Material.GREEN_STAINED_GLASS), 1);
+                            level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x / generator.getRoomSize(),
+                                    entrance.z / generator.getRoomSize(), Material.AIR, Material.GREEN_STAINED_GLASS), 1);
                 }
 
                 generationInfos.add(info);
@@ -167,7 +172,7 @@ public class Game implements IGame {
                 i++;
             }
 
-            dungeonStart = dungeonLoc.clone().add(startPos, 1 - startLevel.getRoomHeight(), startPos);
+            dungeonStart = dungeonLoc.clone().add(startPos, 1 - startGenerator.getRoomHeight(), startPos);
             Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
                 beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
                 addGamePlayer(this.host);
@@ -357,16 +362,17 @@ public class Game implements IGame {
 
     public void teleportToLevel(Player player) {
         ILevel level = structure.getLevels().get(currentLevel);
+        IDungeonGenerator generator = level.getGenerator();
         MazeInfo info = generationInfos.get(currentLevel);
         Location startPos = dungeonLoc.clone().add(
-                info.entrance().x + (double) (level.getRoomSize() / 2 - 1),
+                info.entrance().x + (double) (generator.getRoomSize() / 2 - 1),
                 0,
-                info.entrance().z + (double) (level.getRoomSize() / 2 - 1));
+                info.entrance().z + (double) (generator.getRoomSize() / 2 - 1));
         Vector offset = new Vector(info.offset().getX() == 0 ? 0 : 1, 0, info.offset().getZ() == 0 ? 0 : 1);
 
-        int highestFloorHeight = level.getRoomHeight() - level.getRoomHeight() / level.getFloors();
+        int highestFloorHeight = generator.getRoomHeight() - generator.getRoomHeight() / level.getFloors().size();
         startPos.subtract(offset).setY(info.entrance().y + highestFloorHeight);
-        for (int i = highestFloorHeight; i < level.getRoomHeight(); i++) {
+        for (int i = highestFloorHeight; i < generator.getRoomHeight(); i++) {
             if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
                 player.teleport(startPos);
                 return;
@@ -466,10 +472,11 @@ public class Game implements IGame {
 
         setState(GameState.IN_GAME);
         ILevel level = structure.getLevels().get(0);
+        IDungeonGenerator generator = level.getGenerator();
         MazeInfo info = generationInfos.get(0);
-        level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x / level.getRoomSize(),
-                info.entrance().z / level.getRoomSize(), Material.GREEN_STAINED_GLASS, Material.AIR);
-        level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, level.getRoomHeight(), 0));
+        level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x / generator.getRoomSize(),
+                info.entrance().z / generator.getRoomSize(), Material.GREEN_STAINED_GLASS, Material.AIR);
+        level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, generator.getRoomHeight(), 0));
         spawnPending();
         levelSpawnedMobs = entities.size();
 
@@ -572,6 +579,7 @@ public class Game implements IGame {
 
     public void levelCleared() {
         ILevel level = structure.getLevels().get(currentLevel);
+        IDungeonGenerator generator = level.getGenerator();
         MazeInfo info = generationInfos.get(currentLevel);
         Location endPos = dungeonSpawn.clone().add(info.exit().x, 0, info.exit().z);
         endPos.setY(info.exit().y + 1);
@@ -585,7 +593,7 @@ public class Game implements IGame {
         });
 
         // remove the 4 center room blocks
-        endPos.add(level.getRoomSize() / 2D, -1, level.getRoomSize() / 2D);
+        endPos.add(generator.getRoomSize() / 2D, -1, generator.getRoomSize() / 2D);
         for (int x = 0; x < 2; x++) {
             for (int z = 0; z < 2; z++) {
                 endPos.clone().subtract(x, 0, z).getBlock().setType(Material.AIR);
@@ -600,12 +608,13 @@ public class Game implements IGame {
 
     public void spawnBoss() {
         ILevel level = structure.getLevels().get(currentLevel);
+        IDungeonGenerator generator = level.getGenerator();
         MazeInfo info = generationInfos.get(currentLevel);
 
         Location endPos = dungeonLoc.clone().add(
-                info.exit().x - 1 + level.getRoomSize() / 2D,
+                info.exit().x - 1 + generator.getRoomSize() / 2D,
                 0,
-                info.exit().z - 1 + level.getRoomSize() / 2D);
+                info.exit().z - 1 + generator.getRoomSize() / 2D);
         endPos.setY(info.exit().y);
         broadcast(Text.format("game.boss.spawn", level.getBoss().getName()));
         players.forEach(gamePlayer -> {

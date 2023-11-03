@@ -1,10 +1,9 @@
 package fr.theobosse.shotcave.objects.weapons.raycast_gun;
 
-import fr.theobosse.shotcave.api.entities.IGameEnemy;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import net.minecraft.util.Tuple;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -32,11 +31,11 @@ public class GooRicochet extends RaycastGun  {
         int maxDistIndex = 0;
         int numberOfElementsInList = 0;
         Tuple<Double , IGameEnemy>[] nearList = new Tuple[numberOfRicochet];
-        Double range = ricochetRange;
+        double range = ricochetRange;
 
         for (Entity nearbyEnt: victim.getNearbyEntities(range, range, range)) {
             IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntity(nearbyEnt);
-            if (!(nearbyGameEnt instanceof IGameEnemy enemy) || !nearbyGameEnt.isAlive() || nearbyEnt == victim )
+            if (!(nearbyGameEnt instanceof IGameEnemy) || !nearbyGameEnt.isAlive() || nearbyEnt == victim )
                 continue;
 
             double distSqr = nearbyEnt.getLocation().distanceSquared(victim.getLocation());

@@ -31,7 +31,6 @@ public class GameStructure implements IGameStructure {
     private final World world;
     private final Location lobby;
     private final int dungeonSize;
-    private final double endKillPercentage;
     private final int dungeonHeight;
     private final int mobSpawnProtection;
     private final int maxWeapons;
@@ -42,7 +41,6 @@ public class GameStructure implements IGameStructure {
         this.canRegen = section.getBoolean("regeneration", false);
         this.friendlyFire = section.getBoolean("friendly-fire", false);
         this.dungeonSize = section.getInt("dungeon-size", 200);
-        this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.dungeonHeight = section.getInt("dungeon-height", 120);
         this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         this.maxWeapons = section.getInt("max-weapons", 3);
@@ -120,10 +118,6 @@ public class GameStructure implements IGameStructure {
 
     public int getDungeonSize() {
         return dungeonSize;
-    }
-
-    public double getEndKillPercentage() {
-        return endKillPercentage;
     }
 
     public boolean isFriendlyFire() {

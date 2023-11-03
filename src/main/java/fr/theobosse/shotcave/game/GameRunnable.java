@@ -99,13 +99,13 @@ public class GameRunnable extends BukkitRunnable {
 
         // State management
         if (state == LevelState.CLEARING) {
-            if (justCleared && !isCleared(percentageLeft)) {
+            ILevel level = game.getLevel();
+            if (justCleared && !isCleared(level, percentageLeft)) {
                 justCleared = false;
                 return;
             }
 
-            if (isCleared(percentageLeft) && !justCleared) {
-                ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
+            if (isCleared(level, percentageLeft) && !justCleared) {
                 if (level.getBoss() != null) {
                     // Boss
                     state = LevelState.BOSS;
@@ -178,8 +178,8 @@ public class GameRunnable extends BukkitRunnable {
         }
     }
 
-    private boolean isCleared(double percentageKilled) {
-        return percentageKilled * 100 <= 100 - game.getStructure().getEndKillPercentage();
+    private boolean isCleared(ILevel level, double percentageKilled) {
+        return percentageKilled * 100 <= 100 - level.getEndKillPercentage();
     }
 
     public int getDeltaTimeTicks() {

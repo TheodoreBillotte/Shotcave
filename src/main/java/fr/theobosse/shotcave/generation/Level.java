@@ -18,10 +18,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.util.noise.PerlinNoiseGenerator;
 import org.joml.Vector3i;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 public class Level implements ILevel {
 
@@ -32,49 +29,30 @@ public class Level implements ILevel {
     private final String name;
     private final String worldNameId;
     private final IMobConfig boss;
-    private final int dungeonRooms;
-    private final int roomSize;
-    private final int roomHeight;
-    private final int branchSize;
-    private final int branchSpawnChance;
-    private final int branchRotationChance;
-    private final int mainRotationChance;
     private final long worldTime;
-    private final int mainWidth;
-    private final int branchWidth;
-    private final String generatorType;
     private final Material[] dungeonBlocks;
     private final List<IRoom>[] rooms = new List[RoomType.values().length];
     private final WallPattern wallPattern;
-    private final int treasureSpawnChance;
     private final PerlinNoiseGenerator noiseGenerator;
-    private final int floors;
     private final String worldLevelName;
+    private final double endKillPercentage;
     private NaturalSpawn naturalSpawn;
+    private final List<LevelFloor> floors = new ArrayList<>();
 
     public Level(ConfigurationSection section) {
         this.name = section.getName();
 
         this.worldLevelName = section.getString("world-level-name", "");
         this.worldNameId = "world." + section.getString("world", "world");
-        this.dungeonRooms = section.getInt("dungeon-rooms", 100);
-        this.roomSize = section.getInt("room-size", 4);
-        this.roomHeight = section.getInt("room-height", 8);
-        this.branchSpawnChance = section.getInt("branch-spawn-chance", 20);
-        this.branchSize = section.getInt("branch-size", 4);
-        this.mainRotationChance = section.getInt("main-rotation-chance", 25);
-        this.branchRotationChance = section.getInt("branch-rotation-chance", 25);
-        this.treasureSpawnChance = section.getInt("treasure-spawn-chance", 10);
-        this.worldTime = (long) section.getDouble("world-time", 1000);
-        this.mainWidth = section.getInt("main-width", 2);
-        this.branchWidth = section.getInt("branch-width", 1);
-        this.generatorType = section.getString("generator-type", "TRAVELER");
         this.boss = MobConfigManager.getConfigEntity(section.getString("boss", ""));
+        this.worldTime = (long) section.getDouble("world-time", 1000);
         this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
+        this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.noiseGenerator = new PerlinNoiseGenerator(42);
-        this.floors = section.getInt("floors", 1);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
+
+        loadFloors(section);
 
         for (int i = 0; i < blockTypeList.size(); i++)
             dungeonBlocks[i] = Material.getMaterial(blockTypeList.get(i));
@@ -82,7 +60,7 @@ public class Level implements ILevel {
         for (int i = 0; i < rooms.length; i++)
             rooms[i] = new ArrayList<>();
 
-        this.generator = new DungeonGenerator(this);
+        this.generator = new DungeonGenerator(this, Objects.requireNonNull(section.getConfigurationSection("generation")));
         if (!section.contains("rooms")) return;
 
         for (String roomGroup : section.getStringList("rooms")) {
@@ -101,7 +79,27 @@ public class Level implements ILevel {
             }
         }
 
-        this.naturalSpawn = new NaturalSpawn(this, section);
+        this.naturalSpawn = new NaturalSpawn(this);
+    }
+
+    private void loadFloors(ConfigurationSection section) {
+        if (section == null) return;
+        if (!section.isConfigurationSection("floors")) {
+            floors.add(new LevelFloor(section));
+            return;
+        }
+
+        ConfigurationSection floorsSection = section.getConfigurationSection("floors");
+        if (floorsSection == null)
+            return;
+
+        for (String key : floorsSection.getKeys(false)) {
+            ConfigurationSection floorSection = floorsSection.getConfigurationSection(key);
+            if (floorSection == null)
+                continue;
+
+            floors.add(new LevelFloor(floorSection));
+        }
     }
 
     public static void load() {
@@ -158,38 +156,6 @@ public class Level implements ILevel {
         return naturalSpawn;
     }
 
-    public int getMainRotationChance() {
-        return mainRotationChance;
-    }
-
-    public int getDungeonRooms() {
-        return dungeonRooms;
-    }
-
-    public int getBranchSpawnChance() {
-        return branchSpawnChance;
-    }
-
-    public int getBranchRotationChance() {
-        return branchRotationChance;
-    }
-
-    public int getTreasureSpawnChance() {
-        return treasureSpawnChance;
-    }
-
-    public int getBranchSize() {
-        return branchSize;
-    }
-
-    public int getRoomSize() {
-        return roomSize;
-    }
-
-    public int getRoomHeight() {
-        return roomHeight;
-    }
-
     public Material[] getDungeonBlocks() {
         return dungeonBlocks;
     }
@@ -202,7 +168,7 @@ public class Level implements ILevel {
         return boss;
     }
 
-    public int getFloors() {
+    public List<LevelFloor> getFloors() {
         return floors;
     }
 
@@ -218,22 +184,6 @@ public class Level implements ILevel {
         return levels;
     }
 
-    public int getBranchWidth() {
-        return branchWidth;
-    }
-
-    public int getMainWidth() {
-        return mainWidth;
-    }
-
-    public int getPathWidth(boolean isMain) {
-        return isMain ? mainWidth : branchWidth;
-    }
-
-    public String getGeneratorType() {
-        return generatorType;
-    }
-
     public String getWorldNameId() {
         return worldNameId;
     }
@@ -245,4 +195,7 @@ public class Level implements ILevel {
         return worldLevelName;
     }
 
+    public double getEndKillPercentage() {
+        return endKillPercentage;
+    }
 }

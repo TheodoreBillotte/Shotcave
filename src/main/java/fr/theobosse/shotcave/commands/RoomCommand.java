@@ -5,6 +5,7 @@ import com.sk89q.worldedit.LocalSession;
 import com.sk89q.worldedit.WorldEdit;
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.Region;
+import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.generation.Room;
@@ -17,7 +18,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -53,6 +53,7 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
     public void saveRoom(Player player, Level level, String[] args) {
         RoomType type;
         String groupName = args[1];
+        IDungeonGenerator generator = level.getGenerator();
         try {
             type = RoomType.valueOf(args[2].toUpperCase());
         } catch (IllegalArgumentException e) {
@@ -71,8 +72,8 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
         try {
             Region region = session.getRegionSelector(session.getSelectionWorld()).getRegion();
             BlockVector3 dist = region.getMaximumPoint().subtract(region.getMinimumPoint()).add(1, 1, 1);
-            if (dist.getBlockX() != level.getRoomSize() || dist.getBlockY() != level.getRoomHeight() || dist.getBlockZ() != level.getRoomSize()) {
-                player.sendMessage("§cThe selection size must be " + level.getRoomSize() + "x" + level.getRoomHeight() + "x" + level.getRoomSize() + "!");
+            if (dist.getBlockX() != generator.getRoomSize() || dist.getBlockY() != generator.getRoomHeight() || dist.getBlockZ() != generator.getRoomSize()) {
+                player.sendMessage("§cThe selection size must be " + generator.getRoomSize() + "x" + generator.getRoomHeight() + "x" + generator.getRoomSize() + "!");
                 player.sendMessage("§cYou have selected a size of " + dist.getBlockX() + "x" + dist.getBlockY() + "x" + dist.getBlockZ() + "!");
                 return;
             }
@@ -117,15 +118,16 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
+        IDungeonGenerator generator = level.getGenerator();
         Region region;
         BlockVector3 dist;
         try {
             region = session.getRegionSelector(session.getSelectionWorld()).getRegion();
             dist = region.getMaximumPoint().subtract(region.getMinimumPoint()).add(1 + x_offset, 1, 1 + z_offset);
-            if (dist.getBlockY() != level.getRoomHeight() ||
-                    dist.getBlockZ() % (level.getRoomSize() + z_offset) != 0 ||
-                    dist.getBlockX() % (level.getRoomSize() + x_offset) != 0) {
-                player.sendMessage("§cThe room selection size must be " + level.getRoomSize() + "x" + level.getRoomHeight() + "x" + level.getRoomSize() + " !");
+            if (dist.getBlockY() != generator.getRoomHeight() ||
+                    dist.getBlockZ() % (generator.getRoomSize() + z_offset) != 0 ||
+                    dist.getBlockX() % (generator.getRoomSize() + x_offset) != 0) {
+                player.sendMessage("§cThe room selection size must be " + generator.getRoomSize() + "x" + generator.getRoomHeight() + "x" + generator.getRoomSize() + " !");
                 return;
             }
         } catch (IncompleteRegionException e) {
@@ -134,8 +136,8 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        int xRooms = dist.getBlockX() / (level.getRoomSize() + x_offset);
-        int zRooms = dist.getBlockZ() / (level.getRoomSize() + z_offset);
+        int xRooms = dist.getBlockX() / (generator.getRoomSize() + x_offset);
+        int zRooms = dist.getBlockZ() / (generator.getRoomSize() + z_offset);
         int moveSide = xRooms == types.length ? 1 : zRooms == types.length ? 2 : 0;
 
         if (moveSide == 0) {
@@ -144,10 +146,10 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
         }
 
         BlockVector3 min = region.getMinimumPoint();
-        for (int x = 0; x < dist.getBlockX(); x += level.getRoomSize() + x_offset) {
-            for (int z = 0; z < dist.getBlockZ(); z += level.getRoomSize() + z_offset) {
-                int typeIndex = moveSide == 1 ? x / (level.getRoomSize() + x_offset) : z / (level.getRoomSize() + z_offset);
-                int roomIndex = moveSide == 1 ? z / (level.getRoomSize() + z_offset) : x / (level.getRoomSize() + x_offset);
+        for (int x = 0; x < dist.getBlockX(); x += generator.getRoomSize() + x_offset) {
+            for (int z = 0; z < dist.getBlockZ(); z += generator.getRoomSize() + z_offset) {
+                int typeIndex = moveSide == 1 ? x / (generator.getRoomSize() + x_offset) : z / (generator.getRoomSize() + z_offset);
+                int roomIndex = moveSide == 1 ? z / (generator.getRoomSize() + z_offset) : x / (generator.getRoomSize() + x_offset);
                 RoomType type = types[typeIndex];
                 Location minPos = new Location(player.getWorld(),
                         min.getBlockX() + x, min.getBlockY(), min.getBlockZ() + z);

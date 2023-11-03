@@ -2,19 +2,20 @@ coalmine_1:
   world: coalmine
   world-level-name: "1-1"
 
-  dungeon-rooms: 80
-  room-size: 4
-  room-height: 8
-  branch-spawn-chance: 10
-  branch-size: 15
-  main-rotation-chance: 10 # 25
-  branch-rotation-chance: 5 # 50
-  treasure-spawn-chance: 20
-  main-width: 2
-  branch-width: 1
-  generator-type: SNAKE
-  boss : CorruptedMiner
+  generation:
+    dungeon-rooms: 80
+    room-size: 4
+    room-height: 8
+    branch-spawn-chance: 10
+    branch-size: 15
+    main-rotation-chance: 10 # 25
+    branch-rotation-chance: 5 # 50
+    treasure-spawn-chance: 20
+    main-width: 2
+    branch-width: 1
+    generator-type: SNAKE
 
+  boss : CorruptedMiner
   mob-spawn-chance: 2 # 3
   
   wall-pattern: PERLIN_NOISE
@@ -35,17 +36,18 @@ coalmine_2:
   world: coalmine
   world-level-name: "1-2"
 
-  dungeon-rooms: 100
-  room-size: 4
-  room-height: 8
-  branch-spawn-chance: 10
-  branch-size: 15
-  main-rotation-chance: 10 # 25
-  branch-rotation-chance: 5 # 50
-  treasure-spawn-chance: 20
-  main-width: 2
-  branch-width: 1
-  generator-type: SNAKE
+  generation:
+    dungeon-rooms: 100
+    room-size: 4
+    room-height: 8
+    branch-spawn-chance: 10
+    branch-size: 15
+    main-rotation-chance: 10 # 25
+    branch-rotation-chance: 5 # 50
+    treasure-spawn-chance: 20
+    main-width: 2
+    branch-width: 1
+    generator-type: SNAKE
 
   mob-spawn-chance: 2 # 3
   boss: Broodmother
@@ -72,17 +74,18 @@ coalmine_3:
   world: coalmine
   world-level-name: "1-3"
 
-  dungeon-rooms: 120
-  room-size: 4
-  room-height: 8
-  branch-spawn-chance: 10
-  branch-size: 15
-  main-rotation-chance: 10 # 25
-  branch-rotation-chance: 5 # 50
-  treasure-spawn-chance: 20
-  main-width: 2
-  branch-width: 1
-  generator-type: SNAKE
+  generation:
+    dungeon-rooms: 120
+    room-size: 4
+    room-height: 8
+    branch-spawn-chance: 10
+    branch-size: 15
+    main-rotation-chance: 10 # 25
+    branch-rotation-chance: 5 # 50
+    treasure-spawn-chance: 20
+    main-width: 2
+    branch-width: 1
+    generator-type: SNAKE
 
   mob-spawn-chance: 2 # 3
   boss: BurningSkeleton
@@ -111,16 +114,19 @@ mushroomcave_1:
   world: mushroomcave
   world-level-name: "2-1"
 
-  dungeon-rooms: 100
-  room-size: 4
-  room-height: 12
-  branch-spawn-chance: 20
-  branch-size: 7
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 2
-  branch-width: 1
-  generator-type: SNAKE
+  generation:
+    generator-type: SNAKE
+    dungeon-rooms: 70
+    room-size: 4
+    room-height: 12
+    branch-spawn-chance: 10
+    branch-size: 7
+    main-rotation-chance: 25
+    branch-rotation-chance: 15 # 50
+    main-width: 2
+    branch-depth: 2
+    branch-collision: true
+    branch-width: 1
 
   mob-spawn-chance: 4 # 3
   boss: MushroomJockey
@@ -145,16 +151,19 @@ mushroomcave_2:
   world: mushroomcave
   world-level-name: "2-2"
 
-  dungeon-rooms: 100
-  room-size: 4
-  room-height: 12
-  branch-spawn-chance: 20
-  branch-size: 7
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 2
-  branch-width: 1
-  generator-type: SNAKE
+  generation:
+    dungeon-rooms: 80
+    room-size: 4
+    room-height: 12
+    branch-spawn-chance: 10
+    branch-size: 7
+    main-rotation-chance: 25
+    branch-rotation-chance: 15 # 50
+    main-width: 2
+    branch-width: 1
+    branch-depth: 2
+    branch-collision: true
+    generator-type: SNAKE
 
   mob-spawn-chance: 4 # 3
   boss: BeeQueen
@@ -179,17 +188,19 @@ mushroomcave_3:
   world: mushroomcave
   world-level-name: "2-3"
 
-  room-size: 4
-  room-height: 12
-
-  generator-type: SNAKE
-  dungeon-rooms: 120
-  main-width: 2
-  main-rotation-chance: 25
-  branch-width: 1
-  branch-rotation-chance: 15
-  branch-spawn-chance: 20
-  branch-size: 7
+  generation:
+    dungeon-rooms: 90
+    room-size: 4
+    room-height: 12
+    branch-spawn-chance: 10
+    branch-size: 7
+    main-rotation-chance: 25
+    branch-rotation-chance: 15 # 50
+    main-width: 2
+    branch-width: 1
+    branch-depth: 2
+    branch-collision: true
+    generator-type: SNAKE
 
   mob-spawn-chance: 5 # 3
   boss: SlimeSporeBoss
@@ -214,19 +225,17 @@ aquifer_1:
   world: aquifer
   world-level-name: "3-1"
 
-  room-size: 10
-  room-height: 11
-
-  generator-type: SNAKE
-  dungeon-rooms: 30
-  main-width: 1
-  main-rotation-chance: 33
-  branch-width: 1
-  branch-rotation-chance: 15
-  branch-spawn-chance: 7
-  branch-size: 3
-
-  floors: 2
+  generation:
+    dungeon-rooms: 30
+    room-size: 10
+    room-height: 11
+    branch-spawn-chance: 15
+    branch-size: 3
+    main-rotation-chance: 33
+    branch-rotation-chance: 15 # 50
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
 
   mob-spawn-chance: 6 # 3
   boss: BeeQueen
@@ -239,6 +248,7 @@ aquifer_1:
 
   mobs:
     MagmaCube: 40
+
   rooms:
     - aquifer
 
@@ -247,18 +257,30 @@ hell_1:
   world: hell
   world-level-name: "4-1"
 
-  dungeon-rooms: 30
-  room-size: 6
-  room-height: 16
-  branch-spawn-chance: 20
-  branch-size: 3
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 1
-  branch-width: 1
-  generator-type: SNAKE
+  generation:
+    dungeon-rooms: 30
+    room-size: 6
+    room-height: 16
+    branch-spawn-chance: 20
+    branch-size: 3
+    main-rotation-chance: 25
+    branch-rotation-chance: 15 # 50
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
 
-  floors: 2
+  floors:
+    1:
+      mob-spawn-chance: 6 # 3
+      mobs:
+        Hoglin: 20
+        HoglinJockey: 10
+        BatEnemy: 10
+    2:
+      mob-spawn-chance: 15 # 3
+      mobs:
+          MagmaCube: 40
+          BurningSkeletonWeak: 4
 
   mob-spawn-chance: 6 # 3
   boss: BeeQueen
@@ -269,12 +291,6 @@ hell_1:
     - SOUL_SOIL
     - SMOOTH_BASALT
 
-  mobs:
-    MagmaCube: 40
-    Hoglin: 20
-    HoglinJockey: 10
-    BatEnemy: 10
-    BurningSkeletonWeak: 4
   rooms:
     - hell
 
@@ -283,18 +299,17 @@ hell_2:
   world: hell
   world-level-name: "4-2"
 
-  dungeon-rooms: 30
-  room-size: 6
-  room-height: 16
-  branch-spawn-chance: 20
-  branch-size: 3
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 1
-  branch-width: 1
-  generator-type: SNAKE
-
-  floors: 2
+  generation:
+    dungeon-rooms: 30
+    room-size: 6
+    room-height: 16
+    branch-spawn-chance: 20
+    branch-size: 3
+    main-rotation-chance: 25
+    branch-rotation-chance: 15 # 50
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
 
   mob-spawn-chance: 6 # 3
   boss: BeeQueen
@@ -305,12 +320,18 @@ hell_2:
     - SOUL_SOIL
     - SMOOTH_BASALT
 
-  mobs:
-    MagmaCube: 40
-    Hoglin: 20
-    HoglinJockey: 10
-    BatEnemy: 10
-    BurningSkeletonWeak: 4
+  floors:
+    1:
+      mob-spawn-chance: 6 # 3
+      mobs:
+        Hoglin: 20
+        HoglinJockey: 10
+        BatEnemy: 10
+    2:
+      mob-spawn-chance: 15 # 3
+      mobs:
+        MagmaCube: 40
+        BurningSkeletonWeak: 4
   rooms:
     - hell
 
@@ -319,18 +340,17 @@ hell_3:
   world: hell
   world-level-name: "4-3"
 
-  dungeon-rooms: 30
-  room-size: 6
-  room-height: 16
-  branch-spawn-chance: 20
-  branch-size: 3
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 1
-  branch-width: 1
-  generator-type: SNAKE
-
-  floors: 2
+  generation:
+    dungeon-rooms: 30
+    room-size: 6
+    room-height: 16
+    branch-spawn-chance: 20
+    branch-size: 3
+    main-rotation-chance: 25
+    branch-rotation-chance: 15 # 50
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
 
   mob-spawn-chance: 6 # 3
   boss: BeeQueen
@@ -341,12 +361,18 @@ hell_3:
     - SOUL_SOIL
     - SMOOTH_BASALT
 
-  mobs:
-    MagmaCube: 40
-    Hoglin: 20
-    HoglinJockey: 10
-    BatEnemy: 10
-    BurningSkeletonWeak: 4
+  floors:
+    1:
+      mob-spawn-chance: 6 # 3
+      mobs:
+        Hoglin: 20
+        HoglinJockey: 10
+        BatEnemy: 10
+    2:
+      mob-spawn-chance: 15 # 3
+      mobs:
+        MagmaCube: 40
+        BurningSkeletonWeak: 4
   rooms:
     - hell
 

@@ -32,7 +32,11 @@ public class BurnEffect extends GameEffect {
     public void update(IGameLivingEntity gameLivingEntity) {
         LivingEntity livingEntity = gameLivingEntity.getLivingEntity();
 
-        gameLivingEntity.damage(null, 1, DamageReason.FIRE);
+        double damageAmount = 1;
+        if (gameLivingEntity.hasElement("tnt"))
+            damageAmount = gameLivingEntity.getHealth();
+
+        gameLivingEntity.damage(null, damageAmount, DamageReason.FIRE);
         GameUtil.spawnParticleAtBoundingBox(livingEntity, Particle.FLAME, 7);
     }
 

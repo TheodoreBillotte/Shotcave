@@ -344,9 +344,11 @@ SnowCannon:
   range-randomness: 1.0
   knockback: 1
 
-  projectile: SNOWBALL
-  projectile-material: SNOWBALL
-  projectile-speed: 1.75
+  projectile:
+    type: SNOWBALL
+    item:
+      material: SNOWBALL
+    speed: 1.75
   effects:
     frost:
       duration: 80
@@ -412,13 +414,15 @@ DebugGun:
 
 PotatoCannon:
   category: potato-cannon
-  projectile: SNOWBALL
-  projectile-material: POTATO
-  projectile-speed: 1.25
+  projectile:
+    type: SNOWBALL
+    item:
+      material: POTATO
+    speed: 1.25
   max-ammo: 150
   damage: 5
   cooldown: 8
-  knockback: 1
+  knockback: 0.5
   item:
     material: "GOLDEN_SHOVEL"
   sound:
@@ -428,22 +432,23 @@ PotatoCannon:
       pitch: 1.5
       random-offset: 0.2
 
-PotatoCannonTest:
-  category: projectile
-  projectile: SNOWBALL
-  projectile-material: TRIDENT
-  projectile-speed: 0.5
+PufferfishGun:
+  category: summoner
+  projectile:
+    type: SNOWBALL
+    item:
+      material: PLAYER_HEAD
+      skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
+    speed: 1.25
+  summon-mob: SuperPufferfish
   max-ammo: 150
-  damage: 1
+  damage: 5
   cooldown: 8
-  number-bullets: 100
-  spread: 400
-  knockback: 1
-  effects:
-    frost:
-      duration: 60
+  knockback: 0.5
   item:
-    material: "GOLDEN_SHOVEL"
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
+
   sound:
     shoot:
       name: ENTITY_GENERIC_EXPLODE
@@ -454,8 +459,9 @@ PotatoCannonTest:
 
 FireballLauncher:
   category: projectile
-  projectile: FIREBALL
-  projectile-speed: 0.75
+  projectile:
+    type: FIREBALL
+    speed: 0.75
   max-ammo: 150
   damage: 3
   cooldown: 60
@@ -555,9 +561,11 @@ SpeedItem:
 
 ShamanWand:
   category: summoner
-  projectile: SNOWBALL
-  projectile-material: GHAST_TEAR
-  projectile-speed: .75
+  projectile:
+    type: SNOWBALL
+    item:
+      material: GHAST_TEAR
+    speed: .75
   max-ammo: 40
   ammo-per-shot: 1
   damage: 0
@@ -581,9 +589,11 @@ ShamanWand:
 
 WandOfTheHusk:
   category: summoner
-  projectile: SNOWBALL
-  projectile-material: ZOMBIE_HEAD
-  projectile-speed: .75
+  projectile:
+    type: SNOWBALL
+    item:
+      material: ZOMBIE_HEAD
+    speed: .75
   max-ammo: 30
   ammo-per-shot: 1
   damage: 0
@@ -607,9 +617,11 @@ WandOfTheHusk:
 
 WandOfTheSilverfish:
   category: summoner
-  projectile: SNOWBALL
-  projectile-material: STONE_BUTTON
-  projectile-speed: .75
+  projectile:
+    type: SNOWBALL
+    item:
+      material: STONE_BUTTON
+    speed: .75
   max-ammo: 50
   ammo-per-shot: 1
   damage: 0
@@ -634,8 +646,10 @@ WandOfTheSilverfish:
 
 Dynamite:
   category: dynamite
-  projectile-material: RED_CANDLE
-  projectile-speed: .75
+  projectile:
+    item:
+      material: RED_CANDLE
+    speed: .75
   max-ammo: 30
   ammo-per-shot: 1
   damage: 4

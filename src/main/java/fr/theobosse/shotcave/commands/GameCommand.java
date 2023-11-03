@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.game.GameDebug;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.api.manager.GameManager;
@@ -48,9 +49,8 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "restart" -> restartGame(player);
             case "clear" -> clearGame(player);
             case "info" -> infoGame(player);
-            case "end" -> stopGame(player);
+            case "end" -> stopGame(player, args);
             case "next" -> nextLevel(player);
-            case "credits" -> sendCredits(player, args);
             case "kick" -> kickPlayer(player, args);
             case "list" -> listGames(player, args);
             default -> sender.sendMessage(Text.format("command.generic.usage", usage));
@@ -89,8 +89,8 @@ public class GameCommand implements CommandExecutor, TabCompleter {
                     playerNames.remove(player.getName());
                     return GameUtil.getCommandCompletions(args[1], playerNames);
                 }
-                case "credits" -> {
-                    return GameUtil.getCommandCompletions(args[1], "opensource");
+                case "end" -> {
+                    return GameUtil.getCommandCompletions(args[1], "instant");
                 }
             }
         }
@@ -105,12 +105,17 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        player.sendMessage(Text.format("command.game.list.list-title"));
+        player.sendMessage("");
+        player.sendMessage(Text.format("command.game.list.list-title", gameNames.size()));
         for (String gameName: gameNames) {
             IGame game = games.get(gameName);
-            player.sendMessage(Text.format("command.game.list.list-item", formatGamePlayers(game.getPlayers())));
+            String string = Text.format("command.game.list.list-item",
+                    game.getStructure().getName(),
+                    game.getPlayers().size(),
+                    formatGamePlayers(game.getPlayers())
+            );
+            player.sendMessage(string);
         }
-        player.sendMessage("");
     }
 
     private void kickPlayer(Player player, String[] args) {
@@ -136,24 +141,6 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         game.leave(targetPlayer);
     }
 
-    private void sendCredits(Player player, String[] args) {
-        if (args.length == 1) {
-            player.sendMessage(" ");
-            player.sendMessage(Text.get("credits.title"));
-            player.sendMessage(" ");
-            player.sendMessage(Text.get("credits.authors"));
-            player.sendMessage(Text.get("credits.artists.title") + Text.get("credits.artists.list"));
-            player.sendMessage(Text.get("credits.thanks.title") + Text.get("credits.thanks.list"));
-            player.sendMessage(Text.get("credits.playtesters.title") + Text.get("credits.playtesters.list"));
-            player.sendMessage(Text.get("credits.open-source.title") + Text.get("credits.open-source.list"));
-        } else if (args[1].equals("opensource")) {
-            player.sendMessage(" ");
-            player.sendMessage(Text.get("licences.title"));
-            player.sendMessage(" ");
-            player.sendMessage("§l§6" + Text.get("licences.deanveloper.libraries"));
-            player.sendMessage("§7" + Text.get("licences.deanveloper.licence"));
-        }
-    }
 
     private void nextLevel(Player player) {
         IGame game = GameManager.getGame(player);
@@ -267,8 +254,10 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        Game newGame = new Game(structure, player, quickStart);
-        newGame.generateLevel();
+        boolean isDebug = args.length >= 2 && args[1].equals("debug");
+        Game newGame = isDebug ? new GameDebug(structure, player, quickStart) : new Game(structure, player, quickStart);
+        if (!isDebug)
+            newGame.generateLevel();
         player.sendMessage(Text.get("command.game.created-confirm"));
         player.sendMessage(Text.format("command.game.created-join", player.getName()));
         player.sendMessage(Text.get("command.game.generating"));
@@ -376,7 +365,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         game.disband(player);
     }
 
-    private void stopGame(Player player) {
+    private void stopGame(Player player, String[] args) {
         IGame game = GameManager.getGame(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
@@ -393,6 +382,6 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        game.stop();
+        game.stop(args.length >= 2 && args[1].equals("instant"));
     }
 }

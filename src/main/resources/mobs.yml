@@ -92,6 +92,7 @@ TNTZombie:
   damage: 4
   knockback: 0.3
   is-headshottable: true
+  elements: [tnt]
   explosive:
     range: 4
     damage: 15
@@ -486,6 +487,19 @@ SuperWolf:
   is-headshottable: false
   mob-life-duration: 200
 
+SuperPufferfish:
+  hp: 4
+  climbless: true
+  knockback: 0.3
+  name: "§4Baby Spider Broodmother"
+  damage: 2
+  speed: 1.5
+  entity-type: PUFFERFISH
+  is-enemy: false
+  loot-id: loot-generic
+  mob-life-duration: 250
+  is-headshottable: false
+
 SuperHusk:
   hp: 30
   name: "§dSuper Husk"
@@ -507,7 +521,7 @@ SuperHusk:
 SuperSilverfish:
   hp: 1
   name: "§dSuper Silverfish"
-  damage: 3
+  damage: 6
   speed: 1.5
   knockback: 0.3
   entity-type: SILVERFISH
@@ -530,6 +544,15 @@ DynamiteEntity:
   loot-id: empty
   is-headshottable: false
 
+
+Guardian:
+  hp: 50
+  damage: 6
+  knockback: 0.3
+  is-headshottable: false
+  entity-type: GUARDIAN
+  is-enemy: true
+  loot-id: loot-generic
 
 IronGolem:
   hp: 50
@@ -653,7 +676,9 @@ HoglinJockey:
   loot-id: loot-generic
   passenger: Piglin
 
-################# BOSSES ###################"
+##############################################################################################
+########################################## BOSSES ############################################
+##############################################################################################
 
 BurningSkeleton:
   hp: 300
@@ -796,6 +821,7 @@ BabySpiderBroodmother:
   loot-id: loot-generic
   mob-life-duration: 250
   is-headshottable: false
+
 
 BeeQueen:
   hp: 400

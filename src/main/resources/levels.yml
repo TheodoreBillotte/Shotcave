@@ -179,16 +179,17 @@ mushroomcave_3:
   world: mushroomcave
   world-level-name: "2-3"
 
-  dungeon-rooms: 120
   room-size: 4
   room-height: 12
+
+  generator-type: SNAKE
+  dungeon-rooms: 120
+  main-width: 2
+  main-rotation-chance: 25
+  branch-width: 1
+  branch-rotation-chance: 15
   branch-spawn-chance: 20
   branch-size: 7
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 2
-  branch-width: 1
-  generator-type: SNAKE
 
   mob-spawn-chance: 5 # 3
   boss: SlimeSporeBoss
@@ -213,16 +214,17 @@ aquifer_1:
   world: aquifer
   world-level-name: "3-1"
 
-  dungeon-rooms: 30
-  room-size: 8
-  room-height: 10
-  branch-spawn-chance: 20
-  branch-size: 3
-  main-rotation-chance: 25
-  branch-rotation-chance: 15 # 50
-  main-width: 1
-  branch-width: 1
+  room-size: 10
+  room-height: 11
+
   generator-type: SNAKE
+  dungeon-rooms: 30
+  main-width: 1
+  main-rotation-chance: 33
+  branch-width: 1
+  branch-rotation-chance: 15
+  branch-spawn-chance: 7
+  branch-size: 3
 
   floors: 2
 
@@ -237,12 +239,8 @@ aquifer_1:
 
   mobs:
     MagmaCube: 40
-    Hoglin: 20
-    HoglinJockey: 10
-    BatEnemy: 10
-    BurningSkeletonWeak: 4
   rooms:
-    - hell
+    - aquifer
 
 
 hell_1:
@@ -351,3 +349,35 @@ hell_3:
     BurningSkeletonWeak: 4
   rooms:
     - hell
+
+
+debug:
+  world: hell
+  world-level-name: "4-3"
+
+  dungeon-rooms: 0
+  room-size: 4
+  room-height: 8
+  branch-spawn-chance: 20
+  branch-size: 3
+  main-rotation-chance: 25
+  branch-rotation-chance: 15 # 50
+  main-width: 1
+  branch-width: 1
+  generator-type: SNAKE
+
+  floors: 1
+
+  mob-spawn-chance: 6 # 3
+  boss: BeeQueen
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - NETHERRACK
+    - SOUL_SOIL
+    - SMOOTH_BASALT
+
+  mobs:
+    MagmaCube: 40
+  rooms:
+    - debug

@@ -334,8 +334,8 @@ command:
 
     list:
       no-games: "§cThere are no active games. Create a game using /game create"
-      list-title: "§l§aCurrent games:"
-      list-item: "§a- §2{0}"
+      list-title: "§l§aCurrent games ({0}):"
+      list-item: "§a- {0} (§2{1} player(s)§a) · §2{2}"
 
     cleared: "§aYou cleared the game."
     structure-does-not-exist: "§cThis game structure doesn't exist."

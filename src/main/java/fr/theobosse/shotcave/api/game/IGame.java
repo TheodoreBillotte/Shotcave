@@ -105,6 +105,7 @@ public interface IGame {
     void victory();
     void fail();
     void stop();
+    void stop(boolean instant);
     void levelCleared();
     void spawnBoss();
     void nextLevel();

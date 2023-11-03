@@ -1,0 +1,43 @@
+OPEN_SPACE:
+  room_open_space_0:
+    0,0,0: minecraft:air
+ONE_WALL:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+CORNER:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+TUNNEL:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+
+DEAD_END:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+ENTRY:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+BOSS:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+TREASURE:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+SHOP:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+DOOR_OPEN:
+  room_open_space_0:
+    0,0,0: minecraft:air
+
+DOOR_CLOSED:
+  room_open_space_0:
+    0,0,0: minecraft:air

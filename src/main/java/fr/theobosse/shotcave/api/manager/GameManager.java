@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;

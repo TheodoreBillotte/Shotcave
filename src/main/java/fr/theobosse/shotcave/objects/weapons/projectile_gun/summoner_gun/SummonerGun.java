@@ -64,8 +64,8 @@ public class SummonerGun extends ProjectileGun {
     }
 
     @Override
-    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
-        Projectile projectileEntity = super.shootProjectile(shooter, direction, projectileMaterial, projectileDamage);
+    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, double projectileDamage) {
+        Projectile projectileEntity = super.shootProjectile(shooter, direction, projectileDamage);
 
         DataContainer dataContainer = new DataContainer(projectileEntity);
         dataContainer.setString("summon-mob", mobName);

@@ -1,17 +1,14 @@
 package fr.theobosse.shotcave.tools;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.chemistry.GameEffectParameters;
-import fr.theobosse.shotcave.game.GamePlayer;
-import fr.theobosse.shotcave.api.entities.IGameAlly;
-import fr.theobosse.shotcave.api.entities.IGameEnemy;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
+import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.World;
-import org.bukkit.block.data.type.Bed;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.RayTraceResult;

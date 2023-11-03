@@ -24,12 +24,12 @@ public class PotatoCannon extends ProjectileGun {
         this.specialShotDamage = section.getDouble("special-shot-damage", this.getDamage() * 3);
     }
     @Override
-    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, Material projectileMaterial, double projectileDamage) {
+    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, double projectileDamage) {
 
         DataContainer weaponDataContainer = WeaponConfigManager.getWeaponData(shooter);
         if (weaponDataContainer == null){
             LoggerUtil.warning("PotatoCannon.shootProjectile: weaponDataManager is null");
-            return super.shootProjectile(shooter, direction, projectileMaterial , projectileDamage);
+            return super.shootProjectile(shooter, direction, projectileDamage);
         }
 
         if (!weaponDataContainer.containsDouble("special-shot-count")){
@@ -38,11 +38,12 @@ public class PotatoCannon extends ProjectileGun {
 
         if (weaponDataContainer.getDouble("special-shot-count") == specialShotCount){
             weaponDataContainer.setDouble("special-shot-count" , 1);
-            return super.shootProjectile(shooter, direction, specialShotMaterial, specialShotDamage);
+            //specialShotMaterial TODO
+            return super.shootProjectile(shooter, direction, specialShotDamage);
 
         } else {
             weaponDataContainer.add("special-shot-count" , 1);
-            return super.shootProjectile(shooter, direction, projectileMaterial , projectileDamage);
+            return super.shootProjectile(shooter, direction, projectileDamage);
         }
     }
 

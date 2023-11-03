@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.lootcrates;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.config.MobConfig;

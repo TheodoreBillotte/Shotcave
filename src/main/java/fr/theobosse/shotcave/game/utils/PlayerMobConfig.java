@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.game.utils;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IMobConfig;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.chemistry.Element;

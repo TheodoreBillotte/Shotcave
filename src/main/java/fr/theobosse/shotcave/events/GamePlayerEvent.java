@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGamePlayerEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDropEvent;

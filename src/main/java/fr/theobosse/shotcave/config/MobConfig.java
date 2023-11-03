@@ -1,17 +1,16 @@
 package fr.theobosse.shotcave.config;
 
-import fr.theobosse.shotcave.api.entities.IGameAlly;
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IMobConfig;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.manager.*;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.chemistry.Element;
-import fr.theobosse.shotcave.chemistry.GameEffect;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
@@ -53,6 +52,7 @@ public class MobConfig implements IMobConfig {
     private final boolean isEnemy;
     private final boolean isBaby;
     private final boolean isInvisible;
+    private final boolean hasAI;
     private final LootTableManager lootTableManager;
     private final double knockback;
     private final String passengerId;
@@ -88,6 +88,7 @@ public class MobConfig implements IMobConfig {
         this.isSilent = config.getBoolean("is-silent", false);
         this.isFireType = config.getBoolean("is-fire-type", false);
         this.hasSaddle = config.getBoolean("has-saddle", false);
+        this.hasAI = config.getBoolean("has-ai", true);
 
         this.passengerId = config.getString("passenger", null);
 
@@ -223,9 +224,9 @@ public class MobConfig implements IMobConfig {
             game.addRemainingMobs(1);
         }
 
-        ////////////////////////////////////////////////
-        // From this point on, only properties of Mob //
-        ////////////////////////////////////////////////
+        /////////////////////////////////////////////////////////
+        // From this point on, only properties of LivingEntity //
+        /////////////////////////////////////////////////////////
 
         IGameEntity gameEntity = EntityManager.getGameEntity(entity);
         if (gameEntity == null)
@@ -233,13 +234,15 @@ public class MobConfig implements IMobConfig {
 
         if (!(gameEntity instanceof GameLivingEntity gameLivingEntity))
             return gameEntity;
-        LivingEntity mob = gameLivingEntity.getLivingEntity();
+        LivingEntity livingEnt = gameLivingEntity.getLivingEntity();
+
+        livingEnt.setAI(this.hasAI);
 
         // Custom name
         gameLivingEntity.updateName();
 
         // Attack damage
-        AttributeInstance attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
+        AttributeInstance attribute = livingEnt.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
             attribute.setBaseValue(damage + (difficulty == null ? 0 : (damage * difficulty.getDamageMultiplier() * game.getCurrentLevel())));
 
@@ -247,14 +250,14 @@ public class MobConfig implements IMobConfig {
         gameLivingEntity.setBaseSpeed();
 
         // Range
-        attribute = mob.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
+        attribute = livingEnt.getAttribute(Attribute.GENERIC_FOLLOW_RANGE);
         if (attribute != null)
             attribute.setBaseValue(range);
 
-        mob.setNoDamageTicks(0);
-        mob.setMaximumNoDamageTicks(0);
-        mob.setNoActionTicks(0);
-        mob.setRemoveWhenFarAway(false);
+        livingEnt.setNoDamageTicks(0);
+        livingEnt.setMaximumNoDamageTicks(0);
+        livingEnt.setNoActionTicks(0);
+        livingEnt.setRemoveWhenFarAway(false);
 
         // Passengers
         if (this.passengerId != null) {
@@ -272,7 +275,7 @@ public class MobConfig implements IMobConfig {
             ally.setSummoner(GameManager.getGamePlayer(player));
 
         // Equipment
-        this.setMobEquipment(dataContainer, mob);
+        this.setMobEquipment(dataContainer, livingEnt);
         return gameEntity;
     }
 

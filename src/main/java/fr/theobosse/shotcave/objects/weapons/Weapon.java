@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.manager.ChemManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
@@ -41,6 +41,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
     private String name; // This doesn't seem to be used, remove?
     private String description;
     private double damage;
+    private double knockback;
     private int cooldown;
     private double speed;
     private double attackSpeed;
@@ -74,6 +75,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         this.category = section.getString("category");
 
         this.damage = section.getDouble("damage", 5);
+        this.knockback = section.getDouble("knockback", 1);
         this.cooldown = section.getInt("cooldown", 1);
         this.speed = section.getDouble("speed", 0.0d);
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
@@ -166,7 +168,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         ExtraDamageInfo damageInfo = victimGameLivEnt.computeExtraDamage(damager, damage, damageReason, damageLocation);
         damage = damageInfo.amount();
 
-        victimGameLivEnt.damage(damager, damage, damageReason, damageLocation, damageInfo.isBonusDamage());
+        victimGameLivEnt.damage(damager, damage, damageReason, damageLocation, this, damageInfo.isBonusDamage());
 
         this.onHit(damager, victim, null);
     }
@@ -206,7 +208,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
             return;
 
         double damageVal = this.computeExtraDamage(damager);
-        gameLivingEntity.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
+        gameLivingEntity.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation, this);
 
         this.onHit(damager, victim, hitLocation);
     };
@@ -280,5 +282,9 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
 
     public ArrayList<GameEffectParameters> getEffects() {
         return effects;
+    }
+
+    public double getKnockback() {
+        return knockback;
     }
 }

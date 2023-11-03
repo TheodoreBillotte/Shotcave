@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.api.entities.modules;
+package fr.theobosse.shotcave.api.objects.entities.modules;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;

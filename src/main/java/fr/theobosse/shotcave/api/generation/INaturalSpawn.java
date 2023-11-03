@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.generation;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;

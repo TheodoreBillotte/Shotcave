@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;

@@ -1,19 +1,3 @@
-TestLowAmmo:
-  category: raycast
-  max-ammo: 3
-  damage: 5
-  cooldown: 6
-  range: 20.0
-  attack-speed: 0.1
-  spread: 3
-  particle-color:
-    r: 40
-    g: 40
-    b: 40
-  particle-size: 0.6
-  item:
-    material: "STONE_HOE"
-
 Pistol:
   category: raycast
   max-ammo: 100
@@ -22,6 +6,24 @@ Pistol:
   range: 20.0
   attack-speed: 0.1
   spread: 3
+  knockback: 1
+  particle-color:
+    r: 40
+    g: 40
+    b: 40
+  particle-size: 0.6
+  item:
+    material: "STONE_HOE"
+
+TestKnockbackPistol:
+  category: raycast
+  max-ammo: 100
+  damage: 4
+  cooldown: 10 #6
+  range: 20.0
+  attack-speed: 0.1
+  spread: 3
+  knockback: 4
   particle-color:
     r: 40
     g: 40
@@ -52,6 +54,7 @@ EnemySlowPistol:
   bullet-speed: 4
   damage: 4
   cooldown: 20
+  knockback: 1
   range: 20.0
   attack-speed: 0.1
   spread: 3
@@ -78,6 +81,7 @@ BeeBossDartGun:
   max-ammo: 100
   bullet-speed: 4
   damage: 1
+  knockback: 1
   cooldown: 1
   range: 20.0
   attack-speed: 0.1
@@ -106,6 +110,7 @@ Rifle:
   damage: 3
   cooldown: 10
   range: 15.0
+  knockback: 1
   attack-speed: 0.1
   spread: 3
   burst-count: 3
@@ -130,6 +135,7 @@ SlimeShockwaveGun:
   damage: 3
   cooldown: 30
   range: 10.0
+  knockback: 1
   range-randomness: 1.0
   spread: 10
   number-bullets: 4
@@ -153,6 +159,7 @@ EnemyShotgun:
   bullet-speed: 8
   max-ammo: 45
   damage: 2
+  knockback: 1
   cooldown: 60
   range: 10.0
   range-randomness: 1.0
@@ -179,6 +186,7 @@ Shotgun:
   cooldown: 20
   range: 10.0
   range-randomness: 1.0
+  knockback: 1
   spread: 10
   number-bullets: 8
   item:
@@ -202,6 +210,7 @@ DoubleBarreledShotgun:
   range: 8
   burst-count: 2
   burst-delay: 7
+  knockback: 1
   range-randomness: 1.0
   spread: 7
   number-bullets: 6
@@ -225,6 +234,7 @@ Sniper:
   range: 30.0
   range-randomness: 5.0
   spread: 0
+  knockback: 0.5
   item:
     material: "IRON_AXE"
   sound:
@@ -246,17 +256,17 @@ FlameThrower:
   burst-count: 6
   burst-delay: 1
   range: 10.0
+  knockback: 0.05
   range-randomness: 1.0
   ammo-per-shot: 1
   bullet-speed: 6.0
   ray-particle: FLAME
   particle-spacing: 0.8
-
   display-damage-per-sec: true
 
   effects:
     burn:
-      duration: 60
+      duration: 100
   item:
     material: "GOLDEN_AXE"
   sound:
@@ -278,6 +288,7 @@ Keytar:
   bullet-speed: 8.0
   attack-speed: 0.1
   spread: 3
+  knockback: 0.8
   ray-particle: ELECTRIC_SPARK
   spin-particle: NOTE
   particle-spacing: 0.4
@@ -308,6 +319,7 @@ IceCannon:
   damage: 8
   spread: 1
   cooldown: 30
+  knockback: 1
   range: 10.0
   range-randomness: 1.0
   ray-particle: SNOWFLAKE
@@ -330,10 +342,13 @@ SnowCannon:
   cooldown: 4
   range: 10.0
   range-randomness: 1.0
+  knockback: 1
 
-  projectile: SNOWBALL
-  projectile-material: SNOWBALL
-  projectile-speed: 1.75
+  projectile:
+    type: SNOWBALL
+    item:
+      material: SNOWBALL
+    speed: 1.75
   effects:
     frost:
       duration: 80
@@ -349,6 +364,7 @@ PetroleumHose:
   category: raycast
   max-ammo: 100
   damage: 3
+  knockback: 1
   effects:
     petroleum-soak:
       duration: 400 # = 20 sec
@@ -376,6 +392,7 @@ DebugGun:
   ammo-per-shot: 3
   spread: 1
   number-bullets: 5
+  knockback: 1
   range: 30
   effects:
     frost:
@@ -397,12 +414,15 @@ DebugGun:
 
 PotatoCannon:
   category: potato-cannon
-  projectile: SNOWBALL
-  projectile-material: POTATO
-  projectile-speed: 1.25
+  projectile:
+    type: SNOWBALL
+    item:
+      material: POTATO
+    speed: 1.25
   max-ammo: 150
   damage: 5
   cooldown: 8
+  knockback: 0.5
   item:
     material: "GOLDEN_SHOVEL"
   sound:
@@ -412,21 +432,23 @@ PotatoCannon:
       pitch: 1.5
       random-offset: 0.2
 
-PotatoCannonTest:
-  category: projectile
-  projectile: SNOWBALL
-  projectile-material: TRIDENT
-  projectile-speed: 0.5
+PufferfishGun:
+  category: summoner
+  projectile:
+    type: SNOWBALL
+    item:
+      material: PLAYER_HEAD
+      skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
+    speed: 1.25
+  summon-mob: SuperPufferfish
   max-ammo: 150
-  damage: 1
+  damage: 5
   cooldown: 8
-  number-bullets: 100
-  spread: 400
-  effects:
-    frost:
-      duration: 60
+  knockback: 0.5
   item:
-    material: "GOLDEN_SHOVEL"
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
+
   sound:
     shoot:
       name: ENTITY_GENERIC_EXPLODE
@@ -437,11 +459,13 @@ PotatoCannonTest:
 
 FireballLauncher:
   category: projectile
-  projectile: FIREBALL
-  projectile-speed: 0.75
+  projectile:
+    type: FIREBALL
+    speed: 0.75
   max-ammo: 150
   damage: 3
   cooldown: 60
+  knockback: 1
   item:
     material: "GOLDEN_HOE"
   sound:
@@ -456,6 +480,7 @@ FireballLauncher:
 Knife:
   category: melee
   damage: 5
+  knockback: 1
   #  attack-speed: 0.1
   cooldown: 8
   item:
@@ -465,6 +490,7 @@ Knife:
 IceSaber:
   category: melee
   damage: 4
+  knockback: 1
   #  attack-speed: 0.1
   cooldown: 8
   effects:
@@ -477,6 +503,7 @@ FireSaber:
   category: melee
   damage: 5
   cooldown: 8
+  knockback: 1
   effects:
     burn:
       duration: 60
@@ -487,12 +514,14 @@ MinerPickaxe:
   category: melee
   damage: 6
   cooldown: 10
+  knockback: 1
   item:
     material: "STONE_PICKAXE"
 
 ShardDagger:
   category: melee
   damage: 4
+  knockback: 1
   #  attack-speed: 0.1
   item:
     material: "AMETHYST_CLUSTER"
@@ -500,6 +529,7 @@ ShardDagger:
 Hammer:
   category: melee
   damage: 10
+  knockback: 1
   #  attack-speed: -10
   cooldown: 100
   item:
@@ -508,6 +538,7 @@ Hammer:
 SpeedItem:
   category: melee
   damage: 1
+  knockback: 1
   #  attack-speed: 0.1
   speed: 10
   max-ammo: 100
@@ -530,13 +561,16 @@ SpeedItem:
 
 ShamanWand:
   category: summoner
-  projectile: SNOWBALL
-  projectile-material: GHAST_TEAR
-  projectile-speed: .75
+  projectile:
+    type: SNOWBALL
+    item:
+      material: GHAST_TEAR
+    speed: .75
   max-ammo: 40
   ammo-per-shot: 1
   damage: 0
   cooldown: 45
+  knockback: 1
   #  attack-speed: 0.1
   durability: 100
   summon-mob: SuperWolf
@@ -555,13 +589,16 @@ ShamanWand:
 
 WandOfTheHusk:
   category: summoner
-  projectile: SNOWBALL
-  projectile-material: ZOMBIE_HEAD
-  projectile-speed: .75
+  projectile:
+    type: SNOWBALL
+    item:
+      material: ZOMBIE_HEAD
+    speed: .75
   max-ammo: 30
   ammo-per-shot: 1
   damage: 0
   cooldown: 70
+  knockback: 1
   #  attack-speed: 0.1
   durability: 100
   summon-mob: SuperHusk
@@ -580,13 +617,16 @@ WandOfTheHusk:
 
 WandOfTheSilverfish:
   category: summoner
-  projectile: SNOWBALL
-  projectile-material: STONE_BUTTON
-  projectile-speed: .75
+  projectile:
+    type: SNOWBALL
+    item:
+      material: STONE_BUTTON
+    speed: .75
   max-ammo: 50
   ammo-per-shot: 1
   damage: 0
   cooldown: 10
+  knockback: 1
   #  attack-speed: 0.1
   durability: 100
   summon-mob: SuperSilverfish
@@ -606,12 +646,15 @@ WandOfTheSilverfish:
 
 Dynamite:
   category: dynamite
-  projectile-material: RED_CANDLE
-  projectile-speed: .75
+  projectile:
+    item:
+      material: RED_CANDLE
+    speed: .75
   max-ammo: 30
   ammo-per-shot: 1
   damage: 4
   cooldown: 20
+  knockback: 1
   #  attack-speed: 0.1
   durability: 100
   summon-mob: DynamiteEntity

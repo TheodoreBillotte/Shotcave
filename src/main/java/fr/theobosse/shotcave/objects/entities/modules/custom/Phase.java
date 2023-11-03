@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.entities.modules.custom;
 
-import fr.theobosse.shotcave.api.entities.modules.GameEntityModule;
-import fr.theobosse.shotcave.api.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 
 import java.util.ArrayList;
 import java.util.List;

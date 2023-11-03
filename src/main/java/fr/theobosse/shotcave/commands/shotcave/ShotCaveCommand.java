@@ -29,6 +29,7 @@ public class ShotCaveCommand implements CommandExecutor, TabCompleter {
                 §bVersion: §a§l1.0.0
                 
                 §eUse §c/shotcave help §efor a list of commands.
+                §eUse §c/shotcave credits §efor full credits.
                 
                 §e★★★★★★★★★★ §6§lShotcave §e★★★★★★★★★★
                 """);

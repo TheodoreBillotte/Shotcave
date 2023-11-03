@@ -1,20 +1,15 @@
 package fr.theobosse.shotcave.events;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
-import fr.theobosse.shotcave.config.MobConfig;
-import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
-import fr.theobosse.shotcave.objects.weapons.MeleeWeapon;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -134,12 +129,12 @@ public class EnemiesEvent implements Listener {
         if (damager instanceof CaveSpider || damager instanceof WitherSkeleton ||
                 damager instanceof ShulkerBullet || damager instanceof Bee) {
             damageableVictim.damage(event.getDamage());
-            knockBackAnyEntity(damageableVictim, damager);
+            knockbackAnyEntity(damageableVictim, damager);
             event.setCancelled(true);
         }
     }
 
-    private void knockBackAnyEntity(Damageable entity, Entity attacker) {
+    private void knockbackAnyEntity(Damageable entity, Entity attacker) {
         Location attackerLoc = attacker.getLocation();
         Location entityLoc = entity.getLocation();
 

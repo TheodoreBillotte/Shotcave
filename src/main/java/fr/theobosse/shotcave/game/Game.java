@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.entities.IGameEntity;
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.game.*;
 import fr.theobosse.shotcave.api.game.*;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
@@ -33,36 +33,40 @@ import java.util.logging.Level;
 
 public class Game implements IGame {
 
-    private final List<MazeInfo> generationInfos = new ArrayList<>();
-    private final List<Entity> entities = new ArrayList<>();
-    private final GameStructure structure;
-    private final List<IGamePlayer> players;
+    protected final List<MazeInfo> generationInfos = new ArrayList<>();
+    protected final List<Entity> entities = new ArrayList<>();
+    protected final GameStructure structure;
+    protected final List<IGamePlayer> players;
     private Location dungeonStart;
     private final Location dungeonLoc;
     private final GameRunnable runnable;
-    private final GamePlayer host;
+    protected final GamePlayer host;
     private final Location dungeonSpawn;
-    private final BossBar progressBossBar;
+    protected final BossBar progressBossBar;
     private final Random random;
-    private boolean generationDone = false;
-    private int currentLevel;
-    private GameState state;
+    protected boolean generationDone = false;
+    protected int currentLevel;
+    protected GameState state;
     private IGameLivingEntity boss = null;
-    private int levelSpawnedMobs = 0;
-    private int remainingMobs = 0;
-    private int money;
+    protected int levelSpawnedMobs = 0;
+    protected int remainingMobs = 0;
+    protected int money;
     private long startTimeMillis;
     private long lastCollectedMoneyTimeMillis;
     private int lastCollectedMoneyAmount;
     private ArmorStand beginningStartTutorial;
-    private final GameScoreboardManager scoreboardManager;
-    private boolean queueStart;
+    protected final GameScoreboardManager scoreboardManager;
+    protected boolean queueStart;
 
     private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
 
     public Game(GameStructure structure, Player host) {
-        this.queueStart = false;
+        this(structure, host, false);
+    }
+
+    public Game(GameStructure structure, Player host, boolean queueStart) {
+        this.queueStart = queueStart;
 
         this.structure = structure;
         this.scoreboardManager = new GameScoreboardManager(this);
@@ -93,7 +97,7 @@ public class Game implements IGame {
 
         // Register the game
         GameManager.addGame(this);
-    }
+²    }
 
     public void generateLevel() {
         // Start the generation
@@ -322,7 +326,7 @@ public class Game implements IGame {
         players.add(gamePlayer);
     }
 
-    private void addGamePlayer(GamePlayer gamePlayer) {
+    protected void addGamePlayer(GamePlayer gamePlayer) {
         GameManager.addPlayer(gamePlayer);
         gamePlayer.reset();
         players.add(gamePlayer);
@@ -469,20 +473,18 @@ public class Game implements IGame {
         spawnPending();
         levelSpawnedMobs = entities.size();
 
-        // Scoreboard // TODO: remove ?
-//        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
-//        assert scoreboardManager != null;
-//        Scoreboard scoreboard = scoreboardManager.getNewScoreboard();
-//        scoreboard.registerNewObjective("health-display", Criteria.HEALTH, "health");
-
         // Setup players
+        setupPlayers();
+        runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
+    }
+
+    protected void setupPlayers() {
         sendLevelTitle();
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
 
             teleportToLevel(player);
-            player.setGlowing(true);
             player.getInventory().clear();
             gamePlayer.reset();
             gamePlayer.refillHealth();
@@ -491,7 +493,6 @@ public class Game implements IGame {
             this.progressBossBar.addPlayer(player);
             this.structure.getEquipments().giveItems(player);
         });
-        runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
     }
 
     public void restart() {
@@ -530,7 +531,7 @@ public class Game implements IGame {
             Bukkit.getScheduler().runTaskLater(Shotcave.instance, this::exit, 20 * 10);
     }
 
-    private void exit() {
+    protected void exit() {
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
             if (gamePlayer.getCorpse() != null)
@@ -561,9 +562,12 @@ public class Game implements IGame {
     }
 
     public void stop() {
+        this.stop(false);
+    }
+    public void stop(boolean instant) {
         sendTitle(Text.get("game.stop.title"), Text.get("game.stop.subtitle"), 10, 70, 20);
         broadcast(Text.get("game.stop.broadcast"));
-        end(false, EndCause.STOP);
+        end(instant, EndCause.STOP);
     }
 
     public void levelCleared() {
@@ -709,7 +713,7 @@ public class Game implements IGame {
         );
     }
 
-    private void sendLevelTitle() {
+    protected void sendLevelTitle() {
         ILevel level = structure.getLevels().get(currentLevel);
         sendTitle("§l§6" + Text.format("game.level-title", level.getWorldLevelName()), "§7" + level.getWorldName());
     }

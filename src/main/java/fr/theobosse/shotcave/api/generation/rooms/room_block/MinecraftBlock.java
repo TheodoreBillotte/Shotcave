@@ -8,6 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
+import org.bukkit.entity.EntityType;
 import org.joml.Vector3i;
 
 public class MinecraftBlock implements IRoomBlock {
@@ -32,9 +33,10 @@ public class MinecraftBlock implements IRoomBlock {
     }
 
     private boolean isPatternBlock(BlockData blockData) {
-        return blockData.getMaterial().equals(Material.SPONGE) ||
-                blockData.getMaterial().equals(Material.WET_SPONGE) ||
-                blockData.getMaterial().equals(Material.MYCELIUM);
+        return switch (blockData.getMaterial()) {
+            case SPONGE, WET_SPONGE, MYCELIUM, CYAN_STAINED_GLASS -> true;
+            default -> false;
+        };
     }
 
     @Override

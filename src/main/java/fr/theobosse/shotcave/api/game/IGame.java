@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.game;
 
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import org.bukkit.Location;
@@ -105,6 +105,7 @@ public interface IGame {
     void victory();
     void fail();
     void stop();
+    void stop(boolean instant);
     void levelCleared();
     void spawnBoss();
     void nextLevel();

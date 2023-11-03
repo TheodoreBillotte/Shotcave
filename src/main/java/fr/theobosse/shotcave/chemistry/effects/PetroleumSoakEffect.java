@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.chemistry.effects;
 
-import fr.theobosse.shotcave.api.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.chemistry.GameEffect;
 import fr.theobosse.shotcave.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.tools.GameUtil;

@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.chemistry;
 
-import fr.theobosse.shotcave.api.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import org.bukkit.configuration.ConfigurationSection;
 
 public abstract class ReactionConsequence {

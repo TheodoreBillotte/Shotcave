@@ -5158,61 +5158,6 @@ DEAD_END:
     3,7,1: minecraft:sponge
     3,7,2: minecraft:sponge
     3,7,3: minecraft:sponge
-  room_dead_end_8:
-    0,0,0: minecraft:sponge
-    0,0,1: minecraft:magma_block
-    0,0,2: minecraft:sponge
-    0,0,3: minecraft:sponge
-    0,7,0: minecraft:sponge
-    0,7,1: minecraft:sponge
-    0,7,2: minecraft:sponge
-    0,7,3: minecraft:sponge
-    1,0,0: minecraft:sponge
-    1,0,1: minecraft:sponge
-    1,0,2: minecraft:sponge
-    1,0,3: minecraft:sponge
-    1,1,1: minecraft:mossy_stone_bricks
-    1,1,3: minecraft:stone_bricks
-    1,2,2: minecraft:cracked_stone_bricks
-    1,3,2: minecraft:chiseled_stone_bricks
-    1,4,1: minecraft:cracked_stone_bricks
-    1,4,2: minecraft:stone_bricks
-    1,4,3: minecraft:stone_bricks
-    1,5,1: minecraft:stone_bricks
-    1,5,2: minecraft:stone_bricks
-    1,5,3: minecraft:stone_bricks
-    1,7,0: minecraft:sponge
-    1,7,1: minecraft:sponge
-    1,7,2: minecraft:sponge
-    1,7,3: minecraft:sponge
-    2,0,0: minecraft:sponge
-    2,0,1: minecraft:sponge
-    2,0,2: minecraft:sponge
-    2,0,3: minecraft:sponge
-    2,1,1: minecraft:mossy_cobblestone
-    2,1,3: minecraft:stone_bricks
-    2,2,2: minecraft:stone_bricks
-    2,2,3: lootcrate:barrel
-    2,3,1: minecraft:cobweb
-    2,3,2: minecraft:stone_bricks
-    2,4,1: minecraft:mossy_stone_bricks
-    2,4,2: minecraft:stone_bricks
-    2,4,3: minecraft:stone_bricks
-    2,5,1: minecraft:cracked_stone_bricks
-    2,5,2: minecraft:stone_bricks
-    2,5,3: minecraft:chiseled_stone_bricks
-    2,7,0: minecraft:sponge
-    2,7,1: minecraft:sponge
-    2,7,2: minecraft:sponge
-    2,7,3: minecraft:sponge
-    3,0,0: minecraft:sponge
-    3,0,1: minecraft:magma_block
-    3,0,2: minecraft:sponge
-    3,0,3: minecraft:sponge
-    3,7,0: minecraft:sponge
-    3,7,1: minecraft:sponge
-    3,7,2: minecraft:sponge
-    3,7,3: minecraft:sponge
   room_dead_end_9:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:moss_block
@@ -6028,6 +5973,63 @@ DEAD_END:
     3,5,3: minecraft:cobweb
     3,6,2: minecraft:cobweb
     3,6,3: minecraft:cobblestone_slab[type=top,waterlogged=false]
+    3,7,0: minecraft:sponge
+    3,7,1: minecraft:sponge
+    3,7,2: minecraft:sponge
+    3,7,3: minecraft:sponge
+  room_dead_end_8:
+    0,0,0: minecraft:sponge
+    0,0,1: minecraft:magma_block
+    0,0,2: minecraft:sponge
+    0,0,3: minecraft:sponge
+    0,6,0: minecraft:lantern[hanging=true,waterlogged=false]
+    0,7,0: minecraft:sponge
+    0,7,1: minecraft:sponge
+    0,7,2: minecraft:sponge
+    0,7,3: minecraft:sponge
+    1,0,0: minecraft:sponge
+    1,0,1: minecraft:sponge
+    1,0,2: minecraft:sponge
+    1,0,3: minecraft:sponge
+    1,1,1: minecraft:mossy_stone_bricks
+    1,1,3: minecraft:stone_bricks
+    1,2,2: minecraft:cracked_stone_bricks
+    1,3,2: minecraft:chiseled_stone_bricks
+    1,4,1: minecraft:cracked_stone_bricks
+    1,4,2: minecraft:stone_bricks
+    1,4,3: minecraft:stone_bricks
+    1,5,1: minecraft:stone_bricks
+    1,5,2: minecraft:stone_bricks
+    1,5,3: minecraft:stone_bricks
+    1,7,0: minecraft:sponge
+    1,7,1: minecraft:sponge
+    1,7,2: minecraft:sponge
+    1,7,3: minecraft:sponge
+    2,0,0: minecraft:sponge
+    2,0,1: minecraft:sponge
+    2,0,2: minecraft:sponge
+    2,0,3: minecraft:sponge
+    2,1,1: minecraft:mossy_cobblestone
+    2,1,3: minecraft:stone_bricks
+    2,2,2: minecraft:stone_bricks
+    2,2,3: minecraft:barrel[facing=west,open=false]
+    2,3,1: minecraft:cobweb
+    2,3,2: minecraft:stone_bricks
+    2,4,1: minecraft:mossy_stone_bricks
+    2,4,2: minecraft:stone_bricks
+    2,4,3: minecraft:stone_bricks
+    2,5,1: minecraft:cracked_stone_bricks
+    2,5,2: minecraft:stone_bricks
+    2,5,3: minecraft:chiseled_stone_bricks
+    2,7,0: minecraft:sponge
+    2,7,1: minecraft:sponge
+    2,7,2: minecraft:sponge
+    2,7,3: minecraft:sponge
+    3,0,0: minecraft:sponge
+    3,0,1: minecraft:magma_block
+    3,0,2: minecraft:sponge
+    3,0,3: minecraft:sponge
+    3,6,0: minecraft:lantern[hanging=true,waterlogged=false]
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
     3,7,2: minecraft:sponge

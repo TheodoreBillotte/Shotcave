@@ -274,7 +274,7 @@ public class GamePlayerEvent implements Listener {
 
         Vector2i relativePos = new Vector2i((block.getX() - dungeonLoc.getBlockX()) / 4, (block.getZ() - dungeonLoc.getBlockZ()) / 4);
         if (relativePos.x < 0 || relativePos.y < 0 || relativePos.x >= mazeInfo.maze().length || relativePos.y >= mazeInfo.maze().length ||
-                mazeInfo.maze()[relativePos.x][relativePos.y] != GenerationRoomType.DOOR)
+                mazeInfo.maze()[relativePos.y][relativePos.x] != GenerationRoomType.DOOR)
             return;
 
         ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
@@ -283,7 +283,7 @@ public class GamePlayerEvent implements Listener {
 
         int rotation = getRotation(relativePos, mazeInfo);
         dungeonLoc.setY(info.entrance().y);
-        level.getGenerator().spawnRoom(game, level, room, rotation, dungeonLoc, relativePos.x, relativePos.y);
+        level.getGenerator().spawnRoom(game, room, rotation, dungeonLoc, relativePos.x, relativePos.y);
         block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
         Bukkit.getScheduler().runTask(Shotcave.instance, () -> block.setType(Material.AIR));
 
@@ -292,12 +292,12 @@ public class GamePlayerEvent implements Listener {
     }
 
     private static int getRotation(Vector2i relativePos, MazeInfo mazeInfo) {
-        if ((relativePos.x == mazeInfo.maze().length - 1 || mazeInfo.maze()[relativePos.x + 1][relativePos.y] == GenerationRoomType.VOID) &&
-                (relativePos.x == 0 || mazeInfo.maze()[relativePos.x - 1][relativePos.y] == GenerationRoomType.VOID)) {
-            if (mazeInfo.maze()[relativePos.x][relativePos.y + 1] == GenerationRoomType.ROOM) return 0;
+        if ((relativePos.x == mazeInfo.maze().length - 1 || mazeInfo.maze()[relativePos.y][relativePos.x + 1] == GenerationRoomType.VOID) &&
+                (relativePos.x == 0 || mazeInfo.maze()[relativePos.y][relativePos.x - 1] == GenerationRoomType.VOID)) {
+            if (mazeInfo.maze()[relativePos.y + 1][relativePos.x] == GenerationRoomType.ROOM) return 0;
             return 2;
         }
-            if (mazeInfo.maze()[relativePos.x + 1][relativePos.y] == GenerationRoomType.ROOM) return 3;
+            if (mazeInfo.maze()[relativePos.y][relativePos.x + 1] == GenerationRoomType.ROOM) return 3;
             return 1;
     }
 }

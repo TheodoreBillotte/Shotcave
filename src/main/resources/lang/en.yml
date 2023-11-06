@@ -392,6 +392,10 @@ game:
     time: "§9⌚ Time §f{0}"
 
   bossbar-enemies-left: "{0} enemies left"
+  bossbar-waiting-boss: "Enter the boss room !"
+  bossbar-boss-killed: "Jump to the next level !"
+  bossbar-won: "You won !"
+
   dungeon-cleared: "Level cleared. Head to the exit!" # Shown in bossbar
   dungeon-cleared-chat: "§a★ §lLevel cleared. §r§aHead to the exit!" # Shown in chat
 

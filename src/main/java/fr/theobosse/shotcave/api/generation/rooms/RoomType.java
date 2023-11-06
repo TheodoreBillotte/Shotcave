@@ -2,7 +2,8 @@ package fr.theobosse.shotcave.api.generation.rooms;
 
 public enum RoomType {
     ENTRY,
-    BOSS,
+    BOSS_CLOSED,
+    BOSS_OPEN,
     OPEN_SPACE,
     ONE_WALL,
     TUNNEL,

@@ -86,11 +86,16 @@ public class Room implements IRoom {
         section = section.createSection(name);
         Vector3i vector = new Vector3i();
 
-        for (int ix = 0; ix < generator.getRoomSize(); ix++) {
+        int roomHeight = generator.getRoomHeight();
+        int roomSize = generator.getRoomSize();
+        if (type == RoomType.BOSS_CLOSED || type == RoomType.BOSS_OPEN)
+            roomSize *= generator.getBossRoomSize();
+
+        for (int ix = 0; ix < roomSize; ix++) {
             vector.x = ix;
-            for (int iy = 0; iy < generator.getRoomHeight(); iy++) {
+            for (int iy = 0; iy < roomHeight; iy++) {
                 vector.y = iy;
-                for (int iz = 0; iz < generator.getRoomSize(); iz++) {
+                for (int iz = 0; iz < roomSize; iz++) {
                     vector.z = iz;
 
                     Block block = world.getBlockAt(loc.getBlockX() + ix, loc.getBlockY() + iy, loc.getBlockZ() + iz);

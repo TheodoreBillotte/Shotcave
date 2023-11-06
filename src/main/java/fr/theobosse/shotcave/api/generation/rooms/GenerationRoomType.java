@@ -6,7 +6,6 @@ public enum GenerationRoomType {
     END,
     ROOM,
     BRANCH,
-    TUNNEL,
     TREASURE_TUNNEL,
     DOOR,
     TREASURE

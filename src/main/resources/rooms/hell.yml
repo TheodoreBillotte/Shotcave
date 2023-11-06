@@ -7536,7 +7536,7 @@ ENTRY:
     5,15,3: minecraft:sponge
     5,15,4: minecraft:sponge
     5,15,5: minecraft:sponge
-BOSS:
+BOSS_CLOSED:
   boss:
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge

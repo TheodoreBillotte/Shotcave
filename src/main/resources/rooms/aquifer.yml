@@ -7411,7 +7411,7 @@ DEAD_END:
     9,10,7: minecraft:cyan_stained_glass
     9,10,8: minecraft:cyan_stained_glass
     9,10,9: minecraft:cyan_stained_glass
-BOSS:
+BOSS_CLOSED:
   boss:
     0,0,0: minecraft:cyan_stained_glass
     0,0,1: minecraft:cyan_stained_glass

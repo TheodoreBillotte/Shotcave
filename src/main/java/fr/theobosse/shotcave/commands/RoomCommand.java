@@ -72,8 +72,14 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
         try {
             Region region = session.getRegionSelector(session.getSelectionWorld()).getRegion();
             BlockVector3 dist = region.getMaximumPoint().subtract(region.getMinimumPoint()).add(1, 1, 1);
-            if (dist.getBlockX() != generator.getRoomSize() || dist.getBlockY() != generator.getRoomHeight() || dist.getBlockZ() != generator.getRoomSize()) {
-                player.sendMessage("§cThe selection size must be " + generator.getRoomSize() + "x" + generator.getRoomHeight() + "x" + generator.getRoomSize() + "!");
+
+            int roomHeight = generator.getRoomHeight();
+            int roomSize = generator.getRoomSize();
+            if (type == RoomType.BOSS_CLOSED || type == RoomType.BOSS_OPEN)
+                roomSize *= generator.getBossRoomSize();
+
+            if (dist.getBlockX() != roomSize || dist.getBlockY() != roomHeight || dist.getBlockZ() != roomSize) {
+                player.sendMessage("§cThe selection size must be " + roomSize + "x" + roomHeight + "x" + roomSize + "!");
                 player.sendMessage("§cYou have selected a size of " + dist.getBlockX() + "x" + dist.getBlockY() + "x" + dist.getBlockZ() + "!");
                 return;
             }

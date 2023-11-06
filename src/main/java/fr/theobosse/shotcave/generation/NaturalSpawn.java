@@ -69,16 +69,17 @@ public class NaturalSpawn implements INaturalSpawn {
             int roomSize = level.getGenerator().getRoomSize();
             Recti rect = new Recti(sx - protection, sz - protection, protection * 2, protection * 2);
 
-            for (int ix = 0; ix < generation.maze().length; ix++) {
-                for (int iz = 0; iz < generation.maze().length; iz++) {
+            for (int iz = 0; iz < generation.maze().length; iz++) {
+                for (int ix = 0; ix < generation.maze().length; ix++) {
                     if (rect.isPointIn(ix, iz))
                         continue;
-                    roomType = generation.maze()[ix][iz];
-                    if (!(roomType == GenerationRoomType.ROOM || roomType == GenerationRoomType.BRANCH || roomType == GenerationRoomType.TREASURE))
+                    roomType = generation.maze()[iz][ix];
+                    if (!(roomType == GenerationRoomType.ROOM || roomType == GenerationRoomType.BRANCH ||
+                            roomType == GenerationRoomType.TREASURE || roomType == GenerationRoomType.TREASURE_TUNNEL))
                         continue;
 
-                    for (int x = 0; x < roomSize; x++) {
-                        for (int z = 0; z < roomSize; z++) {
+                    for (int z = 0; z < roomSize; z++) {
+                        for (int x = 0; x < roomSize; x++) {
                             Location blockLoc = spawnLoc.clone().add(ix * roomSize + x, 0, iz * roomSize + z);
                             final GenerationRoomType finalRoomType = roomType;
                             Bukkit.getScheduler().runTask(Shotcave.instance, () -> {

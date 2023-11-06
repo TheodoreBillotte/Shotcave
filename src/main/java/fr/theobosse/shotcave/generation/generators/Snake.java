@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.generation.generators;
 
+import fr.theobosse.shotcave.api.generation.BossRoomInfo;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.generator.Generator;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
@@ -32,70 +33,115 @@ public class Snake extends Generator {
         Vector3i end = new Vector3i(0, 0, 0);
         Stack<MazeMove> stack = new Stack<>();
         Stack<MazeMove> branchesStack = new Stack<>();
+        BossRoomInfo bossRoomInfo = null;
         boolean[][] traveledMap = new boolean[maze.length][maze.length];
+        int roomsToGenerate = generator.getDungeonRooms();
+        boolean justBacktracked = false;
 
         for (i = 0; i < traveledMap.length; i++) {
             for (int j = 0; j < traveledMap.length; j++) {
                 traveledMap[i][j] = false;
+                maze[i][j] = GenerationRoomType.VOID;
             }
         }
 
-        int roomsToGenerate = generator.getDungeonRooms() / (generator.getMainWidth() * generator.getMainWidth());
         i = 0;
-        while (i < roomsToGenerate) {
+        // Generate the first cluster because the next rooms will be generated from it
+        for (int iz = 0; iz < generator.getMainWidth(); iz++) {
             for (int ix = 0; ix < generator.getMainWidth(); ix++) {
-                for (int iz = 0; iz < generator.getMainWidth(); iz++) {
-                    if (maze[x + ix][z + iz] == GenerationRoomType.VOID)
-                        maze[x + ix][z + iz] = (i + ix + iz == 0) ? GenerationRoomType.START : GenerationRoomType.ROOM;
-                    traveledMap[x + ix][z + iz] = true;
-                }
-            }
-
-            if (!findValidMove(traveledMap, maze, mov, x, z, false, false)) {
-                if (stack.empty()) {
-                    break;
-                } else {
-                    for (int ix = 0; ix < generator.getMainWidth(); ix++)
-                        for (int iz = 0; iz < generator.getMainWidth(); iz++)
-                            maze[x + ix][z + iz] = GenerationRoomType.VOID;
-
-                    MazeMove move = stack.pop();
-                    x = move.x;
-                    z = move.y;
-                    i--;
-                }
-            } else {
-                stack.push(new MazeMove(x, z));
-                for (int ix = 0; ix < generator.getMainWidth(); ix++) {
-                    for (int iz = 0; iz < generator.getMainWidth(); iz++) {
-                        branchesStack.push(new MazeMove(x + ix, z + iz));
-                    }
-                }
-
-                if (i == roomsToGenerate - 1) {
-                    maze[x][z] = GenerationRoomType.END;
-                    end.x = x;
-                    end.y = start.y;
-                    end.z = z;
-                }
-                x += mov.x * generator.getMainWidth();
-                z += mov.y * generator.getMainWidth();
+                maze[z + iz][x + ix] = iz + ix == 0 ? GenerationRoomType.START : GenerationRoomType.ROOM;
+                traveledMap[z + iz][x + ix] = true;
                 i++;
             }
         }
 
-        List<MazeMove> nextBranchesStack = new ArrayList<>();
+        while (i < roomsToGenerate) {
+            if (isNoValidMove(traveledMap, maze, mov, x, z, false, false)) {
+                if (stack.empty()) {
+                    break;
+                } else {
+                    // BACKTRACK
+                    for (int ix = 0; ix < generator.getMainWidth(); ix++) {
+                        for (int iz = 0; iz < generator.getMainWidth(); iz++) {
+                            maze[z + iz][x + ix] = GenerationRoomType.VOID;
+                            i--;
+                        }
+                    }
+
+                    MazeMove move = stack.pop();
+                    x = move.x;
+                    z = move.y;
+                    justBacktracked = true;
+                    continue;
+                }
+            }
+
+            if (justBacktracked) {
+                justBacktracked = false;
+                stack.push(new MazeMove(x, z));
+            }
+
+            boolean isFinished = false;
+            x += mov.x * generator.getMainWidth();
+            z += mov.y * generator.getMainWidth();
+
+            stack.push(new MazeMove(x, z));
+            for (int ix = 0; ix < generator.getMainWidth(); ix++) {
+                for (int iz = 0; iz < generator.getMainWidth(); iz++) {
+                    if (maze[z + iz][x + ix] == GenerationRoomType.VOID)
+                        maze[z + iz][x + ix] = GenerationRoomType.ROOM;
+
+                    if (isFinalRoom(iz * generator.getMainWidth() + ix, i))
+                        isFinished = true;
+
+                    traveledMap[z + iz][x + ix] = true;
+                    branchesStack.push(new MazeMove(x + ix, z + iz));
+                    i++;
+                }
+            }
+
+            if (isFinished) {
+                bossRoomInfo = getBossRoomPos(maze, x, z);
+                int offset = generator.getBossRoomSize() / 2;
+                if (bossRoomInfo != null) {
+                    spawnBossRoom(maze, bossRoomInfo.pos());
+                    end.x = bossRoomInfo.pos().x + offset;
+                    end.y = start.y;
+                    end.z = bossRoomInfo.pos().y + offset;
+                    break;
+                }
+
+                // BACKTRACK
+                System.out.println("BACKTRACK");
+                stack.pop();
+                for (int ix = 0; ix < generator.getMainWidth(); ix++) {
+                    for (int iz = 0; iz < generator.getMainWidth(); iz++) {
+                        maze[z + iz][x + ix] = GenerationRoomType.VOID;
+                        i--;
+                    }
+                }
+
+                MazeMove pm = stack.pop();
+                x = pm.x;
+                z = pm.y;
+                justBacktracked = true;
+            }
+        }
+
+        Stack<MazeMove> nextBranchesStack = new Stack<>();
         int treasures = 0;
 
-        for (int j = 0; j < generator.getBranchDepth(); j++) {
+        for (int depth = 0; depth < generator.getBranchDepth(); depth++) {
             for (MazeMove move : branchesStack) {
                 int rnd = random.nextInt(100);
                 if (rnd < 100 - generator.getBranchSpawnChance()) continue;
+
                 boolean isTreasure = random.nextInt(100) < generator.getTreasureSpawnChance();
                 x = move.x;
                 z = move.y;
-                List<MazeMove> branches = generateBranch(traveledMap, maze, x, z, isTreasure);
-                if (maze[x][z] == GenerationRoomType.ROOM) {
+
+                if (maze[z][x] == GenerationRoomType.ROOM) {
+                    List<MazeMove> branches = generateBranch(traveledMap, maze, x, z, isTreasure);
                     treasures += isTreasure && branches != null ? 1 : 0;
                     if (branches != null && !isTreasure)
                         nextBranchesStack.addAll(branches);
@@ -108,7 +154,59 @@ public class Snake extends Generator {
 
         end.x *= generator.getRoomSize();
         end.z *= generator.getRoomSize();
-        return new MazeInfo(end, start, treasures, traveledMap, maze, new Vector(0, 0, 0));
+        return new MazeInfo(end, start, treasures, traveledMap, maze, new Vector(0, 0, 0), bossRoomInfo);
+    }
+
+    private void spawnBossRoom(GenerationRoomType[][] maze, Vector2i bossRoomPos) {
+        for (int i = 0; i < generator.getBossRoomSize(); i++) {
+            for (int j = 0; j < generator.getBossRoomSize(); j++) {
+                maze[bossRoomPos.y + j][bossRoomPos.x + i] = GenerationRoomType.END;
+            }
+        }
+    }
+
+    private boolean isFinalRoom(int clusterPos, int i) {
+        return clusterPos == 0 && i >= generator.getDungeonRooms() - generator.getMainWidth() * generator.getMainWidth();
+    }
+
+    private BossRoomInfo getBossRoomPos(GenerationRoomType[][] maze, int x, int z) {
+        for (int ix = 0; ix < generator.getMainWidth(); ix++) {
+            for (int iz = 0; iz < generator.getMainWidth(); iz++) {
+                for (int dir = 0; dir < 4; dir++) {
+                    Vector2i mov = getDirOffset(dir);
+                    if (canSpawnBossRoom(maze, x + mov.x + ix, z + mov.y + iz))
+                        return new BossRoomInfo(new Vector2i(x + mov.x + ix, z + mov.y + iz), dir);
+                }
+            }
+        }
+        return null;
+    }
+
+    private boolean canSpawnBossRoom(GenerationRoomType[][] maze, int x, int z) {
+        for (int j = 0; j < generator.getBossRoomSize(); j++) {
+            for (int i = 0; i < generator.getBossRoomSize(); i++) {
+                if (isNotInMaze(maze, x + i, z + j) || maze[z + j][x + i] != GenerationRoomType.VOID)
+                    return false;
+            }
+        }
+        return true;
+    }
+
+    private Vector2i getDirOffset(int dir) {
+        int roomOffset = generator.getBossRoomSize() / 2;
+        int roomSize = generator.getBossRoomSize();
+
+        return switch (dir) {
+            case 0 -> new Vector2i(-roomOffset, -roomSize);
+            case 1 -> new Vector2i(1, -roomOffset);
+            case 2 -> new Vector2i(-roomOffset, 1);
+            case 3 -> new Vector2i(-roomSize, -roomOffset);
+            default -> null;
+        };
+    }
+
+    private boolean isNotInMaze(GenerationRoomType[][] maze, int x, int z) {
+        return !(x >= 0 && x < maze.length && z >= 0 && z < maze.length);
     }
 
     private List<MazeMove> generateBranch(boolean[][] traveledMap, GenerationRoomType[][] maze, int x, int y, boolean isTreasure) {
@@ -118,30 +216,31 @@ public class Snake extends Generator {
         ArrayList<MazeMove> branch = new ArrayList<>();
 
         for (int i = 0; i < generator.getBranchSize(); i++) {
-            if (!findValidMove(traveledMap, maze, mov, x, y, true, isTreasure)) {
+            if (isNoValidMove(traveledMap, maze, mov, x, y, true, isTreasure)) {
                 if (i == 0) return null;
                 if (isTreasure)
-                    maze[lastPos.x][lastPos.y] = GenerationRoomType.TREASURE;
+                    maze[lastPos.y][lastPos.x] = GenerationRoomType.TREASURE;
                 if (i == 1)
-                    maze[lastPos.x][lastPos.y] = GenerationRoomType.BRANCH;
+                    maze[lastPos.y][lastPos.x] = GenerationRoomType.BRANCH;
                 return branch;
             }
 
             newX = x + mov.x;
             newY = y + mov.y;
-            for (int ix = 0; ix < generator.getPathWidth(false); ix++) {
-                for (int iy = 0; iy < generator.getPathWidth(false); iy++) {
-                    if (newX + ix < 0 || newX + ix >= maze.length || newY + iy < 0 || newY + iy >= maze.length)
+            for (int ix = 0; ix < generator.getBranchWidth(); ix++) {
+                for (int iy = 0; iy < generator.getBranchWidth(); iy++) {
+                    if (isNotInMaze(maze, newX + ix, newY + iy))
                         continue;
-                    if (maze[newX + ix][newY + iy] == GenerationRoomType.VOID) {
-                        maze[newX + ix][newY + iy] = getBranchType((i + ix + iy), isTreasure);
+                    if (maze[newY + iy][newX + ix] == GenerationRoomType.VOID) {
+                        maze[newY + iy][newX + ix] = getBranchType((i + ix + iy), isTreasure);
                         branch.add(new MazeMove(newX + ix, newY + iy));
                     }
-                    traveledMap[newX + ix][newY + iy] = true;
+                    traveledMap[newY + iy][newX + ix] = true;
                 }
             }
-            x = newX + mov.x * (generator.getPathWidth(false) - 1);
-            y = newY + mov.y * (generator.getPathWidth(false) - 1);
+
+            x = newX + mov.x * (generator.getBranchWidth() - 1);
+            y = newY + mov.y * (generator.getBranchWidth() - 1);
             lastPos.x = x;
             lastPos.y = y;
         }
@@ -155,23 +254,24 @@ public class Snake extends Generator {
                         GenerationRoomType.TREASURE_TUNNEL : GenerationRoomType.BRANCH;
     }
 
-    private boolean findValidMove(boolean[][] traveledMap, GenerationRoomType[][] maze, Vector2i mov, int x, int y, boolean isBranch, boolean isTreasure) {
+    private boolean isNoValidMove(boolean[][] traveledMap, GenerationRoomType[][] maze, Vector2i mov, int x, int y, boolean isBranch, boolean isTreasure) {
         if (isBranch)
             generator.findNewBranchDir(mov);
         else
             generator.findNewDir(mov);
 
-        int newX = x + mov.x * generator.getPathWidth(!isBranch);
-        int newY = y + mov.y * generator.getPathWidth(!isBranch);
+        int pathWidth = generator.getPathWidth(isBranch);
+        int newX = x + mov.x * pathWidth;
+        int newY = y + mov.y * pathWidth;
 
         for (int i = 0; i < 4; i++) {
             if (!isValidPos(traveledMap, maze, newX, newY, mov, isBranch, isTreasure)) {
                 generator.rotateRight(mov);
-                newX = x + mov.x * generator.getPathWidth(!isBranch);
-                newY = y + mov.y * generator.getPathWidth(!isBranch);
-            } else return true;
+                newX = x + mov.x * pathWidth;
+                newY = y + mov.y * pathWidth;
+            } else return false;
         }
-        return false;
+        return true;
     }
 
     private boolean canCollide(boolean isBranch, boolean isTreasure) {
@@ -183,30 +283,32 @@ public class Snake extends Generator {
     }
 
     private boolean isValidPos(boolean[][] traveledMap, GenerationRoomType[][] maze, int x, int y, Vector2i mov, boolean isBranch, boolean isTreasure) {
-        if (x < 0 || x >= maze.length || y < 0 || y >= maze[0].length)
+        if (isNotInMaze(maze, x, y))
             return false;
 
-        int pathWidth = generator.getPathWidth(!isBranch);
-        for (int ix = -1; ix <= 1; ix++) {
-            for (int iy = -1; iy <= 1; iy++) {
-                for (int i = 0; i < pathWidth; i++) {
-                    for (int j = 0; j < pathWidth; j++) {
-                        if ((ix != 0 && iy != 0) || (ix == -mov.x && iy == -mov.y) ||
-                                x + ix * pathWidth + i < 0 || x + ix * pathWidth + i >= maze.length ||
-                                y + iy * pathWidth + j < 0 || y + iy * pathWidth + j >= maze[0].length)
+        int pathWidth = generator.getPathWidth(isBranch);
+        for (int iy = -1; iy <= 1; iy++) {
+            for (int ix = -1; ix <= 1; ix++) {
+                for (int j = 0; j < pathWidth; j++) {
+                    for (int i = 0; i < pathWidth; i++) {
+                        boolean isNotInMaze = isNotInMaze(maze, x + ix * pathWidth + i, y + iy * pathWidth + j);
+                        if (ix == 0 && iy == 0 && isNotInMaze)
+                            return false;
+                        if ((ix != 0 && iy != 0) || (ix == -mov.x && iy == -mov.y) || isNotInMaze)
                             continue;
-                        boolean isTravelled = traveledMap[x + ix * pathWidth + i][y + iy * pathWidth + j];
-                        GenerationRoomType type = maze[x + ix * pathWidth + i][y + iy * pathWidth + j];
+                        boolean isTravelled = traveledMap[y + iy * pathWidth + j][x + ix * pathWidth + i];
+                        GenerationRoomType type = maze[y + iy * pathWidth + j][x + ix * pathWidth + i];
 
-                        if (isTreasure(type) || (!canCollide(isBranch, isTreasure) && isTravelled))
+                        if (isTreasure(type) || type == GenerationRoomType.END ||
+                                (!canCollide(isBranch, isTreasure) && isTravelled))
                             return false;
                     }
                 }
             }
         }
-        for (int i = 0; i < generator.getPathWidth(!isBranch); i++)
-            for (int j = 0; j < generator.getPathWidth(!isBranch); j++)
-                if (x + i < 0 || x + i >= maze.length || y + j < 0 || y + j >= maze[0].length)
+        for (int j = 0; j < pathWidth; j++)
+            for (int i = 0; i < pathWidth; i++)
+                if (isNotInMaze(maze, x + i, y + j))
                     return false;
         return true;
     }

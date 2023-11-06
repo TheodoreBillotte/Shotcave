@@ -4,7 +4,6 @@ import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.tools.ItemBuilder;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.craftbukkit.v1_20_R1.entity.CraftThrowableProjectile;

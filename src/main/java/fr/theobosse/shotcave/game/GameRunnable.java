@@ -1,17 +1,13 @@
 package fr.theobosse.shotcave.game;
 
-import fr.theobosse.shotcave.api.objects.entities.*;
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.entities.*;
+import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.GameMath;
@@ -108,8 +104,11 @@ public class GameRunnable extends BukkitRunnable {
             if (isCleared(level, percentageLeft) && !justCleared) {
                 if (level.getBoss() != null) {
                     // Boss
-                    state = LevelState.BOSS;
-                    game.spawnBoss();
+                    state = LevelState.WAITING_BOSS;
+                    game.changeBossRoom(true);
+
+                    game.getProgressBossBar().setTitle(Text.get("game.bossbar-waiting-boss"));
+                    game.getProgressBossBar().setProgress(1);
                 } else {
                     // Game end
                     if (game.getCurrentLevel() >= game.getStructure().getLevels().size() - 1) {
@@ -122,6 +121,13 @@ public class GameRunnable extends BukkitRunnable {
                     game.levelCleared();
                 }
                 justCleared = true;
+            }
+        }
+
+        if (state == LevelState.WAITING_BOSS) {
+            if (game.isPlayerInsideBossRoom()) {
+                state = LevelState.BOSS;
+                game.spawnBoss();
             }
         }
 
@@ -188,6 +194,7 @@ public class GameRunnable extends BukkitRunnable {
 
     private enum LevelState {
         CLEARING,
+        WAITING_BOSS,
         BOSS,
         CLEARED,
         ENDED

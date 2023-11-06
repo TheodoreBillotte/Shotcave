@@ -1,22 +1,24 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.game.*;
 import fr.theobosse.shotcave.api.game.*;
+import fr.theobosse.shotcave.api.generation.BossRoomInfo;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
+import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.EntityUtil;
-import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.tools.Recti;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.GameScoreboardManager;
@@ -27,6 +29,7 @@ import org.bukkit.boss.BossBar;
 import org.bukkit.entity.*;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
+import org.joml.Vector2d;
 import org.joml.Vector3i;
 
 import java.util.*;
@@ -133,7 +136,7 @@ public class Game implements IGame {
             for (ILevel level : structure.getLevels()) {
                 IDungeonGenerator generator = level.getGenerator();
                 int size = structure.getDungeonSize() / startGenerator.getRoomSize();
-                dungeonSpawn.subtract(0, startGenerator.getRoomHeight(), 0);
+                dungeonSpawn.subtract(0, generator.getRoomHeight(), 0);
                 if (previous == null)
                     previous = new Vector3i(structure.getDungeonSize() / 2, dungeonSpawn.getBlockY(), structure.getDungeonSize() / 2);
 
@@ -558,6 +561,10 @@ public class Game implements IGame {
     }
 
     public void victory() {
+        progressBossBar.setTitle(Text.get("game.bossbar-won"));
+        progressBossBar.setColor(BarColor.GREEN);
+        progressBossBar.setProgress(1);
+
         sendTitle(Text.get("game.victory.title"), Text.get("game.victory.subtitle"), 10, 70, 20);
         end(false, EndCause.WIN);
     }
@@ -584,6 +591,10 @@ public class Game implements IGame {
         Location endPos = dungeonSpawn.clone().add(info.exit().x, 0, info.exit().z);
         endPos.setY(info.exit().y + 1);
 
+        progressBossBar.setTitle(Text.get("game.bossbar-boss-killed"));
+        progressBossBar.setProgress(1);
+
+        changeBossRoom(true);
         this.broadcast(Text.get("game.dungeon-cleared-chat"));
 
         players.forEach(p -> {
@@ -606,10 +617,68 @@ public class Game implements IGame {
         Bukkit.getPluginManager().callEvent(event);
     }
 
+    public boolean isPlayerInsideBossRoom() {
+        IDungeonGenerator generator = getLevel().getGenerator();
+        MazeInfo info = generationInfos.get(currentLevel);
+        BossRoomInfo bossRoomInfo = info.bossRoomInfo();
+
+        Location levelPosition = dungeonSpawn.clone();
+        levelPosition.setY(info.entrance().y);
+
+        Recti bossRoom = new Recti(
+                levelPosition.getBlockX() + bossRoomInfo.pos().x * generator.getRoomSize(),
+                levelPosition.getBlockZ() + bossRoomInfo.pos().y * generator.getRoomSize(),
+                generator.getBossRoomSize() * generator.getRoomSize(),
+                generator.getBossRoomSize() * generator.getRoomSize()
+        );
+
+        for (IGamePlayer gamePlayer : players) {
+            Player player = gamePlayer.getPlayer();
+            if (player == null) continue;
+            if (bossRoom.isPointIn(player.getLocation().getBlockX(), player.getLocation().getBlockZ()))
+                return true;
+        }
+        return false;
+    }
+
+    public void changeBossRoom(boolean open) {
+        MazeInfo info = generationInfos.get(currentLevel);
+        Location levelPosition = dungeonSpawn.clone();
+        levelPosition.setY(info.entrance().y);
+
+        getLevel().getGenerator().spawnBossRoom(this, info.bossRoomInfo(), levelPosition, open);
+    }
+
+    public Location getBossRoomEntryLocation() {
+        IDungeonGenerator generator = getLevel().getGenerator();
+        MazeInfo info = generationInfos.get(currentLevel);
+        BossRoomInfo bossRoomInfo = info.bossRoomInfo();
+
+        Location levelPosition = dungeonSpawn.clone();
+        levelPosition.setY(info.entrance().y + 2);
+
+        double roomSize = generator.getRoomSize() * generator.getBossRoomSize();
+
+        Vector2d offset = switch (bossRoomInfo.rotation()) {
+            case 0 -> new Vector2d(roomSize / 2D, roomSize - 3);
+            case 1 -> new Vector2d(-3, roomSize / 2D);
+            case 2 -> new Vector2d(roomSize / 2D, 3);
+            default -> new Vector2d(roomSize - 3, roomSize / 2D);
+        };
+
+        return levelPosition.clone().add(
+                bossRoomInfo.pos().x * generator.getRoomSize() + offset.x,
+                0,
+                bossRoomInfo.pos().y * generator.getRoomSize() + offset.y
+        );
+    }
+
     public void spawnBoss() {
         ILevel level = structure.getLevels().get(currentLevel);
         IDungeonGenerator generator = level.getGenerator();
         MazeInfo info = generationInfos.get(currentLevel);
+
+        changeBossRoom(false);
 
         Location endPos = dungeonLoc.clone().add(
                 info.exit().x - 1 + generator.getRoomSize() / 2D,
@@ -621,6 +690,7 @@ public class Game implements IGame {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
+            player.teleport(getBossRoomEntryLocation());
         });
         boss = (GameLivingEntity) level.getBoss().spawn(endPos.clone().add(0, 1, 0), this, true, null);
         entities.add(boss.getEntity());

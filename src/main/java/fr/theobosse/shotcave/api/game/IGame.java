@@ -33,6 +33,7 @@ public interface IGame {
     long getStartTimeMillis();
     long getLastCollectedMoneyTimeMillis();
 
+    boolean isPlayerInsideBossRoom();
     boolean isGenerationDone();
     boolean isQueueStart();
 

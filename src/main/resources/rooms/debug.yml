@@ -22,7 +22,7 @@ ENTRY:
   room_open_space_0:
     0,0,0: minecraft:air
 
-BOSS:
+BOSS_CLOSED:
   room_open_space_0:
     0,0,0: minecraft:air
 

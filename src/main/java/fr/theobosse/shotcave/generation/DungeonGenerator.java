@@ -48,6 +48,7 @@ public class DungeonGenerator implements IDungeonGenerator {
     private final boolean branchCollision;
     private final int branchDepth;
     private final int bossRoomSize;
+    private final int bossEntryOffset;
     private int shopToSpawn = 0;
     private static final char[] ROOM_CHARS = {'.', 'S', 'E', 'X', 'B', 'Y', 'D', 'T'};
 
@@ -70,6 +71,7 @@ public class DungeonGenerator implements IDungeonGenerator {
         this.branchCollision = section.getBoolean("branch-collision", false);
         this.branchDepth = section.getInt("branch-depth", 1);
         this.bossRoomSize = section.getInt("boss-room-size", 1);
+        this.bossEntryOffset = section.getInt("boss-entry-offset", 3);
     }
 
     public Random getRandom() {
@@ -485,6 +487,10 @@ public class DungeonGenerator implements IDungeonGenerator {
 
     public int getBossRoomSize() {
         return bossRoomSize;
+    }
+
+    public int getBossEntryOffset() {
+        return bossEntryOffset;
     }
 
     public String getGeneratorType() {

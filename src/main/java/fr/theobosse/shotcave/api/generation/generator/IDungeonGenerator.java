@@ -40,6 +40,7 @@ public interface IDungeonGenerator {
     boolean isBranchCollision();
     boolean isMainCollision();
     int getBossRoomSize();
+    int getBossEntryOffset();
 
 
     /////////////////////////////

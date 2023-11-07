@@ -626,10 +626,10 @@ public class Game implements IGame {
         levelPosition.setY(info.entrance().y);
 
         Recti bossRoom = new Recti(
-                levelPosition.getBlockX() + bossRoomInfo.pos().x * generator.getRoomSize(),
-                levelPosition.getBlockZ() + bossRoomInfo.pos().y * generator.getRoomSize(),
-                generator.getBossRoomSize() * generator.getRoomSize(),
-                generator.getBossRoomSize() * generator.getRoomSize()
+                levelPosition.getBlockX() + bossRoomInfo.pos().x * generator.getRoomSize() + generator.getBossEntryOffset(),
+                levelPosition.getBlockZ() + bossRoomInfo.pos().y * generator.getRoomSize() + generator.getBossEntryOffset(),
+                generator.getBossRoomSize() * generator.getRoomSize() - generator.getBossEntryOffset() * 2,
+                generator.getBossRoomSize() * generator.getRoomSize() - generator.getBossEntryOffset() * 2
         );
 
         for (IGamePlayer gamePlayer : players) {
@@ -658,12 +658,13 @@ public class Game implements IGame {
         levelPosition.setY(info.entrance().y + 2);
 
         double roomSize = generator.getRoomSize() * generator.getBossRoomSize();
+        int bossRoomOffset = generator.getBossEntryOffset();
 
         Vector2d offset = switch (bossRoomInfo.rotation()) {
-            case 0 -> new Vector2d(roomSize / 2D, roomSize - 3);
-            case 1 -> new Vector2d(-3, roomSize / 2D);
-            case 2 -> new Vector2d(roomSize / 2D, 3);
-            default -> new Vector2d(roomSize - 3, roomSize / 2D);
+            case 0 -> new Vector2d(roomSize / 2D, roomSize - bossRoomOffset);
+            case 1 -> new Vector2d(-bossRoomOffset, roomSize / 2D);
+            case 2 -> new Vector2d(roomSize / 2D, bossRoomOffset);
+            default -> new Vector2d(roomSize - bossRoomOffset, roomSize / 2D);
         };
 
         return levelPosition.clone().add(

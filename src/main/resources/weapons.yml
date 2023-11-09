@@ -312,7 +312,6 @@ Keytar:
       pitch: 1.2
       random-offset: 0.7
 
-
 IceCannon:
   category: raycast
   max-ammo: 50
@@ -687,3 +686,33 @@ GooRicochet:
       name: "ENTITY_GENERIC_EXPLODE"
       pitch: 1.9
       random-offset: 0.1
+
+GlowSquidGun:
+  category: raycast
+  max-ammo: 999999
+  damage: 5
+  spread: 1
+  cooldown: 15
+  range: 10.0
+  knockback: 1
+  range-randomness: 1.0
+  ammo-per-shot: 1
+  bullet-speed: 2.0
+  ray-particle: GLOW_SQUID_INK
+  item:
+    material: "GLOW_INK_SAC"
+
+SquidGun:
+    category: raycast
+    max-ammo: 999999
+    damage: 8
+    spread: 1
+    cooldown: 25
+    range: 10.0
+    knockback: 1
+    range-randomness: 1.0
+    ammo-per-shot: 1
+    bullet-speed: 2.0
+    ray-particle: SQUID_INK
+    item:
+        material: "INK_SAC"

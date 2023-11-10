@@ -24,6 +24,7 @@ import java.util.List;
 public class GameRunnable extends BukkitRunnable {
 
     private final Game game;
+    private final GameMath math;
     private boolean justCleared;
     private LevelState state;
 
@@ -33,6 +34,7 @@ public class GameRunnable extends BukkitRunnable {
         this.game = game;
         this.justCleared = false;
         this.state = LevelState.CLEARING;
+        this.math = new GameMath(game);
 
         this.deltaTimeTicks = 1;
     }
@@ -43,7 +45,7 @@ public class GameRunnable extends BukkitRunnable {
 
         // Update boss bar
         double percentageLeft = ((double) game.getRemainingMobs() / (double) game.getLevelSpawnedMobs());
-        updateBossBar(GameMath.clamp(percentageLeft, 0.0, 1.0));
+        updateBossBar(math.clamp(percentageLeft, 0.0, 1.0));
 
         if (game.getPlayers().isEmpty()) {
             game.end(false, EndCause.QUIT);
@@ -162,7 +164,7 @@ public class GameRunnable extends BukkitRunnable {
 
     private void updateBossBar(double percentageKilled) {
         if (state.equals(LevelState.CLEARING)) {
-            game.getProgressBossBar().setProgress(GameMath.clamp(percentageKilled, 0, 1));
+            game.getProgressBossBar().setProgress(math.clamp(percentageKilled, 0, 1));
             game.getProgressBossBar().setColor(BarColor.YELLOW);
             game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getRemainingMobs()));
         }

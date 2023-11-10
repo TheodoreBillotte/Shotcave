@@ -14,10 +14,12 @@ import org.joml.Vector2i;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Random;
 
 public class LootEntryLootTable extends LootEntry {
     private final int minAmount;
     private final int maxAmount;
+    private final GameMath math;
     private LootTableManager lootTable;
 
     public LootEntryLootTable(ConfigurationSection config) {
@@ -26,6 +28,7 @@ public class LootEntryLootTable extends LootEntry {
         Vector2i amounts = ConfigUtils.getRange(config, "amount", 1);
         this.minAmount = amounts.x;
         this.maxAmount = amounts.y;
+        this.math = new GameMath(new Random());
 
         String lootTableId = config.getString("loot-id");
         if (lootTableId == null) {
@@ -58,7 +61,7 @@ public class LootEntryLootTable extends LootEntry {
 
     public ArrayList<ItemStack> getItemStackList() {
         ArrayList<ItemStack> list = new ArrayList<>();
-        int amount = GameMath.randint(this.minAmount, this.maxAmount);
+        int amount = math.randint(this.minAmount, this.maxAmount);
 
         for (int i = 0; i < amount; i++)
             list.addAll(this.lootTable.getRandomItems());
@@ -67,7 +70,7 @@ public class LootEntryLootTable extends LootEntry {
 
     public ArrayList<Item> dropItems(Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
-        int amount = GameMath.randint(this.minAmount, this.maxAmount);
+        int amount = math.randint(this.minAmount, this.maxAmount);
         for (int i = 0; i < amount; i++) {
             drops.addAll(this.lootTable.dropRandomItems(location, showNametags));
         }

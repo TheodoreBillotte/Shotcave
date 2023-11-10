@@ -40,12 +40,13 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
     public void onUpdate(IGameEntity gameEntity) {
         if (mob == null) return;
         if (gameEntity.getEntity().getTicksLived() % cooldown != 0) return;
-        if (Math.random() > spawnChance) return;
+        GameMath math = new GameMath(gameEntity.getGame());
+        if (math.randomDouble() > spawnChance) return;
 
         IGameAlly nearbyAlly = GameUtil.getNearestAttackableAlly(gameEntity.getEntity(), range);
         if (nearbyAlly == null) return;
 
-        int amount = GameMath.randint(this.amount);
+        int amount = math.randint(this.amount);
         for (int i = 0; i < amount; i++) {
             mob.spawn(nearbyAlly.getEntity().getLocation(), gameEntity.getGame(), gameEntity.isBoss(), null, gameEntity.isImportant());
         }

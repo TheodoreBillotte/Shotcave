@@ -1,9 +1,10 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
-import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
@@ -28,8 +29,10 @@ public class DamagedSpawnEntityModule extends GameEntityModule {
 
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event) {
-        if (event.getGameLivingEntity().getGame().getRandom().nextDouble() > spawnChance) return;
-        int spawnAmount = GameMath.randint(amount);
+        IGame game = event.getGame();
+        GameMath math = new GameMath(game);
+        if (math.randomDouble() > spawnChance) return;
+        int spawnAmount = math.randint(amount);
 
         IGameLivingEntity gameEntity = event.getGameLivingEntity();
 

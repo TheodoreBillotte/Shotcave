@@ -41,8 +41,8 @@ public interface IGamePlayer extends IGameAlly {
     void faintPlayer();
     void killPlayer();
 
-    void revive(@Nullable Player reviver, Location reviveLocation);
-    void revive(@Nullable Player reviver, Location reviveLocation, double reviveHealth);
+    void revive(@Nullable IGamePlayer reviver, Location reviveLocation);
+    void revive(@Nullable IGamePlayer reviver, Location reviveLocation, double reviveHealth);
 
     void refillHealth();
     void reset();

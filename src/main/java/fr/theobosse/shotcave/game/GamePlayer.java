@@ -85,7 +85,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         Player player = getPlayer();
         if (player == null) return;
         this.state = PlayerState.FAINTED;
-        this.corpse = Death.onFaint(player);
+        this.corpse = Death.onFaint(this);
 
         if (this.game.getPlayers().size() > 1)
             this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), Death.FAINT_TIME_MILLIS / 1000));
@@ -106,11 +106,11 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         Bukkit.getPluginManager().callEvent(new GamePlayerDeathEvent(this));
     }
 
-    public void revive(@Nullable Player reviver, Location reviveLocation) {
+    public void revive(@Nullable IGamePlayer reviver, Location reviveLocation) {
         revive(reviver, reviveLocation, 2.0);
     }
 
-    public void revive(@Nullable Player reviver, Location reviveLocation, double reviveHealth) {
+    public void revive(@Nullable IGamePlayer reviver, Location reviveLocation, double reviveHealth) {
         this.state = PlayerState.ALIVE;
 
         Player player = getPlayer();
@@ -119,12 +119,14 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
             return;
         }
 
+        Player reviverPlayer = reviver == null ? null : reviver.getPlayer();
+
         player.setHealth(reviveHealth);
-        if (reviver != null) {
+        if (reviverPlayer != null) {
             game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
             player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 20 * 10, 4, false, false));
             player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20 * 3, 4, false, false));
-            reviver.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));
+            reviverPlayer.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));
         }
 
         if (this.corpse != null) {
@@ -137,8 +139,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         reset();
         player.teleport(reviveLocation);
 
-        IGamePlayer reviverGamePlayer = GameManager.getGamePlayer(reviver);
-        Bukkit.getPluginManager().callEvent(new GamePlayerReviveEvent(this, reviverGamePlayer));
+        Bukkit.getPluginManager().callEvent(new GamePlayerReviveEvent(this, reviver));
     }
 
     public void refillHealth() {

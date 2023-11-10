@@ -10,6 +10,7 @@ import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 abstract class LootEntry implements ILootEntry {
     private final double probability;
@@ -44,7 +45,7 @@ abstract class LootEntry implements ILootEntry {
     }
 
     public int getRandomAmount() {
-        return GameMath.randint(this.getMinAmount(), this.getMaxAmount());
+        return new GameMath(new Random()).randint(this.getMinAmount(), this.getMaxAmount());
     }
 
     public int getMaxAmount() {

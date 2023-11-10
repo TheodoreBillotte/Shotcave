@@ -41,7 +41,10 @@ public class Health extends CollectibleStack {
         GamePlayerRegenerateEvent event = new GamePlayerRegenerateEvent(gamePlayer, this, collectedHealth);
         Bukkit.getPluginManager().callEvent(event);
 
-        player.setHealth(GameMath.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
+        GameMath math = new GameMath();
+
+        // Update the player health
+        player.setHealth(math.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
         UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
 
         // Particles & Sound

@@ -44,7 +44,8 @@ public class DynamiteEntityModule extends GameEntityUpdateModule {
         Location sourceLoc = GameUtil.findLowestSolidBlock(entity.getLocation());
         sourceLoc = sourceLoc.clone().add(0, 0.1, 0);
 
-        data.setInt("fuse-time", (int) (fuseTime + GameMath.randDouble(-fuseRandomness, fuseRandomness)));
+        GameMath math = new GameMath(gameEntity.getGame());
+        data.setInt("fuse-time", (int) (fuseTime + math.randDouble(-fuseRandomness, fuseRandomness)));
 
         if (!(entity instanceof ItemDisplay display))
             return;

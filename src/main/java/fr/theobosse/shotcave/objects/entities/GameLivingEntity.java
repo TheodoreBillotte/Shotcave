@@ -290,7 +290,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public List<GameEffect> getEffects() {
-        return Arrays.stream(this.data.getStringArray("effects")).map(s -> ChemManager.getEffect(s)).toList();
+        return Arrays.stream(this.data.getStringArray("effects")).map(ChemManager::getEffect).toList();
     }
 
     /**
@@ -489,11 +489,13 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         double maxHealth = getMaxHealth();
         int roundHealth = (int) Math.ceil(health);
 
+        GameMath math = new GameMath();
+
         entity.setCustomName(Text.format("ui.health-bar",
                 (isEnemy() ? "§r" : "§a") + roundHealth,
                 UIManager.getBar(
                         (int) Math.round(health), (int) maxHealth,
-                        GameMath.clamp((int) (maxHealth / 4), 5, 50),
+                        math.clamp((int) (maxHealth / 4), 5, 50),
                         (health <= maxHealth * 0.2) ? "§c" : (isEnemy() ? "§r" : "§a")
                 )
         ));

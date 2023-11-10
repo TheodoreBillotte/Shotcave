@@ -45,18 +45,20 @@ public class ShootEntityModule extends GameEntityUpdateModule {
         if (gameEntity.getEntity().getTicksLived() % Math.max(1, cooldown) != 0) return;
         if (!(gameEntity.getEntity() instanceof Mob mob)) return;
 
-        Location dartLocation = mob.getLocation().clone();
+        Location mobLocation = mob.getLocation().clone();
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
         if (target == null) return;
 
-        dartLocation = GameUtil.getLocationPointingAt(dartLocation, target.getEntity());
-        float pitch = dartLocation.getPitch() + ((float) GameMath.randDouble(-spread, spread));
-        dartLocation.setPitch(GameMath.clamp(pitch, -45, 45));
-        dartLocation.setYaw(dartLocation.getYaw() + (float) GameMath.randDouble(-spread, spread));
+        GameMath math = new GameMath(gameEntity.getGame());
+
+        mobLocation = GameUtil.getLocationPointingAt(mobLocation, target.getEntity());
+        float pitch = mobLocation.getPitch() + ((float) math.randDouble(-spread, spread));
+        mobLocation.setPitch(math.clamp(pitch, -45, 45));
+        mobLocation.setYaw(mobLocation.getYaw() + (float) math.randDouble(-spread, spread));
 
         gameEntity.getGame().newTravellingBullet(
-                dartLocation,
-                dartLocation.getDirection(),
+                mobLocation,
+                mobLocation.getDirection(),
                 range,
                 weapon,
                 mob

@@ -1,9 +1,8 @@
 package fr.theobosse.shotcave.objects;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
@@ -13,7 +12,6 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -112,8 +110,10 @@ public class Explosion {
      * @return The damage that should be applied to the victim
      */
     private static double getRangeDamage(Location source, Location victim, double range, double damage) {
+        GameMath math = new GameMath();
+
         double distFac = 1 - (source.distance(victim) / range);
-        distFac = GameMath.clamp(distFac * 2, 0.0, 1.0);
+        distFac = math.clamp(distFac * 2, 0.0, 1.0);
         return damage * distFac;
     }
 }

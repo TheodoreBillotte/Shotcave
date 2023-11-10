@@ -1,55 +1,70 @@
 package fr.theobosse.shotcave.tools;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import org.bukkit.util.EulerAngle;
+import org.bukkit.util.Vector;
 import org.joml.Vector2i;
 
 import java.util.Random;
 
 public class GameMath {
-    public static int randint(Vector2i vector) {
+
+    private final Random random;
+
+    public GameMath() {
+        this.random = null;
+    }
+
+    public GameMath(Random random) {
+        this.random = random;
+    }
+
+    public GameMath(IGame game) {
+        this.random = game.getRandom();
+    }
+
+    public int randint(Vector2i vector) {
         return randint(vector.x, vector.y);
     }
 
-    public static int randint(int min, int max) {
+    public int randint(int min, int max) {
         if (min > max) {
             throw new IllegalArgumentException("max must be greater than min");
         }
 
-        Random r = new Random();
-        return r.nextInt((max - min) + 1) + min;
+        return random.nextInt((max - min) + 1) + min;
     }
 
-    public static float randFloat(float min, float max) {
+    public float randFloat(float min, float max) {
         return ((float) randDouble(min, max));
     }
 
-    public static double randDouble(double min, double max) {
+    public double randDouble(double min, double max) {
         if (min > max) {
             throw new IllegalArgumentException("max must be greater than min");
         }
 
-        Random r = new Random();
-        return r.nextDouble((max - min) + 1) + min;
+        return random.nextDouble((max - min) + 1) + min;
     }
 
     /**
      * Returns a random double in the range [-1, 1[
      */
-    public static double randomDouble() {
-        return new Random().nextDouble() * 2 - 1;
+    public double randomDouble() {
+        return random.nextDouble() * 2 - 1;
     }
 
-    public static int clamp(int val, int min, int max) {
+    public int clamp(int val, int min, int max) {
         return Math.min(Math.max(val, min), max);
     }
 
-    public static double clamp(double val, double min, double max) {
+    public double clamp(double val, double min, double max) {
         if (Double.isNaN(val))
             return min;
         return Math.min(Math.max(val, min), max);
     }
 
-    public static float clamp(float val, float min, float max) {
+    public float clamp(float val, float min, float max) {
         return Math.min(Math.max(val, min), max);
     }
 
@@ -57,7 +72,22 @@ public class GameMath {
     /**
      * Returns a EulerAngle in radians from degree input.
      */
-    public static EulerAngle degEulerAngles(float x, float y, float z) {
+    public EulerAngle degEulerAngles(float x, float y, float z) {
         return new EulerAngle(Math.toRadians(x), Math.toRadians(y), Math.toRadians(z));
+    }
+
+    /**
+     * Returns a vector of x, y, z points following the gaussian distribution.
+     */
+    public Vector gaussianVector() {
+        Vector vector = new Vector(randomGaussian(), randomGaussian(), randomGaussian());
+        if (vector.length() == 0) {
+            return gaussianVector();
+        }
+        return vector.normalize();
+    }
+
+    public double randomGaussian() {
+        return random.nextGaussian();
     }
 }

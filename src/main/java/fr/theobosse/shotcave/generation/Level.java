@@ -114,13 +114,14 @@ public class Level implements ILevel {
     }
 
     public Material getWallDungeonBlock(Vector3i globalPos, Vector3i relativePos, Random random) {
+        GameMath math = new GameMath(random);
         switch (getWallPattern()) {
             case PERLIN_NOISE -> {
                 double scale = 0.3;
                 double scaleBig = 0.05;
                 double r = noiseGenerator.noise(globalPos.x * scale, globalPos.y * scale, globalPos.z * scale);
                 double rBig = noiseGenerator.noise(globalPos.x * scaleBig + 4269, globalPos.y * scaleBig + 4269, globalPos.z * scaleBig + 4269);
-                r = GameMath.clamp(r * 2.0f + rBig, -1.0f, 1.0f);
+                r = math.clamp(r * 2.0f + rBig, -1.0f, 1.0f);
                 r = r / 2 + 0.5f;
                 return getDungeonBlocks()[(int) Math.floor(r * getDungeonBlocks().length * 0.99)];
             }

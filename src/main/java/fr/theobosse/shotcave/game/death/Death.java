@@ -2,12 +2,10 @@ package fr.theobosse.shotcave.game.death;
 
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
@@ -22,28 +20,38 @@ public class Death {
     public static final double FAINT_TIME_MILLIS = 30_000;
     public static final double REVIVE_TIME_MILLIS = 5_000;
 
-    public static Corpse onFaint(Player player) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
-        if (gamePlayer == null) {
-            LoggerUtil.warning("Death.onFaint: function called on player that is not in a game");
+    public static Corpse onFaint(IGamePlayer gamePlayer) {
+        Player player = gamePlayer.getPlayer();
+        if (player == null) {
+            LoggerUtil.warning("Player " + gamePlayer.getOfflinePlayer().getName() + " is not online");
             return null;
         }
 
         Location deathLocation = GameUtil.findLowestSolidBlock(player.getLocation()).clone().add(0, 0.1, 0);
-
         double deathTime = System.currentTimeMillis();
 
-        ArmorStand corpse = summonArmorStand(deathLocation, player);
+        ArmorStand corpse = summonArmorStand(deathLocation, gamePlayer);
+        if (corpse == null) {
+            LoggerUtil.warning("Corpse of player " + gamePlayer.getOfflinePlayer().getName() + " is null");
+            return null;
+        }
+
         DataContainer dataContainer = new DataContainer(corpse);
         dataContainer.setString("type", "corpse");
         dataContainer.setString("player", player.getUniqueId().toString());
         dataContainer.setDouble("death-time", System.currentTimeMillis());
 
-        return new Corpse(player, corpse, deathTime, deathLocation);
+        return new Corpse(gamePlayer, corpse, deathTime, deathLocation);
     }
 
-    private static ArmorStand summonArmorStand(Location location, Player player) {
+    private static ArmorStand summonArmorStand(Location location, IGamePlayer player) {
         assert location.getWorld() != null;
+        Player bukkitPlayer = player.getPlayer();
+        if (bukkitPlayer == null) {
+            LoggerUtil.warning("Player " + player.getOfflinePlayer().getName() + " is not online");
+            return null;
+        }
+
         ArmorStand corpse = location.getWorld().spawn(location.clone().add(new Vector(0, -0.5, 0)), ArmorStand.class);
         // Thanks to https://haselkern.com/Minecraft-ArmorStand/
         // Properties
@@ -57,14 +65,16 @@ public class Death {
 
         corpse.setCustomName(Text.get("ui.prompt-sneak-revive"));
 
+        GameMath math = new GameMath(player.getGame().getRandom());
+
         // Pose
-        corpse.setRotation(player.getLocation().getYaw(), corpse.getLocation().getPitch());
-        corpse.setBodyPose(GameMath.degEulerAngles(11f, 350f, 4f));
-        corpse.setHeadPose(GameMath.degEulerAngles(30f, 346f, 29f));
-        corpse.setLeftLegPose(GameMath.degEulerAngles(265f, 342f, 25f));
-        corpse.setRightLegPose(GameMath.degEulerAngles(259f, 39f, 338f));
-        corpse.setLeftArmPose(GameMath.degEulerAngles(327f, 26f, 330f));
-        corpse.setRightArmPose(GameMath.degEulerAngles(313f, 35f, 351f));
+        corpse.setRotation(bukkitPlayer.getLocation().getYaw(), corpse.getLocation().getPitch());
+        corpse.setBodyPose(math.degEulerAngles(11f, 350f, 4f));
+        corpse.setHeadPose(math.degEulerAngles(30f, 346f, 29f));
+        corpse.setLeftLegPose(math.degEulerAngles(265f, 342f, 25f));
+        corpse.setRightLegPose(math.degEulerAngles(259f, 39f, 338f));
+        corpse.setLeftArmPose(math.degEulerAngles(327f, 26f, 330f));
+        corpse.setRightArmPose(math.degEulerAngles(313f, 35f, 351f));
 
         EntityEquipment corpseEquipment = corpse.getEquipment();
         assert corpseEquipment != null;
@@ -73,12 +83,12 @@ public class Death {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         SkullMeta skullMeta = (SkullMeta) head.getItemMeta();
         assert skullMeta != null;
-        skullMeta.setOwningPlayer(Bukkit.getOfflinePlayer(player.getUniqueId()));
+        skullMeta.setOwningPlayer(bukkitPlayer);
         head.setItemMeta(skullMeta);
         corpseEquipment.setHelmet(head);
 
         // Mimic player equipment
-        EntityEquipment playerEquipment = player.getEquipment();
+        EntityEquipment playerEquipment = bukkitPlayer.getEquipment();
         if (playerEquipment != null) {
             if (playerEquipment.getChestplate() != null)
                 corpseEquipment.setChestplate(playerEquipment.getChestplate());
@@ -95,7 +105,7 @@ public class Death {
             else
                 corpseEquipment.setBoots(new ItemStack(Material.LEATHER_BOOTS));
         }
-        corpseEquipment.setItemInMainHand(player.getInventory().getItemInMainHand());
+        corpseEquipment.setItemInMainHand(bukkitPlayer.getInventory().getItemInMainHand());
 
         return corpse;
     }

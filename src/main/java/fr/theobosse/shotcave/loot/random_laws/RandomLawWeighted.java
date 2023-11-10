@@ -10,10 +10,12 @@ import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class RandomLawWeighted implements IRandomLaw {
     private final int minQuantity;
     private final int maxQuantity;
+    private final GameMath math;
 
     public RandomLawWeighted(int minQuantity, int maxQuantity) {
         if (minQuantity == 0 && maxQuantity == 0) {
@@ -21,6 +23,7 @@ public class RandomLawWeighted implements IRandomLaw {
         }
         this.minQuantity = minQuantity;
         this.maxQuantity = maxQuantity;
+        this.math = new GameMath(new Random());
     }
 
     public ArrayList<ItemStack> getRandomItems(ArrayList<ILootEntry> lootEntries) {
@@ -35,7 +38,7 @@ public class RandomLawWeighted implements IRandomLaw {
             return itemStackList;
         }
 
-        int quantity = GameMath.randint(this.minQuantity, this.maxQuantity);
+        int quantity = math.randint(this.minQuantity, this.maxQuantity);
         for (int i = 0; i < quantity; i++) {
             ILootEntry lootEntry = this.getRandomWeightedEntry(lootEntries, sumWeights);
             if (lootEntry instanceof LootEntryLootTable lootTable) {
@@ -54,7 +57,7 @@ public class RandomLawWeighted implements IRandomLaw {
         for (ILootEntry lootEntry : lootEntries)
             sumWeights += lootEntry.getWeight();
 
-        int quantity = GameMath.randint(this.minQuantity, this.maxQuantity);
+        int quantity = math.randint(this.minQuantity, this.maxQuantity);
         for (int i = 0; i < quantity; i++) {
             drops.addAll(this.getRandomWeightedEntry(lootEntries, sumWeights).dropItems(location, showNametags));
         }
@@ -62,7 +65,7 @@ public class RandomLawWeighted implements IRandomLaw {
     }
 
     private ILootEntry getRandomWeightedEntry(ArrayList<ILootEntry> lootEntries, int sumWeights) {
-        int randomValue = GameMath.randint(1, sumWeights);
+        int randomValue = math.randint(1, sumWeights);
         int cursor = 0;
         for (ILootEntry lootEntry : lootEntries) {
             int currentWeight = lootEntry.getWeight();

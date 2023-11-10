@@ -153,6 +153,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModule("fire-trail", FireTrailEntityModule.class);
         GameEntityModuleManager.addModule("leap", LeapEntityModule.class);
         GameEntityModuleManager.addModule("shoot", ShootEntityModule.class);
+        GameEntityModuleManager.addModule("circular-shoot", CircularShootEntityModule.class);
+        GameEntityModuleManager.addModule("spherical-shoot", SphericalShootEntityModule.class);
         GameEntityModuleManager.addModule("spawn", SpawnEntityModule.class);
         GameEntityModuleManager.addModule("player-spawn", SpawnAtPlayerEntityModule.class);
         GameEntityModuleManager.addModule("dynamite", DynamiteEntityModule.class);

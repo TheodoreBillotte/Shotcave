@@ -31,7 +31,9 @@ public class DeathSpawnEntityModule extends GameEntityModule {
     @Override
     public void onDeath(GameLivingEntityDeathEvent event) {
         if (mobToSPawn == null) return;
-        int amount = GameMath.randint(amountRange);
+
+        GameMath math = new GameMath(event.getGame());
+        int amount = math.randint(amountRange);
         LivingEntity entity = event.getGameLivingEntity().getLivingEntity();
         boolean isImportant = event.getGameLivingEntity().isImportant();
         boolean isBoss = event.getGameLivingEntity().isBoss();

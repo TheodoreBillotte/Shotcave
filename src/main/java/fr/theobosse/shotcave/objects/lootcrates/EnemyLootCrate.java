@@ -33,10 +33,14 @@ public class EnemyLootCrate extends BlockLootCrate {
         super.open(block, opener);
         IGame game = GameManager.getGame(opener);
 
-        int number = GameMath.randint(spawnNumberRange.x, spawnNumberRange.y);
+        if (game == null)
+            return;
+
+        GameMath math = new GameMath(game);
+        int number = math.randint(spawnNumberRange.x, spawnNumberRange.y);
         for (int i = 0; i < number; i++) {
             IGameEntity spawned = this.spawnEnemy(block, opener, game);
-            if (spawned != null && game != null)
+            if (spawned != null)
                 game.addEntity(spawned.getEntity());
         }
     }

@@ -1,14 +1,13 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.weapons.Gun;
@@ -109,10 +108,12 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdTpFar(Player player, String[] args) {
-        int rx = GameMath.randint(10_000, 1_000_000);
-        int signx = GameMath.randint(0, 1)*2 - 1;
-        int rz = GameMath.randint(10_000, 1_000_000);
-        int signz = GameMath.randint(0, 1)*2 - 1;
+        GameMath math = new GameMath(new Random());
+
+        int rx = math.randint(10_000, 1_000_000);
+        int signx = math.randint(0, 1)*2 - 1;
+        int rz = math.randint(10_000, 1_000_000);
+        int signz = math.randint(0, 1)*2 - 1;
 
         player.teleport(new Location(player.getWorld(), rx * signx, player.getLocation().getY(), rz * signz));
     }

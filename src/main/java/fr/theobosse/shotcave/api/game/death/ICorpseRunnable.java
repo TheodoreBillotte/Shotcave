@@ -2,7 +2,6 @@ package fr.theobosse.shotcave.api.game.death;
 
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public interface ICorpseRunnable {
@@ -21,7 +20,7 @@ public interface ICorpseRunnable {
      //     IMPLEMENTATIONS     //
     /////////////////////////////
 
-    void revivePlayer(IGamePlayer faintedGamePlayer, Player reviver);
+    void revivePlayer(IGamePlayer reviver);
     void stop();
     void run();
 

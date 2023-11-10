@@ -584,15 +584,6 @@ ExplodingPufferfish:
   is-enemy: true
   loot-id: loot-generic
 
-Guardian:
-  hp: 50
-  damage: 6
-  knockback: 0.3
-  is-headshottable: false
-  entity-type: GUARDIAN
-  is-enemy: true
-  loot-id: loot-generic
-
 IronGolem:
   hp: 50
   damage: 6
@@ -997,3 +988,28 @@ Squid:
   is-headshottable: false
   loot-id: loot-generic
   shoot: SquidGun
+
+Guardian:
+  hp: 150
+  name: "§4Guardian"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: GUARDIAN
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+
+LaserDolphin:
+    hp: 150
+    name: "§4Laser Dolphin"
+    damage: 12
+    speed: 3
+    knockback: 0.3
+    entity-type: DOLPHIN
+    is-enemy: true
+    is-headshottable: false
+    loot-id: loot-generic
+    spherical-shoot:
+      weapon: LaserDolphinGun
+      rays: 24

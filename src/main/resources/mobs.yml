@@ -116,6 +116,36 @@ TNTZombie:
       type: ARMOR
       armor-type: TNTBoots
 
+TNTFrostZombie:
+  hp: 20
+  name: "TNT Zombie"
+  damage: 4
+  knockback: 0.3
+  is-headshottable: true
+  elements: [tnt]
+  explosive:
+    range: 4
+    damage: 15
+    chain-reaction: true
+    effects:
+      frost:
+        duration: 60
+  entity-type: ZOMBIE
+  loot-id: empty
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: TNTHead
+    chestplate:
+      type: ARMOR
+      armor-type: TNTChestplate
+    leggings:
+      type: ARMOR
+      armor-type: TNTLeggings
+    boots:
+      type: ARMOR
+      armor-type: TNTBoots
+
 MinerSkeleton:
   hp: 35
   name: "Miner Skeleton"
@@ -286,7 +316,7 @@ MushroomSpore:
   is-enemy: true
   is-baby: true
   is-headshottable: true
-  loot-id: loot-generic-light
+  loot-id: empty
   equipment:
     main:
       type: ITEM
@@ -545,6 +575,14 @@ DynamiteEntity:
   loot-id: empty
   is-headshottable: false
 
+ExplodingPufferfish:
+  hp: 50
+  damage: 6
+  knockback: 0.3
+  is-headshottable: false
+  entity-type: PUFFERFISH
+  is-enemy: true
+  loot-id: loot-generic
 
 Guardian:
   hp: 50
@@ -707,7 +745,7 @@ BurningSkeleton:
   equipment:
     main:
       type: WEAPON
-      weapon-type: FireballLauncher
+      weapon-type: EnemyFireballLauncher
     helmet:
       type: ARMOR
       armor-type: BurningWitherHead

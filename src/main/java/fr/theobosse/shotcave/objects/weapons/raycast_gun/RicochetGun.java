@@ -12,11 +12,11 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.Vector;
 
-public class GooRicochet extends RaycastGun  {
+public class RicochetGun extends RaycastGun  {
     private final int numberOfRicochet;
     private final double ricochetRange;
 
-    public GooRicochet(ConfigurationSection section) {
+    public RicochetGun(ConfigurationSection section) {
         super(section);
 
         this.numberOfRicochet = section.getInt("number-of-ricochet", 3) - 1;

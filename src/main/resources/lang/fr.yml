@@ -3,13 +3,13 @@ language-name: Français
 language-name-english: French
 
 weapon:
-  Pistol:
+  Darter:
     name: "§ePistolet"
     description: "Pan pan !"
-  Rifle:
+  Unicorn:
     name: "§eFusil d'assaut"
     description: "Pan pan pan !"
-  Shotgun:
+  RaspberryBlower:
     name: "§eFusil à pompe"
     description: "PAN !"
   DoubleBarreledShotgun:

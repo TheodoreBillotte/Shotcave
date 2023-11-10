@@ -14,11 +14,11 @@ import java.util.logging.Level;
 
 public class GameDebug extends Game {
     public GameDebug(GameStructure structure, Player host) {
-        this(structure, host, false);
+        this(structure, host, true);
     }
 
     public GameDebug(GameStructure structure, Player host, boolean queueStart) {
-        super(structure, host, queueStart);
+        super(structure, host, true);
         Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
             this.addGamePlayer(this.host);
         });
@@ -40,6 +40,13 @@ public class GameDebug extends Game {
         GameManager.addPlayer(gamePlayer);
         gamePlayer.reset();
         this.players.add(gamePlayer);
+    }
+
+
+    protected void addGamePlayer(GamePlayer gamePlayer) {
+        GameManager.addPlayer(gamePlayer);
+        gamePlayer.reset();
+        players.add(gamePlayer);
     }
 
     @Override

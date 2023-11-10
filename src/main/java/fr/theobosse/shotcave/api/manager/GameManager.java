@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
@@ -22,6 +23,8 @@ public class GameManager {
     }
 
     public static void removeGame(IGame game) {
+        game.getPlayers().forEach(GameManager::removePlayer);
+        game.getPlayers().clear();
         games.remove(game.getHost().getName());
     }
 
@@ -38,7 +41,7 @@ public class GameManager {
     @Nullable
     public static IGame getGame(Player player) {
         IGamePlayer gamePlayer = getGamePlayer(player);
-        return gamePlayer == null ? null : gamePlayer.getGame();
+        return (gamePlayer == null) ? null : gamePlayer.getGame();
     }
 
     public static IGame getGame(String name) {

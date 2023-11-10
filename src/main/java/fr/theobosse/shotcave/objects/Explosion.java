@@ -3,6 +3,8 @@ package fr.theobosse.shotcave.objects;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.chemistry.GameEffect;
+import fr.theobosse.shotcave.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.GameMath;
@@ -11,44 +13,58 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.function.Predicate;
 
 public class Explosion {
-    public static void spawn(Entity sourceEntity, double range, double damage, Predicate<Entity> filter) {
-        spawnGeneric(sourceEntity.getLocation(), sourceEntity, range, damage, filter);
+    @NotNull private final Location explosionLoc;
+    @Nullable private final Entity sourceEntity;
+    private final double range;
+    private final double damage;
+    private final Predicate<Entity> filter;
+    private final ArrayList<GameEffectParameters> effects;
+
+    public Explosion(Location explosionLoc, double range, double damage, Predicate<Entity> filter) {
+        this(explosionLoc, null, range, damage, filter);
     }
 
-    public static void spawn(Location explosionLoc, double range, double damage, Predicate<Entity> filter) {
-        spawnGeneric(explosionLoc, null, range, damage, filter);
+    public Explosion(Location explosionLoc, double range, double damage, boolean playerFriendly) {
+        this(explosionLoc, null, range, damage, playerFriendly ? (e) -> (!(e instanceof Player)) : (e) -> true);
     }
 
-    public static void spawn(Entity sourceEntity, double range, double damage, boolean playerFriendly) {
-        if (playerFriendly)
-            spawnGeneric(sourceEntity.getLocation(), sourceEntity, range, damage, (e) -> (!(e instanceof Player)));
-        else
-            spawnGeneric(sourceEntity.getLocation(), sourceEntity, range, damage, (e) -> true);
+    public Explosion(Entity entity, double range, double damage, boolean playerFriendly) {
+        this(entity, range, damage, playerFriendly, new ArrayList<>());
     }
 
-    public static void spawn(Location explosionLoc, double range, double damage, boolean playerFriendly) {
-        if (playerFriendly)
-            spawnGeneric(explosionLoc, null, range, damage, (e) -> (!(e instanceof Player)));
-        else
-            spawnGeneric(explosionLoc, null, range, damage, (e) -> true);
+    public Explosion(Entity entity, double range, double damage, boolean playerFriendly, ArrayList<GameEffectParameters> effects) {
+        this(entity.getLocation(), null, range, damage,
+                playerFriendly ?
+                (e) -> !(e instanceof Player || e == entity || e.isDead()) :
+                (e) -> !(e == entity || e.isDead()),
+        effects);
     }
 
-    public static void spawnFromEntity(Entity entity, double range, double damage, boolean playerFriendly) {
-        if (playerFriendly)
-            spawnGeneric(entity.getLocation(), null, range, damage, (e) -> (!(e instanceof Player || e == entity || e.isDead())));
-        else
-            spawnGeneric(entity.getLocation(), null, range, damage, (e) -> (!(e == entity || e.isDead())));
+    public Explosion(@NotNull Location explosionLoc, @Nullable Entity sourceEntity, double range, double damage, Predicate<Entity> filter) {
+        this(explosionLoc, sourceEntity, range, damage, filter, new ArrayList<>());
     }
 
-    private static void spawnGeneric(@NotNull Location explosionLoc, @Nullable Entity sourceEntity, double range, double damage, Predicate<Entity> filter) {
+    public Explosion(@NotNull Location explosionLoc, @Nullable Entity sourceEntity, double range, double damage,
+                     Predicate<Entity> filter, ArrayList<GameEffectParameters> effects) {
+        this.explosionLoc = explosionLoc;
+        this.sourceEntity = sourceEntity;
+        this.range = range;
+        this.damage = damage;
+        this.filter = filter;
+        this.effects = effects;
+    }
+
+    public void spawn() {
         World world = explosionLoc.getWorld();
         assert world != null;
         world.spawnParticle(Particle.EXPLOSION_HUGE, explosionLoc, 1);
@@ -57,13 +73,17 @@ public class Explosion {
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
             if (filter.test(ent) && !GamePlayer.isPlayerGhost(ent)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
-                IGameLivingEntity enemy = EntityManager.getGameLivingEntity(ent);
+                IGameLivingEntity livingEnt = EntityManager.getGameLivingEntity(ent);
 
-                if (enemy != null) {
-                    enemy.damage(sourceEntity, dmg, DamageReason.EXPLOSION);
-                } else if (ent instanceof Player victim) {
-                    victim.damage(dmg, sourceEntity);
+                if (livingEnt != null) {
+                    livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);
+                    for (GameEffectParameters effectParam: this.effects) {
+                        livingEnt.applyEffect(effectParam.effect(), effectParam.durationTicks());
+                    }
                 }
+//                else if (ent instanceof Player victim) {
+//                    victim.damage(dmg, sourceEntity);
+//                }
             }
         }
 

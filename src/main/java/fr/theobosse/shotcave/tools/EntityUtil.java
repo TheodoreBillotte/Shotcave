@@ -167,12 +167,14 @@ public class EntityUtil {
             return false;
         }
 
+        // NMS begin
         net.minecraft.world.entity.EntityType<?> nmsEntity = getNMSEntityType(entity);
         if (nmsEntity == null) {
             return false;
         }
         double width = nmsEntity.getWidth();
         double height = nmsEntity.getHeight();
+        // NMS end
 
         Location loc = location.clone().subtract(width / 2D, 0, width / 2D);
 

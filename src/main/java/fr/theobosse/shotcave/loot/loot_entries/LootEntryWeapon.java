@@ -11,7 +11,7 @@ public class LootEntryWeapon extends LootEntryCollectibleItem {
 
     public LootEntryWeapon(ConfigurationSection config) {
         super(config);
-        this.weaponType = config.getString("weapon-type", "Pistol");
+        this.weaponType = config.getString("weapon-type", "Darter");
     }
 
     public ItemStack getItemStack() {

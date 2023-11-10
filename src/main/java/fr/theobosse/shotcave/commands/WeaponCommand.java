@@ -3,12 +3,14 @@ package fr.theobosse.shotcave.commands;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.util.StringUtil;
@@ -42,9 +44,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
 
         if (args.length >= 1) {
             if (args[0].equals("*")) {
-                for (String wpKey: WeaponConfigManager.weapons.keySet())
-                    target.getInventory().addItem(WeaponConfigManager.weapons.get(wpKey).build());
-                return true;
+                giveAllWeapons(player, args);
             }
             weapon = WeaponConfigManager.getWeapon(args[0]);
         }
@@ -59,6 +59,23 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
         }
         target.getInventory().addItem(weapon.build());
         return true;
+    }
+
+    private void giveAllWeapons(Player player, String[] args) {
+        YamlConfiguration config = Configs.getConfig("weapons");
+        if (config == null) {
+            player.sendMessage("§cNo weapons.yml file found.");
+            LoggerUtil.warning("WeaponCommand.giveAllWeapons: no weapons.yml file found.");
+            return;
+        }
+
+        for (String id : config.getKeys(false)) {
+            ConfigurationSection configSection = config.getConfigurationSection(id);
+            if (configSection == null)
+                continue;
+            Weapon weapon = WeaponConfigManager.weapons.get(id);
+            player.getInventory().addItem(weapon.build());
+        }
     }
 
     @Override

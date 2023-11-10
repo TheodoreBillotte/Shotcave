@@ -446,7 +446,6 @@ public class Game implements IGame {
             if (receiver == null) return;
             Text.sendMessage(receiver, "game.disband");
             receiver.teleport(structure.getLobby());
-            GameManager.removePlayer(gamePlayer);
         });
         GameManager.removeGame(this);
     }
@@ -555,9 +554,8 @@ public class Game implements IGame {
             GameManager.removePlayer(gamePlayer);
             this.scoreboardManager.resetScoreboard(player);
         });
-        players.clear();
         this.progressBossBar.removeAll();
-//        GameManager.removeGame(this);
+        GameManager.removeGame(this);
     }
 
     public void victory() {

@@ -5,10 +5,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
 import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.manager.EntityManager;
-import org.bukkit.FluidCollisionMode;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.World;
+import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.RayTraceResult;
@@ -166,5 +163,78 @@ public class GameUtil {
 
     public static double ticksToSeconds(int ticks) {
         return ((double) ticks) / 20;
+    }
+
+    /**
+     * H is given on [0->1]. S and V are given on [0->1].
+     * RGB are each returned on [0->1].
+     * Source: http://www.java2s.com/Code/Java/2D-Graphics-GUI/HSVtoRGB.htm
+     * @param h The hue
+     * @param s The saturation
+     * @param v The value
+     * @return The corresponding color
+     */
+    public static Color HSVtoRGB(double h, double s, double v)
+    {
+        double m, n, f;
+        int i;
+
+        double[] hsv = new double[3];
+        double[] rgb = new double[3];
+
+        hsv[0] = (h*6) % 6;
+        hsv[1] = s;
+        hsv[2] = v;
+
+//        if (hsv[0] == -1)
+//        {
+//            rgb[0] = rgb[1] = rgb[2] = hsv[2];
+//            return Color.fromRGB((int) (255*rgb[0]), ((int) (255*rgb[1])), ((int) (255*rgb[2])));
+//        }
+        i = (int) (Math.floor(hsv[0]));
+        f = hsv[0] - i;
+        if (i % 2 == 0)
+        {
+            f = 1 - f; // if i is even
+        }
+        m = hsv[2] * (1 - hsv[1]);
+        n = hsv[2] * (1 - hsv[1] * f);
+        switch (i)
+        {
+            case 6:
+            case 0:
+                rgb[0] = hsv[2];
+                rgb[1] = n;
+                rgb[2] = m;
+                break;
+            case 1:
+                rgb[0] = n;
+                rgb[1] = hsv[2];
+                rgb[2] = m;
+                break;
+            case 2:
+                rgb[0] = m;
+                rgb[1] = hsv[2];
+                rgb[2] = n;
+                break;
+            case 3:
+                rgb[0] = m;
+                rgb[1] = n;
+                rgb[2] = hsv[2];
+                break;
+            case 4:
+                rgb[0] = n;
+                rgb[1] = m;
+                rgb[2] = hsv[2];
+                break;
+            case 5:
+                rgb[0] = hsv[2];
+                rgb[1] = m;
+                rgb[2] = n;
+                break;
+        }
+
+        return Color.fromRGB((int) (255*rgb[0]), ((int) (255*rgb[1])), ((int) (255*rgb[2])));
+
     }
 }

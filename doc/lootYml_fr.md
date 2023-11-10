@@ -121,7 +121,7 @@ weapon-type: NOM_ARMED
 probability/weight: VALEUR
 amount: [QUANTITÉ_MIN, QUANTITÉ_MAX]
 ```
-- `weapon-type` : Le type d'arme à inclure dans le butin, tel que `Pistol`, `Shotgun`, `Sniper` ou `Knife`.
+- `weapon-type` : Le type d'arme à inclure dans le butin, tel que `Pistol`, `RaspberryBlower`, `Sniper` ou `Knife`.
 - `probability/weight` : La valeur utilisée pour déterminer la probabilité que l'entrée soit sélectionnée. Voir ci-dessus pour plus de détails.
 - `amount` : La plage de la quantité de l'objet pouvant être obtenue, sélectionnée à l'aide d'une probabilité uniforme. Par défaut, c'est `[1, 1]`.
 
@@ -173,7 +173,7 @@ random-collectible:
       amount: [1, 2]
     3:
       type: WEAPON
-      weapon-type: Pistol
+      weapon-type: Darter
       weight: 20
       amount: [1, 1]
 

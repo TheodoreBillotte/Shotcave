@@ -21,6 +21,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -57,14 +58,17 @@ public class ShopDisplay {
         item.setInvulnerable(true);
         item.setGlowing(true);
 
-        // PINNN
-        // TODO: name armor stand
-        String itemName = item.getCustomName();
         DataContainer itemData = new DataContainer(item);
+
+        String itemName = null;
+        ItemMeta itemMeta = item.getItemStack().getItemMeta();
+        if (itemMeta != null)
+            itemName = itemMeta.getDisplayName();
         if (Collectible.isValidCollectible(item)) {
             Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
-            itemName = collectible.getDroppedName(itemData.getInt("amount"));
+            String name = collectible.getDroppedName(itemData.getInt("amount"));
+            if (name != null) itemName = name;
         }
 
         ArmorStand nameText = DisplayText.spawnFollowingText(item, new Vector3d(0, 0.65, 0), itemName);
@@ -86,7 +90,7 @@ public class ShopDisplay {
         return data.containsString("type") && data.getBoolean("is-shopdisplay");
     }
 
-    public static boolean buy(Item item, Player buyer) {
+    public static boolean sell(Item item, Player buyer) {
         DataContainer itemData = new DataContainer(item);
         if (itemData.getBoolean("is-sold"))
             return false;
@@ -99,8 +103,10 @@ public class ShopDisplay {
             return false;
         }
 
-        if (!gameBuyer.isAlive() || game.getMoney() < price)
+        if (!gameBuyer.isAlive() || game.getMoney() < price) {
+            UIManager.newNotification(buyer, Text.get("ui.shop.not-enough-money"));
             return false;
+        }
 
         itemData.setBoolean("is-sold", true);
 
@@ -110,19 +116,19 @@ public class ShopDisplay {
 
         boolean success = attemptToGiveItem(gameBuyer, item);
 
-        if (success) {
-            game.subMoney(price);
+        if (!success)
+            return false;
 
-            item.setItemStack(new ItemStack(Material.LIGHT_GRAY_DYE));
-            ArmorStand nameStand = getArmorStand(itemData, "name-armor-stand-id");
-            ArmorStand priceStand = getArmorStand(itemData, "price-armor-stand-id");
-            if (priceStand != null) {
-                priceStand.setCustomName(Text.get("shopdisplay.sold"));
-            }
+        game.subMoney(price);
 
-            return true;
+        item.setItemStack(new ItemStack(Material.LIGHT_GRAY_DYE));
+        ArmorStand nameStand = getArmorStand(itemData, "name-armor-stand-id");
+        ArmorStand priceStand = getArmorStand(itemData, "price-armor-stand-id");
+        if (priceStand != null) {
+            priceStand.setCustomName(Text.get("shopdisplay.sold"));
         }
-        return false;
+
+        return true;
     }
 
     private static boolean attemptToGiveItem(IGamePlayer gameBuyer, Item item) {

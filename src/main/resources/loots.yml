@@ -66,17 +66,17 @@ random-weapon:
   entries:
 #    1:
 #      type: WEAPON
-#      weapon-type: Pistol
+#      weapon-type: Darter
 #      probability: 50
 #      amount: 1~1
     2:
       type: WEAPON
-      weapon-type: Shotgun
+      weapon-type: RaspberryBlower
       weight: 50
       amount: 1~1
     2-1:
       type: WEAPON
-      weapon-type: Rifle
+      weapon-type: Unicorn
       weight: 50
       amount: 1~1
     3:
@@ -269,7 +269,7 @@ loot-shopkeeper:
       probability: 100
     2:
       type: WEAPON
-      weapon-type: Shotgun
+      weapon-type: RaspberryBlower
       probability: 100
 
 ########################### Random Armor groups ################################

@@ -100,7 +100,8 @@ public class DynamiteEntityModule extends GameEntityUpdateModule {
 
         if (remainingFuseTime == 0) {
             // Note: since we teleported the armorStand down into the ground, the knockback will not be exact, it's good enough for now
-            Explosion.spawn(entity.getLocation(), range, mobConfig.getDamage(), true);
+            Explosion explosion = new Explosion(entity.getLocation(), range, mobConfig.getDamage(), true);
+            explosion.spawn();
             gameEntity.remove();
             return;
         }

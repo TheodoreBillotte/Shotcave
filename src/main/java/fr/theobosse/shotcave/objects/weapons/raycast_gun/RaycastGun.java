@@ -18,6 +18,7 @@ import org.bukkit.inventory.MainHand;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Random;
 import java.util.function.Predicate;
@@ -39,13 +40,13 @@ public class RaycastGun extends Gun {
         this.rangeRandomness = section.getDouble("range-randomness");
         this.bulletSpeed = section.getDouble("bullet-speed", 0f);
 
-        this.rayParticle = Particle.valueOf(section.getString("ray-particle", "REDSTONE"));
-        this.particleSpacing = section.getDouble("particle-spacing", 0.1f);
-        this.particleSize = section.getDouble("particle-size", 0.3f);
+        this.rayParticle = Particle.valueOf(section.getString("particle.type", "REDSTONE"));
+        this.particleSpacing = section.getDouble("particle.spacing", 0.1f);
+        this.particleSize = section.getDouble("particle.size", 0.5f);
         this.particleColor = Color.fromRGB(
-                section.getInt("particle-color.r", 50),
-                section.getInt("particle-color.g", 50),
-                section.getInt("particle-color.b", 50)
+                section.getInt("particle.color.r", 50),
+                section.getInt("particle.color.g", 50),
+                section.getInt("particle.color.b", 50)
         );
     }
 
@@ -150,13 +151,18 @@ public class RaycastGun extends Gun {
         assert world != null;
         if (rayParticle.equals(Particle.REDSTONE)) {
             world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1,
-                    new Particle.DustOptions(this.particleColor, (float) this.particleSize));
+                    getParticleDustOptions());
 //        } else if (rayParticle.equals(Particle.NOTE)) {
 //            world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1,
 //                    new Particle.);
         } else {
             world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, .01);
         }
+    }
+
+    @NotNull
+    protected Particle.DustOptions getParticleDustOptions() {
+        return new Particle.DustOptions(this.particleColor, (float) this.particleSize);
     }
 
     public void onRaytraceHit(RayTraceResult rayTraceResult, Location startLoc, LivingEntity shooter) {
@@ -173,7 +179,7 @@ public class RaycastGun extends Gun {
             world.spawnParticle(Particle.BLOCK_DUST, hitLocation, 8, 0, 0, 0,
                     hitBlock.getType().createBlockData());
             Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
-            world.playSound(hitLocation, hitSound, 0.5f, 1f);
+            world.playSound(hitLocation, hitSound, 0.8f, 1f);
         } else if (rayTraceResult.getHitEntity() != null) {
             // Hit entity
             if (rayTraceResult.getHitEntity() instanceof Damageable hitEntity)

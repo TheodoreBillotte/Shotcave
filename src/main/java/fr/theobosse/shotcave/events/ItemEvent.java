@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.api.manager.GameManager;
+import org.bukkit.Sound;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -36,7 +37,10 @@ public class ItemEvent implements Listener {
         boolean cancelEvent;
         if (data.getBoolean("is-shopdisplay")) {
             cancelEvent = true;
-            ShopDisplay.buy(item, player);
+            boolean sellSuccess = ShopDisplay.sell(item, player);
+            if (!sellSuccess) {
+                player.playSound(item, Sound.ENTITY_VILLAGER_NO, 1, 1);
+            }
         } else {
             cancelEvent = onCollectibleInteract(item, player);
         }

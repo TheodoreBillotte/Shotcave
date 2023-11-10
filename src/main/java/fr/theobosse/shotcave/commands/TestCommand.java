@@ -1,11 +1,14 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.weapons.Gun;
@@ -32,10 +35,7 @@ import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class TestCommand implements CommandExecutor, TabCompleter {
 
@@ -62,9 +62,28 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "tpfar" -> cmdTpFar(player, args);
             case "fire" -> cmdFire(player, args);
             case "effects" -> cmdEffects(player, args);
+            case "laser" -> cmdLaser(player, args);
+            case "gameplayers" -> cmdGameplayers(player, args);
         }
 
         return true;
+    }
+
+    private void cmdGameplayers(Player player, String[] args) {
+        for (UUID uuid: GameManager.getPlayers().keySet()) {
+            IGamePlayer gp = GameManager.getPlayers().get(uuid);
+            player.sendMessage(" - " + gp + ", game = " + gp.getGame());
+        }
+    }
+
+    private void cmdLaser(Player player, String[] args) {
+        Laser.GuardianLaser laser = null;
+        try {
+            laser = new Laser.GuardianLaser(player.getLocation(), player, Integer.parseInt(args[1]), 40);
+        } catch (Exception ignored) {}
+        laser.start(Shotcave.instance);
+
+        player.sendMessage("created laser");
     }
 
     private void cmdEffects(Player player, String[] args) {
@@ -258,6 +277,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("tpfar");
             possibilities.add("fire");
             possibilities.add("effects");
+            possibilities.add("laser");
+            possibilities.add("gameplayers");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

@@ -61,7 +61,7 @@ public class DungeonGenerator implements IDungeonGenerator {
         this.roomSize = section.getInt("room-size", 4);
         this.roomHeight = section.getInt("room-height", 8);
         this.branchSpawnChance = section.getInt("branch-spawn-chance", 20);
-        this.branchSize = section.getInt("branch-size", 4);
+        this.branchSize = section.getInt("branch-length", 4);
         this.mainRotationChance = section.getInt("main-rotation-chance", 25);
         this.branchRotationChance = section.getInt("branch-rotation-chance", 25);
         this.treasureSpawnChance = section.getInt("treasure-spawn-chance", 10);

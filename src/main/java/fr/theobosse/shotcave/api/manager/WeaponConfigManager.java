@@ -7,9 +7,10 @@ import fr.theobosse.shotcave.objects.weapons.projectile_gun.PotatoCannon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.DynamiteWeapon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.SummonerGun;
-import fr.theobosse.shotcave.objects.weapons.raycast_gun.GooRicochet;
+import fr.theobosse.shotcave.objects.weapons.raycast_gun.RicochetGun;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.InstrumentWeapon;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
+import fr.theobosse.shotcave.objects.weapons.raycast_gun.UnicornGun;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -64,7 +65,7 @@ public class WeaponConfigManager {
     public static void load() {
         YamlConfiguration config = Configs.getConfig("weapons");
         if (config == null) {
-            LoggerUtil.warning("Weapon.load: no weapons.yml file found. Aborting loading of weapons.");
+            LoggerUtil.warning("WeaponConfigManager.load: no weapons.yml file found. Aborting loading of weapons.");
             return;
         }
         weapons.clear();
@@ -83,9 +84,10 @@ public class WeaponConfigManager {
                 case "instrument" -> new InstrumentWeapon(configSection);
                 case "potato-cannon" -> new PotatoCannon(configSection);
                 case "dynamite" -> new DynamiteWeapon(configSection);
-                case "goo-ricochet" -> new GooRicochet(configSection);
+                case "ricochet" -> new RicochetGun(configSection);
+                case "unicorn" -> new UnicornGun(configSection);
                 default -> {
-                    LoggerUtil.warning("Weapon.load: invalid category provided for '" + id + "' weapon: '" + categoryString + "'");
+                    LoggerUtil.warning("WeaponConfigManager.load: invalid category provided for '" + id + "' weapon: '" + categoryString + "'");
                     yield new MeleeWeapon(configSection);
                 }
             };

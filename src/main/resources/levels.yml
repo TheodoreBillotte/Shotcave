@@ -7,7 +7,7 @@ coalmine_1:
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-size: 15
+    branch-length: 15
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20
@@ -43,7 +43,7 @@ coalmine_2:
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-size: 15
+    branch-length: 15
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20
@@ -83,7 +83,7 @@ coalmine_3:
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-size: 15
+    branch-length: 15
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20
@@ -126,7 +126,7 @@ mushroomcave_1:
     room-size: 4
     room-height: 12
     branch-spawn-chance: 10
-    branch-size: 7
+    branch-length: 7
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
     main-width: 2
@@ -162,7 +162,7 @@ mushroomcave_2:
     room-size: 4
     room-height: 12
     branch-spawn-chance: 10
-    branch-size: 7
+    branch-length: 7
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
     main-width: 2
@@ -199,7 +199,7 @@ mushroomcave_3:
     room-size: 4
     room-height: 12
     branch-spawn-chance: 10
-    branch-size: 7
+    branch-length: 7
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
     main-width: 2
@@ -235,8 +235,8 @@ aquifer_1:
     dungeon-rooms: 30
     room-size: 10
     room-height: 11
-    branch-spawn-chance: 15
-    branch-size: 3
+    branch-spawn-chance: 33
+    branch-length: 3
     main-rotation-chance: 33
     branch-rotation-chance: 15 # 50
     main-width: 1
@@ -268,7 +268,7 @@ hell_1:
     room-size: 6
     room-height: 16
     branch-spawn-chance: 20
-    branch-size: 3
+    branch-length: 3
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
     main-width: 1
@@ -310,7 +310,7 @@ hell_2:
     room-size: 6
     room-height: 16
     branch-spawn-chance: 20
-    branch-size: 3
+    branch-length: 3
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
     main-width: 1
@@ -351,7 +351,7 @@ hell_3:
     room-size: 6
     room-height: 16
     branch-spawn-chance: 20
-    branch-size: 3
+    branch-length: 3
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
     main-width: 1
@@ -392,7 +392,7 @@ debug:
     room-size: 4
     room-height: 8
     branch-spawn-chance: 20
-    branch-size: 3
+    branch-length: 3
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
     main-width: 1
@@ -408,7 +408,17 @@ debug:
     - SOUL_SOIL
     - SMOOTH_BASALT
 
-  mobs:
-    MagmaCube: 40
+  floors:
+    1:
+      mob-spawn-chance: 6 # 3
+      mobs:
+        Hoglin: 20
+        HoglinJockey: 10
+        BatEnemy: 10
+    2:
+      mob-spawn-chance: 15 # 3
+      mobs:
+        MagmaCube: 40
+        BurningSkeletonWeak: 4
   rooms:
-    - debug
+    - hell

@@ -11,16 +11,16 @@ credits:
   authors: "§e★ §bA Minecraft plugin by §a§lTheobosse§b, §a§lYolwoocle §band §a§lGouspourd§b"
   artists:
     title: "§e★ §l§6Resource pack textures:§r§e "
-    list: "Alexis, Yolwoocle"
+    list: "Alexis Belmonte, Yolwoocle"
   thanks:
     title: "§e★ §l§6Special thanks:§r§e "
     list: "ArkanYota, GhostvOne"
   playtesters:
     title: "§e★ §l§6Playtesters:§r§e "
-    list: "Complxment_, Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis), nawaxx, Papa_Schulz, Whardel, targ0X"
+    list: "Complxment_, Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis Belmonte), nawaxx, Papa_Schulz, Whardel, targ0X"
   open-source:
     title: "§e★ §l§6Open source libraries:§r§e "
-    list: "Spigot, SkullCreator by deanveloper (use §6/game credits opensource§e for library licences)"
+    list: "Spigot, SkullCreator by deanveloper, GuardianBeam by SkytAsul (use §6/game credits opensource§e for library licences)"
 
 world:
   coalmine: "Coal Mine"
@@ -29,14 +29,14 @@ world:
   hell: "Scorching Depths" # tectonic depths ?
 
 weapon:
-  Pistol:
-    name: "§eDart Launcher"
+  Darter:
+    name: "§eDarter"
     description: "Pew pew pew"
-  Rifle:
+  Unicorn:
     name: "§eMagical Unicorn"
     description: "★❤★whEEEhhEEEhehehee★❤★"
-  Shotgun:
-    name: "§eShotgun"
+  RaspberryBlower:
+    name: "§eRaspberry Blower"
     description: "Bang!!!"
   DoubleBarreledShotgun:
     name: "§eDouble-Barreled Shotgun"
@@ -452,17 +452,32 @@ ui:
   prompt-right-click-collect: "§7Right click to collect" # Button prompt above ammo items
   prompt-sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
 
+  shop:
+    not-enough-money: "§cNot enough money!"
+
 licences:
   title: "§l§6★ Open source licences"
   deanveloper:
     libraries: SkullCreator by deanveloper
-    licence: >
+    contents: >
       MIT License
   
       Copyright (c) 2017 deanveloper
-  
+      
       Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
   
       The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
   
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+  SkytAsul:
+    librairies: GuardianBeam by SkytAsul
+    contents: >
+      MIT License
+    
+      Copyright (c) 2021 SkytAsul
+      
+      Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+      The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -33,7 +33,7 @@ normal:
         weapon-type: Knife
       1:
         type: WEAPON
-        weapon-type: Pistol
+        weapon-type: Darter
 
 debug:
   world: flat
@@ -62,5 +62,5 @@ debug:
         weapon-type: Knife
       1:
         type: WEAPON
-        weapon-type: Pistol
+        weapon-type: Darter
 

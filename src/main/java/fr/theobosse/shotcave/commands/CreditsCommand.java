@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
+import org.bukkit.Particle;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -44,7 +45,10 @@ public class CreditsCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(Text.get("licences.title"));
             player.sendMessage(" ");
             player.sendMessage("§l§6" + Text.get("licences.deanveloper.libraries"));
-            player.sendMessage("§7" + Text.get("licences.deanveloper.licence"));
+            player.sendMessage("§7" + Text.get("licences.deanveloper.contents"));
+            player.sendMessage(" ");
+            player.sendMessage("§l§6" + Text.get("licences.SkytAsul.libraries"));
+            player.sendMessage("§7" + Text.get("licences.SkytAsul.contents"));
         }
     }
 

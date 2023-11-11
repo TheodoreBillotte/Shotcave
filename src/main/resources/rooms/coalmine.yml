@@ -199,12 +199,13 @@ TREASURE:
     3,2,2: minecraft:gold_block
     3,2,3: minecraft:dark_oak_log[axis=y]
     3,3,0: minecraft:dark_oak_log[axis=y]
+    3,3,2: lootcrate:barrel
     3,3,3: minecraft:dark_oak_log[axis=y]
     3,4,0: minecraft:dark_oak_log[axis=y]
     3,4,3: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     3,5,0: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     3,5,3: minecraft:dark_oak_slab[type=top,waterlogged=false]
-    3,6,3: lootcrate:barrel
+    3,6,3: minecraft:dark_oak_log[axis=y]
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
     3,7,2: minecraft:sponge
@@ -313,7 +314,7 @@ OPEN_SPACE:
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,2: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    1,1,2: lootcrate:pot
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -339,8 +340,8 @@ OPEN_SPACE:
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
-    0,1,1: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
-    0,1,2: minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
+    0,1,1: lootcrate:pot
+    0,1,2: lootcrate:pot
     0,7,0: minecraft:sponge
     0,7,1: minecraft:sponge
     0,7,2: minecraft:sponge
@@ -376,8 +377,8 @@ OPEN_SPACE:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,1: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
-    3,1,2: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    3,1,1: lootcrate:pot
+    3,1,2: lootcrate:pot
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
     3,7,2: minecraft:sponge
@@ -463,7 +464,7 @@ OPEN_SPACE:
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,2: minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
+    1,1,2: lootcrate:pot
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -1188,7 +1189,7 @@ OPEN_SPACE:
     1,0,2: minecraft:moss_block
     1,0,3: minecraft:moss_block
     1,6,0: minecraft:cobblestone_slab[type=top,waterlogged=false]
-    1,6,1: minecraft:barrel[facing=down,open=false]
+    1,6,1: lootcrate:barrel
     1,6,2: minecraft:cobblestone_slab[type=top,waterlogged=false]
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
@@ -1557,7 +1558,7 @@ ONE_WALL:
     2,0,1: minecraft:coal_block
     2,0,2: minecraft:coal_block
     2,0,3: minecraft:sponge
-    2,1,0: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    2,1,0: lootcrate:pot
     2,1,2: minecraft:coal_block
     2,1,3: minecraft:coal_block
     2,7,0: minecraft:sponge
@@ -1703,8 +1704,8 @@ ONE_WALL:
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,1: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
-    1,1,2: minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]
+    1,1,1: lootcrate:pot
+    1,1,2: lootcrate:pot
     1,5,2: minecraft:lantern[hanging=true,waterlogged=false]
     1,6,2: minecraft:chain[axis=y,waterlogged=false]
     1,7,0: minecraft:sponge
@@ -1838,7 +1839,7 @@ ONE_WALL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,0: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    3,1,0: lootcrate:pot
     3,1,1: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
     3,1,2: minecraft:dripstone_block
     3,1,3: minecraft:dripstone_block
@@ -1890,10 +1891,10 @@ ONE_WALL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,0: minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
+    3,1,0: lootcrate:pot
     3,1,1: minecraft:dark_oak_log[axis=y]
     3,1,2: minecraft:dark_oak_log[axis=y]
-    3,1,3: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    3,1,3: lootcrate:pot
     3,2,1: minecraft:dark_oak_fence[east=false,north=false,south=true,waterlogged=false,west=false]
     3,2,2: minecraft:dark_oak_fence[east=false,north=true,south=false,waterlogged=false,west=false]
     3,3,1: minecraft:dark_oak_fence[east=false,north=false,south=true,waterlogged=false,west=false]
@@ -2036,7 +2037,7 @@ ONE_WALL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,1: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    3,1,1: lootcrate:pot
     3,1,2: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
     3,1,3: minecraft:cobblestone_slab[type=double,waterlogged=false]
     3,3,1: minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]
@@ -2119,7 +2120,7 @@ ONE_WALL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,1: minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
+    3,1,1: lootcrate:pot
     3,1,2: skull:skull;EAST_NORTH_EAST;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     3,3,1: minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]
     3,4,1: minecraft:lantern[hanging=false,waterlogged=false]
@@ -2672,7 +2673,7 @@ CORNER:
     2,0,2: minecraft:dripstone_block
     2,0,3: minecraft:sponge
     2,2,0: minecraft:dark_oak_slab[type=top,waterlogged=false]
-    2,3,0: minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]
+    2,3,0: lootcrate:pot
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge
@@ -2685,7 +2686,7 @@ CORNER:
     3,2,0: minecraft:dark_oak_slab[type=top,waterlogged=false]
     3,2,1: minecraft:dark_oak_slab[type=top,waterlogged=false]
     3,2,2: minecraft:dripstone_block
-    3,3,1: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    3,3,1: lootcrate:pot
     3,3,2: minecraft:dripstone_block
     3,4,2: minecraft:pointed_dripstone[thickness=frustum,vertical_direction=up,waterlogged=false]
     3,5,2: minecraft:pointed_dripstone[thickness=tip,vertical_direction=up,waterlogged=false]
@@ -2863,7 +2864,7 @@ CORNER:
     2,1,0: minecraft:dark_oak_slab[type=top,waterlogged=false]
     2,1,1: minecraft:dark_oak_log[axis=y]
     2,2,0: minecraft:coal_block
-    2,2,1: minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
+    2,2,1: lootcrate:pot
     2,6,1: minecraft:lantern[hanging=true,waterlogged=false]
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
@@ -3151,7 +3152,7 @@ CORNER:
     2,0,3: minecraft:sponge
     2,1,0: minecraft:sponge
     2,1,1: minecraft:sponge
-    2,1,2: minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
+    2,1,2: lootcrate:pot
     2,2,0: minecraft:sponge
     2,4,0: minecraft:sponge
     2,5,0: minecraft:sponge
@@ -3232,8 +3233,8 @@ CORNER:
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
     3,1,0: minecraft:dark_oak_log[axis=y]
-    3,1,1: minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
-    3,1,2: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    3,1,1: lootcrate:pot
+    3,1,2: lootcrate:pot
     3,1,3: minecraft:dark_oak_log[axis=x]
     3,2,0: minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     3,2,3: minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]
@@ -3289,7 +3290,7 @@ CORNER:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,0: minecraft:barrel[facing=east,open=false]
+    3,1,0: lootcrate:barrel
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
     3,7,2: minecraft:sponge
@@ -3368,7 +3369,7 @@ CORNER:
     2,0,3: minecraft:sponge
     2,1,0: minecraft:coal_block
     2,1,1: minecraft:coal_block
-    2,2,0: minecraft:coal_block
+    2,2,0: lootcrate:pot
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge
@@ -3381,7 +3382,7 @@ CORNER:
     3,1,1: minecraft:coal_block
     3,1,2: minecraft:coal_block
     3,2,0: minecraft:coal_block
-    3,2,1: minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]
+    3,2,1: lootcrate:pot
     3,3,0: minecraft:coal_block
     3,6,0: minecraft:sponge
     3,7,0: minecraft:sponge
@@ -3730,7 +3731,7 @@ TUNNEL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,1: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    3,1,1: lootcrate:pot
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
     3,7,2: minecraft:sponge
@@ -3783,7 +3784,7 @@ TUNNEL:
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
-    0,1,1: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    0,1,1: lootcrate:pot
     0,1,2: minecraft:mossy_cobblestone_slab[type=double,waterlogged=false]
     0,1,3: minecraft:cobblestone_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
     0,2,2: minecraft:cobblestone_slab[type=double,waterlogged=false]
@@ -4037,7 +4038,7 @@ TUNNEL:
     0,0,3: minecraft:sponge
     0,1,0: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
     0,1,1: minecraft:cobblestone_slab[type=double,waterlogged=false]
-    0,1,2: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    0,1,2: lootcrate:pot
     0,1,3: minecraft:stone_button[face=floor,facing=west,powered=false]
     0,2,1: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
     0,6,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
@@ -4225,7 +4226,7 @@ TUNNEL:
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
-    0,1,1: minecraft:decorated_pot[cracked=false,facing=west,waterlogged=false]
+    0,1,1: lootcrate:pot
     0,1,2: minecraft:sponge
     0,2,2: minecraft:rail[shape=east_west,waterlogged=false]
     0,6,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
@@ -4351,7 +4352,7 @@ TUNNEL:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,0: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    3,1,0: lootcrate:pot
     3,1,1: minecraft:coal_block
     3,1,2: minecraft:coal_block
     3,1,3: minecraft:coal_block
@@ -4465,7 +4466,7 @@ TUNNEL:
     3,1,3: minecraft:sponge
     3,2,1: minecraft:sponge
     3,2,2: minecraft:mossy_cobblestone
-    3,2,3: minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
+    3,2,3: lootcrate:pot
     3,3,1: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
     3,3,2: minecraft:moss_carpet
     3,6,1: minecraft:cobweb
@@ -4667,6 +4668,7 @@ DEAD_END:
     0,0,3: minecraft:sponge
     0,1,3: minecraft:dark_oak_log[axis=x]
     0,2,2: minecraft:dark_oak_log[axis=x]
+    0,2,3: lootcrate:barrel
     0,7,0: minecraft:sponge
     0,7,1: minecraft:sponge
     0,7,2: minecraft:sponge
@@ -4679,7 +4681,6 @@ DEAD_END:
     1,1,3: minecraft:dark_oak_log[axis=x]
     1,2,1: minecraft:dark_oak_log[axis=y]
     1,2,2: minecraft:dark_oak_log[axis=x]
-    1,2,3: minecraft:barrel[facing=north,open=false]
     1,3,1: minecraft:dark_oak_log[axis=y]
     1,4,1: minecraft:dark_oak_log[axis=y]
     1,5,0: minecraft:lantern[hanging=true,waterlogged=false]
@@ -4742,7 +4743,7 @@ DEAD_END:
     1,3,0: minecraft:dark_oak_slab[type=top,waterlogged=false]
     1,3,1: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     1,3,3: minecraft:dark_oak_slab[type=top,waterlogged=false]
-    1,4,0: minecraft:barrel[facing=up,open=false]
+    1,4,0: lootcrate:barrel
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -4813,7 +4814,7 @@ DEAD_END:
     2,3,1: minecraft:dark_oak_slab[type=top,waterlogged=false]
     2,3,2: minecraft:dark_oak_slab[type=top,waterlogged=false]
     2,3,3: minecraft:dark_oak_slab[type=top,waterlogged=false]
-    2,4,1: minecraft:barrel[facing=up,open=false]
+    2,4,1: lootcrate:barrel
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge
@@ -4865,7 +4866,7 @@ DEAD_END:
     1,1,1: minecraft:coal_block
     1,1,2: minecraft:coal_block
     1,1,3: minecraft:coal_block
-    1,2,2: minecraft:barrel[facing=north,open=false]
+    1,2,2: lootcrate:barrel
     1,2,3: minecraft:coal_block
     1,3,3: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     1,4,3: minecraft:dark_oak_slab[type=top,waterlogged=false]
@@ -4949,7 +4950,7 @@ DEAD_END:
     1,2,1: minecraft:coal_block
     1,2,2: minecraft:coal_block
     1,2,3: minecraft:coal_block
-    1,3,2: minecraft:barrel[facing=up,open=false]
+    1,3,2: lootcrate:barrel
     1,3,3: minecraft:coal_block
     1,4,3: minecraft:coal_block
     1,5,1: minecraft:coal_block
@@ -5017,7 +5018,7 @@ DEAD_END:
     0,1,2: skull:skull;SOUTH;a67b47fbd37c6d9d8d22d973e7290e80852e9266a076fb7ab215afe91b81ed6c
     0,1,3: minecraft:coal_block
     0,2,0: minecraft:dark_oak_log[axis=y]
-    0,2,3: minecraft:barrel[facing=west,open=false]
+    0,2,3: lootcrate:barrel
     0,3,0: minecraft:dark_oak_log[axis=y]
     0,4,0: minecraft:dark_oak_log[axis=y]
     0,5,0: minecraft:dark_oak_log[axis=y]
@@ -5054,7 +5055,7 @@ DEAD_END:
     2,2,0: minecraft:dark_oak_slab[type=top,waterlogged=false]
     2,2,2: minecraft:coal_block
     2,2,3: minecraft:coal_block
-    2,3,3: minecraft:barrel[facing=up,open=false]
+    2,3,3: lootcrate:barrel
     2,4,0: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     2,5,0: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
     2,6,0: minecraft:sponge
@@ -5091,7 +5092,7 @@ DEAD_END:
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
     0,1,1: minecraft:red_candle[candles=1,lit=false,waterlogged=false]
-    0,1,3: minecraft:barrel[facing=up,open=false]
+    0,1,3: lootcrate:barrel
     0,7,0: minecraft:sponge
     0,7,1: minecraft:sponge
     0,7,2: minecraft:sponge
@@ -5100,6 +5101,7 @@ DEAD_END:
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
+    1,1,1: spawner:TNTZombie
     1,1,3: skull:skull;SOUTH_SOUTH_EAST;9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
@@ -5109,9 +5111,9 @@ DEAD_END:
     2,0,1: minecraft:sponge
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
-    2,1,0: minecraft:spawner
+    2,1,0: spawner:TNTZombie
     2,1,1: skull:skull;SOUTH;9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
-    2,1,2: minecraft:spawner
+    2,1,2: spawner:TNTZombie
     2,1,3: skull:skull;SOUTH;9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
     2,6,3: minecraft:lantern[hanging=true,waterlogged=false]
     2,7,0: minecraft:sponge
@@ -5122,7 +5124,7 @@ DEAD_END:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,2: minecraft:barrel[facing=up,open=false]
+    3,1,2: lootcrate:barrel
     3,1,3: minecraft:red_candle[candles=2,lit=false,waterlogged=false]
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
@@ -5143,7 +5145,7 @@ DEAD_END:
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
     1,1,0: minecraft:cobblestone_slab[type=bottom,waterlogged=false]
-    1,1,3: minecraft:barrel[facing=up,open=false]
+    1,1,3: lootcrate:barrel
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -5204,7 +5206,7 @@ DEAD_END:
     2,1,1: minecraft:mossy_cobblestone
     2,1,3: minecraft:stone_bricks
     2,2,2: minecraft:stone_bricks
-    2,2,3: minecraft:barrel[facing=west,open=false]
+    2,2,3: lootcrate:barrel
     2,3,1: minecraft:cobweb
     2,3,2: minecraft:stone_bricks
     2,4,1: minecraft:mossy_stone_bricks
@@ -5235,7 +5237,7 @@ DEAD_END:
     0,1,2: minecraft:moss_block
     0,1,3: minecraft:sponge
     0,2,0: minecraft:mossy_cobblestone_stairs[facing=south,half=top,shape=straight,waterlogged=false]
-    0,2,2: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    0,2,2: lootcrate:pot
     0,2,3: minecraft:sponge
     0,3,0: minecraft:mossy_cobblestone_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
     0,3,1: minecraft:sponge
@@ -5261,7 +5263,7 @@ DEAD_END:
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
     1,1,0: minecraft:cobblestone_slab[type=bottom,waterlogged=false]
-    1,1,3: minecraft:barrel[facing=north,open=false]
+    1,1,3: lootcrate:barrel
     1,3,0: minecraft:mossy_cobblestone_stairs[facing=south,half=top,shape=straight,waterlogged=false]
     1,3,3: minecraft:mossy_cobblestone_slab[type=top,waterlogged=false]
     1,4,1: minecraft:moss_block
@@ -5283,7 +5285,7 @@ DEAD_END:
     2,0,3: minecraft:sponge
     2,1,0: minecraft:cobblestone_slab[type=double,waterlogged=false]
     2,1,2: minecraft:moss_carpet
-    2,1,3: minecraft:barrel[facing=west,open=false]
+    2,1,3: lootcrate:barrel
     2,2,0: minecraft:cobblestone_slab[type=top,waterlogged=false]
     2,3,0: minecraft:cobblestone_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
     2,3,1: minecraft:moss_block
@@ -5340,7 +5342,7 @@ DEAD_END:
     0,0,2: minecraft:wet_sponge
     0,0,3: minecraft:sponge
     0,1,1: minecraft:pointed_dripstone[thickness=tip,vertical_direction=up,waterlogged=false]
-    0,1,2: minecraft:barrel[facing=up,open=false]
+    0,1,2: lootcrate:barrel
     0,1,3: minecraft:dripstone_block
     0,2,3: minecraft:pointed_dripstone[thickness=tip_merge,vertical_direction=up,waterlogged=false]
     0,3,3: minecraft:pointed_dripstone[thickness=tip_merge,vertical_direction=down,waterlogged=false]
@@ -5426,7 +5428,7 @@ DEAD_END:
     1,0,3: minecraft:sponge
     1,1,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,2,3: minecraft:moss_carpet
-    1,6,1: minecraft:barrel[facing=down,open=false]
+    1,6,1: lootcrate:barrel
     1,6,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,6,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,7,0: minecraft:sponge
@@ -5478,7 +5480,7 @@ DEAD_END:
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,3: minecraft:barrel[facing=north,open=false]
+    1,1,3: lootcrate:barrel
     1,5,1: minecraft:lantern[hanging=true,waterlogged=false]
     1,6,1: minecraft:chain[axis=y,waterlogged=false]
     1,7,0: minecraft:sponge
@@ -5491,7 +5493,7 @@ DEAD_END:
     2,0,3: minecraft:sponge
     2,1,0: minecraft:rail[shape=north_south,waterlogged=false]
     2,1,1: minecraft:rail[shape=north_south,waterlogged=false]
-    2,1,3: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    2,1,3: lootcrate:pot
     2,6,3: minecraft:sponge
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
@@ -5545,7 +5547,7 @@ DEAD_END:
     2,0,3: minecraft:sponge
     2,1,1: minecraft:rail[shape=north_south,waterlogged=false]
     2,1,2: minecraft:rail[shape=north_south,waterlogged=false]
-    2,1,3: minecraft:barrel[facing=north,open=false]
+    2,1,3: lootcrate:barrel
     2,6,1: minecraft:cave_vines[age=0,berries=true]
     2,6,3: minecraft:cobweb
     2,7,0: minecraft:sponge
@@ -5610,7 +5612,7 @@ DEAD_END:
     3,0,3: minecraft:sponge
     3,1,2: minecraft:coal_block
     3,1,3: minecraft:sponge
-    3,2,2: minecraft:barrel[facing=north,open=false]
+    3,2,2: lootcrate:barrel
     3,2,3: minecraft:coal_block
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
@@ -5636,7 +5638,7 @@ DEAD_END:
     1,0,3: minecraft:sponge
     1,1,0: minecraft:rail[shape=north_south,waterlogged=false]
     1,1,1: minecraft:rail[shape=north_south,waterlogged=false]
-    1,1,3: minecraft:barrel[facing=north,open=false]
+    1,1,3: lootcrate:barrel
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -5645,7 +5647,7 @@ DEAD_END:
     2,0,1: minecraft:sponge
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
-    2,1,3: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    2,1,3: lootcrate:pot
     2,6,3: minecraft:cobblestone_slab[type=top,waterlogged=false]
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
@@ -5687,7 +5689,7 @@ DEAD_END:
     1,0,3: minecraft:sponge
     1,1,2: minecraft:mossy_cobblestone_slab[type=bottom,waterlogged=false]
     1,1,3: minecraft:mossy_cobblestone_slab[type=double,waterlogged=false]
-    1,2,3: minecraft:barrel[facing=north,open=false]
+    1,2,3: lootcrate:barrel
     1,5,3: minecraft:cobblestone_slab[type=top,waterlogged=false]
     1,6,1: minecraft:mossy_cobblestone_stairs[facing=south,half=top,shape=straight,waterlogged=false]
     1,6,2: minecraft:mossy_cobblestone_slab[type=double,waterlogged=false]
@@ -5700,7 +5702,7 @@ DEAD_END:
     2,0,1: minecraft:sponge
     2,0,2: minecraft:sponge
     2,0,3: minecraft:mossy_cobblestone_slab[type=double,waterlogged=false]
-    2,1,3: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    2,1,3: lootcrate:pot
     2,5,3: minecraft:cobweb
     2,6,3: minecraft:mossy_cobblestone_slab[type=double,waterlogged=false]
     2,7,0: minecraft:sponge
@@ -5729,7 +5731,7 @@ DEAD_END:
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
-    0,1,3: minecraft:barrel[facing=up,open=false]
+    0,1,3: lootcrate:barrel
     0,5,3: minecraft:lantern[hanging=true,waterlogged=false]
     0,6,3: minecraft:sponge
     0,7,0: minecraft:sponge
@@ -5763,7 +5765,7 @@ DEAD_END:
     3,1,2: minecraft:sponge
     3,1,3: minecraft:sponge
     3,2,3: minecraft:sponge
-    3,3,3: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    3,3,3: lootcrate:pot
     3,7,0: minecraft:sponge
     3,7,1: minecraft:sponge
     3,7,2: minecraft:sponge
@@ -5784,7 +5786,7 @@ DEAD_END:
     1,0,3: minecraft:sponge
     1,1,0: minecraft:rail[shape=north_south,waterlogged=false]
     1,1,1: minecraft:rail[shape=north_south,waterlogged=false]
-    1,1,3: minecraft:barrel[facing=north,open=false]
+    1,1,3: lootcrate:barrel
     1,7,0: minecraft:sponge
     1,7,1: minecraft:sponge
     1,7,2: minecraft:sponge
@@ -5793,7 +5795,7 @@ DEAD_END:
     2,0,1: minecraft:sponge
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
-    2,1,3: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    2,1,3: lootcrate:pot
     2,7,0: minecraft:sponge
     2,7,1: minecraft:sponge
     2,7,2: minecraft:sponge
@@ -5861,7 +5863,7 @@ DEAD_END:
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
     0,0,3: minecraft:sponge
-    0,1,3: minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]
+    0,1,3: lootcrate:pot
     0,4,0: minecraft:dark_oak_slab[type=top,waterlogged=false]
     0,4,2: minecraft:dark_oak_stairs[facing=west,half=top,shape=straight,waterlogged=false]
     0,5,2: minecraft:lantern[hanging=false,waterlogged=false]
@@ -5932,7 +5934,7 @@ DEAD_END:
     1,0,1: minecraft:sponge
     1,0,2: minecraft:sponge
     1,0,3: minecraft:sponge
-    1,1,2: minecraft:spawner
+    1,1,2: spawner:MinerSkeleton
     1,1,3: minecraft:cobweb
     1,2,3: minecraft:skeleton_wall_skull[facing=north]
     1,3,3: minecraft:skeleton_wall_skull[facing=north]
@@ -5947,7 +5949,7 @@ DEAD_END:
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
     2,1,2: minecraft:skeleton_skull[rotation=15]
-    2,1,3: minecraft:barrel[facing=north,open=false]
+    2,1,3: lootcrate:barrel
     2,3,3: minecraft:glow_lichen[down=false,east=false,north=false,south=true,up=false,waterlogged=false,west=false]
     2,4,3: minecraft:skeleton_wall_skull[facing=north]
     2,5,3: minecraft:cobweb
@@ -5961,7 +5963,7 @@ DEAD_END:
     3,0,1: minecraft:sponge
     3,0,2: minecraft:sponge
     3,0,3: minecraft:sponge
-    3,1,0: minecraft:spawner
+    3,1,0: spawner:MinerSkeleton
     3,1,1: minecraft:skeleton_skull[rotation=0]
     3,1,2: minecraft:skeleton_skull[rotation=13]
     3,1,3: minecraft:cobblestone_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
@@ -5980,7 +5982,7 @@ DEAD_END:
     0,0,1: minecraft:sponge
     0,0,2: minecraft:cobblestone
     0,0,3: minecraft:sponge
-    0,1,0: minecraft:spawner
+    0,1,0: spawner:MinerSkeleton
     0,1,1: minecraft:skeleton_skull[rotation=2]
     0,1,2: minecraft:skeleton_wall_skull[facing=east]
     0,1,3: minecraft:cobblestone_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
@@ -6016,7 +6018,7 @@ DEAD_END:
     2,0,1: minecraft:sponge
     2,0,2: minecraft:sponge
     2,0,3: minecraft:sponge
-    2,1,1: minecraft:spawner
+    2,1,1: spawner:MinerSkeleton
     2,1,2: minecraft:yellow_candle[candles=3,lit=false,waterlogged=false]
     2,1,3: minecraft:skeleton_skull[rotation=15]
     2,3,3: minecraft:skeleton_wall_skull[facing=north]
@@ -6034,7 +6036,7 @@ DEAD_END:
     3,1,0: minecraft:cobweb
     3,1,1: minecraft:skeleton_skull[rotation=12]
     3,1,2: minecraft:skeleton_skull[rotation=13]
-    3,1,3: minecraft:barrel[facing=north,open=false]
+    3,1,3: lootcrate:barrel
     3,2,3: minecraft:cobblestone_stairs[facing=south,half=top,shape=straight,waterlogged=false]
     3,3,3: minecraft:skeleton_skull[rotation=13]
     3,4,2: minecraft:skeleton_wall_skull[facing=west]

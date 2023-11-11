@@ -1,4 +1,4 @@
-TestDummy:
+Dummy:
   hp: 5000000000
   show-hp: true
   damage: 0
@@ -8,22 +8,6 @@ TestDummy:
   is-enemy: true
   loot-id: loot-generic
   is-headshottable: true
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: ZombieMinerHead
-
-
-TestPetroleumZombie:
-  hp: 30
-  damage: 1
-  speed: 0
-  knockback: 0
-  entity-type: ZOMBIE
-  is-enemy: true
-  loot-id: loot-generic
-  is-headshottable: true
-  elements: [petroleum]
   equipment:
     helmet:
       type: ARMOR
@@ -116,7 +100,7 @@ TNTZombie:
       type: ARMOR
       armor-type: TNTBoots
 
-TNTFrostZombie:
+ExplosivePufferfish:
   hp: 20
   name: "TNT Zombie"
   damage: 4
@@ -128,9 +112,9 @@ TNTFrostZombie:
     damage: 15
     chain-reaction: true
     effects:
-      frost:
-        duration: 60
-  entity-type: ZOMBIE
+      poison:
+        duration: 200
+  entity-type: PUFFERFISH
   loot-id: empty
   equipment:
     helmet:
@@ -218,7 +202,6 @@ ShulkerEnemy:
     mob-id: ShulkerHead
     amount: 1
 
-
 ShulkerEnemyStrong:
   hp: 50
   color: MAGENTA
@@ -231,7 +214,6 @@ ShulkerEnemyStrong:
   death-spawn:
     mob-id: ShulkerHead
     amount: 1
-
 
 SlimeSmall:
   hp: 5
@@ -257,7 +239,6 @@ Slime:
   death-spawn:
     mob-id: SlimeSmall
     amount: 2~4
-
 
 SlimeBig:
   hp: 60
@@ -368,7 +349,6 @@ MushroomJockey:
   loot-id: loot-generic
   passenger: MushroomSkeleton
 
-
 ManEatingPlant:
   hp: 1
   damage: 5
@@ -468,7 +448,6 @@ Rookie:
       type: ARMOR
       armor-type: RookieBoots
 
-
 BabySpider:
   hp: 4
   climbless: true
@@ -561,7 +540,6 @@ SuperSilverfish:
   lifespan: 200
   is-headshottable: false
 
-
 DynamiteEntity:
   is-invulnerable: true
   name: "§4Dynamite Stick"
@@ -575,15 +553,6 @@ DynamiteEntity:
   loot-id: empty
   is-headshottable: false
 
-ExplodingPufferfish:
-  hp: 50
-  damage: 6
-  knockback: 0.3
-  is-headshottable: false
-  entity-type: PUFFERFISH
-  is-enemy: true
-  loot-id: loot-generic
-
 IronGolem:
   hp: 50
   damage: 6
@@ -594,7 +563,6 @@ IronGolem:
   is-enemy: true
   loot-id: loot-generic
 
-
 MagmaCubeSmall:
   hp: 10
   size: 1
@@ -604,7 +572,6 @@ MagmaCubeSmall:
   entity-type: MAGMA_CUBE
   is-enemy: true
   loot-id: loot-generic
-
 
 MagmaCube:
   hp: 30
@@ -619,7 +586,6 @@ MagmaCube:
     mob-id: MagmaCubeSmall
     amount: 2~3
 
-
 Hoglin:
   hp: 50
   damage: 12
@@ -628,7 +594,6 @@ Hoglin:
   entity-type: HOGLIN
   is-enemy: true
   loot-id: loot-generic
-
 
 BatEnemy:
   hp: 25
@@ -646,7 +611,6 @@ BatEnemy:
   is-enemy: true
   loot-id: loot-generic
 
-
 WitchEnemy:
   hp: 70
   size: 2
@@ -656,7 +620,6 @@ WitchEnemy:
   entity-type: WITCH
   is-enemy: true
   loot-id: loot-generic
-
 
 BurningSkeletonWeak:
   hp: 100
@@ -851,7 +814,6 @@ BabySpiderBroodmother:
   lifetime: 250
   is-headshottable: false
 
-
 BeeQueen:
   hp: 400
   entity-type: BEE
@@ -990,6 +952,17 @@ Squid:
   shoot: SquidGun
 
 Guardian:
+  hp: 150
+  name: "§4Guardian"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: DROWNED
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+
+Drowned:
   hp: 150
   name: "§4Guardian"
   damage: 12

@@ -1,13 +1,18 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.event.game.GameStartEvent;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.GameState;
+import fr.theobosse.shotcave.api.game.ILevel;
+import fr.theobosse.shotcave.api.generation.MazeInfo;
+import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.*;
 
 import java.util.logging.Level;
@@ -42,6 +47,30 @@ public class GameDebug extends Game {
         this.players.add(gamePlayer);
     }
 
+    public void start() {
+        // Call the start event
+        GameStartEvent event = new GameStartEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return;
+
+        Player host = this.host.getPlayer();
+        if (host == null) return;
+
+        if (state != GameState.WAITING) {
+            host.sendMessage(Text.get("game.already-started"));
+            return;
+        }
+
+        this.startTimeMillis = System.currentTimeMillis();
+        this.beginningStartTutorial.remove();
+
+        setState(GameState.IN_GAME);
+        levelSpawnedMobs = entities.size();
+
+        // Setup players
+        setupPlayers();
+        runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
+    }
 
     protected void addGamePlayer(GamePlayer gamePlayer) {
         GameManager.addPlayer(gamePlayer);

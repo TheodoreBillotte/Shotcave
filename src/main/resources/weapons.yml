@@ -198,7 +198,7 @@ EnemyShotgun:
       pitch: 1.5
       random-offset: 0.1
 
-RaspberryBlower:
+RaspberryBlaster:
   category: raycast
   max-ammo: 45
   ammo-per-shot: 1

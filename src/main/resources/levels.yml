@@ -253,7 +253,10 @@ aquifer_1:
     - WARPED_WART_BLOCK
 
   mobs:
-    MagmaCube: 40
+    Guardian: 30
+    Squid: 20
+    GlowSquid: 20
+    LaserDolphin: 10
 
   rooms:
     - aquifer

@@ -71,7 +71,7 @@ random-weapon:
 #      amount: 1~1
     2:
       type: WEAPON
-      weapon-type: RaspberryBlower
+      weapon-type: RaspberryBlaster
       weight: 50
       amount: 1~1
     2-1:
@@ -269,7 +269,7 @@ loot-shopkeeper:
       probability: 100
     2:
       type: WEAPON
-      weapon-type: RaspberryBlower
+      weapon-type: RaspberryBlaster
       probability: 100
 
 ########################### Random Armor groups ################################

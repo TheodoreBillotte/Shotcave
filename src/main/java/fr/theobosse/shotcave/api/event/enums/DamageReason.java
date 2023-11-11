@@ -16,6 +16,7 @@ public enum DamageReason {
     FROST,
     NONPLAYER,
     PROJECTILE,
+    POISON,
     UNKNOWN
 }
 

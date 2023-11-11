@@ -121,7 +121,7 @@ weapon-type: WEAPON_NAME
 probability/weight: VALUE
 amount: [MIN_AMOUNT, MAX_AMOUNT]
 ```
-- `weapon-type`: The type of the weapon to be included in the loot, such as `Darter`, `RaspberryBlower`, `Sniper`, or `Knife`.
+- `weapon-type`: The type of the weapon to be included in the loot, such as `Darter`, `RaspberryBlaster`, `Sniper`, or `Knife`.
 - `probability/weight`: The value used to determine how likely the entry is to be selected. See above for details.
 - `amount`: The range of the quantity of the item that can be obtained, selected using a uniform probability. Defaults to `[1, 1]`.
 

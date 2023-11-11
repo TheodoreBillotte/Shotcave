@@ -43,7 +43,7 @@ public class Game implements IGame {
     protected final List<IGamePlayer> players;
     private Location dungeonStart;
     private final Location dungeonLoc;
-    private final GameRunnable runnable;
+    protected final GameRunnable runnable;
     protected final GamePlayer host;
     private final Location dungeonSpawn;
     protected final BossBar progressBossBar;
@@ -55,10 +55,10 @@ public class Game implements IGame {
     protected int levelSpawnedMobs = 0;
     protected int remainingMobs = 0;
     protected int money;
-    private long startTimeMillis;
+    protected long startTimeMillis;
     private long lastCollectedMoneyTimeMillis;
     private int lastCollectedMoneyAmount;
-    private ArmorStand beginningStartTutorial;
+    protected ArmorStand beginningStartTutorial;
     protected final GameScoreboardManager scoreboardManager;
     protected boolean queueStart;
 
@@ -383,7 +383,8 @@ public class Game implements IGame {
             startPos.add(0, 1, 0);
         }
 
-        player.teleport(dungeonStart);
+//        player.teleport(dungeonStart);
+        player.teleport(startPos);
     }
 
     public IGamePlayer getGamePlayer(Player player) {

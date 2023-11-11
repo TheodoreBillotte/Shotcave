@@ -12,5 +12,11 @@ burn:
 
 petroleum-soak:
   elements: [petroleum]
-  duration: 200
   interval: 10
+#  duration: 200
+
+poison:
+  elements: [poison]
+  interval: 10
+  damage: 1
+

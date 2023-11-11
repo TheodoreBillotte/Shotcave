@@ -1,16 +1,19 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -33,27 +36,32 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
         }
         switch (args[0]) {
             case "reset" -> {
+                Player target = null;
                 if (args.length == 1) {
-                    try {
-                        (new GamePlayer(player, null)).reset(); // this is ugly
-                    } catch (NotAGameEntityException e) {
-                        LoggerUtil.warning("PlayerCommand.onCommand.reset: " + e.getMessage());
-                        return false;
-                    }
-                    return true;
+                    target = player;
                 }
                 if (args.length == 2) {
                     Player p = Bukkit.getPlayer(args[1]);
                     if (p == null) {
                         player.sendMessage("§cInvalid player. Usage: /player <reset> [player]");
-                    }
-                    try {
-                        (new GamePlayer(player, null)).reset(); // this is ugly
-                    } catch (NotAGameEntityException e) {
-                        LoggerUtil.warning("PlayerCommand.onCommand.reset: " + e.getMessage());
                         return false;
                     }
+                    target = p;
                 }
+
+                IGamePlayer gp = GameManager.getGamePlayer(target);
+                if (gp != null) {
+                    gp.reset();
+                } else {
+                    resetPlayer(target);
+                }
+//                try {
+//                    (new GamePlayer(player, null)).reset(); // this is ugly
+//                } catch (NotAGameEntityException e) {
+//                    LoggerUtil.warning("PlayerCommand.onCommand.reset: " + e.getMessage());
+//                    return false;
+//                }
+                return true;
             }
             case "info" -> {
                 IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
@@ -116,5 +124,23 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
             return completions;
         }
         return null;
+    }
+
+    private void resetPlayer(Player player) {
+        if (player == null)
+            return;
+
+        player.setFoodLevel(20);
+        player.setSaturation(20);
+        player.setWalkSpeed(0.2f);
+        player.setInvisible(false);
+        player.setGlowing(false);
+        if (player.getGameMode() == GameMode.ADVENTURE) {
+            player.setAllowFlight(false);
+            player.setFlying(false);
+        }
+
+        for (PotionEffect effect : player.getActivePotionEffects())
+            player.removePotionEffect(effect.getType());
     }
 }

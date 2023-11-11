@@ -9,7 +9,7 @@ weapon:
   Unicorn:
     name: "§eFusil d'assaut"
     description: "Pan pan pan !"
-  RaspberryBlower:
+  RaspberryBlaster:
     name: "§eFusil à pompe"
     description: "PAN !"
   DoubleBarreledShotgun:

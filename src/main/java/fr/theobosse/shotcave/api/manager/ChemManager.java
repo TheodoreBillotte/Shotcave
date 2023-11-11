@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.chemistry.consequences.RemoveEffectConsequence;
 import fr.theobosse.shotcave.chemistry.effects.BurnEffect;
 import fr.theobosse.shotcave.chemistry.effects.FrostEffect;
 import fr.theobosse.shotcave.chemistry.effects.PetroleumSoakEffect;
+import fr.theobosse.shotcave.chemistry.effects.PoisonEffect;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -180,6 +181,7 @@ public class ChemManager {
         effects.put("frost", new FrostEffect(effectsFile.getConfigurationSection("frost")));
         effects.put("burn", new BurnEffect(effectsFile.getConfigurationSection("burn")));
         effects.put("petroleum-soak", new PetroleumSoakEffect(effectsFile.getConfigurationSection("petroleum-soak")));
+        effects.put("poison", new PoisonEffect(effectsFile.getConfigurationSection("poison")));
 
         return true;
     }

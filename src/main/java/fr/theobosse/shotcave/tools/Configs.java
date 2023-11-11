@@ -26,6 +26,14 @@ public class Configs {
     public static void loadConfig(String config, boolean exists) {
         if (configsFile.containsKey(config)) return;
         File file = new File(Shotcave.instance.getDataFolder() + "/" + config + ".yml");
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+            } catch (IOException e) {
+                System.out.println("Can't create the config " + config + ": " + e);
+                return;
+            }
+        }
         if (!file.isFile()) Shotcave.instance.saveResource(config + ".yml", exists);
 
         configsFile.put(config, file);

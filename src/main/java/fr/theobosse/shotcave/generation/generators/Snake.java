@@ -112,7 +112,6 @@ public class Snake extends Generator {
                 }
 
                 // BACKTRACK
-                System.out.println("BACKTRACK");
                 stack.pop();
                 for (int ix = 0; ix < generator.getMainWidth(); ix++) {
                     for (int iz = 0; iz < generator.getMainWidth(); iz++) {

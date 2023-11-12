@@ -30,7 +30,7 @@ public class Configs {
             try {
                 file.createNewFile();
             } catch (IOException e) {
-                System.out.println("Can't create the config " + config + ": " + e);
+                LoggerUtil.warning("Can't create the config " + config + ": " + e);
                 return;
             }
         }

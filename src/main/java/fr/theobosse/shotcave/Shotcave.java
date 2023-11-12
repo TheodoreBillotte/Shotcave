@@ -103,11 +103,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public void onDisable() {
-        GameManager
-                .getGames()
-                .values()
-                .stream()
-                .toList()
+        GameManager.getGames().values().stream().toList()
                 .forEach(game ->
                         game.end(true, EndCause.SERVER_SHUTDOWN)
                 );
@@ -166,6 +162,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModule("dynamite", DynamiteEntityModule.class);
         GameEntityModuleManager.addModule("cloud", CloudEntityModule.class);
         GameEntityModuleManager.addModule("particle", ParticleEntityModule.class);
+        GameEntityModuleManager.addModule("effect", EffectEntityModule.class);
         GameEntityModuleManager.addModule("lifespan", LifespanEntityModule.class);
         GameEntityModuleManager.addModule("test", TestEntityModule.class);
 

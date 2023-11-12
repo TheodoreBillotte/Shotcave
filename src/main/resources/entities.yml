@@ -569,6 +569,8 @@ MagmaCubeSmall:
   damage: 3
   knockback: 0.3
   is-headshottable: false
+  effect:
+    FIRE_RESISTANCE: 0
   entity-type: MAGMA_CUBE
   is-enemy: true
   loot-id: loot-generic
@@ -580,6 +582,8 @@ MagmaCube:
   knockback: 0.3
   is-headshottable: false
   entity-type: MAGMA_CUBE
+  effect:
+    FIRE_RESISTANCE: 0
   is-enemy: true
   loot-id: loot-generic
   death-spawn:
@@ -591,6 +595,8 @@ Hoglin:
   damage: 12
   knockback: 0.3
   is-headshottable: false
+  effect:
+    FIRE_RESISTANCE: 0
   entity-type: HOGLIN
   is-enemy: true
   loot-id: loot-generic
@@ -601,6 +607,8 @@ BatEnemy:
   show-hp: false
   range: 4
   knockback: 0.3
+  effect:
+    FIRE_RESISTANCE: 0
   metamorphosis:
     range: 5
     mob-id: WitchEnemy
@@ -616,7 +624,10 @@ WitchEnemy:
   size: 2
   knockback: 0.3
   damage: 6
-  is-headshottable: false
+  is-headshottable: true
+  head-size: 0.3125
+  effect:
+    FIRE_RESISTANCE: 0
   entity-type: WITCH
   is-enemy: true
   loot-id: loot-generic
@@ -626,6 +637,8 @@ BurningSkeletonWeak:
   damage: 7
   speed: 1.1
   knockback: 0.3
+  effect:
+    FIRE_RESISTANCE: 0
   particle:
     type: SOUL_FIRE_FLAME
     offset:
@@ -654,6 +667,8 @@ Piglin:
   knockback: 0.3
   entity-type: PIGLIN
   is-headshottable: true
+  effect:
+    FIRE_RESISTANCE: 0
   is-enemy: true
   loot-id: loot-generic
 
@@ -663,10 +678,58 @@ HoglinJockey:
   damage: 12
   knockback: 0.3
   is-headshottable: false
+  effect:
+    FIRE_RESISTANCE: 0
   entity-type: HOGLIN
   is-enemy: true
   loot-id: loot-generic
   passenger: Piglin
+
+GlowSquid:
+  hp: 80
+  name: "§4Laser Squid"
+  damage: 2
+  speed: 3
+  knockback: 0.3
+  entity-type: GLOW_SQUID
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+  shoot: GlowSquidGun
+
+Squid:
+  hp: 100
+  name: "§4Squid"
+  damage: 2
+  speed: 3
+  knockback: 0.3
+  entity-type: SQUID
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+  shoot: SquidGun
+
+Guardian:
+  hp: 150
+  name: "§4Guardian"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: DROWNED
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+
+Drowned:
+  hp: 150
+  name: "§4Guardian"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: GUARDIAN
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
 
 ##############################################################################################
 ########################################## BOSSES ############################################
@@ -926,52 +989,6 @@ BabySlimeSpore:
   is-headshottable: false
   loot-id: loot-generic
   lifetime: 250
-
-GlowSquid:
-  hp: 80
-  name: "§4Laser Squid"
-  damage: 2
-  speed: 3
-  knockback: 0.3
-  entity-type: GLOW_SQUID
-  is-enemy: true
-  is-headshottable: false
-  loot-id: loot-generic
-  shoot: GlowSquidGun
-
-Squid:
-  hp: 100
-  name: "§4Squid"
-  damage: 2
-  speed: 3
-  knockback: 0.3
-  entity-type: SQUID
-  is-enemy: true
-  is-headshottable: false
-  loot-id: loot-generic
-  shoot: SquidGun
-
-Guardian:
-  hp: 150
-  name: "§4Guardian"
-  damage: 12
-  speed: 3
-  knockback: 0.3
-  entity-type: DROWNED
-  is-enemy: true
-  is-headshottable: false
-  loot-id: loot-generic
-
-Drowned:
-  hp: 150
-  name: "§4Guardian"
-  damage: 12
-  speed: 3
-  knockback: 0.3
-  entity-type: GUARDIAN
-  is-enemy: true
-  is-headshottable: false
-  loot-id: loot-generic
 
 LaserDolphin:
     hp: 150

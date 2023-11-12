@@ -13,7 +13,6 @@ import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.ShopDisplay;
-import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.EntityUtil;
@@ -39,6 +38,7 @@ public class Game implements IGame {
 
     protected final List<MazeInfo> generationInfos = new ArrayList<>();
     protected final List<Entity> entities = new ArrayList<>();
+    private final List<IGameLivingEntity> boss = new ArrayList<>();
     protected final GameStructure structure;
     protected final List<IGamePlayer> players;
     private Location dungeonStart;
@@ -51,7 +51,6 @@ public class Game implements IGame {
     protected boolean generationDone = false;
     protected int currentLevel;
     protected GameState state;
-    private IGameLivingEntity boss = null;
     protected int levelSpawnedMobs = 0;
     protected int remainingMobs = 0;
     protected int money;
@@ -144,16 +143,16 @@ public class Game implements IGame {
                     IDungeonGenerator previousGenerator = previousLevel.getGenerator();
 
                     // Calculate offset to reach the previous level exit
-                    int xPosToReach = previous.x + (previousGenerator.getRoomSize() / 2 - 1);
-                    int zPosToReach = previous.z + (previousGenerator.getRoomSize() / 2 - 1);
-                    int xOffset = xPosToReach - (xPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2 - 1));
-                    int zOffset = zPosToReach - (zPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2 - 1));
-                    offset.setX(offset.getX() + xOffset);
-                    offset.setZ(offset.getZ() + zOffset);
+                    int xPosToReach = previous.x + (previousGenerator.getRoomSize() / 2);
+                    int zPosToReach = previous.z + (previousGenerator.getRoomSize() / 2);
+                    int xOffset = xPosToReach - (xPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2) + (int) offset.getX());
+                    int zOffset = zPosToReach - (zPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2) + (int) offset.getZ());
+                    offset.setX(xOffset);
+                    offset.setZ(zOffset);
                 }
 
                 previous.y = dungeonSpawn.getBlockY();
-                MazeInfo info = level.getGenerator().generate(this, i, dungeonSpawn, size, cloneVector(previous), offset);
+                MazeInfo info = level.getGenerator().generate(this, i, dungeonSpawn, size, cloneVector(previous), offset.clone());
                 if (info == null)
                     continue;
 
@@ -194,7 +193,7 @@ public class Game implements IGame {
             if (farthestGame == null || game.getDungeonLoc().getX() > farthestGame.getDungeonLoc().getX())
                 farthestGame = game;
         }
-        return farthestGame == null ? 0 : farthestGame.getDungeonLoc().getX() + structure.getDungeonSize() + 50;
+        return farthestGame == null ? 0 : farthestGame.getDungeonLoc().getX() + structure.getDungeonSize() + 100;
     }
 
     public List<String> getPlayerNames() {
@@ -265,12 +264,18 @@ public class Game implements IGame {
         return random;
     }
 
-    public IGameLivingEntity getBoss() {
+    public List<IGameLivingEntity> getBoss() {
         return boss;
     }
 
-    public void setBoss(IGameLivingEntity boss) {
-        this.boss = boss;
+    public void addBoss(IGameLivingEntity boss) {
+        this.boss.add(boss);
+    }
+
+    public void removeBoss(IGameLivingEntity boss) {
+        if (boss == null || boss.getEntity() == null)
+            return;
+        this.boss.removeIf(b -> b != null && b.getEntity() != null && b.getEntity().getUniqueId().equals(boss.getEntity().getUniqueId()));
     }
 
     public int getLevelSpawnedMobs() {
@@ -367,14 +372,16 @@ public class Game implements IGame {
         ILevel level = structure.getLevels().get(currentLevel);
         IDungeonGenerator generator = level.getGenerator();
         MazeInfo info = generationInfos.get(currentLevel);
-        Location startPos = dungeonLoc.clone().add(
-                info.entrance().x + (double) (generator.getRoomSize() / 2 - 1),
+        Location startPos = dungeonSpawn.clone().add(
+                info.entrance().x + (double) (generator.getRoomSize() / 2),
                 0,
-                info.entrance().z + (double) (generator.getRoomSize() / 2 - 1));
-        Vector offset = new Vector(info.offset().getX() == 0 ? 0 : 1, 0, info.offset().getZ() == 0 ? 0 : 1);
+                info.entrance().z + (double) (generator.getRoomSize() / 2)
+        );
+        Vector offset = new Vector(info.offset().getX(), 0, info.offset().getZ());
 
         int highestFloorHeight = generator.getRoomHeight() - generator.getRoomHeight() / level.getFloors().size();
         startPos.subtract(offset).setY(info.entrance().y + highestFloorHeight);
+        System.out.println("OFFSET: X: " + offset.getX() + ", Z: " + offset.getZ());
         for (int i = highestFloorHeight; i < generator.getRoomHeight(); i++) {
             if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
                 player.teleport(startPos);
@@ -383,7 +390,6 @@ public class Game implements IGame {
             startPos.add(0, 1, 0);
         }
 
-//        player.teleport(dungeonStart);
         player.teleport(startPos);
     }
 
@@ -666,11 +672,14 @@ public class Game implements IGame {
             default -> new Vector2d(roomSize - bossRoomOffset, roomSize / 2D);
         };
 
-        return levelPosition.clone().add(
+        Location loc = levelPosition.clone().add(
                 bossRoomInfo.pos().x * generator.getRoomSize() + offset.x,
                 0,
                 bossRoomInfo.pos().y * generator.getRoomSize() + offset.y
         );
+
+        loc.setYaw(((bossRoomInfo.rotation() + 2) % 4) * 90F);
+        return loc;
     }
 
     public void spawnBoss() {
@@ -685,15 +694,22 @@ public class Game implements IGame {
                 0,
                 info.exit().z - 1 + generator.getRoomSize() / 2D);
         endPos.setY(info.exit().y);
-        broadcast(Text.format("game.boss.spawn", level.getBoss().getName()));
+        broadcast(Text.format("game.boss.spawn", level.getBoss().get(0).getName()));
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
             player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
             player.teleport(getBossRoomEntryLocation());
         });
-        boss = (GameLivingEntity) level.getBoss().spawn(endPos.clone().add(0, 1, 0), this, true, null);
-        entities.add(boss.getEntity());
+
+        Location bossSpawnLoc = endPos.clone().add(0, 1, 0);
+
+        level.getBoss().forEach(m -> {
+            IGameEntity entity = m.spawn(bossSpawnLoc, this, true, null);
+            if (entity == null) return;
+            entities.add(entity.getEntity());
+            addBoss((IGameLivingEntity) entity);
+        });
     }
 
     public void nextLevel() {
@@ -718,16 +734,15 @@ public class Game implements IGame {
         spawnPending();
 
         // Teleport players to the next level
-        Location newStart = dungeonLoc.clone().add(info.entrance().x, 0, info.entrance().z);
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
             if (gamePlayer.getState() == PlayerState.DEAD) {
-                gamePlayer.revive(null, newStart);
+                gamePlayer.revive(null, dungeonLoc);
                 gamePlayer.refillHealth();
                 structure.getEquipments().giveItems(player);
             } else if (gamePlayer.getState() == PlayerState.FAINTED) {
-                gamePlayer.revive(null, newStart);
+                gamePlayer.revive(null, dungeonLoc);
             }
             teleportToLevel(player);
         });
@@ -761,14 +776,16 @@ public class Game implements IGame {
 
     public void clearMobs() {
         entities.forEach(e -> {
-            if (e != null) e.remove();
+            if (e != null)
+                e.remove();
         });
         entities.clear();
 
-        if (boss != null) {
-            boss.getEntity().remove();
-            boss = null;
-        }
+        boss.forEach(b -> {
+            if (b.getEntity() != null)
+                b.getEntity().remove();
+        });
+        boss.clear();
     }
 
     public void broadcast(String message) {

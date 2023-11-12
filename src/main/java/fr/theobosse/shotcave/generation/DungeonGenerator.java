@@ -290,8 +290,6 @@ public class DungeonGenerator implements IDungeonGenerator {
         }
 
         int rotation = (bossRoomInfo.rotation() + 2) % 4;
-        System.out.println("Boss room rotation: " + rotation + ", AT POS: " + bossRoomInfo.pos().x * roomSize + ", " + bossRoomInfo.pos().y * roomSize);
-
         spawnRoom(game, spawnedRoom, rotation, dungeonSpawnLoc, bossRoomInfo.pos().x, bossRoomInfo.pos().y, bossRoomSize * roomSize);
     }
 

@@ -104,7 +104,7 @@ public class GameRunnable extends BukkitRunnable {
             }
 
             if (isCleared(level, percentageLeft) && !justCleared) {
-                if (level.getBoss() != null) {
+                if (!level.getBoss().isEmpty()) {
                     // Boss
                     state = LevelState.WAITING_BOSS;
                     game.changeBossRoom(true);
@@ -134,7 +134,7 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         if (state == LevelState.BOSS) {
-            if (game.getBoss() == null) {
+            if (game.getBoss().isEmpty()) {
                 // Game end after boss killed
                 if (game.getCurrentLevel() >= game.getStructure().getLevels().size() - 1) {
                     state = LevelState.ENDED;
@@ -170,15 +170,16 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         if (state.equals(LevelState.BOSS)) {
-            if (game.getBoss() == null)
+            if (game.getBoss().isEmpty())
                 return;
 
-            IMobConfig enemy = game.getBoss().getMobConfig();
+            IGameLivingEntity boss = game.getBoss().get(0);
+            IMobConfig enemy = boss.getMobConfig();
             game.getProgressBossBar().setColor(BarColor.RED);
 
-            if (enemy != null && game.getBoss() != null) {
-                game.getProgressBossBar().setProgress(game.getBoss().getHealth() / enemy.getMaxHealth());
-                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) game.getBoss().getHealth() + " ❤");
+            if (enemy != null && !game.getBoss().isEmpty()) {
+                game.getProgressBossBar().setProgress(boss.getHealth() / enemy.getMaxHealth());
+                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) boss.getHealth() + " ❤");
             } else {
                 game.getProgressBossBar().setProgress(0);
                 game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));

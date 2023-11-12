@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.objects.entities;
 
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.tools.DataContainer;
@@ -105,8 +106,10 @@ public class GameEntity implements IGameEntity {
     public void remove() {
         entity.remove();
         game.getEntities().removeIf(e -> e == null || e.isDead() || e.getUniqueId().equals(entity.getUniqueId()));
+
         if (isBoss())
-            game.setBoss(null);
+            game.removeBoss((IGameLivingEntity) this);
+
         if (isImportant())
             game.subRemainingMobs(1);
     }

@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.generation;
 
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.WallPattern;
@@ -8,6 +7,7 @@ import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.translation.Text;
@@ -28,7 +28,7 @@ public class Level implements ILevel {
     private final IDungeonGenerator generator;
     private final String name;
     private final String worldNameId;
-    private final IMobConfig boss;
+    private final List<IMobConfig> boss = new ArrayList<>();
     private final long worldTime;
     private final Material[] dungeonBlocks;
     private final List<IRoom>[] rooms = new List[RoomType.values().length];
@@ -44,13 +44,26 @@ public class Level implements ILevel {
 
         this.worldLevelName = section.getString("world-level-name", "");
         this.worldNameId = "world." + section.getString("world", "world");
-        this.boss = MobConfigManager.getConfigEntity(section.getString("boss", ""));
         this.worldTime = (long) section.getDouble("world-time", 1000);
         this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
         this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.noiseGenerator = new PerlinNoiseGenerator(42);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
+
+        if (section.contains("boss")) {
+            if (section.isString("boss")) {
+                IMobConfig bossMob = MobConfigManager.getConfigEntity(section.getString("boss", ""));
+                if (bossMob != null)
+                    this.boss.add(bossMob);
+            } else if (section.isList("boss")) {
+                for (String bossName : section.getStringList("boss")) {
+                    IMobConfig bossMob = MobConfigManager.getConfigEntity(bossName);
+                    if (bossMob == null) continue;
+                    this.boss.add(bossMob);
+                }
+            }
+        }
 
         loadFloors(section);
 
@@ -165,7 +178,7 @@ public class Level implements ILevel {
         return rooms;
     }
 
-    public IMobConfig getBoss() {
+    public List<IMobConfig> getBoss() {
         return boss;
     }
 

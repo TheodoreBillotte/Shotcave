@@ -170,9 +170,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         if (game == null)
             return;
 
-        IGameLivingEntity entity = game.getBoss();
-        if (entity != null)
-            entity.damage(null, 20000, DamageReason.UNKNOWN);
+        game.getBoss().forEach(b -> b.damage(null, 1000, DamageReason.UNKNOWN));
     }
 
     private void cmdTrims(Player player, String[] args) {
@@ -233,7 +231,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         if (game == null)
             return;
 
-        IGameLivingEntity entity = game.getBoss();
+        IGameLivingEntity entity = game.getBoss().get(0);
         if (entity != null)
             player.teleport(entity.getEntity().getLocation());
     }

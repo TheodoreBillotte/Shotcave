@@ -16,7 +16,9 @@ coalmine_1:
     boss-room-size: 5
     generator-type: SNAKE
 
-  boss : CorruptedMiner
+  boss:
+    - CorruptedMiner
+    - CorruptedMiner
   mob-spawn-chance: 2 # 3
   
   wall-pattern: PERLIN_NOISE

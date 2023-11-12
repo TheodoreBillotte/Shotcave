@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.api.game;
 
+import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import org.bukkit.Location;
 import org.bukkit.boss.BossBar;
@@ -43,7 +43,7 @@ public interface IGame {
     Location getDungeonLoc();
     Location getDungeonStart();
     Location getDungeonSpawn();
-    IGameLivingEntity getBoss();
+    List<IGameLivingEntity> getBoss();
     BossBar getProgressBossBar();
     ArmorStand getBeginningStartTutorial();
 
@@ -71,7 +71,6 @@ public interface IGame {
     void setCurrentLevel(int currentLevel);
     void setLevelSpawnedMobs(int levelSpawnedMobs);
     void setRemainingMobs(int remainingMobs);
-    void setBoss(IGameLivingEntity boss);
     void setMoney(int amount);
 
 
@@ -90,6 +89,8 @@ public interface IGame {
     void addEntity(Entity entity);
     void addMoney(int amount);
     void subMoney(int amount);
+    void addBoss(IGameLivingEntity boss);
+    void removeBoss(IGameLivingEntity boss);
 
 
       /////////////////////////////

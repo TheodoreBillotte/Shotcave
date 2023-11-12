@@ -188,7 +188,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             game.getEntities().addAll(loots);
 
             if (isBoss())
-                game.setBoss(null);
+                game.removeBoss(this);
 
             if (isImportant())
                 game.subRemainingMobs(1);

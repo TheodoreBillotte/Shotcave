@@ -292,6 +292,8 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public void setHealth(double health) {
         Player player = getPlayer();
         if (player == null) return;
+        GameMode gameMode = player.getGameMode();
+        if (gameMode == GameMode.CREATIVE || gameMode == GameMode.SPECTATOR) return;
         player.setHealth(health);
     }
 

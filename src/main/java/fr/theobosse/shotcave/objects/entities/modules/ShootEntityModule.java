@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
+import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.GameUtil;
@@ -56,7 +57,7 @@ public class ShootEntityModule extends GameEntityUpdateModule {
         mobLocation.setPitch(math.clamp(pitch, -45, 45));
         mobLocation.setYaw(mobLocation.getYaw() + (float) math.randDouble(-spread, spread));
 
-        gameEntity.getGame().newTravellingBullet(
+        new RaycastTravellingBullet(
                 mobLocation,
                 mobLocation.getDirection(),
                 range,

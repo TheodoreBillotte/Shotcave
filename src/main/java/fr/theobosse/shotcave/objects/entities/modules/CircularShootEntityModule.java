@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
+import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
@@ -66,7 +67,7 @@ public class CircularShootEntityModule extends GameEntityUpdateModule {
         for (double angle = 0; angle < Math.PI * 2; angle += step) {
             Vector shootDirection = new Vector(Math.cos(angle), 0, Math.sin(angle));
 
-            gameEntity.getGame().newTravellingBullet(
+            new RaycastTravellingBullet(
                     mobLocation,
                     shootDirection,
                     range,

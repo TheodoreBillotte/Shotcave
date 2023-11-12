@@ -1,8 +1,5 @@
 package fr.theobosse.shotcave.objects.weapons.raycast_gun;
 
-import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
@@ -15,7 +12,6 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.MainHand;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
@@ -77,14 +73,7 @@ public class RaycastGun extends Gun {
      */
     public void shootTravellingBullet(LivingEntity shooter, Vector shootDirection) {
         Location eyeLocation = shooter.getEyeLocation();
-        IGame game = GameManager.getGame(shooter);
-
-        if (game != null) {
-            game.newTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);
-        } else {
-            BukkitRunnable runnable = new RaycastTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);
-            runnable.runTaskTimer(Shotcave.instance, 0, 1);
-        }
+        new RaycastTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);
     }
 
     /**

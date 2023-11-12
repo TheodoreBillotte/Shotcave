@@ -3,14 +3,11 @@ package fr.theobosse.shotcave.api.game;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import org.bukkit.Location;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.util.Vector;
 
 import java.util.List;
 import java.util.Random;
@@ -115,6 +112,5 @@ public interface IGame {
     void broadcast(String message);
     void sendTitle(String title, String subtitle);
     void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut);
-    void newTravellingBullet(Location location, Vector direction, double range, RaycastGun gun, LivingEntity shooter);
 
 }

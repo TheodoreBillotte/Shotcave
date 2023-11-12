@@ -13,8 +13,6 @@ import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.ShopDisplay;
-import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
-import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.tools.Recti;
@@ -25,8 +23,10 @@ import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
-import org.bukkit.entity.*;
-import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import org.joml.Vector2d;
 import org.joml.Vector3i;
@@ -830,12 +830,6 @@ public class Game implements IGame {
         this.money += amount;
         this.lastCollectedMoneyAmount = amount;
         this.lastCollectedMoneyTimeMillis = System.currentTimeMillis();
-    }
-
-    public void newTravellingBullet(Location location, Vector direction, double range, RaycastGun gun, LivingEntity shooter) {
-        // TODO: have a list of runnables and go through them rather than creating a runnable every time
-        BukkitRunnable runnable = new RaycastTravellingBullet(location, direction, range, gun, shooter);
-        runnable.runTaskTimer(Shotcave.instance, 0, 1);
     }
 
     public void subMoney(int amount) {

@@ -21,7 +21,6 @@ import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.entities.modules.*;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.command.CommandExecutor;
@@ -104,7 +103,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public void onDisable() {
-        GameManager.getGames().forEach((name, game) -> game.end(true, EndCause.SERVER_SHUTDOWN));
+        GameManager.getGames().values().forEach(game -> game.end(true, EndCause.SERVER_SHUTDOWN));
     }
 
     private void setupShotCaveCommand() {

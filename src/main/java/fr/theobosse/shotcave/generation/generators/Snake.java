@@ -28,7 +28,10 @@ public class Snake extends Generator {
     }
 
     public MazeInfo generateMaze(GenerationRoomType[][] maze, Vector3i start) {
-        int x = start.x / generator.getRoomSize(), z = start.z / generator.getRoomSize(), i;
+        int x = start.x / generator.getRoomSize();
+        int z = start.z / generator.getRoomSize();
+        int i;
+
         Vector2i mov = new Vector2i(1, 0);
         Vector3i end = new Vector3i(0, 0, 0);
         Stack<MazeMove> stack = new Stack<>();

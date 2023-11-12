@@ -134,7 +134,7 @@ public class Game implements IGame {
 
             for (ILevel level : structure.getLevels()) {
                 IDungeonGenerator generator = level.getGenerator();
-                int size = structure.getDungeonSize() / startGenerator.getRoomSize();
+                int size = structure.getDungeonSize() / generator.getRoomSize();
                 dungeonSpawn.subtract(0, generator.getRoomHeight(), 0);
                 if (previous == null)
                     previous = new Vector3i(structure.getDungeonSize() / 2, dungeonSpawn.getBlockY(), structure.getDungeonSize() / 2);
@@ -143,10 +143,12 @@ public class Game implements IGame {
                     IDungeonGenerator previousGenerator = previousLevel.getGenerator();
 
                     // Calculate offset to reach the previous level exit
-                    int xPosToReach = previous.x + (previousGenerator.getRoomSize() / 2);
-                    int zPosToReach = previous.z + (previousGenerator.getRoomSize() / 2);
-                    int xOffset = xPosToReach - (xPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2) + (int) offset.getX());
-                    int zOffset = zPosToReach - (zPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2) + (int) offset.getZ());
+                    int xPosToReach = previous.x + (previousGenerator.getRoomSize() / 2) + (int) offset.getX();
+                    int zPosToReach = previous.z + (previousGenerator.getRoomSize() / 2) + (int) offset.getZ();
+
+                    int xOffset = xPosToReach - (xPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2));
+                    int zOffset = zPosToReach - (zPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2));
+
                     offset.setX(xOffset);
                     offset.setZ(zOffset);
                 }

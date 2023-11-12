@@ -13,6 +13,7 @@ import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.api.manager.GeneratorManager;
 import fr.theobosse.shotcave.game.Game;
 import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.tools.TextUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -32,7 +33,7 @@ import java.util.Random;
 
 public class DungeonGenerator implements IDungeonGenerator {
     private final Level level;
-    private final Random random;
+    private Random random;
     private final int dungeonRooms;
     private final int roomSize;
     private final int roomHeight;
@@ -54,7 +55,7 @@ public class DungeonGenerator implements IDungeonGenerator {
 
     public DungeonGenerator(Level level, ConfigurationSection section) {
         this.level = level;
-        this.random = new Random();
+        this.random = null;
 
         this.generatorType = section.getString("type", "SNAKE");
         this.dungeonRooms = section.getInt("dungeon-rooms", 100);
@@ -121,10 +122,13 @@ public class DungeonGenerator implements IDungeonGenerator {
 
     public MazeInfo generate(Game game, int floor, Location location, int size, Vector3i start, Vector offset) {
         GenerationRoomType[][] maze = new GenerationRoomType[size][size];
+        this.random = game.getRandom();
         Generator generator;
         clearMaze(maze);
 
         shopToSpawn = 1;
+
+        System.out.println("GENERATING FLOOR " + floor + " OF SIZE " + size + " STARTING AT " + TextUtil.vec3iToString(start) + " OFFSET " + TextUtil.vectorToString(offset));
 
         try {
             generator = GeneratorManager.getGenerator(generatorType).getConstructor(IDungeonGenerator.class).newInstance(this);

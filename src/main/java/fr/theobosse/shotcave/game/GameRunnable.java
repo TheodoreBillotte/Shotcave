@@ -69,8 +69,11 @@ public class GameRunnable extends BukkitRunnable {
 
             if (gameEntity instanceof IGameAlly ally && entity instanceof Mob mob) {
                 IGameLivingEntity target = EntityManager.getGameLivingEntity(mob.getTarget());
-                if (target == null || target.isAlly())
-                    mob.setTarget(GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange()).getLivingEntity());
+                if (target == null || target.isAlly()) {
+                    IGameLivingEntity newTarget = GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange());
+                    if (newTarget != null)
+                        mob.setTarget(newTarget.getLivingEntity());
+                }
             }
 
             // Make enemies use guns

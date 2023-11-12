@@ -103,7 +103,14 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public void onDisable() {
-        GameManager.getGames().values().forEach(game -> game.end(true, EndCause.SERVER_SHUTDOWN));
+        GameManager
+                .getGames()
+                .values()
+                .stream()
+                .toList()
+                .forEach(game ->
+                        game.end(true, EndCause.SERVER_SHUTDOWN)
+                );
     }
 
     private void setupShotCaveCommand() {

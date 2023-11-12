@@ -772,7 +772,7 @@ SquidGun:
 LaserDolphinGun:
     category: raycast
     max-ammo: 999999
-    damage: 0
+    damage: 4
     spread: 1
     cooldown: 25
     range: 10.0

@@ -36,9 +36,9 @@ public class LootEntryLootTable extends LootEntry {
             return;
         }
 
-        YamlConfiguration yamlConfig = Configs.getConfig("loots");
+        YamlConfiguration yamlConfig = Configs.getConfig("loottables");
         if (yamlConfig == null) {
-            LoggerUtil.warning("LootEntryLootTable.<init>: cannot find loots.yml. Aborting.");
+            LoggerUtil.warning("LootEntryLootTable.<init>: cannot find loottables.yml. Aborting.");
             return;
         }
         if (!yamlConfig.contains(lootTableId)) {

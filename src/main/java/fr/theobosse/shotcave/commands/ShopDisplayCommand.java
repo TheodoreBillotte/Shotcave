@@ -46,7 +46,7 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             return GameUtil.getCommandCompletions(args[0], "spawn", "block");
         } else if (args.length == 2) {
-            YamlConfiguration config = Configs.getConfig("loots");
+            YamlConfiguration config = Configs.getConfig("loottables");
             if (config == null) return null;
             return GameUtil.getCommandCompletions(args[1], config.getKeys(false));
         }

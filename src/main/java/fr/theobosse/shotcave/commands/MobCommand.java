@@ -41,7 +41,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
 
         if (1 <= args.length && args.length <= 2) {
             if (args[0].equals("@list")) {
-                YamlConfiguration config = Configs.getConfig("mobs");
+                YamlConfiguration config = Configs.getConfig("entities");
                 if (config != null) {
                     ArrayList<String> mobs = new ArrayList<>(config.getKeys(false));
                     Collections.sort(mobs);
@@ -83,7 +83,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
-            YamlConfiguration config = Configs.getConfig("mobs");
+            YamlConfiguration config = Configs.getConfig("entities");
             if (config == null) return null;
             ArrayList<String> mobs = new ArrayList<>(config.getKeys(false));
             mobs.add("@list");

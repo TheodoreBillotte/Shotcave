@@ -7,6 +7,7 @@ EmeraldCowHead:
 ZombieMinerHead:
   item:
     material: PLAYER_HEAD
+    material: PLAYER_HEAD
     skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
 
 CorruptedZombieMinerHead:
@@ -560,5 +561,20 @@ DebugChestplate:
   melee-damage: 1000
   cooldown-reduction: 100
   summon-life-duration: 500
+
+
+DebugStrongChestplate:
+  item:
+    material: LEATHER_CHESTPLATE
+    name: "§6Debug Chestplate"
+    color:
+      r: 255
+      g: 255
+      b: 255
+    trim:
+      pattern: EYE
+      material: DIAMOND
+  defense: 100
+  defense-toughness: 100
 
 

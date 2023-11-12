@@ -26,11 +26,11 @@ public class Configs {
     public static void loadConfig(String config, boolean exists) {
         if (configsFile.containsKey(config)) return;
         File file = new File(Shotcave.instance.getDataFolder() + "/" + config + ".yml");
-        if (!file.exists()) {
+        if (!file.exists() && !exists) {
             try {
                 file.createNewFile();
             } catch (IOException e) {
-                LoggerUtil.warning("Can't create the config " + config + ": " + e);
+                LoggerUtil.warning("Configs.loadConfig: Can't create the config " + config + ": " + e);
                 return;
             }
         }
@@ -56,7 +56,7 @@ public class Configs {
     public static YamlConfiguration getConfig(String config) {
         YamlConfiguration yamlConfig = configs.get(config);
         if (yamlConfig == null) {
-            LoggerUtil.warning("Config file '" + config + "' doesn't exist or cannot be accessed.");
+            LoggerUtil.warning("Configs.getConfig: Config file '" + config + "' doesn't exist or cannot be accessed.");
         }
         return yamlConfig;
     }

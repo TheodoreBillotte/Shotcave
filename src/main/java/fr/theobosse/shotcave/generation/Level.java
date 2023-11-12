@@ -77,7 +77,7 @@ public class Level implements ILevel {
         if (!section.contains("rooms")) return;
 
         for (String roomGroup : section.getStringList("rooms")) {
-            Configs.loadConfig("rooms/" + roomGroup, false);
+            Configs.loadConfig("rooms/" + roomGroup, true);
             ConfigurationSection groupConfig = Configs.getConfig("rooms/" + roomGroup);
             if (groupConfig == null) continue;
             for (String roomType : groupConfig.getKeys(false)) {

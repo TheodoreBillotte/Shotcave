@@ -52,10 +52,10 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Configs.register("config");
         Configs.register("weapons");
         Configs.register("armors");
-        Configs.register("mobs");
-        Configs.register("loots");
+        Configs.register("entities");
+        Configs.register("loottables");
         Configs.register("levels");
-        Configs.register("loot-crates");
+        Configs.register("lootcrates");
         Configs.register("games");
         Configs.register("chemistry/elements");
         Configs.register("chemistry/reactions");

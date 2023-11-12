@@ -24,8 +24,8 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
         if (!(sender instanceof Player player)) return false;
 
         if (args.length == 1) {
-            if (Configs.getConfig("loot-crates") == null) {
-                LoggerUtil.warnSenderAndLogger(sender, "§cloot-crates.yml doesn't exist, or cannot be accessed.");
+            if (Configs.getConfig("lootcrates") == null) {
+                LoggerUtil.warnSenderAndLogger(sender, "§clootcrates.yml doesn't exist, or cannot be accessed.");
                 return false;
             }
 
@@ -46,7 +46,7 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
-            YamlConfiguration config = Configs.getConfig("loot-crates");
+            YamlConfiguration config = Configs.getConfig("lootcrates");
             if (config == null) return null;
             ArrayList<String> loots = new ArrayList<>(config.getKeys(false));
             ArrayList<String> completions = new ArrayList<>();

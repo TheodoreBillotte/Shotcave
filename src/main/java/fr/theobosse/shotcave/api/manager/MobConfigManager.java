@@ -44,9 +44,9 @@ public class MobConfigManager {
     }
 
     public static void load() {
-        YamlConfiguration config = Configs.getConfig("mobs");
+        YamlConfiguration config = Configs.getConfig("entities");
         if (config == null) {
-            LoggerUtil.warning("Enemy.load: mobs.yml not found");
+            LoggerUtil.warning("Enemy.load: entitiesentities.yml not found");
             return;
         }
         mobConfigs.clear();

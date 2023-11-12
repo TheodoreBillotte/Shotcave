@@ -35,6 +35,6 @@ public class LootTableCommand implements CommandExecutor, TabCompleter {
     @Nullable
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        return GameUtil.getCommandCompletions(args[0], Objects.requireNonNull(Configs.getConfig("loots")).getKeys(false));
+        return GameUtil.getCommandCompletions(args[0], Objects.requireNonNull(Configs.getConfig("loottables")).getKeys(false));
     }
 }

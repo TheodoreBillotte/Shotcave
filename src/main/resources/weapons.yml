@@ -209,8 +209,14 @@ RaspberryBlaster:
   knockback: 1
   spread: 10
   number-bullets: 8
+  particle:
+    size: 0.4
+    color:
+      r: 0
+      g: 149
+      b: 233
   item:
-    material: STONE_HOE
+    material: DIAMOND_HOE
   sound:
     shoot:
       name: "ENTITY_GENERIC_EXPLODE"
@@ -295,7 +301,7 @@ FlameThrower:
     burn:
       duration: 100
   item:
-    material: "GOLDEN_AXE"
+    material: "GOLDEN_HOE"
   sound:
     shoot:
       name: "ITEM_FLINTANDSTEEL_USE"
@@ -455,7 +461,7 @@ PotatoCannon:
   cooldown: 8
   knockback: 0.5
   item:
-    material: "GOLDEN_SHOVEL"
+    material: "GOLDEN_AXE"
   sound:
     shoot:
       name: ENTITY_GENERIC_EXPLODE
@@ -651,7 +657,7 @@ WandOfTheHusk:
   durability: 100
   summon-mob: SuperHusk
   item:
-    material: "GREEN_CANDLE"
+    material: "GOLDEN_SHOVEL"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"
@@ -679,7 +685,7 @@ WandOfTheSilverfish:
   durability: 100
   summon-mob: SuperSilverfish
   item:
-    material: "END_ROD"
+    material: "STONE_SHOVEL"
   sound:
     shoot:
       name: "ENTITY_FIREWORK_ROCKET_BLAST"

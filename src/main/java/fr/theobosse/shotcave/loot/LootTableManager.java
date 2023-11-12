@@ -142,13 +142,13 @@ public class LootTableManager implements ILootTableManager {
     }
 
     public static ConfigurationSection getLootTableConfigById(String id) {
-        YamlConfiguration config = Configs.getConfig("loots");
+        YamlConfiguration config = Configs.getConfig("loottables");
         if (config == null) {
-            LoggerUtil.warning("LootTableManager.getLootConfigById: 'loots.yml' cannot be found");
+            LoggerUtil.warning("LootTableManager.getLootConfigById: 'loottables.yml' cannot be found");
             return null;
         }
         if (!config.contains(id)) {
-            LoggerUtil.warning("LootTableManager.getLootConfigById: field '" + id + "' does not exist in loots.yml");
+            LoggerUtil.warning("LootTableManager.getLootConfigById: field '" + id + "' does not exist in loottables.yml");
             return null;
         }
         return config.getConfigurationSection(id);

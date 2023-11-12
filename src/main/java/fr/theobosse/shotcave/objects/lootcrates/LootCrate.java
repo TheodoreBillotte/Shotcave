@@ -51,9 +51,9 @@ public abstract class LootCrate  implements ILootCrate {
     public abstract void open(Block block, LivingEntity opener);
 
     public static void load() {
-        YamlConfiguration config = Configs.getConfig("loot-crates");
+        YamlConfiguration config = Configs.getConfig("lootcrates");
         if (config == null) {
-            LoggerUtil.warning("LootCrate.load: loot-crates.yml not found");
+            LoggerUtil.warning("LootCrate.load: lootcrates.yml not found");
             return;
         }
         lootCrates.clear();
@@ -136,7 +136,7 @@ public abstract class LootCrate  implements ILootCrate {
         Block block = loc.getBlock();
         if (!(block.getState() instanceof TileState tileState)) {
             LoggerUtil.warning("LootCrate.create: loot crate block material is not of type TileState! Please " +
-                    "use a block in the 'loot-crates.yml' config file that is an instance of TileState, like a barrel, " +
+                    "use a block in the 'lootcrates.yml' config file that is an instance of TileState, like a barrel, " +
                     "chest, etc. Aborting creation of loot crate.");
             return;
         }

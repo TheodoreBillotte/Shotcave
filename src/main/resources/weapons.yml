@@ -748,7 +748,8 @@ GlowSquidGun:
   range-randomness: 1.0
   ammo-per-shot: 1
   bullet-speed: 2.0
-  ray-particle: GLOW_SQUID_INK
+  particle:
+    type: GLOW_SQUID_INK
   item:
     material: "GLOW_INK_SAC"
 
@@ -763,7 +764,8 @@ SquidGun:
   range-randomness: 1.0
   ammo-per-shot: 1
   bullet-speed: 2.0
-  ray-particle: SQUID_INK
+  particle:
+    type: SQUID_INK
   item:
     material: "INK_SAC"
 
@@ -778,6 +780,7 @@ LaserDolphinGun:
     range-randomness: 1.0
     ammo-per-shot: 1
     bullet-speed: 2.0
-    ray-particle: DOLPHIN
+    particle:
+      type: BUBBLE_POP
     item:
         material: "COD"

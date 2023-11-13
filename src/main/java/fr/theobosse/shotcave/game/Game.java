@@ -136,25 +136,34 @@ public class Game implements IGame {
                 IDungeonGenerator generator = level.getGenerator();
                 int size = structure.getDungeonSize() / generator.getRoomSize();
                 dungeonSpawn.subtract(0, generator.getRoomHeight(), 0);
-                if (previous == null)
-                    previous = new Vector3i(structure.getDungeonSize() / 2, dungeonSpawn.getBlockY(), structure.getDungeonSize() / 2);
 
-                if (previousLevel != null) {
+                int xStartPos;
+                int zStartPos;
+
+                if (previous == null) {
+                    xStartPos = (structure.getDungeonSize() / 2) / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2);
+                    zStartPos = (structure.getDungeonSize() / 2) / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2);
+                    previous = new Vector3i(xStartPos, dungeonSpawn.getBlockY(), zStartPos);
+                } else {
+                    assert previousLevel != null;
                     IDungeonGenerator previousGenerator = previousLevel.getGenerator();
 
                     // Calculate offset to reach the previous level exit
                     int xPosToReach = previous.x + (previousGenerator.getRoomSize() / 2) + (int) offset.getX();
                     int zPosToReach = previous.z + (previousGenerator.getRoomSize() / 2) + (int) offset.getZ();
 
-                    int xOffset = xPosToReach - (xPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2));
-                    int zOffset = zPosToReach - (zPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2));
+                    xStartPos = xPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2);
+                    zStartPos = zPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2);
+
+                    int xOffset = xPosToReach - xStartPos;
+                    int zOffset = zPosToReach - zStartPos;
 
                     offset.setX(xOffset);
                     offset.setZ(zOffset);
                 }
 
                 previous.y = dungeonSpawn.getBlockY();
-                MazeInfo info = level.getGenerator().generate(this, i, dungeonSpawn, size, cloneVector(previous), offset.clone());
+                MazeInfo info = level.getGenerator().generate(this, i, dungeonSpawn, size, new Vector3i(xStartPos, previous.y, zStartPos), offset.clone());
                 if (info == null)
                     continue;
 
@@ -204,10 +213,6 @@ public class Game implements IGame {
             playerNames.add(gamePlayer.getName());
         }
         return playerNames;
-    }
-
-    private Vector3i cloneVector(Vector3i vector) {
-        return new Vector3i(vector.x, vector.y, vector.z);
     }
 
     public GameState getState() {
@@ -374,16 +379,17 @@ public class Game implements IGame {
         ILevel level = structure.getLevels().get(currentLevel);
         IDungeonGenerator generator = level.getGenerator();
         MazeInfo info = generationInfos.get(currentLevel);
+
         Location startPos = dungeonSpawn.clone().add(
-                info.entrance().x + (double) (generator.getRoomSize() / 2),
+                info.entrance().x,
                 0,
-                info.entrance().z + (double) (generator.getRoomSize() / 2)
+                info.entrance().z
         );
         Vector offset = new Vector(info.offset().getX(), 0, info.offset().getZ());
 
         int highestFloorHeight = generator.getRoomHeight() - generator.getRoomHeight() / level.getFloors().size();
-        startPos.subtract(offset).setY(info.entrance().y + highestFloorHeight);
-        System.out.println("OFFSET: X: " + offset.getX() + ", Z: " + offset.getZ());
+        startPos.add(offset).setY(info.entrance().y + highestFloorHeight);
+
         for (int i = highestFloorHeight; i < generator.getRoomHeight(); i++) {
             if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
                 player.teleport(startPos);
@@ -535,8 +541,10 @@ public class Game implements IGame {
                 gamePlayer.getCorpse().getRunnable().stop();
         });
 
-        if (runnable != null && !runnable.isCancelled() && state == GameState.IN_GAME)
-            runnable.cancel();
+        try {
+            if (runnable != null && state == GameState.IN_GAME)
+                runnable.cancel();
+        } catch (IllegalStateException ignored) {}
         state = GameState.ENDING;
 
         // Call the end event

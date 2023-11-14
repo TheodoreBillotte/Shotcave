@@ -244,7 +244,6 @@ public class EnemiesEvent implements Listener {
             if (damagerDist > currTargetDist) return;
         }
 
-        System.out.println("Retargeting " + victim.getName() + " to " + enemy.getLivingEntity().getName());
         victim.setTarget(enemy.getLivingEntity());
     }
 }

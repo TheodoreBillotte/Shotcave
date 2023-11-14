@@ -237,6 +237,9 @@ public class EnemiesEvent implements Listener {
 
         LivingEntity currentTarget = victim.getTarget();
 
+        if (!event.getGameLivingEntity().isDamageInteractionLegal(enemy.getLivingEntity()))
+            return;
+
         if (currentTarget != null) {
             double currTargetDist = currentTarget.getLocation().distance(victim.getLocation());
             double damagerDist = enemy.getLivingEntity().getLocation().distance(victim.getLocation());

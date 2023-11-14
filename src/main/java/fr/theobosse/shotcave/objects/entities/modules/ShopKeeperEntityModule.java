@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import org.bukkit.configuration.ConfigurationSection;
@@ -41,9 +41,6 @@ public class ShopKeeperEntityModule extends GameEntityModule {
 
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event) {
-        if (event.getGamePlayerDamager() == null)
-            return;
-
         IDataContainer data = event.getGameEntity().getDataContainer();
         if (data.getBoolean("is-mad"))
             return;

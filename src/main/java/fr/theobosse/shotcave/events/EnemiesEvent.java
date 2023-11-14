@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.events;
 
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
@@ -221,5 +222,29 @@ public class EnemiesEvent implements Listener {
         bulletData.setString("id", enemy.getId());
         bulletData.setDouble("damage", enemy.getDamage());
         bulletData.setBoolean("is-enemy", true);
+    }
+
+    @EventHandler
+    public void onEnemyDamaged(GameLivingEntityDamagedEvent event) {
+        if (event.isCancelled()) return;
+        if (event.getReason().equals(DamageReason.NATURAL)) return;
+
+        IGameLivingEntity enemy = event.getLivingEntityDamager();
+        if (enemy == null) return;
+
+        if (!(event.getGameLivingEntity().getLivingEntity() instanceof Mob victim))
+            return;
+
+        LivingEntity currentTarget = victim.getTarget();
+
+        if (currentTarget != null) {
+            double currTargetDist = currentTarget.getLocation().distance(victim.getLocation());
+            double damagerDist = enemy.getLivingEntity().getLocation().distance(victim.getLocation());
+
+            if (damagerDist > currTargetDist) return;
+        }
+
+        System.out.println("Retargeting " + victim.getName() + " to " + enemy.getLivingEntity().getName());
+        victim.setTarget(enemy.getLivingEntity());
     }
 }

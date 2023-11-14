@@ -496,7 +496,7 @@ SuperWolf:
   entity-type: WOLF
   is-enemy: false
   is-headshottable: false
-  lifetime: 200
+  lifespan: 200
 
 SuperPufferfish:
   hp: 4
@@ -519,7 +519,7 @@ SuperHusk:
   knockback: 0.3
   entity-type: HUSK
   is-enemy: false
-  lifetime: 1000
+  lifespan: 1000
   is-headshottable: true
   main:
     type: WEAPON
@@ -874,7 +874,7 @@ BabySpiderBroodmother:
   entity-type: CAVE_SPIDER
   is-enemy: true
   loot-id: loot-generic
-  lifetime: 250
+  lifespan: 250
   is-headshottable: false
 
 BeeQueen:
@@ -988,7 +988,7 @@ BabySlimeSpore:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  lifetime: 250
+  lifespan: 250
 
 LaserDolphin:
     hp: 150

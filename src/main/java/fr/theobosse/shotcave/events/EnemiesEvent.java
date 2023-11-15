@@ -64,9 +64,9 @@ public class EnemiesEvent implements Listener {
             if (!success)
                 return;
         } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
-            // Called when Enemy.damage is called manually (for example, a raycast gun shoots a player, etc.)
-            // For now, this intentionally does nothing.
-            // For the onDamage call, see Enemy.damage
+            // Called when GameLivingEntity.damage is called manually (for example, a raycast gun shoots a player, etc.)
+            // For now, this intentionally does nothing, because when GameLivingEntity.damage is called, it
+            // automatically calls onDamage.
             assert true;
         } else {
             // Other natural damage causes

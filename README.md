@@ -27,7 +27,7 @@ Players can explore 4 worlds that are made of 3 floors each.
 
 ![](readme/img/world_mushroomcave.png)
 
-**World 3** · A mysterious rusty pipe network
+**World 3** ·  A mysterious industrial aquifer
 
 ![](readme/img/world_aquifer.png)
 
@@ -98,7 +98,6 @@ This structure is designed to keep players working together: while the best stra
 
 ![](readme/img/level_map.png)
 
-![](readme/img/level_shop.png)
 
 #### Shops
 
@@ -106,17 +105,29 @@ Every level has a chance to have a shop. Money is shared between all players, so
 
 If you hurt the shopkeeper, he will chase you aggressively. If you manage to kill him, he will drop a large amount of money.
 
-![](readme/img/level_door.png)
+![](readme/img/level_shop.png)
+
 
 #### Locked paths
 
 Some secondary branches require a key to be opened. These keys can unlock paths containing special treasure rooms at the end.
+
+![](readme/img/level_door.png)
+
+#### Floors
+
+Levels can be composed of multiple floors with different entities on each floor and a different spawn chance for mobs.
+
+![](readme/img/level_floors.png)
+
 
 ### Cooperation
 
 #### Fainting
 
 If a player loses all their health, they will faint. Other players will then have 30 seconds to revive them. If a player is revived, they will not lose their equipment, but they will only have 2 HP. Otherwise, they will die and will only be revived until the next level, without their previously earned equipment.
+
+![](readme/img/todo.png)
 
 # Technical Description
 
@@ -136,17 +147,40 @@ For this plugin, we use a lot of YAML configuration files, which makes it easy t
 
 We made config files for:
 
-- Games: to configure properties of a game, like the world to spawn the dungeon in, the dungeon size, the levels that should spawn in the dungeon, the default equipment, and many more properties.
+- **Games**: to configure properties of a game, like the world to spawn the dungeon in, the dungeon size, the levels that should spawn in the dungeon, the default equipment, and many more properties.
 
-- Levels: with configurable generation parameters, like the blocks and rooms used during level generation and the enemies to spawn.
+- **Levels**: with configurable generation parameters, like the blocks and rooms used during level generation and the enemies to spawn.
 
-- Enemies: with configurable properties for the entity, like entity type, max HP, damage dealt, loot table, armor and equipment, custom entity class (for example, Mother Spiders spawn baby spiders on death) and many others properties for entity customization.
+- **Enemies**: with configurable properties for the entity, like entity type, max HP, damage dealt, loot table, armor and equipment, custom entity class (for example, Mother Spiders spawn baby spiders on death) and many others properties for entity customization.
 
-- Weapons: projectile type, max ammo, damage, cooldown, range, weapon item and previously mentioned properties.
+- **Weapons**: projectile type, max ammo, damage, cooldown, range, weapon item and previously mentioned properties.
 
-- Armors: item type, all the default minecraft properties like defense, speed, health. In addition, other bonus stats like damage boost, cooldown reduction...
+- **Armors**: item type, all the default minecraft properties like defense, speed, health. In addition, other bonus stats like damage boost, cooldown reduction...
 
-- Loot tables: configurable items and their probability. Every item can either have a probability of dropping or a weight, depending on the randomization type.
+- **Loot tables**: configurable items and their probability. Every item can either have a probability of dropping or a weight, depending on the randomization type.
 
-- Loot crates: the block, the loot table used for it, the crate type if it spawn entities and the sounds that are played on block break.
+- **Loot crates**: the block, the loot table used for it, the crate type if it spawn entities and the sounds that are played on block break.
 
+## API
+### Global information
+An API has been developed to allow any server owner to customize the plugin as he wishes. It allows developers to modify the dungeon generation, the mobs and the game itself using events.
+
+**Note:** There is no documentation for now but it is planned for release 🙂
+
+### Interfaces
+There is an interface for each class of our game, you can use them to access data of the game or call an action to play in the game chen you want.
+
+### Events
+There are events for every action that can happen during the game, like the start, end, or entity damaged by something or entity died / killed or player events like collect item event (it can be ammo, money, weapon or something else..).
+Events are really useful if you want to modify an action during the game, like if a player takes damage you can play an animation or send a message to mates for help.
+
+### Modules
+#### Description
+Modules are objects used to modify a specific aspect of the game, like the generation or mobs.
+
+#### Generation Module
+With these modules you can modify the dungeon generation as you wish, like the generation algorithm that places the rooms in the world, or blocks that spawn inside rooms as we do for crates, entities spawners or shop displays for exemples.
+
+#### Entities Module
+With these modules you can fully customize the mob behavior, like for the TNT Zombie who, when killed, explodes and if he takes explosion damage, he explodes too.
+Entities modules are like an event wrapper but much more easy-to-use for game designers because it’s enabled  from the entity's configuration. If an entity contains the module, the module is enabled for this kind of entity.

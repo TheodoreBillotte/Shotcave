@@ -1,6 +1,7 @@
-package fr.theobosse.shotcave.objects.collectibles;
+package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.objects.collectibles.*;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -25,6 +26,7 @@ public class CollectibleManager {
         collectibles.put("health", new Health());
         collectibles.put("money", new Money());
         collectibles.put("key", new Key());
+        collectibles.put("armor", new ArmorCollectible());
     }
 
     public static boolean collectibleExists(String collectibleId) {
@@ -141,5 +143,15 @@ public class CollectibleManager {
     public static Item dropCollectibleItem(Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("item");
         return collectibles.get("item").dropItem(location, 1, itemStack, showNameTags);
+    }
+
+
+    public static ItemStack getKeyItemItem(int amount) {
+        assert collectibles.containsKey("armor");
+        return collectibles.get("armor").getItemStack(amount);
+    }
+    public static Item dropArmorItem(Location location, ItemStack itemStack, boolean showNameTags) {
+        assert collectibles.containsKey("armor");
+        return collectibles.get("armor").dropItem(location, 1, itemStack, showNameTags);
     }
 }

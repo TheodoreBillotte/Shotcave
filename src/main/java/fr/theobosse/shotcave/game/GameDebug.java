@@ -4,15 +4,11 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.game.GameStartEvent;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.GameState;
-import fr.theobosse.shotcave.api.game.ILevel;
-import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.errors.NotAGameEntityException;
+import fr.theobosse.shotcave.exceptions.NotAGameEntityException;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.entity.*;
 
 import java.util.logging.Level;

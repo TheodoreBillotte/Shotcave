@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;

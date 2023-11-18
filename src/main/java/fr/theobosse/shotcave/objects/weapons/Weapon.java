@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.objects.weapons;
 
+import fr.theobosse.shotcave.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
@@ -12,7 +13,6 @@ import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.chemistry.Element;
 import fr.theobosse.shotcave.chemistry.GameEffect;
 import fr.theobosse.shotcave.chemistry.GameEffectParameters;
-import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.tools.ItemBuilder;
@@ -155,7 +155,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
             return;
         }
 
-        damager.setCooldown(itemStack.getType(), (int) Math.max(getMeleeCooldown() * (1 - Armor.getAttackSpeedIncrease(damager) / 100), 0));
+        damager.setCooldown(itemStack.getType(), (int) Math.max(getMeleeCooldown() * (1 - ArmorManager.getAttackSpeedIncrease(damager) / 100), 0));
 
         Location damageLocation = GameUtil.raytraceDamageLocation(damager, victim);
         DamageReason damageReason = this.getMeleeDamageReason();

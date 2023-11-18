@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.loot.loot_entries;
 
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;

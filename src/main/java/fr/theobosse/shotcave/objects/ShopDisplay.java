@@ -8,7 +8,7 @@ import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;

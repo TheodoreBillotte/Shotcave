@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.errors.NotAGameEntityException;
+import fr.theobosse.shotcave.exceptions.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.entities.GameAlly;
 import fr.theobosse.shotcave.objects.entities.GameEnemy;
 import fr.theobosse.shotcave.objects.entities.GameEntity;

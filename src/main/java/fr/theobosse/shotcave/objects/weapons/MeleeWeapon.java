@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons;
 
+import fr.theobosse.shotcave.ArmorManager;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -51,6 +51,6 @@ public class MeleeWeapon extends Weapon {
 
     @Override
     protected double getArmorDamageBoost(LivingEntity shooter) {
-        return Armor.getBulletDamage(shooter);
+        return ArmorManager.getBulletDamage(shooter);
     }
 }

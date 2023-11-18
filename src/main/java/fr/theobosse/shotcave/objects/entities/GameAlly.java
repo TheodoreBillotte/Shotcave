@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.objects.entities;
 import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.errors.NotAGameEntityException;
+import fr.theobosse.shotcave.exceptions.NotAGameEntityException;
 import org.bukkit.entity.Entity;
 
 public class GameAlly extends GameLivingEntity implements IGameAlly {

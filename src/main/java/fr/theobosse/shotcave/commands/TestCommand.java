@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.commands;
 
+import fr.theobosse.shotcave.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
@@ -8,9 +9,7 @@ import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.objects.Armor;
-import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.*;
@@ -100,7 +99,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     private void cmdDropArmors(Player player, String[] args) {
         YamlConfiguration config = Configs.getConfig("armors");
         for (String id : Objects.requireNonNull(config).getKeys(false)) {
-            player.getWorld().dropItem(player.getLocation(), Armor.armors.get(id).build());
+            player.getWorld().dropItem(player.getLocation(), ArmorManager.armors.get(id).build());
         }
     }
 

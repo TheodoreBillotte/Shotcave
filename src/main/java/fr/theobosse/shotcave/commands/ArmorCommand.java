@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.objects.Armor;
+import fr.theobosse.shotcave.ArmorManager;
+import fr.theobosse.shotcave.objects.armor.Armor;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
@@ -28,7 +29,7 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length >= 2) {
-            Armor am = Armor.getArmor(args[0]);
+            Armor am = ArmorManager.getArmor(args[0]);
             Player p = Bukkit.getPlayer(args[1]);
 
             if (am == null) {
@@ -43,11 +44,11 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
 
             p.getInventory().addItem(am.build());
         } else if (args.length == 1) {
-            Armor am = Armor.getArmor(args[0]);
+            Armor am = ArmorManager.getArmor(args[0]);
 
             if (args[0].equals("*")) {
-                for (String amKey: Armor.armors.keySet()) {
-                    playerSender.getInventory().addItem(Armor.armors.get(amKey).build());
+                for (String amKey: ArmorManager.armors.keySet()) {
+                    playerSender.getInventory().addItem(ArmorManager.armors.get(amKey).build());
                 }
                 return true;
             }

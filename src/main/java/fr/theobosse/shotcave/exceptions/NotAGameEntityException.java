@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.errors;
+package fr.theobosse.shotcave.exceptions;
 
 public class NotAGameEntityException extends Exception {
 

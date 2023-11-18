@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.objects.entities;
 
 import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
-import fr.theobosse.shotcave.errors.NotAGameEntityException;
-import fr.theobosse.shotcave.errors.NotAnEnemyException;
+import fr.theobosse.shotcave.exceptions.NotAGameEntityException;
+import fr.theobosse.shotcave.exceptions.NotAnEnemyException;
 import org.bukkit.entity.Entity;
 
 public class GameEnemy extends GameLivingEntity implements IGameEnemy {

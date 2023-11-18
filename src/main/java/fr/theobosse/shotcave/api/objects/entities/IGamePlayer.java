@@ -2,10 +2,14 @@ package fr.theobosse.shotcave.api.objects.entities;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
+import fr.theobosse.shotcave.exceptions.CannotWearArmorException;
 import fr.theobosse.shotcave.game.death.Corpse;
+import fr.theobosse.shotcave.objects.armor.Armor;
+import fr.theobosse.shotcave.objects.armor.ArmorSlot;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
@@ -56,4 +60,15 @@ public interface IGamePlayer extends IGameAlly {
     boolean giveWeapon(ItemStack itemStack);
     boolean giveItem(ItemStack itemStack);
 
+    /**
+     * Swaps with armor given as parameter and returns the previously worn armor, or null if there was none. Calls
+     * to this function should decide what happens to the returned value and what happens if the armor cannot be worn.
+     * @param itemStack The armor to swap with.
+     * @return The previously worn armor, an ItemStack with air if there was no armor previously worn, or null if there was a problem when swapping.
+     * @throws CannotWearArmorException Thrown if the provided armor is invalid.
+     */
+    ItemStack swapArmor(ItemStack itemStack) throws CannotWearArmorException;
+    ItemStack swapArmor(ItemStack itemStack, Armor armor) throws CannotWearArmorException;
+    void setArmor(ArmorSlot slot, EntityEquipment equipment, ItemStack itemStack) throws CannotWearArmorException;
+    ItemStack getArmor(ArmorSlot slot, EntityEquipment equipment);
 }

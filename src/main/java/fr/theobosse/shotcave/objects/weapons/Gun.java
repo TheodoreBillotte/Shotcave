@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.objects.weapons;
 
+import fr.theobosse.shotcave.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.GameManager;
@@ -7,7 +8,6 @@ import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.sounds.ISoundPlayer;
 import fr.theobosse.shotcave.api.objects.weapons.IGun;
 import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tools.ItemLore;
 import fr.theobosse.shotcave.translation.Text;
@@ -142,7 +142,7 @@ public abstract class Gun extends Weapon implements IGun {
 
         // Reset cooldown
         if (shooter instanceof Player player)
-            player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - Armor.getCooldownReduction(shooter) / 100)), 0));
+            player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - ArmorManager.getCooldownReduction(shooter) / 100)), 0));
         return true;
     }
 
@@ -234,7 +234,7 @@ public abstract class Gun extends Weapon implements IGun {
 
     @Override
     protected double getArmorDamageBoost(LivingEntity shooter) {
-        return Armor.getBulletDamage(shooter);
+        return ArmorManager.getBulletDamage(shooter);
     }
 
     public int getMaxAmmo() {

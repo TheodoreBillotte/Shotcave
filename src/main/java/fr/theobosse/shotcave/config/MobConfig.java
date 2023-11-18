@@ -11,7 +11,7 @@ import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.manager.*;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.chemistry.Element;
-import fr.theobosse.shotcave.errors.NotAGameEntityException;
+import fr.theobosse.shotcave.exceptions.NotAGameEntityException;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.Gun;
@@ -19,7 +19,6 @@ import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -29,7 +28,6 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3d;
 
 import java.util.ArrayList;
 

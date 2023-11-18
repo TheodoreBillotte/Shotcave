@@ -1,5 +1,7 @@
 package fr.theobosse.shotcave.game;
 
+import com.mojang.datafixers.types.Func;
+import fr.theobosse.shotcave.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDeathEvent;
@@ -8,9 +10,12 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerReviveEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.errors.NotAGameEntityException;
+import fr.theobosse.shotcave.exceptions.CannotWearArmorException;
+import fr.theobosse.shotcave.exceptions.NotAGameEntityException;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.CorpseSummoner;
+import fr.theobosse.shotcave.objects.armor.Armor;
+import fr.theobosse.shotcave.objects.armor.ArmorSlot;
 import fr.theobosse.shotcave.objects.entities.GameAlly;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import fr.theobosse.shotcave.api.manager.GameManager;
@@ -18,15 +23,21 @@ import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.lang.reflect.Method;
 import java.util.HashMap;
-import java.util.logging.Logger;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class GamePlayer extends GameAlly implements IGamePlayer {
 
@@ -279,6 +290,54 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
         HashMap<Integer, ItemStack> result = player.getInventory().addItem(itemStack);
         return result.isEmpty();
+    }
+
+    @Override
+    public ItemStack swapArmor(ItemStack itemStack) throws CannotWearArmorException {
+        Armor armor = ArmorManager.getArmor(itemStack);
+        if (armor == null) {
+            throw new CannotWearArmorException("Invalid armor");
+        }
+
+        return swapArmor(itemStack, armor);
+    }
+
+    @Override
+    public ItemStack swapArmor(ItemStack itemStack, @NotNull Armor armor) throws CannotWearArmorException {
+        Player player = getPlayer();
+        if (player == null)
+            throw new CannotWearArmorException("Invalid player");
+
+        EntityEquipment equipment = player.getEquipment();
+        if (equipment == null)
+            throw new CannotWearArmorException("Equipment is null");
+
+        ItemStack oldArmor = getArmor(armor.getSlot(), equipment);
+        setArmor(armor.getSlot(), equipment, itemStack);
+
+        LoggerUtil.broadcast("equipment " + oldArmor);
+        return oldArmor;
+    };
+
+    public void setArmor(ArmorSlot slot, EntityEquipment equipment, ItemStack itemStack) throws CannotWearArmorException {
+        switch (slot) {
+            case HELMET -> equipment.setHelmet(itemStack);
+            case CHESTPLATE -> equipment.setChestplate(itemStack);
+            case LEGGINGS -> equipment.setLeggings(itemStack);
+            case BOOTS -> equipment.setBoots(itemStack);
+            default -> throw new CannotWearArmorException("Cannot wear armor of type '" + itemStack.getType());
+        }
+    }
+
+    @Nullable
+    public ItemStack getArmor(ArmorSlot slot, EntityEquipment equipment) {
+        return switch (slot) {
+            case HELMET -> equipment.getHelmet();
+            case CHESTPLATE -> equipment.getChestplate();
+            case LEGGINGS -> equipment.getLeggings();
+            case BOOTS -> equipment.getBoots();
+            default -> null;
+        };
     }
 
     @Override

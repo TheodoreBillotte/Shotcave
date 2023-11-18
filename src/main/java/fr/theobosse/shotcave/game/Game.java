@@ -11,7 +11,7 @@ import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.errors.NotAGameEntityException;
+import fr.theobosse.shotcave.exceptions.NotAGameEntityException;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import fr.theobosse.shotcave.tools.LoggerUtil;

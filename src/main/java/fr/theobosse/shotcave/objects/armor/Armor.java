@@ -1,30 +1,23 @@
-package fr.theobosse.shotcave.objects;
+package fr.theobosse.shotcave.objects.armor;
 
+import fr.theobosse.shotcave.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.objects.IArmor;
-import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.ItemBuilder;
 import fr.theobosse.shotcave.tools.ItemLore;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
-import javax.annotation.Nullable;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Function;
 
 public class Armor extends ItemStack implements IArmor {
-
-    public static final HashMap<String, Armor> armors = new HashMap<>();
     private final ConfigurationSection configSection;
+    private final ItemStack itemStack;
     private final double speed;
     private final double defense;
     private final double defenseToughness;
@@ -37,11 +30,18 @@ public class Armor extends ItemStack implements IArmor {
     private final String id;
     private String name;
     private final List<String> lore;
+    private final ArmorSlot slot;
 
 
     public Armor(ConfigurationSection config) {
         this.configSection = config;
         this.id = config.getCurrentPath();
+        this.itemStack = this.getItemStack();
+        this.slot = ArmorManager.getArmorSlot(this.itemStack.getType());
+        if (this.slot == ArmorSlot.INVALID) {
+            LoggerUtil.warning("Armor.<init>: armor with material '"+ this.itemStack.getType() + "' is not valid");
+        }
+
         this.defense = config.getDouble("defense", 1);
         this.defenseToughness = config.getDouble("defense-toughness", 0);
         this.speed = config.getDouble("speed", 0);
@@ -66,159 +66,11 @@ public class Armor extends ItemStack implements IArmor {
         this.name = itemSection.getString("name");
     }
 
-    public static Armor getArmor(String id) {
-        if (id == null) return null;
-        if (!armors.containsKey(id)) {
-            LoggerUtil.warning("Armor.getArmor: cannot find armor with id '" + id + "', returning null");
-            return null;
-        }
-        return armors.get(id);
-    }
-
-    public static void load() {
-        YamlConfiguration config = Configs.getConfig("armors");
-        if (config == null) {
-            LoggerUtil.warning("Armor.load: no armors.yml file found. Aborting loading of armors.");
-            return;
-        }
-        armors.clear();
-        for (String id : config.getKeys(false)) {
-            ConfigurationSection configSection = config.getConfigurationSection(id);
-            if (configSection == null)
-                continue;
-
-            Armor armor = new Armor(configSection);
-            armors.put(id, armor);
-        }
-    }
-
-    public static boolean isArmor(ItemStack itemStack) {
-        DataContainer dataContainer = new DataContainer(itemStack);
-        if (!dataContainer.containsString("type"))
-            return false;
-        return dataContainer.getString("type").equals("armor");
-    }
-
-    @Nullable
-    public static Armor getHelmet(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        return getArmor(entity.getEquipment().getHelmet());
-    }
-
-    @Nullable
-    public static Armor getChestplate(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        return getArmor(entity.getEquipment().getChestplate());
-    }
-
-    @Nullable
-    public static Armor getLeggings(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        return getArmor(entity.getEquipment().getLeggings());
-    }
-
-    @Nullable
-    public static Armor getBoots(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        return getArmor(entity.getEquipment().getBoots());
-    }
-
-    @Nullable
-    public static Armor getArmor(ItemStack itemStack) {
-        if (itemStack == null || !Armor.isArmor(itemStack))
-            return null;
-
-        DataContainer dataContainer = new DataContainer(itemStack);
-        String id = dataContainer.getString("id");
-
-        if (id == null)
-            return null;
-
-        return getArmor(id);
-    }
-
-    @Nullable
-    public static DataContainer getHelmetData(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        ItemStack itemStack = entity.getEquipment().getHelmet();
-        return getArmorData(itemStack);
-    }
-
-    @Nullable
-    public static DataContainer getChestplateData(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        ItemStack itemStack = entity.getEquipment().getChestplate();
-        return getArmorData(itemStack);
-    }
-
-    @Nullable
-    public static DataContainer getLeggingsData(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        ItemStack itemStack = entity.getEquipment().getLeggings();
-        return getArmorData(itemStack);
-    }
-
-    @Nullable
-    public static DataContainer getBootsData(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        ItemStack itemStack = entity.getEquipment().getBoots();
-        return getArmorData(itemStack);
-    }
-
-    @Nullable
-    public static DataContainer getArmorData(ItemStack itemStack) {
-        if (itemStack == null) return null;
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null || !isArmor(itemStack))
-            return null;
-        return new DataContainer(itemStack);
-    }
-
-    private static double getArmorPropertySum(LivingEntity entity, Function<Armor, Double> damageFunction) {
-        double bulletDamage = 0;
-        Armor helmet = getHelmet(entity);
-        if (helmet != null) {
-            bulletDamage += damageFunction.apply(helmet);
-        }
-        Armor chestplate = getChestplate(entity);
-        if (chestplate != null) {
-            bulletDamage += damageFunction.apply(chestplate);
-        }
-        Armor leggings = getLeggings(entity);
-        if (leggings != null) {
-            bulletDamage += damageFunction.apply(leggings);
-        }
-        Armor boots = getBoots(entity);
-        if (boots != null) {
-            bulletDamage += damageFunction.apply(boots);
-        }
-        return bulletDamage;
-    }
-
-    public static double getBulletDamage(LivingEntity entity) {
-        return getArmorPropertySum(entity, (Armor::getBulletDamage) );
-    }
-
-
-    public static double getMeleeDamage(LivingEntity entity) {
-        return getArmorPropertySum(entity, (Armor::getMeleeDamage) );
-    }
-
-    public static double getCooldownReduction(LivingEntity entity) {
-        return getArmorPropertySum(entity, (Armor::getCooldownReduction) );
-    }
-
-    public static double getAttackSpeedIncrease(LivingEntity entity) {
-        return getArmorPropertySum(entity, (Armor::getAttackSpeed) );
-    }
-
-    public static double getSummonLifeDuration(LivingEntity entity) {
-        if (entity == null)
-            return 0;
-        return getArmorPropertySum(entity, (IArmor::getSummonLifeDuration) );
-    }
-
     public ItemStack build() {
+        return this.itemStack.clone();
+    }
+
+    public ItemStack getItemStack() {
         ConfigurationSection itemSection = configSection.getConfigurationSection("item");
 
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
@@ -325,5 +177,9 @@ public class Armor extends ItemStack implements IArmor {
 
     public String getId() {
         return id;
+    }
+
+    public ArmorSlot getSlot() {
+        return slot;
     }
 }

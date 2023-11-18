@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerRegenerateEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;

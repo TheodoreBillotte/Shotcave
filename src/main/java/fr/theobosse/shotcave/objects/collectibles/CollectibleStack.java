@@ -21,7 +21,7 @@ public abstract class CollectibleStack extends Collectible {
         DataContainer itemData = new DataContainer(item);
         IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
 
-        if (!Collectible.isValidCollectible(item)) {
+        if (!CollectibleManager.isValidCollectible(item)) {
             return false;
         }
 

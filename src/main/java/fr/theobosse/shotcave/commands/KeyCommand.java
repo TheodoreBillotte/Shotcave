@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.command.Command;
@@ -32,10 +33,10 @@ public class KeyCommand implements CommandExecutor, TabCompleter {
 
         if (dropFlag) {
             player.sendMessage("§aDropping key item (" + amount + ")");
-            Collectible.dropKeyItem(player.getLocation(), amount);
+            CollectibleManager.dropKeyItem(player.getLocation(), amount);
         } else {
             player.sendMessage("§aGiving key item (" + amount + ")");
-            ItemStack item = Collectible.getKeyItem(amount);
+            ItemStack item = CollectibleManager.getKeyItem(amount);
             player.getInventory().addItem(item);
         }
 

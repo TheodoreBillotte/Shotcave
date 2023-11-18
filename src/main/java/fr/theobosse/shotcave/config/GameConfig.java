@@ -4,13 +4,13 @@ import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-public class GeneralConfig {
+public class GameConfig {
 
-    private static GeneralConfig instance;
+    private static GameConfig instance;
 
     private String language;
 
-    public GeneralConfig() {
+    public GameConfig() {
         YamlConfiguration config = Configs.getConfig("config");
         if (config == null) {
             LoggerUtil.warning("GeneralConfig: config file doesn't exist.");
@@ -24,9 +24,9 @@ public class GeneralConfig {
         return language;
     }
 
-    public static GeneralConfig getConfig() {
+    public static GameConfig getConfig() {
         if (instance == null)
-            instance = new GeneralConfig();
+            instance = new GameConfig();
         return instance;
     }
 }

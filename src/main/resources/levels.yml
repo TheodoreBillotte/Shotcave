@@ -7,7 +7,7 @@ coalmine_1:
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-length: 15
+    branch-length: 10
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20
@@ -45,7 +45,7 @@ coalmine_2:
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-length: 15
+    branch-length: 10
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20
@@ -81,11 +81,11 @@ coalmine_3:
   world-level-name: "1-3"
 
   generation:
-    dungeon-rooms: 120
+    dungeon-rooms: 100
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-length: 15
+    branch-length: 10
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20

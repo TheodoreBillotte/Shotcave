@@ -116,7 +116,7 @@ Some secondary branches require a key to be opened. These keys can unlock paths 
 
 #### Floors
 
-Levels can be composed of multiple floors with different entities on each floor and a different spawn chance for mobs.
+Levels can be composed of multiple floors with different entities and different spawn chances on each floor.
 
 ![](readme/img/level_floors.png)
 

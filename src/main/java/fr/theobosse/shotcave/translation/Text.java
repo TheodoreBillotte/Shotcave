@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.translation;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.config.GeneralConfig;
+import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -56,7 +56,7 @@ public class Text {
     }
 
     public static void load() {
-        String defLanguageId = GeneralConfig.getConfig().getLanguage();
+        String defLanguageId = GameConfig.getConfig().getLanguage();
         languages = new HashMap<>();
 
         for (String languageId: languageIds) {

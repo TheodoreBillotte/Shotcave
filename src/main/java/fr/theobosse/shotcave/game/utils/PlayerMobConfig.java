@@ -10,6 +10,7 @@ import fr.theobosse.shotcave.chemistry.Element;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -110,6 +111,11 @@ public class PlayerMobConfig implements IMobConfig {
 
     @Override
     public boolean isSilent() {
+        return false;
+    }
+
+    @Override
+    public boolean isShowHPAfterDamage() {
         return false;
     }
 

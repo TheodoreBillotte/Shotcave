@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.commands;
 import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.translation.Text;
@@ -53,7 +54,7 @@ public class AmmoCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                Collectible.dropAmmoItem(((Player) commandSender).getLocation(), amount);
+                CollectibleManager.dropAmmoItem(((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);
@@ -65,7 +66,7 @@ public class AmmoCommand implements CommandExecutor {
             return false;
         }
 
-        ItemStack item = Collectible.getAmmoItem();
+        ItemStack item = CollectibleManager.getAmmoItem();
         target.getInventory().addItem(item);
 
         return true;

@@ -18,6 +18,7 @@ import fr.theobosse.shotcave.generation.roomblocks.SkullBlock;
 import fr.theobosse.shotcave.generation.roomblocks.SpawnerBlock;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import fr.theobosse.shotcave.objects.entities.modules.*;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.Configs;
@@ -63,11 +64,10 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.registerTranslations();
         Configs.load();
 
-        ChemManager.load();
-
         // LOAD CLASSES
         Text.load();
-        Collectible.load();
+        ChemManager.load();
+        CollectibleManager.load();
         Armor.load();
         MobConfigManager.load();
         WeaponConfigManager.load();

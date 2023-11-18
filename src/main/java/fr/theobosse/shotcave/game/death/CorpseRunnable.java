@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.game.death.ICorpseRunnable;
 import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -67,18 +68,18 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
         this.cancel();
     }
     public double getTimeLeftMillis() {
-        return Death.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
+        return CorpseSummoner.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
     }
 
     @Override
     public void run() {
         // Sanity checks
-        if (faintedPlayer.getGame() != null) {
+        if (faintedPlayer == null || faintedPlayer.getGame() == null) {
             this.stop();
             return;
         }
 
-        double remainingTime = Death.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
+        double remainingTime = CorpseSummoner.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
 
         // Get nearby sneaking players
         ArrayList<IGamePlayer> nearbySneakingPlayers = new ArrayList<>();
@@ -108,7 +109,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
             if (playerReviveBeginning != -1L && reviver != null && !reviver.isGhost()) {
                 hasPlayerReviving = true;
                 double reviveProgress = System.currentTimeMillis() - playerReviveBeginning;
-                String reviveProgressBar = UIManager.getBar(reviveProgress, Death.REVIVE_TIME_MILLIS, 30);
+                String reviveProgressBar = UIManager.getBar(reviveProgress, CorpseSummoner.REVIVE_TIME_MILLIS, 30);
 
                 // Set title for reviver
                 Player playerReviver = reviver.getPlayer();
@@ -123,7 +124,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
                 }
 
                 // Revive fainted player
-                if (reviveProgress >= Death.REVIVE_TIME_MILLIS) {
+                if (reviveProgress >= CorpseSummoner.REVIVE_TIME_MILLIS) {
                     faintedPlayer.setState(PlayerState.ALIVE);
                     revivePlayer(reviver);
                     this.stop();
@@ -133,8 +134,9 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
         }
 
         // Set player state
-        if (hasPlayerReviving)
+        if (hasPlayerReviving) {
             faintedPlayer.setState(PlayerState.REVIVING);
+        }
         else
             faintedPlayer.setState(PlayerState.FAINTED);
 
@@ -209,9 +211,9 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
                             String.format("%.2f", Math.max(0, remainingTime / 1000)),
                             UIManager.getBar(
                                     (int) Math.max(0, remainingTime * 5),
-                                    (int) (Death.FAINT_TIME_MILLIS * 5),
+                                    (int) (CorpseSummoner.FAINT_TIME_MILLIS * 5),
                                     20,
-                                    (remainingTime <= Death.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
+                                    (remainingTime <= CorpseSummoner.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
                             )
                     )
             );

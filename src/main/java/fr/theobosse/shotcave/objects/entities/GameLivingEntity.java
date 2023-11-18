@@ -13,6 +13,7 @@ import fr.theobosse.shotcave.api.manager.ChemManager;
 import fr.theobosse.shotcave.api.manager.EntityManager;
 import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
@@ -27,16 +28,14 @@ import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -359,7 +358,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
         Vector knockbackVec = entityLoc.toVector().subtract(attackerLoc.toVector()).normalize().multiply(amount);
         try {
-            entity.setVelocity(knockbackVec);
+            entity.setVelocity(entity.getVelocity().clone().add(knockbackVec));
         } catch (IllegalArgumentException ignored) {
         }
     }
@@ -384,7 +383,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
         damageable.damage(amount);
         damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        damage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
+        this.damage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
     }
 
     @Override
@@ -452,8 +451,17 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         }
         DisplayText.spawnFloatingText(loc, floatingTextPrefix + Math.round(amount), 1.0, 10);
 
-        // Kill
+        if (this.getMobConfig().isShowHPAfterDamage()) {
+            data.setBoolean("show-hp", true);
+            if (!data.getBoolean("has-shown-hp")) {
+                data.setBoolean("has-shown-hp", true);
+                this.initHPBar();
+            }
+        }
+
         this.updateName();
+
+        // Kill
         if (getHealth() <= 0)
             kill(gamePlayer, reason);
 
@@ -484,9 +492,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public void updateName() {
-        entity.setCustomNameVisible(isShowHP());
-        if (!isShowHP())
-            return;
+        IDataContainer data = getDataContainer();
 
         double health = getHealth();
         double maxHealth = getMaxHealth();
@@ -502,6 +508,23 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                         (health <= maxHealth * 0.2) ? "§c" : (isEnemy() ? "§r" : "§a")
                 )
         ));
+
+        entity.setCustomNameVisible(data.getBoolean("show-hp"));
+    }
+
+    @Override
+    public void initHPBar() {
+        // Show HP bar
+        this.livingEntity.setCustomNameVisible(true);
+        this.updateName();
+
+        if (this.isInvisible()) {
+            // Use an armor stand to show invisible mobs' HP
+            LivingEntity livingEntity = this.getLivingEntity();
+            livingEntity.setInvisible(true);
+            DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ",
+                    armorStand -> armorStand.setCustomName(livingEntity.getCustomName()));
+        }
     }
 
     @Override

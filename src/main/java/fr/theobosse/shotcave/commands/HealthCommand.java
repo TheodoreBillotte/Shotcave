@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -43,7 +44,7 @@ public class HealthCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                Collectible.dropHealthItem(((Player) commandSender).getLocation(), amount);
+                CollectibleManager.dropHealthItem(((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);
@@ -55,7 +56,7 @@ public class HealthCommand implements CommandExecutor {
             return false;
         }
 
-        ItemStack item = Collectible.getHealthItem();
+        ItemStack item = CollectibleManager.getHealthItem();
         target.getInventory().setItem(8, item);
 
         return true;

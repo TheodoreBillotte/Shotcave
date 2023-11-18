@@ -32,10 +32,11 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        String usage = "/game <create|join|leave|add|start|quickstart|clear|info|end|credits>";
+        String usage = "/game [create|join|leave|add|start|quickstart|clear|info|end]";
 
         if (args.length == 0) {
-            sender.sendMessage(Text.format("command.generic.usage", usage));
+            infoGame(player);
+//            sender.sendMessage(Text.format("command.generic.usage", usage));
             return true;
         }
 

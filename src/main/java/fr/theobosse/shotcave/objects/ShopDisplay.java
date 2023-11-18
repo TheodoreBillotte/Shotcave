@@ -8,6 +8,7 @@ import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -64,8 +65,8 @@ public class ShopDisplay {
         ItemMeta itemMeta = item.getItemStack().getItemMeta();
         if (itemMeta != null)
             itemName = itemMeta.getDisplayName();
-        if (Collectible.isValidCollectible(item)) {
-            Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
+        if (CollectibleManager.isValidCollectible(item)) {
+            Collectible collectible = CollectibleManager.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
             String name = collectible.getDroppedName(itemData.getInt("amount"));
             if (name != null) itemName = name;
@@ -136,9 +137,9 @@ public class ShopDisplay {
         if (buyer == null)
             return false;
 
-        if (Collectible.isValidCollectible(item)) {
+        if (CollectibleManager.isValidCollectible(item)) {
             DataContainer itemData = new DataContainer(item);
-            Collectible collectible = Collectible.getCollectible(itemData.getString("collectible-id"));
+            Collectible collectible = CollectibleManager.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
 
             CollectInfo collectInfo = collectible.giveItem(item, buyer);

@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.loot.loot_entries;
 
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
@@ -14,8 +15,8 @@ abstract class LootEntryCollectible extends LootEntry {
     public LootEntryCollectible(ConfigurationSection config, String collectibleId) {
         super(config);
 
-        assert Collectible.collectibles.containsKey(collectibleId);
-        this.collectible = Collectible.collectibles.get(collectibleId);
+        assert CollectibleManager.collectibles.containsKey(collectibleId);
+        this.collectible = CollectibleManager.collectibles.get(collectibleId);
     }
 
     public ItemStack getItemStack() {

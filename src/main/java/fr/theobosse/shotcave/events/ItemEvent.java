@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import org.bukkit.Sound;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -31,7 +32,7 @@ public class ItemEvent implements Listener {
             return;
 
         DataContainer data = new DataContainer(item);
-        if (!Collectible.isValidCollectible(item))
+        if (!CollectibleManager.isValidCollectible(item))
             return;
 
         boolean cancelEvent;
@@ -49,7 +50,7 @@ public class ItemEvent implements Listener {
     }
 
     private boolean onCollectibleInteract(Item item, Player player) {
-        Collectible collectible = Collectible.getCollectible(item);
+        Collectible collectible = CollectibleManager.getCollectible(item);
         if (collectible == null)
             return false;
 
@@ -87,9 +88,9 @@ public class ItemEvent implements Listener {
         // SCOTCH
         Collectible collectible;
         if (itemEntData.getString("collectible-id") == null) {
-            collectible = Collectible.getCollectible("item");
+            collectible = CollectibleManager.getCollectible("item");
         } else {
-            collectible = Collectible.getCollectible(itemEntData.getString("collectible-id"));
+            collectible = CollectibleManager.getCollectible(itemEntData.getString("collectible-id"));
         }
         assert collectible != null;
 
@@ -118,7 +119,7 @@ public class ItemEvent implements Listener {
 
     @EventHandler
     public void disableCollectibleDespawn(ItemDespawnEvent event) {
-        if (Collectible.isValidCollectible(event.getEntity())) {
+        if (CollectibleManager.isValidCollectible(event.getEntity())) {
             event.setCancelled(true);
         }
     }

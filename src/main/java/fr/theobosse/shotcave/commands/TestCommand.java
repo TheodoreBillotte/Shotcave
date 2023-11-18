@@ -10,6 +10,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.*;
@@ -119,8 +120,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdItem(Player player, String[] args) {
-        assert Collectible.collectibles.containsKey("item");
-        Collectible.collectibles.get("item").dropItem(player.getLocation(), 1);
+        assert CollectibleManager.collectibles.containsKey("item");
+        CollectibleManager.collectibles.get("item").dropItem(player.getLocation(), 1);
     }
 
     private void cmdLocation(Player player, String[] args) {
@@ -162,7 +163,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdKey(Player player, String[] args) {
-        Collectible.dropKeyItem(player.getLocation(), 1);
+        CollectibleManager.dropKeyItem(player.getLocation(), 1);
     }
 
     private void cmdKillBoss(Player player, String[] args) {

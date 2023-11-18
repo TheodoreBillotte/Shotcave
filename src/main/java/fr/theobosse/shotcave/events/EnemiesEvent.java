@@ -52,22 +52,22 @@ public class EnemiesEvent implements Listener {
         if (event.isCancelled()) return;
 
         Entity victim = event.getEntity();
-        IGameEntity victimEnemy = EntityManager.getGameEntity(victim);
+        IGameEntity victimGameEnt = EntityManager.getGameEntity(victim);
         double damage = event.getFinalDamage();
 
-        if (!(victim instanceof Damageable damageableVictim) || !(victimEnemy instanceof GameLivingEntity livingVictim))
+        if (!(victim instanceof Damageable damageableVictim) || !(victimGameEnt instanceof GameLivingEntity livingVictim))
             return;
 
         // MELEE ATTACKS
-        if (event instanceof EntityDamageByEntityEvent entityEvent) {
-            boolean success = onEntityDamageByEntityEvent(entityEvent, victim, damage);
-            if (!success)
-                return;
-        } else if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
+        if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
             // Called when GameLivingEntity.damage is called manually (for example, a raycast gun shoots a player, etc.)
             // For now, this intentionally does nothing, because when GameLivingEntity.damage is called, it
             // automatically calls onDamage.
             assert true;
+        } else if (event instanceof EntityDamageByEntityEvent entityEvent) {
+            boolean success = onEntityDamageByEntityEvent(entityEvent, victim, damage);
+            if (!success)
+                return;
         } else {
             // Other natural damage causes
             if (event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) {
@@ -102,19 +102,23 @@ public class EnemiesEvent implements Listener {
 
         // Check if damager has a weapon
         Weapon weapon = WeaponConfigManager.getWeapon(damager);
-        if (weapon == null) {
-            victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);
-            return true;
-        }
+        if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
 
-        // Cancel damage event if cooldown still active
-        if (damager instanceof Player player) {
-            ItemStack itemStack = player.getInventory().getItemInMainHand();
-            if (player.getCooldown(itemStack.getType()) > 0) {
-                event.setCancelled(true);
-                return false;
+        } else {
+            if (weapon == null) {
+                victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);
+                return true;
             }
-            weapon.onMeleeAttack(player, damageableVictim, damage);
+
+            // Cancel damage event if cooldown still active
+            if (damager instanceof Player player) {
+                ItemStack itemStack = player.getInventory().getItemInMainHand();
+                if (player.getCooldown(itemStack.getType()) > 0) {
+                    event.setCancelled(true);
+                    return false;
+                }
+                weapon.onMeleeAttack(player, damageableVictim, damage);
+            }
         }
 
         return true;

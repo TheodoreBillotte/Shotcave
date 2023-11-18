@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.loot.loot_entries;
 
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import fr.theobosse.shotcave.tools.ItemBuilder;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -27,9 +28,7 @@ public class LootEntryCollectibleItem extends LootEntryCollectible {
     public ArrayList<Item> dropItems(Location location, boolean showNameTags) {
         ArrayList<Item> drops = new ArrayList<>();
         ItemStack itemStack = getItemStack();
-        drops.add(
-                CollectibleItem.dropCollectibleItem(location, itemStack, showNameTags)
-        );
+        drops.add(CollectibleManager.dropCollectibleItem(location, itemStack, showNameTags));
         return drops;
     }
 }

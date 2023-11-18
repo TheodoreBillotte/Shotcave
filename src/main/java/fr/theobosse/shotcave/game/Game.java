@@ -537,6 +537,7 @@ public class Game implements IGame {
         players.forEach(gamePlayer -> {
             gamePlayer.reset();
             gamePlayer.refillHealth();
+            gamePlayer.reset();
             if (gamePlayer.getCorpse() != null)
                 gamePlayer.getCorpse().getRunnable().stop();
         });

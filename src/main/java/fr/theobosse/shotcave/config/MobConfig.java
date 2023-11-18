@@ -57,6 +57,7 @@ public class MobConfig implements IMobConfig {
     private final double knockback;
     private final String passengerId;
     private final boolean showHP;
+    private final boolean showHPAfterDamage;
     private final double range;
     private final boolean isHeadshottable;
     private final boolean isSilent;
@@ -105,6 +106,7 @@ public class MobConfig implements IMobConfig {
         }
 
         this.showHP = config.getBoolean("show-hp", true);
+        this.showHPAfterDamage = config.getBoolean("show-hp-after-damage", false);
 
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
@@ -166,6 +168,7 @@ public class MobConfig implements IMobConfig {
         dataContainer.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
         dataContainer.setBoolean("is-boss", isBoss);
         dataContainer.setBoolean("show-hp", this.showHP);
+        dataContainer.setBoolean("has-shown-hp", false);
 
         dataContainer.setBoolean("is-shooter", false);
         dataContainer.setInt("gun-cooldown", 0);
@@ -191,13 +194,6 @@ public class MobConfig implements IMobConfig {
         // Invulnerability
         entity.setInvulnerable(this.isInvulnerable);
 
-        // Use an armor stand to show invisible mobs' HP
-        if (this.isInvisible && entity instanceof LivingEntity livingEntity) {
-            livingEntity.setInvisible(true);
-            DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ", armorStand ->
-                    armorStand.setCustomName(livingEntity.getCustomName()));
-        }
-
         // Silent entities
         if (this.isSilent) {
             entity.setSilent(true);
@@ -217,11 +213,20 @@ public class MobConfig implements IMobConfig {
             steerable.setSaddle(this.hasSaddle);
         }
 
+        // Fang summoner
+        if (entity instanceof EvokerFangs fangs && summoner != null) {
+            fangs.setOwner(summoner);
+        }
+
         // Important enemies count towards the enemy count
         dataContainer.setBoolean("is-important", isImportant);
         if (game != null && isImportant) {
             game.addLevelSpawnedMobs(1);
             game.addRemainingMobs(1);
+        }
+
+        if (this.showHPAfterDamage) {
+            dataContainer.setBoolean("has-shown-hp", false);
         }
 
         /////////////////////////////////////////////////////////
@@ -236,10 +241,8 @@ public class MobConfig implements IMobConfig {
             return gameEntity;
         LivingEntity livingEnt = gameLivingEntity.getLivingEntity();
 
+        livingEnt.setInvisible(this.isInvisible);
         livingEnt.setAI(this.hasAI);
-
-        // Custom name
-        gameLivingEntity.updateName();
 
         // Attack damage
         AttributeInstance attribute = livingEnt.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
@@ -276,6 +279,11 @@ public class MobConfig implements IMobConfig {
 
         // Equipment
         this.setMobEquipment(dataContainer, livingEnt);
+
+        gameLivingEntity.updateName();
+        if (this.showHP)
+            gameLivingEntity.initHPBar();
+
         return gameEntity;
     }
 
@@ -403,6 +411,10 @@ public class MobConfig implements IMobConfig {
     @Override
     public ArrayList<Element> getElements() {
         return elements;
+    }
+
+    public boolean isShowHPAfterDamage() {
+        return showHPAfterDamage;
     }
 
     @Override

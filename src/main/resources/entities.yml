@@ -350,7 +350,7 @@ MushroomJockey:
   passenger: MushroomSkeleton
 
 ManEatingPlant:
-  hp: 1
+  hp: 20
   damage: 5
   speed: 0
   knockback: 0
@@ -358,6 +358,7 @@ ManEatingPlant:
   is-enemy: true
   is-invisible: true
   show-hp: false
+  show-hp-after-damage: true
   has-ai: false
   is-headshottable: false
   loot-id: loot-generic
@@ -853,6 +854,7 @@ CorruptedMiner:
 ShopKeeper:
   hp: 300
   show-hp: false
+  show-hp-after-damage: true
   knockback: 0.3
   shopkeeper:
     weapon: EnemyShotgun

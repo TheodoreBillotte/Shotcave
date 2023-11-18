@@ -73,7 +73,7 @@ public class Ammo extends Collectible {
         // Add ammo
         DataContainer itemDataContainer = new DataContainer(item);
 
-        if (!Collectible.isValidCollectible(item, "ammo")) return null;
+        if (!CollectibleManager.isValidCollectible(item, "ammo")) return null;
         if (!weaponDataContainer.containsInt("ammo")) return null;
 
         int weaponAmmo = weaponDataContainer.getInt("ammo");

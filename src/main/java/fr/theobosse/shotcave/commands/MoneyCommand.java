@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.commands;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.objects.collectibles.CollectibleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -36,7 +37,7 @@ public class MoneyCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                Collectible.dropMoneyItem(((Player) commandSender).getLocation(), amount);
+                CollectibleManager.dropMoneyItem(((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);
@@ -48,7 +49,7 @@ public class MoneyCommand implements CommandExecutor {
             return false;
         }
 
-        ItemStack item = Collectible.getMoneyItem(amount);
+        ItemStack item = CollectibleManager.getMoneyItem(amount);
         target.getInventory().setItem(8, item);
 
         IGame game = GameManager.getGame(target);

@@ -17,7 +17,6 @@ import org.joml.Vector3d;
 import java.util.HashMap;
 
 public abstract class Collectible implements ICollectible {
-    public static final HashMap<String, Collectible> collectibles = new HashMap<>();
     private final Material material;
     private final String collectibleId;
     private final CollectMethod collectMethod;
@@ -30,65 +29,6 @@ public abstract class Collectible implements ICollectible {
 
     protected Collectible(String collectibleId, Material material) {
         this(collectibleId, material, CollectMethod.INSTANT);
-    }
-
-    public static void load() {
-        collectibles.clear();
-        collectibles.put("item", new CollectibleItem());
-        collectibles.put("ammo", new Ammo());
-        collectibles.put("health", new Health());
-        collectibles.put("money", new Money());
-        collectibles.put("key", new Key());
-    }
-
-    public static boolean collectibleExists(String collectibleId) {
-        if (collectibleId == null)
-            return false;
-        return collectibles.containsKey(collectibleId);
-    }
-
-    public static boolean isValidCollectible(Item item, String collectibleId) {
-        if (isValidCollectible(item))
-            return true;
-        DataContainer itemDataContainer = new DataContainer(item);
-        return itemDataContainer.getString("collectible-id").equals(collectibleId);
-    }
-
-    public static boolean isValidCollectible(Item item) {
-        if (item == null) return false;
-
-        DataContainer itemDataContainer = new DataContainer(item);
-        if (!itemDataContainer.containsString("type")) return false;
-        if (!itemDataContainer.getString("type").equals("collectible-entity")) return false;
-        if (!itemDataContainer.containsString("collectible-id")) {
-            LoggerUtil.warning("Collectible.isValidCollectible: item of type collectible doesn't contain collectible-id property");
-            return false;
-        }
-        if (!Collectible.collectibleExists(itemDataContainer.getString("collectible-id"))) {
-            LoggerUtil.warning("Collectible.isValidCollectible: Collectible's collectible-id property is not valid: '" + itemDataContainer.getString("collectible-id") + "'");
-            return false;
-        }
-        return true;
-    }
-
-    public static Collectible getCollectible(Item item) {
-        DataContainer data = new DataContainer(item);
-        if (!data.containsString("type"))  return null;
-        if (!data.getString("type").equals("collectible-entity"))  return null;
-        if (!data.containsString("collectible-id"))  return null;
-        return Collectible.getCollectible(data.getString("collectible-id"));
-    }
-
-    public static Collectible getCollectible(String id) {
-        if (id == null) {
-            LoggerUtil.warning("Collectible.getCollectible: Attempt to get collectible with null id");
-            return null;
-        }
-        if (!collectibles.containsKey(id)) {
-            LoggerUtil.warning("Collectible.getCollectible: Attempt to get invalid collectible '" + id + "'");
-            return null;
-        }
-        return collectibles.get(id);
     }
 
     protected ItemStack getRawItemStack() {
@@ -172,7 +112,7 @@ public abstract class Collectible implements ICollectible {
 
     public int getAmount(Item item) {
         DataContainer data = new DataContainer(item);
-        if (!Collectible.isValidCollectible(item)) {
+        if (!CollectibleManager.isValidCollectible(item)) {
             LoggerUtil.warning("Collectible.getAmount: attempt to get amount of non-collectible");
             return -1;
         }
@@ -237,79 +177,7 @@ public abstract class Collectible implements ICollectible {
     }
 
 
-
-      /////////////////////////////
-     //     STATIC METHODS      //
-    /////////////////////////////
-
-
-    public static ItemStack getAmmoItem() {
-        assert collectibles.containsKey("ammo");
-        return collectibles.get("ammo").getItemStack();
-    }
-
-    public static Item spawnAmmoItem(Location location, int amount) {
-        assert collectibles.containsKey("ammo");
-        return collectibles.get("ammo").spawnItem(location, amount);
-    }
-
-    public static Item dropAmmoItem(Location location, int amount) {
-        assert collectibles.containsKey("ammo");
-        return collectibles.get("ammo").dropItem(location, amount);
-    }
-
-    public static ItemStack getHealthItem() {
-        assert collectibles.containsKey("health");
-        return collectibles.get("health").getItemStack();
-    }
-
-    public static Item spawnHealthItem(Location location, int amount) {
-        assert collectibles.containsKey("health");
-        return collectibles.get("health").spawnItem(location, amount);
-    }
-
-    public static Item dropHealthItem(Location location, int amount) {
-        assert collectibles.containsKey("health");
-        return collectibles.get("health").dropItem(location, amount);
-    }
-
-    public static ItemStack getMoneyItem(int amount) {
-        assert collectibles.containsKey("money");
-        return collectibles.get("money").getItemStack(amount);
-    }
-
-    public static Item spawnMoneyItem(Location location, int amount) {
-        assert collectibles.containsKey("money");
-        return collectibles.get("money").spawnItem(location, amount);
-    }
-
-    public static Item dropMoneyItem(Location location, int amount) {
-        assert collectibles.containsKey("money");
-        return collectibles.get("money").dropItem(location, amount);
-    }
-
-    public static ItemStack getKeyItem(int amount) {
-        assert collectibles.containsKey("key");
-        return collectibles.get("key").getItemStack(amount);
-    }
-
-    public static Item dropKeyItem(Location location, int amount) {
-        assert collectibles.containsKey("key");
-        return collectibles.get("key").dropItem(location, amount);
-    }
-
-    public static ItemStack getCollectibleItem(ItemStack itemStack) {
-        assert collectibles.containsKey("item");
-        return collectibles.get("item").getItemStack();
-    }
-
-    public static Item dropCollectibleItem(Location location, ItemStack itemStack, boolean showNameTags) {
-        assert collectibles.containsKey("item");
-        return collectibles.get("item").dropItem(location, 1, itemStack, showNameTags);
-    }
-
-
-    public static void playEffects(Player player, String popupTextId, int collectedAmount, Sound extraPickupSound) {
+    public void playEffects(Player player, String popupTextId, int collectedAmount, Sound extraPickupSound) {
         Location location = player.getLocation();
         World world = location.getWorld();
         assert world != null;
@@ -321,11 +189,10 @@ public abstract class Collectible implements ICollectible {
         spawnFloatingText(player, popupTextId, collectedAmount, location);
     }
 
-    public static void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
+    public void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
         Vector playerDirection = player.getLocation().getDirection();
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
         DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format(textId, collectedAmount), 0.0, 30);
     }
-
 }

@@ -32,7 +32,7 @@ public class Money extends CollectibleStack {
     public CollectInfo giveItem(Item item, Player player) {
         DataContainer itemDataContainer = new DataContainer(item);
 
-        if (!Collectible.isValidCollectible(item, "money"))
+        if (!CollectibleManager.isValidCollectible(item, "money"))
             return null;
 
         IGame game = GameManager.getGame(player);

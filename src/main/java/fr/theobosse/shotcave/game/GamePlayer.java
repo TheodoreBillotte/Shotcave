@@ -10,7 +10,7 @@ import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.game.death.Corpse;
-import fr.theobosse.shotcave.game.death.Death;
+import fr.theobosse.shotcave.game.death.CorpseSummoner;
 import fr.theobosse.shotcave.objects.entities.GameAlly;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import fr.theobosse.shotcave.api.manager.GameManager;
@@ -26,6 +26,7 @@ import org.bukkit.potion.PotionEffectType;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.logging.Logger;
 
 public class GamePlayer extends GameAlly implements IGamePlayer {
 
@@ -85,10 +86,10 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         Player player = getPlayer();
         if (player == null) return;
         this.state = PlayerState.FAINTED;
-        this.corpse = Death.onFaint(this);
+        this.corpse = CorpseSummoner.onFaint(this);
 
         if (this.game.getPlayers().size() > 1)
-            this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), Death.FAINT_TIME_MILLIS / 1000));
+            this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), CorpseSummoner.FAINT_TIME_MILLIS / 1000));
         enableGhostMode();
 
         Bukkit.getPluginManager().callEvent(new GamePlayerFaintEvent(this, this.corpse));
@@ -173,6 +174,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
         player.setGlowing(false);
+        player.setFireTicks(0);
         if (player.getGameMode() == GameMode.ADVENTURE) {
             player.setAllowFlight(false);
             player.setFlying(false);
@@ -259,6 +261,11 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         }
 
         return false;
+    }
+
+    @Override
+    public void updateName() {
+
     }
 
 

@@ -28,7 +28,7 @@ public class Health extends CollectibleStack {
 
     @Override
     public CollectInfo giveItem(Item item, Player player) {
-        if (!Collectible.isValidCollectible(item, "health"))
+        if (!CollectibleManager.isValidCollectible(item, "health"))
             return null;
 
         double maxHealth = EntityUtil.getMaxHeath(player);

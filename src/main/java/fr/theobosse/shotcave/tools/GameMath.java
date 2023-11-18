@@ -70,7 +70,7 @@ public class GameMath {
 
 
     /**
-     * Returns a EulerAngle in radians from degree input.
+     * Returns an EulerAngle in radians from degree input.
      */
     public EulerAngle degEulerAngles(float x, float y, float z) {
         return new EulerAngle(Math.toRadians(x), Math.toRadians(y), Math.toRadians(z));

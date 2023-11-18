@@ -5,8 +5,10 @@ import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.chemistry.Element;
+import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 
@@ -35,6 +37,8 @@ public interface IMobConfig {
     boolean isInvulnerable();
     boolean isFireType();
     boolean isSilent();
+    boolean isShowHPAfterDamage();
+
 
     ArrayList<Element> getElements();
 

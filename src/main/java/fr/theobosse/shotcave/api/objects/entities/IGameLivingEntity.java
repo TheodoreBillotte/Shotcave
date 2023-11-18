@@ -31,6 +31,8 @@ public interface IGameLivingEntity extends IGameEntity {
     List<String> getEffectIds();
     List<GameEffect> getEffects();
 
+    void initHPBar();
+
     double getHealth();
     double getKnockback();
 

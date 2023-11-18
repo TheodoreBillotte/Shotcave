@@ -16,11 +16,12 @@ import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.util.Vector;
 
 
-public class Death {
+public class CorpseSummoner {
     public static final double FAINT_TIME_MILLIS = 30_000;
     public static final double REVIVE_TIME_MILLIS = 5_000;
 
     public static Corpse onFaint(IGamePlayer gamePlayer) {
+
         Player player = gamePlayer.getPlayer();
         if (player == null) {
             LoggerUtil.warning("Player " + gamePlayer.getOfflinePlayer().getName() + " is not online");

@@ -173,12 +173,11 @@ public class DungeonGenerator implements IDungeonGenerator {
         }
 
         if (type == RoomType.DOOR_CLOSED) {
-            if ((i == maze.length - 1 || maze[j][i + 1] == GenerationRoomType.VOID) && (i == 0 || maze[j][i - 1] == GenerationRoomType.VOID)) {
-                if (j == maze.length - 1 || maze[j + 1][i] == GenerationRoomType.ROOM)
-                    return 0;
+            if (j < maze.length - 1 && maze[j + 1][i] == GenerationRoomType.ROOM)
+                return 0;
+            if (j > 0 && maze[j - 1][i] == GenerationRoomType.ROOM)
                 return 2;
-            }
-            if (i == maze.length - 1 || maze[j][i + 1] == GenerationRoomType.ROOM)
+            if (i < maze.length - 1 && maze[j][i + 1] == GenerationRoomType.ROOM)
                 return 3;
             return 1;
         }

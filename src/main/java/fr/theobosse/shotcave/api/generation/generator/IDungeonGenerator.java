@@ -6,7 +6,6 @@ import fr.theobosse.shotcave.api.generation.BossRoomInfo;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
-import fr.theobosse.shotcave.game.Game;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.util.Vector;
@@ -47,7 +46,7 @@ public interface IDungeonGenerator {
     //     IMPLEMENTATIONS     //
     /////////////////////////////
 
-    MazeInfo generate(Game game, int floor, Location location, int size, Vector3i start, Vector offset);
+    MazeInfo generate(IGame game, int floor, Location location, int size, Vector3i start, Vector offset);
     void spawnRoom(IGame game, IRoom room, int rotation, Location loc, int roomPosX, int roomPosZ);
     void spawnRoom(IGame game, GenerationRoomType[][] maze, Location loc, int roomPosX, int roomPosZ);
     void spawnRoom(IGame game, IRoom room, int rotation, Location loc, int roomPosX, int roomPosZ, int roomSize);

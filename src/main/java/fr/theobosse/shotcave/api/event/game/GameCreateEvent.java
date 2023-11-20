@@ -1,13 +1,13 @@
 package fr.theobosse.shotcave.api.event.game;
 
-import fr.theobosse.shotcave.game.Game;
+import fr.theobosse.shotcave.api.game.IGame;
 import org.bukkit.event.Cancellable;
 
 public class GameCreateEvent extends GameEvent implements Cancellable {
 
     private boolean cancelled = false;
 
-    public GameCreateEvent(Game game) {
+    public GameCreateEvent(IGame game) {
         super(game);
     }
 

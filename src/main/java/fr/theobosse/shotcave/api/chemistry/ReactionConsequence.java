@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.chemistry;
+package fr.theobosse.shotcave.api.chemistry;
 
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import org.bukkit.configuration.ConfigurationSection;

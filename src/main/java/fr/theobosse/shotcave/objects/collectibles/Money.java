@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Location;
@@ -35,7 +35,7 @@ public class Money extends CollectibleStack {
         if (!Collectible.isValidCollectible(item, "money"))
             return null;
 
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null)
             return null;
 

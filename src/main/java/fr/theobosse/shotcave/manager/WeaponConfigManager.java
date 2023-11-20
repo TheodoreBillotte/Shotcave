@@ -1,17 +1,20 @@
-package fr.theobosse.shotcave.api.manager;
+package fr.theobosse.shotcave.manager;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.api.manager.IWeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.objects.weapons.MeleeWeapon;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.PotatoCannon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.DynamiteWeapon;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun.SummonerGun;
-import fr.theobosse.shotcave.objects.weapons.raycast_gun.RicochetGun;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.InstrumentWeapon;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
+import fr.theobosse.shotcave.objects.weapons.raycast_gun.RicochetGun;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.UnicornGun;
 import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -22,12 +25,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 import javax.annotation.Nullable;
 import java.util.HashMap;
 
-public class WeaponConfigManager {
+public class WeaponConfigManager implements IWeaponConfigManager {
 
     public static final HashMap<String, Weapon> weapons = new HashMap<>();
 
     @Nullable
-    public static Weapon getWeapon(String id) {
+    public static IWeapon getWeaponStatic(String id) {
         if (id == null) {
             LoggerUtil.warning("Weapon.getWeapon: attempt to get weapon with id null, returning null");
             return null;
@@ -41,17 +44,17 @@ public class WeaponConfigManager {
     }
 
     @Nullable
-    public static Weapon getWeapon(LivingEntity entity) {
+    public static IWeapon getWeaponStatic(LivingEntity entity) {
         if (entity.getEquipment() == null) return null;
-        return getWeapon(entity.getEquipment().getItemInMainHand());
+        return getWeaponStatic(entity.getEquipment().getItemInMainHand());
     }
 
     @Nullable
-    public static Weapon getWeapon(ItemStack itemStack) {
+    public static IWeapon getWeaponStatic(ItemStack itemStack) {
         if (itemStack == null) {
             return null;
         }
-        if (!WeaponConfigManager.isWeapon(itemStack)) {
+        if (!WeaponConfigManager.isWeaponStatic(itemStack)) {
             return null;
         }
         DataContainer dataContainer = new DataContainer(itemStack);
@@ -59,7 +62,7 @@ public class WeaponConfigManager {
         if (id == null) {
             return null;
         }
-        return getWeapon(id);
+        return getWeaponStatic(id);
     }
 
     public static void load() {
@@ -95,7 +98,7 @@ public class WeaponConfigManager {
         }
     }
 
-    public static boolean isWeapon(ItemStack itemStack) {
+    public static boolean isWeaponStatic(ItemStack itemStack) {
         DataContainer dataContainer = new DataContainer(itemStack);
         if (!dataContainer.containsString("type"))
             return false;
@@ -103,20 +106,55 @@ public class WeaponConfigManager {
     }
 
     @Nullable
-    public static DataContainer getWeaponData(LivingEntity shooter) {
+    public static IDataContainer getWeaponDataStatic(LivingEntity shooter) {
         if (shooter.getEquipment() == null)
             return null;
 
         ItemStack itemStack = shooter.getEquipment().getItemInMainHand();
-        return getWeaponData(itemStack);
+        return getWeaponDataStatic(itemStack);
     }
 
     @Nullable
-    public static DataContainer getWeaponData(ItemStack itemStack) {
+    public static IDataContainer getWeaponDataStatic(ItemStack itemStack) {
         ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null || !isWeapon(itemStack))
+        if (itemMeta == null || !isWeaponStatic(itemStack))
             return null;
 
         return new DataContainer(itemStack);
+    }
+
+    @Override
+    public boolean isWeapon(ItemStack itemStack) {
+        return isWeaponStatic(itemStack);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public IWeapon getWeapon(String id) {
+        return getWeaponStatic(id);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public IWeapon getWeapon(LivingEntity entity) {
+        return getWeaponStatic(entity);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public IWeapon getWeapon(ItemStack itemStack) {
+        return getWeaponStatic(itemStack);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public IDataContainer getWeaponData(LivingEntity shooter) {
+        return getWeaponDataStatic(shooter);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public IDataContainer getWeaponData(ItemStack itemStack) {
+        return getWeaponDataStatic(itemStack);
     }
 }

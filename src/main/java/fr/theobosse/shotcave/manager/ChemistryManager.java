@@ -1,7 +1,11 @@
-package fr.theobosse.shotcave.api.manager;
+package fr.theobosse.shotcave.manager;
 
+import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.chemistry.*;
+import fr.theobosse.shotcave.api.manager.IChemistryManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.chemistry.*;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
 import fr.theobosse.shotcave.chemistry.consequences.ExplosionConsequence;
 import fr.theobosse.shotcave.chemistry.consequences.RemoveEffectConsequence;
 import fr.theobosse.shotcave.chemistry.effects.BurnEffect;
@@ -18,7 +22,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.function.Consumer;
 
-public class ChemManager {
+public class ChemistryManager implements IChemistryManager {
     // potential improvement for reactions: https://stackoverflow.com/questions/14677993/how-to-create-a-hashmap-with-two-keys-key-pair-value
     private static HashMap<Element, HashMap<Element, ChemistryReaction>> reactions;
     private static HashMap<String, Class<? extends ReactionConsequence>> reactionConsequenceClasses;
@@ -52,12 +56,12 @@ public class ChemManager {
         for (String reactionId : reactionsFile.getKeys(false)) {
             ConfigurationSection reactionConfig = reactionsFile.getConfigurationSection(reactionId);
             assert reactionConfig != null;
-            addReaction(reactionConfig);
+            addReactionStatic(reactionConfig);
         }
         return true;
     }
 
-    private static void addReaction(ConfigurationSection reactionConfig) {
+    private static void addReactionStatic(ConfigurationSection reactionConfig) {
         String baseReactantName = reactionConfig.getString("base");
         String outsideReactantName = reactionConfig.getString("outside");
 
@@ -67,40 +71,40 @@ public class ChemManager {
             return;
         }
 
-        addReaction(
-            getElement(baseReactantName), getElement(outsideReactantName),
+        addReactionStatic(
+            getElementStatic(baseReactantName), getElementStatic(outsideReactantName),
             newReactionConsequenceList(consequencesConfig)
         );
 
     }
 
-    public static void addReaction(ChemistryReaction reaction) {
-        addReaction(reaction.baseReactant(), reaction.outsideReactant(), reaction.consequences());
+    public static void addReactionStatic(ChemistryReaction reaction) {
+        addReactionStatic(reaction.baseReactant(), reaction.outsideReactant(), reaction.consequences());
     }
 
-    public static void addReaction(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences) {
+    public static void addReactionStatic(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences) {
         if (baseReactant == null || outsideReactant == null)
             return;
         ChemistryReaction reaction = new ChemistryReaction(baseReactant, outsideReactant, consequences);
         reactions.get(baseReactant).put(outsideReactant, reaction);
     }
 
-    public static ChemistryReaction getReaction(Element baseReactant, Element outsideReactant) {
+    public static ChemistryReaction getReactionStatic(Element baseReactant, Element outsideReactant) {
         HashMap<Element, ChemistryReaction> reactionMap = reactions.get(baseReactant);
         if (reactionMap == null) return null;
         return reactionMap.get(outsideReactant);
     }
 
-    public static ChemistryReaction getReaction(String baseReactantName, String outsideReactantName) {
-        Element baseReactant = getElement(baseReactantName);
-        Element outsideReactant = getElement(outsideReactantName);
+    public static ChemistryReaction getReactionStatic(String baseReactantName, String outsideReactantName) {
+        Element baseReactant = getElementStatic(baseReactantName);
+        Element outsideReactant = getElementStatic(outsideReactantName);
         if (baseReactant == null || outsideReactant == null)
             return null;
 
-        return getReaction(baseReactant, outsideReactant);
+        return getReactionStatic(baseReactant, outsideReactant);
     }
 
-    public static void forAllReactions(Consumer<ChemistryReaction> function) {
+    public static void forAllReactionsStatic(Consumer<ChemistryReaction> function) {
         for (HashMap<Element, ChemistryReaction> reactionMap : reactions.values()) {
             for (ChemistryReaction reaction : reactionMap.values()) {
                 function.accept(reaction);
@@ -108,8 +112,8 @@ public class ChemManager {
         }
     }
 
-    public static void applyReaction(IGameEntity gameEntity, Element baseReactant, Element outsideReactant) {
-        ArrayList<ReactionConsequence> consequences = getConsequences(baseReactant, outsideReactant);
+    public static void applyReactionStatic(IGameEntity gameEntity, Element baseReactant, Element outsideReactant) {
+        ArrayList<ReactionConsequence> consequences = getConsequencesStatic(baseReactant, outsideReactant);
         if (consequences == null)
             return;
         consequences.forEach((conseq) -> conseq.onReact(gameEntity));
@@ -120,16 +124,16 @@ public class ChemManager {
     ///////////////////////////////
 
 
-    public static ArrayList<ReactionConsequence> getConsequences(String baseReactantName, String outsideReactantName) {
-        Element baseReactant = getElement(baseReactantName);
-        Element outsideReactant = getElement(outsideReactantName);
+    public static ArrayList<ReactionConsequence> getConsequencesStatic(String baseReactantName, String outsideReactantName) {
+        Element baseReactant = getElementStatic(baseReactantName);
+        Element outsideReactant = getElementStatic(outsideReactantName);
         if (baseReactant == null || outsideReactant == null)
             return null;
-        return getConsequences(baseReactant, outsideReactant);
+        return getConsequencesStatic(baseReactant, outsideReactant);
     }
 
-    public static ArrayList<ReactionConsequence> getConsequences(Element baseReactant, Element outsideReactant) {
-        ChemistryReaction reaction = getReaction(baseReactant, outsideReactant);
+    public static ArrayList<ReactionConsequence> getConsequencesStatic(Element baseReactant, Element outsideReactant) {
+        ChemistryReaction reaction = getReactionStatic(baseReactant, outsideReactant);
         if (reaction == null)
             return null;
 
@@ -178,15 +182,15 @@ public class ChemManager {
         }
 
         effects = new HashMap<>();
-        effects.put("frost", new FrostEffect(effectsFile.getConfigurationSection("frost")));
-        effects.put("burn", new BurnEffect(effectsFile.getConfigurationSection("burn")));
-        effects.put("petroleum-soak", new PetroleumSoakEffect(effectsFile.getConfigurationSection("petroleum-soak")));
-        effects.put("poison", new PoisonEffect(effectsFile.getConfigurationSection("poison")));
+        effects.put("frost", new FrostEffect(Shotcave.instance, effectsFile.getConfigurationSection("frost")));
+        effects.put("burn", new BurnEffect(Shotcave.instance, effectsFile.getConfigurationSection("burn")));
+        effects.put("petroleum-soak", new PetroleumSoakEffect(Shotcave.instance, effectsFile.getConfigurationSection("petroleum-soak")));
+        effects.put("poison", new PoisonEffect(Shotcave.instance, effectsFile.getConfigurationSection("poison")));
 
         return true;
     }
 
-    public static GameEffect getEffect(String name) {
+    public static GameEffect getEffectStatic(String name) {
         return effects.get(name);
     }
 
@@ -198,7 +202,7 @@ public class ChemManager {
         for (String effectName: effectsConfig.getKeys(false)) {
             ConfigurationSection effectConfig = effectsConfig.getConfigurationSection(effectName);
             assert effectConfig != null;
-            effectsList.add(new GameEffectParameters(getEffect(effectName), effectConfig.getInt("duration", 20)));
+            effectsList.add(new GameEffectParameters(getEffectStatic(effectName), effectConfig.getInt("duration", 20)));
         }
         return effectsList;
     }
@@ -226,19 +230,79 @@ public class ChemManager {
         return true;
     }
 
-    public static Element getElement(String elementId) {
+    public static Element getElementStatic(String elementId) {
         return elements.get(elementId);
     }
 
-    public static ArrayList<Element> getElements(Collection<String> elementsList) {
+    public static ArrayList<Element> getElementsStatic(Collection<String> elementsList) {
         ArrayList<Element> list = new ArrayList<>();
         for (String elementName: elementsList) {
-            list.add(getElement(elementName));
+            list.add(getElementStatic(elementName));
         }
         return list;
     }
 
-    public static ArrayList<Element> getElements(String... elementsList) {
-        return getElements(Arrays.stream(elementsList).toList());
+    public static ArrayList<Element> getElementsStatic(String... elementsList) {
+        return getElementsStatic(Arrays.stream(elementsList).toList());
+    }
+
+    @Override
+    public ChemistryReaction getReaction(Element baseReactant, Element outsideReactant) {
+        return ChemistryManager.getReactionStatic(baseReactant, outsideReactant);
+    }
+
+    @Override
+    public ChemistryReaction getReaction(String baseReactantName, String outsideReactantName) {
+        return ChemistryManager.getReactionStatic(baseReactantName, outsideReactantName);
+    }
+
+    @Override
+    public ArrayList<ReactionConsequence> getConsequences(String baseReactantName, String outsideReactantName) {
+        return ChemistryManager.getConsequencesStatic(baseReactantName, outsideReactantName);
+    }
+
+    @Override
+    public ArrayList<ReactionConsequence> getConsequences(Element baseReactant, Element outsideReactant) {
+        return ChemistryManager.getConsequencesStatic(baseReactant, outsideReactant);
+    }
+
+    @Override
+    public GameEffect getEffect(String name) {
+        return ChemistryManager.getEffectStatic(name);
+    }
+
+    @Override
+    public Element getElement(String elementId) {
+        return ChemistryManager.getElementStatic(elementId);
+    }
+
+    @Override
+    public ArrayList<Element> getElements(Collection<String> elementsList) {
+        return ChemistryManager.getElementsStatic(elementsList);
+    }
+
+    @Override
+    public ArrayList<Element> getElements(String... elementsList) {
+        return ChemistryManager.getElementsStatic(elementsList);
+    }
+
+    @Override
+    public void addReaction(ChemistryReaction reaction) {
+        ChemistryManager.addReactionStatic(reaction);
+    }
+
+    @Override
+    public void addReaction(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences) {
+        ChemistryManager.addReactionStatic(baseReactant, outsideReactant, consequences);
+    }
+
+    @Override
+    public void forAllReactions(Consumer<ChemistryReaction> function) {
+        ChemistryManager.forAllReactionsStatic(function);
+    }
+
+    @Override
+    public void applyReaction(IGameEntity gameEntity, Element baseReactant, Element outsideReactant) {
+        ChemistryManager.applyReactionStatic(gameEntity, baseReactant, outsideReactant);
     }
 }

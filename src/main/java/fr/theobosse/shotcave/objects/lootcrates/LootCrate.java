@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.lootcrates;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.api.objects.lootcrates.ILootCrate;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.sound.SoundPlayer;

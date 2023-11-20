@@ -6,7 +6,7 @@ import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
-import fr.theobosse.shotcave.chemistry.Element;
+import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.tools.EntityUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;

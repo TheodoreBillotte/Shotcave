@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -27,7 +27,7 @@ public class ChemCommand implements CommandExecutor, TabCompleter {
         for (Entity nearbyEnt: player.getNearbyEntities(10, 10, 10)) {
             if (!(nearbyEnt instanceof LivingEntity livingEntity))
                 continue;
-            IGameLivingEntity gameLivingEntity = EntityManager.getGameLivingEntity(livingEntity);
+            IGameLivingEntity gameLivingEntity = EntityManager.getGameLivingEntityStatic(livingEntity);
             if (gameLivingEntity == null)
                 continue;
 

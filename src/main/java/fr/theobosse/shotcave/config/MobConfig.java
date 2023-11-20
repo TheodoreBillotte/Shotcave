@@ -1,22 +1,21 @@
 package fr.theobosse.shotcave.config;
 
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.game.IGameDifficulty;
-import fr.theobosse.shotcave.api.manager.*;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.chemistry.Element;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.loot.LootTableManager;
+import fr.theobosse.shotcave.manager.*;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
 import fr.theobosse.shotcave.objects.weapons.Gun;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -96,7 +95,7 @@ public class MobConfig implements IMobConfig {
         this.requiresHeadshot = config.getBoolean("requires-headshot", false);
         this.headSize = config.getDouble("head-size", 0.25);
 
-        this.elements = ChemManager.getElements(config.getStringList("elements"));
+        this.elements = ChemistryManager.getElementsStatic(config.getStringList("elements"));
 
         try {
             particleValue = Particle.valueOf(config.getString("particle", "null"));
@@ -228,7 +227,7 @@ public class MobConfig implements IMobConfig {
         // From this point on, only properties of LivingEntity //
         /////////////////////////////////////////////////////////
 
-        IGameEntity gameEntity = EntityManager.getGameEntity(entity);
+        IGameEntity gameEntity = EntityManager.getGameEntityStatic(entity);
         if (gameEntity == null)
             throw new NotAGameEntityException("Entity '" + entity.getType() + "' is not a GameEntity");
 
@@ -261,7 +260,7 @@ public class MobConfig implements IMobConfig {
 
         // Passengers
         if (this.passengerId != null) {
-            MobConfig passengerEnemy = MobConfigManager.getConfigEntity(this.passengerId);
+            IMobConfig passengerEnemy = MobConfigManager.getConfigEntityStatic(this.passengerId);
             if (passengerEnemy != null) {
                 IGameEntity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
                 entity.addPassenger(passenger.getEntity());
@@ -272,7 +271,7 @@ public class MobConfig implements IMobConfig {
 
         // Summoned allies lifespan
         if (summoner instanceof Player player && gameLivingEntity instanceof IGameAlly ally)
-            ally.setSummoner(GameManager.getGamePlayer(player));
+            ally.setSummoner(ShotcaveGameManager.getGamePlayerStatic(player));
 
         // Equipment
         this.setMobEquipment(dataContainer, livingEnt);
@@ -304,7 +303,7 @@ public class MobConfig implements IMobConfig {
             ItemStack handItem = LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.main"));
             mob.getEquipment().setItemInMainHand(handItem);
 
-            Weapon weapon = WeaponConfigManager.getWeapon(handItem);
+            IWeapon weapon = WeaponConfigManager.getWeaponStatic(handItem);
             if (weapon instanceof Gun) {
                 dataContainer.setBoolean("is-shooter", true);
                 dataContainer.setInt("gun-cooldown", 0);

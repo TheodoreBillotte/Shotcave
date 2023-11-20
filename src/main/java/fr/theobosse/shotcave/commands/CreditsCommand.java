@@ -1,16 +1,11 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
-import org.bukkit.Particle;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

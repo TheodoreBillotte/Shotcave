@@ -1,14 +1,14 @@
 package fr.theobosse.shotcave.events;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerHitEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerShootEvent;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.ActionUtil;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.DataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -34,12 +34,12 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        Weapon weapon = WeaponConfigManager.getWeapon(player);
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
         if (weapon == null)
             return;
         if (weapon instanceof Gun gun) {
             // Call the shoot event
-            IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+            IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
             if (gamePlayer != null) {
                 GamePlayerShootEvent shootEvent = new GamePlayerShootEvent(gamePlayer, gun);
                 Bukkit.getPluginManager().callEvent(shootEvent);
@@ -57,12 +57,12 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        Weapon weapon = WeaponConfigManager.getWeapon(player);
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
         if (weapon == null || weapon instanceof Gun)
             return;
 
         // Call the shoot event
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         GamePlayerHitEvent hitEvent = new GamePlayerHitEvent(gamePlayer, weapon);
         Bukkit.getPluginManager().callEvent(hitEvent);
         if (hitEvent.isCancelled()) return;

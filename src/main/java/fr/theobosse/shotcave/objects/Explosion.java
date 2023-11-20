@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.objects;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
 import fr.theobosse.shotcave.tools.GameMath;
@@ -71,7 +71,7 @@ public class Explosion {
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
             if (filter.test(ent) && !GamePlayer.isPlayerGhost(ent)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
-                IGameLivingEntity livingEnt = EntityManager.getGameLivingEntity(ent);
+                IGameLivingEntity livingEnt = EntityManager.getGameLivingEntityStatic(ent);
 
                 if (livingEnt != null) {
                     livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);

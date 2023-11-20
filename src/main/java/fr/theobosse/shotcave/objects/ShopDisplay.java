@@ -1,13 +1,13 @@
 package fr.theobosse.shotcave.objects;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerBuyEvent;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
-import fr.theobosse.shotcave.loot.LootTableManager;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -34,7 +34,7 @@ public class ShopDisplay {
     public ShopDisplay() {
     }
 
-    public static Entity spawn(Location loc, LootTableManager lootTable, int price) {
+    public static Entity spawn(Location loc, ILootTableManager lootTable, int price) {
         World world = loc.getWorld();
         assert world != null;
 
@@ -96,7 +96,7 @@ public class ShopDisplay {
             return false;
 
         int price = itemData.getInt("price");
-        IGamePlayer gameBuyer = GameManager.getGamePlayer(buyer);
+        IGamePlayer gameBuyer = ShotcaveGameManager.getGamePlayerStatic(buyer);
         IGame game = gameBuyer.getGame();
         if (game == null) {
             UIManager.newNotification(buyer, Text.get("command.game.not-in-game"));

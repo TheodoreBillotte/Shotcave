@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.loot.LootTableManager;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.tools.Configs;

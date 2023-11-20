@@ -9,19 +9,19 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEven
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
-import fr.theobosse.shotcave.api.manager.ChemManager;
-import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.chemistry.Element;
-import fr.theobosse.shotcave.chemistry.GameEffect;
+import fr.theobosse.shotcave.tools.DataContainer;
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.errors.NotAGameLivingEntityException;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -112,7 +112,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                 return false;
         }
 
-        IGameEntity gameEntity = EntityManager.getGameEntity(attacker);
+        IGameEntity gameEntity = EntityManager.getGameEntityStatic(attacker);
         return gameEntity != null && gameEntity.isAlly() != isAlly();
     }
 
@@ -239,7 +239,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         String[] effects = this.data.getStringArray("effects");
 
         for (String effectId: effects) {
-            GameEffect effect = ChemManager.getEffect(effectId);
+            GameEffect effect = ChemistryManager.getEffectStatic(effectId);
             if (effect == null) {
                 LoggerUtil.warning("GameLivingEntity.updateEffects: gameEntity '" + this.getName() + "' has invalid effect '" +effectId + "'");
                 continue;
@@ -260,7 +260,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
         this.forAllTotalElements((myElement) -> {
             for (Element effectElement : effect.getElements()) {
-                ChemManager.applyReaction(this, myElement, effectElement);
+                ChemistryManager.applyReactionStatic(this, myElement, effectElement);
             }
         });
 
@@ -269,7 +269,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public void removeEffect(String effectId) {
-        this.removeEffect(ChemManager.getEffect(effectId));
+        this.removeEffect(ChemistryManager.getEffectStatic(effectId));
     }
     @Override
     public void removeEffect(GameEffect effect) {
@@ -293,7 +293,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public List<GameEffect> getEffects() {
-        return Arrays.stream(this.data.getStringArray("effects")).map(ChemManager::getEffect).toList();
+        return Arrays.stream(this.data.getStringArray("effects")).map(ChemistryManager::getEffectStatic).toList();
     }
 
     /**
@@ -322,7 +322,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
     @Override
     public boolean hasElement(String elementName) {
-        return this.mobConfig.getElements().contains(ChemManager.getElement(elementName));
+        return this.mobConfig.getElements().contains(ChemistryManager.getElementStatic(elementName));
     }
 
 
@@ -374,7 +374,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         this.damage(attacker, amount, reason, damageLocation, null);
     }
     @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, Weapon weapon) {
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon) {
         if (!isDamageInteractionLegal(attacker, damageLocation))
             return;
 
@@ -393,7 +393,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, Weapon weapon, boolean isBonusDamage) {
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
         Location loc = entity.getLocation();
 
         if (getHealth() < 0) {
@@ -404,7 +404,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         IGamePlayer gamePlayer = null;
         IGameEntity enemy;
         if (attacker instanceof Player player) {
-            gamePlayer = GameManager.getGamePlayer(player);
+            gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
             if (gamePlayer != null) {
                 // Call game player damage entity event
@@ -414,7 +414,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             }
         }
 
-        enemy = EntityManager.getGameEntity(attacker);
+        enemy = EntityManager.getGameEntityStatic(attacker);
         if (enemy instanceof IGameLivingEntity livingEnemy) {
             // Call entity damage entity event
             GameLivingEntityDamageGameLivingEntityEvent event = new GameLivingEntityDamageGameLivingEntityEvent(this, livingEnemy, amount);

@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
-import fr.theobosse.shotcave.api.manager.GameEntityModuleManager;
+import fr.theobosse.shotcave.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.objects.entities.modules.custom.Phase;
 import org.bukkit.configuration.ConfigurationSection;
@@ -40,7 +40,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
                 if (moduleSection == null)
                     moduleSection = phaseSection;
 
-                GameEntityModule module = GameEntityModuleManager.getModule(moduleKey, moduleSection);
+                GameEntityModule module = GameEntityModuleManager.getModuleStatic(moduleKey, moduleSection);
                 if (module == null)
                     continue;
                 phase.addModule(module);

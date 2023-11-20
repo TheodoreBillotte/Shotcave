@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.events;
 
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.objects.ShopDisplay;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.Sound;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -66,7 +66,7 @@ public class ItemEvent implements Listener {
             return;
 
         // Check if player is not ghost
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer != null && gamePlayer.isGhost()) {
             event.setCancelled(true);
             return;

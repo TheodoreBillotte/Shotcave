@@ -1,11 +1,12 @@
 package fr.theobosse.shotcave.ui;
 
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.api.manager.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -36,7 +37,7 @@ public class UIRunnable extends BukkitRunnable {
     public void run() {
         Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
         for (Player player : playerList) {
-            IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+            IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
             // Being a ghost overwrites everything
             StringBuilder message = new StringBuilder();
@@ -107,8 +108,8 @@ public class UIRunnable extends BukkitRunnable {
 
     private void showAmmoInXpBar(Player player, StringBuilder message) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
-        Weapon weapon = WeaponConfigManager.getWeapon(itemStack);
-        DataContainer weaponData = WeaponConfigManager.getWeaponData(itemStack);
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(itemStack);
+        IDataContainer weaponData = WeaponConfigManager.getWeaponDataStatic(itemStack);
         if (weaponData != null && weapon instanceof Gun gun) {
             int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
             int maxAmmo = gun.getMaxAmmo();
@@ -127,7 +128,7 @@ public class UIRunnable extends BukkitRunnable {
         }
     }
 
-    private void appendGunAmmoBar(StringBuilder message, DataContainer weaponData, Gun gun) {
+    private void appendGunAmmoBar(StringBuilder message, IDataContainer weaponData, Gun gun) {
         int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
         int maxAmmo = gun.getMaxAmmo();
         double ratio = ((double) ammo) / ((double) maxAmmo);

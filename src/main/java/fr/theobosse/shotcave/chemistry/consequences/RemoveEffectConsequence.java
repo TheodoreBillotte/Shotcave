@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.chemistry.consequences;
 
+import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.chemistry.ReactionConsequence;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class RemoveEffectConsequence extends ReactionConsequence {

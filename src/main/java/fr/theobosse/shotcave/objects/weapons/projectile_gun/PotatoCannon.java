@@ -1,7 +1,8 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -26,7 +27,7 @@ public class PotatoCannon extends ProjectileGun {
     @Override
     protected Projectile shootProjectile(LivingEntity shooter, Vector direction, double projectileDamage) {
 
-        DataContainer weaponDataContainer = WeaponConfigManager.getWeaponData(shooter);
+        IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(shooter);
         if (weaponDataContainer == null){
             LoggerUtil.warning("PotatoCannon.shootProjectile: weaponDataManager is null");
             return super.shootProjectile(shooter, direction, projectileDamage);

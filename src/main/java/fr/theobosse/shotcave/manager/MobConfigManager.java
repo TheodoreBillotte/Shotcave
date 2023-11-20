@@ -1,10 +1,12 @@
-package fr.theobosse.shotcave.api.manager;
+package fr.theobosse.shotcave.manager;
 
+import fr.theobosse.shotcave.api.manager.IMobConfigManager;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
-import fr.theobosse.shotcave.api.tools.DataContainer;
 import fr.theobosse.shotcave.config.MobConfig;
 import fr.theobosse.shotcave.game.utils.PlayerMobConfig;
 import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -16,17 +18,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
 
-public class MobConfigManager {
+public class MobConfigManager implements IMobConfigManager {
     private static final HashMap<String, MobConfig> mobConfigs = new HashMap<>();
 
-    public static MobConfig getConfigEntity(String id) {
+    public static IMobConfig getConfigEntityStatic(String id) {
         if (!mobConfigs.containsKey(id))
             return null;
         return mobConfigs.get(id);
     }
 
     @Nullable
-    public static IMobConfig getConfigEntity(Entity entity) {
+    public static IMobConfig getConfigEntityStatic(Entity entity) {
         if (entity == null)
             return null;
         DataContainer dataContainer = new DataContainer(entity);
@@ -36,10 +38,10 @@ public class MobConfigManager {
         if (!(dataContainer.containsString("type") && dataContainer.getString("type").equals("enemy"))) {
             return null;
         }
-        return getConfigEntity(dataContainer.getString("id"));
+        return getConfigEntityStatic(dataContainer.getString("id"));
     }
 
-    public static ArrayList<MobConfig> getMobConfigs() {
+    public static ArrayList<IMobConfig> getMobConfigsStatic() {
         return new ArrayList<>(mobConfigs.values());
     }
 
@@ -57,7 +59,29 @@ public class MobConfigManager {
         }
     }
 
-    public static DataContainer getData(Entity entity) {
+    public static IDataContainer getDataStatic(Entity entity) {
         return new DataContainer(entity);
+    }
+
+    @Nullable
+    @Override
+    public IMobConfig getConfigEntity(Entity entity) {
+        return getConfigEntityStatic(entity);
+    }
+
+    @Nullable
+    @Override
+    public IMobConfig getConfigEntity(String id) {
+        return getConfigEntityStatic(id);
+    }
+
+    @Override
+    public ArrayList<IMobConfig> getMobConfigs() {
+        return getMobConfigsStatic();
+    }
+
+    @Override
+    public IDataContainer getData(Entity entity) {
+        return getDataStatic(entity);
     }
 }

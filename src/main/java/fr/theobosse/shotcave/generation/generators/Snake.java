@@ -4,7 +4,6 @@ import fr.theobosse.shotcave.api.generation.BossRoomInfo;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.generator.Generator;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
-import fr.theobosse.shotcave.api.generation.generator.MazeMove;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import org.bukkit.util.Vector;
 import org.joml.Vector2i;
@@ -34,8 +33,8 @@ public class Snake extends Generator {
 
         Vector2i mov = new Vector2i(1, 0);
         Vector3i end = new Vector3i(0, 0, 0);
-        Stack<MazeMove> stack = new Stack<>();
-        Stack<MazeMove> branchesStack = new Stack<>();
+        Stack<Vector2i> stack = new Stack<>();
+        Stack<Vector2i> branchesStack = new Stack<>();
         BossRoomInfo bossRoomInfo = null;
         boolean[][] traveledMap = new boolean[maze.length][maze.length];
         int roomsToGenerate = generator.getDungeonRooms();
@@ -71,7 +70,7 @@ public class Snake extends Generator {
                         }
                     }
 
-                    MazeMove move = stack.pop();
+                    Vector2i move = stack.pop();
                     x = move.x;
                     z = move.y;
                     justBacktracked = true;
@@ -81,14 +80,14 @@ public class Snake extends Generator {
 
             if (justBacktracked) {
                 justBacktracked = false;
-                stack.push(new MazeMove(x, z));
+                stack.push(new Vector2i(x, z));
             }
 
             boolean isFinished = false;
             x += mov.x * generator.getMainWidth();
             z += mov.y * generator.getMainWidth();
 
-            stack.push(new MazeMove(x, z));
+            stack.push(new Vector2i(x, z));
             for (int ix = 0; ix < generator.getMainWidth(); ix++) {
                 for (int iz = 0; iz < generator.getMainWidth(); iz++) {
                     if (maze[z + iz][x + ix] == GenerationRoomType.VOID)
@@ -98,7 +97,7 @@ public class Snake extends Generator {
                         isFinished = true;
 
                     traveledMap[z + iz][x + ix] = true;
-                    branchesStack.push(new MazeMove(x + ix, z + iz));
+                    branchesStack.push(new Vector2i(x + ix, z + iz));
                     i++;
                 }
             }
@@ -123,18 +122,18 @@ public class Snake extends Generator {
                     }
                 }
 
-                MazeMove pm = stack.pop();
+                Vector2i pm = stack.pop();
                 x = pm.x;
                 z = pm.y;
                 justBacktracked = true;
             }
         }
 
-        Stack<MazeMove> nextBranchesStack = new Stack<>();
+        Stack<Vector2i> nextBranchesStack = new Stack<>();
         int treasures = 0;
 
         for (int depth = 0; depth < generator.getBranchDepth(); depth++) {
-            for (MazeMove move : branchesStack) {
+            for (Vector2i move : branchesStack) {
                 int rnd = random.nextInt(100);
                 if (rnd < 100 - generator.getBranchSpawnChance()) continue;
 
@@ -143,7 +142,7 @@ public class Snake extends Generator {
                 z = move.y;
 
                 if (maze[z][x] == GenerationRoomType.ROOM) {
-                    List<MazeMove> branches = generateBranch(traveledMap, maze, x, z, isTreasure);
+                    List<Vector2i> branches = generateBranch(traveledMap, maze, x, z, isTreasure);
                     treasures += isTreasure && branches != null ? 1 : 0;
                     if (branches != null && !isTreasure)
                         nextBranchesStack.addAll(branches);
@@ -211,11 +210,11 @@ public class Snake extends Generator {
         return !(x >= 0 && x < maze.length && z >= 0 && z < maze.length);
     }
 
-    private List<MazeMove> generateBranch(boolean[][] traveledMap, GenerationRoomType[][] maze, int x, int y, boolean isTreasure) {
+    private List<Vector2i> generateBranch(boolean[][] traveledMap, GenerationRoomType[][] maze, int x, int y, boolean isTreasure) {
         Vector2i mov = new Vector2i(1, 0);
         int newX, newY;
-        MazeMove lastPos = new MazeMove(x, y);
-        ArrayList<MazeMove> branch = new ArrayList<>();
+        Vector2i lastPos = new Vector2i(x, y);
+        ArrayList<Vector2i> branch = new ArrayList<>();
 
         for (int i = 0; i < generator.getBranchSize(); i++) {
             if (isNoValidMove(traveledMap, maze, mov, x, y, true, isTreasure)) {
@@ -235,7 +234,7 @@ public class Snake extends Generator {
                         continue;
                     if (maze[newY + iy][newX + ix] == GenerationRoomType.VOID) {
                         maze[newY + iy][newX + ix] = getBranchType((i + ix + iy), isTreasure);
-                        branch.add(new MazeMove(newX + ix, newY + iy));
+                        branch.add(new Vector2i(newX + ix, newY + iy));
                     }
                     traveledMap[newY + iy][newX + ix] = true;
                 }

@@ -4,14 +4,14 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.api.manager.ChemManager;
+import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.tools.DataContainer;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
-import fr.theobosse.shotcave.chemistry.Element;
-import fr.theobosse.shotcave.chemistry.GameEffect;
-import fr.theobosse.shotcave.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.CollectibleItem;
 import fr.theobosse.shotcave.tools.GameUtil;
@@ -80,8 +80,8 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         this.speed = section.getDouble("speed", 0.0d);
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
 
-        this.elements = ChemManager.getElements(section.getStringList("elements"));
-        this.effects = ChemManager.buildEffectParameterList(section.getConfigurationSection("effects"));
+        this.elements = ChemistryManager.getElementsStatic(section.getStringList("elements"));
+        this.effects = ChemistryManager.buildEffectParameterList(section.getConfigurationSection("effects"));
 
         this.itemLore = new ItemLore();
     }
@@ -162,7 +162,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
 
         damage = this.computeExtraDamage(damager);
 
-        IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntity(victim);
+        IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntityStatic(victim);
         if (victimGameLivEnt == null)
             return;
         ExtraDamageInfo damageInfo = victimGameLivEnt.computeExtraDamage(damager, damage, damageReason, damageLocation);
@@ -188,7 +188,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
             if (victim instanceof Projectile)
                 return true;
 
-            IGameLivingEntity livingVictim = EntityManager.getGameLivingEntity(victim);
+            IGameLivingEntity livingVictim = EntityManager.getGameLivingEntityStatic(victim);
             if (livingVictim == null)
                 return false;
 
@@ -203,7 +203,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
     }
 
     public void hit(LivingEntity damager, Damageable victim, Location hitLocation) {
-        IGameEntity gameEntity = EntityManager.getGameEntity(victim);
+        IGameEntity gameEntity = EntityManager.getGameEntityStatic(victim);
         if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
             return;
 
@@ -214,7 +214,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
     };
 
     public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
-        IGameEntity gameEntity = EntityManager.getGameEntity(victim);
+        IGameEntity gameEntity = EntityManager.getGameEntityStatic(victim);
         if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
             return;
 

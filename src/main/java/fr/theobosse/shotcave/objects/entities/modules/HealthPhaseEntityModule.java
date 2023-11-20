@@ -6,7 +6,7 @@ import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
-import fr.theobosse.shotcave.api.manager.GameEntityModuleManager;
+import fr.theobosse.shotcave.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.objects.entities.modules.custom.Phase;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import net.minecraft.util.Tuple;
@@ -56,7 +56,7 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
                 if (moduleSection == null)
                     moduleSection = phaseSection;
 
-                GameEntityModule module = GameEntityModuleManager.getModule(moduleKey, moduleSection);
+                GameEntityModule module = GameEntityModuleManager.getModuleStatic(moduleKey, moduleSection);
                 if (module == null)
                     continue;
                 phase.addModule(module);

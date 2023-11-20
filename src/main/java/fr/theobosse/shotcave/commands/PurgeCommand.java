@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.DataContainer;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -39,7 +39,7 @@ public class PurgeCommand implements CommandExecutor, TabCompleter {
                 } else {
                     DataContainer dataContainer = new DataContainer(entity);
                     if (dataContainer.containsString("game")) {
-                        IGame game = GameManager.getGame(dataContainer.getString("game"));
+                        IGame game = ShotcaveGameManager.getGameStatic(dataContainer.getString("game"));
                         if (game != null) {
                             game.getEntities().remove(entity);
                             if (dataContainer.containsBoolean("is-important") && dataContainer.getBoolean("is-important"))

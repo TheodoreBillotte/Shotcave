@@ -1,9 +1,8 @@
 package fr.theobosse.shotcave.api.objects.weapons;
 
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
-import fr.theobosse.shotcave.chemistry.Element;
-import fr.theobosse.shotcave.chemistry.GameEffectParameters;
-import fr.theobosse.shotcave.tools.ItemLore;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;
@@ -32,13 +31,13 @@ public interface IWeapon extends ICollectible {
 
     ArrayList<String> getLore();
 
+    double getKnockback();
     double getAttackSpeed();
     double getSpeed();
     double getDamage();
 
     int getCooldown();
 
-    ItemLore getItemLore();
     Predicate<Entity> getHitCondition(LivingEntity attacker);
     ArrayList<Element> getElements();
     ArrayList<GameEffectParameters> getEffects();

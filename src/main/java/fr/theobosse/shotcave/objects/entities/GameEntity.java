@@ -4,11 +4,11 @@ import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.tools.DataContainer;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
@@ -20,10 +20,10 @@ public class GameEntity implements IGameEntity {
     protected final IGame game;
 
     public GameEntity(Entity entity) throws NotAGameEntityException {
-        this.mobConfig = MobConfigManager.getConfigEntity(entity);
+        this.mobConfig = MobConfigManager.getConfigEntityStatic(entity);
         this.data = new DataContainer(entity);
         this.entity = entity;
-        this.game = GameManager.getGame(data.getString("game"));
+        this.game = ShotcaveGameManager.getGameStatic(data.getString("game"));
 
         if (this.mobConfig == null)
             throw new NotAGameEntityException("ConfigEntity is null for entity " + entity.getName() + " (" + entity.getType() + ")");
@@ -32,7 +32,7 @@ public class GameEntity implements IGameEntity {
     }
 
     public GameEntity(Entity entity, IGame game) throws NotAGameEntityException {
-        this.mobConfig = MobConfigManager.getConfigEntity(entity);
+        this.mobConfig = MobConfigManager.getConfigEntityStatic(entity);
         this.data = new DataContainer(entity);
         this.entity = entity;
         this.game = game;

@@ -1,19 +1,20 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.game.death.ICorpse;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDeathEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerFaintEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerReviveEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.Death;
 import fr.theobosse.shotcave.objects.entities.GameAlly;
 import fr.theobosse.shotcave.tools.EntityUtil;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;
@@ -58,7 +59,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         return null;
     }
 
-    public Corpse getCorpse() {
+    public ICorpse getCorpse() {
         return corpse;
     }
 
@@ -69,7 +70,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public static boolean isPlayerGhost(Entity entity) {
         if (!(entity instanceof Player player))
             return false;
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         return gamePlayer != null && gamePlayer.isGhost();
     }
 
@@ -154,7 +155,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
     public static boolean isAttackable(Player player) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return player.getGameMode().equals(GameMode.ADVENTURE) || player.getGameMode().equals(GameMode.SURVIVAL);
 
@@ -263,7 +264,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
 
     public boolean giveItem(ItemStack itemStack) {
-        if (WeaponConfigManager.isWeapon(itemStack))
+        if (WeaponConfigManager.isWeaponStatic(itemStack))
             return this.giveWeapon(itemStack);
 
         Player player = this.getPlayer();

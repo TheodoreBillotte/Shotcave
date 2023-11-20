@@ -4,15 +4,11 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.game.GameStartEvent;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.GameState;
-import fr.theobosse.shotcave.api.game.ILevel;
-import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.errors.NotAGameEntityException;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.entity.*;
 
 import java.util.logging.Level;
@@ -42,7 +38,7 @@ public class GameDebug extends Game {
             LoggerUtil.log(Level.SEVERE, "Failed to add player to game: " + e.getMessage());
             return;
         }
-        GameManager.addPlayer(gamePlayer);
+        ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.reset();
         this.players.add(gamePlayer);
     }
@@ -73,7 +69,7 @@ public class GameDebug extends Game {
     }
 
     protected void addGamePlayer(GamePlayer gamePlayer) {
-        GameManager.addPlayer(gamePlayer);
+        ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.reset();
         players.add(gamePlayer);
     }
@@ -117,7 +113,7 @@ public class GameDebug extends Game {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
             player.setGlowing(false);
-            GameManager.removePlayer(gamePlayer);
+            ShotcaveGameManager.removePlayerStatic(gamePlayer);
             this.scoreboardManager.resetScoreboard(player);
         });
         this.players.clear();
@@ -141,9 +137,9 @@ public class GameDebug extends Game {
             Player receiver = gamePlayer.getPlayer();
             if (receiver == null) return;
             Text.sendMessage(receiver, "game.disband");
-            GameManager.removePlayer(gamePlayer);
+            ShotcaveGameManager.removePlayerStatic(gamePlayer);
         });
-        GameManager.removeGame(this);
+        ShotcaveGameManager.removeGameStatic(this);
     }
 
     @Override

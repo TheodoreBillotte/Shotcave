@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun.summoner_gun;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.config.MobConfig;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.objects.entities.modules.LifespanEntityModule;
 import fr.theobosse.shotcave.objects.weapons.projectile_gun.ProjectileGun;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;
@@ -15,14 +15,14 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 public class SummonerGun extends ProjectileGun {
-    public final MobConfig mob;
+    public final IMobConfig mob;
     private final String mobName;
     private double range;
 
     public SummonerGun(ConfigurationSection section) {
         super(section);
         this.mobName = section.getString("summon-mob", "Zombie");
-        this.mob = MobConfigManager.getConfigEntity(mobName);
+        this.mob = MobConfigManager.getConfigEntityStatic(mobName);
         String subCategory = section.getString("sub-category");
         if (subCategory == null) return;
 

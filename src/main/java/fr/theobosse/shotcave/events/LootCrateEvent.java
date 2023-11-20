@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.events;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
 import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
@@ -28,7 +28,7 @@ public class LootCrateEvent implements Listener {
             return;
         }
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(event.getPlayer());
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
         if (gamePlayer == null)
             return;
         if (gamePlayer.isGhost())

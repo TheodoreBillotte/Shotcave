@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.events;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
-import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
@@ -18,7 +18,7 @@ public class RetargetEvent implements Listener {
     public void onRetarget(EntityTargetLivingEntityEvent event) {
         Entity entity = event.getEntity();
         Entity target = event.getTarget();
-        IGameLivingEntity gameEntity = EntityManager.getGameLivingEntity(entity);
+        IGameLivingEntity gameEntity = EntityManager.getGameLivingEntityStatic(entity);
 
         if (target == null || gameEntity == null || !gameEntity.isEnemy())
             return;
@@ -42,7 +42,7 @@ public class RetargetEvent implements Listener {
             return;
 
         Entity target = event.getTarget();
-        IGameEntity gameEntityTarget = EntityManager.getGameEntity(target);
+        IGameEntity gameEntityTarget = EntityManager.getGameEntityStatic(target);
         if (gameEntityTarget != null && gameEntityTarget.isAlly() && gameEntity.getLivingEntity() instanceof Mob mob)
             mob.setTarget(GameUtil.getNearestAttackableEnemy(mob, gameEntity.getMobConfig().getRange()).getLivingEntity());
     }

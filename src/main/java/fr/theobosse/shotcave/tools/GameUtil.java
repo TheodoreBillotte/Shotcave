@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
 import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.manager.EntityManager;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -123,7 +123,7 @@ public class GameUtil {
         double nearestDist = Double.POSITIVE_INFINITY;
 
         for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
-            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntity(nearbyEnt);
+            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameAlly ally) || !ally.isAlive())
                 continue;
 
@@ -143,7 +143,7 @@ public class GameUtil {
         double nearestDist = Double.POSITIVE_INFINITY;
 
         for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
-            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntity(nearbyEnt);
+            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameEnemy enemy) || !nearbyGameEnt.isAlive())
                 continue;
 

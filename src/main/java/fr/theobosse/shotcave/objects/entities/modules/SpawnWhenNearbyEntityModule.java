@@ -1,13 +1,13 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.config.MobConfig;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -16,7 +16,7 @@ import org.bukkit.entity.Entity;
 public class SpawnWhenNearbyEntityModule extends GameEntityUpdateModule {
 
     private int range;
-    private MobConfig mob;
+    private IMobConfig mob;
     private boolean spawnOnGround;
     private int cooldownTicks;
     private String DATA_ID_LAST_SPAWN = "last-nearby-spawn-ticks";
@@ -28,7 +28,7 @@ public class SpawnWhenNearbyEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         this.range = getSection().getInt("range", 5);
-        this.mob = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[mob-id]"));
+        this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[mob-id]"));
         this.spawnOnGround = getSection().getBoolean("on-ground", false);
         this.cooldownTicks = getSection().getInt("cooldown", 0);
 

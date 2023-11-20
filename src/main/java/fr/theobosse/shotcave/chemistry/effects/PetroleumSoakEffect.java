@@ -1,8 +1,9 @@
 package fr.theobosse.shotcave.chemistry.effects;
 
+import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.chemistry.GameEffect;
-import fr.theobosse.shotcave.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Particle;
@@ -12,8 +13,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class PetroleumSoakEffect extends GameEffect {
-    public PetroleumSoakEffect(ConfigurationSection config) {
-        super(config);
+    public PetroleumSoakEffect(IShotcave shotcave, ConfigurationSection config) {
+        super(shotcave, config);
     }
 
     @Override

@@ -3,15 +3,15 @@ package fr.theobosse.shotcave.commands;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import fr.theobosse.shotcave.objects.weapons.Gun;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.*;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -69,8 +69,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdGameplayers(Player player, String[] args) {
-        for (UUID uuid: GameManager.getPlayers().keySet()) {
-            IGamePlayer gp = GameManager.getPlayers().get(uuid);
+        for (UUID uuid: ShotcaveGameManager.getPlayersStatic().keySet()) {
+            IGamePlayer gp = ShotcaveGameManager.getPlayersStatic().get(uuid);
             player.sendMessage(" - " + gp + ", game = " + gp.getGame());
         }
     }
@@ -91,7 +91,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
                 continue;
             if (nearbyEnt == player)
                 continue;
-            IGameLivingEntity gameLivingEntity = EntityManager.getGameLivingEntity(livingEntity);
+            IGameLivingEntity gameLivingEntity = EntityManager.getGameLivingEntityStatic(livingEntity);
             player.sendMessage("Effects : " + new ArrayList<>(gameLivingEntity.getEffectIds().stream().map(s -> "'" + s + "'").toList()));
         }
     }
@@ -166,7 +166,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdKillBoss(Player player, String[] args) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null)
             return;
 
@@ -227,7 +227,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdTpBoss(Player player, String[] args) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null)
             return;
 
@@ -244,7 +244,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     private void cmdShoot(Player player, String[] args) {
         for (Entity entity: player.getWorld().getEntities()) {
             if (entity instanceof LivingEntity livingEntity) {
-                Weapon weapon = WeaponConfigManager.getWeapon(livingEntity);
+                IWeapon weapon = WeaponConfigManager.getWeaponStatic(livingEntity);
                 if (weapon instanceof Gun gun)
                     gun.shoot(livingEntity);
             }

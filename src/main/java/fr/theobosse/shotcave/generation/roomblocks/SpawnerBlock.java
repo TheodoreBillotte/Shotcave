@@ -4,9 +4,9 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.game.PendingEnemy;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.config.MobConfig;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.manager.MobConfigManager;
+import fr.theobosse.shotcave.tools.DataContainer;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -23,7 +23,7 @@ public class SpawnerBlock implements IRoomBlock {
     @Override
     public void spawnBlock(IGame game, ILevel level, Location loc, String data, Vector3i pos) {
         loc.getBlock().setType(Material.AIR);
-        MobConfig enemy = MobConfigManager.getConfigEntity(data);
+        IMobConfig enemy = MobConfigManager.getConfigEntityStatic(data);
         if (enemy == null) return;
         game.addPendingEnemy(level, new PendingEnemy(enemy, loc.clone().add(.5, 0, .5)));
     }

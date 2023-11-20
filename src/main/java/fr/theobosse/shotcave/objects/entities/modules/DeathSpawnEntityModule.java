@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.config.MobConfig;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.LoggerUtil;
@@ -12,7 +12,7 @@ import org.bukkit.entity.LivingEntity;
 import org.joml.Vector2i;
 
 public class DeathSpawnEntityModule extends GameEntityModule {
-    private MobConfig mobToSPawn;
+    private IMobConfig mobToSPawn;
     private Vector2i amountRange;
 
     public DeathSpawnEntityModule(ConfigurationSection section) {
@@ -21,7 +21,7 @@ public class DeathSpawnEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        this.mobToSPawn = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[NO ID]"));
+        this.mobToSPawn = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO ID]"));
         if (mobToSPawn == null) {
             LoggerUtil.warning("Mob id " + getSection().getString("mob-id") + " not found for DeathSpawnEntityModule");
         }

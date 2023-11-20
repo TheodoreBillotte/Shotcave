@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.weapons.raycast_gun;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;

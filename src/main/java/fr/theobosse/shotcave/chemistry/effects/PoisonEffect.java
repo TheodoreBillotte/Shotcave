@@ -1,27 +1,20 @@
 package fr.theobosse.shotcave.chemistry.effects;
 
+import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.chemistry.GameEffect;
-import fr.theobosse.shotcave.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.tools.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
-import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
-import org.bukkit.util.Transformation;
-import org.joml.Vector3d;
-import org.joml.Vector3f;
 
 public class PoisonEffect extends GameEffect {
     private final double damage;
-    public PoisonEffect(ConfigurationSection config) {
-        super(config);
+    public PoisonEffect(IShotcave shotcave, ConfigurationSection config) {
+        super(shotcave, config);
 
         this.damage = config.getDouble("damage", 1);
     }

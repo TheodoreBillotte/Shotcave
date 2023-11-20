@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.config.MobConfig;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.LoggerUtil;
@@ -22,7 +22,7 @@ public class LeapEntityModule extends GameEntityUpdateModule {
     private int cooldown;
     private int range;
     private Vector2i amount;
-    private MobConfig mobToSpawn;
+    private IMobConfig mobToSpawn;
 
     private double spawnedHeight;
     private double spawnedVelocity;
@@ -40,7 +40,7 @@ public class LeapEntityModule extends GameEntityUpdateModule {
     public void onLoad() {
         this.cooldown = getSection().getInt("cooldown", 100);
         this.range = getSection().getInt("range", 5);
-        this.mobToSpawn = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[mob-id]"));
+        this.mobToSpawn = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[mob-id]"));
         this.amount = ConfigUtils.getRange(getSection(), "amount");
 
         this.spawnedHeight = getSection().getDouble("power.spawned.height", 2);

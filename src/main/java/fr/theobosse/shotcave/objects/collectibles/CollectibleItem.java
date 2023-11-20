@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
@@ -28,7 +28,7 @@ public class CollectibleItem extends Collectible {
 
     @Override
     public boolean collect(Item item, Player player) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
         CollectInfo collectInfo = this.giveItem(item, player);
         if (collectInfo != null) {
@@ -44,7 +44,7 @@ public class CollectibleItem extends Collectible {
 
     @Override
     public CollectInfo giveItem(Item item, Player player) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null) {
             player.getInventory().addItem(item.getItemStack());
         } else {

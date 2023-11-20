@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.objects.collectibles;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import net.minecraft.nbt.CompoundTag;
@@ -33,7 +33,7 @@ public class Key extends CollectibleStack {
 
     @Override
     public CollectInfo giveItem(Item item, Player player) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
 
         if (game != null) {
             int maxWeapons = game.getStructure().getMaxWeapons();

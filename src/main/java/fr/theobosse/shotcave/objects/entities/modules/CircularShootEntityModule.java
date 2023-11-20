@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.objects.entities.modules;
 
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.objects.weapons.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tools.ConfigUtils;
@@ -32,7 +32,7 @@ public class CircularShootEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection();
-        Weapon wp = WeaponConfigManager.getWeapon(section.getString("shoot"));
+        IWeapon wp = WeaponConfigManager.getWeaponStatic(section.getString("shoot"));
         if (wp instanceof RaycastGun gun) {
             this.weapon = gun;
         }

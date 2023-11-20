@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Weapon;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
@@ -31,7 +32,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
         }
 
         Player target = player;
-        Weapon weapon = null;
+        IWeapon weapon = null;
 
         if (args.length >= 2) {
             target = Bukkit.getPlayer(args[1]);
@@ -46,7 +47,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             if (args[0].equals("*")) {
                 giveAllWeapons(player, args);
             }
-            weapon = WeaponConfigManager.getWeapon(args[0]);
+            weapon = WeaponConfigManager.getWeaponStatic(args[0]);
         }
 
         if (args.length == 0)

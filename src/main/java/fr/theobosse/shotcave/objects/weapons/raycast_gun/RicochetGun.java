@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.objects.weapons.raycast_gun;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.api.manager.EntityManager;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import net.minecraft.util.Tuple;
@@ -34,7 +34,7 @@ public class RicochetGun extends RaycastGun  {
         double range = ricochetRange;
 
         for (Entity nearbyEnt: victim.getNearbyEntities(range, range, range)) {
-            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntity(nearbyEnt);
+            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameEnemy) || !nearbyGameEnt.isAlive() || nearbyEnt == victim )
                 continue;
 

@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.objects.lootcrates;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.loot.LootTableManager;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -29,7 +29,7 @@ public class BlockLootCrate extends LootCrate {
         for (Item drop : drops) {
             drop.setPickupDelay(0);
             drop.setVelocity(new Vector(0, .1, 0));
-            IGame game = GameManager.getGame(opener);
+            IGame game = ShotcaveGameManager.getGameStatic(opener);
             if (game != null)
                 game.addEntity(drop);
         }

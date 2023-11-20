@@ -1,8 +1,8 @@
-package fr.theobosse.shotcave.chemistry;
+package fr.theobosse.shotcave.api.chemistry;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.manager.ChemManager;
+import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.tools.GameUtil;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -13,9 +13,9 @@ public abstract class GameEffect {
     private final ArrayList<Element> elements;
     private final long intervalMillis;
 
-    public GameEffect(ConfigurationSection config) {
+    public GameEffect(IShotcave shotcave, ConfigurationSection config) {
         this.id = config.getName();
-        this.elements = ChemManager.getElements(config.getStringList("elements"));
+        this.elements = shotcave.getChemistryManager().getElements(config.getStringList("elements"));
 
         this.intervalMillis = GameUtil.ticksToMillis(config.getInt("interval"));
     }

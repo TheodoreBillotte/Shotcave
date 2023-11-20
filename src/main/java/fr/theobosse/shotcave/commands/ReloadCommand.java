@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.api.manager.GameEntityModuleManager;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.manager.GameEntityModuleManager;
+import fr.theobosse.shotcave.manager.MobConfigManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.objects.Armor;

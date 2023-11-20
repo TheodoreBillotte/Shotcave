@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.objects.collectibles.Collectible;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -51,7 +51,7 @@ public class MoneyCommand implements CommandExecutor {
         ItemStack item = Collectible.getMoneyItem(amount);
         target.getInventory().setItem(8, item);
 
-        IGame game = GameManager.getGame(target);
+        IGame game = ShotcaveGameManager.getGameStatic(target);
         if (game == null) {
             commandSender.sendMessage("§cTarget is not in a game.");
         }

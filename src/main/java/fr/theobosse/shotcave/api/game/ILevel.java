@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.api.game;
 
+import fr.theobosse.shotcave.api.generation.ILevelFloor;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
-import fr.theobosse.shotcave.generation.LevelFloor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.joml.Vector3i;
@@ -31,7 +31,7 @@ public interface ILevel {
     List<IRoom>[] getRooms();
     WallPattern getWallPattern();
 
-    List<LevelFloor> getFloors();
+    List<ILevelFloor> getFloors();
 
     long getWorldTime();
     double getEndKillPercentage();

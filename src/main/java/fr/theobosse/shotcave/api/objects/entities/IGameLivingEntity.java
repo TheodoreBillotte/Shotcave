@@ -3,9 +3,9 @@ package fr.theobosse.shotcave.api.objects.entities;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
-import fr.theobosse.shotcave.chemistry.Element;
-import fr.theobosse.shotcave.chemistry.GameEffect;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -53,9 +53,9 @@ public interface IGameLivingEntity extends IGameEntity {
     void damage(@Nullable Entity attacker, double amount, DamageReason reason);
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, boolean isBonusDamage);
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation);
-    void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, Weapon weapon);
+    void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon);
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage);
-    void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, Weapon weapon, boolean isBonusDamage);
+    void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage);
 
     HashSet<Element> getTotalElements();
     ArrayList<Element> getElements();

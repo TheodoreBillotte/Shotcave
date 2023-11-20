@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerRegenerateEvent;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
 import fr.theobosse.shotcave.tools.EntityUtil;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -37,7 +37,7 @@ public class Health extends CollectibleStack {
             return null;
 
         // Call the player heal event
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         GamePlayerRegenerateEvent event = new GamePlayerRegenerateEvent(gamePlayer, this, collectedHealth);
         Bukkit.getPluginManager().callEvent(event);
 

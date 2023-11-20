@@ -2,13 +2,15 @@ package fr.theobosse.shotcave.objects.weapons;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.GameManager;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.sounds.ISoundPlayer;
 import fr.theobosse.shotcave.api.objects.weapons.IGun;
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.Armor;
 import fr.theobosse.shotcave.sound.SoundPlayer;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.tools.ItemLore;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -72,8 +74,8 @@ public abstract class Gun extends Weapon implements IGun {
      * @return The ammo of the gun, or -1 if no gun is held
      */
     public static int getAmmo(Player player) {
-        Weapon weapon = WeaponConfigManager.getWeapon(player);
-        DataContainer dataContainer = WeaponConfigManager.getWeaponData(player);
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
+        IDataContainer dataContainer = WeaponConfigManager.getWeaponDataStatic(player);
         if (weapon instanceof Gun && dataContainer != null && dataContainer.containsInt("ammo")) {
             return dataContainer.getInt("ammo");
         }
@@ -85,16 +87,16 @@ public abstract class Gun extends Weapon implements IGun {
             return false;
 
         ItemStack itemStack = shooter.getEquipment().getItemInMainHand();
-        DataContainer container = WeaponConfigManager.getWeaponData(shooter);
+        IDataContainer container = WeaponConfigManager.getWeaponDataStatic(shooter);
         if (container == null) {
             return false;
         }
 
         String id = container.getString("id");
-        if (!(WeaponConfigManager.getWeapon(id) instanceof Gun weapon))
+        if (!(WeaponConfigManager.getWeaponStatic(id) instanceof Gun weapon))
             return false;
 
-        DataContainer weaponDataContainer = WeaponConfigManager.getWeaponData(shooter);
+        IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(shooter);
         Location playerLocation = shooter.getLocation();
 
         // check for Cooldown and Ammo
@@ -117,7 +119,7 @@ public abstract class Gun extends Weapon implements IGun {
 
         // Update lore
         this.update(itemStack);
-        IGame game = GameManager.getGame(shooter);
+        IGame game = ShotcaveGameManager.getGameStatic(shooter);
         Random random = game == null ? new Random() : game.getRandom();
 
         // Shoot bullet(s) (i.e. raycast, projectile, ...)

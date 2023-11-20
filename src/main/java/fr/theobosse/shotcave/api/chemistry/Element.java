@@ -1,14 +1,6 @@
-package fr.theobosse.shotcave.chemistry;
+package fr.theobosse.shotcave.api.chemistry;
 
-public class Element {
-    private int id;
-    private String name;
-
-    public Element(int id, String name) {
-        this.id = id;
-        this.name = name;
-    }
-
+public record Element (int id, String name) {
     @Override
     public String toString() {
         return String.format("element:%s[id %d]", getName(), getId());

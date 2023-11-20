@@ -3,16 +3,16 @@ package fr.theobosse.shotcave.objects.entities.modules;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.entities.GameLivingEntity;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 
 public class ShopKeeperEntityModule extends GameEntityModule {
-    private Weapon weapon;
+    private IWeapon weapon;
 
     public ShopKeeperEntityModule(ConfigurationSection section) {
         super(section);
@@ -20,7 +20,7 @@ public class ShopKeeperEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        this.weapon = WeaponConfigManager.getWeapon(getSection().getString("weapon", "none"));
+        this.weapon = WeaponConfigManager.getWeaponStatic(getSection().getString("weapon", "none"));
     }
 
     @Override

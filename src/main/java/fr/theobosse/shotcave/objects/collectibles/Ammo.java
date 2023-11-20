@@ -1,14 +1,15 @@
 package fr.theobosse.shotcave.objects.collectibles;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.objects.weapons.Gun;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.*;
@@ -33,8 +34,8 @@ public class Ammo extends Collectible {
     @Override
     public boolean collect(Item item, Player player) {
         ItemStack itemStack = item.getItemStack();
-        Weapon weapon = WeaponConfigManager.getWeapon(player);
-        IGamePlayer gamePlayer = GameManager.getGamePlayer(player);
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
         // Prevent guns with full ammo from being picked up
         if (weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo()) {
@@ -63,8 +64,8 @@ public class Ammo extends Collectible {
     @Override
     public CollectInfo giveItem(Item item, Player player) {
         // Check if player item is a valid weapon
-        DataContainer weaponDataContainer = WeaponConfigManager.getWeaponData(player);
-        Weapon weapon = WeaponConfigManager.getWeapon(player);
+        IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(player);
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
         if (weaponDataContainer == null || weapon == null)
             return null;
         if (!(weapon instanceof Gun gun))

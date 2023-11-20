@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.commands;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.config.MobConfig;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.api.manager.GameManager;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -61,7 +61,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
 
             String id = args[0];
-            MobConfig enemy = MobConfigManager.getConfigEntity(id);
+            IMobConfig enemy = MobConfigManager.getConfigEntityStatic(id);
             IGameEntity entity;
 
             if (enemy == null) {
@@ -70,7 +70,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
 
             for (int i = 1; i <= nbMobSpawned; i++) {
-                IGame game = GameManager.getGame(player);
+                IGame game = ShotcaveGameManager.getGameStatic(player);
                 entity = enemy.spawn(player.getLocation(), game);
             }
             return true;

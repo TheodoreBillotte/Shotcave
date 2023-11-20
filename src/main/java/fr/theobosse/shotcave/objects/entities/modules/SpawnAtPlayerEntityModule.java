@@ -2,9 +2,9 @@ package fr.theobosse.shotcave.objects.entities.modules;
 
 import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.config.MobConfig;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.tools.GameUtil;
@@ -13,7 +13,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector2i;
 
 public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
-    private MobConfig mob;
+    private IMobConfig mob;
     private int cooldown;
     private Vector2i amount;
     private double spawnChance;
@@ -25,7 +25,7 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        this.mob = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[NO ID]"));
+        this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO ID]"));
         this.cooldown = getSection().getInt("cooldown", 60);
         this.amount = ConfigUtils.getRange(getSection(), "amount");
         this.spawnChance = getSection().getDouble("spawn-chance", 1);

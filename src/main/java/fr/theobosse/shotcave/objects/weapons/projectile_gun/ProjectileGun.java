@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.objects.weapons.projectile_gun;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import fr.theobosse.shotcave.tools.DataContainer;
 import fr.theobosse.shotcave.objects.weapons.Gun;
 import fr.theobosse.shotcave.tools.ItemBuilder;
 import org.bukkit.Location;

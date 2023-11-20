@@ -2,17 +2,17 @@ package fr.theobosse.shotcave.objects.entities.modules;
 
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
-import fr.theobosse.shotcave.config.MobConfig;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tools.ConfigUtils;
 import fr.theobosse.shotcave.tools.GameMath;
 import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector2i;
 
 public class DamagedSpawnEntityModule extends GameEntityModule {
-    private MobConfig mob;
+    private IMobConfig mob;
     private double spawnChance;
     private Vector2i amount;
 
@@ -22,7 +22,7 @@ public class DamagedSpawnEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        this.mob = MobConfigManager.getConfigEntity(getSection().getString("mob-id", "[NO  ID]"));
+        this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO  ID]"));
         this.spawnChance = getSection().getDouble("spawn-chance", 1);
         this.amount = ConfigUtils.getRange(getSection(), "amount");
     }

@@ -1,8 +1,7 @@
-package fr.theobosse.shotcave.api.tools;
+package fr.theobosse.shotcave.tools;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.Entity;
@@ -121,9 +120,11 @@ public class DataContainer implements IDataContainer {
     public DataContainer getDataContainer(String data) {
         return new DataContainer(get(data, PersistentDataType.TAG_CONTAINER));
     }
-    public List<DataContainer> getDataContainerArray(String data) {
+    public List<IDataContainer> getDataContainerArray(String data) {
         PersistentDataContainer[] persistentDataContainers = get(data, PersistentDataType.TAG_CONTAINER_ARRAY);
-        return Arrays.stream(persistentDataContainers).map(DataContainer::new).toList();
+        return Arrays.stream(persistentDataContainers).map(
+                persistentDataContainer -> (IDataContainer) new DataContainer(persistentDataContainer)
+        ).toList();
     }
     public boolean getBoolean(String data) {
         return get(data, PersistentDataType.BOOLEAN);
@@ -156,12 +157,12 @@ public class DataContainer implements IDataContainer {
         set(data, PersistentDataType.BOOLEAN, value);
     }
 
-    public void setDataContainer(String data, DataContainer value) {
-        set(data, PersistentDataType.TAG_CONTAINER, value.container);
+    public void setDataContainer(String data, IDataContainer value) {
+        set(data, PersistentDataType.TAG_CONTAINER, value.getContainer());
     }
-    public void setDataContainerArray(String data, Collection<DataContainer> values) {
+    public void setDataContainerArray(String data, Collection<IDataContainer> values) {
         // "This is so much verbose that is hurts me inside." – Natix, from StackOverflow
-        PersistentDataContainer[] persistentDataContainers = (PersistentDataContainer[]) values.stream().map(dataContainer -> dataContainer.container).toArray();
+        PersistentDataContainer[] persistentDataContainers = (PersistentDataContainer[]) values.stream().map(IDataContainer::getContainer).toArray();
         set(data, PersistentDataType.TAG_CONTAINER_ARRAY, persistentDataContainers);
     }
 
@@ -201,7 +202,7 @@ public class DataContainer implements IDataContainer {
 
     ////
 
-    protected PersistentDataContainer getContainer() {
+    public PersistentDataContainer getContainer() {
         return container;
     }
 }

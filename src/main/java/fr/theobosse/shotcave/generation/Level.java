@@ -1,13 +1,14 @@
 package fr.theobosse.shotcave.generation;
 
 import fr.theobosse.shotcave.api.game.ILevel;
+import fr.theobosse.shotcave.api.generation.ILevelFloor;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.GameMath;
 import fr.theobosse.shotcave.translation.Text;
@@ -37,7 +38,7 @@ public class Level implements ILevel {
     private final String worldLevelName;
     private final double endKillPercentage;
     private NaturalSpawn naturalSpawn;
-    private final List<LevelFloor> floors = new ArrayList<>();
+    private final List<ILevelFloor> floors = new ArrayList<>();
 
     public Level(ConfigurationSection section) {
         this.name = section.getName();
@@ -53,12 +54,12 @@ public class Level implements ILevel {
 
         if (section.contains("boss")) {
             if (section.isString("boss")) {
-                IMobConfig bossMob = MobConfigManager.getConfigEntity(section.getString("boss", ""));
+                IMobConfig bossMob = MobConfigManager.getConfigEntityStatic(section.getString("boss", ""));
                 if (bossMob != null)
                     this.boss.add(bossMob);
             } else if (section.isList("boss")) {
                 for (String bossName : section.getStringList("boss")) {
-                    IMobConfig bossMob = MobConfigManager.getConfigEntity(bossName);
+                    IMobConfig bossMob = MobConfigManager.getConfigEntityStatic(bossName);
                     if (bossMob == null) continue;
                     this.boss.add(bossMob);
                 }
@@ -182,7 +183,7 @@ public class Level implements ILevel {
         return boss;
     }
 
-    public List<LevelFloor> getFloors() {
+    public List<ILevelFloor> getFloors() {
         return floors;
     }
 

@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.api.manager.RoomBlockManager;
+import fr.theobosse.shotcave.manager.RoomBlockManager;
 import fr.theobosse.shotcave.tools.Configs;
 import fr.theobosse.shotcave.tools.LoggerUtil;
 import org.bukkit.Location;
@@ -54,7 +54,7 @@ public class Room implements IRoom {
             }
 
             String[] split = data.split(":");
-            blocks.put(new Vector3i(x, y, z), new RoomBlockData(RoomBlockManager.get(split[0]), split[1]));
+            blocks.put(new Vector3i(x, y, z), new RoomBlockData(RoomBlockManager.getStatic(split[0]), split[1]));
         }
     }
 
@@ -102,7 +102,7 @@ public class Room implements IRoom {
                     BlockData blockData = block.getBlockData();
                     if (blockData.getMaterial().equals(Material.AIR)) continue;
 
-                    IRoomBlock roomBlock = RoomBlockManager.get(block);
+                    IRoomBlock roomBlock = RoomBlockManager.getStatic(block);
                     RoomBlockData roomBlockData = new RoomBlockData(roomBlock, roomBlock.getData(block));
                     blocks.put(vector, roomBlockData);
                     section.set(vector.x + "," + vector.y + "," + vector.z, roomBlock.getNamespace() + ":" + roomBlockData.data());

@@ -1,13 +1,14 @@
 package fr.theobosse.shotcave.generation;
 
+import fr.theobosse.shotcave.api.generation.ILevelFloor;
 import fr.theobosse.shotcave.api.generation.MobSpawn;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
 
-public class LevelFloor {
+public class LevelFloor implements ILevelFloor {
     private final int mobSpawnChance;
     private final ArrayList<MobSpawn> mobs;
     private int totalChance = 0;
@@ -21,7 +22,7 @@ public class LevelFloor {
         if (mobsSection == null) return;
 
         for (String mobName : mobsSection.getKeys(false)) {
-            IMobConfig enemy = MobConfigManager.getConfigEntity(mobName);
+            IMobConfig enemy = MobConfigManager.getConfigEntityStatic(mobName);
             if (enemy == null) continue;
             int chance = mobsSection.getInt(mobName, 1);
             mobs.add(new MobSpawn(enemy, chance));

@@ -1,14 +1,12 @@
-package fr.theobosse.shotcave.api.generation.rooms.room_block;
+package fr.theobosse.shotcave.generation.roomblocks;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
-import org.bukkit.entity.EntityType;
 import org.joml.Vector3i;
 
 public class MinecraftBlock implements IRoomBlock {

@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.commands;
 
 import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.game.Game;
@@ -77,13 +77,13 @@ public class GameCommand implements CommandExecutor, TabCompleter {
                     return GameUtil.getCommandCompletions(args[1], config.getKeys(false));
                 }
                 case "join", "info" -> {
-                    HashMap<String, IGame> games = GameManager.getGames();
+                    HashMap<String, IGame> games = ShotcaveGameManager.getGamesStatic();
                     return GameUtil.getCommandCompletions(args[1], games.keySet());
                 }
                 case "kick" -> {
                     if (!(sender instanceof Player player))
                         return new ArrayList<>();
-                    IGame game = GameManager.getGame(player);
+                    IGame game = ShotcaveGameManager.getGameStatic(player);
                     if (game == null)
                         return new ArrayList<>();
                     List<String> playerNames = game.getPlayerNames();
@@ -99,7 +99,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void listGames(Player player, String[] args) {
-        HashMap<String, IGame> games = GameManager.getGames();
+        HashMap<String, IGame> games = ShotcaveGameManager.getGamesStatic();
         List<String> gameNames = games.keySet().stream().sorted().toList();
         if (gameNames.size() == 0) {
             player.sendMessage(Text.get("command.game.list.no-games"));
@@ -120,7 +120,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void kickPlayer(Player player, String[] args) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -144,7 +144,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
 
     private void nextLevel(Player player) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -154,7 +154,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void infoGame(Player player) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -184,7 +184,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void clearGame(Player player) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -203,7 +203,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void startGame(Player player) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -218,7 +218,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void restartGame(Player player) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -238,7 +238,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game != null) {
             player.sendMessage(Text.get("command.game.already-in-game"));
             return;
@@ -275,7 +275,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
             return;
@@ -287,7 +287,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (GameManager.getGame(target) != null) {
+        if (ShotcaveGameManager.getGameStatic(target) != null) {
             Text.sendMessage(player, "command.game.already-in-game-other");
             return;
         }
@@ -309,7 +309,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game != null) {
             Text.sendMessage(player, "command.game.already-in-game");
             return;
@@ -321,7 +321,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        game = GameManager.getGame(target);
+        game = ShotcaveGameManager.getGameStatic(target);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game-other");
             return;
@@ -342,7 +342,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void leaveGame(Player player) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
             return;
@@ -352,7 +352,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void disbandGame(Player player) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
             return;
@@ -367,7 +367,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
     }
 
     private void stopGame(Player player, String[] args) {
-        IGame game = GameManager.getGame(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             Text.sendMessage(player, "command.game.not-in-game");
             return;

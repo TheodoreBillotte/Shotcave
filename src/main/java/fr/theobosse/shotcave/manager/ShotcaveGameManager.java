@@ -1,0 +1,134 @@
+package fr.theobosse.shotcave.manager;
+
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.IGameManager;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.tools.DataContainer;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.UUID;
+
+public class ShotcaveGameManager implements IGameManager {
+
+    private static final HashMap<String, IGame> games = new HashMap<>();
+    private static final HashMap<UUID, IGamePlayer> players = new HashMap<>();
+
+    public static void addGameStatic(IGame game) {
+        games.put(game.getHost().getName(), game);
+    }
+
+    public static void removeGameStatic(IGame game) {
+        game.getPlayers().forEach(ShotcaveGameManager::removePlayerStatic);
+        game.getPlayers().clear();
+        games.remove(game.getHost().getName());
+    }
+
+    public static IGamePlayer getGamePlayerStatic(Player player) {
+        if (player == null)
+            return null;
+        return players.get(player.getUniqueId());
+    }
+
+    public static boolean isGamePlayerStatic(Player player) {
+        return getGamePlayerStatic(player) != null;
+    }
+
+    @Nullable
+    public static IGame getGameStatic(Player player) {
+        IGamePlayer gamePlayer = getGamePlayerStatic(player);
+        return (gamePlayer == null) ? null : gamePlayer.getGame();
+    }
+
+    public static IGame getGameStatic(String name) {
+        return games.get(name);
+    }
+
+    @Nullable
+    public static IGame getGameStatic(Entity entity) {
+        if (entity == null)
+            return null;
+        if (entity instanceof Player player) {
+            return getGameStatic(player);
+        } else {
+            DataContainer data = new DataContainer(entity);
+            String gameName = data.getString("game");
+            if (gameName == null)
+                return null;
+            return getGameStatic(gameName);
+        }
+    }
+
+    public static HashMap<String, IGame> getGamesStatic() {
+        return games;
+    }
+
+    public static HashMap<UUID, IGamePlayer> getPlayersStatic() {
+        return players;
+    }
+
+    public static void addPlayerStatic(IGamePlayer player) {
+        players.put(player.getOfflinePlayer().getUniqueId(), player);
+    }
+
+    public static void removePlayerStatic(IGamePlayer player) {
+        players.remove(player.getOfflinePlayer().getUniqueId());
+    }
+
+    @Override
+    public IGame getGame(String name) {
+        return getGameStatic(name);
+    }
+
+    @Override
+    public IGame getGame(Player player) {
+        return getGameStatic(player);
+    }
+
+    @Override
+    public IGame getGame(Entity entity) {
+        return getGameStatic(entity);
+    }
+
+    @Override
+    public IGamePlayer getGamePlayer(Player player) {
+        return getGamePlayerStatic(player);
+    }
+
+    @Override
+    public boolean isGamePlayer(Player player) {
+        return isGamePlayerStatic(player);
+    }
+
+    @Override
+    public HashMap<String, IGame> getGames() {
+        return getGamesStatic();
+    }
+
+    @Override
+    public HashMap<UUID, IGamePlayer> getPlayers() {
+        return getPlayersStatic();
+    }
+
+    @Override
+    public void addGame(IGame game) {
+        addGameStatic(game);
+    }
+
+    @Override
+    public void removeGame(IGame game) {
+        removeGameStatic(game);
+    }
+
+    @Override
+    public void addPlayer(IGamePlayer player) {
+        addPlayerStatic(player);
+    }
+
+    @Override
+    public void removePlayer(IGamePlayer player) {
+        removePlayerStatic(player);
+    }
+}

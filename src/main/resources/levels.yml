@@ -7,7 +7,7 @@ coalmine_1:
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-length: 10
+    branch-length: 8
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20
@@ -20,7 +20,8 @@ coalmine_1:
     - CorruptedMiner
     - CorruptedMiner
   mob-spawn-chance: 2 # 3
-  
+  end-kill-percentage: 85
+
   wall-pattern: PERLIN_NOISE
   wall-blocks:
   - PACKED_MUD
@@ -41,11 +42,11 @@ coalmine_2:
   world-level-name: "1-2"
 
   generation:
-    dungeon-rooms: 100
+    dungeon-rooms: 90
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-length: 10
+    branch-length: 8
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20
@@ -54,7 +55,8 @@ coalmine_2:
     boss-room-size: 5
     generator-type: SNAKE
 
-  mob-spawn-chance: 2 # 3
+  mob-spawn-chance: 3 # 3
+  end-kill-percentage: 85
   boss: Broodmother
 
   wall-pattern: PERLIN_NOISE
@@ -85,7 +87,7 @@ coalmine_3:
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
-    branch-length: 10
+    branch-length: 8
     main-rotation-chance: 10 # 25
     branch-rotation-chance: 5 # 50
     treasure-spawn-chance: 20
@@ -94,7 +96,8 @@ coalmine_3:
     boss-room-size: 5
     generator-type: SNAKE
 
-  mob-spawn-chance: 2 # 3
+  mob-spawn-chance: 4 # 3
+  end-kill-percentage: 85
   boss: BurningSkeleton
 
   wall-pattern: PERLIN_NOISE
@@ -136,7 +139,8 @@ mushroomcave_1:
     branch-collision: true
     branch-width: 1
 
-  mob-spawn-chance: 4 # 3
+  mob-spawn-chance: 2 # 3
+  end-kill-percentage: 40
   boss: MushroomJockey
 
   wall-pattern: PERLIN_NOISE
@@ -173,7 +177,8 @@ mushroomcave_2:
     branch-collision: true
     generator-type: SNAKE
 
-  mob-spawn-chance: 4 # 3
+  mob-spawn-chance: 3 # 3
+  end-kill-percentage: 40
   boss: BeeQueen
 
   wall-pattern: PERLIN_NOISE
@@ -210,7 +215,8 @@ mushroomcave_3:
     branch-collision: true
     generator-type: SNAKE
 
-  mob-spawn-chance: 5 # 3
+  mob-spawn-chance: 4 # 3
+  end-kill-percentage: 40
   boss: SlimeSporeBoss
 
   wall-pattern: PERLIN_NOISE

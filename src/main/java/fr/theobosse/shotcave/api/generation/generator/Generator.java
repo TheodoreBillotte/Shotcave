@@ -8,9 +8,8 @@ import java.util.Random;
 
 public abstract class Generator {
 
-    protected final IDungeonGenerator generator;
-    protected final Random random;
-
+    public final IDungeonGenerator generator;
+    public final Random random;
 
     /**
      * The constructor of the generator must take a DungeonGenerator as parameter:

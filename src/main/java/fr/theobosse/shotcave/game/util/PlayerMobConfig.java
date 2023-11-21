@@ -1,0 +1,191 @@
+package fr.theobosse.shotcave.game.util;
+
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.tool.EntityUtil;
+import org.bukkit.Location;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+
+public class PlayerMobConfig implements IMobConfig {
+    private final Player player;
+
+    public PlayerMobConfig(Player player) {
+        this.player = player;
+    }
+
+    @Override
+    public String getId() {
+        return "player";
+    }
+
+    @Override
+    public String getName() {
+        return player.getName();
+    }
+
+    @Override
+    public String getPassengerId() {
+        return null;
+    }
+
+    @Override
+    public double getSpeed() {
+        return player.getWalkSpeed();
+    }
+
+    @Override
+    public double getMaxHealth() {
+        return EntityUtil.getMaxHeath(player);
+    }
+
+    @Override
+    public double getKnockback() {
+        return 0;
+    }
+
+    @Override
+    public double getRange() {
+        return 0;
+    }
+
+    @Override
+    public double getHeadSize() {
+        return .5;
+    }
+
+    @Override
+    public int getDamage() {
+        return 1;
+    }
+
+    @Override
+    public boolean isEnemy() {
+        return false;
+    }
+
+    @Override
+    public boolean isBaby() {
+        return false;
+    }
+
+    @Override
+    public boolean isHeadshottable() {
+        return true;
+    }
+
+    @Override
+    public boolean isInvisible() {
+        return player.isInvisible();
+    }
+
+    @Override
+    public boolean requiresHeadshot() {
+        return false;
+    }
+
+    @Override
+    public boolean isShowHP() {
+        return false;
+    }
+
+    @Override
+    public boolean isInvulnerable() {
+        return player.isInvulnerable();
+    }
+
+    @Override
+    public boolean isFireType() {
+        return false;
+    }
+
+    @Override
+    public boolean isSilent() {
+        return false;
+    }
+
+    @Override
+    public boolean isShowHPAfterDamage() {
+        return false;
+    }
+
+    @Override
+    public ArrayList<Element> getElements() {
+        return null;
+    }
+
+    @Override
+    public ArrayList<GameEntityModule> getModules() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public ArrayList<GameEntityUpdateModule> getUpdateModules() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public boolean hasModule(Class<? extends GameEntityModule> moduleClass) {
+        return false;
+    }
+
+    @Override
+    public void addModule(GameEntityModule module) {  }
+
+    @Override
+    public void addUpdateModule(GameEntityModule module) {  }
+
+    @Override
+    public void loadModule(Class<? extends GameEntityModule> moduleClass) {
+
+    }
+
+    @Override
+    public EntityType getEntityType() {
+        return EntityType.PLAYER;
+    }
+
+    @Override
+    public ILootTableManager getLootTableManager() {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game) {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game, boolean isImportant) {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game, LivingEntity summoner) {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
+        return null;
+    }
+
+    @Override
+    public IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+        return null;
+    }
+
+    @Override
+    public ConfigurationSection getSection() {
+        return null;
+    }
+}

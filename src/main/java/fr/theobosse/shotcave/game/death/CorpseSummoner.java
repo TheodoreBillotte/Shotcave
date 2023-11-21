@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.game.death;
 
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.tools.GameMath;
-import fr.theobosse.shotcave.tools.GameUtil;
-import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.tool.GameMath;
+import fr.theobosse.shotcave.tool.GameUtil;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.Material;

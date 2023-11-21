@@ -2,8 +2,8 @@ package fr.theobosse.shotcave.translation;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.config.GameConfig;
-import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.tool.Configs;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 

@@ -1,0 +1,34 @@
+package fr.theobosse.shotcave.command;
+
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
+
+public class FeedCommand implements CommandExecutor {
+
+    @Override
+    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
+        if (!(commandSender instanceof Player player)) {
+            commandSender.sendMessage("§cCommand must run by a player!");
+            return false;
+        }
+
+        Player target = player;
+
+        if (args.length == 1)
+            target = Bukkit.getPlayer(args[0]);
+
+        if (target == null) {
+            player.sendMessage("§cInvalid player.");
+            return false;
+        }
+        target.setFoodLevel(20);
+        target.setSaturation(20);
+
+        return true;
+    }
+
+}

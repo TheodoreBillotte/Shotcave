@@ -3,15 +3,15 @@ package fr.theobosse.shotcave.game;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.manager.EntityManager;
-import fr.theobosse.shotcave.api.manager.MobConfigManager;
-import fr.theobosse.shotcave.api.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.entities.*;
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.objects.weapons.Gun;
-import fr.theobosse.shotcave.objects.weapons.Weapon;
-import fr.theobosse.shotcave.tools.GameMath;
-import fr.theobosse.shotcave.tools.GameUtil;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.MobConfigManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.object.weapon.Gun;
+import fr.theobosse.shotcave.tool.GameMath;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.boss.BarColor;
 import org.bukkit.entity.Entity;
@@ -60,7 +60,7 @@ public class GameRunnable extends BukkitRunnable {
         game.getEntities().removeIf(e -> e == null || e.isDead());
         List<Entity> entities = game.getEntities().stream().toList();
         for (Entity entity: entities) {
-            IGameEntity gameEntity = EntityManager.getGameEntity(entity);
+            IGameEntity gameEntity = EntityManager.getGameEntityStatic(entity);
             if (gameEntity == null)
                 continue;
 
@@ -68,7 +68,7 @@ public class GameRunnable extends BukkitRunnable {
             gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
 
             if (gameEntity instanceof IGameAlly ally && entity instanceof Mob mob) {
-                IGameLivingEntity target = EntityManager.getGameLivingEntity(mob.getTarget());
+                IGameLivingEntity target = EntityManager.getGameLivingEntityStatic(mob.getTarget());
                 if (target == null || target.isAlly()) {
                     IGameLivingEntity newTarget = GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange());
                     if (newTarget != null)
@@ -78,9 +78,9 @@ public class GameRunnable extends BukkitRunnable {
 
             // Make enemies use guns
             if (entity instanceof Mob mob && mob.getEquipment() != null) {
-                Weapon weapon = WeaponConfigManager.getWeapon(mob);
-                DataContainer weaponData = WeaponConfigManager.getWeaponData(mob.getEquipment().getItemInMainHand());
-                DataContainer entityData = MobConfigManager.getData(entity);
+                IWeapon weapon = WeaponConfigManager.getWeaponStatic(mob);
+                IDataContainer weaponData = WeaponConfigManager.getWeaponDataStatic(mob.getEquipment().getItemInMainHand());
+                IDataContainer entityData = MobConfigManager.getDataStatic(entity);
 
                 if (weapon instanceof Gun gun && weaponData != null && mob.getTarget() != null) {
                     entityData.sub("gun-cooldown", deltaTimeTicks);

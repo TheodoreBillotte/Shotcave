@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.objects;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
+import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Collection;
@@ -21,8 +21,9 @@ public interface IDataContainer {
     String getString(String data);
     String[] getStringArray(String data);
     boolean getBoolean(String data);
-    DataContainer getDataContainer(String data);
-    List<DataContainer> getDataContainerArray(String data);
+    IDataContainer getDataContainer(String data);
+    List<IDataContainer> getDataContainerArray(String data);
+    PersistentDataContainer getContainer();
 
       /////////////////////
      //     SETTERS     //
@@ -37,8 +38,8 @@ public interface IDataContainer {
     void setString(String data, String value);
     void setStringArray(String data, Collection<String> value);
     void setBoolean(String data, boolean value);
-    void setDataContainer(String data, DataContainer value);
-    void setDataContainerArray(String data, Collection<DataContainer> values);
+    void setDataContainer(String data, IDataContainer value);
+    void setDataContainerArray(String data, Collection<IDataContainer> values);
 
 
 

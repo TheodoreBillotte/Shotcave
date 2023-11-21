@@ -1,18 +1,19 @@
 package fr.theobosse.shotcave.chemistry.effects;
 
+import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.chemistry.GameEffect;
-import fr.theobosse.shotcave.chemistry.GameEffectParameters;
-import fr.theobosse.shotcave.tools.GameUtil;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 
 public class BurnEffect extends GameEffect {
-    public BurnEffect(ConfigurationSection config) {
-        super(config);
+    public BurnEffect(IShotcave shotcave, ConfigurationSection config) {
+        super(shotcave, config);
     }
 
     @Override

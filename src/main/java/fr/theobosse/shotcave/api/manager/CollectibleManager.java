@@ -1,18 +1,12 @@
 package fr.theobosse.shotcave.api.manager;
 
-import fr.theobosse.shotcave.api.tools.DataContainer;
-import fr.theobosse.shotcave.objects.collectibles.*;
-import fr.theobosse.shotcave.tools.LoggerUtil;
-import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.object.collectible.*;
+import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
-import org.bukkit.World;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.util.Vector;
 
 import java.util.HashMap;
 
@@ -38,14 +32,14 @@ public class CollectibleManager {
     public static boolean isValidCollectible(Item item, String collectibleId) {
         if (isValidCollectible(item))
             return true;
-        DataContainer itemDataContainer = new DataContainer(item);
+        IDataContainer itemDataContainer = new DataContainer(item);
         return itemDataContainer.getString("collectible-id").equals(collectibleId);
     }
 
     public static boolean isValidCollectible(Item item) {
         if (item == null) return false;
 
-        DataContainer itemDataContainer = new DataContainer(item);
+        IDataContainer itemDataContainer = new DataContainer(item);
         if (!itemDataContainer.containsString("type")) return false;
         if (!itemDataContainer.getString("type").equals("collectible-entity")) return false;
         if (!itemDataContainer.containsString("collectible-id")) {
@@ -60,7 +54,7 @@ public class CollectibleManager {
     }
 
     public static Collectible getCollectible(Item item) {
-        DataContainer data = new DataContainer(item);
+        IDataContainer data = new DataContainer(item);
         if (!data.containsString("type"))  return null;
         if (!data.getString("type").equals("collectible-entity"))  return null;
         if (!data.containsString("collectible-id"))  return null;

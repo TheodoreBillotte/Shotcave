@@ -1,0 +1,97 @@
+package fr.theobosse.shotcave.manager;
+
+import fr.theobosse.shotcave.api.manager.IGameEntityModuleManager;
+import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
+import org.bukkit.configuration.ConfigurationSection;
+
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class GameEntityModuleManager implements IGameEntityModuleManager {
+
+    private static final HashMap<String, Class<? extends GameEntityModule>> modules = new HashMap<>();
+
+    public static void load() {
+        for (Map.Entry<String, Class<? extends GameEntityModule>> entry : modules.entrySet()) {
+            String moduleName = entry.getKey();
+            Class<? extends GameEntityModule> moduleClass = entry.getValue();
+            for (IMobConfig mobConfig : MobConfigManager.getMobConfigsStatic()) {
+                if (!mobConfig.getSection().contains(moduleName))
+                    continue;
+
+                if (mobConfig.hasModule(moduleClass)) {
+                    mobConfig.loadModule(moduleClass);
+                    continue;
+                }
+
+                ConfigurationSection section = mobConfig.getSection().getConfigurationSection(moduleName);
+                GameEntityModule moduleInstance = getModuleStatic(moduleName, section != null ? section : mobConfig.getSection());
+                if (moduleInstance == null)
+                    continue;
+                mobConfig.addModule(moduleInstance);
+                moduleInstance.onLoad();
+
+                if (moduleInstance instanceof GameEntityUpdateModule updateModule)
+                    mobConfig.addUpdateModule(updateModule);
+            }
+        }
+    }
+
+    public static void addModuleStatic(String name, Class<? extends GameEntityModule> module) {
+        modules.put(name, module);
+    }
+
+    public static void removeModuleStatic(String name) {
+        modules.remove(name);
+    }
+
+    public static GameEntityModule getModuleStatic(String name, ConfigurationSection config) {
+        Class<? extends GameEntityModule> module = modules.get(name);
+        if (module == null)
+            return null;
+
+        try {
+            return module.getConstructor(ConfigurationSection.class).newInstance(config);
+        } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+            e.fillInStackTrace();
+            return null;
+        }
+    }
+
+    public static boolean hasModuleStatic(String name) {
+        return modules.containsKey(name);
+    }
+
+    public static List<String> getModuleNamesStatic() {
+        return modules.keySet().stream().toList();
+    }
+
+    @Override
+    public List<String> getModuleNames() {
+        return getModuleNamesStatic();
+    }
+
+    @Override
+    public GameEntityModule getModule(String name, ConfigurationSection config) {
+        return getModuleStatic(name, config);
+    }
+
+    @Override
+    public boolean hasModule(String name) {
+        return hasModuleStatic(name);
+    }
+
+    @Override
+    public void addModule(String name, Class<? extends GameEntityModule> module) {
+        addModuleStatic(name, module);
+    }
+
+    @Override
+    public void removeModule(String name) {
+        removeModuleStatic(name);
+    }
+}

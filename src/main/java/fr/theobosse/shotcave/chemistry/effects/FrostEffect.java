@@ -1,10 +1,11 @@
 package fr.theobosse.shotcave.chemistry.effects;
 
+import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.chemistry.GameEffect;
-import fr.theobosse.shotcave.chemistry.GameEffectParameters;
-import fr.theobosse.shotcave.tools.GameUtil;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import org.bukkit.Material;
@@ -23,8 +24,8 @@ public class FrostEffect extends GameEffect {
     private final int slownessAmplifier;
     private final Material block;
     private final double FIRE_DAMAGE_MULTIPLIER = 2;
-    public FrostEffect(ConfigurationSection config) {
-        super(config);
+    public FrostEffect(IShotcave shotcave, ConfigurationSection config) {
+        super(shotcave, config);
 
         this.damage = config.getDouble("damage", 1);
         this.slownessAmplifier = config.getInt("slowness", 2);

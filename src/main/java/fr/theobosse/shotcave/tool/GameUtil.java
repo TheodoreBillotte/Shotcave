@@ -1,0 +1,240 @@
+package fr.theobosse.shotcave.tool;
+
+import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
+import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.manager.EntityManager;
+import org.bukkit.*;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.StringUtil;
+import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Nullable;
+
+import java.io.File;
+import java.util.*;
+
+public class GameUtil {
+    static final double maxRaytraceDistance = 32;
+
+    public static void spawnParticleAtBoundingBox(Entity entity, Particle particle) {
+        spawnParticleAtBoundingBox(entity, particle, 7);
+    }
+    public static void spawnParticleAtBoundingBox(Entity entity, Particle particle, int count) {
+        entity.getWorld().spawnParticle(
+                particle,
+                entity.getLocation().clone().add(0, entity.getHeight() / 2, 0),
+                count,
+                entity.getWidth() / 2,
+                entity.getHeight() / 2,
+                entity.getWidth() / 2,
+                0
+        );
+    }
+
+    /**
+     * Returns an array of the child files for a given `path`.
+     * @param path The folder to look for.
+     * @return An array of the child files of the folder, or `null` if the folder doesn't exist, or if no files were found.
+     */
+    @Nullable
+    public static File[] listChildFiles(String path) {
+        File folder = new File(Shotcave.instance.getDataFolder(), path);
+        if (!folder.exists()) {
+            return null;
+        }
+        return folder.listFiles();
+    }
+
+    @Nullable
+    public static Set<String> listChildFileNames(String path) {
+        File[] files = listChildFiles(path);
+        if (files == null)
+            return null;
+
+        Set<String> fileNames = new HashSet<>();
+        for (File file: files) {
+            fileNames.add(file.getName().split("\\.")[0]);
+        }
+        return fileNames;
+    }
+
+
+    public static Location findLowestSolidBlock(Location location) {
+        World world = location.getWorld();
+        assert world != null;
+        RayTraceResult result = world.rayTraceBlocks(location, new Vector(0, -1, 0), maxRaytraceDistance, FluidCollisionMode.NEVER);
+        if (result != null)
+            return result.getHitPosition().toLocation(world);
+        return location;
+    }
+
+    public static String formatTimeMillis(double timeMillis) {
+        double secs = timeMillis/1000;
+        String secsStr = String.valueOf(((int) Math.floor(secs)) % 60);
+        return (int) Math.floor(secs/60) + ":" + (secsStr.length() == 1 ? ("0" + secsStr) : secsStr);
+    }
+
+    public static List<String> getCommandCompletions(String arg, String... possibilities) {
+        return getCommandCompletions(arg, new ArrayList<>(List.of(possibilities)));
+    }
+
+    public static List<String> getCommandCompletions(String arg, Collection<String> possibilities) {
+        return getCommandCompletions(arg, new ArrayList<>(possibilities));
+    }
+
+    public static List<String> getCommandCompletions(String arg, ArrayList<String> possibilities) {
+        ArrayList<String> completions = new ArrayList<>();
+        StringUtil.copyPartialMatches(arg, possibilities, completions);
+        Collections.sort(completions);
+        return completions;
+    }
+
+    /**
+     * Does a raytrace to determine the location of melee damage on a specific entity
+     * @param damager The player
+     * @param victim The victim
+     * @return The location of the damage or `null` if no point was found
+     */
+    @Nullable
+    public static Location raytraceDamageLocation(LivingEntity damager, Entity victim) {
+        RayTraceResult result = damager.getWorld().rayTraceEntities(
+                damager.getEyeLocation(), damager.getEyeLocation().getDirection(), 5, 0, (ent) -> (ent == victim)
+        );
+        if (result != null) {
+            return result.getHitPosition().toLocation(damager.getWorld());
+        }
+        return null;
+    }
+
+    public static Location getLocationPointingAt(Location inputLoc, Entity nearbyEnt) {
+        Vector direction = nearbyEnt.getLocation().toVector().clone().subtract(inputLoc.toVector().clone());
+        if (!direction.isZero())
+            direction = direction.normalize();
+        else
+            direction = new Vector(1, 0, 0);
+        return inputLoc.clone().setDirection(direction);
+    }
+
+    public static IGameAlly getNearestAttackableAlly(Entity entity, double range) {
+        IGameAlly nearest = null;
+        double nearestDist = Double.POSITIVE_INFINITY;
+
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
+            if (!(nearbyGameEnt instanceof IGameAlly ally) || !ally.isAlive())
+                continue;
+
+            double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
+
+            if (distSqr < nearestDist) {
+                nearest = ally;
+                nearestDist = distSqr;
+            }
+        }
+        return nearest;
+    }
+
+    public static IGameEnemy getNearestAttackableEnemy(Entity entity, double range)
+    {
+        IGameEnemy nearest = null;
+        double nearestDist = Double.POSITIVE_INFINITY;
+
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
+            if (!(nearbyGameEnt instanceof IGameEnemy enemy) || !nearbyGameEnt.isAlive())
+                continue;
+
+            double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
+
+            if (distSqr < nearestDist) {
+                nearest = enemy;
+                nearestDist = distSqr;
+            }
+        }
+        return nearest;
+    }
+
+    public static long ticksToMillis(int ticks) {
+        return (1000L * ((long) ticks)) / 20L;
+    }
+
+    public static double ticksToSeconds(int ticks) {
+        return ((double) ticks) / 20;
+    }
+
+    /**
+     * H is given on [0->1]. S and V are given on [0->1].
+     * RGB are each returned on [0->1].
+     * Source: http://www.java2s.com/Code/Java/2D-Graphics-GUI/HSVtoRGB.htm
+     * @param h The hue
+     * @param s The saturation
+     * @param v The value
+     * @return The corresponding color
+     */
+    public static Color HSVtoRGB(double h, double s, double v)
+    {
+        double m, n, f;
+        int i;
+
+        double[] hsv = new double[3];
+        double[] rgb = new double[3];
+
+        hsv[0] = (h*6) % 6;
+        hsv[1] = s;
+        hsv[2] = v;
+
+//        if (hsv[0] == -1)
+//        {
+//            rgb[0] = rgb[1] = rgb[2] = hsv[2];
+//            return Color.fromRGB((int) (255*rgb[0]), ((int) (255*rgb[1])), ((int) (255*rgb[2])));
+//        }
+        i = (int) (Math.floor(hsv[0]));
+        f = hsv[0] - i;
+        if (i % 2 == 0)
+        {
+            f = 1 - f; // if i is even
+        }
+        m = hsv[2] * (1 - hsv[1]);
+        n = hsv[2] * (1 - hsv[1] * f);
+        switch (i)
+        {
+            case 6:
+            case 0:
+                rgb[0] = hsv[2];
+                rgb[1] = n;
+                rgb[2] = m;
+                break;
+            case 1:
+                rgb[0] = n;
+                rgb[1] = hsv[2];
+                rgb[2] = m;
+                break;
+            case 2:
+                rgb[0] = m;
+                rgb[1] = hsv[2];
+                rgb[2] = n;
+                break;
+            case 3:
+                rgb[0] = m;
+                rgb[1] = n;
+                rgb[2] = hsv[2];
+                break;
+            case 4:
+                rgb[0] = n;
+                rgb[1] = m;
+                rgb[2] = hsv[2];
+                break;
+            case 5:
+                rgb[0] = hsv[2];
+                rgb[1] = m;
+                rgb[2] = n;
+                break;
+        }
+
+        return Color.fromRGB((int) (255*rgb[0]), ((int) (255*rgb[1])), ((int) (255*rgb[2])));
+
+    }
+}

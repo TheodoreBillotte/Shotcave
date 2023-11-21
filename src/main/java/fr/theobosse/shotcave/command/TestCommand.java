@@ -1,0 +1,289 @@
+package fr.theobosse.shotcave.command;
+
+import fr.theobosse.shotcave.manager.ArmorManager;
+import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.object.weapon.Gun;
+import fr.theobosse.shotcave.tool.*;
+import fr.theobosse.shotcave.translation.Text;
+import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.UIManager;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.*;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ArmorMeta;
+import org.bukkit.inventory.meta.trim.ArmorTrim;
+import org.bukkit.inventory.meta.trim.TrimMaterial;
+import org.bukkit.inventory.meta.trim.TrimPattern;
+import org.bukkit.util.StringUtil;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.*;
+
+public class TestCommand implements CommandExecutor, TabCompleter {
+
+    @Override
+    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
+        if (!(commandSender instanceof Player player)) {
+            commandSender.sendMessage(Text.get("command.generic.run-by-console"));
+            return false;
+        }
+
+        switch (args[0]) {
+            case "droparmors" -> cmdDropArmors(player, args);
+            case "shoot" -> cmdShoot(player, args);
+            case "notif" -> cmdNotif(player, args);
+            case "tpboss" -> cmdTpBoss(player, args);
+            case "killboss" -> cmdKillBoss(player, args);
+            case "key" -> cmdKey(player, args);
+            case "trims" -> cmdTrims(player, args);
+            case "speed" -> cmdSpeed(player, args);
+            case "location" -> cmdLocation(player, args);
+            case "display" -> cmdDisplay(player, args);
+            case "displaytext" -> cmdDisplayText(player, args);
+            case "item" -> cmdItem(player, args);
+            case "tpfar" -> cmdTpFar(player, args);
+            case "fire" -> cmdFire(player, args);
+            case "effects" -> cmdEffects(player, args);
+            case "laser" -> cmdLaser(player, args);
+            case "gameplayers" -> cmdGameplayers(player, args);
+        }
+
+        return true;
+    }
+
+    private void cmdGameplayers(Player player, String[] args) {
+        for (UUID uuid: ShotcaveGameManager.getPlayersStatic().keySet()) {
+            IGamePlayer gp = ShotcaveGameManager.getPlayersStatic().get(uuid);
+            player.sendMessage(" - " + gp + ", game = " + gp.getGame());
+        }
+    }
+
+    private void cmdLaser(Player player, String[] args) {
+        Laser.GuardianLaser laser = null;
+        try {
+            laser = new Laser.GuardianLaser(player.getLocation(), player, Integer.parseInt(args[1]), 40);
+        } catch (Exception ignored) {}
+        laser.start(Shotcave.instance);
+
+        player.sendMessage("created laser");
+    }
+
+    private void cmdEffects(Player player, String[] args) {
+        for (Entity nearbyEnt: player.getNearbyEntities(10, 10, 10)) {
+            if (!(nearbyEnt instanceof LivingEntity livingEntity))
+                continue;
+            if (nearbyEnt == player)
+                continue;
+            IGameLivingEntity gameLivingEntity = EntityManager.getGameLivingEntityStatic(livingEntity);
+            player.sendMessage("Effects : " + new ArrayList<>(gameLivingEntity.getEffectIds().stream().map(s -> "'" + s + "'").toList()));
+        }
+    }
+
+    private void cmdDropArmors(Player player, String[] args) {
+        YamlConfiguration config = Configs.getConfig("armors");
+        for (String id : Objects.requireNonNull(config).getKeys(false)) {
+            player.getWorld().dropItem(player.getLocation(), ArmorManager.armors.get(id).build());
+        }
+    }
+
+    private void cmdFire(Player player, String[] args) {
+        player.getInventory().addItem(new ItemStack(Material.FIRE));
+    }
+
+    private void cmdTpFar(Player player, String[] args) {
+        GameMath math = new GameMath(new Random());
+
+        int rx = math.randint(10_000, 1_000_000);
+        int signx = math.randint(0, 1)*2 - 1;
+        int rz = math.randint(10_000, 1_000_000);
+        int signz = math.randint(0, 1)*2 - 1;
+
+        player.teleport(new Location(player.getWorld(), rx * signx, player.getLocation().getY(), rz * signz));
+    }
+
+    private void cmdItem(Player player, String[] args) {
+        assert CollectibleManager.collectibles.containsKey("item");
+        CollectibleManager.collectibles.get("item").dropItem(player.getLocation(), 1);
+    }
+
+    private void cmdLocation(Player player, String[] args) {
+        if (args.length < 2) {
+            player.sendMessage("Missing argument entity type");
+            return;
+        }
+
+        EntityType entityType;
+        try {
+            entityType = EntityType.valueOf(args[1]);
+        } catch (IllegalArgumentException e) {
+            player.sendMessage("Invalid entity type");
+            return;
+        }
+
+        if (player.getLocation().getWorld() == null) {
+            player.sendMessage("Player world is null");
+            return;
+        }
+
+        player.sendMessage(String.valueOf(EntityUtil.canSpawn(entityType, player.getLocation())));
+    }
+
+    private void cmdDisplayText(Player player, String[] args) {
+        DisplayText.spawnFloatingText(player.getLocation(), "Hello armor stand!");
+    }
+
+    private void cmdDisplay(Player player, String[] args) {
+        TextDisplay display = player.getWorld().spawn(player.getLocation().clone().add(0, 2, 0), TextDisplay.class);
+        display.setText("Hello display!");
+        display.setBillboard(Display.Billboard.CENTER);
+        display.setSeeThrough(true);
+        display.setShadowed(true);
+
+        BlockDisplay blockDisplay = player.getWorld().spawn(player.getLocation().clone().add(2, 2, 0), BlockDisplay.class);
+        blockDisplay.setBillboard(Display.Billboard.CENTER);
+        blockDisplay.setBlock(Bukkit.createBlockData("minecraft:honey_block"));
+    }
+
+    private void cmdKey(Player player, String[] args) {
+        CollectibleManager.dropKeyItem(player.getLocation(), 1);
+    }
+
+    private void cmdKillBoss(Player player, String[] args) {
+        IGame game = ShotcaveGameManager.getGameStatic(player);
+        if (game == null)
+            return;
+
+        game.getBoss().forEach(b -> b.damage(null, 1000, DamageReason.UNKNOWN));
+    }
+
+    private void cmdTrims(Player player, String[] args) {
+        ArrayList<String> trims = new ArrayList<>();
+        trims.add("COAST");
+        trims.add("DUNE");
+        trims.add("EYE");
+        trims.add("RIB");
+        trims.add("SENTRY");
+        trims.add("SNOUT");
+        trims.add("SPIRE");
+        trims.add("TIDE");
+        trims.add("VEX");
+        trims.add("WARD");
+        trims.add("WILD");
+
+        int i = 0;
+        Location loc = player.getLocation().clone();
+        for (String trimName: trims) {
+            TrimPattern trim = ConfigUtils.getTrimPattern(trimName);
+
+            ArmorStand armorStand = player.getWorld().spawn(loc, ArmorStand.class);
+            ItemStack hel = new ItemStack(Material.IRON_HELMET);
+            ItemStack che = new ItemStack(Material.IRON_CHESTPLATE);
+            ItemStack leg = new ItemStack(Material.IRON_LEGGINGS);
+            ItemStack boo = new ItemStack(Material.IRON_BOOTS);
+
+            ArmorMeta helMeta = (ArmorMeta) hel.getItemMeta();
+            Objects.requireNonNull(helMeta).setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
+            hel.setItemMeta(helMeta);
+
+            ArmorMeta cheMeta = (ArmorMeta) che.getItemMeta();
+            Objects.requireNonNull(cheMeta).setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
+            che.setItemMeta(cheMeta);
+
+            ArmorMeta legMeta = (ArmorMeta) leg.getItemMeta();
+            Objects.requireNonNull(legMeta).setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
+            leg.setItemMeta(legMeta);
+
+            ArmorMeta booMeta = (ArmorMeta) boo.getItemMeta();
+            Objects.requireNonNull(booMeta).setTrim(new ArmorTrim(TrimMaterial.NETHERITE, trim));
+            boo.setItemMeta(booMeta);
+
+            Objects.requireNonNull(armorStand.getEquipment()).setHelmet(hel);
+            armorStand.getEquipment().setChestplate(che);
+            armorStand.getEquipment().setLeggings(leg);
+            armorStand.getEquipment().setBoots(boo);
+            armorStand.setCustomName(trimName);
+            armorStand.setCustomNameVisible(true);
+
+            loc.add(1.2, 0, 0);
+            i++;
+        }
+    }
+
+    private void cmdTpBoss(Player player, String[] args) {
+        IGame game = ShotcaveGameManager.getGameStatic(player);
+        if (game == null)
+            return;
+
+        IGameLivingEntity entity = game.getBoss().get(0);
+        if (entity != null)
+            player.teleport(entity.getEntity().getLocation());
+    }
+
+    private void cmdNotif(Player player, String[] args) {
+        player.sendMessage("new notif " + args[1]);
+        UIManager.newNotification(player, args[1]);
+    }
+
+    private void cmdShoot(Player player, String[] args) {
+        for (Entity entity: player.getWorld().getEntities()) {
+            if (entity instanceof LivingEntity livingEntity) {
+                IWeapon weapon = WeaponConfigManager.getWeaponStatic(livingEntity);
+                if (weapon instanceof Gun gun)
+                    gun.shoot(livingEntity);
+            }
+        }
+    }
+
+    private void cmdSpeed(Player player, String[] args) {
+        float speed = .2F * Integer.parseInt(args[1]);
+        player.setWalkSpeed(speed);
+        player.setFlySpeed(speed);
+    }
+
+    @Nullable
+    @Override
+    public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        if (args.length == 1) {
+            ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("droparmors");
+            possibilities.add("shoot");
+            possibilities.add("notif");
+            possibilities.add("tpboss");
+            possibilities.add("trims");
+            possibilities.add("killboss");
+            possibilities.add("speed");
+            possibilities.add("location");
+            possibilities.add("display");
+            possibilities.add("displaytext");
+            possibilities.add("item");
+            possibilities.add("tpfar");
+            possibilities.add("fire");
+            possibilities.add("effects");
+            possibilities.add("laser");
+            possibilities.add("gameplayers");
+            ArrayList<String> completions = new ArrayList<>();
+
+            StringUtil.copyPartialMatches(args[0], possibilities, completions);
+            Collections.sort(completions);
+            return completions;
+        }
+        return null;
+    }
+}

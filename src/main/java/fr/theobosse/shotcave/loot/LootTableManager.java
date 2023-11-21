@@ -1,12 +1,12 @@
 package fr.theobosse.shotcave.loot;
 
 import fr.theobosse.shotcave.api.loots.*;
-import fr.theobosse.shotcave.loot.loot_entries.*;
-import fr.theobosse.shotcave.loot.random_laws.RandomLawDrop;
-import fr.theobosse.shotcave.loot.random_laws.RandomLawWeighted;
-import fr.theobosse.shotcave.tools.ConfigUtils;
-import fr.theobosse.shotcave.tools.Configs;
-import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.loot.loot_entry.*;
+import fr.theobosse.shotcave.loot.random_law.RandomLawDrop;
+import fr.theobosse.shotcave.loot.random_law.RandomLawWeighted;
+import fr.theobosse.shotcave.tool.ConfigUtils;
+import fr.theobosse.shotcave.tool.Configs;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;

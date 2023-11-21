@@ -5,21 +5,22 @@ import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.generation.generator.Generator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.api.manager.*;
-import fr.theobosse.shotcave.commands.*;
-import fr.theobosse.shotcave.commands.shotcave.CommandBuilder;
-import fr.theobosse.shotcave.commands.shotcave.ShotCaveCommand;
-import fr.theobosse.shotcave.events.*;
+import fr.theobosse.shotcave.command.*;
+import fr.theobosse.shotcave.command.shotcave.CommandBuilder;
+import fr.theobosse.shotcave.command.shotcave.ShotCaveCommand;
+import fr.theobosse.shotcave.event.*;
 import fr.theobosse.shotcave.game.GameStructure;
 import fr.theobosse.shotcave.generation.Level;
-import fr.theobosse.shotcave.generation.generators.Snake;
-import fr.theobosse.shotcave.generation.roomblocks.LootcrateBlock;
-import fr.theobosse.shotcave.generation.roomblocks.ShopDisplayBlock;
-import fr.theobosse.shotcave.generation.roomblocks.SkullBlock;
-import fr.theobosse.shotcave.generation.roomblocks.SpawnerBlock;
+import fr.theobosse.shotcave.generation.generator.Snake;
+import fr.theobosse.shotcave.generation.roomblock.LootcrateBlock;
+import fr.theobosse.shotcave.generation.roomblock.ShopDisplayBlock;
+import fr.theobosse.shotcave.generation.roomblock.SkullBlock;
+import fr.theobosse.shotcave.generation.roomblock.SpawnerBlock;
+import fr.theobosse.shotcave.manager.*;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
-import fr.theobosse.shotcave.objects.entities.modules.*;
-import fr.theobosse.shotcave.objects.lootcrates.LootCrate;
-import fr.theobosse.shotcave.tools.Configs;
+import fr.theobosse.shotcave.object.entity.module.*;
+import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.command.CommandExecutor;
@@ -32,6 +33,15 @@ import java.util.Objects;
 public final class Shotcave extends JavaPlugin implements IShotcave {
 
     public static Shotcave instance;
+
+    private final IGameManager gameManager = new ShotcaveGameManager();
+    private final IEntityManager entityManager = new EntityManager();
+    private final IChemistryManager chemistryManager = new ChemistryManager();
+    private final IGeneratorManager generatorManager = new GeneratorManager();
+    private final IMobConfigManager mobConfigManager = new MobConfigManager();
+    private final IRoomBlockManager roomBlockManager = new RoomBlockManager();
+    private final IWeaponConfigManager weaponConfigManager = new WeaponConfigManager();
+    private final IGameEntityModuleManager gameEntityModuleManager = new GameEntityModuleManager();
 
     @Override
     public void onEnable() {
@@ -62,9 +72,11 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.registerTranslations();
         Configs.load();
 
+        ChemistryManager.load();
+
         // LOAD CLASSES
         Text.load();
-        ChemManager.load();
+        ChemistryManager.load();
         CollectibleManager.load();
         ArmorManager.load();
         MobConfigManager.load();
@@ -101,7 +113,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public void onDisable() {
-        GameManager.getGames().values().stream().toList()
+        gameManager.getGames().values().stream().toList()
                 .forEach(game ->
                         game.end(true, EndCause.SERVER_SHUTDOWN)
                 );
@@ -133,36 +145,36 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     private void loadGameEntityModules() {
         // PHASES
-        GameEntityModuleManager.addModule("time-phases", TimePhaseEntityModule.class);
-        GameEntityModuleManager.addModule("health-phases", HealthPhaseEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("time-phases", TimePhaseEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("health-phases", HealthPhaseEntityModule.class);
 
         // UTILS
-        GameEntityModuleManager.addModule("climbless", ClimblessEntityModule.class);
-        GameEntityModuleManager.addModule("size", SizeEntityModule.class);
-        GameEntityModuleManager.addModule("color", ColorableEntityModule.class);
-        GameEntityModuleManager.addModule("bee", BeeEntityModule.class);
-        GameEntityModuleManager.addModule("display", DisplayEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("climbless", ClimblessEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("size", SizeEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("color", ColorableEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("bee", BeeEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("display", DisplayEntityModule.class);
 
         // SKILLS
-        GameEntityModuleManager.addModule("death-spawn", DeathSpawnEntityModule.class);
-        GameEntityModuleManager.addModule("explosive", ExplosiveEntityModule.class);
-        GameEntityModuleManager.addModule("shopkeeper", ShopKeeperEntityModule.class);
-        GameEntityModuleManager.addModule("metamorphosis", MetamorphosisEntityModule.class);
-        GameEntityModuleManager.addModule("spawn-when-nearby", SpawnWhenNearbyEntityModule.class);
-        GameEntityModuleManager.addModule("damaged-spawn", DamagedSpawnEntityModule.class);
-        GameEntityModuleManager.addModule("fire-trail", FireTrailEntityModule.class);
-        GameEntityModuleManager.addModule("leap", LeapEntityModule.class);
-        GameEntityModuleManager.addModule("shoot", ShootEntityModule.class);
-        GameEntityModuleManager.addModule("circular-shoot", CircularShootEntityModule.class);
-        GameEntityModuleManager.addModule("spherical-shoot", SphericalShootEntityModule.class);
-        GameEntityModuleManager.addModule("spawn", SpawnEntityModule.class);
-        GameEntityModuleManager.addModule("player-spawn", SpawnAtPlayerEntityModule.class);
-        GameEntityModuleManager.addModule("dynamite", DynamiteEntityModule.class);
-        GameEntityModuleManager.addModule("cloud", CloudEntityModule.class);
-        GameEntityModuleManager.addModule("particle", ParticleEntityModule.class);
-        GameEntityModuleManager.addModule("effect", EffectEntityModule.class);
-        GameEntityModuleManager.addModule("lifespan", LifespanEntityModule.class);
-        GameEntityModuleManager.addModule("test", TestEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("death-spawn", DeathSpawnEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("shopkeeper", ShopKeeperEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("metamorphosis", MetamorphosisEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("spawn-when-nearby", SpawnWhenNearbyEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("damaged-spawn", DamagedSpawnEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("fire-trail", FireTrailEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("leap", LeapEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("shoot", ShootEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("circular-shoot", CircularShootEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("spherical-shoot", SphericalShootEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("spawn", SpawnEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("player-spawn", SpawnAtPlayerEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("dynamite", DynamiteEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("cloud", CloudEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("particle", ParticleEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("effect", EffectEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("lifespan", LifespanEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("test", TestEntityModule.class);
 
         // LOAD
         GameEntityModuleManager.load();
@@ -193,10 +205,50 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     }
 
     public void addGenerator(String name, Class<? extends Generator> generator) {
-        GeneratorManager.addGenerator(name, generator);
+        GeneratorManager.addGeneratorStatic(name, generator);
     }
 
     public void registerRoomBlock(IRoomBlock roomBlock) {
-        RoomBlockManager.register(roomBlock);
+        RoomBlockManager.registerStatic(roomBlock);
+    }
+
+    @Override
+    public IChemistryManager getChemistryManager() {
+        return chemistryManager;
+    }
+
+    @Override
+    public IEntityManager getEntityManager() {
+        return entityManager;
+    }
+
+    @Override
+    public IGameEntityModuleManager getGameEntityModuleManager() {
+        return gameEntityModuleManager;
+    }
+
+    @Override
+    public IGameManager getGameManager() {
+        return gameManager;
+    }
+
+    @Override
+    public IGeneratorManager getGeneratorManager() {
+        return generatorManager;
+    }
+
+    @Override
+    public IMobConfigManager getMobConfigManager() {
+        return mobConfigManager;
+    }
+
+    @Override
+    public IRoomBlockManager getRoomBlockManager() {
+        return roomBlockManager;
+    }
+
+    @Override
+    public IWeaponConfigManager getWeaponConfigManager() {
+        return weaponConfigManager;
     }
 }

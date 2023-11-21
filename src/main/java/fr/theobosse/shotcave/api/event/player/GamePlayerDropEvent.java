@@ -1,16 +1,16 @@
 package fr.theobosse.shotcave.api.event.player;
 
+import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.objects.collectibles.Collectible;
 import org.bukkit.entity.Item;
 import org.bukkit.event.Cancellable;
 
 public class GamePlayerDropEvent extends GamePlayerEvent implements Cancellable {
-    private final Collectible collectible;
+    private final ICollectible collectible;
     private final Item dropItem;
     private boolean cancel = false;
 
-    public GamePlayerDropEvent(IGamePlayer gamePlayer, Collectible collectible, Item dropItem) {
+    public GamePlayerDropEvent(IGamePlayer gamePlayer, ICollectible collectible, Item dropItem) {
         super(gamePlayer);
         this.collectible = collectible;
         this.dropItem = dropItem;
@@ -20,7 +20,7 @@ public class GamePlayerDropEvent extends GamePlayerEvent implements Cancellable 
         return dropItem;
     }
 
-    public Collectible getCollectible() {
+    public ICollectible getCollectible() {
         return collectible;
     }
 

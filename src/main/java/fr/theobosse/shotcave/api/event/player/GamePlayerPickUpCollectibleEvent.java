@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.event.player;
 
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.objects.collectibles.Collectible;
+import fr.theobosse.shotcave.object.collectible.Collectible;
 import org.bukkit.event.Cancellable;
 
 public class GamePlayerPickUpCollectibleEvent extends GamePlayerEvent implements Cancellable {

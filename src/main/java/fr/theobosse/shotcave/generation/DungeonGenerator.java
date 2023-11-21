@@ -10,9 +10,8 @@ import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.api.manager.GeneratorManager;
-import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.tools.LoggerUtil;
+import fr.theobosse.shotcave.manager.GeneratorManager;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -119,7 +118,7 @@ public class DungeonGenerator implements IDungeonGenerator {
         }
     }
 
-    public MazeInfo generate(Game game, int floor, Location location, int size, Vector3i start, Vector offset) {
+    public MazeInfo generate(IGame game, int floor, Location location, int size, Vector3i start, Vector offset) {
         GenerationRoomType[][] maze = new GenerationRoomType[size][size];
         this.random = game.getRandom();
         Generator generator;
@@ -127,7 +126,7 @@ public class DungeonGenerator implements IDungeonGenerator {
         shopToSpawn = 1;
 
         try {
-            generator = GeneratorManager.getGenerator(generatorType).getConstructor(IDungeonGenerator.class).newInstance(this);
+            generator = GeneratorManager.getGeneratorStatic(generatorType).getConstructor(IDungeonGenerator.class).newInstance(this);
         } catch (Exception ignored) {
             LoggerUtil.warning("§cDungeonGenerator.generate: An error occurred loading the Generator of type: " + generatorType + "!");
             return null;
@@ -505,11 +504,11 @@ public class DungeonGenerator implements IDungeonGenerator {
         private final GenerationRoomType[][] maze;
         private final DungeonGenerator generator;
         private final Location roomsLoc;
-        private final Game game;
+        private final IGame game;
         private final int floor;
         private final BossRoomInfo bossRoomInfo;
 
-        public GenerationScheduler(Game game, int floor, DungeonGenerator generator, ArrayList<Vector2i> roomsToSpawn, GenerationRoomType[][] maze, Location roomsLoc, BossRoomInfo bossRoomInfo) {
+        public GenerationScheduler(IGame game, int floor, DungeonGenerator generator, ArrayList<Vector2i> roomsToSpawn, GenerationRoomType[][] maze, Location roomsLoc, BossRoomInfo bossRoomInfo) {
             this.game = game;
             this.generator = generator;
             this.roomsToSpawn = roomsToSpawn;

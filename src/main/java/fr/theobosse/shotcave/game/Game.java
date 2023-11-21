@@ -7,15 +7,15 @@ import fr.theobosse.shotcave.api.generation.BossRoomInfo;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
-import fr.theobosse.shotcave.api.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.exceptions.NotAGameEntityException;
-import fr.theobosse.shotcave.objects.ShopDisplay;
-import fr.theobosse.shotcave.tools.EntityUtil;
-import fr.theobosse.shotcave.tools.LoggerUtil;
-import fr.theobosse.shotcave.tools.Recti;
+import fr.theobosse.shotcave.exception.NotAGameEntityException;
+import fr.theobosse.shotcave.object.ShopDisplay;
+import fr.theobosse.shotcave.tool.EntityUtil;
+import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.tool.Recti;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.GameScoreboardManager;
@@ -99,7 +99,7 @@ public class Game implements IGame {
         if (event.isCancelled()) return;
 
         // Register the game
-        GameManager.addGame(this);
+        ShotcaveGameManager.addGameStatic(this);
     }
 
     public void generateLevel() {
@@ -199,7 +199,7 @@ public class Game implements IGame {
 
     private double calculateOffset() {
         IGame farthestGame = null;
-        for (IGame game : GameManager.getGames().values()) {
+        for (IGame game : ShotcaveGameManager.getGamesStatic().values()) {
             if (game == this) continue;
             if (farthestGame == null || game.getDungeonLoc().getX() > farthestGame.getDungeonLoc().getX())
                 farthestGame = game;
@@ -340,14 +340,14 @@ public class Game implements IGame {
             LoggerUtil.log(Level.SEVERE, "Failed to add player to game: " + e.getMessage());
             return;
         }
-        GameManager.addPlayer(gamePlayer);
+        ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.reset();
         player.getInventory().clear();
         players.add(gamePlayer);
     }
 
     protected void addGamePlayer(GamePlayer gamePlayer) {
-        GameManager.addPlayer(gamePlayer);
+        ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.reset();
         players.add(gamePlayer);
         if (gamePlayer.getPlayer() != null)
@@ -366,7 +366,7 @@ public class Game implements IGame {
         Optional<IGamePlayer> optionalGamePlayer = players.stream().filter(filter -> filter.getOfflinePlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
         if (optionalGamePlayer.isEmpty()) return;
         IGamePlayer gamePlayer = optionalGamePlayer.get();
-        GameManager.removePlayer(gamePlayer);
+        ShotcaveGameManager.removePlayerStatic(gamePlayer);
         players.remove(gamePlayer);
 
     }
@@ -442,7 +442,7 @@ public class Game implements IGame {
         });
 
         if (players.isEmpty())
-            GameManager.removeGame(this);
+            ShotcaveGameManager.removeGameStatic(this);
     }
 
     public void disband(Player player) {
@@ -462,7 +462,7 @@ public class Game implements IGame {
             Text.sendMessage(receiver, "game.disband");
             receiver.teleport(structure.getLobby());
         });
-        GameManager.removeGame(this);
+        ShotcaveGameManager.removeGameStatic(this);
     }
 
     public void start() {
@@ -569,11 +569,11 @@ public class Game implements IGame {
             player.setGlowing(false);
             player.getActivePotionEffects().clear();
             player.getInventory().clear();
-            GameManager.removePlayer(gamePlayer);
+            ShotcaveGameManager.removePlayerStatic(gamePlayer);
             this.scoreboardManager.resetScoreboard(player);
         });
         this.progressBossBar.removeAll();
-        GameManager.removeGame(this);
+        ShotcaveGameManager.removeGameStatic(this);
     }
 
     public void victory() {

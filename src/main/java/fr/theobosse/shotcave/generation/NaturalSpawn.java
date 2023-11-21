@@ -2,14 +2,15 @@ package fr.theobosse.shotcave.generation;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.generation.ILevelFloor;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.MobSpawn;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
-import fr.theobosse.shotcave.tools.EntityUtil;
-import fr.theobosse.shotcave.tools.Recti;
+import fr.theobosse.shotcave.tool.EntityUtil;
+import fr.theobosse.shotcave.tool.Recti;
 import jline.internal.Nullable;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -25,7 +26,7 @@ public class NaturalSpawn implements INaturalSpawn {
     }
 
     private IMobConfig getRandomMob(IGame game, int floor) {
-        LevelFloor levelFloor = level.getFloors().get(floor);
+        ILevelFloor levelFloor = level.getFloors().get(floor);
         int random = game.getRandom().nextInt(levelFloor.getTotalChance());
         for (MobSpawn mob : levelFloor.getMobs()) {
             random -= mob.chance();
@@ -35,7 +36,7 @@ public class NaturalSpawn implements INaturalSpawn {
     }
 
     public IGameEntity spawnMob(@Nullable IGame game, Location baseLoc, int floor, final GenerationRoomType roomType) {
-        LevelFloor levelFloor = level.getFloors().get(floor);
+        ILevelFloor levelFloor = level.getFloors().get(floor);
         if (game.getRandom().nextInt(100) > (levelFloor.getMobSpawnChance() * game.getPlayers().size() * (roomType == GenerationRoomType.ROOM ? 1: 1.5)))
             return null;
 

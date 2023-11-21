@@ -1,0 +1,539 @@
+package fr.theobosse.shotcave.object.entity;
+
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGameLivingEntityEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.event.player.GamePlayerDamageGameEntityEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEvent;
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.game.IGameDifficulty;
+import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.exception.NotAGameEntityException;
+import fr.theobosse.shotcave.exception.NotAGameLivingEntityException;
+import fr.theobosse.shotcave.tool.GameMath;
+import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.translation.Text;
+import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.UIManager;
+import org.bukkit.*;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.entity.*;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.function.Consumer;
+
+import static fr.theobosse.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
+
+public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
+    private final LivingEntity livingEntity;
+
+    public GameLivingEntity(Entity entity) throws NotAGameEntityException {
+        super(entity);
+
+        if (!(entity instanceof LivingEntity livingEntity))
+            throw new NotAGameLivingEntityException("Entity " + entity.getName() + " (" + entity.getType() + ") is not a living entity");
+        if (mobConfig.getMaxHealth() == -1)
+            throw new NotAGameLivingEntityException("Mob hp property is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
+        this.livingEntity = livingEntity;
+    }
+
+    public GameLivingEntity(Entity entity, IGame game) throws NotAGameEntityException {
+        super(entity, game);
+
+        if (!(entity instanceof LivingEntity livingEntity))
+            throw new NotAGameLivingEntityException("Entity " + entity.getName() + " (" + entity.getType() + ") is not a living entity");
+        if (mobConfig.getMaxHealth() == -1)
+            throw new NotAGameLivingEntityException("Mob hp property is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
+        this.livingEntity = livingEntity;
+    }
+
+    @Override
+    public double getSpeed() {
+        return mobConfig.getSpeed();
+    }
+
+    @Override
+    public int getDamage() {
+        return mobConfig.getDamage();
+    }
+
+    @Override
+    public double getMaxHealth() {
+        return mobConfig.getMaxHealth();
+    }
+
+    @Override
+    public double getKnockback() {
+        return mobConfig.getKnockback();
+    }
+
+    @Override
+    public boolean isShowHP() {
+        return mobConfig.isShowHP();
+    }
+
+    @Override
+    public boolean isDamageInteractionLegal(@Nullable Entity attacker) {
+        return isDamageInteractionLegal(attacker, null);
+    }
+
+    @Override
+    public boolean isDamageInteractionLegal(@Nullable Entity attacker, @Nullable Location hitLocation) {
+        if (attacker == null)
+            return true;
+
+        if (!(entity instanceof Damageable || entity instanceof Projectile) || !isAlive())
+            return false;
+
+        if (hitLocation != null) {
+            if (mobConfig.requiresHeadshot() && !checkHeadshot(hitLocation))
+                return false;
+        }
+
+        IGameEntity gameEntity = EntityManager.getGameEntityStatic(attacker);
+        return gameEntity != null && gameEntity.isAlly() != isAlly();
+    }
+
+    @Override
+    public ILootTableManager getLootTableManager() {
+        return mobConfig.getLootTableManager();
+    }
+
+    @Override
+    public void setBaseSpeed() {
+        setSpeed(mobConfig.getSpeed());
+    }
+
+    @Override
+    public void setSpeed(double speed) {
+        if (!(entity instanceof LivingEntity mob))
+            return;
+
+        IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
+        if (attribute != null)
+            attribute.setBaseValue((speed * 0.2) + (difficulty == null ? 0 : (speed * 0.2 * difficulty.getSpeedMultiplier() * game.getCurrentLevel())));
+        else
+            LoggerUtil.warning("Enemy.setBaseSpeed: no movement speed attribute is present");
+    }
+
+    @Override
+    public void setHealth(double health) {
+        data.setDouble("life", health);
+    }
+
+    @Override
+    public void setShowHP(boolean showHP) {
+        data.setBoolean("show-hp", showHP);
+    }
+
+    @Override
+    public void addHealth(double health) {
+        double currentHealth = getHealth();
+        setHealth(Math.min(currentHealth + health, getMaxHealth()));
+    }
+
+    @Override
+    public void subHealth(double health) {
+        double currentHealth = getHealth();
+        setHealth(Math.max(currentHealth - health, 0));
+    }
+
+    @Override
+    public boolean kill(@Nullable IGamePlayer gamePlayer, DamageReason reason) {
+        if (entity.isDead()) return false;
+
+        DataContainer data = new DataContainer(entity);
+        if (!isAlive())
+            return false;
+
+        if (entity instanceof Tameable tameable) {
+            tameable.setOwner(null);
+        }
+
+        if (entity instanceof Damageable) {
+            ((Damageable) entity).setHealth(0.0);
+        } else {
+            entity.remove();
+        }
+
+        data.setBoolean("is-alive", false);
+        List<Item> loots = getLootTableManager().dropRandomItems(entity.getLocation().add(.5, 0, .5));
+        for (Item item : loots)
+            item.setVelocity(new Vector(0, 0, 0));
+
+        if (game != null) {
+            game.getEntities().removeIf(e -> e.getUniqueId().equals(entity.getUniqueId()) || e.isDead());
+            game.getEntities().addAll(loots);
+
+            if (isBoss())
+                game.removeBoss(this);
+
+            if (isImportant())
+                game.subRemainingMobs(1);
+        }
+
+        // Call the death event
+        GameLivingEntityDeathEvent deathEvent = new GameLivingEntityDeathEvent(this, gamePlayer, reason);
+        Bukkit.getPluginManager().callEvent(deathEvent);
+
+        if (gamePlayer != null) {
+            // Call the kill event
+            GamePlayerKillGameLivingEntityEvent killEvent = new GamePlayerKillGameLivingEntityEvent(gamePlayer, this, reason);
+            Bukkit.getPluginManager().callEvent(killEvent);
+        }
+        return true;
+    }
+
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason) {
+        damage(attacker, amount, reason, null);
+    }
+
+    @Override
+    public boolean checkHeadshot(Location hitLocation) {
+        if (!mobConfig.isHeadshottable() || hitLocation == null)
+            return false;
+        if (entity instanceof LivingEntity livingEntity) {
+            double y = livingEntity.getEyeLocation().getY();
+            return (hitLocation.getY() - 0.25 <= y && y <= hitLocation.getY() + 0.25);
+        }
+        return false;
+    }
+
+    @Override
+    public void applyEffect(GameEffect effect, int durationTicks) {
+        if (this.hasEffect(effect.getId())) {
+            return;
+        }
+
+        effect.startEffect(this, durationTicks);
+    }
+
+    @Override
+    public void updateEffects() {
+        String[] effects = this.data.getStringArray("effects");
+
+        for (String effectId: effects) {
+            GameEffect effect = ChemistryManager.getEffectStatic(effectId);
+            if (effect == null) {
+                LoggerUtil.warning("GameLivingEntity.updateEffects: gameEntity '" + this.getName() + "' has invalid effect '" +effectId + "'");
+                continue;
+            }
+            long timeElapsed = System.currentTimeMillis() - this.data.getLong(effectId + ".start-time");
+            int iterations = this.data.getInt(effectId + ".iterations");
+            if (timeElapsed > iterations * effect.getIntervalMillis()) {
+                this.updateEffect(effect);
+            }
+            if (timeElapsed > this.data.getLong(effectId + ".duration")) {
+                this.removeEffect(effectId);
+            }
+        }
+    }
+
+    private void updateEffect(GameEffect effect) {
+        effect.update(this);
+
+        this.forAllTotalElements((myElement) -> {
+            for (Element effectElement : effect.getElements()) {
+                ChemistryManager.applyReactionStatic(this, myElement, effectElement);
+            }
+        });
+
+        this.data.add(effect.getId() + ".iterations", 1);
+    }
+
+    @Override
+    public void removeEffect(String effectId) {
+        this.removeEffect(ChemistryManager.getEffectStatic(effectId));
+    }
+    @Override
+    public void removeEffect(GameEffect effect) {
+        if (effect == null)
+            return;
+
+        effect.onEffectEnd(this);
+        this.data.removeString("effects", effect.getId());
+    }
+
+    @Override
+    public boolean hasEffect(String effectId) {
+        String[] effects = this.data.getStringArray("effects");
+        return Arrays.asList(effects).contains(effectId);
+    }
+
+    @Override
+    public List<String> getEffectIds() {
+        return Arrays.stream(this.data.getStringArray("effects")).toList();
+    }
+
+    @Override
+    public List<GameEffect> getEffects() {
+        return Arrays.stream(this.data.getStringArray("effects")).map(ChemistryManager::getEffectStatic).toList();
+    }
+
+    /**
+     * Returns all the elements associated with this GameLivingEntity, joining its elements with the elements
+     * of the currently applied effects. Should not be called too often, since it constructs a Set. If you need
+     * to iterate through all elements, use `forAllTotalElements`.
+     * @return All the elements associated with this GameLivingEntity
+     */
+    @Override
+    public HashSet<Element> getTotalElements() {
+        HashSet<Element> elements = new HashSet<>(this.mobConfig.getElements());
+        for (GameEffect effect: getEffects()) {
+            elements.addAll(effect.getElements());
+        }
+        return elements;
+    }
+
+    @Override
+    public ArrayList<Element> getElements() {
+        return this.mobConfig.getElements();
+    }
+
+    @Override
+    public boolean hasElement(Element element) {
+        return this.mobConfig.getElements().contains(element);
+    }
+    @Override
+    public boolean hasElement(String elementName) {
+        return this.mobConfig.getElements().contains(ChemistryManager.getElementStatic(elementName));
+    }
+
+
+    /**
+     * Runs through all the elements associated with this GameLivingEntity and applies the function given as parameter.
+     * These include the entity's elements, and those of its currently applied effects.
+     * @param consumer A function taking an Element as a parameter.
+     */
+    @Override
+    public void forAllTotalElements(Consumer<Element> consumer) {
+        HashSet<Element> alreadySeen = new HashSet<>();
+        for (GameEffect effect: getEffects()) {
+            for (Element element: effect.getElements()) {
+                if (!alreadySeen.contains(element)) {
+                    consumer.accept(element);
+                    alreadySeen.add(element);
+                }
+            }
+        }
+        for (Element element: this.mobConfig.getElements()) {
+            if (!alreadySeen.contains(element)) {
+                consumer.accept(element);
+                alreadySeen.add(element);
+            }
+        }
+    }
+
+    @Override
+    public void knockback(Entity attacker, double amount) {
+        if (!(attacker instanceof LivingEntity))
+            return;
+        Location attackerLoc = attacker.getLocation();
+        Location entityLoc = entity.getLocation();
+
+        Vector knockbackVec = entityLoc.toVector().subtract(attackerLoc.toVector()).normalize().multiply(amount);
+        try {
+            entity.setVelocity(entity.getVelocity().clone().add(knockbackVec));
+        } catch (IllegalArgumentException ignored) {
+        }
+    }
+
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, boolean isBonusDamage) {
+        this.damage(attacker, amount, reason, null, isBonusDamage);
+    }
+
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        this.damage(attacker, amount, reason, damageLocation, null);
+    }
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon) {
+        if (!isDamageInteractionLegal(attacker, damageLocation))
+            return;
+
+        Damageable damageable = (Damageable) entity;
+        ExtraDamageInfo damageInfo = this.computeExtraDamage(attacker, amount, reason, damageLocation);
+        amount = damageInfo.amount();
+
+        damageable.damage(amount);
+        damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
+        this.damage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
+    }
+
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
+        this.damage(attacker, amount, reason, damageLocation, null, isBonusDamage);
+    }
+
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
+        Location loc = entity.getLocation();
+
+        if (getHealth() < 0) {
+            LoggerUtil.warning("Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
+            return;
+        }
+
+        IGamePlayer gamePlayer = null;
+        IGameEntity enemy;
+        if (attacker instanceof Player player) {
+            gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+
+            if (gamePlayer != null) {
+                // Call game player damage entity event
+                GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
+                Bukkit.getPluginManager().callEvent(event);
+                if (event.isCancelled()) return;
+            }
+        }
+
+        enemy = EntityManager.getGameEntityStatic(attacker);
+        if (enemy instanceof IGameLivingEntity livingEnemy) {
+            // Call entity damage entity event
+            GameLivingEntityDamageGameLivingEntityEvent event = new GameLivingEntityDamageGameLivingEntityEvent(this, livingEnemy, amount);
+            Bukkit.getPluginManager().callEvent(event);
+            if (event.isCancelled()) return;
+        }
+
+        // Call the game entity damaged event
+        GameLivingEntityDamagedEvent event = new GameLivingEntityDamagedEvent(this, gamePlayer,
+                enemy instanceof IGameLivingEntity ? (IGameLivingEntity) enemy : null, reason, amount);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return;
+
+        if (attacker != null) {
+            if (weapon != null) {
+                this.knockback(attacker, mobConfig.getKnockback() * weapon.getKnockback());
+            } else {
+                this.knockback(attacker, mobConfig.getKnockback());
+            }
+        }
+
+        // Subtract life
+        subHealth(amount);
+
+        // Summon invisible Armor Stand with damage quantity
+        String floatingTextPrefix = switch (reason) {
+            case FROST -> "§b";
+            case FIRE -> "§e";
+            default -> "§c";
+        };
+        if (isBonusDamage) {
+            Location ptcLoc = damageLocation == null ? entity.getLocation().clone().add(0, entity.getHeight(), 0) : damageLocation;
+            entity.getWorld().spawnParticle(Particle.CRIT, ptcLoc, 12, 0, 0, 0, 0.4);
+            floatingTextPrefix = "§l§6";
+        }
+        DisplayText.spawnFloatingText(loc, floatingTextPrefix + Math.round(amount), 1.0, 10);
+
+        if (this.getMobConfig().isShowHPAfterDamage()) {
+            data.setBoolean("show-hp", true);
+            if (!data.getBoolean("has-shown-hp")) {
+                data.setBoolean("has-shown-hp", true);
+                this.initHPBar();
+            }
+        }
+
+        this.updateName();
+
+        // Kill
+        if (getHealth() <= 0)
+            kill(gamePlayer, reason);
+
+        // Sounds
+        if (attacker instanceof Player player && (reason == DamageReason.RAYCAST || reason == DamageReason.PROJECTILE)) {
+            float hitSoundPitch = 1.0f;
+            if (isBonusDamage) hitSoundPitch = 1.4f;
+            player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, hitSoundPitch);
+        }
+    }
+
+    @Override
+    public ExtraDamageInfo computeExtraDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+        boolean isBonusDamage = false;
+        if (!mobConfig.requiresHeadshot() && this.checkHeadshot(damageLocation)) {
+            amount *= HEADSHOT_MULTIPLIER;
+            isBonusDamage = true;
+        }
+
+        if (reason == DamageReason.MELEE_WEAK) {
+            amount = 1;
+            isBonusDamage = false;
+        }
+
+        // TODO: deal more ice damage to fire type enemies
+        return new ExtraDamageInfo(amount, isBonusDamage);
+    }
+
+    @Override
+    public void updateName() {
+        IDataContainer data = getDataContainer();
+
+        double health = getHealth();
+        double maxHealth = getMaxHealth();
+        int roundHealth = (int) Math.ceil(health);
+
+        GameMath math = new GameMath();
+
+        entity.setCustomName(Text.format("ui.health-bar",
+                (isEnemy() ? "§r" : "§a") + roundHealth,
+                UIManager.getBar(
+                        (int) Math.round(health), (int) maxHealth,
+                        math.clamp((int) (maxHealth / 4), 5, 50),
+                        (health <= maxHealth * 0.2) ? "§c" : (isEnemy() ? "§r" : "§a")
+                )
+        ));
+
+        entity.setCustomNameVisible(data.getBoolean("show-hp"));
+    }
+
+    @Override
+    public void initHPBar() {
+        // Show HP bar
+        this.livingEntity.setCustomNameVisible(true);
+        this.updateName();
+
+        if (this.isInvisible()) {
+            // Use an armor stand to show invisible mobs' HP
+            LivingEntity livingEntity = this.getLivingEntity();
+            livingEntity.setInvisible(true);
+            DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ",
+                    armorStand -> armorStand.setCustomName(livingEntity.getCustomName()));
+        }
+    }
+
+    @Override
+    public double getHealth() {
+        return data.getDouble("life");
+    }
+
+    @Override
+    public LivingEntity getLivingEntity() {
+        return livingEntity;
+    }
+}

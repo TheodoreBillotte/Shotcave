@@ -1,0 +1,99 @@
+package fr.theobosse.shotcave.object.entity.module;
+
+import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.tool.ConfigUtils;
+import fr.theobosse.shotcave.tool.EntityUtil;
+import org.bukkit.Color;
+import org.bukkit.Particle;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.AreaEffectCloud;
+import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Entity;
+import org.bukkit.potion.PotionEffect;
+import org.jetbrains.annotations.NotNull;
+
+public class CloudEntityModule extends GameEntityUpdateModule {
+    private PotionEffect potionEffect;
+    private int cloudMaxSpawnDelay;
+    private Color cloudColor;
+    private int cloudDuration;
+    private double cloudRadius;
+    private int cloudDurationOnUse;
+    private boolean cloudIsSingleUse;
+    private double cloudRadiusOnUse;
+    private double radiusPerTick;
+
+    public CloudEntityModule(ConfigurationSection section) {
+        super(section);
+    }
+
+    @Override
+    public void onLoad() {
+        this.potionEffect = ConfigUtils.getPotionEffect(getSection().getConfigurationSection("effect"));
+        this.cloudMaxSpawnDelay = getSection().getInt("spawn-delay", 20);
+        this.cloudColor = ConfigUtils.getColor(getSection().getConfigurationSection("color"));
+        this.cloudDuration = getSection().getInt("duration", 200);
+        this.cloudRadius = getSection().getDouble("radius", 3);
+        this.cloudDurationOnUse = getSection().getInt("duration-on-use", 20 * 5);
+        this.cloudIsSingleUse = getSection().getBoolean("is-single-use", false);
+        this.cloudRadiusOnUse = getSection().getDouble("radius-on-use", 0.5);
+        this.radiusPerTick = getSection().getDouble("radius-per-tick", 0);
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event) {
+        IDataContainer dataManager = event.getGameEntity().getDataContainer();
+
+        dataManager.setInt("spawn-delay", this.cloudMaxSpawnDelay);
+        dataManager.setString("cloud-uuid", "[null]");
+        dataManager.setBoolean("is-spawned", false);
+    }
+
+    @Override
+    public void onUpdate(IGameEntity gameEntity) {
+        IDataContainer dataManager = gameEntity.getDataContainer();
+        Entity entity = gameEntity.getEntity();
+
+        if (!(entity instanceof BlockDisplay display))
+            return;
+
+        if (!dataManager.getBoolean("is-spawned")) {
+            dataManager.sub("spawn-delay", 1);
+            entity.getWorld().spawnParticle(Particle.CRIT, entity.getLocation(), 30);
+
+            if (dataManager.getInt("spawn-delay") <= 0) {
+                AreaEffectCloud cloud = spawnAreaEffectCloud(display);
+                dataManager.setBoolean("is-spawned", true);
+                dataManager.setString("cloud-uuid", cloud.getUniqueId().toString());
+            }
+        }
+
+        if (!dataManager.getString("cloud-uuid").equals("[null]")) {
+            Entity cloudEnt = EntityUtil.getEntityFromDataManager(dataManager, "cloud-uuid");
+            if (cloudEnt == null || cloudEnt.isDead())
+                entity.remove();
+        }
+    }
+
+    @NotNull
+    protected AreaEffectCloud spawnAreaEffectCloud(BlockDisplay display) {
+        return display.getWorld().spawn(display.getLocation(), AreaEffectCloud.class, (cld) -> {
+            cld.setWaitTime(0);
+            cld.addCustomEffect(this.potionEffect, false);
+            cld.setRadius((float) this.cloudRadius);
+            cld.setDuration(this.cloudDuration);
+            if (this.cloudIsSingleUse)
+                cld.setDurationOnUse(this.cloudDuration + 200);
+            else
+                cld.setDurationOnUse(this.cloudDurationOnUse);
+
+            cld.setRadiusPerTick((float) this.radiusPerTick);
+            cld.setRadiusOnUse((float) this.cloudRadiusOnUse);
+
+            cld.setColor(this.cloudColor);
+        });
+    }
+}

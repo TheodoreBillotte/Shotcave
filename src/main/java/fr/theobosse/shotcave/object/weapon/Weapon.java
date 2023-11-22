@@ -165,10 +165,10 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
         IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntityStatic(victim);
         if (victimGameLivEnt == null)
             return;
-        ExtraDamageInfo damageInfo = victimGameLivEnt.computeExtraDamage(damager, damage, damageReason, damageLocation);
-        damage = damageInfo.amount();
+//        ExtraDamageInfo damageInfo = victimGameLivEnt.computeExtraDamage(damager, damage, damageReason, damageLocation);
+//        damage = damageInfo.amount();
 
-        victimGameLivEnt.damage(damager, damage, damageReason, damageLocation, this, damageInfo.isBonusDamage());
+        victimGameLivEnt.damage(damager, damage, damageReason, damageLocation, this);//, damageInfo.isBonusDamage());
 
         this.onHit(damager, victim, null);
     }

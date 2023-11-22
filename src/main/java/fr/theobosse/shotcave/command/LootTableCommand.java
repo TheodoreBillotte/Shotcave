@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.command;
 
-import fr.theobosse.shotcave.loot.LootTableManager;
+import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -27,7 +27,7 @@ public class LootTableCommand implements CommandExecutor, TabCompleter {
         if (args.length == 0)
             return false;
 
-        LootTableManager lootTable = new LootTableManager(args[0]);
+        LootTableContainer lootTable = new LootTableContainer(args[0]);
         lootTable.dropRandomItems(player.getLocation(), true);
         return true;
     }

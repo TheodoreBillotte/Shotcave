@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.game.PendingShopDisplay;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.loot.LootTableManager;
+import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -36,7 +36,7 @@ public class ShopDisplayBlock implements IRoomBlock {
         }
 
         loc.getBlock().setType(Material.AIR);
-        LootTableManager lootTable = new LootTableManager(lootTableId);
+        LootTableContainer lootTable = new LootTableContainer(lootTableId);
         if (lootTable.getRandomItems().isEmpty()) {
             LoggerUtil.warning("ShopDisplayBlock.spawnBlock: failed to get random items from loot table: " + lootTableId);
             return;

@@ -1,5 +1,7 @@
 package fr.theobosse.shotcave.game;
 
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.death.ICorpse;
@@ -19,9 +21,11 @@ import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.object.armor.ArmorSlot;
 import fr.theobosse.shotcave.object.entity.GameAlly;
 import fr.theobosse.shotcave.tool.EntityUtil;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -33,6 +37,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.logging.Logger;
 
 public class GamePlayer extends GameAlly implements IGamePlayer {
 
@@ -99,6 +104,33 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         enableGhostMode();
 
         Bukkit.getPluginManager().callEvent(new GamePlayerFaintEvent(this, this.corpse));
+    }
+
+
+    public double calculateDamageApplied(double damage, double points, double toughness, int resistance, int epf) {
+        double withArmorAndToughness = damage * (1 - Math.min(20, Math.max(points / 5, points - damage / (2 + toughness / 4))) / 25);
+        double withResistance = withArmorAndToughness * (1 - (resistance * 0.2));
+        double withEnchants = withResistance * (1 - (Math.min(20.0, epf) / 25));
+        return withEnchants;
+    }
+
+    @Override
+    protected void finalApplyDamage(@org.jetbrains.annotations.Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
+        Player player = getPlayer();
+
+
+//        double points = player.getAttribute(Attribute.GENERIC_ARMOR).getValue();
+//        double toughness = player.getAttribute(Attribute.GENERIC_ARMOR_TOUGHNESS).getValue();
+        double points = ArmorManager.getTotalDefense(player);;
+        double toughness = ArmorManager.getTotalDefenseToughness(player);;
+        LoggerUtil.broadcast("pts = " + points + " toughness " + toughness);
+        PotionEffect effect = player.getPotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
+        int resistance = effect == null ? 0 : effect.getAmplifier();
+        int epf = GameUtil.getEPF(player.getInventory());
+
+        amount = calculateDamageApplied(amount, points, toughness, resistance, epf);
+
+        super.finalApplyDamage(attacker, amount, reason, damageLocation, weapon, isBonusDamage);
     }
 
     public void killPlayer() {

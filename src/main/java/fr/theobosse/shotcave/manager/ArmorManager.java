@@ -154,6 +154,12 @@ public class ArmorManager {
         return getArmorPropertySum(entity, (Armor::getBulletDamage) );
     }
 
+    public static double getTotalDefense(LivingEntity entity) {
+        return getArmorPropertySum(entity, (Armor::getDefense) );
+    }
+    public static double getTotalDefenseToughness(LivingEntity entity) {
+        return getArmorPropertySum(entity, (Armor::getDefenseToughness) );
+    }
 
     public static double getMeleeDamage(LivingEntity entity) {
         return getArmorPropertySum(entity, (Armor::getMeleeDamage) );

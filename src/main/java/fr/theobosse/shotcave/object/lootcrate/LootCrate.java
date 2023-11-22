@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.object.lootcrate;
 
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.api.objects.lootcrates.ILootCrate;
-import fr.theobosse.shotcave.loot.LootTableManager;
+import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -25,7 +25,7 @@ public abstract class LootCrate  implements ILootCrate {
     private final String id;
     private final String lootTableId;
     private final Material blockMaterial;
-    private final LootTableManager lootTable;
+    private final LootTableContainer lootTable;
     protected final SoundPlayer breakSoundPlayer;
 
     public LootCrate(ConfigurationSection lootTableConfig) {
@@ -34,11 +34,11 @@ public abstract class LootCrate  implements ILootCrate {
 
         if (lootTableConfig.contains("loot-id")) {
             this.lootTableId = lootTableConfig.getString("loot-id");
-            this.lootTable = new LootTableManager(this.lootTableId);
+            this.lootTable = new LootTableContainer(this.lootTableId);
         } else {
             LoggerUtil.warning("LootCrate constructor: No loot table id provided for '" + this.id + "'");
             this.lootTableId = "INVALID_ID";
-            this.lootTable = new LootTableManager();
+            this.lootTable = new LootTableContainer();
         }
 
         if (lootTableConfig.contains("sound.break")) {
@@ -158,7 +158,7 @@ public abstract class LootCrate  implements ILootCrate {
     }
 
     @Nullable
-    public LootTableManager getLootTable() {
+    public LootTableContainer getLootTable() {
         return lootTable;
     }
 

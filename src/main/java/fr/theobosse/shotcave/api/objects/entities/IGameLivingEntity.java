@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.objects.entities;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
@@ -39,7 +39,7 @@ public interface IGameLivingEntity extends IGameEntity {
     boolean isShowHP();
 
     LivingEntity getLivingEntity();
-    ILootTableManager getLootTableManager();
+    ILootTableContainer getLootTableManager();
 
     void setBaseSpeed();
     void setSpeed(double speed);
@@ -57,7 +57,7 @@ public interface IGameLivingEntity extends IGameEntity {
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation);
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon);
     void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage);
-    void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage);
+    //void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage);
 
     HashSet<Element> getTotalElements();
     ArrayList<Element> getElements();

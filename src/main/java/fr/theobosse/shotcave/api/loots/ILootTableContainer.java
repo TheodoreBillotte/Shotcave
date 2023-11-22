@@ -6,7 +6,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 
-public interface ILootTableManager {
+public interface ILootTableContainer {
 
     String getName();
 

@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.objects.lootcrates;
 
-import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -17,7 +17,7 @@ public interface ILootCrate {
     String getLootTableId();
 
     @Nullable
-    ILootTableManager getLootTable();
+    ILootTableContainer getLootTable();
     Material getBlockMaterial();
 
 

@@ -1,8 +1,8 @@
-package fr.theobosse.shotcave.loot.random_law;
+package fr.theobosse.shotcave.game.loot.random_law;
 
 import fr.theobosse.shotcave.api.loots.ILootEntry;
 import fr.theobosse.shotcave.api.loots.IRandomLaw;
-import fr.theobosse.shotcave.loot.loot_entry.LootEntryLootTable;
+import fr.theobosse.shotcave.game.loot.loot_entry.LootEntryLootTable;
 import org.bukkit.Location;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;

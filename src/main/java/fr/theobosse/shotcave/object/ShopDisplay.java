@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.object;
 
 import fr.theobosse.shotcave.api.event.player.GamePlayerBuyEvent;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
@@ -35,7 +35,7 @@ public class ShopDisplay {
     public ShopDisplay() {
     }
 
-    public static Entity spawn(Location loc, ILootTableManager lootTable, int price) {
+    public static Entity spawn(Location loc, ILootTableContainer lootTable, int price) {
         World world = loc.getWorld();
         assert world != null;
 

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.loot.LootTableManager;
+import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -54,7 +54,7 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
     }
 
     private void spawnDisplay(Player player, String[] args) {
-        LootTableManager lootTable = new LootTableManager(args[1]);
+        LootTableContainer lootTable = new LootTableContainer(args[1]);
         ShopDisplay.spawn(
                 player.getLocation(),
                 lootTable,

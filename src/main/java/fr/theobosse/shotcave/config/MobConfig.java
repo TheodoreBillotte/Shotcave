@@ -11,7 +11,8 @@ import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
-import fr.theobosse.shotcave.loot.LootTableManager;
+import fr.theobosse.shotcave.game.loot.LootTableContainer;
+import fr.theobosse.shotcave.game.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.*;
 import fr.theobosse.shotcave.object.entity.GameLivingEntity;
 import fr.theobosse.shotcave.object.weapon.Gun;
@@ -50,7 +51,7 @@ public class MobConfig implements IMobConfig {
     private final boolean isBaby;
     private final boolean isInvisible;
     private final boolean hasAI;
-    private final LootTableManager lootTableManager;
+    private final LootTableContainer lootTableManager;
     private final double knockback;
     private final String passengerId;
     private final boolean showHP;
@@ -108,9 +109,9 @@ public class MobConfig implements IMobConfig {
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
             assert lootConfig != null;
-            this.lootTableManager = new LootTableManager(lootConfig);
+            this.lootTableManager = new LootTableContainer(lootConfig);
         } else {
-            this.lootTableManager = new LootTableManager();
+            this.lootTableManager = new LootTableContainer();
         }
     }
 
@@ -353,7 +354,7 @@ public class MobConfig implements IMobConfig {
         return entityType;
     }
 
-    public LootTableManager getLootTableManager() {
+    public LootTableContainer getLootTableManager() {
         return lootTableManager;
     }
 

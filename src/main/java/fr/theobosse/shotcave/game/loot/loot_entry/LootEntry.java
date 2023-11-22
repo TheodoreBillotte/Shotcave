@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.loot.loot_entry;
+package fr.theobosse.shotcave.game.loot.loot_entry;
 
 import fr.theobosse.shotcave.api.loots.ILootEntry;
 import fr.theobosse.shotcave.tool.ConfigUtils;

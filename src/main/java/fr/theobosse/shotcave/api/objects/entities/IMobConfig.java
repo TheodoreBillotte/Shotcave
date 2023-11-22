@@ -3,11 +3,10 @@ package fr.theobosse.shotcave.api.objects.entities;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 
@@ -50,7 +49,7 @@ public interface IMobConfig {
     void loadModule(Class<? extends GameEntityModule> moduleClass);
 
     EntityType getEntityType();
-    ILootTableManager getLootTableManager();
+    ILootTableContainer getLootTableManager();
 
     IGameEntity spawn(Location loc, IGame game);
     IGameEntity spawn(Location loc, IGame game, boolean isImportant);

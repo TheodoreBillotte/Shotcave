@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import org.bukkit.Location;
@@ -80,7 +80,7 @@ public class PlayerMobConfig implements IMobConfig {
 
     @Override
     public boolean isHeadshottable() {
-        return true;
+        return false;
     }
 
     @Override
@@ -155,7 +155,7 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public ILootTableManager getLootTableManager() {
+    public ILootTableContainer getLootTableManager() {
         return null;
     }
 

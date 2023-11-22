@@ -1,6 +1,6 @@
-package fr.theobosse.shotcave.loot.loot_entry;
+package fr.theobosse.shotcave.game.loot.loot_entry;
 
-import fr.theobosse.shotcave.loot.LootTableManager;
+import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.GameMath;
@@ -20,7 +20,7 @@ public class LootEntryLootTable extends LootEntry {
     private final int minAmount;
     private final int maxAmount;
     private final GameMath math;
-    private LootTableManager lootTable;
+    private LootTableContainer lootTable;
 
     public LootEntryLootTable(ConfigurationSection config) {
         super(config);
@@ -50,7 +50,7 @@ public class LootEntryLootTable extends LootEntry {
             return;
         }
 
-        this.lootTable = new LootTableManager(Objects.requireNonNull(yamlConfig.getConfigurationSection(lootTableId)));
+        this.lootTable = new LootTableContainer(Objects.requireNonNull(yamlConfig.getConfigurationSection(lootTableId)));
     }
 
     public ItemStack getItemStack() {

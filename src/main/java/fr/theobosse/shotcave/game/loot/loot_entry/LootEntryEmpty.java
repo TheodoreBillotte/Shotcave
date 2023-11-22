@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.loot.loot_entry;
+package fr.theobosse.shotcave.game.loot.loot_entry;
 
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;

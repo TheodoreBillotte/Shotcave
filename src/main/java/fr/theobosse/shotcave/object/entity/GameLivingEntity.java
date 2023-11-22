@@ -8,7 +8,7 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerDamageGameEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
-import fr.theobosse.shotcave.api.loots.ILootTableManager;
+import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ChemistryManager;
@@ -116,7 +116,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public ILootTableManager getLootTableManager() {
+    public ILootTableContainer getLootTableManager() {
         return mobConfig.getLootTableManager();
     }
 
@@ -208,10 +208,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         return true;
     }
 
-    @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason) {
-        damage(attacker, amount, reason, null);
-    }
 
     @Override
     public boolean checkHeadshot(Location hitLocation) {
@@ -364,6 +360,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason) {
+        damage(attacker, amount, reason, null);
+    }
+
+    @Override
     public void damage(@Nullable Entity attacker, double amount, DamageReason reason, boolean isBonusDamage) {
         this.damage(attacker, amount, reason, null, isBonusDamage);
     }
@@ -372,31 +373,36 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
         this.damage(attacker, amount, reason, damageLocation, null);
     }
+
+    @Override
+    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
+        this.finalApplyDamage(attacker, amount, reason, damageLocation, null, isBonusDamage);
+    }
+
     @Override
     public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon) {
         if (!isDamageInteractionLegal(attacker, damageLocation))
             return;
 
+        LoggerUtil.broadcast("start dmg " + amount);
+
         Damageable damageable = (Damageable) entity;
+
         ExtraDamageInfo damageInfo = this.computeExtraDamage(attacker, amount, reason, damageLocation);
         amount = damageInfo.amount();
 
         damageable.damage(amount);
         damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
-        this.damage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
+
+        this.finalApplyDamage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
     }
 
-    @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
-        this.damage(attacker, amount, reason, damageLocation, null, isBonusDamage);
-    }
-
-    @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
+    protected void finalApplyDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
+        LoggerUtil.broadcast("final dmg " + amount);
         Location loc = entity.getLocation();
 
         if (getHealth() < 0) {
-            LoggerUtil.warning("Enemy.onHurt: attempt to call onHurt of entity with no 'life' data");
+            LoggerUtil.warning("GameLivingEntity.finalApplyDamage: attempt to call onHurt of entity with no 'life' data");
             return;
         }
 

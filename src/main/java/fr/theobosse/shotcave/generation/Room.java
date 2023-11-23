@@ -35,6 +35,7 @@ public class Room implements IRoom {
         this.type = RoomType.valueOf(parent.getName().toUpperCase());
 
         for (String vector : section.getKeys(false)) {
+            if (vector.equals("weight")) continue;
             String[] coords = vector.split(",");
             int x, y, z;
 

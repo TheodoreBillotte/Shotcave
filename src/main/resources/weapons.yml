@@ -206,7 +206,7 @@ RaspberryBlaster:
   cooldown: 20
   range: 10.0
   range-randomness: 1.0
-  knockback: 1
+  knockback: 0.2
   spread: 10
   number-bullets: 8
   particle:
@@ -236,7 +236,7 @@ DoubleBarreledShotgun:
   range: 8
   burst-count: 2
   burst-delay: 7
-  knockback: 1
+  knockback: .2
   range-randomness: 1.0
   spread: 7
   number-bullets: 6

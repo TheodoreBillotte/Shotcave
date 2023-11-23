@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
 import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
 import fr.theobosse.shotcave.manager.MobConfigManager;
+import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.tool.GameUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -42,11 +43,14 @@ public class MetamorphosisEntityModule extends GameEntityUpdateModule {
         if (enemy == null)
             return;
 
-        livingEntity.remove();
         Location location = entity.getLocation();
         if (spawnOnGround)
             location = GameUtil.findLowestSolidBlock(entity.getLocation());
 
+        if (!EntityUtil.canSpawn(mob.getEntityType(), location))
+            return;
+
+        livingEntity.remove();
         mob.spawn(location, gameEntity.getGame(), gameEntity.isBoss(), livingEntity.getLivingEntity(), gameEntity.isImportant());
     }
 }

@@ -22,10 +22,6 @@ ENTRY:
   room_open_space_0:
     0,0,0: minecraft:air
 
-BOSS_CLOSED:
-  room_open_space_0:
-    0,0,0: minecraft:air
-
 TREASURE:
   room_open_space_0:
     0,0,0: minecraft:air

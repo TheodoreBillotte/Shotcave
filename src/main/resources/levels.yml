@@ -35,7 +35,7 @@ coalmine_1:
     BabySpider: 35          #35 # 50 # 50
   rooms:
     - coalmine
-    - boss
+    - coalmine_boss_1
 
 coalmine_2:
   world: coalmine
@@ -76,7 +76,7 @@ coalmine_2:
     Rookie: 1               #0  # 1  # 2
   rooms:
     - coalmine
-    - boss
+    - coalmine_boss_2
 
 coalmine_3:
   world: coalmine
@@ -119,7 +119,7 @@ coalmine_3:
     Rookie: 2           #0  # 1  # 2
   rooms:
     - coalmine
-    - boss
+    - coalmine_boss_3
 
 mushroomcave_1:
   world: mushroomcave
@@ -158,6 +158,7 @@ mushroomcave_1:
     Slime: 20
   rooms:
     - mushroomcave
+    - mushroomcave_boss_1
 
 
 mushroomcave_2:
@@ -197,6 +198,7 @@ mushroomcave_2:
   #    MushroomJockey: 13
   rooms:
     - mushroomcave
+    - mushroomcave_boss_1
 
 
 mushroomcave_3:
@@ -237,6 +239,7 @@ mushroomcave_3:
     SlimeBig: 10
   rooms:
     - mushroomcave
+    - mushroomcave_boss_1
 
 aquifer_1:
   world: aquifer
@@ -272,6 +275,7 @@ aquifer_1:
 
   rooms:
     - aquifer
+    - aquifer_boss_1
 
 
 hell_1:
@@ -293,16 +297,16 @@ hell_1:
 
   floors:
     1:
+      mob-spawn-chance: 15 # 3
+      mobs:
+        MagmaCube: 40
+        BurningSkeletonWeak: 4
+    2:
       mob-spawn-chance: 6 # 3
       mobs:
         Hoglin: 20
         HoglinJockey: 10
         BatEnemy: 10
-    2:
-      mob-spawn-chance: 15 # 3
-      mobs:
-          MagmaCube: 40
-          BurningSkeletonWeak: 4
 
   mob-spawn-chance: 6 # 3
   boss: BeeQueen
@@ -315,6 +319,7 @@ hell_1:
 
   rooms:
     - hell
+    - hell_boss_1
 
 
 hell_2:
@@ -345,18 +350,19 @@ hell_2:
 
   floors:
     1:
+      mob-spawn-chance: 15 # 3
+      mobs:
+        MagmaCube: 40
+        BurningSkeletonWeak: 4
+    2:
       mob-spawn-chance: 6 # 3
       mobs:
         Hoglin: 20
         HoglinJockey: 10
         BatEnemy: 10
-    2:
-      mob-spawn-chance: 15 # 3
-      mobs:
-        MagmaCube: 40
-        BurningSkeletonWeak: 4
   rooms:
     - hell
+    - hell_boss_1
 
 
 hell_3:
@@ -387,18 +393,19 @@ hell_3:
 
   floors:
     1:
+      mob-spawn-chance: 15 # 3
+      mobs:
+        MagmaCube: 40
+        BurningSkeletonWeak: 4
+    2:
       mob-spawn-chance: 6 # 3
       mobs:
         Hoglin: 20
         HoglinJockey: 10
         BatEnemy: 10
-    2:
-      mob-spawn-chance: 15 # 3
-      mobs:
-        MagmaCube: 40
-        BurningSkeletonWeak: 4
   rooms:
     - hell
+    - hell_boss_1
 
 
 debug:

@@ -138,6 +138,7 @@ mushroomcave_1:
     branch-depth: 2
     branch-collision: true
     branch-width: 1
+    boss-room-size: 5
 
   mob-spawn-chance: 2 # 3
   end-kill-percentage: 40
@@ -171,6 +172,7 @@ mushroomcave_2:
     branch-length: 7
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
+    boss-room-size: 5
     main-width: 2
     branch-width: 1
     branch-depth: 2
@@ -209,6 +211,7 @@ mushroomcave_3:
     branch-length: 7
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
+    boss-room-size: 5
     main-width: 2
     branch-width: 1
     branch-depth: 2
@@ -247,6 +250,7 @@ aquifer_1:
     branch-length: 3
     main-rotation-chance: 33
     branch-rotation-chance: 15 # 50
+    boss-room-size: 3
     main-width: 1
     branch-width: 1
     generator-type: SNAKE
@@ -282,6 +286,7 @@ hell_1:
     branch-length: 3
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
+    boss-room-size: 3
     main-width: 1
     branch-width: 1
     generator-type: SNAKE
@@ -324,6 +329,7 @@ hell_2:
     branch-length: 3
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
+    boss-room-size: 3
     main-width: 1
     branch-width: 1
     generator-type: SNAKE
@@ -365,6 +371,7 @@ hell_3:
     branch-length: 3
     main-rotation-chance: 25
     branch-rotation-chance: 15 # 50
+    boss-room-size: 3
     main-width: 1
     branch-width: 1
     generator-type: SNAKE

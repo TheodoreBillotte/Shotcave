@@ -18,7 +18,8 @@ import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.Recti;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
-import fr.theobosse.shotcave.ui.GameScoreboardManager;
+import fr.theobosse.shotcave.ui.GameScoreboard;
+import org.apache.logging.log4j.core.lookup.ConfigurationStrSubstitutor;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -32,6 +33,7 @@ import org.joml.Vector2d;
 import org.joml.Vector3i;
 
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 
 public class Game implements IGame {
@@ -41,6 +43,7 @@ public class Game implements IGame {
     private final List<IGameLivingEntity> boss = new ArrayList<>();
     protected final GameStructure structure;
     protected final List<IGamePlayer> players;
+    protected final List<IGamePlayer> spectators;
     private Location dungeonStart;
     private final Location dungeonLoc;
     protected final GameRunnable runnable;
@@ -58,7 +61,7 @@ public class Game implements IGame {
     private long lastCollectedMoneyTimeMillis;
     private int lastCollectedMoneyAmount;
     protected ArmorStand beginningStartTutorial;
-    protected final GameScoreboardManager scoreboardManager;
+    protected final GameScoreboard scoreboard;
     protected boolean queueStart;
 
     private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
@@ -72,8 +75,9 @@ public class Game implements IGame {
         this.queueStart = queueStart;
 
         this.structure = structure;
-        this.scoreboardManager = new GameScoreboardManager(this);
+        this.scoreboard = new GameScoreboard(this);
         this.players = new ArrayList<>();
+        this.spectators = new ArrayList<>();
         GamePlayer h;
         try {
             h = new GamePlayer(host, this);
@@ -346,6 +350,21 @@ public class Game implements IGame {
         players.add(gamePlayer);
     }
 
+    public void addSpectator(Player player) {
+        GamePlayer gamePlayer;
+        try {
+            gamePlayer = new GamePlayer(player, this);
+        } catch (NotAGameEntityException e) {
+            LoggerUtil.log(Level.SEVERE, "Failed to add spectator to game: " + e.getMessage());
+            return;
+        }
+        ShotcaveGameManager.addPlayerStatic(gamePlayer);
+        gamePlayer.enableGhostMode();
+        player.getInventory().clear();
+        gamePlayer.setState(PlayerState.SPECTATOR);
+        spectators.add(gamePlayer);
+    }
+
     protected void addGamePlayer(GamePlayer gamePlayer) {
         ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.reset();
@@ -371,8 +390,28 @@ public class Game implements IGame {
 
     }
 
+    @Override
+    public void removeSpectator(Player player) {
+        Optional<IGamePlayer> optionalGamePlayer = spectators.stream().filter(filter -> filter.getOfflinePlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
+        if (optionalGamePlayer.isEmpty()) return;
+        IGamePlayer gamePlayer = optionalGamePlayer.get();
+        ShotcaveGameManager.removePlayerStatic(gamePlayer);
+        spectators.remove(gamePlayer);
+    }
+
     public String getName() {
         return this.getHost().getName();
+    }
+
+    public void forAllTotalPlayers(Consumer<Player> consumer) {
+        Consumer<IGamePlayer> finalConsumer = gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            if (player == null)
+                return;
+            consumer.accept(player);
+        };
+        this.players.forEach(finalConsumer);
+        this.spectators.forEach(finalConsumer);
     }
 
     public void teleportToLevel(Player player) {
@@ -408,6 +447,16 @@ public class Game implements IGame {
         }
         return null;
     }
+    public IGamePlayer getFromAllGamePlayers(Player player) {
+        IGamePlayer gamePlayer = getGamePlayer(player);
+        if (gamePlayer != null)
+            return gamePlayer;
+        for (IGamePlayer spec : spectators) {
+            if (spec.getOfflinePlayer().getUniqueId().equals(player.getUniqueId()))
+                return spec;
+        }
+        return null;
+    }
 
     public void join(Player player) {
         addPlayer(player);
@@ -415,7 +464,18 @@ public class Game implements IGame {
         player.setGameMode(GameMode.ADVENTURE);
     }
 
+    public void spectate(Player player) {
+        addSpectator(player);
+        teleportToLevel(player);
+        player.setGameMode(GameMode.ADVENTURE);
+    }
+
     public void leave(Player player) {
+        IGamePlayer quittingGamePlayer = getFromAllGamePlayers(player);
+        if (quittingGamePlayer.getState() == PlayerState.SPECTATOR) {
+            quittingGamePlayer.getGame().removeSpectator(player);
+        }
+
         if (state != GameState.WAITING) {
             Text.sendMessage(player, "game.cannot-leave");
             return;
@@ -428,14 +488,15 @@ public class Game implements IGame {
 
         removePlayer(player);
         player.teleport(structure.getLobby());
+        player.setGlowing(false);
 
         Player hostPlayer = getHost().getPlayer();
-        players.forEach(gamePlayer -> {
-            if (gamePlayer.getPlayer() == null) return;
-            Player receiver = gamePlayer.getPlayer().getPlayer();
+        players.forEach(gPlayer -> {
+            if (gPlayer.getPlayer() == null) return;
+            Player receiver = gPlayer.getPlayer().getPlayer();
             if (receiver == null) return;
             if (hostPlayer != null)
-                if (gamePlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
+                if (gPlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
                     Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
                 else
                     Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
@@ -504,18 +565,21 @@ public class Game implements IGame {
 
     protected void setupPlayers() {
         sendLevelTitle();
-        players.forEach(gamePlayer -> {
+        this.players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
 
-            teleportToLevel(player);
             player.getInventory().clear();
             gamePlayer.reset();
             gamePlayer.refillHealth();
-            this.scoreboardManager.addPlayer(player);
 
-            this.progressBossBar.addPlayer(player);
             this.structure.getEquipments().giveItems(player);
+        });
+
+        this.forAllTotalPlayers(p -> {
+            teleportToLevel(p);
+            this.scoreboard.addPlayer(p);
+            this.progressBossBar.addPlayer(p);
         });
     }
 
@@ -559,19 +623,26 @@ public class Game implements IGame {
     }
 
     protected void exit() {
-        players.forEach(gamePlayer -> {
+        this.players.forEach(gamePlayer -> {
             gamePlayer.reset();
             if (gamePlayer.getCorpse() != null)
                 gamePlayer.getCorpse().getRunnable().stop();
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
             player.teleport(structure.getLobby());
-            player.setGlowing(false);
             player.getActivePotionEffects().clear();
             player.getInventory().clear();
+            player.setGlowing(false);
             ShotcaveGameManager.removePlayerStatic(gamePlayer);
-            this.scoreboardManager.resetScoreboard(player);
+            this.scoreboard.resetScoreboard(player);
         });
+        this.spectators.forEach(spectator -> {
+            Player player = spectator.getPlayer();
+            if (player == null) return;
+
+            this.scoreboard.resetScoreboard(player);
+        });
+
         this.progressBossBar.removeAll();
         ShotcaveGameManager.removeGameStatic(this);
     }
@@ -755,9 +826,12 @@ public class Game implements IGame {
             } else if (gamePlayer.getState() == PlayerState.FAINTED) {
                 gamePlayer.revive(null, dungeonLoc);
             }
-            teleportToLevel(player);
         });
         sendLevelTitle();
+
+        this.forAllTotalPlayers(p -> {
+            teleportToLevel(p);
+        });
 
         // Call the next level event
         GameNextLevelEvent event = new GameNextLevelEvent(this);
@@ -812,9 +886,8 @@ public class Game implements IGame {
     }
 
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
-        players.forEach(gamePlayer -> {
-                Player player = gamePlayer.getPlayer();
-                if (player == null) return;
+        this.forAllTotalPlayers(player ->
+            {
                 player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
             }
         );
@@ -863,8 +936,8 @@ public class Game implements IGame {
         return beginningStartTutorial;
     }
 
-    public GameScoreboardManager getScoreboardManager() {
-        return scoreboardManager;
+    public GameScoreboard getScoreboard() {
+        return scoreboard;
     }
 
     public Location getDungeonSpawn() {
@@ -879,4 +952,8 @@ public class Game implements IGame {
         return queueStart;
     }
 
+    @Override
+    public List<IGamePlayer> getSpectators() {
+        return spectators;
+    }
 }

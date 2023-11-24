@@ -116,7 +116,7 @@ BeeBossDartGun:
 
 Unicorn:
   category: unicorn
-  max-ammo: 100
+  max-ammo: 150
   damage: 3
   cooldown: 10
   range: 15.0

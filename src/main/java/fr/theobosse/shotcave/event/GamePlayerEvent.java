@@ -8,6 +8,7 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerOpenDoorEvent;
 import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.ILevel;
+import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
@@ -187,7 +188,7 @@ public class GamePlayerEvent implements Listener {
         IGame game = gamePlayer.getGame();
 
         player.setGameMode(GameMode.ADVENTURE);
-        game.getScoreboardManager().addPlayer(player);
+        game.getScoreboard().addPlayer(player);
         game.getProgressBossBar().addPlayer(player);
         game.teleportToLevel(player);
         gamePlayer.killPlayer();
@@ -197,7 +198,13 @@ public class GamePlayerEvent implements Listener {
     public void gamePlayerLeaveEvent(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null) return;
+        if (gamePlayer == null)
+            return;
+
+        if (gamePlayer.getState() == PlayerState.SPECTATOR) {
+            gamePlayer.getGame().removeSpectator(player);
+            return;
+        }
         gamePlayer.killPlayer();
     }
 

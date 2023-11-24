@@ -22,6 +22,7 @@ normal:
   max-weapons: 3
   regeneration: false
   friendly-fire: false
+  glowing: true
   difficulty:
     health-multiplier: 0
     damage-multiplier: 0

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.ui;
 
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.api.game.IGameScoreboardManager;
+import fr.theobosse.shotcave.api.game.IGameScoreboard;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.game.Game;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -13,7 +13,7 @@ import org.bukkit.scoreboard.*;
 
 import java.util.ArrayList;
 
-public class GameScoreboardManager implements IGameScoreboardManager {
+public class GameScoreboard implements IGameScoreboard {
     private final Scoreboard serverMainBoard;
     private final Scoreboard board;
     private final Game game;
@@ -21,7 +21,7 @@ public class GameScoreboardManager implements IGameScoreboardManager {
     private ArrayList<String> sidebarLines;
 
 
-    public GameScoreboardManager(Game game) {
+    public GameScoreboard(Game game) {
         ScoreboardManager manager = Bukkit.getScoreboardManager();
         assert manager != null;
 
@@ -79,8 +79,14 @@ public class GameScoreboardManager implements IGameScoreboardManager {
                 case REVIVING -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.reviving"));
                 case FAINTED -> newLines.add(player.getName() + "§r " + Text.format("game.sidebar.fainted", (int) (gamePlayer.getCorpse().getTimeLeftMillis()/1000) ));
                 case DEAD -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.dead"));
-                case SPECTATOR -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.spectator"));
+                default -> newLines.add(player.getName());
             }
+        }
+
+        int specCount = game.getSpectators().size();
+        if (game.getSpectators().size() > 0) {
+            newLines.add("  ");
+            newLines.add("§r" + Text.format("game.sidebar.spectators", specCount));
         }
 
         return newLines;

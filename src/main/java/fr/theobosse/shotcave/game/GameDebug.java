@@ -84,7 +84,7 @@ public class GameDebug extends Game {
             player.setGlowing(true);
             gamePlayer.reset();
             gamePlayer.refillHealth();
-            this.scoreboardManager.addPlayer(player);
+            this.scoreboard.addPlayer(player);
 
 //            this.progressBossBar.addPlayer(player);
 //            this.structure.getEquipments().giveItems(player);
@@ -112,9 +112,8 @@ public class GameDebug extends Game {
                 gamePlayer.getCorpse().getRunnable().stop();
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
-            player.setGlowing(false);
             ShotcaveGameManager.removePlayerStatic(gamePlayer);
-            this.scoreboardManager.resetScoreboard(player);
+            this.scoreboard.resetScoreboard(player);
         });
         this.players.clear();
         this.progressBossBar.removeAll();

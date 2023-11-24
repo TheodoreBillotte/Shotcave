@@ -328,11 +328,12 @@ command:
 
     # Game info display
     info:
-      title:     "§aGame info:"
-      name:      "§a- Name: §2{0}"
-      structure: "§a- Structure: §2{0}"
-      players:   "§a- Players (§2{0}§a): §2{1}"
-      mobs:      "§a- Mobs: §2{0}§a"
+      title:      "§aGame info:"
+      name:       "§a- Name: §2{0}"
+      structure:  "§a- Structure: §2{0}"
+      players:    "§a- Players (§2{0}§a): §2{1}"
+      spectators: "§a- Spectators: §2{0}"
+      mobs:       "§a- Mobs: §2{0}§a"
 
       player-list-host: "§7(host)"
 
@@ -376,8 +377,8 @@ game:
   progress-nametag-reviving: "Reviving... {0}" # Name tab above a fainted player showing the revive progress
 
   player-reviving-other: "§6❤ {0} is reviving {1}..." # Chat message
-  reviving: "Reviving {0}..." # Title
-  reviving-you: "{0} is reviving you..." # Title
+  reviving: "§aReviving {0}..." # Title
+  reviving-you: "§a{0} is reviving you..." # Title
   player-revived: "§a❤ §l{0} was revived by {1}!"
   player-fainted: "§6⚠ §l{0} fainted!§r§c You have {1} seconds to revive them!"
   player-died: "§c☠§l {0} died!"
@@ -387,13 +388,14 @@ game:
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/game start"
 
   sidebar:
+    money: "§a♦ Team gems §f{0}"
+    time: "§9⌚ Time §f{0}"
+
     fainted: "§6FAINTED §7{0}s"
     reviving: "§6Reviving..."
     dead: "§4DEAD" # example: "PlayerName: DEAD"
-    spectator: "§7Spectator"
 
-    money: "§a♦ Team gems §f{0}"
-    time: "§9⌚ Time §f{0}"
+    spectators: "§7{0} spectator(s)"
 
   bossbar-enemies-left: "{0} enemies left"
   bossbar-waiting-boss: "Enter the boss room !"

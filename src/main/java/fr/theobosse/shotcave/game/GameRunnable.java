@@ -41,7 +41,7 @@ public class GameRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        game.getScoreboardManager().updateScoreboard();
+        game.getScoreboard().updateScoreboard();
 
         // Update boss bar
         double percentageLeft = ((double) game.getRemainingMobs() / (double) game.getLevelSpawnedMobs());

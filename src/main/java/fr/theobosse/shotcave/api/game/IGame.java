@@ -45,7 +45,7 @@ public interface IGame {
     ArmorStand getBeginningStartTutorial();
 
     IGamePlayer getGamePlayer(Player player);
-    IGameScoreboardManager getScoreboardManager();
+    IGameScoreboard getScoreboard();
     GameState getState();
     IGameStructure getStructure();
     IGamePlayer getHost();
@@ -54,6 +54,7 @@ public interface IGame {
 
     List<Entity> getEntities();
     List<IGamePlayer> getPlayers();
+    List<IGamePlayer> getSpectators();
     List<String> getPlayerNames();
     List<MazeInfo> getGenerationInfos();
     List<IGamePlayer> getAlivePlayers();
@@ -82,7 +83,9 @@ public interface IGame {
     void addRemainingMobs(int amount);
     void subRemainingMobs(int amount);
     void addPlayer(Player player);
+    void addSpectator(Player player);
     void removePlayer(Player player);
+    void removeSpectator(Player player);
     void addEntity(Entity entity);
     void addMoney(int amount);
     void subMoney(int amount);
@@ -96,6 +99,7 @@ public interface IGame {
 
     void teleportToLevel(Player player);
     void join(Player player);
+    void spectate(Player player);
     void leave(Player player);
     void disband(Player player);
     void start();

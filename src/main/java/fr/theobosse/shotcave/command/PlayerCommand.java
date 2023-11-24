@@ -133,7 +133,6 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
         player.setSaturation(20);
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
-        player.setGlowing(false);
         if (player.getGameMode() == GameMode.ADVENTURE) {
             player.setAllowFlight(false);
             player.setFlying(false);

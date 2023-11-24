@@ -123,7 +123,6 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 //        double toughness = player.getAttribute(Attribute.GENERIC_ARMOR_TOUGHNESS).getValue();
         double points = ArmorManager.getTotalDefense(player);;
         double toughness = ArmorManager.getTotalDefenseToughness(player);;
-        LoggerUtil.broadcast("pts = " + points + " toughness " + toughness);
         PotionEffect effect = player.getPotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
         int resistance = effect == null ? 0 : effect.getAmplifier();
         int epf = GameUtil.getEPF(player.getInventory());
@@ -211,7 +210,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         player.setSaturation(20);
         player.setWalkSpeed(0.2f);
         player.setInvisible(false);
-        player.setGlowing(false);
+        player.setGlowing(this.game.structure.hasPlayerGlowing());
         player.setFireTicks(0);
         if (player.getGameMode() == GameMode.ADVENTURE) {
             player.setAllowFlight(false);
@@ -249,7 +248,6 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         Player player = getPlayer();
         if (player == null) return;
         player.setInvisible(false);
-        player.setGlowing(true);
         if (player.getGameMode() == GameMode.ADVENTURE) {
             player.setAllowFlight(false);
             player.setFlying(false);
@@ -271,7 +269,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public void showToAllPlayers() {
         Player player = getPlayer();
         if (player == null) return;
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers())
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) // FIXME: do this with the game's players rather than all online players
             onlinePlayer.showPlayer(Shotcave.instance, player);
     }
 
@@ -342,7 +340,6 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         ItemStack oldArmor = getArmor(armor.getSlot(), equipment);
         setArmor(armor.getSlot(), equipment, itemStack);
 
-        LoggerUtil.broadcast("equipment " + oldArmor);
         return oldArmor;
     };
 

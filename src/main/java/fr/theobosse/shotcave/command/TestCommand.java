@@ -46,6 +46,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "specs" -> cmdSpecs(player, args);
+            case "state" -> cmdState(player, args);
             case "droparmors" -> cmdDropArmors(player, args);
             case "shoot" -> cmdShoot(player, args);
             case "notif" -> cmdNotif(player, args);
@@ -66,6 +68,27 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdSpecs(Player player, String[] args) {
+        IGame game = ShotcaveGameManager.getGameStatic(player);
+        if (game == null) {
+            player.sendMessage("you are not in a game");
+            return;
+        }
+        player.sendMessage("spectators (" + game.getSpectators().size() + ") : ");
+        for (IGamePlayer gameSpec: game.getSpectators()) {
+            player.sendMessage("- " + gameSpec.getName() + ", game = " + gameSpec.getGame().getName());
+        }
+    }
+
+    private void cmdState(Player player, String[] args) {
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        if (gamePlayer == null) {
+            player.sendMessage("you are not a game player");
+            return;
+        }
+        player.sendMessage("state : " + gamePlayer.getState() + ", game = " + gamePlayer.getGame().getHost());
     }
 
     private void cmdGameplayers(Player player, String[] args) {
@@ -262,6 +285,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("state");
             possibilities.add("droparmors");
             possibilities.add("shoot");
             possibilities.add("notif");

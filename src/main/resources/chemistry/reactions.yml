@@ -5,6 +5,6 @@ explosive-petroleum:
     explosion:
       range: 5
       damage: 20
-      player-friendly: false
+      player-friendly: true
     remove-effect:
       remove: petroleum-soak

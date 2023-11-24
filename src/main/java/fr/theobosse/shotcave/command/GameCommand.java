@@ -45,7 +45,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "join" -> joinGame(player, args);
             case "leave" -> leaveGame(player);
             case "disband" -> disbandGame(player);
-            case "add" -> addGame(player, args);
+            case "add" -> addPlayer(player, args);
             case "start" -> startGame(player);
             case "quickstart" -> createGame(player, args, true);
             case "restart" -> restartGame(player);
@@ -55,6 +55,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             case "next" -> nextLevel(player);
             case "kick" -> kickPlayer(player, args);
             case "list" -> listGames(player, args);
+            case "spectate" -> spectateGame(player, args);
             default -> sender.sendMessage(Text.format("command.generic.usage", usage));
         }
         return true;
@@ -66,7 +67,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             ArrayList<String> options = new ArrayList<>();
             Collections.addAll(options,
                     "create", "join", "leave", "disband", "add", "start", "quickstart",
-                    "restart", "clear", "info", "end", "next", "credits", "kick", "list"
+                    "restart", "clear", "info", "end", "next", "credits", "kick", "list", "spectate"
             );
             return GameUtil.getCommandCompletions(args[0], options);
 
@@ -165,6 +166,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         player.sendMessage(Text.format("command.game.info.name", game.getHost().getName()));
         player.sendMessage(Text.format("command.game.info.structure", game.getStructure().getName()));
         player.sendMessage(Text.format("command.game.info.players" ,game.getPlayers().size(), formatGamePlayers(game.getPlayers())));
+        player.sendMessage(Text.format("command.game.info.spectators" ,game.getSpectators().size()));
         player.sendMessage(Text.format("command.game.info.mobs", game.getEntities().size()));
     }
 
@@ -265,7 +267,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         player.sendMessage(Text.get("command.game.generating"));
     }
 
-    private void addGame(Player player, String[] args) {
+    private void addPlayer(Player player, String[] args) {
         if (!player.isOp()) {
             Text.sendMessage(player, "command.generic.no-permission");
             return;
@@ -304,29 +306,39 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         });
     }
 
+
+    @Nullable
+    private IGame attemptToGetGameToJoin(Player player, String[] args) {
+        IGame game = ShotcaveGameManager.getGameStatic(player);
+        if (game != null) {
+            Text.sendMessage(player, "command.game.already-in-game");
+            return null;
+        }
+
+        Player target = player.getServer().getPlayer(args[1]);
+        if (target == null) {
+            Text.sendMessageFormat(player, "command.generic.invalid-player", args[1]);
+            return null;
+        }
+
+        game = ShotcaveGameManager.getGameStatic(target);
+        if (game == null) {
+            Text.sendMessage(player, "command.game.not-in-game-other");
+            return null;
+        }
+
+        return game;
+    }
+
     private void joinGame(Player player, String[] args) {
         if (args.length < 2) {
             Text.sendMessageFormat(player, "command.generic.usage", "/game join <player>");
             return;
         }
 
-        IGame game = ShotcaveGameManager.getGameStatic(player);
-        if (game != null) {
-            Text.sendMessage(player, "command.game.already-in-game");
+        IGame game = attemptToGetGameToJoin(player, args);
+        if (game == null)
             return;
-        }
-
-        Player target = player.getServer().getPlayer(args[1]);
-        if (target == null) {
-            Text.sendMessageFormat(player, "command.generic.invalid-player", args[1]);
-            return;
-        }
-
-        game = ShotcaveGameManager.getGameStatic(target);
-        if (game == null) {
-            Text.sendMessage(player, "command.game.not-in-game-other");
-            return;
-        }
 
         if (!game.getState().equals(GameState.WAITING)) {
             player.sendMessage("§cThis game has already started !");
@@ -336,10 +348,24 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         game.join(player);
         game.getPlayers().forEach(gamePlayer -> {
             if (gamePlayer.getOfflinePlayer().getUniqueId().equals(player.getUniqueId()))
-                Text.sendMessageFormat(player, "command.game.join-game-you", target.getName());
+                Text.sendMessageFormat(player, "command.game.join-game-you", game.getHost().getName());
             else if (gamePlayer.getOfflinePlayer().isOnline())
                 Text.sendMessageFormat(Objects.requireNonNull(gamePlayer.getPlayer()), "command.game.join-game-other", player.getName());
         });
+    }
+
+
+    private void spectateGame(Player player, String[] args) {
+        if (args.length < 2) {
+            Text.sendMessageFormat(player, "command.generic.usage", "/game spectate <player>");
+            return;
+        }
+
+        IGame game = attemptToGetGameToJoin(player, args);
+        if (game == null)
+            return;
+
+        game.spectate(player);
     }
 
     private void leaveGame(Player player) {

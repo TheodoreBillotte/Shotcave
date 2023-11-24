@@ -34,6 +34,7 @@ public class GameStructure implements IGameStructure {
     private final int dungeonHeight;
     private final int mobSpawnProtection;
     private final int maxWeapons;
+    private final boolean hasPlayerGlowing;
 
     public GameStructure(ConfigurationSection section) {
         this.name = section.getName();
@@ -44,6 +45,7 @@ public class GameStructure implements IGameStructure {
         this.dungeonHeight = section.getInt("dungeon-height", 120);
         this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         this.maxWeapons = section.getInt("max-weapons", 3);
+        this.hasPlayerGlowing = section.getBoolean("glowing", true);
 
         this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
         this.equipments = new GameEquipment(this, section.getConfigurationSection("equipment"));
@@ -136,4 +138,7 @@ public class GameStructure implements IGameStructure {
         return maxWeapons;
     }
 
+    public boolean hasPlayerGlowing() {
+        return hasPlayerGlowing;
+    }
 }

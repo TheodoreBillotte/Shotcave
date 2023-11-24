@@ -384,8 +384,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         if (!isDamageInteractionLegal(attacker, damageLocation))
             return;
 
-        LoggerUtil.broadcast("start dmg " + amount);
-
         Damageable damageable = (Damageable) entity;
 
         ExtraDamageInfo damageInfo = this.computeExtraDamage(attacker, amount, reason, damageLocation);
@@ -398,7 +396,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     protected void finalApplyDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
-        LoggerUtil.broadcast("final dmg " + amount);
         Location loc = entity.getLocation();
 
         if (getHealth() < 0) {

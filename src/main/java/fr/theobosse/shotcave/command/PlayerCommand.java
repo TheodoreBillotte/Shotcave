@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.command;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;

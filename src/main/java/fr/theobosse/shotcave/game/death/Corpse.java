@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.game.death;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.death.ICorpse;
 import fr.theobosse.shotcave.api.game.death.ICorpseRunnable;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.inventory.ItemStack;

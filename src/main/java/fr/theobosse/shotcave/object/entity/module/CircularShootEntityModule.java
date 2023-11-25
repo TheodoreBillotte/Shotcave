@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;

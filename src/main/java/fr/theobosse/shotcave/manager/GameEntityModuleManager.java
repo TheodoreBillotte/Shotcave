@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.manager;
 
 import fr.theobosse.shotcave.api.manager.IGameEntityModuleManager;
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.lang.reflect.InvocationTargetException;

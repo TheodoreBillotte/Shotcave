@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.manager;
 
-import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
 

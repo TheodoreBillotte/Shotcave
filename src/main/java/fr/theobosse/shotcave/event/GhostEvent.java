@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.event;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

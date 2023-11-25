@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.object.entity;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGameAlly;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import org.bukkit.entity.Entity;

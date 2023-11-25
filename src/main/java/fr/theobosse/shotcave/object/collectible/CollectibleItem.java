@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.object.collectible;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
-import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
-import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
+import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;

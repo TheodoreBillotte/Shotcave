@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.api.game;
 
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.Location;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.ArmorStand;

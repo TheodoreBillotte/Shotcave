@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.manager;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import org.bukkit.entity.Entity;
 
 import javax.annotation.Nullable;

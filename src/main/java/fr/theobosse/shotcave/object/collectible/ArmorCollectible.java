@@ -2,9 +2,9 @@ package fr.theobosse.shotcave.object.collectible;
 
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
-import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
-import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
+import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.exception.CannotWearArmorException;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.armor.Armor;

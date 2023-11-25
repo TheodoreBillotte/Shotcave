@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.command;
 
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Weapon;
 import fr.theobosse.shotcave.tool.Configs;

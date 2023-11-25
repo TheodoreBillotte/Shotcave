@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.chemistry.effects;
 
 import fr.theobosse.shotcave.api.IShotcave;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;

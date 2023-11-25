@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.event;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
+import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.object.collectible.Collectible;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;

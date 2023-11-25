@@ -1,8 +1,8 @@
-package fr.theobosse.shotcave.api.objects.weapons;
+package fr.theobosse.shotcave.api.object.weapons;
 
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
-import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
+import fr.theobosse.shotcave.api.object.collectible.ICollectible;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Damageable;

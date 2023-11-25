@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.tool;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.objects.entities.IGameAlly;
-import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameAlly;
+import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.manager.EntityManager;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;

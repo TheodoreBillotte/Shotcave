@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.object.Explosion;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;

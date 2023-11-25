@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.tool;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.api.object.IDataContainer;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.Entity;

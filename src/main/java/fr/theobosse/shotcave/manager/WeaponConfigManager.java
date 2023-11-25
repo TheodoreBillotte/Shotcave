@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.manager;
 
 import fr.theobosse.shotcave.api.manager.IWeaponConfigManager;
-import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.object.weapon.MeleeWeapon;
 import fr.theobosse.shotcave.object.weapon.Weapon;
 import fr.theobosse.shotcave.object.weapon.projectile_gun.PotatoCannon;

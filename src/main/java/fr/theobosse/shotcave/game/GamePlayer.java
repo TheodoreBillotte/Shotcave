@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.death.ICorpse;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDeathEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerFaintEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerReviveEvent;
@@ -25,7 +25,6 @@ import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -37,7 +36,6 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
-import java.util.logging.Logger;
 
 public class GamePlayer extends GameAlly implements IGamePlayer {
 

@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.sound;
 
-import fr.theobosse.shotcave.api.objects.sounds.IMusicPlayer;
+import fr.theobosse.shotcave.api.object.sounds.IMusicPlayer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Sound;

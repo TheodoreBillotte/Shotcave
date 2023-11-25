@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.GameMath;

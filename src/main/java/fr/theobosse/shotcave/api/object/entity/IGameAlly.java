@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.api.objects.entities;
+package fr.theobosse.shotcave.api.object.entity;
 
 public interface IGameAlly extends IGameLivingEntity {
 

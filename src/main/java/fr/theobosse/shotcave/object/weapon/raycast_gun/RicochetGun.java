@@ -2,8 +2,8 @@ package fr.theobosse.shotcave.object.weapon.raycast_gun;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.api.objects.entities.IGameEnemy;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import net.minecraft.util.Tuple;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;

@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.object.lootcrate;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.game.IGame;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;

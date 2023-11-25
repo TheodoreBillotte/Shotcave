@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.object.weapon.projectile_gun.summoner_gun;
 
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.object.entity.module.LifespanEntityModule;
 import fr.theobosse.shotcave.object.weapon.projectile_gun.ProjectileGun;

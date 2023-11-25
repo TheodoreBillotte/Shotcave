@@ -1,12 +1,12 @@
 package fr.theobosse.shotcave.object.collectible;
 
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
-import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.api.objects.collectibles.CollectInfo;
-import fr.theobosse.shotcave.api.objects.collectibles.CollectMethod;
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
+import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;

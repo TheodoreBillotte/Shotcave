@@ -1,6 +1,6 @@
-package fr.theobosse.shotcave.api.objects.weapons;
+package fr.theobosse.shotcave.api.object.weapons;
 
-import fr.theobosse.shotcave.api.objects.sounds.ISoundPlayer;
+import fr.theobosse.shotcave.api.object.sounds.ISoundPlayer;
 import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.event.player;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import org.bukkit.event.Cancellable;
 

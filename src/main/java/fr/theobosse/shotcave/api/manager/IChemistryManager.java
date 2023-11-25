@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.chemistry.ChemistryReaction;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 
 import java.util.ArrayList;
 import java.util.Collection;

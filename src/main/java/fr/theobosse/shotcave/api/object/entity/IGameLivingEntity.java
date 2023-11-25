@@ -1,11 +1,11 @@
-package fr.theobosse.shotcave.api.objects.entities;
+package fr.theobosse.shotcave.api.object.entity;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
-import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;

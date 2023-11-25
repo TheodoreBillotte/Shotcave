@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.event.player;
 
-import fr.theobosse.shotcave.api.objects.collectibles.ICollectible;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.collectible.ICollectible;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 
 public class GamePlayerRegenerateEvent extends GamePlayerEvent {
     private final ICollectible collectible;

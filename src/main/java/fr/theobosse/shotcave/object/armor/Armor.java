@@ -1,13 +1,14 @@
 package fr.theobosse.shotcave.object.armor;
 
+import fr.theobosse.shotcave.api.object.IArmor;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.api.objects.IArmor;
 import fr.theobosse.shotcave.tool.ItemBuilder;
 import fr.theobosse.shotcave.tool.ItemLore;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
+import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
@@ -17,7 +18,6 @@ import java.util.Objects;
 
 public class Armor extends ItemStack implements IArmor {
     private final ConfigurationSection configSection;
-    private final ItemStack itemStack;
     private final double speed;
     private final double defense;
     private final double defenseToughness;
@@ -36,10 +36,18 @@ public class Armor extends ItemStack implements IArmor {
     public Armor(ConfigurationSection config) {
         this.configSection = config;
         this.id = config.getCurrentPath();
-        this.itemStack = this.getItemStack();
-        this.slot = ArmorManager.getArmorSlot(this.itemStack.getType());
+
+        Material material = Material.BARRIER;
+        if (!config.contains("item.material"))
+            LoggerUtil.warning("Armor.<init>: armor '"+config.getName()+"' has no material provided");
+        try {
+            material = Material.valueOf(config.getString("item.material", "BARRIER"));
+        } catch (Exception e) {
+            LoggerUtil.warning("Armor.<init>: armor '" + config.getName() + "' has invalid material.");
+        }
+        this.slot = ArmorManager.getArmorSlot(material);
         if (this.slot == ArmorSlot.INVALID) {
-            LoggerUtil.warning("Armor.<init>: armor with material '"+ this.itemStack.getType() + "' is not valid");
+            LoggerUtil.warning("Armor.<init>: armor with material '"+ material + "' is not wearable");
         }
 
         this.defense = config.getDouble("defense", 1);
@@ -67,10 +75,6 @@ public class Armor extends ItemStack implements IArmor {
     }
 
     public ItemStack build() {
-        return this.itemStack.clone();
-    }
-
-    public ItemStack getItemStack() {
         ConfigurationSection itemSection = configSection.getConfigurationSection("item");
 
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));

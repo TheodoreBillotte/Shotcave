@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.command;
 
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.Material;

@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
-import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.tool.TextUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;

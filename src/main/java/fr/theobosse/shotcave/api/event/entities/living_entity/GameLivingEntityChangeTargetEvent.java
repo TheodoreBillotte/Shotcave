@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.event.entities.living_entity;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import org.bukkit.entity.Entity;
 import org.bukkit.event.Cancellable;
 

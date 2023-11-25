@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.api.objects.entities;
+package fr.theobosse.shotcave.api.object.entity;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;

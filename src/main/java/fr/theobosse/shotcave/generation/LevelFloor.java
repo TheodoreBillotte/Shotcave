@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.generation;
 import fr.theobosse.shotcave.api.generation.ILevelFloor;
 import fr.theobosse.shotcave.api.generation.MobSpawn;
 import fr.theobosse.shotcave.manager.MobConfigManager;
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.api.manager;
 
-import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import org.bukkit.entity.Entity;
 
 import javax.annotation.Nullable;

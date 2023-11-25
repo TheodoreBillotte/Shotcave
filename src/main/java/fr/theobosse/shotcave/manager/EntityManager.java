@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.manager;
 
 import fr.theobosse.shotcave.api.manager.IEntityManager;
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
-import fr.theobosse.shotcave.api.objects.entities.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.object.entity.GameAlly;
 import fr.theobosse.shotcave.object.entity.GameEnemy;

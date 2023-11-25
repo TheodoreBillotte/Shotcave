@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class TestEntityModule extends GameEntityUpdateModule {

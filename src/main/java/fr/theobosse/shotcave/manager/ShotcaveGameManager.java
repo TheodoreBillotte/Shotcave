@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.manager;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.IGameManager;
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;

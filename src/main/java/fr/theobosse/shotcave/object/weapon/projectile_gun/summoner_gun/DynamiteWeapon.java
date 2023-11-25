@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.object.weapon.projectile_gun.summoner_gun;
 
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.object.entity.module.DynamiteEntityModule;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;

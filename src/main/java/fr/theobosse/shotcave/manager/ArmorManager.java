@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.manager;
 
-import fr.theobosse.shotcave.api.objects.IArmor;
-import fr.theobosse.shotcave.api.objects.IDataContainer;
+import fr.theobosse.shotcave.api.object.IArmor;
+import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.object.armor.ArmorSlot;
 import fr.theobosse.shotcave.tool.Configs;

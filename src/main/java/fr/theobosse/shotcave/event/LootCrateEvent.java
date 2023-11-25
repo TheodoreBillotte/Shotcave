@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.event;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;

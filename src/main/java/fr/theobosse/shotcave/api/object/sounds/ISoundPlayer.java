@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.api.objects.sounds;
+package fr.theobosse.shotcave.api.object.sounds;
 
 import org.bukkit.Location;
 import org.bukkit.Sound;

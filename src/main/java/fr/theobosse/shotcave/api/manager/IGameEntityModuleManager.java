@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.manager;
 
-import fr.theobosse.shotcave.api.objects.entities.modules.GameEntityModule;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;

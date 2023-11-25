@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.event.player;
 
-import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 
 public class GamePlayerReviveEvent extends GamePlayerEvent {
     private final IGamePlayer ally;

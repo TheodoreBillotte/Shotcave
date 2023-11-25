@@ -1,34 +1,37 @@
 package fr.theobosse.shotcave.object.entity;
 
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDamageGameEntityEvent;
+import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.loots.ILootTableManager;
-import fr.theobosse.shotcave.api.objects.IDataContainer;
-import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.ChemistryManager;
-import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.objects.ExtraDamageInfo;
+import fr.theobosse.shotcave.api.objects.IDataContainer;
 import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
-import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.api.chemistry.Element;
-import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.exception.NotAGameLivingEntityException;
+import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
-import org.bukkit.*;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.*;
@@ -400,34 +403,36 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             return;
         }
 
-        IGamePlayer gamePlayer = null;
-        IGameEntity enemy;
-        if (attacker instanceof Player player) {
-            gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        IGameLivingEntity enemy = EntityManager.getGameLivingEntityStatic(attacker);
+        if (enemy == null)
+            return;
+        IGamePlayer gamePlayer = enemy instanceof IGamePlayer ? (IGamePlayer) enemy : null;
 
-            if (gamePlayer != null) {
-                // Call game player damage entity event
-                GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
-                Bukkit.getPluginManager().callEvent(event);
-                if (event.isCancelled()) return;
-            }
-        }
-
-        enemy = EntityManager.getGameEntityStatic(attacker);
-        if (enemy instanceof IGameLivingEntity livingEnemy) {
-            // Call entity damage entity event
-            GameLivingEntityDamageGameLivingEntityEvent event = new GameLivingEntityDamageGameLivingEntityEvent(this, livingEnemy, amount);
+        if (gamePlayer != null) {
+            // Call game player damage entity event
+            GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
             Bukkit.getPluginManager().callEvent(event);
             if (event.isCancelled()) return;
         }
 
-        // Call the game entity damaged event
-        GameLivingEntityDamagedEvent event = new GameLivingEntityDamagedEvent(this, gamePlayer,
-                enemy instanceof IGameLivingEntity ? (IGameLivingEntity) enemy : null, reason, amount);
-        Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) return;
+        if (this instanceof IGamePlayer currentPlayer) {
+            // Call game player damage entity event
+            GamePlayerDamagedByGameLivingEntityEvent event = new GamePlayerDamagedByGameLivingEntityEvent(currentPlayer, enemy, amount);
+            Bukkit.getPluginManager().callEvent(event);
+            if (event.isCancelled()) return;
+        }
 
-        if (attacker != null) {
+        // Call entity damage entity event
+        GameLivingEntityDamageGameLivingEntityEvent damageEvent = new GameLivingEntityDamageGameLivingEntityEvent(this, enemy, amount);
+        Bukkit.getPluginManager().callEvent(damageEvent);
+        if (damageEvent.isCancelled()) return;
+
+        // Call the game entity damaged event
+        GameLivingEntityDamagedEvent damagedEvent = new GameLivingEntityDamagedEvent(this, gamePlayer, enemy, reason, amount);
+        Bukkit.getPluginManager().callEvent(damagedEvent);
+        if (damagedEvent.isCancelled()) return;
+
+        if (attacker != null && (reason == DamageReason.RAYCAST || reason == DamageReason.EXPLOSION || reason == DamageReason.PROJECTILE)) {
             if (weapon != null) {
                 this.knockback(attacker, mobConfig.getKnockback() * weapon.getKnockback());
             } else {

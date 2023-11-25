@@ -61,11 +61,13 @@ public class WeaponEvent implements Listener {
         if (weapon == null || weapon instanceof Gun)
             return;
 
-        // Call the shoot event
+        // Call the hit event
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        GamePlayerHitEvent hitEvent = new GamePlayerHitEvent(gamePlayer, weapon);
-        Bukkit.getPluginManager().callEvent(hitEvent);
-        if (hitEvent.isCancelled()) return;
+        if (gamePlayer != null) {
+            GamePlayerHitEvent hitEvent = new GamePlayerHitEvent(gamePlayer, weapon);
+            Bukkit.getPluginManager().callEvent(hitEvent);
+            if (hitEvent.isCancelled()) return;
+        }
 
         weapon.onMeleeAttack(player, null, 0);
     }

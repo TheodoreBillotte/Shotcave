@@ -1,8 +1,6 @@
 package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGamePlayerEvent;
-import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDropEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenDoorEvent;
 import fr.theobosse.shotcave.api.game.GameState;
@@ -12,28 +10,27 @@ import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
-import fr.theobosse.shotcave.api.objects.entities.IGameEntity;
-import fr.theobosse.shotcave.api.objects.entities.IGameLivingEntity;
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.objects.entities.IGamePlayer;
 import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
 import fr.theobosse.shotcave.object.collectible.CollectibleItem;
-import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.object.weapon.WeaponSlot;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.type.Switch;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
-import org.bukkit.event.entity.*;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityRegainHealthEvent;
+import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
@@ -58,14 +55,6 @@ public class GamePlayerEvent implements Listener {
         gamePlayer.faintPlayer();
         player.spigot().respawn();
         Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> player.teleport(deathLocation), 4);
-    }
-
-    @EventHandler(priority = EventPriority.LOW)
-    public void playerDamagedByPlayer(EntityDamageByEntityEvent event) {
-        if (!(event.getDamager() instanceof Player && event.getEntity() instanceof Player victim))
-            return;
-
-        event.setCancelled(ShotcaveGameManager.getPlayersStatic().get(victim.getUniqueId()) != null);
     }
 
     @EventHandler
@@ -138,45 +127,14 @@ public class GamePlayerEvent implements Listener {
     }
 
     @EventHandler
-    public void playerFallDamageEvent(EntityDamageEvent event) {
-        if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL) || !(event.getEntity() instanceof Player player))
-            return;
-        event.setCancelled(ShotcaveGameManager.getPlayersStatic().get(player.getUniqueId()) != null);
-    }
-
-    @EventHandler
     public void playerDamageGameEnded(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof Player player))
+        if (!(event.getEntity() instanceof Player player) || event.isCancelled())
             return;
 
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null) return;
+        if (gamePlayer == null || !gamePlayer.getGame().getState().equals(GameState.IN_GAME)) return;
 
-        event.setCancelled(!gamePlayer.getGame().getState().equals(GameState.IN_GAME));
-    }
-
-    @EventHandler
-    public void playerDamagedByEnemy(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof Player player) || !(event.getDamager() instanceof LivingEntity damager))
-            return;
-
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        IGameEntity enemy = EntityManager.getGameEntityStatic(damager);
-        if (gamePlayer == null || !(enemy instanceof IGameLivingEntity livingEntity)) return;
-
-        // Call the damage event
-        GamePlayerDamagedByGameLivingEntityEvent damageEvent = new GamePlayerDamagedByGameLivingEntityEvent(gamePlayer, livingEntity, event.getDamage());
-        Bukkit.getPluginManager().callEvent(damageEvent);
-        if (damageEvent.isCancelled()) {
-            event.setCancelled(true);
-            return;
-        }
-
-        // Call the enemy damage event
-        GameLivingEntityDamageGamePlayerEvent enemyDamageEvent = new GameLivingEntityDamageGamePlayerEvent(livingEntity, gamePlayer, event.getDamage());
-        Bukkit.getPluginManager().callEvent(enemyDamageEvent);
-        if (enemyDamageEvent.isCancelled())
-            event.setCancelled(true);
+        event.setCancelled(true);
     }
 
     @EventHandler

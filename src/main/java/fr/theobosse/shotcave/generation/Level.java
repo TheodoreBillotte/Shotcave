@@ -25,7 +25,6 @@ public class Level implements ILevel {
 
     private static final HashMap<String, Level> levels = new HashMap<>();
 
-
     private final IDungeonGenerator generator;
     private final String name;
     private final String worldNameId;
@@ -37,6 +36,7 @@ public class Level implements ILevel {
     private final PerlinNoiseGenerator noiseGenerator;
     private final String worldLevelName;
     private final double endKillPercentage;
+    private final boolean isBranchImportant;
     private NaturalSpawn naturalSpawn;
     private final List<ILevelFloor> floors = new ArrayList<>();
 
@@ -49,6 +49,7 @@ public class Level implements ILevel {
         this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
         this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.noiseGenerator = new PerlinNoiseGenerator(42);
+        this.isBranchImportant = section.getBoolean("branch-important", false);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
         dungeonBlocks = new Material[blockTypeList.size()];
 
@@ -212,5 +213,9 @@ public class Level implements ILevel {
 
     public double getEndKillPercentage() {
         return endKillPercentage;
+    }
+
+    public boolean isBranchImportant() {
+        return isBranchImportant;
     }
 }

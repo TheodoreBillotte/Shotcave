@@ -51,7 +51,7 @@ public class NaturalSpawn implements INaturalSpawn {
             int yPos = baseLoc.getBlockY() + (floor * floorHeight) + y;
             loc.setY(yPos);
             if (EntityUtil.canSpawn(enemy.getEntityType(), loc)) {
-                return enemy.spawn(loc, game, roomType.equals(GenerationRoomType.ROOM));
+                return enemy.spawn(loc, game, level.isBranchImportant() || roomType.equals(GenerationRoomType.ROOM));
             }
         }
         return null;

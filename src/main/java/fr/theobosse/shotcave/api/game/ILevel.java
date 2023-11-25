@@ -35,6 +35,7 @@ public interface ILevel {
 
     long getWorldTime();
     double getEndKillPercentage();
+    boolean isBranchImportant();
 
 
     /////////////////////////////

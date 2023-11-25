@@ -42,10 +42,12 @@ public class GameRunnable extends BukkitRunnable {
     @Override
     public void run() {
         game.getScoreboard().updateScoreboard();
+        double spawnedMobs = game.getLevelSpawnedMobs() * (game.getLevel().getEndKillPercentage() / 100);
+        double remainingMobs = spawnedMobs - (game.getLevelSpawnedMobs() - game.getRemainingMobs());
 
         // Update boss bar
-        double percentageLeft = ((double) game.getRemainingMobs() / (double) game.getLevelSpawnedMobs());
-        updateBossBar(math.clamp(percentageLeft, 0.0, 1.0));
+        double percentageLeft = remainingMobs / spawnedMobs;
+        updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), (int) Math.round(remainingMobs));
 
         if (game.getPlayers().isEmpty()) {
             game.end(false, EndCause.QUIT);
@@ -101,12 +103,12 @@ public class GameRunnable extends BukkitRunnable {
         // State management
         if (state == LevelState.CLEARING) {
             ILevel level = game.getLevel();
-            if (justCleared && !isCleared(level, percentageLeft)) {
+            if (justCleared && remainingMobs > 0) {
                 justCleared = false;
                 return;
             }
 
-            if (isCleared(level, percentageLeft) && !justCleared) {
+            if (remainingMobs <= 0 && !justCleared) {
                 if (!level.getBoss().isEmpty()) {
                     // Boss
                     state = LevelState.WAITING_BOSS;
@@ -165,11 +167,11 @@ public class GameRunnable extends BukkitRunnable {
         }
     }
 
-    private void updateBossBar(double percentageKilled) {
+    private void updateBossBar(double percentageKilled, int remainingMobs) {
         if (state.equals(LevelState.CLEARING)) {
             game.getProgressBossBar().setProgress(math.clamp(percentageKilled, 0, 1));
             game.getProgressBossBar().setColor(BarColor.YELLOW);
-            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", game.getRemainingMobs()));
+            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", remainingMobs));
         }
 
         if (state.equals(LevelState.BOSS)) {
@@ -188,10 +190,6 @@ public class GameRunnable extends BukkitRunnable {
                 game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));
             }
         }
-    }
-
-    private boolean isCleared(ILevel level, double percentageKilled) {
-        return percentageKilled * 100 <= 100 - level.getEndKillPercentage();
     }
 
     public int getDeltaTimeTicks() {

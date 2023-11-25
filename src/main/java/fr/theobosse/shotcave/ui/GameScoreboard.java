@@ -38,8 +38,7 @@ public class GameScoreboard implements IGameScoreboard {
         this.objSidebar = this.board.registerNewObjective("roguelike-sidebar", Criteria.DUMMY, "§l" + Text.get("game-name"));
         this.objSidebar.setDisplaySlot(DisplaySlot.SIDEBAR);
 
-        this.sidebarLines = new ArrayList<>();
-
+        this.sidebarLines = new ArrayList<>(16); // Should this be a vector instead?
         for (int i = 0; i < 16; i++) {
             board.registerNewTeam("roguelike-sidebar-" + i);
             this.sidebarLines.add("");
@@ -54,7 +53,7 @@ public class GameScoreboard implements IGameScoreboard {
     }
 
 
-    private ArrayList<String> setSidebarLines() {
+    private ArrayList<String> getNewSidebarLines() {
         ArrayList<String> newLines = new ArrayList<>();
         newLines.add("   ");
 
@@ -83,34 +82,44 @@ public class GameScoreboard implements IGameScoreboard {
             }
         }
 
-        int specCount = game.getSpectators().size();
-        if (game.getSpectators().size() > 0) {
-            newLines.add("  ");
-            newLines.add("§r" + Text.format("game.sidebar.spectators", specCount));
-        }
+        newLines.add("  ");
+        newLines.add("§r" + Text.format("game.sidebar.spectators", game.getSpectators().size()));
 
         return newLines;
     }
 
     public void updateScoreboard() {
-        ArrayList<String> newLines = this.setSidebarLines();
+        ArrayList<String> newLines = this.getNewSidebarLines();
 
         for (int i = 0; i < Math.min(16, newLines.size()); i++) {
             String line = newLines.get(i);
             if (i >= this.sidebarLines.size()  ||  !line.equals(this.sidebarLines.get(i))) {
-                this.board.resetScores(line);
-                String teamName = String.valueOf(TextUtil.getColorPrefix(i));
+//                this.board.resetScores(line);
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
 
                 Team lineTeam = board.getTeam("roguelike-sidebar-" + i);
                 if (lineTeam == null)
                     continue;
 
-                lineTeam.addEntry(teamName);
+                lineTeam.addEntry(entryName);
                 lineTeam.setPrefix(line);
 
-                objSidebar.getScore(teamName).setScore(newLines.size() - i);
+                objSidebar.getScore(entryName).setScore(newLines.size() - i);
             }
         }
+
+//        if (System.currentTimeMillis()%2000 < 1000) {
+//            for (int i = 2/*newLines.size()*/; i < 16; i++) {
+//                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+//
+//                Team lineTeam = board.getTeam("roguelike-sidebar-" + i);
+//                if (lineTeam == null)
+//                    continue;
+//
+//                lineTeam.removeEntry(teamName);
+//                this.board.resetScores(entryName);
+//            }
+//        }
 
         this.sidebarLines = newLines;
     }

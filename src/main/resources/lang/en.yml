@@ -395,7 +395,7 @@ game:
     reviving: "§6Reviving..."
     dead: "§4DEAD" # example: "PlayerName: DEAD"
 
-    spectators: "§7{0} spectator(s)"
+    spectators: "§7Spectators §8{0}"
 
   bossbar-enemies-left: "{0} enemies left"
   bossbar-waiting-boss: "Enter the boss room !"

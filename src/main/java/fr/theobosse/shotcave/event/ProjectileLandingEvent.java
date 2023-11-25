@@ -26,7 +26,6 @@ import java.util.Objects;
 
 public class ProjectileLandingEvent implements Listener {
 
-
     @EventHandler
     public void onProjectileHit(ProjectileHitEvent event) {
         Projectile projectileEntity = event.getEntity();

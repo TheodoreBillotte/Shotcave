@@ -9,7 +9,6 @@ import fr.theobosse.shotcave.api.objects.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.object.entity.GameLivingEntity;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
@@ -52,10 +51,10 @@ public class EnemiesEvent implements Listener {
         if (event.isCancelled()) return;
 
         Entity victim = event.getEntity();
-        IGameEntity victimGameEnt = EntityManager.getGameEntityStatic(victim);
+        IGameLivingEntity victimGameEnt = EntityManager.getGameLivingEntityStatic(victim);
         double damage = event.getFinalDamage();
 
-        if (!(victim instanceof Damageable damageableVictim) || !(victimGameEnt instanceof GameLivingEntity livingVictim))
+        if (!(victim instanceof Damageable damageableVictim) || victimGameEnt == null)
             return;
 
         // MELEE ATTACKS
@@ -74,7 +73,7 @@ public class EnemiesEvent implements Listener {
                 event.setCancelled(true);
                 return;
             }
-            livingVictim.damage(damageableVictim, damage, DamageReason.NATURAL, null, false);
+            victimGameEnt.damage(damageableVictim, damage, DamageReason.NATURAL, null, false);
         }
 
         event.setDamage(0);
@@ -95,7 +94,7 @@ public class EnemiesEvent implements Listener {
         LivingEntity damager = damagerGameLivEnt.getLivingEntity();
 
         // Friendly fire
-        if (!victimGameLivEnt.isDamageInteractionLegal(damager) ) {
+        if (!victimGameLivEnt.isDamageInteractionLegal(damager)) {
             event.setCancelled(true);
             return false;
         }
@@ -103,7 +102,7 @@ public class EnemiesEvent implements Listener {
         // Check if damager has a weapon
         IWeapon weapon = WeaponConfigManager.getWeaponStatic(damager);
         if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
-
+            // Called when GameLivingEntity.damage is called manually (for example, a raycast gun shoots a player, etc.)
         } else {
             if (weapon == null) {
                 victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);

@@ -26,7 +26,6 @@ public class GhostEvent implements Listener {
         }
     }
 
-
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerDamage(EntityDamageEvent event) {
         if (event.getEntity() instanceof Player player && isGhost(player)) {

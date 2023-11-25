@@ -115,12 +115,10 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     @Override
     protected void finalApplyDamage(@org.jetbrains.annotations.Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
         Player player = getPlayer();
+        if (player == null) return;
 
-
-//        double points = player.getAttribute(Attribute.GENERIC_ARMOR).getValue();
-//        double toughness = player.getAttribute(Attribute.GENERIC_ARMOR_TOUGHNESS).getValue();
-        double points = ArmorManager.getTotalDefense(player);;
-        double toughness = ArmorManager.getTotalDefenseToughness(player);;
+        double points = ArmorManager.getTotalDefense(player);
+        double toughness = ArmorManager.getTotalDefenseToughness(player);
         PotionEffect effect = player.getPotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
         int resistance = effect == null ? 0 : effect.getAmplifier();
         int epf = GameUtil.getEPF(player.getInventory());

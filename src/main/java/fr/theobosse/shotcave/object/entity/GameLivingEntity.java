@@ -12,24 +12,12 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEven
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
-import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.ChemistryManager;
-import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.api.chemistry.Element;
-import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.exception.NotAGameLivingEntityException;
 import fr.theobosse.shotcave.manager.ChemistryManager;
@@ -412,12 +400,14 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     protected void finalApplyDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
         Location loc = entity.getLocation();
+        if (livingEntity.getNoDamageTicks() > 0) return;
 
         if (getHealth() < 0) {
             LoggerUtil.warning("GameLivingEntity.finalApplyDamage: attempt to call onHurt of entity with no 'life' data");
             return;
         }
 
+        livingEntity.setNoDamageTicks(livingEntity.getMaximumNoDamageTicks());
         IGameLivingEntity enemy = EntityManager.getGameLivingEntityStatic(attacker);
         if (enemy == null)
             return;

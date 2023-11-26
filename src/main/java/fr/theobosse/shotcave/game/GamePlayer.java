@@ -115,6 +115,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     @Override
     protected void finalApplyDamage(@org.jetbrains.annotations.Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
         Player player = getPlayer();
+        if (player == null) return;
 
         // Thanks to https://www.spigotmc.org/threads/tutorial-calculating-damage-taken-by-a-player-manually.424680/
         double points = ArmorManager.getTotalDefense(player);

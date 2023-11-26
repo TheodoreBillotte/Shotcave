@@ -409,22 +409,21 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
         livingEntity.setNoDamageTicks(livingEntity.getMaximumNoDamageTicks());
         IGameLivingEntity enemy = EntityManager.getGameLivingEntityStatic(attacker);
-        if (enemy == null)
-            return;
         IGamePlayer gamePlayer = enemy instanceof IGamePlayer ? (IGamePlayer) enemy : null;
+        if (enemy != null) {
+            if (gamePlayer != null) {
+                // Call game player damage entity event
+                GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
+                Bukkit.getPluginManager().callEvent(event);
+                if (event.isCancelled()) return;
+            }
 
-        if (gamePlayer != null) {
-            // Call game player damage entity event
-            GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
-            Bukkit.getPluginManager().callEvent(event);
-            if (event.isCancelled()) return;
-        }
-
-        if (this instanceof IGamePlayer currentPlayer) {
-            // Call game player damage entity event
-            GamePlayerDamagedByGameLivingEntityEvent event = new GamePlayerDamagedByGameLivingEntityEvent(currentPlayer, enemy, amount);
-            Bukkit.getPluginManager().callEvent(event);
-            if (event.isCancelled()) return;
+            if (this instanceof IGamePlayer currentPlayer) {
+                // Call game player damage entity event
+                GamePlayerDamagedByGameLivingEntityEvent event = new GamePlayerDamagedByGameLivingEntityEvent(currentPlayer, enemy, amount);
+                Bukkit.getPluginManager().callEvent(event);
+                if (event.isCancelled()) return;
+            }
         }
 
         // Call entity damage entity event

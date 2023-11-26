@@ -116,11 +116,9 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     protected void finalApplyDamage(@org.jetbrains.annotations.Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
         Player player = getPlayer();
 
-
-//        double points = player.getAttribute(Attribute.GENERIC_ARMOR).getValue();
-//        double toughness = player.getAttribute(Attribute.GENERIC_ARMOR_TOUGHNESS).getValue();
-        double points = ArmorManager.getTotalDefense(player);;
-        double toughness = ArmorManager.getTotalDefenseToughness(player);;
+        // Thanks to https://www.spigotmc.org/threads/tutorial-calculating-damage-taken-by-a-player-manually.424680/
+        double points = ArmorManager.getTotalDefense(player);
+        double toughness = ArmorManager.getTotalDefenseToughness(player);
         PotionEffect effect = player.getPotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
         int resistance = effect == null ? 0 : effect.getAmplifier();
         int epf = GameUtil.getEPF(player.getInventory());

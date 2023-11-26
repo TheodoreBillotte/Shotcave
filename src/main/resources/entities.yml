@@ -756,7 +756,7 @@ BurningSkeleton:
     count: 7
   entity-type: WITHER_SKELETON
   is-enemy: true
-  loot-id: loot-boss
+  loot-id: loot-boss-burning-skeleton
   elements: [fire]
   is-headshottable: true
   head-size: 0.25

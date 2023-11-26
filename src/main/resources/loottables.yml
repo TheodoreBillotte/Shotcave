@@ -208,8 +208,41 @@ loot-boss:
       probability: 100
     4:
       type: MONEY
-      quantity: 5~10
+      quantity: 10~20
       probability: 100
+
+weapon-or-fireball-launcher:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      weight: 60
+    2:
+      type: WEAPON
+      weapon-type: FireballLauncher
+      weight: 30
+
+loot-boss-burning-skeleton:
+  random-type: DROP
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-collectible
+      probability: 100
+    2:
+      type: LOOT_TABLE
+      loot-id: weapon-or-fireball-launcher
+      probability: 100
+    3:
+      type: AMMO
+      amount: 100
+      probability: 100
+    4:
+      type: MONEY
+      quantity: 10~20
+      probability: 100
+
 
 loot-miner-zombie:
   entries:

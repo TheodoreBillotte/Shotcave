@@ -413,6 +413,11 @@ public class Game implements IGame {
         this.spectators.forEach(finalConsumer);
     }
 
+    public void forAllTotalGamePlayers(Consumer<IGamePlayer> consumer) {
+        this.players.forEach(consumer);
+        this.spectators.forEach(consumer);
+    }
+
     public void teleportToLevel(Player player) {
         ILevel level = structure.getLevels().get(currentLevel);
         IDungeonGenerator generator = level.getGenerator();
@@ -466,42 +471,46 @@ public class Game implements IGame {
     public void spectate(Player player) {
         addSpectator(player);
         teleportToLevel(player);
+        this.scoreboard.addPlayer(player);
         player.setGameMode(GameMode.ADVENTURE);
     }
 
     public void leave(Player player) {
         IGamePlayer quittingGamePlayer = getFromAllGamePlayers(player);
         if (quittingGamePlayer.getState() == PlayerState.SPECTATOR) {
-            quittingGamePlayer.getGame().removeSpectator(player);
+            this.removeSpectator(player);
+
+        } else {
+            if (state != GameState.WAITING) {
+                Text.sendMessage(player, "game.cannot-leave");
+                return;
+            }
+
+            if (player == host.getPlayer()) {
+                Text.sendMessage(player, "game.cannot-leave-host");
+                return;
+            }
+
+            this.removePlayer(player);
+
+            Player hostPlayer = getHost().getPlayer();
+            players.forEach(gPlayer -> {
+                if (gPlayer.getPlayer() == null) return;
+                Player receiver = gPlayer.getPlayer().getPlayer();
+                if (receiver == null) return;
+                if (hostPlayer != null)
+                    if (gPlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
+                        Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
+                    else
+                        Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
+            });
         }
 
-        if (state != GameState.WAITING) {
-            Text.sendMessage(player, "game.cannot-leave");
-            return;
-        }
-
-        if (player == host.getPlayer()) {
-            Text.sendMessage(player, "game.cannot-leave-host");
-            return;
-        }
-
-        removePlayer(player);
         player.teleport(structure.getLobby());
         player.setGlowing(false);
+        this.scoreboard.resetScoreboard(player);
 
-        Player hostPlayer = getHost().getPlayer();
-        players.forEach(gPlayer -> {
-            if (gPlayer.getPlayer() == null) return;
-            Player receiver = gPlayer.getPlayer().getPlayer();
-            if (receiver == null) return;
-            if (hostPlayer != null)
-                if (gPlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
-                    Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
-                else
-                    Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
-        });
-
-        if (players.isEmpty())
+        if (this.players.isEmpty())
             ShotcaveGameManager.removeGameStatic(this);
     }
 
@@ -622,23 +631,28 @@ public class Game implements IGame {
     }
 
     protected void exit() {
+        // this is kinda messy, refactor it?
+
         this.players.forEach(gamePlayer -> {
             gamePlayer.reset();
             if (gamePlayer.getCorpse() != null)
                 gamePlayer.getCorpse().getRunnable().stop();
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
-            player.teleport(structure.getLobby());
             player.getActivePotionEffects().clear();
             player.getInventory().clear();
             player.setGlowing(false);
-            ShotcaveGameManager.removePlayerStatic(gamePlayer);
-            this.scoreboard.resetScoreboard(player);
         });
         this.spectators.forEach(spectator -> {
             Player player = spectator.getPlayer();
             if (player == null) return;
 
+            spectator.disableGhostMode();
+            ShotcaveGameManager.removePlayerStatic(spectator);
+        });
+
+        this.forAllTotalPlayers(player -> {
+            player.teleport(structure.getLobby());
             this.scoreboard.resetScoreboard(player);
         });
 

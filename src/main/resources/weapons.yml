@@ -498,12 +498,14 @@ FireballLauncher:
   projectile:
     type: FIREBALL
     speed: 0.75
-  max-ammo: 150
-  damage: 3
+  max-ammo: 45
+  damage: 8
   cooldown: 30
   knockback: 1
+  effects:
+    TODO
   item:
-    material: "GOLDEN_HOE"
+    material: "STONE_AXE"
   sound:
     shoot:
       name: ENTITY_GENERIC_EXPLODE
@@ -521,7 +523,7 @@ EnemyFireballLauncher:
   cooldown: 60
   knockback: 1
   item:
-    material: "GOLDEN_HOE"
+    material: "STONE_AXE"
   sound:
     shoot:
       name: ENTITY_GENERIC_EXPLODE

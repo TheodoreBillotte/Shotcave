@@ -140,8 +140,9 @@ mushroomcave_1:
     branch-width: 1
     boss-room-size: 5
 
+  branch-important: true
   mob-spawn-chance: 2 # 3
-  end-kill-percentage: 40
+  end-kill-percentage: 65
   boss: MushroomJockey
 
   wall-pattern: PERLIN_NOISE
@@ -180,8 +181,9 @@ mushroomcave_2:
     branch-collision: true
     generator-type: SNAKE
 
+  branch-important: true
   mob-spawn-chance: 3 # 3
-  end-kill-percentage: 40
+  end-kill-percentage: 65
   boss: BeeQueen
 
   wall-pattern: PERLIN_NOISE
@@ -220,8 +222,9 @@ mushroomcave_3:
     branch-collision: true
     generator-type: SNAKE
 
+  branch-important: true
   mob-spawn-chance: 4 # 3
-  end-kill-percentage: 40
+  end-kill-percentage: 65
   boss: SlimeSporeBoss
 
   wall-pattern: PERLIN_NOISE

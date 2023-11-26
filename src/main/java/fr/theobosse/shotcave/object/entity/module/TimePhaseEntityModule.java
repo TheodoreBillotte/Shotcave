@@ -60,52 +60,43 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
             data.setInt("phase", currentPhase);
         }
 
-        for (GameEntityUpdateModule module : phases.get(currentPhase).getUpdateModules()) {
-            module.onUpdate(gameEntity);
-        }
+        phases.get(currentPhase).getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
     }
 
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
-            module.onDamaged(event);
-        }
+        phases.get(getPhase(data)).getModules().forEach(module -> module.onDamaged(event));
     }
 
     @Override
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
-            module.onTargetChanged(event);
-        }
+        phases.get(getPhase(data)).getModules().forEach(module -> module.onTargetChanged(event));
     }
 
     @Override
     public void onDeath(GameLivingEntityDeathEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
-            module.onDeath(event);
-        }
+        phases.get(getPhase(data)).getModules().forEach(module -> module.onDeath(event));
     }
 
     @Override
     public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
-            module.onDamagingGameLivingEntity(event);
-        }
+        phases.get(getPhase(data)).getModules().forEach(module -> module.onDamagingGameLivingEntity(event));
     }
 
     @Override
     public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        for (GameEntityModule module : phases.get(getPhase(data)).getModules()) {
-            module.onDamagingGamePlayer(event);
-        }
+        phases.get(getPhase(data)).getModules().forEach(module -> module.onDamagingGamePlayer(event));
     }
 
     public int getPhase(IDataContainer data) {
+        if (!data.containsInt(PHASE_PROPERTY)) {
+            data.setInt(PHASE_PROPERTY, 0);
+        }
         return data.getInt(PHASE_PROPERTY);
     }
 }

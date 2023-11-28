@@ -14,11 +14,6 @@ import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
@@ -138,7 +133,7 @@ public class GamePlayerEvent implements Listener {
             return;
 
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null || !gamePlayer.getGame().getState().equals(GameState.IN_GAME)) return;
+        if (gamePlayer == null || gamePlayer.getGame().getState().equals(GameState.IN_GAME)) return;
 
         event.setCancelled(true);
     }

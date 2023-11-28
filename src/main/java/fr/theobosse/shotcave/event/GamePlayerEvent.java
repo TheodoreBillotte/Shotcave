@@ -258,12 +258,16 @@ public class GamePlayerEvent implements Listener {
     }
 
     private static int getRotation(Vector2i relativePos, MazeInfo mazeInfo) {
-        if ((relativePos.x == mazeInfo.maze().length - 1 || mazeInfo.maze()[relativePos.y][relativePos.x + 1] == GenerationRoomType.VOID) &&
-                (relativePos.x == 0 || mazeInfo.maze()[relativePos.y][relativePos.x - 1] == GenerationRoomType.VOID)) {
-            if (mazeInfo.maze()[relativePos.y + 1][relativePos.x] == GenerationRoomType.ROOM) return 0;
+        GenerationRoomType[][] maze = mazeInfo.maze();
+        int i = relativePos.x;
+        int j = relativePos.y;
+
+        if (j < maze.length - 1 && maze[j + 1][i] == GenerationRoomType.ROOM)
+            return 0;
+        if (j > 0 && maze[j - 1][i] == GenerationRoomType.ROOM)
             return 2;
-        }
-            if (mazeInfo.maze()[relativePos.y][relativePos.x + 1] == GenerationRoomType.ROOM) return 3;
-            return 1;
+        if (i < maze.length - 1 && maze[j][i + 1] == GenerationRoomType.ROOM)
+            return 3;
+        return 1;
     }
 }

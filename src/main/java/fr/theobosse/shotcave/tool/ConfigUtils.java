@@ -11,6 +11,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector2d;
 import org.joml.Vector2i;
 import org.joml.Vector3f;
 
@@ -63,15 +64,22 @@ public class ConfigUtils {
         );
     }
 
-    public static Vector2i getRange(ConfigurationSection section, String path) {
-        return getRange(section, path, 0);
+    public static Vector2i getRangeInt(ConfigurationSection section, String path) {
+        return getRangeInt(section, path, 0);
     }
 
-    public static Vector2i getRange(ConfigurationSection section, String path, int defaultValue) {
-        String[] range = section.getString(path, "" + defaultValue).split("~");
+    public static Vector2i getRangeInt(ConfigurationSection section, String path, int defaultValue) {
+        String[] range = section.getString(path, String.valueOf(defaultValue)).split("~");
         if (range.length == 1)
             return new Vector2i(Integer.parseInt(range[0]), Integer.parseInt(range[0]));
         return new Vector2i(Integer.parseInt(range[0]), Integer.parseInt(range[1]));
+    }
+
+    public static Vector2d getRangeDouble(ConfigurationSection section, String path, int defaultValue) {
+        String[] range = section.getString(path, String.valueOf(defaultValue)).split("~");
+        if (range.length == 1)
+            return new Vector2d(Double.parseDouble(range[0]), Double.parseDouble(range[0]));
+        return new Vector2d(Double.parseDouble(range[0]), Double.parseDouble(range[1]));
     }
 
     public static TrimMaterial getTrimMaterial(String trimMaterial) {

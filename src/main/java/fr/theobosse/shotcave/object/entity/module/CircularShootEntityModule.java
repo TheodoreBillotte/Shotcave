@@ -44,7 +44,7 @@ public class CircularShootEntityModule extends GameEntityUpdateModule {
             this.range = weapon.getRange();
         }
 
-        this.rays = ConfigUtils.getRange(section, "rays", 8);
+        this.rays = ConfigUtils.getRangeInt(section, "rays", 8);
         this.offset = ConfigUtils.getVector3f(section.getConfigurationSection("offset"));
     }
 
@@ -62,7 +62,7 @@ public class CircularShootEntityModule extends GameEntityUpdateModule {
         mobLocation = GameUtil.getLocationPointingAt(mobLocation, target.getEntity());
         GameMath math = new GameMath(gameEntity.getGame());
 
-        double step = Math.PI * 2 / math.randint(rays);
+        double step = Math.PI * 2 / math.randInt(rays);
 
         for (double angle = 0; angle < Math.PI * 2; angle += step) {
             Vector shootDirection = new Vector(Math.cos(angle), 0, Math.sin(angle));

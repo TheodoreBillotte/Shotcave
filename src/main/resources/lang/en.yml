@@ -10,16 +10,19 @@ credits:
   title: "   §e★★★★★★★★★★ §6§lShotcave §e★★★★★★★★★★"
   authors: "§e★ §bA Minecraft plugin by §a§lTheobosse§b, §a§lYolwoocle §band §a§lGouspourd§b"
   artists:
-    title: "§e★ §l§6Resource pack textures:§r§e "
+    title: "§b★ §l§6Resource pack textures §7· §r§e"
     list: "Alexis Belmonte, Yolwoocle"
   thanks:
-    title: "§e★ §l§6Special thanks:§r§e "
+    title: "§b★ §l§6Special thanks §7· §r§e"
     list: "ArkanYota, GhostvOne"
   playtesters:
-    title: "§e★ §l§6Playtesters:§r§e "
-    list: "Complxment_, Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis Belmonte), nawaxx, Papa_Schulz, Whardel, targ0X"
+    title: "§b★ §l§6Playtesters §7· §r§e"
+    list: >-
+      Complxment_, CustomEntity, Demon_II, endereau, Esteban1108, FowyShow, GhostvOne, 
+      hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis Belmonte), nawaxx, 
+      Papa_Schulz, 'Tahina', Whardel, targ0X (abricotalananas)
   open-source:
-    title: "§e★ §l§6Open source libraries:§r§e "
+    title: "§b★ §l§6Open source libraries §7· §r§e"
     list: "Bukkit, SkullCreator by deanveloper, GuardianBeam by SkytAsul (use §6/game credits opensource§e for library licences)"
 
 world:

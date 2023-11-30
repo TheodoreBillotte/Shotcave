@@ -25,7 +25,7 @@ public class DeathSpawnEntityModule extends GameEntityModule {
         if (mobToSPawn == null) {
             LoggerUtil.warning("Mob id " + getSection().getString("mob-id") + " not found for DeathSpawnEntityModule");
         }
-        this.amountRange = ConfigUtils.getRange(getSection(), "amount");
+        this.amountRange = ConfigUtils.getRangeInt(getSection(), "amount");
     }
 
     @Override
@@ -33,7 +33,7 @@ public class DeathSpawnEntityModule extends GameEntityModule {
         if (mobToSPawn == null) return;
 
         GameMath math = new GameMath(event.getGame());
-        int amount = math.randint(amountRange);
+        int amount = math.randInt(amountRange);
         LivingEntity entity = event.getGameLivingEntity().getLivingEntity();
         boolean isImportant = event.getGameLivingEntity().isImportant();
         boolean isBoss = event.getGameLivingEntity().isBoss();

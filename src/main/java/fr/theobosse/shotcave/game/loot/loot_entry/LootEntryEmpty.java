@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.game.loot.loot_entry;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
@@ -9,7 +10,8 @@ public class LootEntryEmpty extends LootEntry {
         super(config);
     }
 
-    public ItemStack getItemStack() {
+    @Override
+    public ItemStack getItemStack(IGame game) {
         return new ItemStack(Material.AIR);
     }
 }

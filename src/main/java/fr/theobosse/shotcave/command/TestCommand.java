@@ -46,6 +46,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "range" -> cmdRange(player, args);
             case "specs" -> cmdSpecs(player, args);
             case "state" -> cmdState(player, args);
             case "droparmors" -> cmdDropArmors(player, args);
@@ -65,9 +66,43 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             case "effects" -> cmdEffects(player, args);
             case "laser" -> cmdLaser(player, args);
             case "gameplayers" -> cmdGameplayers(player, args);
+            default -> {
+                player.sendMessage("§cUnknown argument.");
+            }
         }
 
         return true;
+    }
+
+    private void cmdRange(Player player, String[] args) {
+        double min = Double.parseDouble(args[1]);
+        double max = Double.parseDouble(args[2]);
+        AmountRange range = new AmountRange(min, max);
+        HashMap<Integer, Integer> numbers = new HashMap<>();
+        double moy = 0;
+        int invalid = -1;
+        int iterations = 100_000;
+        for (int i = (int) Math.floor(min); i <= Math.ceil(max); i++) {
+            numbers.put(i, 0);
+        }
+
+        player.sendMessage("Testing " + iterations + " iterations for range(" + min + ", " + max + ")");
+        for (int i = 0; i < iterations; i++) {
+            int n = range.getRandomIntAmount();
+            if (min-1 <= n && n <= max+1)
+                numbers.put(n, numbers.get(n) + 1);
+            else
+                invalid = n;
+            moy += n;
+        }
+        moy = moy / iterations;
+        if (invalid != -1)
+            player.sendMessage("2. INVALID NUMBER " + invalid);
+
+        for (int i = (int) Math.floor(min); i <= Math.ceil(max); i++) {
+            player.sendMessage("- " + i + ": " + numbers.get(i));
+        }
+        player.sendMessage("avg = " + moy);
     }
 
     private void cmdSpecs(Player player, String[] args) {
@@ -133,10 +168,10 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     private void cmdTpFar(Player player, String[] args) {
         GameMath math = new GameMath(new Random());
 
-        int rx = math.randint(10_000, 1_000_000);
-        int signx = math.randint(0, 1)*2 - 1;
-        int rz = math.randint(10_000, 1_000_000);
-        int signz = math.randint(0, 1)*2 - 1;
+        int rx = math.randInt(10_000, 1_000_000);
+        int signx = math.randInt(0, 1)*2 - 1;
+        int rz = math.randInt(10_000, 1_000_000);
+        int signz = math.randInt(0, 1)*2 - 1;
 
         player.teleport(new Location(player.getWorld(), rx * signx, player.getLocation().getY(), rz * signz));
     }
@@ -285,7 +320,9 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("range");
             possibilities.add("state");
+            possibilities.add("specs");
             possibilities.add("droparmors");
             possibilities.add("shoot");
             possibilities.add("notif");

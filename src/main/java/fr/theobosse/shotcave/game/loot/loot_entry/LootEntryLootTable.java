@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.game.loot.loot_entry;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.Configs;
@@ -17,17 +18,13 @@ import java.util.Objects;
 import java.util.Random;
 
 public class LootEntryLootTable extends LootEntry {
-    private final int minAmount;
-    private final int maxAmount;
     private final GameMath math;
     private LootTableContainer lootTable;
 
     public LootEntryLootTable(ConfigurationSection config) {
         super(config);
 
-        Vector2i amounts = ConfigUtils.getRange(config, "amount", 1);
-        this.minAmount = amounts.x;
-        this.maxAmount = amounts.y;
+        Vector2i amounts = ConfigUtils.getRangeInt(config, "amount", 1);
         this.math = new GameMath(new Random());
 
         String lootTableId = config.getString("loot-id");
@@ -53,26 +50,29 @@ public class LootEntryLootTable extends LootEntry {
         this.lootTable = new LootTableContainer(Objects.requireNonNull(yamlConfig.getConfigurationSection(lootTableId)));
     }
 
-    public ItemStack getItemStack() {
+    @Override
+    public ItemStack getItemStack(IGame game) {
         // TODO: make getItemStack return a List instead of this madness
         LoggerUtil.warning("LootEntryLootTable.getItemStack called; returning null, please call getItemStackList instead.");
         return null;
     }
 
-    public ArrayList<ItemStack> getItemStackList() {
+
+    public ArrayList<ItemStack> getItemStackList(IGame game) {
         ArrayList<ItemStack> list = new ArrayList<>();
-        int amount = math.randint(this.minAmount, this.maxAmount);
+        int amount = getRandomAmount(game);
 
         for (int i = 0; i < amount; i++)
-            list.addAll(this.lootTable.getRandomItems());
+            list.addAll(this.lootTable.getRandomItems(game));
         return list;
     }
 
-    public ArrayList<Item> dropItems(Location location, boolean showNametags) {
+    @Override
+    public ArrayList<Item> dropItems(IGame game, Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
-        int amount = math.randint(this.minAmount, this.maxAmount);
+        int amount = getRandomAmount(game);
         for (int i = 0; i < amount; i++) {
-            drops.addAll(this.lootTable.dropRandomItems(location, showNametags));
+            drops.addAll(this.lootTable.dropRandomItems(game, location, showNametags));
         }
         return drops;
     }

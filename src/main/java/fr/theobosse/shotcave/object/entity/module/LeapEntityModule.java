@@ -41,7 +41,7 @@ public class LeapEntityModule extends GameEntityUpdateModule {
         this.cooldown = getSection().getInt("cooldown", 100);
         this.range = getSection().getInt("range", 5);
         this.mobToSpawn = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[mob-id]"));
-        this.amount = ConfigUtils.getRange(getSection(), "amount");
+        this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
 
         this.spawnedHeight = getSection().getDouble("power.spawned.height", 2);
         this.spawnedVelocity = getSection().getDouble("power.spawned.velocity", 1.4);
@@ -81,7 +81,7 @@ public class LeapEntityModule extends GameEntityUpdateModule {
         entity.setVelocity(target.getLocation().clone().add(0, entityHeight, 0).subtract(location).toVector().normalize().multiply(entityVelocity));
 
         GameMath math = new GameMath(gameEntity.getGame());
-        int spiderToSpawn = math.randint(amount);
+        int spiderToSpawn = math.randInt(amount);
         for (int i = 0; i < spiderToSpawn; i++) {
             Location spawnLoc = entity.getLocation().clone().add(spawnOffset);
             IGameEntity spider = mobToSpawn.spawn(spawnLoc, gameEntity.getGame(), false, mob, gameEntity.isImportant());

@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.game.loot.loot_entry;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.object.collectible.Collectible;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import org.bukkit.Location;
@@ -19,16 +20,17 @@ abstract class LootEntryCollectible extends LootEntry {
         this.collectible = CollectibleManager.collectibles.get(collectibleId);
     }
 
-    public ItemStack getItemStack() {
-        int amount = this.getRandomAmount();
+    @Override
+    public ItemStack getItemStack(IGame game) {
+        int amount = this.getRandomAmount(game);
         return this.collectible.getItemStack(amount);
     }
 
     @Override
-    public ArrayList<Item> dropItems(Location location, boolean showNametags) {
+    public ArrayList<Item> dropItems(IGame game, Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
         drops.add(
-                this.collectible.dropItem(location, this.getRandomAmount(), showNametags)
+                this.collectible.dropItem(location, this.getRandomAmount(game), showNametags)
         );
         return drops;
     }

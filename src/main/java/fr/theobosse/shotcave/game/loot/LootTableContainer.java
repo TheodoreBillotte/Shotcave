@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.game.loot;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.*;
 import fr.theobosse.shotcave.game.loot.random_law.RandomLawDrop;
 import fr.theobosse.shotcave.game.loot.random_law.RandomLawWeighted;
@@ -65,7 +66,8 @@ public class LootTableContainer implements ILootTableContainer {
         switch (randomType) {
             case DROP -> law = new RandomLawDrop();
             case WEIGHTED -> {
-                Vector2i quantity = ConfigUtils.getRange(configSection, "quantity", 1);
+                Vector2i quantity = ConfigUtils.getRangeInt(configSection, "amount", 1);
+                configSection.getDouble("");
                 law = new RandomLawWeighted(quantity.x, quantity.y);
             }
             default -> LoggerUtil.warning("LootTableContainer.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
@@ -80,19 +82,23 @@ public class LootTableContainer implements ILootTableContainer {
         this.randomLaw = new RandomLawDrop();
     }
 
-    public ArrayList<ItemStack> getRandomItems() {
+    @Override
+    public ArrayList<ItemStack> getRandomItems(IGame game) {
         if (this.randomLaw == null) {
             LoggerUtil.warning("LootTableContainer.getRandomItems: randomLaw is null for '" + this.name + "'");
             return null;
         }
-        return this.randomLaw.getRandomItems(this.lootEntries);
+        return this.randomLaw.getRandomItems(game, this.lootEntries);
     }
 
-    public ArrayList<Item> dropRandomItems(Location location) {
-        return this.dropRandomItems(location, true);
+    @Override
+    public ArrayList<Item> dropRandomItems(IGame game, Location location) {
+        return this.dropRandomItems(game, location, true);
     }
-    public ArrayList<Item> dropRandomItems(Location location, boolean showNametags) {
-        return this.randomLaw.dropRandomItems(this.lootEntries, location, showNametags);
+
+    @Override
+    public ArrayList<Item> dropRandomItems(IGame game, Location location, boolean showNametags) {
+        return this.randomLaw.dropRandomItems(game, this.lootEntries, location, showNametags);
     }
 
     public ArrayList<ILootEntry> getLootEntries() {

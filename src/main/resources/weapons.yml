@@ -408,7 +408,7 @@ PetroleumHose:
   range-randomness: 1.0
   particle:
     type: SQUID_INK
-    spacing: 0.3
+    spacing: 0.6
   item:
     material: "NETHERITE_SHOVEL"
   sound:

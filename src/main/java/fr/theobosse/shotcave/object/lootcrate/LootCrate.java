@@ -1,5 +1,7 @@
 package fr.theobosse.shotcave.object.lootcrate;
 
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
@@ -123,6 +125,9 @@ public abstract class LootCrate  implements ILootCrate {
             LoggerUtil.warning("LootCrate.onShot: lootCrate.getLootCrate returned null. Aborting.");
             return;
         }
+        IGame game = ShotcaveGameManager.getGameStatic(source);
+        if (game == null)
+            return;
         lootCrate.open(block, source);
     }
 

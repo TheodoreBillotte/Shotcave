@@ -867,7 +867,7 @@ public class Game implements IGame {
 
         if (pendingShopDisplays != null) {
             pendingShopDisplays.forEach(pendingShopDisplay ->
-                    entities.add(ShopDisplay.spawn(pendingShopDisplay.location(), pendingShopDisplay.lootTable(), pendingShopDisplay.price())));
+                    entities.add(ShopDisplay.spawn(this, pendingShopDisplay.location(), pendingShopDisplay.lootTable(), pendingShopDisplay.price())));
             pendingShopDisplays.clear();
         }
     }

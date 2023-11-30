@@ -164,14 +164,15 @@ barrel:
       probability: 50
 
 
-#test:
-#  random-type: WEIGHTED
-#  entries:
-#    1:
-#      type: LOOT_TABLE
-#      loot-id: random-collectible
-#      probability: 100
-#      amount: 2
+test:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-collectible
+      weight: 100
+      amount: 2
+      amount-grow: 3
 
 ########################### Enemy loot ################################
 
@@ -208,7 +209,7 @@ loot-boss:
       probability: 100
     4:
       type: MONEY
-      quantity: 10~20
+      amount: 10~20
       probability: 100
 
 weapon-or-fireball-launcher:
@@ -240,7 +241,7 @@ loot-boss-burning-skeleton:
       probability: 100
     4:
       type: MONEY
-      quantity: 10~20
+      amount: 10~20
       probability: 100
 
 

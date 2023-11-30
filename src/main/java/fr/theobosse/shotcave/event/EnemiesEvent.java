@@ -69,6 +69,7 @@ public class EnemiesEvent implements Listener {
                 return;
         } else {
             // Other natural damage causes
+
             if (event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) {
                 event.setCancelled(true);
                 return;
@@ -80,6 +81,7 @@ public class EnemiesEvent implements Listener {
     }
 
     private boolean onEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Entity victim, double damage) {
+
         IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntityStatic(victim);
         IGameLivingEntity damagerGameLivEnt = EntityManager.getGameLivingEntityStatic(event.getDamager());
 
@@ -101,23 +103,20 @@ public class EnemiesEvent implements Listener {
 
         // Check if damager has a weapon
         IWeapon weapon = WeaponConfigManager.getWeaponStatic(damager);
-        if (event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM)) {
-            // Called when GameLivingEntity.damage is called manually (for example, a raycast gun shoots a player, etc.)
-        } else {
-            if (weapon == null) {
-                victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);
-                return true;
-            }
 
-            // Cancel damage event if cooldown still active
-            if (damager instanceof Player player) {
-                ItemStack itemStack = player.getInventory().getItemInMainHand();
-                if (player.getCooldown(itemStack.getType()) > 0) {
-                    event.setCancelled(true);
-                    return false;
-                }
-                weapon.onMeleeAttack(player, damageableVictim, damage);
+        if (weapon == null) {
+            victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);
+            return true;
+        }
+
+        // Cancel damage event if cooldown still active
+        if (damager instanceof Player player) {
+            ItemStack itemStack = player.getInventory().getItemInMainHand();
+            if (player.getCooldown(itemStack.getType()) > 0) {
+                event.setCancelled(true);
+                return false;
             }
+            weapon.onMeleeAttack(player, damageableVictim, damage);
         }
 
         return true;

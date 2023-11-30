@@ -44,7 +44,7 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
             this.range = weapon.getRange();
         }
 
-        this.rays = ConfigUtils.getRange(section, "rays", 8);
+        this.rays = ConfigUtils.getRangeInt(section, "rays", 8);
         this.offset = ConfigUtils.getVector3f(section.getConfigurationSection("offset"));
     }
 
@@ -59,7 +59,7 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
         mobLocation.add(offset.x, offset.y, offset.z);
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
         if (target == null) return;
-        int rays = math.randint(this.rays);
+        int rays = math.randInt(this.rays);
 
         for (int i = 0; i < rays; i++) {
             mobLocation.setDirection(math.gaussianVector());

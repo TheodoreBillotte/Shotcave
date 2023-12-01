@@ -384,7 +384,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon) {
-        if (!isDamageInteractionLegal(attacker, damageLocation))
+        if (!isDamageInteractionLegal(attacker, damageLocation) || livingEntity.getNoDamageTicks() > 0)
             return;
 
         Damageable damageable = (Damageable) entity;
@@ -401,31 +401,28 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     protected void finalApplyDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
 
         Location loc = entity.getLocation();
-        if (livingEntity.getNoDamageTicks() > 0) return;
 
         if (getHealth() < 0) {
             LoggerUtil.warning("GameLivingEntity.finalApplyDamage: attempt to call onHurt of entity with no 'life' data");
             return;
         }
 
-        livingEntity.setNoDamageTicks(livingEntity.getMaximumNoDamageTicks());
         IGameLivingEntity enemy = EntityManager.getGameLivingEntityStatic(attacker);
-        if (enemy == null)
-            return;
         IGamePlayer gamePlayer = enemy instanceof IGamePlayer ? (IGamePlayer) enemy : null;
+        if (enemy != null) {
+            if (gamePlayer != null) {
+                // Call game player damage entity event
+                GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
+                Bukkit.getPluginManager().callEvent(event);
+                if (event.isCancelled()) return;
+            }
 
-        if (gamePlayer != null) {
-            // Call game player damage entity event
-            GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
-            Bukkit.getPluginManager().callEvent(event);
-            if (event.isCancelled()) return;
-        }
-
-        if (this instanceof IGamePlayer currentPlayer) {
-            // Call game player damage entity event
-            GamePlayerDamagedByGameLivingEntityEvent event = new GamePlayerDamagedByGameLivingEntityEvent(currentPlayer, enemy, amount);
-            Bukkit.getPluginManager().callEvent(event);
-            if (event.isCancelled()) return;
+            if (this instanceof IGamePlayer currentPlayer) {
+                // Call game player damage entity event
+                GamePlayerDamagedByGameLivingEntityEvent event = new GamePlayerDamagedByGameLivingEntityEvent(currentPlayer, enemy, amount);
+                Bukkit.getPluginManager().callEvent(event);
+                if (event.isCancelled()) return;
+            }
         }
 
         // Call entity damage entity event
@@ -448,6 +445,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
         // Subtract life
         subHealth(amount);
+        livingEntity.setNoDamageTicks(livingEntity.getMaximumNoDamageTicks());
 
         // Summon invisible Armor Stand with damage quantity
         String floatingTextPrefix = switch (reason) {

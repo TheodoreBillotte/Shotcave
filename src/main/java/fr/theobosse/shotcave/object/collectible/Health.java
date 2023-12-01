@@ -19,7 +19,7 @@ import org.bukkit.entity.Player;
 public class Health extends CollectibleStack {
 
     public Health() {
-        super("health", Material.APPLE, CollectMethod.SNEAK);
+        super("health", Material.APPLE, CollectMethod.SNEAK_OR_CLICK);
     }
 
     @Override

@@ -227,7 +227,7 @@ RaspberryBlaster:
       pitch: 2.0
       random-offset: 0.2
 
-DoubleBarreledShotgun:
+DoubleBerry:
   category: raycast
   max-ammo: 30
   ammo-per-shot: 1
@@ -240,6 +240,12 @@ DoubleBarreledShotgun:
   range-randomness: 1.0
   spread: 7
   number-bullets: 6
+  particle:
+    size: 0.4
+    color:
+      r: 228
+      g: 59
+      b: 68
   item:
     material: "SHEARS"
   sound:
@@ -252,7 +258,7 @@ DoubleBarreledShotgun:
       pitch: 2.0
       random-offset: 0.2
 
-Sniper:
+LaserBlaster:
   category: raycast
   max-ammo: 30
   damage: 18
@@ -346,7 +352,7 @@ Keytar:
       pitch: 1.2
       random-offset: 0.7
 
-IceCannon:
+Freezinator:
   category: raycast
   max-ammo: 50
   damage: 8
@@ -568,8 +574,8 @@ FireSaber:
 
 MinerPickaxe:
   category: melee
-  damage: 6
-  cooldown: 10
+  damage: 7
+  cooldown: 8
   knockback: 1
   item:
     material: "STONE_PICKAXE"

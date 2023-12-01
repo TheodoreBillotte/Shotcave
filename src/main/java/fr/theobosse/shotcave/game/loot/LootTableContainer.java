@@ -21,6 +21,7 @@ public class LootTableContainer implements ILootTableContainer {
     private final String name;
     private final ArrayList<ILootEntry> lootEntries;
     private final IRandomLaw randomLaw;
+    private final boolean isAdaptive;
 
     public LootTableContainer(String lootId) {
         this(LootTableManager.getLootTableConfigById(lootId));
@@ -35,16 +36,17 @@ public class LootTableContainer implements ILootTableContainer {
         assert entriesConfig != null;
 
         this.name = configSection.getName();
+        this.isAdaptive = configSection.getBoolean("adaptive", false);
 
         // Load loot entries
-        lootEntries = new ArrayList<>();
+        this.lootEntries = new ArrayList<>();
         for (String entryName : entriesConfig.getKeys(false)) {
             ConfigurationSection lootConfig = entriesConfig.getConfigurationSection(entryName);
             if (lootConfig == null) {
                 LoggerUtil.warning("LootTableContainer.<init>: loot entry '" + entryName + "' is null");
                 continue;
             }
-            lootEntries.add(LootTableManager.getLootEntry(lootConfig));
+            this.lootEntries.add(LootTableManager.getLootEntry(lootConfig));
         }
 
         // Load randomness law
@@ -72,7 +74,7 @@ public class LootTableContainer implements ILootTableContainer {
             }
             default -> LoggerUtil.warning("LootTableContainer.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
         }
-        randomLaw = law;
+        this.randomLaw = law;
     }
 
     public LootTableContainer() {
@@ -80,6 +82,7 @@ public class LootTableContainer implements ILootTableContainer {
         this.name = "";
         this.lootEntries = new ArrayList<>();
         this.randomLaw = new RandomLawDrop();
+        this.isAdaptive = false;
     }
 
     @Override
@@ -88,7 +91,12 @@ public class LootTableContainer implements ILootTableContainer {
             LoggerUtil.warning("LootTableContainer.getRandomItems: randomLaw is null for '" + this.name + "'");
             return null;
         }
-        return this.randomLaw.getRandomItems(game, this.lootEntries);
+        ArrayList<ItemStack> items = new ArrayList<>();
+        int n = this.isAdaptive ? game.getPlayers().size() : 1;
+        for (int i = 0; i < n; i++) {
+            items.addAll(this.randomLaw.getRandomItems(game, this.lootEntries));
+        }
+        return items;
     }
 
     @Override
@@ -98,7 +106,12 @@ public class LootTableContainer implements ILootTableContainer {
 
     @Override
     public ArrayList<Item> dropRandomItems(IGame game, Location location, boolean showNametags) {
-        return this.randomLaw.dropRandomItems(game, this.lootEntries, location, showNametags);
+        ArrayList<Item> items = new ArrayList<>();
+        int n = this.isAdaptive ? game.getPlayers().size() : 1;
+        for (int i = 0; i < n; i++) {
+            items.addAll(this.randomLaw.dropRandomItems(game, this.lootEntries, location, showNametags));
+        }
+        return items;
     }
 
     public ArrayList<ILootEntry> getLootEntries() {

@@ -24,7 +24,7 @@ import org.bukkit.inventory.ItemStack;
 public class Ammo extends Collectible {
 
     public Ammo() {
-        super("ammo", Material.IRON_INGOT, CollectMethod.SNEAK);
+        super("ammo", Material.IRON_INGOT, CollectMethod.SNEAK_OR_CLICK);
     }
 
     @Override

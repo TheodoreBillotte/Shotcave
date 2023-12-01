@@ -20,7 +20,7 @@ credits:
     list: >-
       Complxment_, CustomEntity, Demon_II, endereau, Esteban1108, FowyShow, GhostvOne, 
       hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis Belmonte), nawaxx, 
-      Papa_Schulz, 'Tahina', Whardel, targ0X (abricotalananas)
+      Papa_Schulz, 'Tahina', targ0X (abricotalananas), Whardel
   open-source:
     title: "§b★ §l§6Open source libraries §7· §r§e"
     list: "Bukkit, SkullCreator by deanveloper, GuardianBeam by SkytAsul (use §6/game credits opensource§e for library licences)"
@@ -39,13 +39,13 @@ weapon:
     name: "§eMagical Unicorn"
     description: "★❤★whEEEhhEEEhehehee★❤★"
   RaspberryBlaster:
-    name: "§eRaspberry Blaster"
+    name: "§eRaspberry Burster"
     description: "Bang!!!"
-  DoubleBarreledShotgun:
-    name: "§eDouble-Barreled Shotgun"
+  DoubleBerry:
+    name: "§eDouble Berry"
     description: "Bang Bang!!!"
-  Sniper:
-    name: "§eSniper"
+  LaserBlaster:
+    name: "§eLaser Blaster"
     description: "Peeewww"
   FlameThrower:
     name: "§eFlamethrower"
@@ -53,7 +53,7 @@ weapon:
   Keytar:
     name: "§eKeytar"
     description: "Toot toot"
-  IceCannon:
+  Freezinator:
     name: "§eFreezinator"
     description: "Pshiooooshhhoooo"
   PetroleumHose:

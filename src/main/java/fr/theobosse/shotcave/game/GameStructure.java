@@ -5,11 +5,9 @@ import fr.theobosse.shotcave.api.game.IGameEquipment;
 import fr.theobosse.shotcave.api.game.IGameStructure;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.generation.Level;
-import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -29,12 +27,12 @@ public class GameStructure implements IGameStructure {
     private final String name;
     @NotNull
     private final World world;
-    private final Location lobby;
     private final int dungeonSize;
     private final int dungeonHeight;
     private final int mobSpawnProtection;
     private final int maxWeapons;
     private final boolean hasPlayerGlowing;
+    private final Lobby lobby;
 
     public GameStructure(ConfigurationSection section) {
         this.name = section.getName();
@@ -49,6 +47,7 @@ public class GameStructure implements IGameStructure {
 
         this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
         this.equipments = new GameEquipment(this, section.getConfigurationSection("equipment"));
+        this.lobby = new Lobby(section.getConfigurationSection("lobby"));
 
         String worldName = section.getString("world");
         World levelWorld;
@@ -62,8 +61,6 @@ public class GameStructure implements IGameStructure {
             levelWorld = Bukkit.getWorlds().get(0);
         }
         this.world = levelWorld;
-        this.lobby = ConfigUtils.getLocation(section.getConfigurationSection("lobby"));
-
         for (String levelName : section.getStringList("levels"))
             levels.add(Level.getLevel(levelName));
     }
@@ -114,7 +111,7 @@ public class GameStructure implements IGameStructure {
         return world;
     }
 
-    public Location getLobby() {
+    public Lobby getLobby() {
         return lobby;
     }
 

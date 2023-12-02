@@ -37,7 +37,7 @@ public class NaturalSpawn implements INaturalSpawn {
 
     public IGameEntity spawnMob(@Nullable IGame game, Location baseLoc, int floor, final GenerationRoomType roomType) {
         ILevelFloor levelFloor = level.getFloors().get(floor);
-        if (game.getRandom().nextInt(100) > (levelFloor.getMobSpawnChance() * game.getPlayers().size() * (roomType == GenerationRoomType.ROOM ? 1: 1.5)))
+        if (game.getRandom().nextInt(100) > (levelFloor.getMobSpawnChance() * game.getPlayers().size() * (roomType == GenerationRoomType.ROOM ? 1 : 1.5)))
             return null;
 
         World world = baseLoc.getWorld();

@@ -2,10 +2,12 @@ normal:
   world: flat
   dungeon-height: 120
   lobby:
-    world: flat
-    x: 10003.5
-    y: -35
-    z: 9999.5
+    spawn-offset:
+      x: 35.5
+      y: 1.5
+      z: 24.5
+      yaw: 90
+    rooms: lobby
   dungeon-size: 400
   levels:
     - coalmine_1

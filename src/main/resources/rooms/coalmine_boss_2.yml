@@ -1,5 +1,9 @@
 BOSS_CLOSED:
   closed:
+    size:
+      x: 20
+      y: 8
+      z: 20
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge
@@ -1549,6 +1553,10 @@ BOSS_CLOSED:
     19,7,19: minecraft:sponge
 BOSS_OPEN:
   open:
+    size:
+      x: 20
+      y: 8
+      z: 20
     0,0,0: minecraft:sponge
     0,0,1: minecraft:sponge
     0,0,2: minecraft:sponge

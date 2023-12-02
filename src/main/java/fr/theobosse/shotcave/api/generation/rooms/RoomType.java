@@ -12,5 +12,6 @@ public enum RoomType {
     DOOR_CLOSED,
     DOOR_OPEN,
     TREASURE,
-    SHOP
+    SHOP,
+    LOBBY
 }

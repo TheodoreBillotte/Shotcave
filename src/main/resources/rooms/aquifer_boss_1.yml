@@ -1,5 +1,9 @@
 BOSS_OPEN:
   open:
+    size:
+      x: 30
+      y: 11
+      z: 30
     0,0,0: minecraft:wet_sponge
     0,0,1: minecraft:wet_sponge
     0,0,2: minecraft:wet_sponge
@@ -5999,6 +6003,10 @@ BOSS_OPEN:
     29,10,29: minecraft:cyan_stained_glass
 BOSS_CLOSED:
   closed:
+    size:
+      x: 30
+      y: 11
+      z: 30
     0,0,0: minecraft:wet_sponge
     0,0,1: minecraft:wet_sponge
     0,0,2: minecraft:wet_sponge

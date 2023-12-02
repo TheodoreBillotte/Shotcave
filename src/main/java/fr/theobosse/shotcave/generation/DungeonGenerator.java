@@ -23,6 +23,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.joml.Vector2i;
+import org.joml.Vector3f;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
@@ -288,7 +289,7 @@ public class DungeonGenerator implements IDungeonGenerator {
         }
 
         int rotation = (bossRoomInfo.rotation() + 2) % 4;
-        spawnRoom(game, spawnedRoom, rotation, dungeonSpawnLoc, bossRoomInfo.pos().x, bossRoomInfo.pos().y, bossRoomSize * roomSize);
+        spawnRoom(game, spawnedRoom, rotation, dungeonSpawnLoc, bossRoomInfo.pos().x, bossRoomInfo.pos().y);
     }
 
     public void spawnWalls(GenerationRoomType[][] maze, Location loc, int i, int j) {
@@ -353,29 +354,25 @@ public class DungeonGenerator implements IDungeonGenerator {
         }
     }
 
-    private void executeRotation(Vector3i pos, int rotation, int roomSize) {
+    private void executeRotation(Vector3i pos, int rotation, Vector3f size) {
         if (rotation == 0) return;
         int originalX = pos.x;
         int originalZ = pos.z;
         if (rotation == 1) {
             pos.x = originalZ;
-            pos.z = roomSize - originalX - 1;
+            pos.z = (int) (size.z - originalX - 1);
         }
         if (rotation == 2) {
-            pos.x = roomSize - originalX - 1;
-            pos.z = roomSize - originalZ - 1;
+            pos.x = (int) (size.x - originalX - 1);
+            pos.z = (int) (size.z - originalZ - 1);
         }
         if (rotation == 3) {
-            pos.x = roomSize - originalZ - 1;
+            pos.x = (int) (size.x - originalZ - 1);
             pos.z = originalX;
         }
     }
 
     public void spawnRoom(IGame game, IRoom room, int rotation, Location loc, int roomPosX, int roomPosZ) {
-        spawnRoom(game, room, rotation, loc, roomPosX, roomPosZ, roomSize);
-    }
-
-    public void spawnRoom(IGame game, IRoom room, int rotation, Location loc, int roomPosX, int roomPosZ, int roomSize) {
         int x = loc.getBlockX();
         int y = loc.getBlockY();
         int z = loc.getBlockZ();
@@ -389,20 +386,38 @@ public class DungeonGenerator implements IDungeonGenerator {
         Vector3i pos = new Vector3i(0, 0, 0);
         RoomBlockData data;
 
-        for (int ix = 0; ix < roomSize; ix++) {
+        int xSize, zSize, ySize;
+        Vector3f size = room.getSize();
+        if (size == null || size.x == 0 || size.y == 0 || size.z == 0) {
+            xSize = roomSize;
+            zSize = roomSize;
+            ySize = roomHeight;
+
+            if (room.getType().equals(RoomType.BOSS_OPEN) || room.getType().equals(RoomType.BOSS_CLOSED)) {
+                xSize *= bossRoomSize;
+                zSize *= bossRoomSize;
+            }
+            size = new Vector3f(xSize, ySize, zSize);
+        } else {
+            xSize = (int) size.x;
+            zSize = (int) size.z;
+            ySize = (int) size.y;
+        }
+
+        for (int ix = 0; ix < xSize; ix++) {
             int blockX = roomX + ix;
             pos.x = ix;
 
-            for (int iz = 0; iz < roomSize; iz++) {
+            for (int iz = 0; iz < zSize; iz++) {
                 int blockZ = roomZ + iz;
                 pos.z = iz;
 
-                for (int iy = 0; iy < roomHeight; iy++) {
+                for (int iy = 0; iy < ySize; iy++) {
                     int blockY = y + iy;
                     pos.y = iy;
 
                     Vector3i rotatedPos = new Vector3i(pos);
-                    executeRotation(rotatedPos, rotation, roomSize);
+                    executeRotation(rotatedPos, rotation, size);
 
                     data = room.getBlocks().get(rotatedPos);
                     Block block = world.getBlockAt(blockX, blockY, blockZ);

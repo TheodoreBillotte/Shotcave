@@ -20,6 +20,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3i;
 
 import java.io.File;
 import java.util.*;
@@ -78,7 +79,7 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
             if (type == RoomType.BOSS_CLOSED || type == RoomType.BOSS_OPEN)
                 roomSize *= generator.getBossRoomSize();
 
-            if (dist.getBlockX() != roomSize || dist.getBlockY() != roomHeight || dist.getBlockZ() != roomSize) {
+            if (type != RoomType.LOBBY && (dist.getBlockX() != roomSize || dist.getBlockY() != roomHeight || dist.getBlockZ() != roomSize)) {
                 player.sendMessage("§cThe selection size must be " + roomSize + "x" + roomHeight + "x" + roomSize + "!");
                 player.sendMessage("§cYou have selected a size of " + dist.getBlockX() + "x" + dist.getBlockY() + "x" + dist.getBlockZ() + "!");
                 return;
@@ -88,8 +89,9 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
                     region.getMinimumPoint().getBlockX(),
                     region.getMinimumPoint().getBlockY(),
                     region.getMinimumPoint().getBlockZ());
+            Vector3i size = new Vector3i(dist.getBlockX(), dist.getBlockY(), dist.getBlockZ());
 
-            new Room(level, groupName, roomName, minPos, type);
+            new Room(size, groupName, roomName, minPos, type);
             player.sendMessage("§aThe room was created!");
         } catch (IncompleteRegionException e) {
             player.sendMessage("§cAn error has occured while obtaining the selection:");
@@ -160,7 +162,9 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
                 Location minPos = new Location(player.getWorld(),
                         min.getBlockX() + x, min.getBlockY(), min.getBlockZ() + z);
                 String name = "room_" + type.name().toLowerCase() + "_" + Math.abs(roomIndex);
-                new Room(level, groupName, name, minPos, type);
+                Vector3i size = new Vector3i(generator.getRoomSize(), generator.getRoomHeight(), generator.getRoomSize());
+
+                new Room(size, groupName, name, minPos, type);
             }
         }
 

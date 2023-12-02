@@ -49,7 +49,6 @@ public interface IDungeonGenerator {
     MazeInfo generate(IGame game, int floor, Location location, int size, Vector3i start, Vector offset);
     void spawnRoom(IGame game, IRoom room, int rotation, Location loc, int roomPosX, int roomPosZ);
     void spawnRoom(IGame game, GenerationRoomType[][] maze, Location loc, int roomPosX, int roomPosZ);
-    void spawnRoom(IGame game, IRoom room, int rotation, Location loc, int roomPosX, int roomPosZ, int roomSize);
     void spawnBossRoom(IGame game, BossRoomInfo bossRoomInfo, Location dungeonSpawnLoc, boolean open);
     void spawnWalls(GenerationRoomType[][] maze, Location loc, int i, int j);
     void spawnBarriers(GenerationRoomType[][] maze, Location loc, int i, int j, Material toReplace, Material material);

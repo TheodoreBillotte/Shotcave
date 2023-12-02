@@ -130,8 +130,18 @@ public class DataContainer implements IDataContainer {
         return get(data, PersistentDataType.BOOLEAN);
     }
 
-    // SET
 
+    public boolean isInStringArray(String data, String value) {
+        String[] strings = getStringArray(data);
+        if (!containsStringArray(data))
+            return false;
+        if (Arrays.asList(strings).contains(value)) {
+            return true;
+        }
+        return false;
+    }
+
+    // SET
     public void setInt(String data, int value) {
         set(data, PersistentDataType.INTEGER, value);
     }

@@ -561,6 +561,31 @@ IceSaber:
   item:
     material: "DIAMOND_SWORD"
 
+
+Ice5:
+  category: melee
+  damage: 4
+  knockback: 1
+  #  attack-speed: 0.1
+  cooldown: 8
+  effects:
+    frost:
+      duration: 100
+  item:
+    material: "DIAMOND_SWORD"
+
+Ice1:
+  category: melee
+  damage: 4
+  knockback: 1
+  #  attack-speed: 0.1
+  cooldown: 8
+  effects:
+    frost:
+      duration: 20
+  item:
+    material: "DIAMOND_SWORD"
+
 FireSaber:
   category: melee
   damage: 5

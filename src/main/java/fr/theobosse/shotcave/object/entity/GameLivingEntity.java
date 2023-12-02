@@ -24,6 +24,7 @@ import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.GameMath;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -225,9 +226,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public void applyEffect(GameEffect effect, int durationTicks) {
-        if (this.hasEffect(effect.getId())) {
+        if (this.hasEffect(effect.getId()) && this.getEffectRemainingMillis(effect.getId()) > GameUtil.ticksToMillis(durationTicks)) {
             return;
         }
+
+        String[] effects = this.data.getStringArray("effects");
 
         effect.startEffect(this, durationTicks);
     }
@@ -242,15 +245,52 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                 LoggerUtil.warning("GameLivingEntity.updateEffects: gameEntity '" + this.getName() + "' has invalid effect '" +effectId + "'");
                 continue;
             }
-            long timeElapsed = System.currentTimeMillis() - this.data.getLong(effectId + ".start-time");
-            int iterations = this.data.getInt(effectId + ".iterations");
+            long timeElapsed = System.currentTimeMillis() - getEffectStartTime(effectId);
+            int iterations = getEffectIterations(effectId);
             if (timeElapsed > iterations * effect.getIntervalMillis()) {
                 this.updateEffect(effect);
             }
-            if (timeElapsed > this.data.getLong(effectId + ".duration")) {
+            if (timeElapsed > getEffectDurationMillis(effectId)) {
                 this.removeEffect(effectId);
             }
         }
+    }
+
+    @Override
+    public long getEffectStartTime(String effectId) {
+        return this.data.getLong(effectId + ".start-time");
+    }
+
+    @Override
+    public int getEffectIterations(String effectId) {
+        return this.data.getInt(effectId + ".iterations");
+    }
+
+    @Override
+    public long getEffectDurationMillis(String effectId) {
+        return this.data.getLong(effectId + ".duration-millis");
+    }
+
+    @Override
+    public int getEffectDurationTicks(String effectId) {
+        return GameUtil.millisToTicks(getEffectDurationMillis(effectId));
+    }
+
+    @Override
+    public long getEffectElapsedMillis(String effectId) {
+        return System.currentTimeMillis() - getEffectStartTime(effectId);
+    }
+    @Override
+    public int getEffectElapsedTicks(String effectId) {
+        return GameUtil.millisToTicks(this.getEffectElapsedMillis(effectId));
+    }
+    @Override
+    public long getEffectRemainingMillis(String effectId) {
+        return this.getEffectDurationMillis(effectId) - this.getEffectElapsedMillis(effectId);
+    }
+    @Override
+    public int getEffectRemainingTicks(String effectId) {
+        return GameUtil.millisToTicks(this.getEffectRemainingMillis(effectId));
     }
 
     private void updateEffect(GameEffect effect) {

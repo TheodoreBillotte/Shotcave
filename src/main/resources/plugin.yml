@@ -11,7 +11,7 @@ commands:
   shotcave:
     description: Main command
     usage: /shotcave
-    aliases: [sc]
+    aliases: [sc, Sc]
   test:
     usage: /test [...]
     description: Used for testing

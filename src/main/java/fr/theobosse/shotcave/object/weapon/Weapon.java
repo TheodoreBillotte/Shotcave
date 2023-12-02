@@ -169,7 +169,7 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
 
         victimGameLivEnt.damage(damager, damage, damageReason, damageLocation, this);//, damageInfo.isBonusDamage());
 
-        this.onHit(damager, victim, null);
+        this.onMeleeHit(damager, victim, null);
     }
 
     protected DamageReason getMeleeDamageReason() {
@@ -213,14 +213,17 @@ public abstract class Weapon extends CollectibleItem implements IWeapon {
     };
 
     public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
-        IGameEntity gameEntity = EntityManager.getGameEntityStatic(victim);
-        if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
-            return;
 
+    }
+    public void onMeleeHit(LivingEntity damager, Damageable victim, Location hitLocation) {
+
+    }
+
+    protected void applyEffectsToVictim(IGameLivingEntity victim) {
         for (GameEffectParameters effectParam: this.effects) {
-            gameLivingEntity.applyEffect(effectParam.effect(), effectParam.durationTicks());
+            victim.applyEffect(effectParam.effect(), effectParam.durationTicks());
         }
-    };
+    }
 
     protected double getArmorDamageBoost(LivingEntity shooter) {
         // Should be overridden in child classes

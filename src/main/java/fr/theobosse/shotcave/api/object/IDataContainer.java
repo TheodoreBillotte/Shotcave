@@ -25,6 +25,8 @@ public interface IDataContainer {
     List<IDataContainer> getDataContainerArray(String data);
     PersistentDataContainer getContainer();
 
+    boolean isInStringArray(String data, String value);
+
       /////////////////////
      //     SETTERS     //
     /////////////////////

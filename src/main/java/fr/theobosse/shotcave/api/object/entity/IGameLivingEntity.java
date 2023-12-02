@@ -26,6 +26,23 @@ public interface IGameLivingEntity extends IGameEntity {
     void applyEffect(GameEffect effect, int durationTicks);
     void updateEffects();
     boolean hasEffect(String effectID);
+
+    long getEffectStartTime(String effectId);
+
+    int getEffectIterations(String effectId);
+
+    long getEffectDurationMillis(String effectId);
+
+    int getEffectDurationTicks(String effectId);
+
+    long getEffectElapsedMillis(String effectId);
+
+    int getEffectElapsedTicks(String effectId);
+
+    long getEffectRemainingMillis(String effectId);
+
+    int getEffectRemainingTicks(String effectId);
+
     void removeEffect(String effectId);
     void removeEffect(GameEffect effect);
     List<String> getEffectIds();

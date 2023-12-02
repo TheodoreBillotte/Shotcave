@@ -23,6 +23,7 @@ import fr.theobosse.shotcave.object.lootcrate.LootCrate;
 import fr.theobosse.shotcave.tests.TestAmountRange;
 import fr.theobosse.shotcave.tool.AmountRange;
 import fr.theobosse.shotcave.tool.Configs;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;

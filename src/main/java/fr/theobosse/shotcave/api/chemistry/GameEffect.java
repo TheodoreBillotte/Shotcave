@@ -31,9 +31,10 @@ public abstract class GameEffect {
     protected void assignEffectData(IGameLivingEntity gameLivingEntity, int durationTicks) {
         IDataContainer data = gameLivingEntity.getDataContainer();
 
-        data.appendString("effects", this.id);
+        if (!data.isInStringArray("effects", id))
+            data.appendString("effects", this.id);
         data.setLong(id + ".start-time", System.currentTimeMillis());
-        data.setLong(id + ".duration", GameUtil.ticksToMillis(durationTicks));
+        data.setLong(id + ".duration-millis", GameUtil.ticksToMillis(durationTicks));
         data.setInt(id + ".iterations", 0);
     }
 

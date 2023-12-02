@@ -173,8 +173,12 @@ public class GameUtil {
         return nearest;
     }
 
+    public static int millisToTicks(long millis) {
+        return (int) (millis / 50);
+    }
     public static long ticksToMillis(int ticks) {
-        return (1000L * ((long) ticks)) / 20L;
+        return 50L * ((long) ticks);
+//        return (1000L * ((long) ticks)) / 20L;
     }
 
     public static double ticksToSeconds(int ticks) {
@@ -183,8 +187,8 @@ public class GameUtil {
 
     /**
      * H is given on [0->1]. S and V are given on [0->1].
-     * RGB are each returned on [0->1].
-     * Source: http://www.java2s.com/Code/Java/2D-Graphics-GUI/HSVtoRGB.htm
+     * RGB are each returned on [0->1].<br>
+     * <a href="http://www.java2s.com/Code/Java/2D-Graphics-GUI/HSVtoRGB.htm">Source code</a>
      * @param h The hue
      * @param s The saturation
      * @param v The value

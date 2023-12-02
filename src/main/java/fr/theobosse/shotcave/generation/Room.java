@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.generation;
 
-import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.api.generation.rooms.RoomBlockData;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.manager.RoomBlockManager;
+import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
@@ -14,6 +14,7 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.configuration.ConfigurationSection;
+import org.joml.Vector3f;
 import org.joml.Vector3i;
 
 import java.util.HashMap;
@@ -23,19 +24,21 @@ public class Room implements IRoom {
     private final String name;
     private final int weight;
     private final HashMap<Vector3i, RoomBlockData> blocks;
+    private final Vector3f size;
     private RoomType type;
 
     public Room(ConfigurationSection section) {
         this.blocks = new HashMap<>();
         this.name = section.getName();
         this.weight = section.getInt("weight", 100);
+        this.size = section.contains("size") ? ConfigUtils.getVector3f(section.getConfigurationSection("size")) : null;
 
         ConfigurationSection parent = section.getParent();
         if (parent == null) return;
         this.type = RoomType.valueOf(parent.getName().toUpperCase());
 
         for (String vector : section.getKeys(false)) {
-            if (vector.equals("weight")) continue;
+            if (vector.equals("weight") || vector.equals("size")) continue;
             String[] coords = vector.split(",");
             int x, y, z;
 
@@ -59,13 +62,13 @@ public class Room implements IRoom {
         }
     }
 
-    public Room(Level level, String groupName, String name, Location loc, RoomType type) {
+    public Room(Vector3i size, String groupName, String name, Location loc, RoomType type) {
         this.name = name;
         this.type = type;
         this.blocks = new HashMap<>();
+        this.size = new Vector3f(size);
         this.weight = 1;
         String configPath = "rooms/" + groupName;
-        IDungeonGenerator generator = level.getGenerator();
 
         World world = loc.getWorld();
         if (world == null) return;
@@ -87,16 +90,15 @@ public class Room implements IRoom {
         section = section.createSection(name);
         Vector3i vector = new Vector3i();
 
-        int roomHeight = generator.getRoomHeight();
-        int roomSize = generator.getRoomSize();
-        if (type == RoomType.BOSS_CLOSED || type == RoomType.BOSS_OPEN)
-            roomSize *= generator.getBossRoomSize();
+        section.set("size.x", size.x);
+        section.set("size.y", size.y);
+        section.set("size.z", size.z);
 
-        for (int ix = 0; ix < roomSize; ix++) {
+        for (int ix = 0; ix < size.x; ix++) {
             vector.x = ix;
-            for (int iy = 0; iy < roomHeight; iy++) {
+            for (int iy = 0; iy < size.y; iy++) {
                 vector.y = iy;
-                for (int iz = 0; iz < roomSize; iz++) {
+                for (int iz = 0; iz < size.z; iz++) {
                     vector.z = iz;
 
                     Block block = world.getBlockAt(loc.getBlockX() + ix, loc.getBlockY() + iy, loc.getBlockZ() + iz);
@@ -129,4 +131,7 @@ public class Room implements IRoom {
         return weight;
     }
 
+    public Vector3f getSize() {
+        return size;
+    }
 }

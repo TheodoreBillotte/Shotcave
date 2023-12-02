@@ -15,7 +15,6 @@ coalmine_1:
     branch-width: 1
     boss-room-size: 5
     generator-type: SNAKE
-
   boss:
     - CorruptedMiner
     - CorruptedMiner

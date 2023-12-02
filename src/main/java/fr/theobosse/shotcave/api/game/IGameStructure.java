@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.game;
 
-import org.bukkit.Location;
+import fr.theobosse.shotcave.game.Lobby;
 import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 
@@ -19,7 +19,7 @@ public interface IGameStructure {
 
     @NotNull World getWorld();
 
-    Location getLobby();
+    Lobby getLobby();
 
     int getDungeonSize();
 

@@ -136,7 +136,7 @@ public class ConfigUtils {
 
     public static Vector3f getVector3f(ConfigurationSection section) {
         if (section == null)
-            return new Vector3f(0, 0, 0);
+            return new Vector3f();
         return new Vector3f(
                 (float) section.getDouble("x", 0),
                 (float) section.getDouble("y", 0),

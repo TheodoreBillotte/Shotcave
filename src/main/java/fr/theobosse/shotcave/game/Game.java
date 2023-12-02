@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.api.generation.BossRoomInfo;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
+import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
@@ -29,6 +30,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import org.joml.Vector2d;
+import org.joml.Vector3f;
 import org.joml.Vector3i;
 
 import java.util.*;
@@ -95,6 +97,7 @@ public class Game implements IGame {
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getGenerator().getRoomHeight(), 1);
         this.random = new Random();
+        spawnLobby();
 
         // Call the creation event
         GameCreateEvent event = new GameCreateEvent(this);
@@ -190,11 +193,15 @@ public class Game implements IGame {
 
             dungeonStart = dungeonLoc.clone().add(startPos, 1 - startGenerator.getRoomHeight(), startPos);
             Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
-                beginningStartTutorial = DisplayText.spawnFloatingText(this.dungeonStart.clone().add(2, -1, 2), Text.get("game.nametag-start-tutorial"));
+                Vector3f lobbyOffset = structure.getLobby().getSpawnOffset();
+                beginningStartTutorial = DisplayText.spawnFloatingText(
+                        dungeonLoc.clone().add(lobbyOffset.x + 2, lobbyOffset.y + -1, lobbyOffset.z + 2),
+                        Text.get("game.nametag-start-tutorial")
+                );
                 addGamePlayer(this.host);
                 Player player = host.getPlayer();
                 if (player == null) return;
-                teleportToLevel(player);
+                teleportToGameLobby(player);
                 player.setGameMode(GameMode.ADVENTURE);
             });
         });
@@ -464,7 +471,7 @@ public class Game implements IGame {
 
     public void join(Player player) {
         addPlayer(player);
-        teleportToLevel(player);
+        teleportToGameLobby(player);
         player.setGameMode(GameMode.ADVENTURE);
     }
 
@@ -506,7 +513,7 @@ public class Game implements IGame {
             });
         }
 
-        player.teleport(structure.getLobby());
+        teleportToMainLobby(player);
         player.setGlowing(false);
         this.scoreboard.resetScoreboard(player);
 
@@ -529,7 +536,7 @@ public class Game implements IGame {
             Player receiver = gamePlayer.getPlayer();
             if (receiver == null) return;
             Text.sendMessage(receiver, "game.disband");
-            receiver.teleport(structure.getLobby());
+            teleportToMainLobby(receiver);
         });
         ShotcaveGameManager.removeGameStatic(this);
     }
@@ -652,7 +659,7 @@ public class Game implements IGame {
         });
 
         this.forAllTotalPlayers(player -> {
-            player.teleport(structure.getLobby());
+            teleportToMainLobby(player);
             this.scoreboard.resetScoreboard(player);
         });
 
@@ -705,6 +712,7 @@ public class Game implements IGame {
 
         // remove the 4 center room blocks
         endPos.add(generator.getRoomSize() / 2D, -1, generator.getRoomSize() / 2D);
+        endPos.add(info.offset());
         for (int x = 0; x < 2; x++) {
             for (int z = 0; z < 2; z++) {
                 endPos.clone().subtract(x, 0, z).getBlock().setType(Material.AIR);
@@ -743,9 +751,10 @@ public class Game implements IGame {
 
     public void changeBossRoom(boolean open) {
         MazeInfo info = generationInfos.get(currentLevel);
-        Location levelPosition = dungeonSpawn.clone();
+        Location levelPosition = dungeonSpawn.clone().add(info.offset());
         levelPosition.setY(info.entrance().y);
 
+        System.out.println("BOSS ROOM AT /tp " + (levelPosition.getX() + info.bossRoomInfo().pos().x * getLevel().getGenerator().getRoomSize()) + " " + levelPosition.getBlockY() + " " + (levelPosition.getZ() + info.bossRoomInfo().pos().y * getLevel().getGenerator().getRoomSize()));
         getLevel().getGenerator().spawnBossRoom(this, info.bossRoomInfo(), levelPosition, open);
     }
 
@@ -824,6 +833,7 @@ public class Game implements IGame {
         MazeInfo info = generationInfos.get(currentLevel + 1);
         Location dungeonLoc = this.dungeonLoc.clone();
         dungeonLoc.setY(info.entrance().y);
+        dungeonLoc.add(info.offset());
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
         currentLevel++;
         spawnPending();
@@ -884,6 +894,20 @@ public class Game implements IGame {
                 b.getEntity().remove();
         });
         boss.clear();
+    }
+
+    public void spawnLobby() {
+        Lobby lobby = structure.getLobby();
+        getLevel().getGenerator().spawnRoom(this, lobby.getRandomRoom(), 0, dungeonLoc, 0, 0);
+    }
+
+    public void teleportToMainLobby(Player player) {
+        player.teleport(GameConfig.getConfig().getLobby());
+    }
+
+    public void teleportToGameLobby(Player player) {
+        Vector3f offset = structure.getLobby().getSpawnOffset();
+        player.teleport(dungeonLoc.clone().add(offset.x, offset.y, offset.z));
     }
 
     public void broadcast(String message) {

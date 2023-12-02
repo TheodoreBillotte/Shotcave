@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.game.GamePlayer;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.util.Vector;
+import org.joml.Vector3f;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
@@ -83,5 +84,9 @@ public class TextUtil {
 
     public static String vectorToString(Vector vec) {
         return "(" + vec.getX() + ", " + vec.getY() + ", " + vec.getZ() + ")";
+    }
+
+    public static String vec3fToString(Vector3f vector) {
+        return "(" + vector.x + ", " + vector.y + ", " + vector.z + ")";
     }
 }

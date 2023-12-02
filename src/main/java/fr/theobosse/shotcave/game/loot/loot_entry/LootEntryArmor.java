@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.game.loot.loot_entry;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -20,7 +21,8 @@ public class LootEntryArmor extends LootEntryCollectibleItem {
         this.armor = a;
     }
 
-    public ItemStack getItemStack() {
+    @Override
+    public ItemStack getItemStack(IGame game) {
         if (this.armor == null)
             return null;
         return this.armor.build(); // /!\ may be null

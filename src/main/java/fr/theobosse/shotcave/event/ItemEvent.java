@@ -54,7 +54,7 @@ public class ItemEvent implements Listener {
         if (collectible == null)
             return false;
 
-        if (collectible.getCollectMethod() != CollectMethod.RIGHT_CLICK)
+        if (! collectible.getCollectMethod().isRightClick())
             return false;
 
         return collectible.collect(item, player);
@@ -77,13 +77,10 @@ public class ItemEvent implements Listener {
         Item item = event.getItem();
         DataContainer itemEntData = new DataContainer(item);
         // FIXME: SCOTCH: faire une classe générique pour collectible qui regroupe
-
-        if (!itemEntData.containsString("type")) {
+        if (!itemEntData.containsString("type"))
             return;
-        }
-        if (!itemEntData.getString("type").equals("collectible-entity")) {
+        if (!itemEntData.getString("type").equals("collectible-entity"))
             return;
-        }
 
         // SCOTCH
         Collectible collectible;
@@ -97,14 +94,14 @@ public class ItemEvent implements Listener {
         event.setCancelled(true);
 
         CollectMethod collectMethod = collectible.getCollectMethod();
-        if (collectMethod == CollectMethod.SNEAK && !player.isSneaking()) {
+        if (collectMethod.isSneak() && !player.isSneaking()) {
             return;
         }
 
-        if (collectMethod == CollectMethod.RIGHT_CLICK) {
-            //TODO: won't work if we add more collect methods
-            return;
-        }
+//        if (collectMethod.isRightClick()) {
+//            // NOTE: this might not be great if we add more collect methods
+//            return;
+//        }
 
         collectible.collect(event.getItem(), player);
     }

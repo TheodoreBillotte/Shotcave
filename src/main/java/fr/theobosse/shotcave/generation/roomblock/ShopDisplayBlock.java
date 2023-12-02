@@ -37,7 +37,7 @@ public class ShopDisplayBlock implements IRoomBlock {
 
         loc.getBlock().setType(Material.AIR);
         LootTableContainer lootTable = new LootTableContainer(lootTableId);
-        if (lootTable.getRandomItems().isEmpty()) {
+        if (lootTable.getRandomItems(game).isEmpty()) {
             LoggerUtil.warning("ShopDisplayBlock.spawnBlock: failed to get random items from loot table: " + lootTableId);
             return;
         }

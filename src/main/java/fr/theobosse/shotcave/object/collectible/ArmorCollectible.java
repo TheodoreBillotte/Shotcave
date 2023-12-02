@@ -23,7 +23,7 @@ public class ArmorCollectible extends CollectibleItem {
         super(collectibleId, material, collectMethod);
     }
     public ArmorCollectible() {
-        super("item", Material.BARRIER, CollectMethod.INSTANT);
+        super("item", Material.BARRIER, CollectMethod.SNEAK_OR_CLICK);
     }
 
     @Override

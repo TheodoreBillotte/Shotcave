@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.game.loot;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.*;
 import fr.theobosse.shotcave.game.loot.random_law.RandomLawDrop;
 import fr.theobosse.shotcave.game.loot.random_law.RandomLawWeighted;
@@ -20,6 +21,7 @@ public class LootTableContainer implements ILootTableContainer {
     private final String name;
     private final ArrayList<ILootEntry> lootEntries;
     private final IRandomLaw randomLaw;
+    private final boolean isAdaptive;
 
     public LootTableContainer(String lootId) {
         this(LootTableManager.getLootTableConfigById(lootId));
@@ -34,16 +36,17 @@ public class LootTableContainer implements ILootTableContainer {
         assert entriesConfig != null;
 
         this.name = configSection.getName();
+        this.isAdaptive = configSection.getBoolean("adaptive", false);
 
         // Load loot entries
-        lootEntries = new ArrayList<>();
+        this.lootEntries = new ArrayList<>();
         for (String entryName : entriesConfig.getKeys(false)) {
             ConfigurationSection lootConfig = entriesConfig.getConfigurationSection(entryName);
             if (lootConfig == null) {
                 LoggerUtil.warning("LootTableContainer.<init>: loot entry '" + entryName + "' is null");
                 continue;
             }
-            lootEntries.add(LootTableManager.getLootEntry(lootConfig));
+            this.lootEntries.add(LootTableManager.getLootEntry(lootConfig));
         }
 
         // Load randomness law
@@ -65,12 +68,13 @@ public class LootTableContainer implements ILootTableContainer {
         switch (randomType) {
             case DROP -> law = new RandomLawDrop();
             case WEIGHTED -> {
-                Vector2i quantity = ConfigUtils.getRange(configSection, "quantity", 1);
+                Vector2i quantity = ConfigUtils.getRangeInt(configSection, "amount", 1);
+                configSection.getDouble("");
                 law = new RandomLawWeighted(quantity.x, quantity.y);
             }
             default -> LoggerUtil.warning("LootTableContainer.<init>: random type '" + randomTypeName + "' not found for '" + configSection.getName() + "', defaulting to null");
         }
-        randomLaw = law;
+        this.randomLaw = law;
     }
 
     public LootTableContainer() {
@@ -78,21 +82,36 @@ public class LootTableContainer implements ILootTableContainer {
         this.name = "";
         this.lootEntries = new ArrayList<>();
         this.randomLaw = new RandomLawDrop();
+        this.isAdaptive = false;
     }
 
-    public ArrayList<ItemStack> getRandomItems() {
+    @Override
+    public ArrayList<ItemStack> getRandomItems(IGame game) {
         if (this.randomLaw == null) {
             LoggerUtil.warning("LootTableContainer.getRandomItems: randomLaw is null for '" + this.name + "'");
             return null;
         }
-        return this.randomLaw.getRandomItems(this.lootEntries);
+        ArrayList<ItemStack> items = new ArrayList<>();
+        int n = this.isAdaptive ? game.getPlayers().size() : 1;
+        for (int i = 0; i < n; i++) {
+            items.addAll(this.randomLaw.getRandomItems(game, this.lootEntries));
+        }
+        return items;
     }
 
-    public ArrayList<Item> dropRandomItems(Location location) {
-        return this.dropRandomItems(location, true);
+    @Override
+    public ArrayList<Item> dropRandomItems(IGame game, Location location) {
+        return this.dropRandomItems(game, location, true);
     }
-    public ArrayList<Item> dropRandomItems(Location location, boolean showNametags) {
-        return this.randomLaw.dropRandomItems(this.lootEntries, location, showNametags);
+
+    @Override
+    public ArrayList<Item> dropRandomItems(IGame game, Location location, boolean showNametags) {
+        ArrayList<Item> items = new ArrayList<>();
+        int n = this.isAdaptive ? game.getPlayers().size() : 1;
+        for (int i = 0; i < n; i++) {
+            items.addAll(this.randomLaw.dropRandomItems(game, this.lootEntries, location, showNametags));
+        }
+        return items;
     }
 
     public ArrayList<ILootEntry> getLootEntries() {

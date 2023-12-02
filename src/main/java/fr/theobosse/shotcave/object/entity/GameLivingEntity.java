@@ -184,7 +184,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         }
 
         data.setBoolean("is-alive", false);
-        List<Item> loots = getLootTableManager().dropRandomItems(entity.getLocation().add(.5, 0, .5));
+        List<Item> loots = getLootTableManager().dropRandomItems(game, entity.getLocation().add(.5, 0, .5));
         for (Item item : loots)
             item.setVelocity(new Vector(0, 0, 0));
 
@@ -399,6 +399,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     protected void finalApplyDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
+
         Location loc = entity.getLocation();
 
         if (getHealth() < 0) {

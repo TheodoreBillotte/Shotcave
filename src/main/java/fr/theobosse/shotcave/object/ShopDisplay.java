@@ -35,12 +35,12 @@ public class ShopDisplay {
     public ShopDisplay() {
     }
 
-    public static Entity spawn(Location loc, ILootTableContainer lootTable, int price) {
+    public static Entity spawn(IGame game, Location loc, ILootTableContainer lootTable, int price) {
         World world = loc.getWorld();
         assert world != null;
 
         Location bufferLoc = new Location(loc.getWorld(), 0, 30000, 0);
-        ArrayList<Item> items = lootTable.dropRandomItems(bufferLoc, false);
+        ArrayList<Item> items = lootTable.dropRandomItems(game, bufferLoc, false);
         Item item;
         if (items.isEmpty()) {
             item = world.dropItem(bufferLoc, new ItemStack(Material.BARRIER));

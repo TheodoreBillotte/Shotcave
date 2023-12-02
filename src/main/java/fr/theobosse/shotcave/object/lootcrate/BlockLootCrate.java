@@ -17,6 +17,7 @@ public class BlockLootCrate extends LootCrate {
         super(lootTableConfig);
     }
 
+    @Override
     public void open(Block block, LivingEntity opener) {
         LootTableContainer lootTable = this.getLootTable();
         if (lootTable == null) {
@@ -24,14 +25,16 @@ public class BlockLootCrate extends LootCrate {
             return;
         }
 
+        IGame game = ShotcaveGameManager.getGameStatic(opener);
+        if (game == null)
+            return;
+
         breakBlock(block);
-        List<Item> drops = lootTable.dropRandomItems(block.getLocation(), true);
+        List<Item> drops = lootTable.dropRandomItems(game, block.getLocation(), true);
         for (Item drop : drops) {
             drop.setPickupDelay(0);
             drop.setVelocity(new Vector(0, .1, 0));
-            IGame game = ShotcaveGameManager.getGameStatic(opener);
-            if (game != null)
-                game.addEntity(drop);
+            game.addEntity(drop);
         }
         this.breakSoundPlayer.play(block.getLocation());
     }

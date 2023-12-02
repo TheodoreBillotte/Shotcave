@@ -24,15 +24,15 @@ public class DamagedSpawnEntityModule extends GameEntityModule {
     public void onLoad() {
         this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO  ID]"));
         this.spawnChance = getSection().getDouble("spawn-chance", 1);
-        this.amount = ConfigUtils.getRange(getSection(), "amount");
+        this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
     }
 
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event) {
         IGame game = event.getGame();
         GameMath math = new GameMath(game);
-        if (math.randomDouble() > spawnChance) return;
-        int spawnAmount = math.randint(amount);
+        if (math.randDoubleUnitPolar() > spawnChance) return;
+        int spawnAmount = math.randInt(amount);
 
         IGameLivingEntity gameEntity = event.getGameLivingEntity();
 

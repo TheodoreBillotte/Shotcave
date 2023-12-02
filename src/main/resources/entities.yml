@@ -476,18 +476,6 @@ MotherSpider:
     mob-id: BabySpider
     amount: 3~5
 
-CaveWarden:
-  hp: 500
-  name: "§4Cave Warden"
-  damage: 10
-  speed: 1.40
-  knockback: 0.3
-  entity-type: WARDEN
-  is-enemy: true
-  is-headshottable: true
-  head-size: 0.5
-  loot-id: loot-cavewarden
-
 SuperWolf:
   hp: 5
   name: "§dSuper Wolf"

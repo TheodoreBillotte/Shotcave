@@ -27,7 +27,7 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
     public void onLoad() {
         this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO ID]"));
         this.cooldown = getSection().getInt("cooldown", 60);
-        this.amount = ConfigUtils.getRange(getSection(), "amount");
+        this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
         this.spawnChance = getSection().getDouble("spawn-chance", 1);
         this.range = getSection().getInt("range", 15);
 
@@ -41,12 +41,12 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
         if (mob == null) return;
         if (gameEntity.getEntity().getTicksLived() % cooldown != 0) return;
         GameMath math = new GameMath(gameEntity.getGame());
-        if (math.randomDouble() > spawnChance) return;
+        if (math.randDoubleUnitPolar() > spawnChance) return;
 
         IGameAlly nearbyAlly = GameUtil.getNearestAttackableAlly(gameEntity.getEntity(), range);
         if (nearbyAlly == null) return;
 
-        int amount = math.randint(this.amount);
+        int amount = math.randInt(this.amount);
         for (int i = 0; i < amount; i++) {
             mob.spawn(nearbyAlly.getEntity().getLocation(), gameEntity.getGame(), gameEntity.isBoss(), null, gameEntity.isImportant());
         }

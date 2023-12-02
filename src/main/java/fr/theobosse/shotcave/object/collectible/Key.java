@@ -70,8 +70,7 @@ public class Key extends CollectibleStack {
 
         // NMS begin
         net.minecraft.world.item.ItemStack stack = CraftItemStack.asNMSCopy(key);
-
-
+        
         CompoundTag canPlaceOnTag = stack.getOrCreateTag();
         ListTag listTag = new ListTag();
         listTag.add(StringTag.valueOf("minecraft:carved_pumpkin"));

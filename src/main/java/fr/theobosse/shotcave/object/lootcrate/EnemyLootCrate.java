@@ -25,7 +25,7 @@ public class EnemyLootCrate extends BlockLootCrate {
             throw new IllegalStateException("EnemyLootCrate.<init>: enemy provided ('" + enemyString + "') is invalid");
         }
 
-        this.spawnNumberRange = ConfigUtils.getRange(lootTableConfig, "enemy.number", 1);
+        this.spawnNumberRange = ConfigUtils.getRangeInt(lootTableConfig, "enemy.number", 1);
     }
 
     @Override
@@ -37,7 +37,7 @@ public class EnemyLootCrate extends BlockLootCrate {
             return;
 
         GameMath math = new GameMath(game);
-        int number = math.randint(spawnNumberRange.x, spawnNumberRange.y);
+        int number = math.randInt(spawnNumberRange.x, spawnNumberRange.y);
         for (int i = 0; i < number; i++) {
             IGameEntity spawned = this.spawnEnemy(block, opener, game);
             if (spawned != null)

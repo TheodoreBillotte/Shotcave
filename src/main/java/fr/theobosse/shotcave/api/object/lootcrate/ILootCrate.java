@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.api.object.lootcrate;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import org.bukkit.Location;
 import org.bukkit.Material;

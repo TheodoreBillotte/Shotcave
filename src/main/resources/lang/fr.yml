@@ -12,10 +12,10 @@ weapon:
   RaspberryBlaster:
     name: "§eFusil à pompe"
     description: "PAN !"
-  DoubleBarreledShotgun:
+  DoubleBerry:
     name: "§eFusil à double canon"
     description: "PAN PAN !!"
-  Sniper:
+  LaserBlaster:
     name: "§eFusil de sniper"
     description: "Piiiioouuuuuuu"
   FlameThrower:
@@ -24,7 +24,7 @@ weapon:
   Keytar:
     name: "§eKeytar"
     description: "Bling bling"
-  IceCannon:
+  Freezinator:
     name: "§eGlaciator"
     description: "Pshioouushoouuuuuu"
   PetroleumHose:

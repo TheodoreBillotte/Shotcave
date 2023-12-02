@@ -65,7 +65,8 @@ public class LootTableManager {
             return null;
         }
 
-        return lootEntry.getItemStack();
+        // SCOTCH!!! instead, have an item loader class that is used by lootentry, not the opposite way like we're doing!!!
+        return lootEntry.getItemStack(null);
     }
 
 

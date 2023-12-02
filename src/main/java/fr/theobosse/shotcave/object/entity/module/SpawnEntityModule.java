@@ -26,7 +26,7 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
     public void onLoad() {
         this.mobToSpawn = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO ID]"));
         this.cooldown = getSection().getInt("cooldown", 60);
-        this.amount = ConfigUtils.getRange(getSection(), "amount");
+        this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
         this.spawnChance = getSection().getDouble("spawn-chance", 1);
 
         if (mobToSpawn == null) {
@@ -46,7 +46,7 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
         }
 
         GameMath math = new GameMath(gameEntity.getGame());
-        int amount = math.randint(this.amount);
+        int amount = math.randInt(this.amount);
         for (int i = 0; i < amount; i++) {
             mobToSpawn.spawn(gameEntity.getEntity().getLocation(), gameEntity.getGame(), gameEntity.isBoss(), living, gameEntity.isImportant());
         }

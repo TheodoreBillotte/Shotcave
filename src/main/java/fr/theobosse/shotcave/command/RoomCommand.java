@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.command;
 
-import com.sk89q.worldedit.IncompleteRegionException;
 import com.sk89q.worldedit.LocalSession;
 import com.sk89q.worldedit.WorldEdit;
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.Region;
+import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.generation.Level;
@@ -34,6 +34,11 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
+        if (!Shotcave.instance.getServer().getPluginManager().isPluginEnabled("WorldEdit")) {
+            sender.sendMessage("§cYou need to install WorldEdit to use this command!");
+            return true;
+        }
+
         if (args.length < 4 || args.length > 5) {
             sender.sendMessage("§cFormat: /room <dungeon> <group_name> <room_type> <room_name> or /room <dungeon> <group_name> ALL <x_offset> <z_offset>");
             return true;
@@ -45,9 +50,14 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        if (args.length == 4)
-            saveRoom(player, level, args);
-        else saveAllRooms(player, level, args);
+        try {
+            if (args.length == 4)
+                saveRoom(player, level, args);
+            else saveAllRooms(player, level, args);
+        } catch (Exception e) {
+            sender.sendMessage("§cAn error has occurred while saving the room:");
+            sender.sendMessage("§c" + e.getMessage());
+        }
         return true;
     }
 
@@ -93,8 +103,8 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
 
             new Room(size, groupName, roomName, minPos, type);
             player.sendMessage("§aThe room was created!");
-        } catch (IncompleteRegionException e) {
-            player.sendMessage("§cAn error has occured while obtaining the selection:");
+        } catch (Exception e) {
+            player.sendMessage("§cAn error has occurred while obtaining the selection:");
             player.sendMessage("§c" + e.getMessage());
         }
     }
@@ -138,7 +148,7 @@ public class RoomCommand implements CommandExecutor, TabCompleter {
                 player.sendMessage("§cThe room selection size must be " + generator.getRoomSize() + "x" + generator.getRoomHeight() + "x" + generator.getRoomSize() + " !");
                 return;
             }
-        } catch (IncompleteRegionException e) {
+        } catch (Exception e) {
             player.sendMessage("§cAn error has occured while obtaining the selection:");
             player.sendMessage("§c" + e.getMessage());
             return;

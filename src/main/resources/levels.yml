@@ -81,7 +81,7 @@ coalmine_3:
   world-level-name: "1-3"
 
   generation:
-    dungeon-rooms: 100
+    dungeon-rooms: 90
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10

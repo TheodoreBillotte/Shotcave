@@ -10,19 +10,16 @@ credits:
   title: "   §e★★★★★★★★★★ §6§lShotcave §e★★★★★★★★★★"
   authors: "§e★ §bA Minecraft plugin by §a§lTheobosse§b, §a§lYolwoocle §band §a§lGouspourd§b"
   artists:
-    title: "§b★ §l§6Resource pack textures §7· §r§e"
+    title: "§e★ §l§6Resource pack textures:§r§e "
     list: "Alexis Belmonte, Yolwoocle"
   thanks:
-    title: "§b★ §l§6Special thanks §7· §r§e"
+    title: "§e★ §l§6Special thanks:§r§e "
     list: "ArkanYota, GhostvOne"
   playtesters:
-    title: "§b★ §l§6Playtesters §7· §r§e"
-    list: >-
-      Complxment_, CustomEntity, Demon_II, endereau, Esteban1108, FowyShow, GhostvOne, 
-      hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis Belmonte), nawaxx, 
-      Papa_Schulz, 'Tahina', targ0X (abricotalananas), Whardel
+    title: "§e★ §l§6Playtesters:§r§e "
+    list: "Complxment_, Demon_II, endereau, GhostvOne, hades140701, LouieChapm, Maxlego08, megablowking, _M1lan, MontgomeryGat0r (Alexis Belmonte), nawaxx, Papa_Schulz, Whardel, targ0X"
   open-source:
-    title: "§b★ §l§6Open source libraries §7· §r§e"
+    title: "§e★ §l§6Open source libraries:§r§e "
     list: "Bukkit, SkullCreator by deanveloper, GuardianBeam by SkytAsul (use §6/sc game credits opensource§e for library licences)"
 
 world:
@@ -39,13 +36,13 @@ weapon:
     name: "§eMagical Unicorn"
     description: "★❤★whEEEhhEEEhehehee★❤★"
   RaspberryBlaster:
-    name: "§eRaspberry Burster"
+    name: "§eRaspberry Blaster"
     description: "Bang!!!"
-  DoubleBerry:
-    name: "§eDouble Berry"
+  DoubleBarreledShotgun:
+    name: "§eDouble-Barreled Shotgun"
     description: "Bang Bang!!!"
-  LaserBlaster:
-    name: "§eLaser Blaster"
+  Sniper:
+    name: "§eSniper"
     description: "Peeewww"
   FlameThrower:
     name: "§eFlamethrower"
@@ -53,7 +50,7 @@ weapon:
   Keytar:
     name: "§eKeytar"
     description: "Toot toot"
-  Freezinator:
+  IceCannon:
     name: "§eFreezinator"
     description: "Pshiooooshhhoooo"
   PetroleumHose:

@@ -754,7 +754,6 @@ public class Game implements IGame {
         Location levelPosition = dungeonSpawn.clone().add(info.offset());
         levelPosition.setY(info.entrance().y);
 
-        System.out.println("BOSS ROOM AT /tp " + (levelPosition.getX() + info.bossRoomInfo().pos().x * getLevel().getGenerator().getRoomSize()) + " " + levelPosition.getBlockY() + " " + (levelPosition.getZ() + info.bossRoomInfo().pos().y * getLevel().getGenerator().getRoomSize()));
         getLevel().getGenerator().spawnBossRoom(this, info.bossRoomInfo(), levelPosition, open);
     }
 

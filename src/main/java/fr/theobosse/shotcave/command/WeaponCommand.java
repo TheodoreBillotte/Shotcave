@@ -31,6 +31,26 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             return false;
         }
 
+        if (args.length > 0 && args[0].equals("@list")) {
+            YamlConfiguration config = Configs.getConfig("weapons");
+            if (config != null) {
+                ArrayList<String> weapons = new ArrayList<>(config.getKeys(false));
+                Collections.sort(weapons);
+
+                player.sendMessage(" ");
+                player.sendMessage("Shotcave weapons:");
+                for (String wpName: weapons) {
+                    player.sendMessage("- " + wpName + " (" + Text.get("weapon." + wpName + ".name") + ")");
+                }
+                player.sendMessage(" ");
+
+            } else {
+                player.sendMessage("§cNo weapons config found.");
+
+            }
+            return true;
+        }
+
         Player target = player;
         IWeapon weapon = null;
 

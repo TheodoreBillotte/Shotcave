@@ -290,8 +290,8 @@ MushroomGuy:
 
 MushroomSpore:
   hp: 1
-  damage: 1
-  speed: 0.4
+  damage: 2
+  speed: 0.6
   knockback: 0.3
   entity-type: HUSK
   is-enemy: true
@@ -384,7 +384,7 @@ PlantFang:
   loot-id: empty
 
 BeeSmall:
-  hp: 3 #3
+  hp: 6
   entity-type: BEE
   knockback: 0.3
   bee:
@@ -392,7 +392,7 @@ BeeSmall:
     hive: false
     sting: false
     nectar: false
-  damage: 1
+  damage: 2
   is-enemy: true
   is-baby: true
   is-headshottable: false
@@ -741,7 +741,7 @@ BurningSkeleton:
       x: 0
       y: 2
       z: 0
-    count: 7
+    count: 3
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-boss-burning-skeleton
@@ -771,7 +771,7 @@ Broodmother:
       x: 0
       y: .25
       z: 0
-    count: 12
+    count: 6
   speed: 1.5
   entity-type: SPIDER
   climbless: true
@@ -814,7 +814,7 @@ CorruptedMiner:
       x: 0
       y: 1.25
       z: 0
-    count: 7
+    count: 3
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-boss

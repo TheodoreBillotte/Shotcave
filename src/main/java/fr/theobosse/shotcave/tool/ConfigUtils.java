@@ -83,7 +83,7 @@ public class ConfigUtils {
     }
 
     public static TrimMaterial getTrimMaterial(String trimMaterial) {
-        return switch (trimMaterial) {
+        return switch (trimMaterial.toUpperCase()) {
             case "AMETHYST" -> TrimMaterial.AMETHYST;
             case "COPPER" -> TrimMaterial.COPPER;
             case "DIAMOND" -> TrimMaterial.DIAMOND;
@@ -98,7 +98,7 @@ public class ConfigUtils {
     }
 
     public static TrimPattern getTrimPattern(String trimPattern) {
-        return switch (trimPattern) {
+        return switch (trimPattern.toUpperCase()) {
             case "DUNE" -> TrimPattern.DUNE;
             case "EYE" -> TrimPattern.EYE;
             case "RIB" -> TrimPattern.RIB;

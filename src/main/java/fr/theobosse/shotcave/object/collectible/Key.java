@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.tool.VersionMapper;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import net.minecraft.nbt.CompoundTag;
@@ -11,7 +12,6 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -69,7 +69,7 @@ public class Key extends CollectibleStack {
         ItemStack key = new ItemStack(Material.LEVER);
 
         // NMS begin
-        net.minecraft.world.item.ItemStack stack = CraftItemStack.asNMSCopy(key);
+        net.minecraft.world.item.ItemStack stack = VersionMapper.itemStackToNMS(key);
         
         CompoundTag canPlaceOnTag = stack.getOrCreateTag();
         ListTag listTag = new ListTag();
@@ -80,7 +80,7 @@ public class Key extends CollectibleStack {
         CompoundTag hideFlagsTag = stack.getOrCreateTag();
         hideFlagsTag.putInt("HideFlags", 16);
 
-        ItemStack taggedKey = CraftItemStack.asCraftMirror(stack);
+        ItemStack taggedKey = VersionMapper.itemStackToBukkit(stack);
         // NMS end
 
         ItemMeta meta = taggedKey.getItemMeta();

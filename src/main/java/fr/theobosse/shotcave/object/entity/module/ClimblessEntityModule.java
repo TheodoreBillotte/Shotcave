@@ -1,14 +1,12 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.custom.ClimblessSpiderEntity;
+import fr.theobosse.shotcave.tool.VersionMapper;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.level.Level;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.craftbukkit.v1_20_R1.CraftWorld;
-import org.bukkit.craftbukkit.v1_20_R1.entity.CraftEntity;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.entity.CreatureSpawnEvent;
@@ -24,7 +22,7 @@ public class ClimblessEntityModule extends GameEntityUpdateModule {
         if (!isActivated || location.getWorld() == null)
             return null;
 
-        Level world = ((CraftWorld) location.getWorld()).getHandle();
+        Level world = VersionMapper.getNMSWorld(location.getWorld());
         net.minecraft.world.entity.EntityType<? extends Spider> et;
 
         if (type == EntityType.SPIDER)
@@ -44,16 +42,5 @@ public class ClimblessEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         this.isActivated = getSection().getBoolean("climbless", false);
-    }
-
-    @Override
-    public void onUpdate(IGameEntity gameEntity) {
-        if (!isActivated || gameEntity.getEntity().getTicksLived() % 10 != 0) return;
-        Entity entity = gameEntity.getEntity();
-
-        if (!(((CraftEntity) entity).getHandle() instanceof Spider spider))
-            return;
-
-        spider.setClimbing(false);
     }
 }

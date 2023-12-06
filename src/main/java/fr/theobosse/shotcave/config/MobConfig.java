@@ -61,7 +61,8 @@ public class MobConfig implements IMobConfig {
     private final boolean isSilent;
     private final boolean requiresHeadshot;
     private final double headSize;
-    private final boolean isFireType;
+    private final boolean isFireType; // TODO: remove ?
+    private final boolean isKillOnPassengerDeath;
     private final boolean hasSaddle;
     private final ArrayList<Element> elements;
 
@@ -90,6 +91,7 @@ public class MobConfig implements IMobConfig {
         this.hasAI = config.getBoolean("has-ai", true);
 
         this.passengerId = config.getString("passenger", null);
+        this.isKillOnPassengerDeath = config.getBoolean("kill-on-passenger-death", false);
 
         this.isHeadshottable = config.getBoolean("is-headshottable", false);
         this.requiresHeadshot = config.getBoolean("requires-headshot", false);
@@ -324,6 +326,11 @@ public class MobConfig implements IMobConfig {
 
     public ConfigurationSection getSection() {
         return section;
+    }
+
+    @Override
+    public boolean isKillOnPassengerDeath() {
+        return isKillOnPassengerDeath;
     }
 
     public String getName() {

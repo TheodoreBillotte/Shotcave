@@ -155,6 +155,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
+    public boolean getShowHP() {
+        return data.getBoolean("show-hp");
+    }
+
+    @Override
     public void addHealth(double health) {
         double currentHealth = getHealth();
         setHealth(Math.min(currentHealth + health, getMaxHealth()));
@@ -222,6 +227,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             return (hitLocation.getY() - 0.25 <= y && y <= hitLocation.getY() + 0.25);
         }
         return false;
+    }
+
+    @Override
+    public boolean isKillOnPassengerDeath() {
+        return mobConfig.isKillOnPassengerDeath();
     }
 
     @Override

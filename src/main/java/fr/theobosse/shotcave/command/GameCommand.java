@@ -197,9 +197,9 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         game.getEntities().clear();
         game.setRemainingMobs(0);
 
-        if (game.getBoss() != null) {
-            game.getBoss().forEach(IGameEntity::remove);
-            game.getBoss().clear();
+        if (game.getBosses() != null) {
+            game.getBosses().forEach(IGameEntity::remove);
+            game.getBosses().clear();
         }
 
         player.sendMessage(Text.get("command.game.cleared"));

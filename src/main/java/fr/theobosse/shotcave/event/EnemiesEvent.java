@@ -150,11 +150,26 @@ public class EnemiesEvent implements Listener {
 
     @EventHandler
     public void onEnemyDeath(EntityDeathEvent event) {
-        IGameEntity enemy = EntityManager.getGameEntityStatic(event.getEntity());
-        if (enemy == null)
+        IGameEntity gameEntity = EntityManager.getGameEntityStatic(event.getEntity());
+        if (gameEntity == null)
             return;
 
         event.getDrops().clear();
+
+        // Show vehicle HP if applicable
+        if (gameEntity.getEntity().getVehicle() != null) {
+            IGameLivingEntity gameVehicle = EntityManager.getGameLivingEntityStatic(gameEntity.getEntity().getVehicle());
+            if (gameVehicle != null) {
+                if (gameVehicle.isKillOnPassengerDeath()) {
+                    gameVehicle.kill(null, DamageReason.PASSENGER_DEATH);
+                } else {
+                    if (!gameVehicle.getShowHP()) {
+                        gameVehicle.setShowHP(true);
+                        gameVehicle.initHPBar();
+                    }
+                }
+            }
+        }
     }
 
     @EventHandler

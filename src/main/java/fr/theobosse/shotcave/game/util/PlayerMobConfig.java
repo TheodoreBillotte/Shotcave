@@ -188,4 +188,9 @@ public class PlayerMobConfig implements IMobConfig {
     public ConfigurationSection getSection() {
         return null;
     }
+
+    @Override
+    public boolean isKillOnPassengerDeath() {
+        return false;
+    }
 }

@@ -26,7 +26,7 @@ public interface ILevel {
 
     IDungeonGenerator getGenerator();
     INaturalSpawn getNaturalSpawn();
-    List<IMobConfig> getBoss();
+    List<IMobConfig> getBosses();
     Material[] getDungeonBlocks();
     List<IRoom>[] getRooms();
     WallPattern getWallPattern();

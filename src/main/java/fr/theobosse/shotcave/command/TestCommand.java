@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.command;
 
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
@@ -46,6 +47,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "countboss" -> cmdCountBoss(player, args);
             case "range" -> cmdRange(player, args);
             case "specs" -> cmdSpecs(player, args);
             case "state" -> cmdState(player, args);
@@ -72,6 +74,29 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdCountBoss(Player player, String[] args) {
+        IGame game = ShotcaveGameManager.getGameStatic(player);
+        if (game == null) {
+            player.sendMessage("§cYou are ont in a game");
+            return;
+        }
+        if (game.getBosses().size() == 0) {
+            player.sendMessage("§cThere are no bosses");
+            return;
+        }
+
+        IGameEntity boss = game.getBosses().get(0);
+
+        int count = 0;
+        for (Entity entity: game.getEntities()) {
+            if (entity.getUniqueId().equals(boss.getEntity().getUniqueId())) {
+                player.sendMessage("- " + boss.getEntity().getUniqueId() + " // " + entity.getUniqueId());
+                count += 1;
+            }
+        }
+        player.sendMessage("bosses: " + game.getBosses().size() + " // count:" + count);
     }
 
     private void cmdRange(Player player, String[] args) {
@@ -228,7 +253,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         if (game == null)
             return;
 
-        game.getBoss().forEach(b -> b.damage(null, 1000, DamageReason.UNKNOWN));
+        game.getBosses().forEach(b -> b.damage(null, 1000, DamageReason.UNKNOWN));
     }
 
     private void cmdTrims(Player player, String[] args) {
@@ -289,7 +314,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         if (game == null)
             return;
 
-        IGameLivingEntity entity = game.getBoss().get(0);
+        IGameLivingEntity entity = game.getBosses().get(0);
         if (entity != null)
             player.teleport(entity.getEntity().getLocation());
     }
@@ -339,6 +364,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("effects");
             possibilities.add("laser");
             possibilities.add("gameplayers");
+            possibilities.add("countboss");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

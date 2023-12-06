@@ -17,6 +17,10 @@ public enum DamageReason {
     NONPLAYER,
     PROJECTILE,
     POISON,
+    /**
+     * Death when the entity's passenger dies.
+     */
+    PASSENGER_DEATH,
     UNKNOWN
 }
 

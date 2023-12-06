@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.api.game;
 
 import fr.theobosse.shotcave.api.generation.MazeInfo;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.Location;
@@ -40,7 +41,7 @@ public interface IGame {
     Location getDungeonLoc();
     Location getDungeonStart();
     Location getDungeonSpawn();
-    List<IGameLivingEntity> getBoss();
+    List<IGameLivingEntity> getBosses();
     BossBar getProgressBossBar();
     ArmorStand getBeginningStartTutorial();
 
@@ -116,5 +117,4 @@ public interface IGame {
     void broadcast(String message);
     void sendTitle(String title, String subtitle);
     void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut);
-
 }

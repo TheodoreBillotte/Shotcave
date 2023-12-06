@@ -180,7 +180,7 @@ public class Level implements ILevel {
         return rooms;
     }
 
-    public List<IMobConfig> getBoss() {
+    public List<IMobConfig> getBosses() {
         return boss;
     }
 

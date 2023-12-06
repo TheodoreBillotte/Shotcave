@@ -109,7 +109,7 @@ public class GameRunnable extends BukkitRunnable {
             }
 
             if (remainingMobs <= 0 && !justCleared) {
-                if (!level.getBoss().isEmpty()) {
+                if (!level.getBosses().isEmpty()) {
                     // Boss
                     state = LevelState.WAITING_BOSS;
                     game.changeBossRoom(true);
@@ -139,7 +139,7 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         if (state == LevelState.BOSS) {
-            if (game.getBoss().isEmpty()) {
+            if (game.getBosses().isEmpty()) {
                 // Game end after boss killed
                 if (game.getCurrentLevel() >= game.getStructure().getLevels().size() - 1) {
                     state = LevelState.ENDED;
@@ -170,21 +170,21 @@ public class GameRunnable extends BukkitRunnable {
     private void updateBossBar(double percentageKilled, int remainingMobs) {
         if (state.equals(LevelState.CLEARING)) {
             game.getProgressBossBar().setProgress(math.clamp(percentageKilled, 0, 1));
-            game.getProgressBossBar().setColor(BarColor.YELLOW);
+            game.getProgressBossBar().setColor(BarColor.RED);
             game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", remainingMobs));
         }
 
         if (state.equals(LevelState.BOSS)) {
-            if (game.getBoss().isEmpty())
+            if (game.getBosses().isEmpty())
                 return;
 
-            IGameLivingEntity boss = game.getBoss().get(0);
-            IMobConfig enemy = boss.getMobConfig();
-            game.getProgressBossBar().setColor(BarColor.RED);
+            IGameLivingEntity bossZero = game.getBosses().get(0);
+            List<IGameLivingEntity> bosses = game.getBosses();
+            game.getProgressBossBar().setColor(BarColor.PURPLE);
 
-            if (enemy != null && !game.getBoss().isEmpty()) {
-                game.getProgressBossBar().setProgress(boss.getHealth() / enemy.getMaxHealth());
-                game.getProgressBossBar().setTitle(enemy.getName() + " · " + (int) boss.getHealth() + " ❤");
+            if (!game.getBosses().isEmpty()) {
+                game.getProgressBossBar().setProgress(game.getBossHealthSum() / game.getBossMaxHealthSum());
+                game.getProgressBossBar().setTitle(bossZero.getName() + " · " + (int) game.getBossHealthSum() + " ❤");
             } else {
                 game.getProgressBossBar().setProgress(0);
                 game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));

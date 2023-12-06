@@ -58,4 +58,6 @@ public interface IMobConfig {
     IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant);
 
     ConfigurationSection getSection();
+
+    boolean isKillOnPassengerDeath();
 }

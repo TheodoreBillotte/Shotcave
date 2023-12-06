@@ -63,6 +63,8 @@ public interface IGameLivingEntity extends IGameEntity {
     void setHealth(double health);
     void setShowHP(boolean showHP);
 
+    boolean getShowHP();
+
     void addHealth(double health);
 
     void subHealth(double health);
@@ -96,4 +98,5 @@ public interface IGameLivingEntity extends IGameEntity {
 
     boolean checkHeadshot(Location hitLocation);
 
+    boolean isKillOnPassengerDeath();
 }

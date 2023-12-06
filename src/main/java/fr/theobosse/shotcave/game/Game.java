@@ -8,6 +8,7 @@ import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.config.GameConfig;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
@@ -281,8 +282,23 @@ public class Game implements IGame {
         return random;
     }
 
-    public List<IGameLivingEntity> getBoss() {
+    public List<IGameLivingEntity> getBosses() {
         return boss;
+    }
+
+    public double getBossHealthSum() {
+        double sum = 0.0;
+        for (int i = 0; i < getBosses().size(); i++) {
+            sum += getBosses().get(i).getHealth();
+        }
+        return sum;
+    }
+    public double getBossMaxHealthSum() {
+        double sum = 0.0;
+        for (int i = 0; i < getBosses().size(); i++) {
+            sum += getBosses().get(i).getMaxHealth();
+        }
+        return sum;
     }
 
     public void addBoss(IGameLivingEntity boss) {
@@ -797,7 +813,7 @@ public class Game implements IGame {
                 0,
                 info.exit().z - 1 + generator.getRoomSize() / 2D);
         endPos.setY(info.exit().y);
-        broadcast(Text.format("game.boss.spawn", level.getBoss().get(0).getName()));
+        broadcast(Text.format("game.boss.spawn", level.getBosses().get(0).getName()));
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
@@ -807,13 +823,23 @@ public class Game implements IGame {
 
         Location bossSpawnLoc = endPos.clone().add(0, 1, 0);
 
-        level.getBoss().forEach(m -> {
-            IGameEntity entity = m.spawn(bossSpawnLoc, this, true, null);
-            if (entity == null) return;
-            entities.add(entity.getEntity());
-            addBoss((IGameLivingEntity) entity);
+        level.getBosses().forEach(mobConfig -> {
+            IGameEntity gameEntity = mobConfig.spawn(bossSpawnLoc, this, true, null);
+            if (gameEntity == null) return;
+            this.addAllPassengersAsBosses(gameEntity);
         });
     }
+
+    private void addAllPassengersAsBosses(IGameEntity gameEntity) {
+        if (gameEntity == null)
+            return;
+
+        addBoss((IGameLivingEntity) gameEntity);
+        for (Entity passenger: gameEntity.getEntity().getPassengers()) {
+            IGameEntity gamePassenger = EntityManager.getGameEntityStatic(passenger);
+            addAllPassengersAsBosses(gamePassenger);
+        }
+    };
 
     public void nextLevel() {
         this.remainingMobs = 0;

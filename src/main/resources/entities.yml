@@ -348,6 +348,7 @@ MushroomJockey:
   is-enemy: true
   loot-id: loot-generic
   passenger: MushroomSkeleton
+  kill-on-passenger-death: true
 
 ManEatingPlant:
   hp: 20
@@ -673,6 +674,7 @@ HoglinJockey:
   is-enemy: true
   loot-id: loot-generic
   passenger: Piglin
+  kill-on-passenger-death: false
 
 GlowSquid:
   hp: 80

@@ -41,9 +41,9 @@ public class CreditsCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(" ");
             player.sendMessage("§l§6" + Text.get("licences.deanveloper.libraries"));
             player.sendMessage("§7" + Text.get("licences.deanveloper.contents"));
-            player.sendMessage(" ");
-            player.sendMessage("§l§6" + Text.get("licences.SkytAsul.libraries"));
-            player.sendMessage("§7" + Text.get("licences.SkytAsul.contents"));
+//            player.sendMessage(" ");
+//            player.sendMessage("§l§6" + Text.get("licences.SkytAsul.libraries"));
+//            player.sendMessage("§7" + Text.get("licences.SkytAsul.contents"));
         }
     }
 

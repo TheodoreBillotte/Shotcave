@@ -35,12 +35,12 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             YamlConfiguration config = Configs.getConfig("weapons");
             if (config != null) {
                 ArrayList<String> weapons = new ArrayList<>(config.getKeys(false));
-                Collections.sort(weapons);
+//                Collections.sort(weapons);
 
                 player.sendMessage(" ");
                 player.sendMessage("Shotcave weapons:");
                 for (String wpName: weapons) {
-                    player.sendMessage("- " + wpName + " (" + Text.get("weapon." + wpName + ".name") + ")");
+                    player.sendMessage("- " + wpName + " (" + Text.get("weapon." + wpName + ".name") + "§r)");
                 }
                 player.sendMessage(" ");
 
@@ -106,6 +106,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             if (config == null) return null;
             ArrayList<String> weapons = new ArrayList<>(config.getKeys(false));
             weapons.add("*");
+            weapons.add("@list");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], weapons, completions);

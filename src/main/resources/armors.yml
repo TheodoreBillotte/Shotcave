@@ -132,7 +132,7 @@ RedMushroomBoots:
 ########################### High Vis Armor ################################
 
 HighVisHelmet:
-  defense: 5
+  defense: 2
   speed: 5
   item:
     material: LEATHER_HELMET
@@ -146,7 +146,7 @@ HighVisHelmet:
       material: IRON
 
 HighVisChestplate:
-  defense: 5
+  defense: 4
   speed: 15
   item:
     material: LEATHER_CHESTPLATE
@@ -364,7 +364,7 @@ TacticianHelmet:
       pattern: WILD
       material: LAPIS
   defense: 2
-  cooldown-reduction: 10
+  cooldown-reduction: 5
 
 TacticianChestplate:
   item:
@@ -378,7 +378,7 @@ TacticianChestplate:
       pattern: WILD
       material: LAPIS
   defense: 5
-  cooldown-reduction: 25
+  cooldown-reduction: 10
 #  attack-speed: 15
 
 TacticianLeggings:
@@ -393,8 +393,7 @@ TacticianLeggings:
       pattern: WILD
       material: LAPIS
   defense: 4
-#  speed: 10
-  cooldown-reduction: 10
+  cooldown-reduction: 7
 
 TacticianBoots:
   item:
@@ -408,9 +407,7 @@ TacticianBoots:
       pattern: WILD
       material: LAPIS
   defense: 1
-  cooldown-reduction: 5
-#  speed: 5
-#  attack-speed: 5
+  cooldown-reduction: 3
 
 ########################### Berserker Armor ################################
 
@@ -491,7 +488,7 @@ WizardHelmet:
       material: AMETHYST
   defense: 1
   cooldown-reduction: 5
-  summon-life-duration: 3
+  summon-life-duration: 25
 
 WizardChestplate:
   item:
@@ -506,7 +503,7 @@ WizardChestplate:
       material: AMETHYST
   defense: 3
   cooldown-reduction: 10
-  summon-life-duration: 10
+  summon-life-duration: 50
 
 WizardLeggings:
   item:
@@ -521,7 +518,8 @@ WizardLeggings:
       material: AMETHYST
   defense: 2
   speed: 10
-  summon-life-duration: 5
+  cooldown-reduction: 7
+  summon-life-duration: 30
 
 WizardBoots:
   item:
@@ -536,7 +534,8 @@ WizardBoots:
       material: AMETHYST
   defense: 1
   speed: 5
-  summon-life-duration: 3
+  cooldown-reduction: 3
+  summon-life-duration: 15
 
 ########################### Debug Armor ################################
 

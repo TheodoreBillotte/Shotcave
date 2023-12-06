@@ -22,46 +22,47 @@ import java.util.List;
 public class ArmorCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
-
         if (!(commandSender instanceof Player playerSender)) {
             commandSender.sendMessage(Text.get("command.generic.run-by-console"));
             return false;
         }
 
-        if (args.length >= 2) {
-            Armor am = ArmorManager.getArmor(args[0]);
-            Player p = Bukkit.getPlayer(args[1]);
-
-            if (am == null) {
-                commandSender.sendMessage(Text.format("command.armor.not-found", args[0]));
-                return false;
-            }
-
-            if (p == null) {
-                commandSender.sendMessage(Text.format("command.generic.invalid-player", args[1]));
-                return false;
-            }
-
-            p.getInventory().addItem(am.build());
-        } else if (args.length == 1) {
-            Armor am = ArmorManager.getArmor(args[0]);
-
-            if (args[0].equals("*")) {
-                for (String amKey: ArmorManager.armors.keySet()) {
-                    playerSender.getInventory().addItem(ArmorManager.armors.get(amKey).build());
-                }
-                return true;
-            }
-
-            if (am == null) {
-                commandSender.sendMessage(Text.format("command.armor.not-found", args[0]));
-                return false;
-            }
-
-            ((Player) commandSender).getInventory().addItem(am.build());
-        } else {
+        if (args.length == 0)
             commandSender.sendMessage(Text.format("command.generic.usage", "/armor <armor> [player]"));
+
+        String armorName = args[0];
+        Armor am;
+        if (armorName.equals("*")) {
+            for (String amKey: ArmorManager.armors.keySet()) {
+                playerSender.getInventory().addItem(ArmorManager.armors.get(amKey).build());
+            }
+            return true;
+        } else if (armorName.charAt(0) == '/'){
+            playerSender.sendMessage("Matching regex " + armorName.substring(1, armorName.length()-1));
+            for (String amKey: ArmorManager.armors.keySet()) {
+                if (amKey.matches(armorName.substring(1, armorName.length()-1)))
+                    playerSender.getInventory().addItem(ArmorManager.armors.get(amKey).build());
+            }
+            return true;
+        } else {
+            am = ArmorManager.getArmor(args[0]);
         }
+
+        Player target = playerSender;
+        if (am == null) {
+            commandSender.sendMessage(Text.format("command.armor.not-found", args[0]));
+            return false;
+        }
+
+        if (args.length >= 2) {
+            target = Bukkit.getPlayer(args[1]);
+        }
+
+        if (target == null) {
+            commandSender.sendMessage(Text.format("command.generic.invalid-player", args[1]));
+            return false;
+        }
+        target.getInventory().addItem(am.build());
         return true;
     }
 

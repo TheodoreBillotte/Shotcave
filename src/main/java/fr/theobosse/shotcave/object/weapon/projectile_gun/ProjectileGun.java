@@ -1,13 +1,12 @@
 package fr.theobosse.shotcave.object.weapon.projectile_gun;
 
-import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.object.weapon.Gun;
+import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.ItemBuilder;
+import fr.theobosse.shotcave.tool.VersionMapper;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.craftbukkit.v1_20_R1.entity.CraftThrowableProjectile;
-import org.bukkit.craftbukkit.v1_20_R1.inventory.CraftItemStack;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -49,8 +48,7 @@ public class ProjectileGun extends Gun {
 
         // NMS begin
         if (projectileEntity instanceof Snowball && this.projectileItem != null) {
-            CraftThrowableProjectile craftProjectile = (CraftThrowableProjectile) projectileEntity;
-            craftProjectile.getHandle().setItem(CraftItemStack.asNMSCopy(this.projectileItem));
+            VersionMapper.changeProjectile(projectileEntity, this.projectileItem);
         }
         // NMS end
         else if (projectileEntity instanceof Fireball fireball) {

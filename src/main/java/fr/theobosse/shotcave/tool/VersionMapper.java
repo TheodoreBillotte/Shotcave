@@ -24,16 +24,17 @@ public class VersionMapper {
 
     public static String getNMSVersion()
     {
-        String version = getMinecraftVersion();
-        if (version == null) {
-            return null;
-        }
-        return "v" + version.replace(".", "_");
+        String v = Bukkit.getServer().getClass().getPackage().getName();
+        return v.substring(v.lastIndexOf('.') + 1);
     }
 
     public static void changeProjectile(Projectile projectile, ItemStack item)
     {
-        ((ThrowableItemProjectile) projectile).setItem(itemStackToNMS(item));
+        try {
+            ((ThrowableItemProjectile) projectile.getClass().getMethod("getHandle").invoke(projectile)).setItem(itemStackToNMS(item));
+        } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public static net.minecraft.world.item.ItemStack itemStackToNMS(ItemStack itemStack) {

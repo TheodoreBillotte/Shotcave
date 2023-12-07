@@ -62,7 +62,8 @@ public class CorpseSummoner {
         corpse.setBasePlate(false);
         corpse.setGravity(false);
         corpse.setGravity(false);
-        corpse.setGlowing(true);
+        if (player.getGame().getStructure().hasPlayerGlowing())
+            corpse.setGlowing(true);
 
         corpse.setCustomName(Text.get("ui.prompt-sneak-revive"));
 

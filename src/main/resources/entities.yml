@@ -974,7 +974,7 @@ LaserDolphin:
     is-headshottable: false
     loot-id: loot-generic
     dolphin:
-      aggressive: true
+      agressive: true
       can-drown: false
     spherical-shoot:
       weapon: LaserDolphinGun

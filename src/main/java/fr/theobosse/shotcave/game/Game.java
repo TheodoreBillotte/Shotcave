@@ -972,13 +972,7 @@ public class Game implements IGame {
     }
 
     public List<IGamePlayer> getAlivePlayers() {
-        List<IGamePlayer> list = new ArrayList<>();
-        for (IGamePlayer player : players) {
-            if (player.getState() == PlayerState.ALIVE) {
-                list.add(player);
-            }
-        }
-        return list;
+        return players.stream().filter(gamePlayer -> gamePlayer.getState() == PlayerState.ALIVE).toList();
     }
 
     public void addMoney(int amount) {

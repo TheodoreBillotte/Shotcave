@@ -37,6 +37,7 @@ public class Level implements ILevel {
     private final String worldLevelName;
     private final double endKillPercentage;
     private final boolean isBranchImportant;
+    private final int mobSpawnProtection;
     private NaturalSpawn naturalSpawn;
     private final List<ILevelFloor> floors = new ArrayList<>();
 
@@ -51,6 +52,7 @@ public class Level implements ILevel {
         this.noiseGenerator = new PerlinNoiseGenerator(42);
         this.isBranchImportant = section.getBoolean("branch-important", false);
         final List<String> blockTypeList = section.getStringList("wall-blocks");
+        this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         dungeonBlocks = new Material[blockTypeList.size()];
 
         if (section.contains("boss")) {
@@ -217,5 +219,9 @@ public class Level implements ILevel {
 
     public boolean isBranchImportant() {
         return isBranchImportant;
+    }
+
+    public int getMobSpawnProtection() {
+        return mobSpawnProtection;
     }
 }

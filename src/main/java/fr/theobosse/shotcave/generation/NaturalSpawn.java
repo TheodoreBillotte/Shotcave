@@ -63,7 +63,7 @@ public class NaturalSpawn implements INaturalSpawn {
         Bukkit.getScheduler().runTaskAsynchronously(Shotcave.instance, () -> {
             GenerationRoomType roomType;
             Vector3i start = generation.entrance();
-            int protection = game.getStructure().getMobSpawnProtection();
+            int protection = level.getMobSpawnProtection();
             int sx = start.x / level.getGenerator().getRoomSize();
             int sz = start.z / level.getGenerator().getRoomSize();
             int floors = level.getFloors().size();

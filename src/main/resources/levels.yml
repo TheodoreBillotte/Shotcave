@@ -27,6 +27,7 @@ coalmine_1:
   - COARSE_DIRT
   - BROWN_TERRACOTTA
 
+  mob-spawn-protection: 3 # rooms around the entrance
   mobs:
     MinerZombie: 40
     MinerSkeleton: 10
@@ -63,6 +64,7 @@ coalmine_2:
     - COARSE_DIRT
     - BROWN_TERRACOTTA
 
+  mob-spawn-protection: 3 # rooms around the entrance
   mobs:
     MinerZombie: 20
     AngryMinerZombie: 20
@@ -108,6 +110,7 @@ coalmine_3:
     - BROWN_TERRACOTTA
     - BROWN_TERRACOTTA
 
+  mob-spawn-protection: 3 # rooms around the entrance
   mobs:
     AngryMinerZombie: 40
     TNTZombie: 10
@@ -148,6 +151,7 @@ mushroomcave_1:
     - MOSS_BLOCK
     - SOUL_SOIL
 
+  mob-spawn-protection: 3 # rooms around the entrance
   mobs:
     SlimeSmall: 40
     MushroomGuy: 30
@@ -189,6 +193,7 @@ mushroomcave_2:
     - MOSS_BLOCK
     - SOUL_SOIL
 
+  mob-spawn-protection: 3 # rooms around the entrance
   mobs:
     MushroomGuy: 30
     ManEatingPlant: 20
@@ -230,6 +235,7 @@ mushroomcave_3:
     - MOSS_BLOCK
     - SOUL_SOIL
 
+  mob-spawn-protection: 3 # rooms around the entrance
   mobs:
     SlimeSmall: 20
     MushroomGuy: 30
@@ -259,7 +265,7 @@ aquifer_1:
     branch-width: 1
     generator-type: SNAKE
 
-  mob-spawn-chance: 6 # 3
+  mob-spawn-chance: 4 # 3
   boss: BeeQueen
 
   wall-pattern: PERLIN_NOISE
@@ -268,11 +274,12 @@ aquifer_1:
     - SCULK
     - WARPED_WART_BLOCK
 
+  mob-spawn-protection: 1 # rooms around the entrance
   mobs:
-    Guardian: 30
+    Guardian: 50
     Squid: 20
-    GlowSquid: 20
-    LaserDolphin: 10
+    GlowSquid: 10
+    LaserDolphin: 5
 
   rooms:
     - aquifer
@@ -296,6 +303,7 @@ hell_1:
     branch-width: 1
     generator-type: SNAKE
 
+  mob-spawn-protection: 2 # rooms around the entrance
   floors:
     1:
       mob-spawn-chance: 15 # 3
@@ -349,6 +357,7 @@ hell_2:
     - SOUL_SOIL
     - SMOOTH_BASALT
 
+  mob-spawn-protection: 2 # rooms around the entrance
   floors:
     1:
       mob-spawn-chance: 15 # 3
@@ -392,6 +401,7 @@ hell_3:
     - SOUL_SOIL
     - SMOOTH_BASALT
 
+  mob-spawn-protection: 2 # rooms around the entrance
   floors:
     1:
       mob-spawn-chance: 15 # 3

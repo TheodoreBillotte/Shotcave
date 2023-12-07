@@ -17,7 +17,6 @@ public interface IGameStructure {
     int getDungeonSize();
     boolean isFriendlyFire();
     int getDungeonHeight();
-    int getMobSpawnProtection();
     int getMaxPlayers();
     int getMinPlayers();
     int getMaxWeapons();

@@ -29,7 +29,6 @@ public class GameStructure implements IGameStructure {
     private final World world;
     private final int dungeonSize;
     private final int dungeonHeight;
-    private final int mobSpawnProtection;
     private final int maxWeapons;
     private final boolean hasPlayerGlowing;
     private final Lobby lobby;
@@ -43,7 +42,6 @@ public class GameStructure implements IGameStructure {
         this.friendlyFire = section.getBoolean("friendly-fire", false);
         this.dungeonSize = section.getInt("dungeon-size", 200);
         this.dungeonHeight = section.getInt("dungeon-height", 120);
-        this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         this.maxWeapons = section.getInt("max-weapons", 3);
         this.hasPlayerGlowing = section.getBoolean("glowing", true);
         this.minPlayers = section.getInt("min-players", 1);
@@ -129,10 +127,6 @@ public class GameStructure implements IGameStructure {
 
     public int getDungeonHeight() {
         return dungeonHeight;
-    }
-
-    public int getMobSpawnProtection() {
-        return mobSpawnProtection;
     }
 
     public int getMaxWeapons() {

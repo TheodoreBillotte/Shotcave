@@ -153,7 +153,7 @@ public class GameRunnable extends BukkitRunnable {
 
         if (state == LevelState.CLEARED) {
             MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
-            for (IGamePlayer gamePlayer : game.getPlayers()) {
+            for (IGamePlayer gamePlayer : game.getAlivePlayers()) {
                 Player player = gamePlayer.getPlayer();
                 if (player == null || player.isDead() || gamePlayer.isGhost())
                     continue;
@@ -179,7 +179,6 @@ public class GameRunnable extends BukkitRunnable {
                 return;
 
             IGameLivingEntity bossZero = game.getBosses().get(0);
-            List<IGameLivingEntity> bosses = game.getBosses();
             game.getProgressBossBar().setColor(BarColor.PURPLE);
 
             if (!game.getBosses().isEmpty()) {

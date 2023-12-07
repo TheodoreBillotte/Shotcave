@@ -773,7 +773,7 @@ public class Game implements IGame {
                 generator.getBossRoomSize() * generator.getRoomSize() - generator.getBossEntryOffset() * 2
         );
 
-        for (IGamePlayer gamePlayer : players) {
+        for (IGamePlayer gamePlayer : getAlivePlayers()) {
             Player player = gamePlayer.getPlayer();
             if (player == null) continue;
             if (bossRoom.isPointIn(player.getLocation().getBlockX(), player.getLocation().getBlockZ()))
@@ -856,7 +856,7 @@ public class Game implements IGame {
             IGameEntity gamePassenger = EntityManager.getGameEntityStatic(passenger);
             addAllPassengersAsBosses(gamePassenger);
         }
-    };
+    }
 
     public void nextLevel() {
         this.remainingMobs = 0;
@@ -894,9 +894,7 @@ public class Game implements IGame {
         });
         sendLevelTitle();
 
-        this.forAllTotalPlayers(p -> {
-            teleportToLevel(p);
-        });
+        this.forAllTotalPlayers(this::teleportToLevel);
 
         // Call the next level event
         GameNextLevelEvent event = new GameNextLevelEvent(this);
@@ -965,11 +963,7 @@ public class Game implements IGame {
     }
 
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
-        this.forAllTotalPlayers(player ->
-            {
-                player.sendTitle(title, subtitle, fadeIn, stay, fadeOut);
-            }
-        );
+        this.forAllTotalPlayers(player -> player.sendTitle(title, subtitle, fadeIn, stay, fadeOut));
     }
 
     protected void sendLevelTitle() {

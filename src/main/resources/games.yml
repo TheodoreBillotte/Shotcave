@@ -1,6 +1,10 @@
 normal:
   world: flat
   dungeon-height: 120
+
+  min-players: 1
+  max-players: 4
+
   lobby:
     spawn-offset:
       x: 35.5

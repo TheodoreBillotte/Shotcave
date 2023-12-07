@@ -43,18 +43,18 @@ public class GameDebug extends Game {
         this.players.add(gamePlayer);
     }
 
-    public void start() {
+    public boolean start() {
         // Call the start event
         GameStartEvent event = new GameStartEvent(this);
         Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) return;
+        if (event.isCancelled()) return false;
 
         Player host = this.host.getPlayer();
-        if (host == null) return;
+        if (host == null) return false;
 
         if (state != GameState.WAITING) {
             host.sendMessage(Text.get("game.already-started"));
-            return;
+            return false;
         }
 
         this.startTimeMillis = System.currentTimeMillis();
@@ -66,6 +66,7 @@ public class GameDebug extends Game {
         // Setup players
         setupPlayers();
         runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
+        return false;
     }
 
     protected void addGamePlayer(GamePlayer gamePlayer) {

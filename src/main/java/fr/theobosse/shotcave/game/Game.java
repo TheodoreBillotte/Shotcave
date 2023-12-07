@@ -485,10 +485,21 @@ public class Game implements IGame {
         return null;
     }
 
-    public void join(Player player) {
+    public boolean join(Player player) {
+        if (state != GameState.WAITING) {
+            Text.sendMessage(player, "game.cannot-join");
+            return false;
+        }
+
+        if (players.size() >= structure.getMaxPlayers()) {
+            Text.sendMessage(player, "game.cannot-join-full");
+            return false;
+        }
+
         addPlayer(player);
         teleportToGameLobby(player);
         player.setGameMode(GameMode.ADVENTURE);
+        return false;
     }
 
     public void spectate(Player player) {
@@ -557,23 +568,28 @@ public class Game implements IGame {
         ShotcaveGameManager.removeGameStatic(this);
     }
 
-    public void start() {
+    public boolean start() {
         // Call the start event
         GameStartEvent event = new GameStartEvent(this);
         Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) return;
+        if (event.isCancelled()) return false;
 
         Player host = this.host.getPlayer();
-        if (host == null) return;
+        if (host == null) return false;
         if (!generationDone) {
             queueStart = true;
             host.sendMessage(Text.get("game.generation-not-done"));
-            return;
+            return false;
         }
 
         if (state != GameState.WAITING) {
             host.sendMessage(Text.get("game.already-started"));
-            return;
+            return false;
+        }
+
+        if (players.size() < structure.getMinPlayers()) {
+            host.sendMessage(Text.get("game.not-enough-players"));
+            return false;
         }
 
         this.startTimeMillis = System.currentTimeMillis();
@@ -592,6 +608,7 @@ public class Game implements IGame {
         // Setup players
         setupPlayers();
         runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
+        return true;
     }
 
     protected void setupPlayers() {

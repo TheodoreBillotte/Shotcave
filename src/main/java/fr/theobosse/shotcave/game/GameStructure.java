@@ -33,6 +33,8 @@ public class GameStructure implements IGameStructure {
     private final int maxWeapons;
     private final boolean hasPlayerGlowing;
     private final Lobby lobby;
+    private final int minPlayers;
+    private final int maxPlayers;
 
     public GameStructure(ConfigurationSection section) {
         this.name = section.getName();
@@ -44,6 +46,8 @@ public class GameStructure implements IGameStructure {
         this.mobSpawnProtection = section.getInt("mob-spawn-protection", 2);
         this.maxWeapons = section.getInt("max-weapons", 3);
         this.hasPlayerGlowing = section.getBoolean("glowing", true);
+        this.minPlayers = section.getInt("min-players", 1);
+        this.maxPlayers = section.getInt("max-players", 4);
 
         this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
         this.equipments = new GameEquipment(this, section.getConfigurationSection("equipment"));
@@ -133,6 +137,14 @@ public class GameStructure implements IGameStructure {
 
     public int getMaxWeapons() {
         return maxWeapons;
+    }
+
+    public int getMaxPlayers() {
+        return maxPlayers;
+    }
+
+    public int getMinPlayers() {
+        return minPlayers;
     }
 
     public boolean hasPlayerGlowing() {

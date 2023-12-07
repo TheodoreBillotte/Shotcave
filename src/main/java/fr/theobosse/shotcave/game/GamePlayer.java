@@ -21,6 +21,7 @@ import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.object.armor.ArmorSlot;
 import fr.theobosse.shotcave.object.entity.GameAlly;
 import fr.theobosse.shotcave.tool.EntityUtil;
+import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -381,7 +382,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (player == null) return;
         GameMode gameMode = player.getGameMode();
         if (gameMode == GameMode.CREATIVE || gameMode == GameMode.SPECTATOR) return;
-        player.setHealth(health);
+        player.setHealth(new GameMath().clamp(health, 0, getMaxHealth()));
     }
 
     @Override

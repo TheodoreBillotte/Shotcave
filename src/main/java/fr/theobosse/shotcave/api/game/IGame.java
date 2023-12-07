@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.api.game;
 
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.Location;
@@ -99,11 +98,11 @@ public interface IGame {
     /////////////////////////////
 
     void teleportToLevel(Player player);
-    void join(Player player);
+    boolean join(Player player);
     void spectate(Player player);
     void leave(Player player);
     void disband(Player player);
-    void start();
+    boolean start();
     void restart();
     void end(boolean instant, EndCause cause);
     void victory();

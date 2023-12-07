@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.tool;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.level.Level;
 import org.bukkit.Bukkit;
@@ -54,6 +55,14 @@ public class VersionMapper {
     public static Level getNMSWorld(org.bukkit.World world) {
         try {
             return (Level) world.getClass().getMethod("getHandle").invoke(world);
+        } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static Entity getNMSEntity(org.bukkit.entity.Entity entity) {
+        try {
+            return (Entity) entity.getClass().getMethod("getHandle").invoke(entity);
         } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
             throw new RuntimeException(e);
         }

@@ -973,6 +973,9 @@ LaserDolphin:
     is-enemy: true
     is-headshottable: false
     loot-id: loot-generic
+    dolphin:
+      aggressive: true
+      can-drown: false
     spherical-shoot:
       weapon: LaserDolphinGun
       rays: 24

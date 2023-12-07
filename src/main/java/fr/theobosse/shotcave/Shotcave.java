@@ -17,14 +17,9 @@ import fr.theobosse.shotcave.generation.roomblock.ShopDisplayBlock;
 import fr.theobosse.shotcave.generation.roomblock.SkullBlock;
 import fr.theobosse.shotcave.generation.roomblock.SpawnerBlock;
 import fr.theobosse.shotcave.manager.*;
-import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.object.entity.module.*;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
-import fr.theobosse.shotcave.tests.TestAmountRange;
-import fr.theobosse.shotcave.tool.AmountRange;
 import fr.theobosse.shotcave.tool.Configs;
-import fr.theobosse.shotcave.tool.GameUtil;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.command.CommandExecutor;
@@ -157,6 +152,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("size", SizeEntityModule.class);
         GameEntityModuleManager.addModuleStatic("color", ColorableEntityModule.class);
         GameEntityModuleManager.addModuleStatic("bee", BeeEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("dolphin", DolphinEntityModule.class);
         GameEntityModuleManager.addModuleStatic("display", DisplayEntityModule.class);
 
         // SKILLS

@@ -177,7 +177,7 @@ EnemyShotgun:
   speed: 0.1
   bullet-speed: 8
   max-ammo: 45
-  damage: 2
+  damage: 8
   knockback: 1
   cooldown: 60
   range: 10.0

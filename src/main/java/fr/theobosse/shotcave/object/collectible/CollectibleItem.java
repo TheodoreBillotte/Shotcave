@@ -30,16 +30,18 @@ public class CollectibleItem extends Collectible {
     public boolean collect(Item item, Player player) {
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
-        CollectInfo collectInfo = this.giveItem(item, player);
-        if (collectInfo != null) {
-            // Call the event
-            GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(gamePlayer, this, collectInfo.amount());
-            Bukkit.getPluginManager().callEvent(event);
+        // Call the event
+        GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(gamePlayer, this, item.getItemStack().getAmount());
+        Bukkit.getPluginManager().callEvent(event);
 
-            item.remove();
-            return true;
-        }
-        return false;
+        if (event.isCancelled())
+            return false;
+
+        CollectInfo collectInfo = this.giveItem(item, player);
+        if (collectInfo == null)
+            return false;
+        item.remove();
+        return true;
     }
 
     @Override

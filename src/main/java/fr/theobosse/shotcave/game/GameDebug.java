@@ -20,9 +20,7 @@ public class GameDebug extends Game {
 
     public GameDebug(GameStructure structure, Player host, boolean queueStart) {
         super(structure, host, true);
-        Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
-            this.addGamePlayer(this.host);
-        });
+        Bukkit.getScheduler().runTask(Shotcave.instance, () -> this.addGamePlayer(this.host));
     }
 
     @Override

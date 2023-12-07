@@ -109,8 +109,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public double calculateDamageApplied(double damage, double points, double toughness, int resistance, int epf) {
         double withArmorAndToughness = damage * (1 - Math.min(20, Math.max(points / 5, points - damage / (2 + toughness / 4))) / 25);
         double withResistance = withArmorAndToughness * (1 - (resistance * 0.2));
-        double withEnchants = withResistance * (1 - (Math.min(20.0, epf) / 25));
-        return withEnchants;
+        return withResistance * (1 - (Math.min(20.0, epf) / 25));
     }
 
     @Override
@@ -339,7 +338,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         setArmor(armor.getSlot(), equipment, itemStack);
 
         return oldArmor;
-    };
+    }
 
     public void setArmor(ArmorSlot slot, EntityEquipment equipment, ItemStack itemStack) throws CannotWearArmorException {
         switch (slot) {

@@ -196,7 +196,7 @@ public class Game implements IGame {
             Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
                 Vector3f lobbyOffset = structure.getLobby().getSpawnOffset();
                 beginningStartTutorial = DisplayText.spawnFloatingText(
-                        dungeonLoc.clone().add(lobbyOffset.x + 2, lobbyOffset.y + -1, lobbyOffset.z + 2),
+                        dungeonLoc.clone().add(lobbyOffset.x + 2, lobbyOffset.y - 1, lobbyOffset.z + 2),
                         Text.get("game.nametag-start-tutorial")
                 );
                 addGamePlayer(this.host);

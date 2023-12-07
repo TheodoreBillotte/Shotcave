@@ -337,15 +337,9 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         }
 
         IGame game = attemptToGetGameToJoin(player, args);
-        if (game == null)
+        if (game == null || !game.join(player))
             return;
 
-        if (!game.getState().equals(GameState.WAITING)) {
-            player.sendMessage("§cThis game has already started !");
-            return;
-        }
-
-        game.join(player);
         game.getPlayers().forEach(gamePlayer -> {
             if (gamePlayer.getOfflinePlayer().getUniqueId().equals(player.getUniqueId()))
                 Text.sendMessageFormat(player, "command.game.join-game-you", game.getHost().getName());

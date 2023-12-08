@@ -78,6 +78,7 @@ public class GameScoreboard implements IGameScoreboard {
                 case REVIVING -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.reviving"));
                 case FAINTED -> newLines.add(player.getName() + "§r " + Text.format("game.sidebar.fainted", (int) (gamePlayer.getCorpse().getTimeLeftMillis()/1000) ));
                 case DEAD -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.dead"));
+                case OFFLINE -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.offline"));
                 default -> newLines.add(player.getName());
             }
         }

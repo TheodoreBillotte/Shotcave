@@ -636,7 +636,6 @@ SporeBoots:
   defense: 2
   speed: 5
 
-
 ########################### Healer Armor ################################
 
 HealerHelmet:
@@ -678,7 +677,6 @@ HealerLeggings:
       material: REDSTONE
   defense: 4
   speed: 5
-
 
 HealerBoots:
   item:

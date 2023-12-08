@@ -132,7 +132,7 @@ RedMushroomBoots:
 ########################### High Vis Armor ################################
 
 HighVisHelmet:
-  defense: 2
+  defense: 1
   speed: 5
   item:
     material: LEATHER_HELMET
@@ -146,8 +146,8 @@ HighVisHelmet:
       material: IRON
 
 HighVisChestplate:
-  defense: 4
-  speed: 15
+  defense: 5
+  speed: 12.5
   item:
     material: LEATHER_CHESTPLATE
     name: "§6High Visibility chestplate"
@@ -161,7 +161,7 @@ HighVisChestplate:
 
 HighVisLeggings:
   defense: 2
-  speed: 10
+  speed: 7.5
   item:
     material: LEATHER_LEGGINGS
     name: "§6High Visibility leggings"
@@ -274,7 +274,8 @@ RookieHelmet:
       r: 0
       g: 0
       b: 0
-  defense: 3
+  defense: 2
+  cooldown-reduction: 5
 
 RookieChestplate:
   item:
@@ -285,7 +286,7 @@ RookieChestplate:
       g: 0
       b: 0
   max-health: 4
-  defense: 7
+  defense: 6
 
 RookieLeggings:
   item:
@@ -295,7 +296,7 @@ RookieLeggings:
       r: 0
       g: 0
       b: 0
-  defense: 5
+  defense: 4
   speed: 5
 
 RookieBoots:
@@ -306,7 +307,8 @@ RookieBoots:
       r: 0
       g: 0
       b: 0
-  defense: 3
+  defense: 2
+  bullet-damage: 7.5
 
 ########################### Gunner Armor ################################
 
@@ -347,7 +349,7 @@ GunnerBoots:
     trim:
       pattern: RIB
       material: REDSTONE
-  defense: 1
+  defense: 2
   bullet-damage: 5
 
 ########################### Tactician Armor ################################
@@ -364,7 +366,7 @@ TacticianHelmet:
       pattern: WILD
       material: LAPIS
   defense: 2
-  cooldown-reduction: 5
+  cooldown-reduction: 2
 
 TacticianChestplate:
   item:
@@ -393,7 +395,7 @@ TacticianLeggings:
       pattern: WILD
       material: LAPIS
   defense: 4
-  cooldown-reduction: 7
+  cooldown-reduction: 5
 
 TacticianBoots:
   item:
@@ -406,7 +408,7 @@ TacticianBoots:
     trim:
       pattern: WILD
       material: LAPIS
-  defense: 1
+  defense: 2
   cooldown-reduction: 3
 
 ########################### Berserker Armor ################################
@@ -422,8 +424,8 @@ BerserkerHelmet:
     trim:
       pattern: DUNE
       material: QUARTZ
-  defense: 3
-#  defense-toughness: 1
+  defense: 2
+  #  defense-toughness: 1
   max-health: 2
   melee-damage: 5
 
@@ -438,8 +440,8 @@ BerserkerChestplate:
     trim:
       pattern: DUNE
       material: QUARTZ
-  defense: 8
-#  defense-toughness: 1
+  defense: 6
+  #  defense-toughness: 1
   max-health: 4
   melee-damage: 15
 
@@ -454,7 +456,7 @@ BerserkerLeggings:
     trim:
       pattern: DUNE
       material: QUARTZ
-  defense: 5
+  defense: 4
   max-health: 2
   melee-damage: 10
 
@@ -519,7 +521,7 @@ WizardLeggings:
   defense: 2
   speed: 10
   cooldown-reduction: 7
-  summon-life-duration: 30
+  summon-life-duration: 25
 
 WizardBoots:
   item:
@@ -576,3 +578,118 @@ DebugStrongChestplate:
   defense-toughness: 1000
 
 
+########################### Spore Armor ################################
+SporeHelmet:
+  item:
+    name: "§6Spore Helmet"
+    material: LEATHER_HELMET
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  defense: 2
+  speed: 5
+
+SporeChestplate:
+  item:
+    name: "§6Spore Chestplate"
+    material: LEATHER_CHESTPLATE
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  defense: 5
+  speed: 5
+
+
+SporeLeggings:
+  item:
+    name: "§6Spore Leggings"
+    material: LEATHER_LEGGINGS
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  defense: 4
+  speed: 5
+
+SporeBoots:
+  item:
+    name: "§6Spore Boots"
+    material: LEATHER_BOOTS
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  defense: 2
+  speed: 5
+
+
+########################### healer Armor ################################
+
+HealerHelmet:
+  item:
+    name: "§6Healer helmet"
+    material: LEATHER_HELMET
+    color:
+      r: 252
+      g: 209
+      b: 242
+    trim:
+      pattern: RAISER
+      material: REDSTONE
+  defense: 2
+
+HealerChestplate:
+  item:
+    name: "§6Healer Chestplate"
+    material: LEATHER_CHESTPLATE
+    color:
+      r: 255
+      g: 209
+      b: 242
+    trim:
+      pattern: SENTRY
+      material: REDSTONE
+  defense: 6
+
+HealerLeggings:
+  item:
+    name: "§6Healer Leggings"
+    material: LEATHER_LEGGINGS
+    color:
+      r: 255
+      g: 209
+      b: 242
+    trim:
+      pattern: RAISER
+      material: REDSTONE
+  defense: 4
+  speed: 5
+
+
+HealerBoots:
+  item:
+    name: "§6Healer Boots"
+    material: LEATHER_BOOTS
+    color:
+      r: 255
+      g: 209
+      b: 242
+    trim:
+      pattern: RAISER
+      material: REDSTONE
+  defense: 2
+  speed: 5

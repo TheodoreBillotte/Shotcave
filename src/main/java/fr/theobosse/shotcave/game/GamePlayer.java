@@ -99,7 +99,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         this.corpse = CorpseSummoner.onFaint(this);
 
         if (this.game.getPlayers().size() > 1)
-            this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), CorpseSummoner.FAINT_TIME_MILLIS / 1000));
+            this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), CorpseSummoner.DEF_FAINT_TIME_MILLIS / 1000));
         enableGhostMode();
 
         Bukkit.getPluginManager().callEvent(new GamePlayerFaintEvent(this, this.corpse));

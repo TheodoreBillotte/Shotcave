@@ -167,7 +167,6 @@ barrel:
 ########################### Enemy loot ################################
 
 loot-generic-light:
-  adaptive: true
   random-type: DROP
   entries:
     1:
@@ -176,7 +175,6 @@ loot-generic-light:
       probability: 5
 
 loot-generic:
-  adaptive: true
   random-type: DROP
   entries:
     1:
@@ -199,11 +197,11 @@ loot-boss:
     3:
       type: AMMO
       amount: 100
-      probability: 70 #g100
+      probability: 100
     4:
       type: MONEY
       amount: 10~20
-      probability: 70 #g100
+      probability: 100
 
 weapon-or-fireball-launcher:
   random-type: WEIGHTED
@@ -240,7 +238,6 @@ loot-boss-burning-skeleton:
 
 
 loot-miner-zombie:
-  adaptive: true
   entries:
     1:
       type: LOOT_TABLE
@@ -252,7 +249,6 @@ loot-miner-zombie:
       probability: 5
 
 loot-miner-skeleton:
-  adaptive: true
   entries:
     1:
       type: LOOT_TABLE
@@ -273,6 +269,20 @@ loot-shopkeeper:
       type: WEAPON
       weapon-type: RaspberryBlaster
       probability: 100
+
+loot-mushroomguy:
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-spore-armor
+      probability: 5
+    2:
+      type: LOOT_TABLE
+      loot-id: random-collectible
+      probability: 10
+
+      
+
 
 ########################### Random Armor groups ################################
 
@@ -307,7 +317,6 @@ random-medium-tier-armor:
       type: LOOT_TABLE
       loot-id: random-berserker-armor
       weight: 50
-
 ########################### Armor loot ################################
 
 random-rookie-armor:
@@ -454,4 +463,45 @@ random-high-vis-armor:
     4:
       type: ARMOR
       armor-type: HighVisBoots
+      weight: 50
+
+random-spore-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: SporeHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: SporeChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: SporeLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: SporeBoots
+      weight: 50
+      
+
+random-healer-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: armor
+      armor-type: HealerHelmet
+      weight: 50
+    2:
+      type: armor
+      armor-type: HealerChestplate
+      weight: 50
+    3:
+      type: armor
+      armor-type: HealerLeggings
+      weight: 50
+    4:
+      type: armor
+      armor-type: HealerBoots
       weight: 50

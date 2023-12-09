@@ -155,7 +155,7 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public ILootTableContainer getLootTableManager() {
+    public ILootTableContainer getLootTable() {
         return null;
     }
 

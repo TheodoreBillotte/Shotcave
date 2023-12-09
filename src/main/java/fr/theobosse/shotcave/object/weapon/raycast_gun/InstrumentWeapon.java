@@ -22,7 +22,7 @@ public class InstrumentWeapon extends RaycastGun {
     public InstrumentWeapon(ConfigurationSection section) {
         super(section);
 
-        this.spinParticle = Particle.valueOf(section.getString("particle.spin-type", "REDSTONE"));
+        this.spinParticle = Particle.valueOf(section.getString("particle.spin-type", "REDSTONE").toUpperCase());
         this.particleRotationRadius = section.getDouble("particle.rotation-radius", 0.5); // In meters
         this.particleRotationSpeed = 2 * Math.PI * section.getDouble("particle.rotation-speed", 0.1); // In turns per meter
 

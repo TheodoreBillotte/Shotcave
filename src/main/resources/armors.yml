@@ -314,7 +314,7 @@ RookieBoots:
 
 GunnerHelmet:
   item:
-    material: IRON_HELMET
+    material: GOLDEN_HELMET
     name: "§6Gunner Helmet"
     trim:
       pattern: RIB
@@ -324,7 +324,7 @@ GunnerHelmet:
 
 GunnerChestplate:
   item:
-    material: IRON_CHESTPLATE
+    material: GOLDEN_CHESTPLATE
     name: "§6Gunner Chestplate"
     trim:
       pattern: EYE
@@ -334,7 +334,7 @@ GunnerChestplate:
 
 GunnerLeggings:
   item:
-    material: IRON_LEGGINGS
+    material: GOLDEN_LEGGINGS
     name: "§6Gunner Leggings"
     trim:
       pattern: RIB
@@ -344,7 +344,7 @@ GunnerLeggings:
 
 GunnerBoots:
   item:
-    material: IRON_BOOTS
+    material: GOLDEN_BOOTS
     name: "§6Gunner Boots"
     trim:
       pattern: RIB
@@ -425,7 +425,7 @@ BerserkerHelmet:
       pattern: DUNE
       material: QUARTZ
   defense: 2
-  #  defense-toughness: 1
+#  defense-toughness: 1
   max-health: 2
   melee-damage: 5
 
@@ -441,7 +441,7 @@ BerserkerChestplate:
       pattern: DUNE
       material: QUARTZ
   defense: 6
-  #  defense-toughness: 1
+#  defense-toughness: 1
   max-health: 4
   melee-damage: 15
 
@@ -519,7 +519,6 @@ WizardLeggings:
       pattern: VEX
       material: AMETHYST
   defense: 2
-  speed: 10
   cooldown-reduction: 7
   summon-life-duration: 25
 
@@ -535,7 +534,6 @@ WizardBoots:
       pattern: VEX
       material: AMETHYST
   defense: 1
-  speed: 5
   cooldown-reduction: 3
   summon-life-duration: 15
 
@@ -590,9 +588,13 @@ SporeHelmet:
     trim:
       pattern: TIDE
       material: REDSTONE
+  revenge-effects:
+    poison:
+      probability: 15
+      duration: 40
   defense: 2
   speed: 5
-
+  
 SporeChestplate:
   item:
     name: "§6Spore Chestplate"
@@ -604,10 +606,14 @@ SporeChestplate:
     trim:
       pattern: TIDE
       material: REDSTONE
+  revenge-effects:
+    poison:
+      probability: 35
+      duration: 40
   defense: 5
   speed: 5
-
-
+  
+  
 SporeLeggings:
   item:
     name: "§6Spore Leggings"
@@ -619,9 +625,14 @@ SporeLeggings:
     trim:
       pattern: TIDE
       material: REDSTONE
+
+  revenge-effects:
+    poison:
+      probability: 25
+      duration: 40
   defense: 4
   speed: 5
-
+  
 SporeBoots:
   item:
     name: "§6Spore Boots"
@@ -633,11 +644,15 @@ SporeBoots:
     trim:
       pattern: TIDE
       material: REDSTONE
+  revenge-effects:
+    poison:
+      probability: 15
+      duration: 40
   defense: 2
   speed: 5
+  
 
-########################### Healer Armor ################################
-
+########################### healer Armor ################################
 HealerHelmet:
   item:
     name: "§6Healer helmet"
@@ -650,7 +665,10 @@ HealerHelmet:
       pattern: RAISER
       material: REDSTONE
   defense: 2
-
+  revive-reduction: 0.1
+  faint-time-bonus: 100
+    
+    
 HealerChestplate:
   item:
     name: "§6Healer Chestplate"
@@ -663,6 +681,8 @@ HealerChestplate:
       pattern: SENTRY
       material: REDSTONE
   defense: 6
+  revive-reduction: 0.3
+  faint-time-bonus: 300
 
 HealerLeggings:
   item:
@@ -677,6 +697,8 @@ HealerLeggings:
       material: REDSTONE
   defense: 4
   speed: 5
+  revive-reduction: 0.2
+  faint-time-bonus: 200
 
 HealerBoots:
   item:
@@ -691,3 +713,5 @@ HealerBoots:
       material: REDSTONE
   defense: 2
   speed: 5
+  revive-reduction: 0.1
+  faint-time-bonus: 100

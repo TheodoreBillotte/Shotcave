@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDropEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenDoorEvent;
 import fr.theobosse.shotcave.api.game.GameState;

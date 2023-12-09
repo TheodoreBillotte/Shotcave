@@ -38,9 +38,10 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
             }
             return true;
         } else if (armorName.charAt(0) == '/'){
-            playerSender.sendMessage("Matching regex " + armorName.substring(1, armorName.length()-1));
+            String re = armorName.substring(1);
+            playerSender.sendMessage("Matching regex " + re);
             for (String amKey: ArmorManager.armors.keySet()) {
-                if (amKey.matches(armorName.substring(1, armorName.length()-1)))
+                if (amKey.matches(re))
                     playerSender.getInventory().addItem(ArmorManager.armors.get(amKey).build());
             }
             return true;

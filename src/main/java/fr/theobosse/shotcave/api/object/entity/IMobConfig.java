@@ -13,7 +13,6 @@ import org.bukkit.entity.LivingEntity;
 import java.util.ArrayList;
 
 public interface IMobConfig {
-
     String getId();
     String getName();
     String getPassengerId();
@@ -49,7 +48,7 @@ public interface IMobConfig {
     void loadModule(Class<? extends GameEntityModule> moduleClass);
 
     EntityType getEntityType();
-    ILootTableContainer getLootTableManager();
+    ILootTableContainer getLootTable();
 
     IGameEntity spawn(Location loc, IGame game);
     IGameEntity spawn(Location loc, IGame game, boolean isImportant);

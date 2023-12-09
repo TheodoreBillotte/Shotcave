@@ -6,7 +6,7 @@ import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-public class GameEntityModuleEvents implements Listener {
+public class GameEntityModuleEvent implements Listener {
 
     @EventHandler
     public void onGameEntitySpawn(GameEntitySpawnEvent event) {

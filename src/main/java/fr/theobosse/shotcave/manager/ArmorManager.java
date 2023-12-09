@@ -130,24 +130,31 @@ public class ArmorManager {
     }
 
     private static double getArmorPropertySum(LivingEntity entity, Function<Armor, Double> damageFunction) {
-        double bulletDamage = 0;
+        double propertySum = 0;
+//        IGameLivingEntity gameLivEnt = EntityManager.getGameLivingEntityStatic(entity);
+//        if (gameLivEnt == null)
+//            return 0.0;
+//        for (Armor armor: gameLivEnt.getArmors()) {
+//            propertySum += damageFunction.apply(helmet);
+//        }
+//        return propertySum;
         Armor helmet = getHelmet(entity);
         if (helmet != null) {
-            bulletDamage += damageFunction.apply(helmet);
+            propertySum += damageFunction.apply(helmet);
         }
         Armor chestplate = getChestplate(entity);
         if (chestplate != null) {
-            bulletDamage += damageFunction.apply(chestplate);
+            propertySum += damageFunction.apply(chestplate);
         }
         Armor leggings = getLeggings(entity);
         if (leggings != null) {
-            bulletDamage += damageFunction.apply(leggings);
+            propertySum += damageFunction.apply(leggings);
         }
         Armor boots = getBoots(entity);
         if (boots != null) {
-            bulletDamage += damageFunction.apply(boots);
+            propertySum += damageFunction.apply(boots);
         }
-        return bulletDamage;
+        return propertySum;
     }
 
     public static double getBulletDamage(LivingEntity entity) {
@@ -174,9 +181,14 @@ public class ArmorManager {
     }
 
     public static double getSummonLifeDuration(LivingEntity entity) {
-        if (entity == null)
-            return 0;
         return getArmorPropertySum(entity, (IArmor::getSummonLifeDuration) );
+    }
+
+    public static double getReviveReduction(LivingEntity entity) {
+        return getArmorPropertySum(entity, (IArmor::getReviveReduction) );
+    }
+    public static double getFaintBonusMillis(LivingEntity entity) {
+        return getArmorPropertySum(entity, (IArmor::getFaintBonusMillis));
     }
 
     public static ArmorSlot getArmorSlot(Material material) {

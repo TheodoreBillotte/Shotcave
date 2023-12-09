@@ -27,7 +27,8 @@ public class SummonerGun extends ProjectileGun {
         if (subCategory == null) return;
 
         if (subCategory.equals("projectile")) {
-            ItemStack projectileSprite = new ItemStack(Material.valueOf(section.getString("projectile", "SNOWBALL")));
+            // FIXME: these are never used ?
+            ItemStack projectileSprite = new ItemStack(Material.valueOf(section.getString("projectile", "SNOWBALL").toUpperCase()));
             double projectileSpeed = section.getDouble("projectile-speed", 2);
         } else if (subCategory.equals("raycast")) {
             this.range = section.getDouble("range", 10);

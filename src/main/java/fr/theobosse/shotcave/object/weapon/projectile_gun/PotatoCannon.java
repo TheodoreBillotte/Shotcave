@@ -21,7 +21,7 @@ public class PotatoCannon extends ProjectileGun {
     public PotatoCannon(ConfigurationSection section) {
         super(section);
         this.specialShotCount = section.getInt("special-shot-count", 5);
-        this.specialShotMaterial = Material.valueOf(section.getString("special-shot-material", "POISONOUS_POTATO"));
+        this.specialShotMaterial = Material.valueOf(section.getString("special-shot-material", "POISONOUS_POTATO").toUpperCase());
         this.specialShotDamage = section.getDouble("special-shot-damage", this.getDamage() * 3);
     }
     @Override

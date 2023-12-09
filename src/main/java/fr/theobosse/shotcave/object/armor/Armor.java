@@ -1,18 +1,19 @@
 package fr.theobosse.shotcave.object.armor;
 
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.object.IArmor;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.tool.ItemBuilder;
-import fr.theobosse.shotcave.tool.ItemLore;
-import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -27,10 +28,13 @@ public class Armor extends ItemStack implements IArmor {
     private final double cooldownReduction;
     private final double attackSpeed;
     private final double summonLifeDuration;
+    private final double reviveReduction;
+    private final double faintBonusMillis;
     private final String id;
     private String name;
     private final List<String> lore;
     private final ArmorSlot slot;
+    private final ArrayList<GameEffectParameters> revengeEffects;
 
 
     public Armor(ConfigurationSection config) {
@@ -41,7 +45,7 @@ public class Armor extends ItemStack implements IArmor {
         if (!config.contains("item.material"))
             LoggerUtil.warning("Armor.<init>: armor '"+config.getName()+"' has no material provided");
         try {
-            material = Material.valueOf(config.getString("item.material", "BARRIER"));
+            material = Material.valueOf(config.getString("item.material", "BARRIER").toUpperCase());
         } catch (Exception e) {
             LoggerUtil.warning("Armor.<init>: armor '" + config.getName() + "' has invalid material.");
         }
@@ -60,7 +64,12 @@ public class Armor extends ItemStack implements IArmor {
         this.cooldownReduction = config.getDouble("cooldown-reduction", 0);
         this.attackSpeed = config.getDouble("attack-speed", 0);
         this.summonLifeDuration = config.getDouble("summon-life-duration", 0);
+        this.reviveReduction = config.getDouble("revive-reduction", 0.0);
+        this.faintBonusMillis = GameUtil.ticksToMillis(config.getInt("faint-time-bonus", 0));
+
         this.lore = config.getStringList("lore");
+
+        this.revengeEffects = ChemistryManager.buildEffectParameterList(config.getConfigurationSection("revenge-effects"));
 
         ConfigurationSection itemSection = config.getConfigurationSection("item");
 
@@ -117,6 +126,16 @@ public class Armor extends ItemStack implements IArmor {
         if (speed != 0) {
             itemLore.add(Text.format("armor.lore.speed", speed), 5);
             itemBuilder.setSpeed((speed / 100) * 0.2);
+        }
+        if (reviveReduction != 0) {
+            itemLore.add(Text.format("armor.lore.revive-reduction", 100*reviveReduction), 6);
+        }
+        if (reviveReduction != 0) {
+            itemLore.add(Text.format("armor.lore.faint-time-bonus", faintBonusMillis/1000.0), 6);
+        }
+        for (GameEffectParameters effectParams: this.revengeEffects) {
+            GameEffect effect = effectParams.effect();
+            itemLore.add(effect.getLoreText(effectParams), 7);
         }
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
@@ -175,6 +194,10 @@ public class Armor extends ItemStack implements IArmor {
         return speed;
     }
 
+    public double getReviveReduction() {
+        return reviveReduction;
+    }
+
     public String getName() {
         return name;
     }
@@ -185,5 +208,14 @@ public class Armor extends ItemStack implements IArmor {
 
     public ArmorSlot getSlot() {
         return slot;
+    }
+
+    public ArrayList<GameEffectParameters> getRevengeEffects() {
+        return revengeEffects;
+    }
+
+    @Override
+    public double getFaintBonusMillis() {
+        return faintBonusMillis;
     }
 }

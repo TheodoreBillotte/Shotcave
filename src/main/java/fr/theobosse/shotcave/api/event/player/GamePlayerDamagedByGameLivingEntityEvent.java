@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.event.Cancellable;
 
+// FIXME: name too short
 public class GamePlayerDamagedByGameLivingEntityEvent extends GamePlayerEvent implements Cancellable {
     private final IGameLivingEntity damager;
     private final double damage;

@@ -541,10 +541,10 @@ EnemyFireballLauncher:
 
 Knife:
   category: melee
-  damage: 5
+  damage: 3
   knockback: 1
   #  attack-speed: 0.1
-  cooldown: 8
+  cooldown: 16
   item:
     material: "STONE_SWORD"
 
@@ -554,7 +554,7 @@ IceSaber:
   damage: 4
   knockback: 1
   #  attack-speed: 0.1
-  cooldown: 8
+  cooldown: 16
   effects:
     frost:
       duration: 60
@@ -562,34 +562,10 @@ IceSaber:
     material: "DIAMOND_SWORD"
 
 
-Ice5:
-  category: melee
-  damage: 4
-  knockback: 1
-  #  attack-speed: 0.1
-  cooldown: 8
-  effects:
-    frost:
-      duration: 100
-  item:
-    material: "DIAMOND_SWORD"
-
-Ice1:
-  category: melee
-  damage: 4
-  knockback: 1
-  #  attack-speed: 0.1
-  cooldown: 8
-  effects:
-    frost:
-      duration: 20
-  item:
-    material: "DIAMOND_SWORD"
-
 FireSaber:
   category: melee
   damage: 5
-  cooldown: 8
+  cooldown: 16
   knockback: 1
   effects:
     burn:
@@ -599,8 +575,8 @@ FireSaber:
 
 MinerPickaxe:
   category: melee
-  damage: 7
-  cooldown: 8
+  damage: 5
+  cooldown: 16
   knockback: 1
   item:
     material: "STONE_PICKAXE"

@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.object.entity;
 
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
@@ -20,8 +21,10 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.exception.NotAGameLivingEntityException;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -37,6 +40,8 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -121,7 +126,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public ILootTableContainer getLootTableManager() {
-        return mobConfig.getLootTableManager();
+        return mobConfig.getLootTable();
     }
 
     @Override
@@ -232,6 +237,13 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     @Override
     public boolean isKillOnPassengerDeath() {
         return mobConfig.isKillOnPassengerDeath();
+    }
+
+
+    @Override
+    public void applyEffect(GameEffectParameters effectParameters) {
+        // TODO use GameEffectParameters's probability property
+        applyEffect(effectParameters.effect(), effectParameters.durationTicks());
     }
 
     @Override
@@ -518,6 +530,14 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             }
         }
 
+        // Revenge armor effects
+        if (reason == DamageReason.MELEE || reason == DamageReason.MELEE_WEAK || reason == DamageReason.ENTITY_MELEE) {
+            IGameLivingEntity gameAttacker = EntityManager.getGameLivingEntityStatic(attacker);
+            if (gameAttacker != null) {
+                this.applyRandomArmorRevengeEffects(gameAttacker);
+            }
+        }
+
         this.updateName();
 
         // Kill
@@ -587,6 +607,36 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
+    public void applyRandomArmorRevengeEffects(IGameLivingEntity victim) {
+        GameMath math = new GameMath(game.getRandom());
+        for (Armor armor: this.getArmors()) {
+            //ertetrertztet  + TODO use probability directly in applyEffect
+            for (GameEffectParameters effectParams: armor.getRevengeEffects()) {
+                if (math.randDoubleUnit() < effectParams.probability()) {
+                    victim.applyEffect(effectParams.effect(), effectParams.durationTicks());
+                }
+            }
+        }
+    }
+
+    @Override
+    public ArrayList<Armor> getArmors() {
+        ArrayList<Armor> armors = new ArrayList<>();
+        EntityEquipment equipment = getLivingEntity().getEquipment();
+        if (equipment == null)
+            return armors;
+
+        for (ItemStack itemStack: equipment.getArmorContents()) {
+            Armor armor = ArmorManager.getArmor(itemStack);
+            if (armor != null) {
+                armors.add(armor);
+            }
+        }
+
+        return armors;
+    }
+
+    @Override
     public double getHealth() {
         return data.getDouble("life");
     }
@@ -595,4 +645,5 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     public LivingEntity getLivingEntity() {
         return livingEntity;
     }
+
 }

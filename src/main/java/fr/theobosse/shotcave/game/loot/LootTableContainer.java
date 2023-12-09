@@ -53,7 +53,7 @@ public class LootTableContainer implements ILootTableContainer {
         RandomType randomType;
         String randomTypeName;
         if (configSection.contains("random-type")) {
-            randomType = RandomType.valueOf(configSection.getString("random-type"));
+            randomType = RandomType.valueOf(configSection.getString("random-type").toUpperCase());
             randomTypeName = configSection.getString("random-type");
         } else {
             randomType = RandomType.DROP;

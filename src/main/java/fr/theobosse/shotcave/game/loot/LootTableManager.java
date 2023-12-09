@@ -14,9 +14,15 @@ public class LootTableManager {
     public static ILootEntry getLootEntry(ConfigurationSection lootConfig) {
         // Load loot entry
         if (!lootConfig.contains("type"))
-            LoggerUtil.warning("LootEntry.getLootEntry: no type found, defaulting to item");
+            LoggerUtil.warning("LootTableManager.getLootEntry: no type found, defaulting to item");
 
-        LootType lootType = LootType.valueOf(lootConfig.getString("type", "item"));
+        LootType lootType;
+        try {
+            lootType = LootType.valueOf(lootConfig.getString("type", "item").toUpperCase());
+        } catch (Exception e) {
+            lootType = LootType.EMPTY;
+            LoggerUtil.warning("LootTableManager.getLootEntry: loot type '" + lootConfig.getString("type", "[NONE DEFINED]") + "' invalid");
+        }
 
         switch (lootType) {
             case EMPTY -> {

@@ -27,7 +27,7 @@ public class SkullBlock implements IRoomBlock {
         Block block = loc.getBlock();
         block.setType(split[0].equals("skull") ? Material.PLAYER_HEAD : Material.PLAYER_WALL_HEAD);
         Rotatable rotatable = (Rotatable) block.getBlockData();
-        rotatable.setRotation(BlockFace.valueOf(split[1]));
+        rotatable.setRotation(BlockFace.valueOf(split[1].toUpperCase()));
         block.setBlockData(rotatable);
         if (split.length == 2)
             return;

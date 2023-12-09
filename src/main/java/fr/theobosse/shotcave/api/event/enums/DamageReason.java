@@ -14,7 +14,7 @@ public enum DamageReason {
     EXPLOSION,
     NATURAL,
     FROST,
-    NONPLAYER,
+    ENTITY_MELEE,
     PROJECTILE,
     POISON,
     /**

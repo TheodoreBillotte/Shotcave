@@ -24,7 +24,7 @@ public class ParticleEntityModule extends GameEntityUpdateModule {
     public void onLoad() {
         Particle particleValue;
         try {
-            particleValue = Particle.valueOf(getSection().getString("type"));
+            particleValue = Particle.valueOf(getSection().getString("type", "FLAME").toUpperCase());
         } catch (IllegalArgumentException e) {
             particleValue = null;
             LoggerUtil.warning("Invalid particle type: " + getSection().getString("type"));

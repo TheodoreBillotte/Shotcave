@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 
-public class EnemiesEvent implements Listener {
+public class EntityEvent implements Listener {
 
     @EventHandler
     public void onArrowHit(EntityDamageByEntityEvent event) {
@@ -47,7 +47,7 @@ public class EnemiesEvent implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOW)
-    public void enemyDamaged(EntityDamageEvent event) {
+    public void entityDamaged(EntityDamageEvent event) {
         if (event.isCancelled()) return;
 
         Entity victim = event.getEntity();
@@ -81,7 +81,6 @@ public class EnemiesEvent implements Listener {
     }
 
     private boolean onEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Entity victim, double damage) {
-
         IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntityStatic(victim);
         IGameLivingEntity damagerGameLivEnt = EntityManager.getGameLivingEntityStatic(event.getDamager());
 
@@ -103,9 +102,8 @@ public class EnemiesEvent implements Listener {
 
         // Check if damager has a weapon
         IWeapon weapon = WeaponConfigManager.getWeaponStatic(damager);
-
         if (weapon == null) {
-            victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.NONPLAYER, null, false);
+            victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.ENTITY_MELEE, null, false);
             return true;
         }
 

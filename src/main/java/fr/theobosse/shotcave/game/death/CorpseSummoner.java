@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.game.death;
 
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -17,14 +18,13 @@ import org.bukkit.util.Vector;
 
 
 public class CorpseSummoner {
-    public static final double FAINT_TIME_MILLIS = 30_000;
-    public static final double REVIVE_TIME_MILLIS = 5_000;
+    public static final double DEF_FAINT_TIME_MILLIS = 30_000;
+    public static final double DEF_REVIVE_TIME_MILLIS = 5_000;
 
     public static Corpse onFaint(IGamePlayer gamePlayer) {
-
         Player player = gamePlayer.getPlayer();
         if (player == null) {
-            LoggerUtil.warning("Player " + gamePlayer.getOfflinePlayer().getName() + " is not online");
+            LoggerUtil.warning("CorpseSummoner.onFaint: Player " + gamePlayer.getOfflinePlayer().getName() + " is not online");
             return null;
         }
 
@@ -33,7 +33,7 @@ public class CorpseSummoner {
 
         ArmorStand corpse = summonArmorStand(deathLocation, gamePlayer);
         if (corpse == null) {
-            LoggerUtil.warning("Corpse of player " + gamePlayer.getOfflinePlayer().getName() + " is null");
+            LoggerUtil.warning("CorpseSummoner.onFaint: Corpse of player " + gamePlayer.getOfflinePlayer().getName() + " is null");
             return null;
         }
 
@@ -41,15 +41,17 @@ public class CorpseSummoner {
         dataContainer.setString("type", "corpse");
         dataContainer.setString("player", player.getUniqueId().toString());
         dataContainer.setDouble("death-time", System.currentTimeMillis());
+        long faintDuration = (long) (DEF_REVIVE_TIME_MILLIS + ArmorManager.getFaintBonusMillis(player));
+        dataContainer.setLong("faint-duration", faintDuration);
 
-        return new Corpse(gamePlayer, corpse, deathTime, deathLocation);
+        return new Corpse(gamePlayer, corpse, deathTime, faintDuration, deathLocation);
     }
 
     private static ArmorStand summonArmorStand(Location location, IGamePlayer player) {
         assert location.getWorld() != null;
         Player bukkitPlayer = player.getPlayer();
         if (bukkitPlayer == null) {
-            LoggerUtil.warning("Player " + player.getOfflinePlayer().getName() + " is not online");
+            LoggerUtil.warning("CorpseSummoner.onFaint: Player " + player.getOfflinePlayer().getName() + " is not online");
             return null;
         }
 

@@ -1,11 +1,13 @@
 package fr.theobosse.shotcave.api.object.entity;
 
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.object.armor.Armor;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -23,6 +25,8 @@ public interface IGameLivingEntity extends IGameEntity {
     double getSpeed();
     double getMaxHealth();
 
+    // TODO use GameEffectParameters's probability property
+    void applyEffect(GameEffectParameters effectParameters);
     void applyEffect(GameEffect effect, int durationTicks);
     void updateEffects();
     boolean hasEffect(String effectID);
@@ -49,6 +53,8 @@ public interface IGameLivingEntity extends IGameEntity {
     List<GameEffect> getEffects();
 
     void initHPBar();
+
+    ArrayList<Armor> getArmors();
 
     double getHealth();
     double getKnockback();
@@ -99,4 +105,6 @@ public interface IGameLivingEntity extends IGameEntity {
     boolean checkHeadshot(Location hitLocation);
 
     boolean isKillOnPassengerDeath();
+
+    void applyRandomArmorRevengeEffects(IGameLivingEntity victim);
 }

@@ -29,7 +29,7 @@ public class ProjectileGun extends Gun {
 
 //        this.projectileMaterial = Material.valueOf(section.getString("projectile-material", "SNOWBALL"));
 //
-        this.projectileType = EntityType.valueOf(section.getString("projectile.type", "SNOWBALL"));
+        this.projectileType = EntityType.valueOf(section.getString("projectile.type", "SNOWBALL").toUpperCase());
         this.projectileSpeed = section.getDouble("projectile.speed", 2);
         this.projectileDamage = section.getDouble("damage", 0);
     }

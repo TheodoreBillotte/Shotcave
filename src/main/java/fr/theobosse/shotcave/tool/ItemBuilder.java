@@ -69,7 +69,7 @@ public class ItemBuilder {
 
         if (section.contains("flags"))
             for (String f : section.getStringList("flags")) {
-                flags.add(ItemFlag.valueOf(f));
+                flags.add(ItemFlag.valueOf(f.toUpperCase()));
             }
 
         if (section.contains("enchantments")) {

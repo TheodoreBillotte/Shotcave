@@ -29,7 +29,7 @@ public class FrostEffect extends GameEffect {
 
         this.damage = config.getDouble("damage", 1);
         this.slownessAmplifier = config.getInt("slowness", 2);
-        this.block = Material.valueOf(config.getString("block", "ICE"));
+        this.block = Material.valueOf(config.getString("block", "ICE").toUpperCase());
     }
 
     @Override

@@ -202,7 +202,11 @@ public class ChemistryManager implements IChemistryManager {
         for (String effectName: effectsConfig.getKeys(false)) {
             ConfigurationSection effectConfig = effectsConfig.getConfigurationSection(effectName);
             assert effectConfig != null;
-            effectsList.add(new GameEffectParameters(getEffectStatic(effectName), effectConfig.getInt("duration", 20)));
+            effectsList.add(new GameEffectParameters(
+                    getEffectStatic(effectName),
+                    effectConfig.getInt("duration", 20),
+                    effectConfig.getDouble("probability", 1.0)
+            ));
         }
         return effectsList;
     }

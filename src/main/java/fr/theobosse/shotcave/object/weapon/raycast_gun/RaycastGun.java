@@ -36,7 +36,7 @@ public class RaycastGun extends Gun {
         this.rangeRandomness = section.getDouble("range-randomness");
         this.bulletSpeed = section.getDouble("bullet-speed", 0f);
 
-        this.rayParticle = Particle.valueOf(section.getString("particle.type", "REDSTONE"));
+        this.rayParticle = Particle.valueOf(section.getString("particle.type", "REDSTONE").toUpperCase());
         this.particleSpacing = section.getDouble("particle.spacing", 0.1f);
         this.particleSize = section.getDouble("particle.size", 0.5f);
         this.particleColor = Color.fromRGB(

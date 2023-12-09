@@ -23,6 +23,7 @@ public interface IArmor {
     double getAttackSpeed();
     double getMaxHealth();
     double getSpeed();
+    double getReviveReduction();
 
 
       /////////////////////////////
@@ -31,4 +32,5 @@ public interface IArmor {
 
     ItemStack build();
 
+    double getFaintBonusMillis();
 }

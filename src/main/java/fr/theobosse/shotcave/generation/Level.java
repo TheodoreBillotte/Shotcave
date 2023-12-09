@@ -47,7 +47,7 @@ public class Level implements ILevel {
         this.worldLevelName = section.getString("world-level-name", "");
         this.worldNameId = "world." + section.getString("world", "world");
         this.worldTime = (long) section.getDouble("world-time", 1000);
-        this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE"));
+        this.wallPattern = WallPattern.valueOf(section.getString("wall-pattern", "PERLIN_NOISE").toUpperCase());
         this.endKillPercentage = section.getDouble("end-kill-percentage", 95);
         this.noiseGenerator = new PerlinNoiseGenerator(42);
         this.isBranchImportant = section.getBoolean("branch-important", false);

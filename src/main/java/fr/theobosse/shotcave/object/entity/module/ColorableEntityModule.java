@@ -25,7 +25,7 @@ public class ColorableEntityModule extends GameEntityModule {
             c = null;
         else
             try {
-                c = DyeColor.valueOf(colorStr);
+                c = DyeColor.valueOf(colorStr.toUpperCase());
             } catch (Exception ignored) {
                 c = null;
                 LoggerUtil.warning("ColorableEntityModule :: Color " + colorStr + " not found");

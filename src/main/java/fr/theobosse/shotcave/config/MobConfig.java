@@ -51,7 +51,7 @@ public class MobConfig implements IMobConfig {
     private final boolean isBaby;
     private final boolean isInvisible;
     private final boolean hasAI;
-    private final LootTableContainer lootTableManager;
+    private final LootTableContainer lootTable;
     private final double knockback;
     private final String passengerId;
     private final boolean showHP;
@@ -72,7 +72,7 @@ public class MobConfig implements IMobConfig {
 
         this.id = config.getCurrentPath();
         this.name = Text.get("enemy." + this.id);
-        this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG"));
+        this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG").toUpperCase());
 
         this.isEnemy = config.getBoolean("is-enemy", true);
 
@@ -100,7 +100,7 @@ public class MobConfig implements IMobConfig {
         this.elements = ChemistryManager.getElementsStatic(config.getStringList("elements"));
 
         try {
-            particleValue = Particle.valueOf(config.getString("particle", "null"));
+            particleValue = Particle.valueOf(config.getString("particle", "null").toUpperCase());
         } catch (IllegalArgumentException ignored) {
             particleValue = null;
         }
@@ -111,9 +111,10 @@ public class MobConfig implements IMobConfig {
         if (config.contains("loot-id")) {
             ConfigurationSection lootConfig = LootTableManager.getLootTableConfigById(config.getString("loot-id"));
             assert lootConfig != null;
-            this.lootTableManager = new LootTableContainer(lootConfig);
+            this.lootTable = new LootTableContainer(lootConfig);
         } else {
-            this.lootTableManager = new LootTableContainer();
+            LoggerUtil.warning("MobConfig.<init>: No loot table defined for '" +this.id + "'");
+            this.lootTable = new LootTableContainer();
         }
     }
 
@@ -361,8 +362,8 @@ public class MobConfig implements IMobConfig {
         return entityType;
     }
 
-    public LootTableContainer getLootTableManager() {
-        return lootTableManager;
+    public LootTableContainer getLootTable() {
+        return lootTable;
     }
 
     public double getRange() {

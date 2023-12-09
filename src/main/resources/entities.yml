@@ -236,6 +236,7 @@ Slime:
   size: 3
   is-enemy: true
   is-headshottable: false
+  loot-id: loot-generic
   death-spawn:
     mob-id: SlimeSmall
     amount: 2~4
@@ -250,6 +251,7 @@ SlimeBig:
   size: 4
   is-enemy: true
   is-headshottable: false
+  loot-id: loot-generic
   death-spawn:
     mob-id: Slime
     amount: 2~4
@@ -266,7 +268,7 @@ MushroomGuy:
     mob-id: MushroomSpore
     spawn-chance: 0.5
     amount: 1
-  loot-id: loot-generic
+  loot-id: loot-mushroomguy
   equipment:
     main:
       type: ITEM
@@ -348,7 +350,6 @@ MushroomJockey:
   is-enemy: true
   loot-id: loot-generic
   passenger: MushroomSkeleton
-  kill-on-passenger-death: true
 
 ManEatingPlant:
   hp: 20
@@ -674,7 +675,6 @@ HoglinJockey:
   is-enemy: true
   loot-id: loot-generic
   passenger: Piglin
-  kill-on-passenger-death: false
 
 GlowSquid:
   hp: 80
@@ -719,7 +719,7 @@ Drowned:
   knockback: 0.3
   entity-type: GUARDIAN
   is-enemy: true
-  is-headshottable: false
+  is-headshottable: true
   loot-id: loot-generic
 
 ##############################################################################################
@@ -964,18 +964,15 @@ BabySlimeSpore:
   lifespan: 250
 
 LaserDolphin:
-    hp: 150
-    name: "§4Laser Dolphin"
-    damage: 12
-    speed: 3
-    knockback: 0.3
-    entity-type: DOLPHIN
-    is-enemy: true
-    is-headshottable: false
-    loot-id: loot-generic
-    dolphin:
-      agressive: true
-      can-drown: false
-    spherical-shoot:
-      weapon: LaserDolphinGun
-      rays: 24
+  hp: 150
+  name: "§4Laser Dolphin"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: DOLPHIN
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+  spherical-shoot:
+    weapon: LaserDolphinGun
+    rays: 24

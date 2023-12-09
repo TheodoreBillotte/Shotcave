@@ -5,7 +5,9 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerRevivingEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.game.death.ICorpseRunnable;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -28,13 +30,14 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
     private final ArmorStand armorStand;
     private final ArmorStand progressBar;
     private final double deathTime;
+    private final long faintDuration;
     private final Location deathLocation;
     private final HashMap<IGamePlayer, Long> revivingPlayers;
     private final ItemStack[] inventory;
 
     private final IGame game;
 
-    public CorpseRunnable(IGamePlayer player, ArmorStand armorStand, double deathTime, Location deathLocation) {
+    public CorpseRunnable(IGamePlayer player, ArmorStand armorStand, double deathTime, long faintDuration, Location deathLocation) {
         this.faintedPlayer = player;
         this.game = player.getGame();
         this.playerUUID = player.getOfflinePlayer().getUniqueId();
@@ -44,6 +47,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
 
         this.deathTime = deathTime;
         this.deathLocation = deathLocation;
+        this.faintDuration = faintDuration;
 
         this.revivingPlayers = new HashMap<>();
         for (IGamePlayer onlinePlayer : game.getPlayers()) {
@@ -67,7 +71,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
         this.cancel();
     }
     public double getTimeLeftMillis() {
-        return CorpseSummoner.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
+        return this.faintDuration - (System.currentTimeMillis() - deathTime);
     }
 
     @Override
@@ -78,7 +82,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
             return;
         }
 
-        double remainingTime = CorpseSummoner.FAINT_TIME_MILLIS - (System.currentTimeMillis() - deathTime);
+        double remainingTime = getTimeLeftMillis();
 
         // Get nearby sneaking players
         ArrayList<IGamePlayer> nearbySneakingPlayers = new ArrayList<>();
@@ -108,7 +112,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
             if (playerReviveBeginning != -1L && reviver != null && !reviver.isGhost()) {
                 hasPlayerReviving = true;
                 double reviveProgress = System.currentTimeMillis() - playerReviveBeginning;
-                String reviveProgressBar = UIManager.getBar(reviveProgress, CorpseSummoner.REVIVE_TIME_MILLIS, 30);
+                String reviveProgressBar = UIManager.getBar(reviveProgress, getReviveTimeMillis(reviver), 30);
 
                 // Set title for reviver
                 Player playerReviver = reviver.getPlayer();
@@ -123,7 +127,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
                 }
 
                 // Revive fainted player
-                if (reviveProgress >= CorpseSummoner.REVIVE_TIME_MILLIS) {
+                if (reviveProgress >= getReviveTimeMillis(reviver)) {
                     faintedPlayer.setState(PlayerState.ALIVE);
                     revivePlayer(reviver);
                     this.stop();
@@ -157,6 +161,10 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
 
             this.stop();
         }
+    }
+
+    private double getReviveTimeMillis(IGamePlayer reviver) {
+        return CorpseSummoner.DEF_REVIVE_TIME_MILLIS * (1 - ArmorManager.getReviveReduction(reviver.getLivingEntity()));
     }
 
     public void revivePlayer(IGamePlayer reviver) {
@@ -205,16 +213,16 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
 
         } else {
             progressBar.setCustomName(
-                    Text.format(
-                            "game.progress-death-seconds",
-                            String.format("%.2f", Math.max(0, remainingTime / 1000)),
-                            UIManager.getBar(
-                                    (int) Math.max(0, remainingTime * 5),
-                                    (int) (CorpseSummoner.FAINT_TIME_MILLIS * 5),
-                                    20,
-                                    (remainingTime <= CorpseSummoner.FAINT_TIME_MILLIS * 0.2) ? "§c" : "§f"
-                            )
+                Text.format(
+                    "game.progress-death-seconds",
+                    String.format("%.2f", Math.max(0, remainingTime / 1000)),
+                    UIManager.getBar(
+                        Math.max(0, remainingTime),
+                        this.faintDuration,
+                        20,
+                        (remainingTime <= this.faintDuration * 0.2) ? "§c" : "§f"
                     )
+                )
             );
         }
     }

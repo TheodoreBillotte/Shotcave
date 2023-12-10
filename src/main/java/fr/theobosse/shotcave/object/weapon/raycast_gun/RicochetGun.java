@@ -19,9 +19,8 @@ public class RicochetGun extends RaycastGun  {
     public RicochetGun(ConfigurationSection section) {
         super(section);
 
-        this.numberOfRicochet = section.getInt("number-of-ricochet", 3) - 1;
-        this.ricochetRange = section.getDouble("number-of-ricochet", 3);
-
+        this.numberOfRicochet = section.getInt("ricochet-amount", 3);
+        this.ricochetRange = section.getDouble("ricochet-range", 3);
     }
 
     @Override

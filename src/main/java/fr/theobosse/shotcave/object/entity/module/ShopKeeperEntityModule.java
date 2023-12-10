@@ -4,23 +4,15 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.object.entity.GameLivingEntity;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 
-public class ShopKeeperEntityModule extends GameEntityModule {
-    private IWeapon weapon;
+public class ShopKeeperEntityModule extends ShootEntityModule {
 
     public ShopKeeperEntityModule(ConfigurationSection section) {
         super(section);
-    }
-
-    @Override
-    public void onLoad() {
-        this.weapon = WeaponConfigManager.getWeaponStatic(getSection().getString("weapon", "none"));
     }
 
     @Override
@@ -51,5 +43,13 @@ public class ShopKeeperEntityModule extends GameEntityModule {
             entity.getEquipment().setItemInMainHand(weapon.build());
         event.getGameLivingEntity().setShowHP(true);
         event.getGameLivingEntity().setBaseSpeed();
+    }
+
+    @Override
+    public void onUpdate(IGameEntity gameEntity) {
+        if (!gameEntity.getDataContainer().getBoolean("is-mad"))
+            return;
+
+        super.onUpdate(gameEntity);
     }
 }

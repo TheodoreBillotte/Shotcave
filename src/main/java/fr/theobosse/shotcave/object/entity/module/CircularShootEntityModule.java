@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.object.weapon.bullet.RaycastTravellingBullet;
+import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
@@ -19,7 +19,7 @@ import org.joml.Vector2i;
 import org.joml.Vector3f;
 
 public class CircularShootEntityModule extends GameEntityUpdateModule {
-    private RaycastGun weapon = null;
+    private Gun weapon = null;
     private int cooldown;
     private double range;
     private Vector2i rays;
@@ -32,16 +32,15 @@ public class CircularShootEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection();
-        IWeapon wp = WeaponConfigManager.getWeaponStatic(section.getString("shoot"));
-        if (wp instanceof RaycastGun gun) {
+        IWeapon wp = WeaponConfigManager.getWeaponStatic(section.getString("weapon"));
+        if (wp instanceof Gun gun)
             this.weapon = gun;
-        }
 
         if (weapon == null) {
-            LoggerUtil.warning("Weapon " + section.getString("shoot") + " not found");
+            LoggerUtil.warning("The Gun " + section.getString("weapon") + " not found");
         } else {
             this.cooldown = weapon.getCooldown();
-            this.range = weapon.getRange();
+            this.range = (weapon instanceof RaycastGun ray) ? ray.getRange() : section.getDouble("range", 10.0d);
         }
 
         this.rays = ConfigUtils.getRangeInt(section, "rays", 8);
@@ -58,22 +57,13 @@ public class CircularShootEntityModule extends GameEntityUpdateModule {
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
         if (target == null) return;
         mobLocation.add(offset.x, offset.y, offset.z);
-
-        mobLocation = GameUtil.getLocationPointingAt(mobLocation, target.getEntity());
         GameMath math = new GameMath(gameEntity.getGame());
 
         double step = Math.PI * 2 / math.randInt(rays);
 
         for (double angle = 0; angle < Math.PI * 2; angle += step) {
             Vector shootDirection = new Vector(Math.cos(angle), 0, Math.sin(angle));
-
-            new RaycastTravellingBullet(
-                    mobLocation,
-                    shootDirection,
-                    range,
-                    weapon,
-                    mob
-            );
+            weapon.shoot(mob, shootDirection);
         }
     }
 }

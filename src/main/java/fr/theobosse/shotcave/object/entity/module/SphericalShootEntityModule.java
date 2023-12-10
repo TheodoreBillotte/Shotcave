@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.object.weapon.bullet.RaycastTravellingBullet;
+import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
@@ -18,7 +18,7 @@ import org.joml.Vector2i;
 import org.joml.Vector3f;
 
 public class SphericalShootEntityModule extends GameEntityUpdateModule {
-    private RaycastGun weapon = null;
+    private Gun weapon = null;
     private int cooldown = 0;
     private double range;
     private Vector2i rays;
@@ -33,15 +33,15 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
         ConfigurationSection section = getSection();
         IWeapon wp = WeaponConfigManager.getWeaponStatic(section.getString("weapon"));
 
-        if (wp instanceof RaycastGun gun) {
+        if (wp instanceof Gun gun) {
             this.weapon = gun;
         }
 
         if (weapon == null) {
-            LoggerUtil.warning("Weapon " + section.getString("weapon") + " not found");
+            LoggerUtil.warning("The gun " + section.getString("weapon") + " was not found");
         } else {
             this.cooldown = weapon.getCooldown();
-            this.range = weapon.getRange();
+            this.range = (weapon instanceof RaycastGun ray) ? ray.getRange() : section.getDouble("range", 10.0d);
         }
 
         this.rays = ConfigUtils.getRangeInt(section, "rays", 8);
@@ -62,14 +62,7 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
         int rays = math.randInt(this.rays);
 
         for (int i = 0; i < rays; i++) {
-            mobLocation.setDirection(math.gaussianVector());
-            new RaycastTravellingBullet(
-                    mobLocation,
-                    mobLocation.getDirection(),
-                    range,
-                    weapon,
-                    mob
-            );
+            weapon.shoot(mob, math.gaussianVector());
         }
     }
 }

@@ -89,7 +89,7 @@ BeeBossDartGun:
   category: raycast
   max-ammo: 100
   bullet-speed: 4
-  damage: 1
+  damage: 6
   knockback: 1
   cooldown: 1
   range: 20.0
@@ -525,7 +525,7 @@ EnemyFireballLauncher:
     type: FIREBALL
     speed: 0.75
   max-ammo: 150
-  damage: 3
+  damage: 5
   cooldown: 60
   knockback: 1
   item:

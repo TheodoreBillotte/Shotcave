@@ -3,13 +3,11 @@ package fr.theobosse.shotcave.game;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.api.object.entity.*;
-import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.api.object.entity.IGameAlly;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.MobConfigManager;
-import fr.theobosse.shotcave.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -75,22 +73,6 @@ public class GameRunnable extends BukkitRunnable {
                     IGameLivingEntity newTarget = GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange());
                     if (newTarget != null)
                         mob.setTarget(newTarget.getLivingEntity());
-                }
-            }
-
-            // Make enemies use guns
-            if (entity instanceof Mob mob && mob.getEquipment() != null) {
-                IWeapon weapon = WeaponConfigManager.getWeaponStatic(mob);
-                IDataContainer weaponData = WeaponConfigManager.getWeaponDataStatic(mob.getEquipment().getItemInMainHand());
-                IDataContainer entityData = MobConfigManager.getDataStatic(entity);
-
-                if (weapon instanceof Gun gun && weaponData != null && mob.getTarget() != null) {
-                    entityData.sub("gun-cooldown", deltaTimeTicks);
-                    if (entityData.getInt("gun-cooldown") <= 0) {
-                        gun.shoot(mob);
-                        weaponData.setInt("ammo", 999999);
-                        entityData.add("gun-cooldown", weapon.getCooldown());
-                    }
                 }
             }
 

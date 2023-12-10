@@ -847,7 +847,7 @@ ShopKeeper:
   show-hp-after-damage: true
   knockback: 0.3
   shopkeeper:
-    weapon: EnemyShotgun
+    shoot: EnemyShotgun
   speed: 2
   damage: 6
   entity-type: VINDICATOR

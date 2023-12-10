@@ -1,17 +1,18 @@
 package fr.theobosse.shotcave.object.weapon;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.sounds.ISoundPlayer;
 import fr.theobosse.shotcave.api.object.weapons.IGun;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.ItemLore;
@@ -87,68 +88,66 @@ public abstract class Gun extends Weapon implements IGun {
     }
 
     public boolean shoot(LivingEntity shooter) {
-        if (shooter.getEquipment() == null)
-            return false;
+        return shoot(shooter, shooter.getLocation().getDirection());
+    }
 
-        ItemStack itemStack = shooter.getEquipment().getItemInMainHand();
-        IDataContainer container = WeaponConfigManager.getWeaponDataStatic(shooter);
-        if (container == null) {
-            return false;
-        }
-
-        String id = container.getString("id");
-        if (!(WeaponConfigManager.getWeaponStatic(id) instanceof Gun weapon))
-            return false;
-
+    public boolean shoot(LivingEntity shooter, Vector direction) {
         IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(shooter);
-        Location playerLocation = shooter.getLocation();
+        Location shooterLocation = shooter.getLocation();
+
+        int ammo;
+        ItemStack itemStack;
 
         // check for Cooldown and Ammo
         if (shooter instanceof Player player) {
-            if (player.getCooldown(itemStack.getType()) > 0 || weaponDataContainer == null)
+            if (weaponDataContainer == null)
                 return false;
+
+            itemStack = player.getInventory().getItemInMainHand();
+            if (player.getCooldown(itemStack.getType()) > 0)
+                return false;
+
+            ammo = weaponDataContainer.getInt("ammo");
+            if (ammo < getAmmoPerShot()) {
+                noAmmoSound.play(shooterLocation);
+                return false;
+            }
+
+            // Remove ammo
+            weaponDataContainer.sub("ammo", getAmmoPerShot());
+
+            // Update lore
+            this.update(itemStack);
+            player.setCooldown(itemStack.getType(), (int) Math.max((getCooldown() * (1 - ArmorManager.getCooldownReduction(shooter) / 100)), 0));
+        } else {
+            ammo = -1;
+            itemStack = null;
         }
 
-        if (weaponDataContainer == null)
-            return false;
-
-        int ammo = weaponDataContainer.getInt("ammo");
-        if (ammo < weapon.getAmmoPerShot()) {
-            weapon.noAmmoSound.play(playerLocation);
-            return false;
-        }
-
-        // Remove ammo
-        weaponDataContainer.sub("ammo", weapon.getAmmoPerShot());
-
-        // Update lore
-        this.update(itemStack);
         IGame game = ShotcaveGameManager.getGameStatic(shooter);
         Random random = game == null ? new Random() : game.getRandom();
 
+        final int range = (this instanceof RaycastGun ray) ? (int) ray.getRange() : 10;
+
         // Shoot bullet(s) (i.e. raycast, projectile, ...)
-        for (int j = 0; j < weapon.getBurstCount(); j++) {
+        for (int j = 0; j < getBurstCount(); j++) {
             Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> {
+                for (int i = 0; i < numberBullets; i++) {
+                    Vector shootDirection = direction.clone();
 
-                for (int i = 0; i < weapon.numberBullets; i++) {
-                    Location location = shooter.getLocation().clone();
+                    shootDirection.setX(shootDirection.getX() + (random.nextFloat() - 0.5F) * getSpread() / (range * 2));
+                    shootDirection.setZ(shootDirection.getZ() + (random.nextFloat() - 0.5F) * getSpread() / (range * 2));
+                    shootDirection.setY(shootDirection.getY() + (random.nextFloat() - 0.5F) * getSpread() / (range * 2));
+                    shootDirection.normalize();
 
-                    location.setPitch((float) (location.getPitch() + (random.nextFloat(2) - 1F) * weapon.getSpread()));
-                    location.setYaw((float) (location.getYaw() + (random.nextFloat(2) - 1F) * weapon.getSpread()));
-                    weapon.shootBullet(shooter, location.getDirection());
+                    shootBullet(shooter, shootDirection);
 
-                    if (((double) ammo) / ((double) weapon.getMaxAmmo()) <= LOW_AMMO_PERCENTAGE) {
-                        weapon.noAmmoSound.play(location);
-                    }
-                    weapon.playShootSound(location, itemStack);
+                    if (ammo > -1 && ((double) ammo) / ((double) getMaxAmmo()) <= LOW_AMMO_PERCENTAGE)
+                        noAmmoSound.play(shooterLocation);
+                    playShootSound(shooterLocation, itemStack);
                 }
-
-            }, (long) j * weapon.getBurstDelay());
+            }, (long) j * getBurstDelay());
         }
-
-        // Reset cooldown
-        if (shooter instanceof Player player)
-            player.setCooldown(itemStack.getType(), (int) Math.max((weapon.getCooldown() * (1 - ArmorManager.getCooldownReduction(shooter) / 100)), 0));
         return true;
     }
 

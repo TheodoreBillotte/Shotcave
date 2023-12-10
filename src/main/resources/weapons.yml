@@ -625,7 +625,7 @@ TeslaGun:
 
 ShardDagger:
   category: melee
-  damage: 4
+  damage: 6
   knockback: 1
   #  attack-speed: 0.1
   item:

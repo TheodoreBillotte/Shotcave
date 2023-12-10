@@ -203,7 +203,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
 
     private void cmdItem(Player player, String[] args) {
         assert CollectibleManager.collectibles.containsKey("item");
-        CollectibleManager.collectibles.get("item").dropItem(player.getLocation(), 1);
+        CollectibleManager.collectibles.get("item").dropItem(null, player.getLocation(), 1);
     }
 
     private void cmdLocation(Player player, String[] args) {
@@ -245,7 +245,14 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdKey(Player player, String[] args) {
-        CollectibleManager.dropKeyItem(player.getLocation(), 1);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+
+        if (gamePlayer == null) {
+            player.sendMessage(Text.get("command.game.not-in-game"));
+            return;
+        }
+
+        CollectibleManager.dropKeyItem(gamePlayer.getGame(), player.getLocation(), 1);
     }
 
     private void cmdKillBoss(Player player, String[] args) {

@@ -922,6 +922,22 @@ public class Game implements IGame {
         }
     }
 
+    public boolean isInBounds(Location location) {
+        ILevel level = structure.getLevels().get(currentLevel);
+        IDungeonGenerator generator = level.getGenerator();
+        MazeInfo info = generationInfos.get(currentLevel);
+        Location levelPosition = dungeonSpawn.clone().add(info.offset());
+        levelPosition.setY(info.entrance().y);
+
+        int roomSize = generator.getRoomSize();
+        GenerationRoomType[][] maze = info.maze();
+
+        int x = (location.getBlockX() - dungeonLoc.getBlockX()) / roomSize;
+        int z = (location.getBlockZ() - dungeonLoc.getBlockZ()) / roomSize;
+
+        return x >= 0 && x < maze.length && z >= 0 && z < maze.length && maze[z][x] != GenerationRoomType.VOID;
+    }
+
     public void clearMobs() {
         entities.forEach(e -> {
             if (e != null)

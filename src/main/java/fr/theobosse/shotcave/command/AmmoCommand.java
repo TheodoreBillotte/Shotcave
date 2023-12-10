@@ -1,7 +1,9 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
@@ -53,7 +55,14 @@ public class AmmoCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                CollectibleManager.dropAmmoItem(((Player) commandSender).getLocation(), amount);
+                IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+
+                if (gamePlayer == null) {
+                    commandSender.sendMessage(Text.get("command.game.not-in-game"));
+                    return false;
+                }
+
+                CollectibleManager.dropAmmoItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);

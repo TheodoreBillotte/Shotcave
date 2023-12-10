@@ -30,6 +30,7 @@ public interface IGame {
     long getStartTimeMillis();
     long getLastCollectedMoneyTimeMillis();
 
+    boolean isInBounds(Location location);
     boolean isPlayerInsideBossRoom();
     boolean isGenerationDone();
     boolean isQueueStart();
@@ -50,7 +51,6 @@ public interface IGame {
     IGameStructure getStructure();
     IGamePlayer getHost();
     ILevel getLevel();
-
 
     List<Entity> getEntities();
     List<IGamePlayer> getPlayers();

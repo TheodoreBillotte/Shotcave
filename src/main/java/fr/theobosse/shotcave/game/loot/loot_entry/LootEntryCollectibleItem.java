@@ -30,7 +30,7 @@ public class LootEntryCollectibleItem extends LootEntryCollectible {
     public ArrayList<Item> dropItems(IGame game, Location location, boolean showNameTags) {
         ArrayList<Item> drops = new ArrayList<>();
         ItemStack itemStack = getItemStack(game);
-        drops.add(CollectibleManager.dropCollectibleItem(location, itemStack, showNameTags));
+        drops.add(CollectibleManager.dropCollectibleItem(game, location, itemStack, showNameTags));
         return drops;
     }
 }

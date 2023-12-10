@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.api.manager;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.object.collectible.*;
 import fr.theobosse.shotcave.tool.DataContainer;
@@ -73,20 +74,19 @@ public class CollectibleManager {
         return collectibles.get(id);
     }
 
-
     public static ItemStack getAmmoItem() {
         assert collectibles.containsKey("ammo");
         return collectibles.get("ammo").getItemStack();
     }
 
-    public static Item spawnAmmoItem(Location location, int amount) {
+    public static Item spawnAmmoItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("ammo");
-        return collectibles.get("ammo").spawnItem(location, amount);
+        return collectibles.get("ammo").spawnItem(game, location, amount);
     }
 
-    public static Item dropAmmoItem(Location location, int amount) {
+    public static Item dropAmmoItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("ammo");
-        return collectibles.get("ammo").dropItem(location, amount);
+        return collectibles.get("ammo").dropItem(game, location, amount);
     }
 
     public static ItemStack getHealthItem() {
@@ -94,14 +94,14 @@ public class CollectibleManager {
         return collectibles.get("health").getItemStack();
     }
 
-    public static Item spawnHealthItem(Location location, int amount) {
+    public static Item spawnHealthItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("health");
-        return collectibles.get("health").spawnItem(location, amount);
+        return collectibles.get("health").spawnItem(game, location, amount);
     }
 
-    public static Item dropHealthItem(Location location, int amount) {
+    public static Item dropHealthItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("health");
-        return collectibles.get("health").dropItem(location, amount);
+        return collectibles.get("health").dropItem(game, location, amount);
     }
 
     public static ItemStack getMoneyItem(int amount) {
@@ -109,14 +109,14 @@ public class CollectibleManager {
         return collectibles.get("money").getItemStack(amount);
     }
 
-    public static Item spawnMoneyItem(Location location, int amount) {
+    public static Item spawnMoneyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("money");
-        return collectibles.get("money").spawnItem(location, amount);
+        return collectibles.get("money").spawnItem(game, location, amount);
     }
 
-    public static Item dropMoneyItem(Location location, int amount) {
+    public static Item dropMoneyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("money");
-        return collectibles.get("money").dropItem(location, amount);
+        return collectibles.get("money").dropItem(game, location, amount);
     }
 
     public static ItemStack getKeyItem(int amount) {
@@ -124,9 +124,9 @@ public class CollectibleManager {
         return collectibles.get("key").getItemStack(amount);
     }
 
-    public static Item dropKeyItem(Location location, int amount) {
+    public static Item dropKeyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("key");
-        return collectibles.get("key").dropItem(location, amount);
+        return collectibles.get("key").dropItem(game, location, amount);
     }
 
     public static ItemStack getCollectibleItem(ItemStack itemStack) {
@@ -134,9 +134,9 @@ public class CollectibleManager {
         return collectibles.get("item").getItemStack();
     }
 
-    public static Item dropCollectibleItem(Location location, ItemStack itemStack, boolean showNameTags) {
+    public static Item dropCollectibleItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("item");
-        return collectibles.get("item").dropItem(location, 1, itemStack, showNameTags);
+        return collectibles.get("item").dropItem(game, location, 1, itemStack, showNameTags);
     }
 
 
@@ -144,8 +144,8 @@ public class CollectibleManager {
         assert collectibles.containsKey("armor");
         return collectibles.get("armor").getItemStack(amount);
     }
-    public static Item dropArmorItem(Location location, ItemStack itemStack, boolean showNameTags) {
+    public static Item dropArmorItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("armor");
-        return collectibles.get("armor").dropItem(location, 1, itemStack, showNameTags);
+        return collectibles.get("armor").dropItem(game, location, 1, itemStack, showNameTags);
     }
 }

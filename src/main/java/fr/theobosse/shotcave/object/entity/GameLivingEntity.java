@@ -196,8 +196,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
         data.setBoolean("is-alive", false);
         List<Item> loots = getLootTableManager().dropRandomItems(game, entity.getLocation().add(.5, 0, .5));
-        for (Item item : loots)
-            item.setVelocity(new Vector(0, 0, 0));
 
         if (game != null) {
             game.getEntities().removeIf(e -> e.getUniqueId().equals(entity.getUniqueId()) || e.isDead());

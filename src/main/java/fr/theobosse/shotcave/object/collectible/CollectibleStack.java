@@ -22,7 +22,7 @@ public abstract class CollectibleStack extends Collectible {
         DataContainer itemData = new DataContainer(item);
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
-        if (!CollectibleManager.isValidCollectible(item)) {
+        if (!CollectibleManager.isValidCollectible(item) || gamePlayer == null) {
             return false;
         }
 
@@ -38,7 +38,7 @@ public abstract class CollectibleStack extends Collectible {
                 item.remove();
             else {
                 item.remove();
-                this.spawnItem(item.getLocation(), totalItemAmount - collectInfo.amount());
+                this.spawnItem(gamePlayer.getGame(), item.getLocation(), totalItemAmount - collectInfo.amount());
             }
             return true;
         }

@@ -45,5 +45,4 @@ public interface ILevel {
 
     Material getWallDungeonBlock(Vector3i globalPos, Vector3i relativePos, Random random);
     Material getWallDungeonBlock(Location loc, Vector3i pos, Random random);
-
 }

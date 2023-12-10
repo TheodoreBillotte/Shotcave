@@ -626,7 +626,7 @@ TeslaGun:
 ShardDagger:
   category: melee
   damage: 4
-  knockback: 1
+  knockback: 2
   #  attack-speed: 0.1
   item:
     material: "AMETHYST_CLUSTER"

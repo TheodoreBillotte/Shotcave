@@ -951,11 +951,13 @@ public class Game implements IGame {
     }
 
     public void broadcast(String message) {
-        players.forEach(gamePlayer -> {
+        Consumer<IGamePlayer> consumer = gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
             player.sendMessage(message);
-        });
+        };
+        players.forEach(consumer);
+        spectators.forEach(consumer);
     }
 
     public void sendTitle(String title, String subtitle) {

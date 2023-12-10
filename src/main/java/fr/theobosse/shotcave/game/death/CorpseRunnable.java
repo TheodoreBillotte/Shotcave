@@ -117,7 +117,13 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
                 // Set title for reviver
                 Player playerReviver = reviver.getPlayer();
                 if (playerReviver == null) continue;
-                playerReviver.sendTitle(Text.format("game.reviving", faintedPlayer.getOfflinePlayer().getName()), reviveProgressBar, 0, 10, 0);
+                playerReviver.sendTitle(
+                    reviveProgressBar,
+                    Text.format(
+                        "game.reviving", faintedPlayer.getOfflinePlayer().getName()
+                    ),
+                    0, 10, 0
+                );
 
                 // Best reviver
                 if (reviveProgress < bestReviveProgress) {
@@ -209,7 +215,12 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
 
             Player player = this.faintedPlayer.getPlayer();
             if (player == null) return;
-            player.sendTitle(Text.format("game.reviving-you", bestRevivePlayer.getOfflinePlayer().getName()), bestReviveProgressBar, 0, 10, 0);
+            player.sendTitle(
+                bestReviveProgressBar,
+                Text.format(
+                    "game.reviving-you", bestRevivePlayer.getOfflinePlayer().getName()
+                ), 0, 10, 0
+            );
 
         } else {
             progressBar.setCustomName(

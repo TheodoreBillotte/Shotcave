@@ -320,7 +320,7 @@ GunnerHelmet:
       pattern: RIB
       material: REDSTONE
   defense: 2
-  bullet-damage: 5
+  bullet-damage: 10
 
 GunnerChestplate:
   item:
@@ -330,7 +330,7 @@ GunnerChestplate:
       pattern: EYE
       material: REDSTONE
   defense: 5
-  bullet-damage: 15
+  bullet-damage: 30
 
 GunnerLeggings:
   item:
@@ -340,7 +340,7 @@ GunnerLeggings:
       pattern: RIB
       material: REDSTONE
   defense: 4
-  bullet-damage: 10
+  bullet-damage: 20
 
 GunnerBoots:
   item:
@@ -350,7 +350,7 @@ GunnerBoots:
       pattern: RIB
       material: REDSTONE
   defense: 2
-  bullet-damage: 5
+  bullet-damage: 10
 
 ########################### Tactician Armor ################################
 
@@ -427,7 +427,7 @@ BerserkerHelmet:
   defense: 2
 #  defense-toughness: 1
   max-health: 2
-  melee-damage: 5
+  melee-damage: 10
 
 BerserkerChestplate:
   item:
@@ -443,7 +443,7 @@ BerserkerChestplate:
   defense: 6
 #  defense-toughness: 1
   max-health: 4
-  melee-damage: 15
+  melee-damage: 30
 
 BerserkerLeggings:
   item:
@@ -458,7 +458,7 @@ BerserkerLeggings:
       material: QUARTZ
   defense: 4
   max-health: 2
-  melee-damage: 10
+  melee-damage: 20
 
 BerserkerBoots:
   item:
@@ -473,7 +473,7 @@ BerserkerBoots:
       material: QUARTZ
   defense: 2
   max-health: 2
-  melee-damage: 5
+  melee-damage: 10
 
 ########################### Wizard Armor ################################
 

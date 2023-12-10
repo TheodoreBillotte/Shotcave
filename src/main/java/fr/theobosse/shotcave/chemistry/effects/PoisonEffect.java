@@ -46,7 +46,10 @@ public class PoisonEffect extends GameEffect {
     public String getLoreText(GameEffectParameters effectParameters) {
         double duration = GameUtil.ticksToSeconds(effectParameters.durationTicks());
         double totalDamage = duration * (damage / getIntervalSeconds());
-        return Text.format("weapon.lore.effect.poison", totalDamage, duration);
+        if (effectParameters.probability() <= 0.99)
+            return Text.format("weapon.lore.effect.poison-prob", effectParameters.probability()*100, totalDamage, duration);
+        else
+            return Text.format("weapon.lore.effect.poison", totalDamage, duration);
     }
 
     public double getDamage() {

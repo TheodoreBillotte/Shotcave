@@ -302,7 +302,7 @@ FireballLauncher:
 
 Knife:
   category: melee
-  damage: 4
+  damage: 5
   knockback: 1
   #  attack-speed: 0.1
   cooldown: 12
@@ -312,7 +312,7 @@ Knife:
 
 IceSaber:
   category: melee
-  damage: 4
+  damage: 8
   knockback: 1
   #  attack-speed: 0.1
   cooldown: 14
@@ -325,7 +325,7 @@ IceSaber:
 
 FireSaber:
   category: melee
-  damage: 5
+  damage: 8
   cooldown: 14
   knockback: 1
   effects:
@@ -336,7 +336,7 @@ FireSaber:
 
 MinerPickaxe:
   category: melee
-  damage: 5
+  damage: 7
   cooldown: 12
   knockback: 1
   item:

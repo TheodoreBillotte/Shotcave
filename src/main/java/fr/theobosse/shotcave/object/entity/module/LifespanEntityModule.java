@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.tool.EntityUtil;
+import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -49,7 +50,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
     }
 
     private String getFormattedTimeLeft(IGameEntity entity, int ticks) {
-        return String.format("⌚ %.2fs", ((double) (getLifespan(entity) - ticks)) / 20f);
+        return Text.format("ui.time-left", ((double) (getLifespan(entity) - ticks)) / 20f);
     }
 
     public int getLifespan() {

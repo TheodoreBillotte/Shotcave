@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.function.Predicate;
 
-public interface IWeapon extends ICollectible {
+public interface IWeapon {
 
       /////////////////////
      //     GETTERS     //

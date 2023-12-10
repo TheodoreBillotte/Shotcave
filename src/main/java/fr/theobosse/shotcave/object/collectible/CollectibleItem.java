@@ -10,9 +10,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 
-/**
- * Class that manages abstract Ammo (rather than individual items).
- */
 public class CollectibleItem extends Collectible {
     public CollectibleItem(String collectibleId, Material material, CollectMethod collectMethod) {
         super(collectibleId, material, collectMethod);

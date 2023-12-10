@@ -164,7 +164,9 @@ public class GamePlayerEvent implements Listener {
             gamePlayer.getGame().removeSpectator(player);
             return;
         }
+
         gamePlayer.killPlayer();
+        gamePlayer.setState(PlayerState.OFFLINE);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

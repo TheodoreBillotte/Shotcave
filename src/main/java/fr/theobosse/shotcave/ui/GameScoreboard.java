@@ -70,16 +70,17 @@ public class GameScoreboard implements IGameScoreboard {
 
         for (IGamePlayer gamePlayer: game.getPlayers()) {
             Player player = gamePlayer.getPlayer();
-            if (player == null)
-                continue;
+            String name = gamePlayer.getName();
 
             switch (gamePlayer.getState()) {
-                case ALIVE -> newLines.add(player.getName() + "§r " + Text.format("health.label", (int) Math.round(player.getHealth())));
-                case REVIVING -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.reviving"));
-                case FAINTED -> newLines.add(player.getName() + "§r " + Text.format("game.sidebar.fainted", (int) (gamePlayer.getCorpse().getTimeLeftMillis()/1000) ));
-                case DEAD -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.dead"));
-                case OFFLINE -> newLines.add(player.getName() + "§r " + Text.get("game.sidebar.offline"));
-                default -> newLines.add(player.getName());
+                case ALIVE -> {
+                    newLines.add(name + "§r " + Text.format("health.label", (player == null) ? 0 : ((int) Math.round(player.getHealth()))));
+                }
+                case REVIVING -> newLines.add(name + "§r " + Text.get("game.sidebar.reviving"));
+                case FAINTED -> newLines.add(name + "§r " + Text.format("game.sidebar.fainted", (int) (gamePlayer.getCorpse().getTimeLeftMillis()/1000) ));
+                case DEAD -> newLines.add(name + "§r " + Text.get("game.sidebar.dead"));
+                case OFFLINE -> newLines.add(name + "§r " + Text.get("game.sidebar.offline"));
+                default -> newLines.add(name);
             }
         }
 

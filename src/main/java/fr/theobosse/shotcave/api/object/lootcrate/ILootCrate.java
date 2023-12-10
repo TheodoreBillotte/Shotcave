@@ -14,11 +14,25 @@ public interface ILootCrate {
      //     GETTERS     //
     /////////////////////
 
+    /**
+     * @return The ID of this loot crate
+     */
     String getId();
+
+    /**
+     * @return The ID of the loot table associated with this loot crate
+     */
     String getLootTableId();
 
+    /**
+     * @return The loot table associated with this loot crate, or NULL
+     */
     @Nullable
     ILootTableContainer getLootTable();
+
+    /**
+     * @return The block's material associated with this loot table
+     */
     Material getBlockMaterial();
 
 
@@ -26,8 +40,16 @@ public interface ILootCrate {
      //     IMPLEMENTATIONS     //
     /////////////////////////////
 
+    /**
+     * Opens the loot crate associated with the given block.
+     * @param block The block to open
+     * @param opener The LivingEntity opening this loot crate
+     */
     void open(Block block, LivingEntity opener);
-    void create(Location loc);
-    void breakBlock(Block block);
 
+    /**
+     * Creates a loot crate in the world at the given Location.
+     * @param loc The location of the loot crate
+     */
+    void create(Location loc);
 }

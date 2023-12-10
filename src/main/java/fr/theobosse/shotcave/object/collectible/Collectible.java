@@ -1,5 +1,7 @@
 package fr.theobosse.shotcave.object.collectible;
 
+import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
@@ -16,9 +18,11 @@ import org.bukkit.util.Vector;
 import org.joml.Vector3d;
 
 public abstract class Collectible implements ICollectible {
+    private static final int OUT_OF_BOUNDS_TELEPORT_DELAY_TICKS = 20;
     private final Material material;
     private final String collectibleId;
     private final CollectMethod collectMethod;
+    private final long collectDelayMillis = 500;
 
     protected Collectible(String collectibleId, Material material, CollectMethod collectMethod) {
         this.collectibleId = collectibleId;
@@ -66,6 +70,11 @@ public abstract class Collectible implements ICollectible {
 
         item.teleport(location.clone().add(0.5, 0.5, 0.5));
         markItemAsCollectible(item, amount, showNametags);
+
+        Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> {
+            Location loc = item.getLocation();
+            // THEOBOSSE A FAIRE
+        }, OUT_OF_BOUNDS_TELEPORT_DELAY_TICKS);
         return item;
     }
 
@@ -78,6 +87,7 @@ public abstract class Collectible implements ICollectible {
         data.setString("type", "collectible-entity");
         data.setString("collectible-id", this.collectibleId);
         data.setBoolean("is-shopdisplay", false);
+        data.setLong("drop-time-millis", System.currentTimeMillis());
         data.setInt("amount", amount);
 
         item.setGlowing(true);
@@ -193,5 +203,9 @@ public abstract class Collectible implements ICollectible {
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
         DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format(textId, collectedAmount), 0.0, 30);
+    }
+
+    public long getCollectDelayMillis() {
+        return collectDelayMillis;
     }
 }

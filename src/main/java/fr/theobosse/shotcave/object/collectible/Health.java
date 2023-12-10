@@ -46,9 +46,9 @@ public class Health extends CollectibleStack {
 
         // Update the player health
         player.setHealth(math.clamp(player.getHealth() + collectedHealth, 0.0, maxHealth));
-        UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
 
         // Particles & Sound
+        UIManager.newNotification(player, Text.format("health.collected-notif", collectedHealth));
         playEffects(player, "health.collected-popup", collectedHealth, Sound.ENTITY_GENERIC_EAT);
 
         return new CollectInfo(collectedHealth);

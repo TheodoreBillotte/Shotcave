@@ -21,7 +21,7 @@ import org.bukkit.entity.Player;
 public class Money extends CollectibleStack {
 
     public Money() {
-        super("money", Material.EMERALD, CollectMethod.INSTANT);
+        super("money", Material.EMERALD, CollectMethod.SNEAK_OR_CLICK);
     }
 
     @Override
@@ -43,15 +43,13 @@ public class Money extends CollectibleStack {
         // Collect item
         int collectedAmount = itemDataContainer.getInt("amount");
         game.addMoney(collectedAmount);
-        UIManager.newNotification(player, Text.format("money.collected-notif", collectedAmount));
 
         // Particles & Sound
         Location playerLocation = player.getLocation();
-        player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
-        player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        player.getWorld().playSound(playerLocation, Sound.ITEM_ARMOR_EQUIP_CHAIN, 1.0f, 1.0f);
 
-        spawnFloatingText(player, "money.collected-popup", collectedAmount, playerLocation);
+        UIManager.newNotification(player, Text.format("money.collected-notif", collectedAmount));
+        player.getWorld().playSound(playerLocation, Sound.ITEM_ARMOR_EQUIP_CHAIN, 1.0f, 1.0f);
+        playEffects(player, "money.collected-popup", collectedAmount, Sound.ENTITY_ITEM_PICKUP);
 
         return new CollectInfo(collectedAmount);
     }

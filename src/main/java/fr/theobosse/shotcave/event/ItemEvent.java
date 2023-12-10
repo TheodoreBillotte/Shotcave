@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.event;
 
+import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
@@ -55,6 +56,13 @@ public class ItemEvent implements Listener {
             return false;
 
         if (! collectible.getCollectMethod().isRightClick())
+            return false;
+
+        IDataContainer data = new DataContainer(item);
+        if (!data.containsLong("drop-time-millis"))
+            return false;
+
+        if (System.currentTimeMillis() - data.getLong("drop-time-millis") <= collectible.getCollectDelayMillis())
             return false;
 
         return collectible.collect(item, player);

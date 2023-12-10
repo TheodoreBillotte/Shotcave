@@ -18,7 +18,7 @@ public class CollectibleItem extends Collectible {
         super(collectibleId, material, collectMethod);
     }
     public CollectibleItem() {
-        super("item", Material.BARRIER, CollectMethod.INSTANT);
+        super("item", Material.BARRIER, CollectMethod.SNEAK_OR_CLICK);
     }
 
     @Override

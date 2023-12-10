@@ -152,7 +152,7 @@ public abstract class LootCrate  implements ILootCrate {
         data.setString("loot-table-id", this.lootTableId);
     }
 
-    public void breakBlock(Block block) {
+    protected void breakBlock(Block block) {
         block.setType(Material.AIR);
         block.getWorld().spawnParticle(Particle.BLOCK_DUST, block.getLocation().add(.5, .5, .5), 64, .5, .5, .5,
                 this.getBlockMaterial().createBlockData());

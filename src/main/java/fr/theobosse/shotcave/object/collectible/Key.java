@@ -20,7 +20,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 public class Key extends CollectibleStack {
 
     public Key() {
-        super("key", Material.LEVER, CollectMethod.INSTANT);
+        super("key", Material.LEVER, CollectMethod.SNEAK_OR_CLICK);
     }
 
     @Override

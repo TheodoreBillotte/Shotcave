@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.command;
 
+import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
@@ -19,19 +20,7 @@ public class ReloadCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String[] strings) {
         commandSender.sendMessage("§aReloading configs...");
-        // Reload config files
-        Configs.load();
-
-        // Reload all util classes
-        Text.load();
-        CollectibleManager.load();
-        ArmorManager.load();
-        MobConfigManager.load();
-        WeaponConfigManager.load();
-        LootCrate.load();
-        Level.load();
-        GameStructure.load();
-        GameEntityModuleManager.load();
+        Shotcave.instance.load();
         commandSender.sendMessage("§aConfigs reloaded !");
         return true;
     }

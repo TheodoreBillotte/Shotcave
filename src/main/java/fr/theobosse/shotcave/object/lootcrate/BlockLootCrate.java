@@ -18,7 +18,7 @@ public class BlockLootCrate extends LootCrate {
     }
 
     @Override
-    public void open(Block block, LivingEntity opener) {
+    public void open(Block block, LivingEntity opener) { // TODO make opener nullable
         LootTableContainer lootTable = this.getLootTable();
         if (lootTable == null) {
             LoggerUtil.warning("LootCrateEvent.opened: loot table not found (is null). Aborting.");
@@ -33,7 +33,7 @@ public class BlockLootCrate extends LootCrate {
         List<Item> drops = lootTable.dropRandomItems(game, block.getLocation(), true);
         for (Item drop : drops) {
             drop.setPickupDelay(0);
-            drop.setVelocity(new Vector(0, .1, 0));
+//            drop.setVelocity(new Vector(0, .1, 0));
             game.addEntity(drop);
         }
         this.breakSoundPlayer.play(block.getLocation());

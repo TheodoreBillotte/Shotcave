@@ -30,7 +30,7 @@ abstract class LootEntryCollectible extends LootEntry {
     public ArrayList<Item> dropItems(IGame game, Location location, boolean showNametags) {
         ArrayList<Item> drops = new ArrayList<>();
         drops.add(
-                this.collectible.dropItem(location, this.getRandomAmount(game), showNametags)
+            this.collectible.dropItem(location, this.getRandomAmount(game), showNametags)
         );
         return drops;
     }

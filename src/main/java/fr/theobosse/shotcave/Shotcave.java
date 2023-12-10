@@ -251,4 +251,20 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     public IWeaponConfigManager getWeaponConfigManager() {
         return weaponConfigManager;
     }
+
+    public void load() {
+        // Reload config files
+        Configs.load();
+
+        // Reload all util classes
+        Text.load();
+        CollectibleManager.load();
+        ArmorManager.load();
+        MobConfigManager.load();
+        WeaponConfigManager.load();
+        LootCrate.load();
+        Level.load();
+        GameStructure.load();
+        GameEntityModuleManager.load();
+    }
 }

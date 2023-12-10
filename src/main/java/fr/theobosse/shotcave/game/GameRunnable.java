@@ -98,7 +98,8 @@ public class GameRunnable extends BukkitRunnable {
                     state = LevelState.WAITING_BOSS;
                     game.changeBossRoom(true);
 
-                    game.getProgressBossBar().setTitle(Text.get("game.bossbar-waiting-boss"));
+                    game.broadcast(Text.get("game.broadcast.waiting-boss"));
+                    game.getProgressBossBar().setTitle(Text.get("game.bossbar.waiting-boss"));
                     game.getProgressBossBar().setProgress(1);
                 } else {
                     // Game end
@@ -155,7 +156,7 @@ public class GameRunnable extends BukkitRunnable {
         if (state.equals(LevelState.CLEARING)) {
             game.getProgressBossBar().setProgress(math.clamp(percentageKilled, 0, 1));
             game.getProgressBossBar().setColor(BarColor.RED);
-            game.getProgressBossBar().setTitle(Text.format("game.bossbar-enemies-left", remainingMobs));
+            game.getProgressBossBar().setTitle(Text.format("game.bossbar.enemies-left", remainingMobs));
         }
 
         if (state.equals(LevelState.BOSS)) {
@@ -170,7 +171,7 @@ public class GameRunnable extends BukkitRunnable {
                 game.getProgressBossBar().setTitle(bossZero.getName() + " · " + (int) game.getBossHealthSum() + " ❤");
             } else {
                 game.getProgressBossBar().setProgress(0);
-                game.getProgressBossBar().setTitle(Text.get("game.dungeon-cleared"));
+                game.getProgressBossBar().setTitle(Text.get("game.bossbar.dungeon-cleared"));
             }
         }
     }

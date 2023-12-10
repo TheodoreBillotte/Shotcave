@@ -111,9 +111,9 @@ weapon:
   EnemySlowPistol:
     name: Enemy's Slow Pistol
     description: look at you, hacker, you're so good at video games
-  Tesla Gun:
+  TeslaGun:
     name: Tesla Gun
-    description: bzzzztt
+    description: Bzzzztt
 
   lore:
     ammo: "§6⛄ §lAmmo§r§6: §f{0}/{1} {2}"
@@ -412,13 +412,16 @@ game:
 
     spectators: "§8Spectators §7{0}"
 
-  bossbar-enemies-left: "{0} enemies left"
-  bossbar-waiting-boss: "Enter the boss room!"
-  bossbar-boss-killed: "Jump to the next level!"
-  bossbar-won: "You won!"
+  bossbar:
+    enemies-left: "{0} enemies left"
+    waiting-boss: "Enter the boss room!"
+    boss-killed: "Jump to the next level!"
+    dungeon-cleared: "Level cleared. Head to the exit!" # Shown in bossbar
+    won: "You won!"
 
-  dungeon-cleared: "Level cleared. Head to the exit!" # Shown in bossbar
-  dungeon-cleared-chat: "§a★ §lLevel cleared. §r§aHead to the exit!" # Shown in chat
+  broadcast:
+    waiting-boss: "§a★ §lEnemies cleared. §r§aEnter the boss room!"
+    dungeon-cleared: "§a★ §lLevel cleared. §r§aHead to the exit!" # Shown in chat
 
   ammo-none: "§cNO AMMO"
   ammo-low: "§cLOW AMMO"

@@ -485,6 +485,7 @@ SuperWolf:
   damage: 3
   speed: 1.75
   knockback: 0.3
+  loot-id: empty
   entity-type: WOLF
   is-enemy: false
   is-headshottable: false
@@ -509,6 +510,7 @@ SuperHusk:
   damage: 3
   speed: 2
   knockback: 0.3
+  loot-id: empty
   entity-type: HUSK
   is-enemy: false
   lifespan: 700
@@ -527,6 +529,7 @@ SuperSilverfish:
   damage: 6
   speed: 2
   knockback: 0.3
+  loot-id: empty
   entity-type: SILVERFISH
   is-enemy: false
   lifespan: 200
@@ -826,7 +829,7 @@ CorruptedMiner:
     count: 3
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: loot-boss
+  loot-id: loot-boss-corrupted-miner
   is-headshottable: true
   equipment:
     main:
@@ -909,6 +912,7 @@ BeeQueen:
 HoneyPatch:
   entity-type: BLOCK_DISPLAY
   is-headshottable: false
+  loot-id: empty
   display:
     material: HONEY_BLOCK
     translation:

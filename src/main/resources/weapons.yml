@@ -323,7 +323,7 @@ FireballLauncher:
 
 Knife:
   category: melee
-  damage: 5
+  damage: 4
   knockback: 1
   #  attack-speed: 0.1
   cooldown: 12
@@ -333,10 +333,10 @@ Knife:
 
 IceSaber:
   category: melee
-  damage: 8
+  damage: 4
   knockback: 1
   #  attack-speed: 0.1
-  cooldown: 14
+  cooldown: 12
   effects:
     frost:
       duration: 60
@@ -346,8 +346,8 @@ IceSaber:
 
 FireSaber:
   category: melee
-  damage: 8
-  cooldown: 14
+  damage: 5
+  cooldown: 12
   knockback: 1
   effects:
     burn:
@@ -363,7 +363,13 @@ MinerPickaxe:
   item:
     material: "STONE_PICKAXE"
 
-
+CorruptedPickaxe:
+  category: melee
+  damage: 9
+  cooldown: 16
+  knockback: 1
+  item:
+    material: "DIAMOND_PICKAXE"
 
 
 ################# Summoning Weapons ################
@@ -808,4 +814,3 @@ DebugGun:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
-

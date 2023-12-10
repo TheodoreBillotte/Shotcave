@@ -3,10 +3,10 @@ package fr.theobosse.shotcave.object.collectible;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
-import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.api.object.collectible.ICollectible;
+import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -48,32 +48,32 @@ public abstract class Collectible implements ICollectible {
         return getRawItemStack(amount);
     }
 
-    public Item spawnItem(Location location, int amount) {
-        Item item = dropItem(location, amount, getItemStack());
-        item.setVelocity(new Vector(0, 0, 0));
-        item.teleport(location);
-        return item;
+    public Item spawnItem(IGame game, Location location, int amount) {
+        return dropItem(game, location, amount, getItemStack());
     }
 
-    public Item dropItem(Location location, int amount) {
-        return dropItem(location, amount, true);
+    public Item dropItem(IGame game, Location location, int amount) {
+        return dropItem(game, location, amount, true);
     }
-    public Item dropItem(Location location, int amount, boolean showNametags) {
-        return dropItem(location, amount, getItemStack(), showNametags);
+
+    public Item dropItem(IGame game, Location location, int amount, boolean showNametags) {
+        return dropItem(game, location, amount, getItemStack(), showNametags);
     }
-    public Item dropItem(Location location, int amount, ItemStack itemStack) {
-        return dropItem(location, amount, itemStack, true);
+
+    public Item dropItem(IGame game, Location location, int amount, ItemStack itemStack) {
+        return dropItem(game, location, amount, itemStack, true);
     }
-    public Item dropItem(Location location, int amount, ItemStack itemStack, boolean showNametags) {
+
+    public Item dropItem(IGame game, Location location, int amount, ItemStack itemStack, boolean showNametags) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, itemStack);
 
-        item.teleport(location.clone().add(0.5, 0.5, 0.5));
         markItemAsCollectible(item, amount, showNametags);
 
         Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> {
             Location loc = item.getLocation();
-            // THEOBOSSE A FAIRE
+            if (!game.isInBounds(loc))
+                item.teleport(location);
         }, OUT_OF_BOUNDS_TELEPORT_DELAY_TICKS);
         return item;
     }

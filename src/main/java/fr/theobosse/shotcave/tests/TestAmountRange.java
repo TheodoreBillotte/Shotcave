@@ -9,7 +9,7 @@ import java.util.Random;
 public class TestAmountRange {
 
     public static void testRand() {
-        LoggerUtil.broadcast("=== TEST RAND. ");
+//        LoggerUtil.broadcast("=== TEST RAND. ");
         double moy = 0;
         int iterations = 100000;
         GameMath math = new GameMath(new Random());

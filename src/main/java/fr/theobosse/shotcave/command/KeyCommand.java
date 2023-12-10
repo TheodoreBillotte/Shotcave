@@ -1,6 +1,8 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.command.Command;
@@ -31,8 +33,15 @@ public class KeyCommand implements CommandExecutor, TabCompleter {
         }
 
         if (dropFlag) {
+            IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+
+            if (gamePlayer == null) {
+                player.sendMessage(Text.get("command.game.not-in-game"));
+                return false;
+            }
+
             player.sendMessage("§aDropping key item (" + amount + ")");
-            CollectibleManager.dropKeyItem(player.getLocation(), amount);
+            CollectibleManager.dropKeyItem(gamePlayer.getGame(), player.getLocation(), amount);
         } else {
             player.sendMessage("§aGiving key item (" + amount + ")");
             ItemStack item = CollectibleManager.getKeyItem(amount);

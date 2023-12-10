@@ -1,8 +1,10 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
+import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -36,7 +38,14 @@ public class MoneyCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                CollectibleManager.dropMoneyItem(((Player) commandSender).getLocation(), amount);
+                IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(((Player) commandSender));
+
+                if (gamePlayer == null) {
+                    commandSender.sendMessage(Text.get("command.game.not-in-game"));
+                    return false;
+                }
+
+                CollectibleManager.dropMoneyItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);

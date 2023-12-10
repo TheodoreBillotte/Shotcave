@@ -483,9 +483,10 @@ MotherSpider:
 SuperWolf:
   hp: 5
   name: "§dSuper Wolf"
-  damage: 1
+  damage: 3
   speed: 1.75
   knockback: 0.3
+  loot-id: empty
   entity-type: WOLF
   is-enemy: false
   is-headshottable: false
@@ -510,9 +511,10 @@ SuperHusk:
   damage: 3
   speed: 2
   knockback: 0.3
+  loot-id: empty
   entity-type: HUSK
   is-enemy: false
-  lifespan: 1000
+  lifespan: 700
   is-headshottable: true
   main:
     type: WEAPON
@@ -526,8 +528,9 @@ SuperSilverfish:
   hp: 1
   name: "§dSuper Silverfish"
   damage: 6
-  speed: 1.5
+  speed: 2
   knockback: 0.3
+  loot-id: empty
   entity-type: SILVERFISH
   is-enemy: false
   lifespan: 200
@@ -827,7 +830,7 @@ CorruptedMiner:
     count: 3
   entity-type: ZOMBIE
   is-enemy: true
-  loot-id: loot-boss
+  loot-id: loot-boss-corrupted-miner
   is-headshottable: true
   equipment:
     main:
@@ -910,6 +913,7 @@ BeeQueen:
 HoneyPatch:
   entity-type: BLOCK_DISPLAY
   is-headshottable: false
+  loot-id: empty
   display:
     material: HONEY_BLOCK
     translation:

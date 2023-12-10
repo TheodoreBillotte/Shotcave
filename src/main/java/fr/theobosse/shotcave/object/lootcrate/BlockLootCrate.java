@@ -8,7 +8,6 @@ import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.util.Vector;
 
 import java.util.List;
 
@@ -30,10 +29,9 @@ public class BlockLootCrate extends LootCrate {
             return;
 
         breakBlock(block);
-        List<Item> drops = lootTable.dropRandomItems(game, block.getLocation(), true);
+        List<Item> drops = lootTable.dropRandomItems(game, block.getLocation().add(.5, .5, .5), true);
         for (Item drop : drops) {
             drop.setPickupDelay(0);
-//            drop.setVelocity(new Vector(0, .1, 0));
             game.addEntity(drop);
         }
         this.breakSoundPlayer.play(block.getLocation());

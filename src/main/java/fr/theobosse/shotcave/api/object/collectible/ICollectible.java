@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.api.object.collectible;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import org.bukkit.Location;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -48,12 +49,12 @@ public interface ICollectible {
     boolean collect(Item item, Player player);
     CollectInfo giveItem(Item item, Player player);
 
-    Item dropItem(Location location, int amount);
-    Item dropItem(Location location, int amount, boolean showNametags);
-    Item dropItem(Location location, int amount, ItemStack itemStack);
-    Item dropItem(Location location, int amount, ItemStack itemStack, boolean showNametags);
+    Item dropItem(IGame game, Location location, int amount);
+    Item dropItem(IGame game, Location location, int amount, boolean showNametags);
+    Item dropItem(IGame game, Location location, int amount, ItemStack itemStack);
+    Item dropItem(IGame game, Location location, int amount, ItemStack itemStack, boolean showNametags);
 
-    Item spawnItem(Location location, int amount);
+    Item spawnItem(IGame game, Location location, int amount);
 
     void markItemAsCollectible(Item item, int amount);
     void markItemAsCollectible(Item item, int amount, boolean showNametags);

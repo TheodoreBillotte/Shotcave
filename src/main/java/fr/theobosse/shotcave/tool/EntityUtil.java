@@ -9,6 +9,7 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.joml.Vector2d;
 
 import javax.annotation.Nullable;
 import java.util.UUID;
@@ -159,6 +160,17 @@ public class EntityUtil {
 
     public static net.minecraft.world.entity.EntityType<?> getNMSEntityType(EntityType type) {
         return ENTITY_TYPES[type.ordinal()];
+    }
+
+    /*
+    * @return Vector2d(width, height)
+     */
+    public static Vector2d getEntitySize(EntityType type) {
+        net.minecraft.world.entity.EntityType<?> nmsEntity = getNMSEntityType(type);
+        if (nmsEntity == null) {
+            return null;
+        }
+        return new Vector2d(nmsEntity.getWidth(), nmsEntity.getHeight());
     }
 
     public static boolean canSpawn(EntityType entity, Location location) {

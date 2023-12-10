@@ -143,7 +143,7 @@ public class ShopDisplay {
             assert collectible != null;
 
             CollectInfo collectInfo = collectible.giveItem(item, buyer);
-            LoggerUtil.broadcast("collect info = " + collectInfo);
+//            LoggerUtil.broadcast("collect info = " + collectInfo);
             return collectInfo != null;
 
         } else {

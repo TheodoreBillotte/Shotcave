@@ -57,7 +57,9 @@ public class BeeEntityModule extends GameEntityUpdateModule {
     public void onUpdate(IGameEntity gameEntity) {
         if (!(gameEntity.getEntity() instanceof Bee bee)) return;
         if (bee.getTarget() instanceof Player) return;
+        IGameLivingEntity target = GameUtil.getNearestAttackableAlly(bee, gameEntity.getMobConfig().getRange());
+        if (target == null) return;
 
-        bee.setTarget(GameUtil.getNearestAttackableAlly(bee, gameEntity.getMobConfig().getRange()).getLivingEntity());
+        bee.setTarget(target.getLivingEntity());
     }
 }

@@ -350,6 +350,7 @@ MushroomJockey:
   entity-type: MUSHROOM_COW
   is-enemy: true
   loot-id: loot-generic
+  kill-on-passenger-death: true
   passenger: MushroomSkeleton
 
 ManEatingPlant:

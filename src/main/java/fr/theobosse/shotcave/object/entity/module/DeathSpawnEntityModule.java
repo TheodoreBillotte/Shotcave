@@ -14,6 +14,7 @@ import org.joml.Vector2i;
 public class DeathSpawnEntityModule extends GameEntityModule {
     private IMobConfig mobToSPawn;
     private Vector2i amountRange;
+    private boolean isSpawnedImportant;
 
     public DeathSpawnEntityModule(ConfigurationSection section) {
         super(section);
@@ -26,6 +27,7 @@ public class DeathSpawnEntityModule extends GameEntityModule {
             LoggerUtil.warning("Mob id " + getSection().getString("mob-id") + " not found for DeathSpawnEntityModule");
         }
         this.amountRange = ConfigUtils.getRangeInt(getSection(), "amount");
+        this.isSpawnedImportant = getSection().getBoolean("is-important", false);
     }
 
     @Override
@@ -39,7 +41,7 @@ public class DeathSpawnEntityModule extends GameEntityModule {
         boolean isBoss = event.getGameLivingEntity().isBoss();
 
         for (int i = 0; i < amount; i++) {
-            mobToSPawn.spawn(entity.getLocation(), event.getGame(), isBoss, entity, isImportant);
+            mobToSPawn.spawn(entity.getLocation(), event.getGame(), isBoss, entity, this.isSpawnedImportant);
         }
     }
 }

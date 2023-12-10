@@ -10,6 +10,7 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.boss.BarColor;
 import org.bukkit.entity.Entity;
@@ -40,12 +41,13 @@ public class GameRunnable extends BukkitRunnable {
     @Override
     public void run() {
         game.getScoreboard().updateScoreboard();
-        double spawnedMobs = game.getLevelSpawnedMobs() * (game.getLevel().getEndKillPercentage() / 100);
-        double remainingMobs = spawnedMobs - (game.getLevelSpawnedMobs() - game.getRemainingMobs());
+        int spawnedMobs = (int) (game.getLevelSpawnedMobs() * (game.getLevel().getEndKillPercentage() / 100));
+        int remainingMobs = spawnedMobs - (game.getLevelSpawnedMobs() - game.getRemainingMobs());
+
 
         // Update boss bar
-        double percentageLeft = remainingMobs / spawnedMobs;
-        updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), (int) Math.round(remainingMobs));
+        double percentageLeft = ((double) remainingMobs) / ((double) spawnedMobs);
+        updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), remainingMobs);
 
         if (game.getPlayers().isEmpty()) {
             game.end(false, EndCause.QUIT);

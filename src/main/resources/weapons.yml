@@ -377,7 +377,7 @@ ShamanWand:
     speed: .75
   max-ammo: 40
   ammo-per-shot: 1
-  damage: 0
+  damage: 1
   cooldown: 45
   knockback: 1
   #  attack-speed: 0.1
@@ -403,10 +403,10 @@ WandOfTheHusk:
     item:
       material: ZOMBIE_HEAD
     speed: .75
-  max-ammo: 30
+  max-ammo: 40
   ammo-per-shot: 1
-  damage: 0
-  cooldown: 70
+  damage: 1
+  cooldown: 60
   knockback: 1
   #  attack-speed: 0.1
   durability: 100
@@ -433,7 +433,7 @@ WandOfTheSilverfish:
     speed: .75
   max-ammo: 50
   ammo-per-shot: 1
-  damage: 0
+  damage: 1
   cooldown: 10
   knockback: 1
   #  attack-speed: 0.1

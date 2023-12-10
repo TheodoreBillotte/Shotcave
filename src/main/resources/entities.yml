@@ -482,13 +482,13 @@ MotherSpider:
 SuperWolf:
   hp: 5
   name: "§dSuper Wolf"
-  damage: 1
+  damage: 3
   speed: 1.75
   knockback: 0.3
   entity-type: WOLF
   is-enemy: false
   is-headshottable: false
-  lifespan: 180
+  lifespan: 200
 
 SuperPufferfish:
   hp: 4
@@ -511,7 +511,7 @@ SuperHusk:
   knockback: 0.3
   entity-type: HUSK
   is-enemy: false
-  lifespan: 1000
+  lifespan: 700
   is-headshottable: true
   main:
     type: WEAPON
@@ -525,7 +525,7 @@ SuperSilverfish:
   hp: 1
   name: "§dSuper Silverfish"
   damage: 6
-  speed: 1.5
+  speed: 2
   knockback: 0.3
   entity-type: SILVERFISH
   is-enemy: false

@@ -21,6 +21,27 @@ Darter:
       pitch: 1.4
       random-offset: 0.15
 
+TeslaGun:
+  category: ricochet
+  max-ammo: 50
+  damage: 6
+  spread: 1
+  cooldown: 8
+  ricochet-amount: 3
+  ricochet-range: 3
+  range: 10.0
+  particle:
+    type: ELECTRIC_SPARK
+  range-randomness: 1.0
+  item:
+    material: IRON_HOE
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      pitch: 1.9
+      random-offset: 0.1
+
+
 Unicorn:
   category: unicorn
   max-ammo: 150
@@ -603,26 +624,6 @@ PufferfishGun:
       pitch: 1.5
       random-offset: 0.2
 ##################### Disable Weapons #####################
-TeslaGun:
-  category: ricochet
-  max-ammo: 50
-  damage: 6
-  spread: 1
-  cooldown: 8
-  ricochet-amount: 3
-  ricochet-range: 3
-  range: 10.0
-  particle:
-    type: ELECTRIC_SPARK
-  range-randomness: 1.0
-  item:
-    material: IRON_HOE
-  sound:
-    shoot:
-      name: "ENTITY_FIREWORK_ROCKET_BLAST"
-      pitch: 1.9
-      random-offset: 0.1
-
 ShardDagger:
   category: melee
   damage: 6

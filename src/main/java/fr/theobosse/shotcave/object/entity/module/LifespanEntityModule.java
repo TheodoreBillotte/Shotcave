@@ -50,7 +50,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
     }
 
     private String getFormattedTimeLeft(IGameEntity entity, int ticks) {
-        return Text.format("ui.time-left", ((double) (getLifespan(entity) - ticks)) / 20f);
+        return String.format(Text.get("ui.time-left"), ((double) (getLifespan(entity) - ticks)) / 20f);
     }
 
     public int getLifespan() {

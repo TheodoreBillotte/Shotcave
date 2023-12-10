@@ -15,6 +15,7 @@ public class DamagedSpawnEntityModule extends GameEntityModule {
     private IMobConfig mob;
     private double spawnChance;
     private Vector2i amount;
+    private boolean isSpawnedEntityImportant;
 
     public DamagedSpawnEntityModule(ConfigurationSection section) {
         super(section);
@@ -25,6 +26,7 @@ public class DamagedSpawnEntityModule extends GameEntityModule {
         this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO  ID]"));
         this.spawnChance = getSection().getDouble("spawn-chance", 1);
         this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
+        this.isSpawnedEntityImportant = getSection().getBoolean("is-important", false);
     }
 
     @Override
@@ -42,7 +44,7 @@ public class DamagedSpawnEntityModule extends GameEntityModule {
                     gameEntity.getGame(),
                     gameEntity.isBoss(),
                     gameEntity.getLivingEntity(),
-                    gameEntity.isImportant()
+                    this.isSpawnedEntityImportant
             );
         }
     }

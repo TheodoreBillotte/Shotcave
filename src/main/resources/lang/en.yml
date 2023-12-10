@@ -408,7 +408,7 @@ game:
     fainted: "§6FAINTED §7{0}s"
     reviving: "§6Reviving..."
     dead: "§4DEAD"
-    offline: "§4DISCONNECTED"
+    offline: "§4OFFLINE"
 
     spectators: "§8Spectators §7{0}"
 

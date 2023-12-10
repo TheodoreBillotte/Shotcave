@@ -120,6 +120,11 @@ random-weapon:
       weapon-type: Dynamite
       weight: 50
       amount: 1~1
+    5_4:
+      type: WEAPON
+      weapon-type: TeslaGun
+      weight: 50
+      amount: 1~1
     6:
       type: WEAPON
       weapon-type: WandOfTheSilverfish

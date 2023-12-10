@@ -266,6 +266,7 @@ MushroomGuy:
   is-headshottable: true
   damaged-spawn:
     mob-id: MushroomSpore
+    is-important: false
     spawn-chance: 0.5
     amount: 1
   loot-id: loot-mushroomguy

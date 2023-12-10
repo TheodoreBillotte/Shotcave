@@ -21,99 +21,6 @@ Darter:
       pitch: 1.4
       random-offset: 0.15
 
-TestKnockbackPistol:
-  category: raycast
-  max-ammo: 100
-  damage: 4
-  cooldown: 10 #6
-  range: 20.0
-  attack-speed: 0.1
-  spread: 3
-  knockback: 4
-  particle:
-    color:
-      r: 40
-      g: 40
-      b: 40
-    size: 0.6
-  item:
-    material: "STONE_HOE"
-
-FastPistol:
-  category: raycast
-  max-ammo: 100
-  damage: 4
-  cooldown: 0
-  range: 20.0
-  attack-speed: 0.1
-  spread: 3
-  particle:
-    color:
-      r: 40
-      g: 40
-      b: 40
-    size: 0.6
-  item:
-    material: "STONE_HOE"
-
-EnemySlowPistol:
-  category: raycast
-  max-ammo: 100
-  bullet-speed: 4
-  damage: 4
-  cooldown: 20
-  knockback: 1
-  range: 20.0
-  attack-speed: 0.1
-  spread: 3
-  particle:
-    color:
-      r: 200
-      g: 40
-      b: 40
-    size: 0.6
-  item:
-    material: "STONE_HOE"
-  sound:
-    shoot:
-      name: "ENTITY_FIREWORK_ROCKET_BLAST"
-      pitch: 1.2
-      random-offset: 0.2
-    no-ammo:
-      name: "BLOCK_IRON_DOOR_OPEN"
-      pitch: 2.0
-      random-offset: 0.2
-
-
-BeeBossDartGun:
-  category: raycast
-  max-ammo: 100
-  bullet-speed: 4
-  damage: 6
-  knockback: 1
-  cooldown: 1
-  range: 20.0
-  attack-speed: 0.1
-  spread: 10
-  particle:
-    color:
-      r: 200
-      g: 200
-      b: 40
-    size: 0.6
-  item:
-    material: "STONE_HOE"
-  sound:
-    shoot:
-      name: "ENTITY_FIREWORK_ROCKET_BLAST"
-      pitch: 1.2
-      random-offset: 0.2
-    no-ammo:
-      name: "BLOCK_IRON_DOOR_OPEN"
-      pitch: 2.0
-      random-offset: 0.2
-
-
 Unicorn:
   category: unicorn
   max-ammo: 150
@@ -136,7 +43,7 @@ Unicorn:
     material: "NETHERITE_HOE"
   sound:
     shoot:
-#      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      #      name: "ENTITY_FIREWORK_ROCKET_BLAST"
       name: BLOCK_AMETHYST_BLOCK_STEP
       pitch: 1.2
       random-offset: 0.2
@@ -146,57 +53,6 @@ Unicorn:
       random-offset: 0.2
 
 
-SlimeShockwaveGun:
-  category: raycast
-  bullet-speed: 8
-  max-ammo: 45
-  damage: 3
-  cooldown: 30
-  range: 10.0
-  knockback: 1
-  range-randomness: 1.0
-  spread: 10
-  number-bullets: 4
-  particle:
-    color:
-      r: 190
-      g: 200
-      b: 40
-    size: 0.8
-  item:
-    material: "IRON_HOE"
-  sound:
-    shoot:
-      name: "ENTITY_GENERIC_EXPLODE"
-      pitch: 1.5
-      random-offset: 0.1
-
-
-EnemyShotgun:
-  category: raycast
-  speed: 0.1
-  bullet-speed: 8
-  max-ammo: 45
-  damage: 8
-  knockback: 1
-  cooldown: 60
-  range: 10.0
-  range-randomness: 1.0
-  spread: 10
-  number-bullets: 4
-  particle:
-    size: 0.8
-    color:
-      r: 200
-      g: 40
-      b: 40
-  item:
-    material: "STONE_HOE"
-  sound:
-    shoot:
-      name: "ENTITY_GENERIC_EXPLODE"
-      pitch: 1.5
-      random-offset: 0.1
 
 RaspberryBlaster:
   category: raycast
@@ -374,31 +230,6 @@ Freezinator:
       pitch: 1.5
       random-offset: 0.5
 
-SnowCannon:
-  category: projectile
-  max-ammo: 50
-  damage: 3
-  spread: 1
-  cooldown: 4
-  range: 10.0
-  range-randomness: 1.0
-  knockback: 1
-
-  projectile:
-    type: SNOWBALL
-    item:
-      material: SNOWBALL
-    speed: 1.75
-  effects:
-    frost:
-      duration: 80
-  item:
-    material: "DIAMOND_AXE"
-  sound:
-    shoot:
-      name: "ENTITY_ZOMBIE_VILLAGER_CURE"
-      pitch: 1.5
-      random-offset: 0.5
 
 PetroleumHose:
   category: raycast
@@ -423,37 +254,6 @@ PetroleumHose:
       pitch: 1.0
       random-offset: 0.1
 
-DebugGun:
-  category: raycast
-  damage: 500
-  cooldown: 1
-  speed: 0.1
-  attack-speed: 1
-  burst-count: 3
-  burst-delay: 2
-  max-ammo: 500000
-  ammo-per-shot: 3
-  spread: 1
-  number-bullets: 5
-  knockback: 1
-  range: 30
-  effects:
-    frost:
-      duration: 100
-    burn:
-      duration: 100
-  item:
-    material: "WOODEN_HOE"
-  sound:
-    shoot:
-      name: "ENTITY_FIREWORK_ROCKET_BLAST"
-      pitch: 1.9
-      random-offset: 0.1
-    no-ammo:
-      name: "BLOCK_IRON_DOOR_OPEN"
-      pitch: 2.0
-      random-offset: 0.2
-
 
 PotatoCannon:
   category: potato-cannon
@@ -475,29 +275,7 @@ PotatoCannon:
       pitch: 1.5
       random-offset: 0.2
 
-PufferfishGun:
-  category: summoner
-  projectile:
-    type: SNOWBALL
-    item:
-      material: PLAYER_HEAD
-      skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
-    speed: 1.25
-  summon-mob: SuperPufferfish
-  max-ammo: 150
-  damage: 5
-  cooldown: 8
-  knockback: 0.5
-  item:
-    material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
 
-  sound:
-    shoot:
-      name: ENTITY_GENERIC_EXPLODE
-      volume: 1.0
-      pitch: 1.5
-      random-offset: 0.2
 
 FireballLauncher:
   category: projectile
@@ -519,32 +297,15 @@ FireballLauncher:
       pitch: 1.5
       random-offset: 0.2
 
-EnemyFireballLauncher:
-  category: projectile
-  projectile:
-    type: FIREBALL
-    speed: 0.75
-  max-ammo: 150
-  damage: 5
-  cooldown: 60
-  knockback: 1
-  item:
-    material: "STONE_AXE"
-  sound:
-    shoot:
-      name: ENTITY_GENERIC_EXPLODE
-      volume: 1.0
-      pitch: 1.5
-      random-offset: 0.2
 
-# Melee weapons
+#################   Melee weapons   ####################
 
 Knife:
   category: melee
-  damage: 3
+  damage: 4
   knockback: 1
   #  attack-speed: 0.1
-  cooldown: 16
+  cooldown: 12
   item:
     material: "STONE_SWORD"
 
@@ -554,7 +315,7 @@ IceSaber:
   damage: 4
   knockback: 1
   #  attack-speed: 0.1
-  cooldown: 16
+  cooldown: 14
   effects:
     frost:
       duration: 60
@@ -565,7 +326,7 @@ IceSaber:
 FireSaber:
   category: melee
   damage: 5
-  cooldown: 16
+  cooldown: 14
   knockback: 1
   effects:
     burn:
@@ -576,51 +337,15 @@ FireSaber:
 MinerPickaxe:
   category: melee
   damage: 5
-  cooldown: 16
+  cooldown: 12
   knockback: 1
   item:
     material: "STONE_PICKAXE"
 
-ShardDagger:
-  category: melee
-  damage: 4
-  knockback: 1
-  #  attack-speed: 0.1
-  item:
-    material: "AMETHYST_CLUSTER"
 
-Hammer:
-  category: melee
-  damage: 10
-  knockback: 1
-  #  attack-speed: -10
-  cooldown: 100
-  item:
-    material: "NETHERITE_SHOVEL"
 
-SpeedItem:
-  category: melee
-  damage: 1
-  knockback: 1
-  #  attack-speed: 0.1
-  speed: 10
-  max-ammo: 100
-  item:
-    material: "HONEYCOMB"
 
-#SnowCannon:
-#  category: projectile
-#  damage: 1
-#  #  attack-speed: 0.1
-#  max-ammo: 200
-#  speed: 0.2
-#  durability: 100
-#  projectile: FIREBALL
-#  projectile-speed: 10.0
-#  cooldown: 20
-#  item:
-#    material: "IRON_HORSE_ARMOR"
-#    name: "§eArrow Gun"
+#################Summoning Weapons################
 
 ShamanWand:
   category: summoner
@@ -723,8 +448,8 @@ Dynamite:
   summon-mob: DynamiteEntity
   item:
     material: WOODEN_SHOVEL
-#    material: PLAYER_HEAD
-#    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+  #    material: PLAYER_HEAD
+  #    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
   sound:
     shoot:
       name: "ENTITY_SNOWBALL_THROW"
@@ -734,23 +459,77 @@ Dynamite:
       pitch: 1.9
       random-offset: 0.1
 
-TeslaGun:
-  category: ricochet
-  max-ammo: 50
-  damage: 6
-  spread: 1
-  cooldown: 8
-  range: 10.0
+
+################# Monster Weapons ##############
+SlimeShockwaveGun:
+  category: raycast
+  bullet-speed: 8
+  max-ammo: 45
+  damage: 8
+  cooldown: 30
+  range: 30
+  knockback: 1
+  range-randomness: 0
+  spread: 0
+  number-bullets: 4
   particle:
-    type: ELECTRIC_SPARK
-  range-randomness: 1.0
+    color:
+      r: 190
+      g: 200
+      b: 40
+    size: 0.8
   item:
-    material: IRON_HOE
+    material: "IRON_HOE"
   sound:
     shoot:
-      name: "ENTITY_FIREWORK_ROCKET_BLAST"
-      pitch: 1.9
+      name: "BLOCK_AMETHYST_BLOCK_STEP"
+      pitch: 1.5
       random-offset: 0.1
+
+
+EnemyShotgun:
+  category: raycast
+  speed: 0.1
+  bullet-speed: 8
+  max-ammo: 45
+  damage: 8
+  knockback: 1
+  cooldown: 60
+  range: 10.0
+  range-randomness: 1.0
+  spread: 10
+  number-bullets: 4
+  particle:
+    size: 0.8
+    color:
+      r: 200
+      g: 40
+      b: 40
+  item:
+    material: "STONE_HOE"
+  sound:
+    shoot:
+      name: "ENTITY_GENERIC_EXPLODE"
+      pitch: 1.5
+      random-offset: 0.1
+
+EnemyFireballLauncher:
+  category: projectile
+  projectile:
+    type: FIREBALL
+    speed: 0.75
+  max-ammo: 150
+  damage: 7
+  cooldown: 60
+  knockback: 1
+  item:
+    material: "STONE_AXE"
+  sound:
+    shoot:
+      name: ENTITY_GENERIC_EXPLODE
+      volume: 1.0
+      pitch: 1.5
+      random-offset: 0.2
 
 GlowSquidGun:
   category: raycast
@@ -785,17 +564,247 @@ SquidGun:
     material: "INK_SAC"
 
 LaserDolphinGun:
-    category: raycast
-    max-ammo: 999999
-    damage: 4
-    spread: 1
-    cooldown: 25
-    range: 10.0
-    knockback: 1
-    range-randomness: 1.0
-    ammo-per-shot: 1
-    bullet-speed: 2.0
-    particle:
-      type: BUBBLE_POP
+  category: raycast
+  max-ammo: 999999
+  damage: 4
+  spread: 1
+  cooldown: 25
+  range: 10.0
+  knockback: 1
+  range-randomness: 1.0
+  ammo-per-shot: 1
+  bullet-speed: 2.0
+  particle:
+    type: BUBBLE_POP
+  item:
+    material: "COD"
+
+PufferfishGun:
+  category: summoner
+  projectile:
+    type: SNOWBALL
     item:
-        material: "COD"
+      material: PLAYER_HEAD
+      skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
+    speed: 1.25
+  summon-mob: SuperPufferfish
+  max-ammo: 150
+  damage: 5
+  cooldown: 8
+  knockback: 0.5
+  item:
+    material: PLAYER_HEAD
+    skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
+
+  sound:
+    shoot:
+      name: ENTITY_GENERIC_EXPLODE
+      volume: 1.0
+      pitch: 1.5
+      random-offset: 0.2
+##################### Disable Weapons #####################
+TeslaGun:
+  category: ricochet
+  max-ammo: 50
+  damage: 6
+  spread: 1
+  cooldown: 8
+  ricochet-amount: 3
+  ricochet-range: 3
+  range: 10.0
+  particle:
+    type: ELECTRIC_SPARK
+  range-randomness: 1.0
+  item:
+    material: IRON_HOE
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      pitch: 1.9
+      random-offset: 0.1
+
+ShardDagger:
+  category: melee
+  damage: 4
+  knockback: 1
+  #  attack-speed: 0.1
+  item:
+    material: "AMETHYST_CLUSTER"
+
+Hammer:
+  category: melee
+  damage: 10
+  knockback: 1
+  #  attack-speed: -10
+  cooldown: 100
+  item:
+    material: "NETHERITE_SHOVEL"
+
+SpeedItem:
+  category: melee
+  damage: 1
+  knockback: 1
+  #  attack-speed: 0.1
+  speed: 10
+  max-ammo: 100
+  item:
+    material: "HONEYCOMB"
+#SnowCannon:
+#  category: projectile
+#  damage: 1
+#  #  attack-speed: 0.1
+#  max-ammo: 200
+#  speed: 0.2
+#  durability: 100
+#  projectile: FIREBALL
+#  projectile-speed: 10.0
+#  cooldown: 20
+#  item:
+#    material: "IRON_HORSE_ARMOR"
+#    name: "§eArrow Gun"
+
+SnowCannon:
+  category: projectile
+  max-ammo: 50
+  damage: 3
+  spread: 1
+  cooldown: 4
+  range: 10.0
+  range-randomness: 1.0
+  knockback: 1
+
+  projectile:
+    type: SNOWBALL
+    item:
+      material: SNOWBALL
+    speed: 1.75
+  effects:
+    frost:
+      duration: 80
+  item:
+    material: "DIAMOND_AXE"
+  sound:
+    shoot:
+      name: "ENTITY_ZOMBIE_VILLAGER_CURE"
+      pitch: 1.5
+      random-offset: 0.5
+TestKnockbackPistol:
+  category: raycast
+  max-ammo: 100
+  damage: 4
+  cooldown: 10 #6
+  range: 20.0
+  attack-speed: 0.1
+  spread: 3
+  knockback: 4
+  particle:
+    color:
+      r: 40
+      g: 40
+      b: 40
+    size: 0.6
+  item:
+    material: "STONE_HOE"
+FastPistol:
+  category: raycast
+  max-ammo: 100
+  damage: 4
+  cooldown: 0
+  range: 20.0
+  attack-speed: 0.1
+  spread: 3
+  particle:
+    color:
+      r: 40
+      g: 40
+      b: 40
+    size: 0.6
+  item:
+    material: "STONE_HOE"
+EnemySlowPistol:
+  category: raycast
+  max-ammo: 100
+  bullet-speed: 4
+  damage: 4
+  cooldown: 20
+  knockback: 1
+  range: 20.0
+  attack-speed: 0.1
+  spread: 3
+  particle:
+    color:
+      r: 200
+      g: 40
+      b: 40
+    size: 0.6
+  item:
+    material: "STONE_HOE"
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
+
+BeeBossDartGun:
+  category: raycast
+  max-ammo: 100
+  bullet-speed: 4
+  damage: 1
+  knockback: 1
+  cooldown: 1
+  range: 20.0
+  attack-speed: 0.1
+  spread: 10
+  particle:
+    color:
+      r: 200
+      g: 200
+      b: 40
+    size: 0.6
+  item:
+    material: "STONE_HOE"
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+DebugGun:
+  category: raycast
+  damage: 500
+  cooldown: 1
+  speed: 0.1
+  attack-speed: 1
+  burst-count: 3
+  burst-delay: 2
+  max-ammo: 500000
+  ammo-per-shot: 3
+  spread: 1
+  number-bullets: 5
+  knockback: 1
+  range: 30
+  effects:
+    frost:
+      duration: 100
+    burn:
+      duration: 100
+  item:
+    material: "WOODEN_HOE"
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      pitch: 1.9
+      random-offset: 0.1
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+

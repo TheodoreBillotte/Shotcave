@@ -686,7 +686,8 @@ GlowSquid:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  shoot: GlowSquidGun
+  shoot:
+    weapon: GlowSquidGun
 
 Squid:
   hp: 100
@@ -698,7 +699,8 @@ Squid:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  shoot: SquidGun
+  shoot:
+    weapon: SquidGun
 
 Guardian:
   hp: 150
@@ -750,10 +752,14 @@ BurningSkeleton:
   elements: [fire]
   is-headshottable: true
   head-size: 0.25
+  circular-shoot:
+    weapon: EnemyFireballLauncher
+    rays: 6
+    range: 30
   equipment:
     main:
-      type: WEAPON
-      weapon-type: EnemyFireballLauncher
+      type: ITEM
+      material: STONE_AXE
     helmet:
       type: ARMOR
       armor-type: BurningWitherHead
@@ -801,7 +807,7 @@ Broodmother:
     amount: 15~20
 
 CorruptedMiner:
-  hp: 250
+  hp: 150
   name: "§4Corrupted Miner"
   damage: 5
   speed: 1.5
@@ -847,7 +853,7 @@ ShopKeeper:
   show-hp-after-damage: true
   knockback: 0.3
   shopkeeper:
-    shoot: EnemyShotgun
+    weapon: EnemyShotgun
   speed: 2
   damage: 6
   entity-type: VINDICATOR
@@ -881,7 +887,8 @@ BeeQueen:
   time-phases:
     phase-delay: 400
     ShootDart:
-      shoot: BeeBossDartGun
+      shoot:
+        weapon: BeeBossDartGun
     SpawnSwarms:
       spawn:
         mob-id: BeeSmall
@@ -943,6 +950,11 @@ SlimeSporeBoss:
       y: 2
       z: 0
     count: 20
+  circular-shoot:
+    weapon: SlimeShockwaveGun
+    rays: 48
+    offset:
+      y: -1.5
   speed: 1.5
   entity-type: SLIME
   size: 5

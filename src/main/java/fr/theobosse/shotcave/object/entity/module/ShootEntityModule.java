@@ -7,15 +7,19 @@ import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
+import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Mob;
+import org.joml.Vector3f;
 
 public class ShootEntityModule extends GameEntityUpdateModule {
     protected Gun weapon = null;
     private int cooldown = 0;
     private double range = 0;
+    private Vector3f offset;
 
     public ShootEntityModule(ConfigurationSection section) {
         super(section);
@@ -23,16 +27,17 @@ public class ShootEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        IWeapon wp = WeaponConfigManager.getWeaponStatic(getSection().getString("shoot"));
+        IWeapon wp = WeaponConfigManager.getWeaponStatic(getSection().getString("weapon"));
         if (wp instanceof Gun gun) {
             this.weapon = gun;
         }
 
         if (weapon == null) {
-            LoggerUtil.warning("The gun " + getSection().getString("shoot") + " was not found");
+            LoggerUtil.warning("The gun " + getSection().getString("weapon") + " was not found");
         } else {
             this.cooldown = weapon.getCooldown();
             this.range = (weapon instanceof RaycastGun ray) ? ray.getRange() : getSection().getDouble("range", 10.0d);
+            this.offset = ConfigUtils.getVector3f(getSection().getConfigurationSection("offset"));
         }
     }
 
@@ -45,6 +50,7 @@ public class ShootEntityModule extends GameEntityUpdateModule {
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
         if (target == null) return;
 
-        weapon.shoot(mob);
+        Location shootLocation = mob.getEyeLocation().clone().add(offset.x, offset.y, offset.z);
+        weapon.shoot(mob, shootLocation);
     }
 }

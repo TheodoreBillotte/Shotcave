@@ -15,7 +15,7 @@ public class ProjectileGun extends Gun {
     private final ItemStack projectileItem;
     private final EntityType projectileType;
     private final double projectileSpeed;
-    private final double projectileDamage;
+    protected final double projectileDamage;
 
     public ProjectileGun(ConfigurationSection section) {
         super(section);
@@ -35,15 +35,14 @@ public class ProjectileGun extends Gun {
     }
 
 
-    public void shootBullet(LivingEntity shooter, Vector direction) {
-        shootProjectile(shooter, direction, projectileDamage);
+    public void shootBullet(LivingEntity shooter, Location location, Vector direction) {
+        shootProjectile(shooter, location, direction, projectileDamage);
     }
 
-    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, double projectileDamage) {
-        Location eyeLocation = shooter.getEyeLocation();
+    protected Projectile shootProjectile(LivingEntity shooter, Location location, Vector direction, double projectileDamage) {
         World world = shooter.getWorld();
 
-        Projectile projectileEntity = (Projectile) world.spawnEntity(eyeLocation, this.getProjectileType());
+        Projectile projectileEntity = (Projectile) world.spawnEntity(location, this.getProjectileType());
         projectileEntity.setVelocity(direction.clone().multiply(this.getProjectileSpeed()));
 
         // NMS begin

@@ -88,12 +88,19 @@ public abstract class Gun extends Weapon implements IGun {
     }
 
     public boolean shoot(LivingEntity shooter) {
-        return shoot(shooter, shooter.getLocation().getDirection());
+        return shoot(shooter, shooter.getEyeLocation(), shooter.getLocation().getDirection());
     }
 
     public boolean shoot(LivingEntity shooter, Vector direction) {
+        return shoot(shooter, shooter.getEyeLocation(), direction);
+    }
+
+    public boolean shoot(LivingEntity shooter, Location location) {
+        return shoot(shooter, location, location.getDirection());
+    }
+
+    public boolean shoot(LivingEntity shooter, Location location, Vector direction) {
         IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(shooter);
-        Location shooterLocation = shooter.getLocation();
 
         int ammo;
         ItemStack itemStack;
@@ -109,7 +116,7 @@ public abstract class Gun extends Weapon implements IGun {
 
             ammo = weaponDataContainer.getInt("ammo");
             if (ammo < getAmmoPerShot()) {
-                noAmmoSound.play(shooterLocation);
+                noAmmoSound.play(location);
                 return false;
             }
 
@@ -140,11 +147,11 @@ public abstract class Gun extends Weapon implements IGun {
                     shootDirection.setY(shootDirection.getY() + (random.nextFloat() - 0.5F) * getSpread() / (range * 2));
                     shootDirection.normalize();
 
-                    shootBullet(shooter, shootDirection);
+                    shootBullet(shooter, location, shootDirection);
 
                     if (ammo > -1 && ((double) ammo) / ((double) getMaxAmmo()) <= LOW_AMMO_PERCENTAGE)
-                        noAmmoSound.play(shooterLocation);
-                    playShootSound(shooterLocation, itemStack);
+                        noAmmoSound.play(location);
+                    playShootSound(location, itemStack);
                 }
             }, (long) j * getBurstDelay());
         }
@@ -182,7 +189,7 @@ public abstract class Gun extends Weapon implements IGun {
         }
     }
 
-    public abstract void shootBullet(LivingEntity shooter, Vector direction);
+    public abstract void shootBullet(LivingEntity shooter, Location location, Vector direction);
 
     @Override
     public ItemStack build() {

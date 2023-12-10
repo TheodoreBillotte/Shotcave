@@ -58,12 +58,13 @@ public class CircularShootEntityModule extends GameEntityUpdateModule {
         if (target == null) return;
         mobLocation.add(offset.x, offset.y, offset.z);
         GameMath math = new GameMath(gameEntity.getGame());
-
         double step = Math.PI * 2 / math.randInt(rays);
+
+        Location shootLocation = mob.getEyeLocation().clone().add(offset.x, offset.y, offset.z);
 
         for (double angle = 0; angle < Math.PI * 2; angle += step) {
             Vector shootDirection = new Vector(Math.cos(angle), 0, Math.sin(angle));
-            weapon.shoot(mob, shootDirection);
+            weapon.shoot(mob, shootLocation, shootDirection);
         }
     }
 }

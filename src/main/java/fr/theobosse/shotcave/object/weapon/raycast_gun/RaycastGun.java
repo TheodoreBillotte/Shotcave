@@ -58,11 +58,11 @@ public class RaycastGun extends Gun {
             itemLore.add(Text.format("weapon.lore.bullet-speed", this.bulletSpeed), 4);
     }
 
-    public void shootBullet(LivingEntity shooter, Vector shootDirection) {
+    public void shootBullet(LivingEntity shooter, Location location, Vector shootDirection) {
         if (this.bulletSpeed == 0)
-            shootInstantBullet(shooter, shootDirection);
+            shootInstantBullet(shooter,  location, shootDirection);
         else
-            shootTravellingBullet(shooter, shootDirection);
+            shootTravellingBullet(shooter, location, shootDirection);
     }
 
     /**
@@ -71,9 +71,8 @@ public class RaycastGun extends Gun {
      * @param shooter         The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
-    public void shootTravellingBullet(LivingEntity shooter, Vector shootDirection) {
-        Location eyeLocation = shooter.getEyeLocation();
-        new RaycastTravellingBullet(eyeLocation, shootDirection, getRandomRange(), this, shooter);
+    public void shootTravellingBullet(LivingEntity shooter, Location location, Vector shootDirection) {
+        new RaycastTravellingBullet(location, shootDirection, getRandomRange(), this, shooter);
     }
 
     /**
@@ -83,25 +82,24 @@ public class RaycastGun extends Gun {
      * @param shootDirection The direction to shoot the bullet
      */
     // TODO: shootDirection is useless, remove it
-    public void shootInstantBullet(LivingEntity shooter, Vector shootDirection) {
+    public void shootInstantBullet(LivingEntity shooter, Location location, Vector shootDirection) {
         World world = shooter.getWorld();
         double localRange = getRandomRange();
 
-        Location eyeLocation = shooter.getEyeLocation();
         Predicate<Entity> hitCondition = getHitCondition(shooter);
-        RayTraceResult rayTraceResult = world.rayTrace(eyeLocation, shootDirection, localRange,
+        RayTraceResult rayTraceResult = world.rayTrace(location, shootDirection, localRange,
                 FluidCollisionMode.NEVER, true, 0.2, hitCondition
         );
 
         if (rayTraceResult != null)
-            onRaytraceHit(rayTraceResult, eyeLocation, shooter);
+            onRaytraceHit(rayTraceResult, location, shooter);
 
         // Particles
-        Location endLocation = getBulletEndLocation(rayTraceResult, eyeLocation, shootDirection, localRange);
-        double maxDist = (rayTraceResult == null) ? localRange : eyeLocation.distance(endLocation);
+        Location endLocation = getBulletEndLocation(rayTraceResult, location, shootDirection, localRange);
+        double maxDist = (rayTraceResult == null) ? localRange : location.distance(endLocation);
 
         MainHand hand = (shooter instanceof Player player) ? player.getMainHand() : MainHand.RIGHT;
-        Location startLocation = getBulletStartLocation(eyeLocation, shootDirection, hand);
+        Location startLocation = getBulletStartLocation(location, shootDirection, hand);
         Vector particleDirection = endLocation.toVector().subtract(startLocation.toVector()).normalize();
 
         spawnParticlesLine(startLocation, particleDirection, maxDist);

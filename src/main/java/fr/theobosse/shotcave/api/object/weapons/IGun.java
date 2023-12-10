@@ -28,7 +28,7 @@ public interface IGun extends IWeapon {
     /////////////////////////////
 
     boolean shoot(LivingEntity shooter);
-    void shootBullet(LivingEntity shooter, Vector direction);
+    void shootBullet(LivingEntity shooter, Location location, Vector direction);
     void playShootSound(Location location, ItemStack itemStack);
     void update(ItemStack itemStack);
 

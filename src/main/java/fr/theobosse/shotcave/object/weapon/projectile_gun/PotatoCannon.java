@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
@@ -25,12 +26,12 @@ public class PotatoCannon extends ProjectileGun {
         this.specialShotDamage = section.getDouble("special-shot-damage", this.getDamage() * 3);
     }
     @Override
-    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, double projectileDamage) {
+    protected Projectile shootProjectile(LivingEntity shooter, Location location, Vector direction, double projectileDamage) {
 
         IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(shooter);
         if (weaponDataContainer == null){
             LoggerUtil.warning("PotatoCannon.shootProjectile: weaponDataManager is null");
-            return super.shootProjectile(shooter, direction, projectileDamage);
+            return super.shootProjectile(shooter, location, direction, projectileDamage);
         }
 
         if (!weaponDataContainer.containsDouble("special-shot-count")){
@@ -40,11 +41,11 @@ public class PotatoCannon extends ProjectileGun {
         if (weaponDataContainer.getDouble("special-shot-count") == specialShotCount){
             weaponDataContainer.setDouble("special-shot-count" , 1);
             //specialShotMaterial TODO
-            return super.shootProjectile(shooter, direction, specialShotDamage);
+            return super.shootProjectile(shooter, location, direction, specialShotDamage);
 
         } else {
             weaponDataContainer.add("special-shot-count" , 1);
-            return super.shootProjectile(shooter, direction, projectileDamage);
+            return super.shootProjectile(shooter, location, direction, projectileDamage);
         }
     }
 

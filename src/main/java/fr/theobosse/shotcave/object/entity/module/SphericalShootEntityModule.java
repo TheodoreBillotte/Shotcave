@@ -55,14 +55,14 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
         if (!(gameEntity.getEntity() instanceof Mob mob)) return;
 
         GameMath math = new GameMath(gameEntity.getGame());
-        Location mobLocation = mob.getLocation().clone();
-        mobLocation.add(offset.x, offset.y, offset.z);
+        Location shootLocation = mob.getEyeLocation().clone();
+        shootLocation.add(offset.x, offset.y, offset.z);
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
         if (target == null) return;
         int rays = math.randInt(this.rays);
 
         for (int i = 0; i < rays; i++) {
-            weapon.shoot(mob, math.gaussianVector());
+            weapon.shoot(mob, shootLocation, math.gaussianVector());
         }
     }
 }

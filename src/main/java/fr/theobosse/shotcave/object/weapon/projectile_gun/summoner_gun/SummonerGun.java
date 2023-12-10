@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.object.weapon.projectile_gun.ProjectileGun;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
@@ -65,8 +66,8 @@ public class SummonerGun extends ProjectileGun {
     }
 
     @Override
-    protected Projectile shootProjectile(LivingEntity shooter, Vector direction, double projectileDamage) {
-        Projectile projectileEntity = super.shootProjectile(shooter, direction, projectileDamage);
+    protected Projectile shootProjectile(LivingEntity shooter, Location location, Vector direction, double projectileDamage) {
+        Projectile projectileEntity = super.shootProjectile(shooter, location, direction, projectileDamage);
 
         DataContainer dataContainer = new DataContainer(projectileEntity);
         dataContainer.setString("summon-mob", mobName);

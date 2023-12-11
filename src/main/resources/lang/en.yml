@@ -114,7 +114,9 @@ weapon:
   Tesla Gun:
     name: Tesla Gun
     description: bzzzztt
-
+  CorruptedPickaxe:
+    name: "§eCorrupted Pickaxe"
+    description: "§7Pick Pick"
   lore:
     ammo: "§6⛄ §lAmmo§r§6: §f{0}/{1} {2}"
     damage: "§4☠ §lDamage§r§4: §a{0} ❤"

@@ -374,6 +374,33 @@ CorruptedPickaxe:
 
 ################# Summoning Weapons ################
 
+BroodmotherWand:
+  category: summoner
+  projectile:
+    type: SNOWBALL
+    item:
+      material: COBWEB
+    speed: 0.75
+  max-ammo: 35
+  ammo-per-shot: 1
+  damage: 1
+  cooldown: 45
+  knockback: 1
+  durability: 100
+  summon-mob: SpiderMate
+  burst-count: 3
+  burst-delay: 10
+  item:
+    material: WOODEN_AXE
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      volume: 1.0
+      pitch: 1.2
+      random-offset: 0.2
+
+
+
 ShamanWand:
   category: summoner
   projectile:
@@ -732,7 +759,7 @@ EnemySlowPistol:
   category: raycast
   max-ammo: 100
   bullet-speed: 4
-  damage: 4
+  damage: 9
   cooldown: 20
   knockback: 1
   range: 20.0

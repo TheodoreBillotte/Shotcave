@@ -112,11 +112,14 @@ weapon:
     name: Enemy's Slow Pistol
     description: look at you, hacker, you're so good at video games
   TeslaGun:
-    name: Tesla Gun
-    description: bzzzztt
+    name: "Tesla Gun"
+    description: "bzzzztt"
   CorruptedPickaxe:
-    name: "§eCorrupted Pickaxe"
+    name: "Corrupted Pickaxe"
     description: "§7Pick Pick"
+  BroodmotherWand:
+    name: "Broodmother Wand"
+    description: "arachnophobic"
   lore:
     ammo: "§6⛄ §lAmmo§r§6: §f{0}/{1} {2}"
     damage: "§4☠ §lDamage§r§4: §a{0} ❤"

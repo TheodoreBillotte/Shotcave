@@ -18,6 +18,7 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
     private Vector2i amount;
     private double spawnChance;
     private int range;
+    private boolean isSpawnedImportant;
 
     public SpawnAtPlayerEntityModule(ConfigurationSection section) {
         super(section);
@@ -30,6 +31,7 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
         this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
         this.spawnChance = getSection().getDouble("spawn-chance", 1);
         this.range = getSection().getInt("range", 15);
+        this.isSpawnedImportant = getSection().getBoolean("is-important", false);
 
         if (mob == null) {
             LoggerUtil.warning("Mob " + getSection().getString("mob-id") + " not found");
@@ -48,7 +50,7 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
 
         int amount = math.randInt(this.amount);
         for (int i = 0; i < amount; i++) {
-            mob.spawn(nearbyAlly.getEntity().getLocation(), gameEntity.getGame(), gameEntity.isBoss(), null, gameEntity.isImportant());
+            mob.spawn(nearbyAlly.getEntity().getLocation(), gameEntity.getGame(), gameEntity.isBoss(), null, this.isSpawnedImportant);
         }
     }
 }

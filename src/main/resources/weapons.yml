@@ -48,7 +48,7 @@ Unicorn:
   damage: 3
   cooldown: 10
   range: 15.0
-  knockback: 1
+  knockback: 0.7
   attack-speed: 0.1
   spread: 3
   burst-count: 3
@@ -286,7 +286,7 @@ PotatoCannon:
   max-ammo: 150
   damage: 5
   cooldown: 8
-  knockback: 0.5
+  knockback: 0.2
   item:
     material: "GOLDEN_AXE"
   sound:

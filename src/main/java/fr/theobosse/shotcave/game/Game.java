@@ -701,7 +701,7 @@ public class Game implements IGame {
     }
 
     public void victory() {
-        progressBossBar.setTitle(Text.get("game.bossbar-won"));
+        progressBossBar.setTitle(Text.get("game.bossbar.won"));
         progressBossBar.setColor(BarColor.GREEN);
         progressBossBar.setProgress(1);
 
@@ -731,11 +731,11 @@ public class Game implements IGame {
         Location endPos = dungeonSpawn.clone().add(info.exit().x, 0, info.exit().z);
         endPos.setY(info.exit().y + 1);
 
-        progressBossBar.setTitle(Text.get("game.bossbar-boss-killed"));
+        progressBossBar.setTitle(Text.get("game.bossbar.boss-killed"));
         progressBossBar.setProgress(1);
 
         changeBossRoom(true);
-        this.broadcast(Text.get("game.dungeon-cleared-chat"));
+        this.broadcast(Text.get("game.broadcast.dungeon-cleared"));
 
         players.forEach(p -> {
             Player player = p.getPlayer();
@@ -830,7 +830,7 @@ public class Game implements IGame {
                 0,
                 info.exit().z - 1 + generator.getRoomSize() / 2D);
         endPos.setY(info.exit().y);
-        broadcast(Text.format("game.boss.spawn", level.getBosses().get(0).getName()));
+//        broadcast(Text.format("game.boss.spawn", level.getBosses().get(0).getName()));
         players.forEach(gamePlayer -> {
             Player player = gamePlayer.getPlayer();
             if (player == null) return;

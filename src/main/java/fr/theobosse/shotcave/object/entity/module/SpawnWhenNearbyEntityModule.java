@@ -19,6 +19,7 @@ public class SpawnWhenNearbyEntityModule extends GameEntityUpdateModule {
     private IMobConfig mob;
     private boolean spawnOnGround;
     private int cooldownTicks;
+    private boolean isSpawnedImportant;
     private String DATA_ID_LAST_SPAWN = "last-nearby-spawn-ticks";
 
     public SpawnWhenNearbyEntityModule(ConfigurationSection section) {
@@ -31,6 +32,7 @@ public class SpawnWhenNearbyEntityModule extends GameEntityUpdateModule {
         this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[mob-id]"));
         this.spawnOnGround = getSection().getBoolean("on-ground", false);
         this.cooldownTicks = getSection().getInt("cooldown", 0);
+        this.isSpawnedImportant = getSection().getBoolean("is-important", false);
 
         if (mob == null) {
             throw new IllegalArgumentException("SpawnWhenNearbyEntityModule.<init>: mob-id is not valid for " + getSection().getCurrentPath());
@@ -61,6 +63,6 @@ public class SpawnWhenNearbyEntityModule extends GameEntityUpdateModule {
         if (spawnOnGround)
             location = GameUtil.findLowestSolidBlock(entity.getLocation());
 
-        mob.spawn(location, gameEntity.getGame(), gameEntity.isBoss(), gameLivingEntity.getLivingEntity(), gameEntity.isImportant());
+        mob.spawn(location, gameEntity.getGame(), gameEntity.isBoss(), gameLivingEntity.getLivingEntity(), this.isSpawnedImportant);
     }
 }

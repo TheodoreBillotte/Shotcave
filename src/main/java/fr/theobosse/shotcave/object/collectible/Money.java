@@ -41,7 +41,7 @@ public class Money extends CollectibleStack {
             return null;
 
         // Collect item
-        int collectedAmount = itemDataContainer.getInt("amount");
+        int collectedAmount = getAmount(item);//itemDataContainer.getInt("amount");
         game.addMoney(collectedAmount);
 
         // Particles & Sound

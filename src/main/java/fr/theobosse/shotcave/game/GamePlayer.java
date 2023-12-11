@@ -65,7 +65,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     public @Nullable Player getPlayer() {
         if (this.player.isOnline())
-            return this.player.getPlayer();
+            return Bukkit.getPlayer(this.player.getUniqueId());
         return null;
     }
 
@@ -266,8 +266,12 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public void showToAllPlayers() {
         Player player = getPlayer();
         if (player == null) return;
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) // FIXME: do this with the game's players rather than all online players
+        for (IGamePlayer gamePlayer : game.getPlayers()) {
+            Player onlinePlayer = gamePlayer.getPlayer();
+            if (!gamePlayer.isAlive() || onlinePlayer == null)
+                continue;
             onlinePlayer.showPlayer(Shotcave.instance, player);
+        }
     }
 
     public boolean isGhost() {

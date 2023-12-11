@@ -9,7 +9,6 @@ public interface ICorpseRunnable {
       /////////////////////
      //     GETTERS     //
     /////////////////////
-
     double getTimeLeftMillis();
     ArmorStand getArmorStand();
     ArmorStand getProgressBar();
@@ -19,9 +18,7 @@ public interface ICorpseRunnable {
       /////////////////////////////
      //     IMPLEMENTATIONS     //
     /////////////////////////////
-
     void revivePlayer(IGamePlayer reviver);
     void stop();
     void run();
-
 }

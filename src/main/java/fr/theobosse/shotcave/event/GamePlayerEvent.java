@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDropEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenDoorEvent;
 import fr.theobosse.shotcave.api.game.GameState;
@@ -128,7 +127,7 @@ public class GamePlayerEvent implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void playerDamageGameEnded(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player) || event.isCancelled())
             return;
@@ -166,6 +165,7 @@ public class GamePlayerEvent implements Listener {
         }
 
         gamePlayer.killPlayer();
+        gamePlayer.getCorpse().getRunnable().stop();
         gamePlayer.setState(PlayerState.OFFLINE);
     }
 

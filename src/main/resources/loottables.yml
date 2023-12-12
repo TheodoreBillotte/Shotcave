@@ -72,6 +72,19 @@ big-heal:
       weight: 100
       amount: 5~15
 
+generic-boss-loot:
+  adaptive: true
+  entries: 
+    1:
+      type: AMMO
+      amount: 100
+      probability: 100
+    2:
+      type: HEALTH
+      amount: 5~8
+      probability: 100
+
+
 random-weapon:
   random-type: WEIGHTED
   entries:
@@ -279,21 +292,37 @@ loot-boss-corrupted-miner:
   entries:
     1:
       type: LOOT_TABLE
-      loot-id: random-collectible
-      probability: 100
-    2:
-      type: LOOT_TABLE
       loot-id: weapon-or-corrupted-pickaxe
       probability: 75
-    3:
-      type: AMMO
-      amount: 100
-      probability: 70 # g100
-    4:
-      type: MONEY
-      amount: 10~20
-      probability: 70 # g100
+    2:
+      type: LOOT_TABLE
+      loot-id: generic-boss-loot
+      probability: 100
 
+weapon-or-broodmother-wand:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-weapon
+      weight: 30
+    2:
+      type: WEAPON
+      weapon-type: BroodmotherWand
+      weight: 60
+
+loot-boss-broodmother:
+  adaptive: false
+  random-type: DROP
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: weapon-or-broodmother-wand
+      probability: 75
+    2:
+      type: LOOT_TABLE
+      loot-id: generic-boss-loot
+      probability: 100
 
 loot-miner-zombie:
   entries:
@@ -548,18 +577,18 @@ random-healer-armor:
   random-type: WEIGHTED
   entries:
     1:
-      type: armor
+      type: ARMOR
       armor-type: HealerHelmet
       weight: 50
     2:
-      type: armor
+      type: ARMOR
       armor-type: HealerChestplate
       weight: 50
     3:
-      type: armor
+      type: ARMOR
       armor-type: HealerLeggings
       weight: 50
     4:
-      type: armor
+      type: ARMOR
       armor-type: HealerBoots
       weight: 50

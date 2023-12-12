@@ -159,7 +159,7 @@ MinerSkeleton:
 
 ShulkerHead:
   hp: 10
-  damage: 2
+  damage: 6
   speed: 1
   knockback: 0.3
   entity-type: ZOMBIE
@@ -217,7 +217,7 @@ ShulkerEnemyStrong:
 
 SlimeSmall:
   hp: 5
-  damage: 5
+  damage: 3
   speed: 1
   knockback: 0.3
   entity-type: SLIME
@@ -244,7 +244,7 @@ Slime:
 SlimeBig:
   hp: 60
   name: "Slime"
-  damage: 5
+  damage: 7
   speed: 1
   knockback: 0.3
   entity-type: SLIME
@@ -257,8 +257,8 @@ SlimeBig:
     amount: 2~4
 
 MushroomGuy:
-  hp: 25
-  damage: 3
+  hp: 35
+  damage: 6
   speed: 1
   knockback: 0.3
   entity-type: HUSK
@@ -293,7 +293,7 @@ MushroomGuy:
 
 MushroomSpore:
   hp: 1
-  damage: 2
+  damage: 4
   speed: 0.6
   knockback: 0.3
   entity-type: HUSK
@@ -321,41 +321,10 @@ MushroomSpore:
       type: ARMOR
       armor-type: RedMushroomBoots
 
-MushroomSkeleton:
-  hp: 300
-  damage: 4
-  speed: 1
-  knockback: 0.3
-  entity-type: SKELETON
-  is-enemy: true
-  is-baby: true
-  is-headshottable: true
-  loot-id: loot-generic
-  equipment:
-    main:
-      type: WEAPON
-      weapon-type: EnemySlowPistol
-    helmet:
-      type: ARMOR
-      armor-type: MushroomSkeletonHead
-
-MushroomJockey:
-  hp: 50
-  show-hp: false
-  damage: 2
-  speed: 1
-  knockback: 0.3
-  is-baby: true
-  is-headshottable: false
-  entity-type: MUSHROOM_COW
-  is-enemy: true
-  loot-id: loot-generic
-  kill-on-passenger-death: true
-  passenger: MushroomSkeleton
 
 ManEatingPlant:
   hp: 20
-  damage: 5
+  damage: 7
   speed: 0
   knockback: 0
   entity-type: SLIME
@@ -396,7 +365,7 @@ BeeSmall:
     hive: false
     sting: false
     nectar: false
-  damage: 2
+  damage: 4
   is-enemy: true
   is-baby: true
   is-headshottable: false
@@ -464,6 +433,19 @@ BabySpider:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
+
+SpiderMate:
+  hp: 4
+  climbless: true
+  damage: 2
+  speed: 1.3
+  knockback: 0.3
+  entity-type: CAVE_SPIDER
+  loot-id: empty
+  is-enemy: false
+  is-headshottable: false
+  lifespan: 250
+
 
 MotherSpider:
   hp: 30
@@ -805,14 +787,14 @@ Broodmother:
         height: 2
         velocity: 1.4
   is-enemy: true
-  loot-id: loot-boss
+  loot-id: loot-boss-broodmother
   is-headshottable: false
   death-spawn:
     mob-id: BabySpider
     amount: 15~20
 
 CorruptedMiner:
-  hp: 150
+  hp: 175
   name: "§4Corrupted Miner"
   damage: 5
   speed: 1.5
@@ -879,6 +861,38 @@ BabySpiderBroodmother:
   loot-id: loot-generic
   lifespan: 250
   is-headshottable: false
+
+MushroomSkeleton:
+  hp: 300
+  damage: 10
+  speed: 1
+  knockback: 0.3
+  entity-type: SKELETON
+  is-enemy: true
+  is-baby: true
+  is-headshottable: true
+  loot-id: loot-boss
+  equipment:
+    main:
+      type: WEAPON
+      weapon-type: EnemySlowPistol
+    helmet:
+      type: ARMOR
+      armor-type: MushroomSkeletonHead
+
+MushroomJockey:
+  hp: 50
+  show-hp: false
+  damage: 2
+  speed: 1
+  knockback: 0.3
+  is-baby: true
+  is-headshottable: false
+  entity-type: MUSHROOM_COW
+  is-enemy: true
+  loot-id: loot-generic
+  kill-on-passenger-death: true
+  passenger: MushroomSkeleton
 
 BeeQueen:
   hp: 400

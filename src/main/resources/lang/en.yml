@@ -119,7 +119,7 @@ weapon:
     description: "§7Pick Pick"
   BroodmotherWand:
     name: "Broodmother Wand"
-    description: "arachnophobic"
+    description: "§7arachnophobic"
   lore:
     ammo: "§6⛄ §lAmmo§r§6: §f{0}/{1} {2}"
     damage: "§4☠ §lDamage§r§4: §a{0} ❤"

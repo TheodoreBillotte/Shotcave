@@ -79,7 +79,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     private void cmdCountBoss(Player player, String[] args) {
         IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
-            player.sendMessage("§cYou are ont in a game");
+            player.sendMessage("§cYou are not in a game");
             return;
         }
         if (game.getBosses().size() == 0) {

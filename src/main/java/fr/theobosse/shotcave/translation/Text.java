@@ -95,6 +95,9 @@ public class Text {
     }
 
     public static String get(String textId) {
+        if (textId == null || textId.isEmpty())
+            return "";
+
         String text = currentLanguage.get(textId);
         if (text != null) {
             return text;

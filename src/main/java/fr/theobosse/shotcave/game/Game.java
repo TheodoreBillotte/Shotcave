@@ -403,18 +403,26 @@ public class Game implements IGame {
         return progressBossBar;
     }
 
-    public void removePlayer(Player player) {
-        Optional<IGamePlayer> optionalGamePlayer = players.stream().filter(filter -> filter.getOfflinePlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
-        if (optionalGamePlayer.isEmpty()) return;
+    public void removePlayer(IGamePlayer player) {
+        Optional<IGamePlayer> optionalGamePlayer = players.stream().filter(
+                gp -> gp.getOfflinePlayer().getUniqueId().equals(player.getOfflinePlayer().getUniqueId())
+        ).findFirst();
+        if (optionalGamePlayer.isEmpty())
+            return;
         IGamePlayer gamePlayer = optionalGamePlayer.get();
         ShotcaveGameManager.removePlayerStatic(gamePlayer);
         players.remove(gamePlayer);
+    }
 
+    public void removePlayer(Player player) {
+        removePlayer(getGamePlayer(player));
     }
 
     @Override
     public void removeSpectator(Player player) {
-        Optional<IGamePlayer> optionalGamePlayer = spectators.stream().filter(filter -> filter.getOfflinePlayer().getUniqueId().equals(player.getUniqueId())).findFirst();
+        Optional<IGamePlayer> optionalGamePlayer = spectators.stream().filter(
+                filter -> filter.getOfflinePlayer().getUniqueId().equals(player.getUniqueId())
+        ).findFirst();
         if (optionalGamePlayer.isEmpty()) return;
         IGamePlayer gamePlayer = optionalGamePlayer.get();
         ShotcaveGameManager.removePlayerStatic(gamePlayer);
@@ -498,6 +506,8 @@ public class Game implements IGame {
 
         addPlayer(player);
         teleportToGameLobby(player);
+        this.getScoreboard().addPlayer(player);
+        this.getProgressBossBar().addPlayer(player);
         player.setGameMode(GameMode.ADVENTURE);
         return false;
     }
@@ -505,7 +515,8 @@ public class Game implements IGame {
     public void spectate(Player player) {
         addSpectator(player);
         teleportToLevel(player);
-        this.scoreboard.addPlayer(player);
+        this.getScoreboard().addPlayer(player);
+        this.getProgressBossBar().addPlayer(player);
         player.setGameMode(GameMode.ADVENTURE);
     }
 
@@ -569,6 +580,23 @@ public class Game implements IGame {
     }
 
     public boolean start() {
+        LoggerUtil.broadcast("test test ");
+        // Kick offline players
+        for (int i = getPlayers().size() - 1; i >= 0; i--) {
+            LoggerUtil.broadcast("i = " + i);
+            IGamePlayer gamePlayer = getPlayers().get(i);
+            if (!gamePlayer.getOfflinePlayer().isOnline()) {
+                LoggerUtil.broadcast("del i = " + i);
+                this.removePlayer(gamePlayer);
+            }
+        }
+
+        for (IGamePlayer gamePlayer : getPlayers()) {
+            if (!gamePlayer.getOfflinePlayer().isOnline()) {
+                removePlayer(gamePlayer);
+            }
+        }
+
         // Call the start event
         GameStartEvent event = new GameStartEvent(this);
         Bukkit.getPluginManager().callEvent(event);

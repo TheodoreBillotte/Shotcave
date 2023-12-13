@@ -151,12 +151,14 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
         IGame game = gamePlayer.getGame();
-
         player.setGameMode(GameMode.ADVENTURE);
         game.getScoreboard().addPlayer(player);
         game.getProgressBossBar().addPlayer(player);
-        game.teleportToLevel(player);
-        gamePlayer.killPlayer();
+
+        if (game.getState() == GameState.IN_GAME) {
+            game.teleportToLevel(player);
+            gamePlayer.killPlayer();
+        }
     }
 
     @EventHandler

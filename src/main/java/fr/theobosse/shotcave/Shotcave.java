@@ -68,6 +68,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Configs.register("chemistry/elements");
         Configs.register("chemistry/reactions");
         Configs.register("chemistry/effects");
+        Configs.register("feedback");
         Text.registerTranslations();
         Configs.load();
 
@@ -140,6 +141,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         registerNewCommand("loottable", new LootTableCommand());
         registerNewCommand("chem", new ChemCommand());
         registerNewCommand("credits", new CreditsCommand());
+        registerNewCommand("feedback", new FeedbackCommand());
     }
 
     private void loadGameEntityModules() {

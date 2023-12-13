@@ -14,6 +14,7 @@ import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
@@ -141,6 +142,10 @@ public class GamePlayerEvent implements Listener {
     @EventHandler
     public void gamePlayerJoinEvent(PlayerJoinEvent event) {
         Player player = event.getPlayer();
+
+        String resourcePackUrl = GameConfig.getConfig().getResourcePack();
+        player.setResourcePack(resourcePackUrl);
+
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null) return;
         IGame game = gamePlayer.getGame();

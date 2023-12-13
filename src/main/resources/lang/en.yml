@@ -112,10 +112,10 @@ weapon:
     name: Enemy's Slow Pistol
     description: look at you, hacker, you're so good at video games
   TeslaGun:
-    name: "Tesla Gun"
+    name: "§eTesla Gun"
     description: "bzzzztt"
   CorruptedPickaxe:
-    name: "Corrupted Pickaxe"
+    name: "§eCorrupted Pickaxe"
     description: "§7Pick Pick"
   BroodmotherWand:
     name: "Broodmother Wand"
@@ -380,7 +380,12 @@ command:
   feedback:
     usage: "/shotcave feedback <message>"
     description: "Send feedback to the developers."
-    confirm: "§aFeedback sent."
+    confirm: "§aThank you! Your feedback has been sent to the developers."
+    error:
+      no-file: "§cFeedback file doesn't exist."
+      no-message: "§cPlease specify a message."
+    list:
+      title: "§aLast feedbacks:"
 
 game:
   nametag-start-tutorial: §fUse §2/shotcave game start §fto begin the game.

@@ -85,7 +85,7 @@ generic-boss-loot:
       probability: 100
 
 
-random-weapon:
+random-weapon-tier-1:
   random-type: WEIGHTED
   entries:
     2:
@@ -93,29 +93,14 @@ random-weapon:
       weapon-type: RaspberryBlaster
       weight: 50
       amount: 1~1
-    2-1:
-      type: WEAPON
-      weapon-type: Unicorn
-      weight: 50
-      amount: 1~1
     3:
       type: WEAPON
       weapon-type: LaserBlaster
       weight: 50
       amount: 1~1
-    4_1:
-      type: WEAPON
-      weapon-type: Freezinator
-      weight: 50
-      amount: 1~1
     4_2:
       type: WEAPON
       weapon-type: PetroleumHose
-      weight: 50
-      amount: 1~1
-    4_3:
-      type: WEAPON
-      weapon-type: DoubleBerry
       weight: 50
       amount: 1~1
     5:
@@ -131,11 +116,6 @@ random-weapon:
     5_11:
       type: WEAPON
       weapon-type: PotatoCannon
-      weight: 50
-      amount: 1~1
-    5_12:
-      type: WEAPON
-      weapon-type: Keytar
       weight: 50
       amount: 1~1
     5_13:
@@ -174,6 +154,51 @@ random-weapon:
       weight: 25
       amount: 1~1
 
+random-weapon-tier-2:
+  random-type: WEIGHTED
+  entries:
+    2_1:
+      type: WEAPON
+      weapon-type: Unicorn
+      weight: 50
+      amount: 1~1
+    4_1:
+      type: WEAPON
+      weapon-type: Freezinator
+      weight: 50
+      amount: 1~1
+    4_3:
+      type: WEAPON
+      weapon-type: DoubleBerry
+      weight: 50
+      amount: 1~1
+    5_12:
+      type: WEAPON
+      weapon-type: Keytar
+      weight: 50
+      amount: 1~1
+    6:
+      type: WEAPON
+      weapon-type: WandOfTheSilverfish
+      weight: 30
+      amount: 1~1
+    7:
+      type: WEAPON
+      weapon-type: ShamanWand
+      weight: 30
+      amount: 1~1
+    8:
+      type: WEAPON
+      weapon-type: WandOfTheHusk
+      weight: 30
+      amount: 1~1
+    9:
+      type: WEAPON
+      weapon-type: WeaponOfTheElementalGod
+      weight: 50
+      amount: 1~1
+
+
 ########################### Loot crates ################################
 
 pot:
@@ -195,13 +220,29 @@ barrel:
       probability: 100
     2:
       type: LOOT_TABLE
-      loot-id: random-weapon
+      loot-id: random-weapon-tier-1
       probability: 20
     3:
       type: LOOT_TABLE
       loot-id: random-low-tier-armor
       probability: 20
 
+snifegg:
+  random-type: DROP
+  adaptive: true
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-barrel-collectible
+      probability: 100
+    2:
+      type: LOOT_TABLE
+      loot-id: random-weapon-tier-2
+      probability: 20
+    3:
+      type: LOOT_TABLE
+      loot-id: random-tier2-armor
+      probability: 20
 ########################### Enemy loot ################################
 
 loot-generic-light:
@@ -230,7 +271,7 @@ loot-boss:
       probability: 100
     2:
       type: LOOT_TABLE
-      loot-id: random-weapon
+      loot-id: random-weapon-tier-1
       probability: 100
     3:
       type: AMMO
@@ -246,7 +287,7 @@ weapon-or-fireball-launcher:
   entries:
     1:
       type: LOOT_TABLE
-      loot-id: random-weapon
+      loot-id: random-weapon-tier-1
       weight: 60
     2:
       type: WEAPON
@@ -279,7 +320,7 @@ weapon-or-corrupted-pickaxe:
   entries:
     1:
       type: LOOT_TABLE
-      loot-id: random-weapon
+      loot-id: random-weapon-tier-1
       weight: 30
     2:
       type: WEAPON
@@ -304,7 +345,7 @@ weapon-or-broodmother-wand:
   entries:
     1:
       type: LOOT_TABLE
-      loot-id: random-weapon
+      loot-id: random-weapon-tier-1
       weight: 30
     2:
       type: WEAPON
@@ -371,7 +412,7 @@ loot-mushroomguy:
 
 
 
-########################### Random Armor groups ################################
+########################### Random Armor groups ################################armor
 
 random-low-tier-armor:
   random-type: WEIGHTED
@@ -404,6 +445,26 @@ random-medium-tier-armor:
       type: LOOT_TABLE
       loot-id: random-berserker-armor
       weight: 50
+
+random-tier2-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-spore-armor
+      weight: 50
+    2:
+      type: LOOT_TABLE
+      loot-id: random-healer-armor
+      weight: 50
+    3:
+      type: LOOT_TABLE
+      loot-id: random-rookie-armor
+      weight: 30
+    4:
+      type: LOOT_TABLE
+      loot-id: random-gunner-armor
+      weight: 30
 ########################### Armor loot ################################
 
 random-rookie-armor:

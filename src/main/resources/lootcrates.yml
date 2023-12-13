@@ -41,3 +41,13 @@ beehive:
       volume: 1
       pitch: 1
       random-offset: 0.2
+
+snifferegg:
+  block: BARREL
+  loot-id: snifegg  
+  sound:
+    break:
+      name: ENTITY_ZOMBIE_BREAK_WOODEN_DOOR
+      volume: 1
+      pitch: 1
+      random-offset: 0.2 

@@ -377,6 +377,11 @@ command:
     confirm: "§aLanguage set to {0}."
     invalid-language: "§cInvalid language id."
 
+  feedback:
+    usage: "/shotcave feedback <message>"
+    description: "Send feedback to the developers."
+    confirm: "§aFeedback sent."
+
 game:
   nametag-start-tutorial: §fUse §2/shotcave game start §fto begin the game.
 

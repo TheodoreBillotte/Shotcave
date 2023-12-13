@@ -12,12 +12,12 @@ credits:
   artists:
     title: "§b★ §l§6Resource pack textures §7· §r§e"
     list: "Alexis Belmonte, Yolwoocle"
-  builders:
-    title: "§b★ §l§6Bulders §7· §r§e"
-    list: "'Agoz', Yolwoocle"
+#  builders:
+#    title: "§b★ §l§6Bulders §7· §r§e"
+#    list: ", Yolwoocle"
   thanks:
     title: "§b★ §l§6Special thanks §7· §r§e"
-    list: "hades140701, ArkanYota, GhostvOne"
+    list: "hades140701, 'Agoz', ArkanYota, GhostvOne"
   playtesters:
     title: "§b★ §l§6Playtesters §7· §r§e"
     list: >-

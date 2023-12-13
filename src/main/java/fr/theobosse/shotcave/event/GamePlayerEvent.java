@@ -143,6 +143,7 @@ public class GamePlayerEvent implements Listener {
     public void gamePlayerJoinEvent(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
+        // Load resource pack
         String resourcePackUrl = GameConfig.getConfig().getResourcePack();
         player.setResourcePack(resourcePackUrl);
 
@@ -169,8 +170,11 @@ public class GamePlayerEvent implements Listener {
             return;
         }
 
+//        if (gamePlayer.getState() == PlayerState.FAINTED || gamePlayer.getState() == PlayerState.REVIVING) {
+//            gamePlayer.getCorpse().getRunnable().stop();
+//        }
         gamePlayer.killPlayer();
-        gamePlayer.getCorpse().getRunnable().stop();
+
         gamePlayer.setState(PlayerState.OFFLINE);
     }
 

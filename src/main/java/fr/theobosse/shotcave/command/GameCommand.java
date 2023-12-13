@@ -78,7 +78,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
                     if (config == null) return null;
                     return GameUtil.getCommandCompletions(args[1], config.getKeys(false));
                 }
-                case "join", "info" -> {
+                case "join", "info", "spectate" -> {
                     HashMap<String, IGame> games = ShotcaveGameManager.getGamesStatic();
                     return GameUtil.getCommandCompletions(args[1], games.keySet());
                 }

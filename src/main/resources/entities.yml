@@ -664,7 +664,7 @@ HoglinJockey:
   passenger: Piglin
 
 GlowSquid:
-  hp: 80
+  hp: 40
   name: "§4Laser Squid"
   damage: 2
   speed: 3
@@ -677,7 +677,7 @@ GlowSquid:
     weapon: GlowSquidGun
 
 Squid:
-  hp: 100
+  hp: 50
   name: "§4Squid"
   damage: 2
   speed: 3
@@ -701,7 +701,7 @@ Guardian:
   loot-id: loot-generic
 
 Drowned:
-  hp: 150
+  hp: 75
   name: "§4Guardian"
   damage: 12
   speed: 3

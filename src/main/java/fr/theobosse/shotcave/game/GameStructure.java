@@ -68,6 +68,7 @@ public class GameStructure implements IGameStructure {
     }
 
     public static void load() {
+        LoggerUtil.info("GameStructure.load: loading game structures...");
         YamlConfiguration gameConfig = Configs.getConfig("games");
         if (gameConfig == null) {
             LoggerUtil.warning("GameStructure.load: Unable to load game config");
@@ -79,6 +80,7 @@ public class GameStructure implements IGameStructure {
             if (gameSection == null) continue;
             addStructure(new GameStructure(gameSection));
         }
+        LoggerUtil.info("GameStructure.load: loaded " + structures.size() + " game structures");
     }
 
     public static void addStructure(GameStructure structure) {

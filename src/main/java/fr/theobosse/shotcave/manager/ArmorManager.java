@@ -22,6 +22,7 @@ public class ArmorManager {
     public static final HashMap<String, Armor> armors = new HashMap<>();
 
     public static void load() {
+        LoggerUtil.info("ArmorManager.load: loading armors...");
         YamlConfiguration config = Configs.getConfig("armors");
         if (config == null) {
             LoggerUtil.warning("ArmorManager.load: no armors.yml file found. Aborting loading of armors.");
@@ -36,6 +37,7 @@ public class ArmorManager {
             Armor armor = new Armor(configSection);
             armors.put(id, armor);
         }
+        LoggerUtil.info("ArmorManager.load: loaded " + armors.size() + " armors");
     }
 
     public static Armor getArmor(String id) {

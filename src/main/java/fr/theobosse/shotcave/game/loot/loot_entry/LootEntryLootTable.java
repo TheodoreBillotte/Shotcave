@@ -29,7 +29,7 @@ public class LootEntryLootTable extends LootEntry {
 
         String lootTableId = config.getString("loot-id");
         if (lootTableId == null) {
-            LoggerUtil.warning("LootEntryLootTable.<init>: loot table id is null. Aborting.");
+            LoggerUtil.warning("LootEntryLootTable.<init>: loot table id inside '" + config.getCurrentPath() + "' is null. Aborting.");
             return;
         }
 

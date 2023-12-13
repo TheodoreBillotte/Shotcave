@@ -20,7 +20,7 @@ public class BlockLootCrate extends LootCrate {
     public void open(Block block, LivingEntity opener) { // TODO make opener nullable
         LootTableContainer lootTable = this.getLootTable();
         if (lootTable == null) {
-            LoggerUtil.warning("LootCrateEvent.opened: loot table not found (is null). Aborting.");
+            LoggerUtil.warning("LootCrateEvent.opened: loot table '" + getLootTableId() + "' not found (is null). Aborting.");
             return;
         }
 

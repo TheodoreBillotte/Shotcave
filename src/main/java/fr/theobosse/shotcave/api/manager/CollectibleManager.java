@@ -15,6 +15,7 @@ public class CollectibleManager {
     public static final HashMap<String, Collectible> collectibles = new HashMap<>();
 
     public static void load() {
+        LoggerUtil.info("CollectibleManager.load: loading collectibles...");
         collectibles.clear();
         collectibles.put("item", new CollectibleItem());
         collectibles.put("ammo", new Ammo());
@@ -22,6 +23,7 @@ public class CollectibleManager {
         collectibles.put("money", new Money());
         collectibles.put("key", new Key());
         collectibles.put("armor", new ArmorCollectible());
+        LoggerUtil.info("CollectibleManager.load: loaded " + collectibles.size() + " collectibles");
     }
 
     public static boolean collectibleExists(String collectibleId) {

@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.manager.IGameEntityModuleManager;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.lang.reflect.InvocationTargetException;
@@ -16,6 +17,7 @@ public class GameEntityModuleManager implements IGameEntityModuleManager {
     private static final HashMap<String, Class<? extends GameEntityModule>> modules = new HashMap<>();
 
     public static void load() {
+        LoggerUtil.info("GameEntityModuleManager.load: loading modules...");
         for (Map.Entry<String, Class<? extends GameEntityModule>> entry : modules.entrySet()) {
             String moduleName = entry.getKey();
             Class<? extends GameEntityModule> moduleClass = entry.getValue();
@@ -39,6 +41,7 @@ public class GameEntityModuleManager implements IGameEntityModuleManager {
                     mobConfig.addUpdateModule(updateModule);
             }
         }
+        LoggerUtil.info("GameEntityModuleManager.load: loaded " + modules.size() + " modules");
     }
 
     public static void addModuleStatic(String name, Class<? extends GameEntityModule> module) {

@@ -56,6 +56,7 @@ public class Text {
     }
 
     public static void load() {
+        LoggerUtil.info("Text.load: loading translations...");
         String defLanguageId = GameConfig.getConfig().getLanguage();
         languages = new HashMap<>();
 
@@ -77,6 +78,7 @@ public class Text {
         }
 
         verifyMissingTranslations(defaultLanguageId);
+        LoggerUtil.info("Text.load: translations loaded.");
     }
 
     private static void verifyMissingTranslations(String defaultLangId) {

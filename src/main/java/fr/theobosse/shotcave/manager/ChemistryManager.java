@@ -205,7 +205,7 @@ public class ChemistryManager implements IChemistryManager {
             effectsList.add(new GameEffectParameters(
                     getEffectStatic(effectName),
                     effectConfig.getInt("duration", 20),
-                    effectConfig.getDouble("probability", 1.0)
+                    effectConfig.getDouble("probability", 100.0) / 100.0
             ));
         }
         return effectsList;

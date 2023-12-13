@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.ui;
 
+import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGameScoreboard;
 import fr.theobosse.shotcave.api.game.ILevel;
@@ -60,12 +61,14 @@ public class GameScoreboard implements IGameScoreboard {
         ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
         newLines.add("§l§6" + Text.format("game.level-title", level.getWorldLevelName()));
         newLines.add("§7" + level.getWorldName());
+        newLines.add("§7" + UIManager.getBar(game.getCurrentLevel()+1, game.getStructure().getLevels().size(), game.getStructure().getLevels().size()));
 
         newLines.add("  ");
         newLines.add(Text.format("game.sidebar.money", game.getMoney()));
         newLines.add(Text.format("game.sidebar.time",
                 GameUtil.formatTimeMillis(System.currentTimeMillis() - game.getStartTimeMillis())
         ));
+
         newLines.add(" ");
 
         for (IGamePlayer gamePlayer: game.getPlayers()) {

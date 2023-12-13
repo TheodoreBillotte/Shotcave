@@ -474,7 +474,7 @@ public class Game implements IGame {
         }
         return null;
     }
-    public IGamePlayer getFromAllGamePlayers(Player player) {
+    public IGamePlayer getGamePlayerFromAll(Player player) {
         IGamePlayer gamePlayer = getGamePlayer(player);
         if (gamePlayer != null)
             return gamePlayer;
@@ -510,7 +510,7 @@ public class Game implements IGame {
     }
 
     public void leave(Player player) {
-        IGamePlayer quittingGamePlayer = getFromAllGamePlayers(player);
+        IGamePlayer quittingGamePlayer = getGamePlayerFromAll(player);
         if (quittingGamePlayer.getState() == PlayerState.SPECTATOR) {
             this.removeSpectator(player);
 

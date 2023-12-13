@@ -10,8 +10,8 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
+import org.bukkit.Location;
 import org.bukkit.boss.BarColor;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
@@ -19,6 +19,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class GameRunnable extends BukkitRunnable {
 
@@ -136,19 +137,32 @@ public class GameRunnable extends BukkitRunnable {
             }
         }
 
+        // Progress to next level if a player has dropped into the exit hole
         if (state == LevelState.CLEARED) {
             MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
-            for (IGamePlayer gamePlayer : game.getAlivePlayers()) {
+
+            AtomicBoolean hasDropped = new AtomicBoolean(false);
+            game.forAllTotalGamePlayers(gamePlayer -> {
                 Player player = gamePlayer.getPlayer();
-                if (player == null || player.isDead() || gamePlayer.isGhost())
-                    continue;
+                if (player == null)
+                    return;
 
                 if (player.getLocation().getBlockY() < info.exit().y - 1) {
-                    state = LevelState.CLEARING;
-                    game.nextLevel();
-                    break;
+                    if (gamePlayer.isAlive()) {
+                        if (!hasDropped.get()) {
+                            state = LevelState.CLEARING;
+                            game.nextLevel();
+                            hasDropped.set(true);
+                        }
+                    } else {
+                        List<IGamePlayer> alivePlayers = game.getAlivePlayers();
+                        Player playerToTeleportTo = alivePlayers.get(0).getPlayer();
+                        if (!alivePlayers.isEmpty() && playerToTeleportTo != null) {
+                            player.teleport(playerToTeleportTo.getLocation());
+                        }
+                    }
                 }
-            }
+            });
         }
     }
 

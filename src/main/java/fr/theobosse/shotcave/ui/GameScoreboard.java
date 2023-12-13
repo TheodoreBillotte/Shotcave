@@ -59,13 +59,18 @@ public class GameScoreboard implements IGameScoreboard {
         newLines.add("   ");
 
         ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
-        newLines.add("§l§6" + String.format("%s · %s", level.getWorldLevelName(), level.getWorldName()));
-        newLines.add("§7" + UIManager.getBar(
-                game.getCurrentLevel()+1,
-                game.getStructure().getLevels().size(),
-                game.getStructure().getLevels().size(),
-                "§7", "§8", "■", "□", "§f"
-        ));
+        newLines.add("§l§6" + Text.format("game.level-title", level.getWorldLevelName()));
+        newLines.add("§7" + level.getWorldName());
+
+        UIBar bar = new UIBar();
+        bar.setBarSize(game.getStructure().getLevels().size());
+        bar.setColorFilled("§7");
+        bar.setColorEmpty("§8");
+        bar.setSegmentFilled("■");
+        bar.setSegmentEmpty("□");
+        bar.setHighlightColor("§f");
+
+        newLines.add("§7" + bar.getString(game.getCurrentLevel()+1, game.getStructure().getLevels().size()));
 
         newLines.add("  ");
         newLines.add(Text.format("game.sidebar.money", game.getMoney()));

@@ -40,24 +40,15 @@ public class UIManager {
 
     public static String getBar(double value, double maxValue, int barSize, String colorFilled, String colorEmpty,
                                 String segmentFilled, String segmentEmpty, String highlightColor) {
-        double ratio = value / maxValue;
-        int numBars = (int) Math.round(ratio * barSize);
-        StringBuilder barStr = new StringBuilder(barSize);
+        UIBar bar = new UIBar();
 
-        barStr.append(colorFilled);
-        boolean changedColor = false;
-        for (int i = 1; i <= barSize; i++) {
-            if (i <= numBars) {
-                if (i == numBars)
-                    barStr.append(highlightColor);
-                barStr.append(segmentFilled);
-            } else {
-                if (!changedColor)
-                    barStr.append(colorEmpty);
-                changedColor = true;
-                barStr.append(segmentEmpty);
-            }
-        }
-        return barStr.toString();
+        bar.setBarSize(barSize)
+           .setColorFilled(colorFilled)
+           .setColorEmpty(colorEmpty)
+           .setSegmentFilled(segmentFilled)
+           .setSegmentEmpty(segmentEmpty)
+           .setHighlightColor(highlightColor);
+
+        return bar.getString(value / maxValue);
     }
 }

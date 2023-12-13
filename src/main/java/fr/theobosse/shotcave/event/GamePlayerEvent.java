@@ -148,7 +148,8 @@ public class GamePlayerEvent implements Listener {
         player.setResourcePack(resourcePackUrl);
 
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null) return;
+        if (gamePlayer == null)
+            return;
         IGame game = gamePlayer.getGame();
 
         player.setGameMode(GameMode.ADVENTURE);
@@ -163,6 +164,8 @@ public class GamePlayerEvent implements Listener {
         Player player = event.getPlayer();
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
+            return;
+        if (gamePlayer.getGame().getState() != GameState.IN_GAME)
             return;
 
         if (gamePlayer.getState() == PlayerState.SPECTATOR) {

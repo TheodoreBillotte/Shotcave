@@ -70,7 +70,7 @@ public class ShotCaveCommand implements CommandExecutor, TabCompleter {
             StringUtil.copyPartialMatches(args[0], allowedCommands, completions);
         } else if (args.length > 1) {
             CommandBuilder commandBuilder = commands.get(args[0]);
-            if (commandBuilder != null && commandBuilder.getTabCompleter() != null)
+            if (commandBuilder != null && commandBuilder.getTabCompleter() != null && commandBuilder.getPermission() != null && sender.hasPermission(commandBuilder.getPermission()))
                 return commandBuilder.getTabCompleter().onTabComplete(sender, command, label, Arrays.copyOfRange(args, 1, args.length));
         }
         return completions;

@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.IGameManager;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
@@ -75,6 +76,10 @@ public class ShotcaveGameManager implements IGameManager {
 
     public static void removePlayerStatic(IGamePlayer player) {
         players.remove(player.getOfflinePlayer().getUniqueId());
+    }
+
+    public static void removePlayerStatic(OfflinePlayer player) {
+        players.remove(player.getUniqueId());
     }
 
     @Override

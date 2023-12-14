@@ -1,11 +1,12 @@
 package fr.theobosse.shotcave.object.entity.module;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.*;
+import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.manager.GameEntityModuleManager;
-import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.object.entity.module.custom.Phase;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -51,13 +52,20 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
+    public void onSpawn(GameEntitySpawnEvent event) {
+        IDataContainer data = event.getGameEntity().getDataContainer();
+        event.getGameEntity().getEntity().setTicksLived(1);
+        setPhase(data, 0);
+    }
+
+    @Override
     public void onUpdate(IGameEntity gameEntity) {
         IDataContainer data = gameEntity.getDataContainer();
         int currentPhase = getPhase(data);
 
         if (gameEntity.getEntity().getTicksLived() % phaseDelay == 0) {
             currentPhase = (currentPhase + 1) % phases.size();
-            data.setInt("phase", currentPhase);
+            setPhase(data, currentPhase);
         }
 
         phases.get(currentPhase).getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
@@ -98,5 +106,9 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
             data.setInt(PHASE_PROPERTY, 0);
         }
         return data.getInt(PHASE_PROPERTY);
+    }
+
+    public void setPhase(IDataContainer data, int phase) {
+        data.setInt(PHASE_PROPERTY, phase);
     }
 }

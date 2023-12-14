@@ -23,6 +23,12 @@ public class EffectEntityModule extends GameEntityModule {
         ConfigurationSection section = getSection();
 
         for (String effectName : section.getKeys(false)) {
+            if (effectName.equalsIgnoreCase("clear")) {
+                effects.clear();
+                effects.add(null);
+                break;
+            }
+
             PotionEffectType type = PotionEffectType.getByName(effectName);
             if (type == null) continue;
 
@@ -36,6 +42,9 @@ public class EffectEntityModule extends GameEntityModule {
         if (effects.isEmpty() || !(event.getGameEntity().getEntity() instanceof LivingEntity entity))
             return;
 
-        entity.addPotionEffects(effects);
+        if (effects.get(0) == null)
+            entity.getActivePotionEffects().clear();
+        else
+            entity.addPotionEffects(effects);
     }
 }

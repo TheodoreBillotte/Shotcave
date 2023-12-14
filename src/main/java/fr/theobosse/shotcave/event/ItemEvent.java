@@ -85,9 +85,7 @@ public class ItemEvent implements Listener {
         Item item = event.getItem();
         DataContainer itemEntData = new DataContainer(item);
         // FIXME: SCOTCH: faire une classe générique pour collectible qui regroupe
-        if (!itemEntData.containsString("type"))
-            return;
-        if (!itemEntData.getString("type").equals("collectible-entity"))
+        if (!(itemEntData.getString("type").equals("collectible-entity") && itemEntData.containsString("type")))
             return;
 
         // SCOTCH

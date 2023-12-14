@@ -972,11 +972,10 @@ BeeQueen:
     hive: false
     sting: false
     nectar: false
+  shoot:
+    weapon: BeeBossDartGun
   time-phases:
-    phase-delay: 400
-    ShootDart:
-      shoot:
-        weapon: BeeBossDartGun
+    phase-delay: 250
     SpawnSwarms:
       spawn:
         mob-id: BeeSmall

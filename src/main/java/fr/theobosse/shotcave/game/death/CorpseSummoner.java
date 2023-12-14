@@ -67,7 +67,7 @@ public class CorpseSummoner {
         if (player.getGame().getStructure().hasPlayerGlowing())
             corpse.setGlowing(true);
 
-        corpse.setCustomName(Text.get("ui.prompt-sneak-revive"));
+        corpse.setCustomName(Text.get("ui.prompt.sneak-revive"));
 
         GameMath math = new GameMath(player.getGame().getRandom());
 

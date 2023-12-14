@@ -133,6 +133,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         Player player = getPlayer();
         if (player == null) return;
         this.setState(PlayerState.DEAD);
+        this.corpse.getRunnable().stop();
         this.corpse = null;
 
         enableGhostMode();

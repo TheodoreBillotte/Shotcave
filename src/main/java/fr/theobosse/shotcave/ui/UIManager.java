@@ -21,28 +21,34 @@ public class UIManager {
         return getBar(value, maxValue, barSize, "§f");
     }
 
-    public static String getBar(int value, int maxValue, int barSize, String prefix) {
-        return getBar(value, (double) maxValue, barSize, prefix);
+    public static String getBar(int value, int maxValue, int barSize, String color) {
+        return getBar(value, (double) maxValue, barSize, color);
     }
 
     public static String getBar(double value, double maxValue, int barSize) {
-        return getBar(value, maxValue, barSize, "§f");
+        return getBar(value, maxValue, barSize, "§f", "§0", "|", "|", "§f");
     }
 
-    public static String getBar(double value, double maxValue, int barSize, String prefix) {
-        double ratio = value / maxValue;
-        int numBars = (int) Math.round(ratio * barSize);
-        StringBuilder barStr = new StringBuilder(barSize);
+    public static String getBar(double value, double maxValue, int barSize, String color) {
+        return getBar(value, maxValue, barSize, color, "§0", "|", "|", color);
+    }
 
-        //barStr.append("[");
-        for (int i = 1; i <= barSize; i++) {
-            if (i <= numBars) {
-                barStr.append(prefix).append("|");//"▊");
-            } else {
-                barStr.append("§0|");
-            }
-        }
-        //barStr.append("§f]");
-        return barStr.toString();
+    public static String getBar(double value, double maxValue, int barSize, String colorFilled, String colorEmpty,
+                                String segmentFilled, String segmentEmpty) {
+        return getBar(value, maxValue, barSize, colorFilled, colorEmpty, segmentFilled, segmentEmpty, segmentFilled);
+    }
+
+    public static String getBar(double value, double maxValue, int barSize, String colorFilled, String colorEmpty,
+                                String segmentFilled, String segmentEmpty, String highlightColor) {
+        UIBar bar = new UIBar();
+
+        bar.setBarSize(barSize)
+           .setColorFilled(colorFilled)
+           .setColorEmpty(colorEmpty)
+           .setSegmentFilled(segmentFilled)
+           .setSegmentEmpty(segmentEmpty)
+           .setHighlightColor(highlightColor);
+
+        return bar.getString(value / maxValue);
     }
 }

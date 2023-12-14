@@ -143,18 +143,22 @@ public class GamePlayerEvent implements Listener {
     public void gamePlayerJoinEvent(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
+        // Load resource pack
         String resourcePackUrl = GameConfig.getConfig().getResourcePack();
         player.setResourcePack(resourcePackUrl);
 
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null) return;
+        if (gamePlayer == null)
+            return;
         IGame game = gamePlayer.getGame();
-
         player.setGameMode(GameMode.ADVENTURE);
         game.getScoreboard().addPlayer(player);
         game.getProgressBossBar().addPlayer(player);
-        game.teleportToLevel(player);
-        gamePlayer.killPlayer();
+
+        if (game.getState() == GameState.IN_GAME) {
+            game.teleportToLevel(player);
+            gamePlayer.killPlayer();
+        }
     }
 
     @EventHandler
@@ -163,14 +167,19 @@ public class GamePlayerEvent implements Listener {
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
+        if (gamePlayer.getGame().getState() != GameState.IN_GAME)
+            return;
 
         if (gamePlayer.getState() == PlayerState.SPECTATOR) {
             gamePlayer.getGame().removeSpectator(player);
             return;
         }
 
+//        if (gamePlayer.getState() == PlayerState.FAINTED || gamePlayer.getState() == PlayerState.REVIVING) {
+//            gamePlayer.getCorpse().getRunnable().stop();
+//        }
         gamePlayer.killPlayer();
-        gamePlayer.getCorpse().getRunnable().stop();
+
         gamePlayer.setState(PlayerState.OFFLINE);
     }
 

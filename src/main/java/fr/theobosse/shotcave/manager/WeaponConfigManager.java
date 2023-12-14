@@ -66,6 +66,7 @@ public class WeaponConfigManager implements IWeaponConfigManager {
     }
 
     public static void load() {
+        LoggerUtil.info("WeaponConfigManager.load: loading weapons...");
         YamlConfiguration config = Configs.getConfig("weapons");
         if (config == null) {
             LoggerUtil.warning("WeaponConfigManager.load: no weapons.yml file found. Aborting loading of weapons.");
@@ -96,6 +97,7 @@ public class WeaponConfigManager implements IWeaponConfigManager {
             };
             weapons.put(id, weapon);
         }
+        LoggerUtil.info("WeaponConfigManager.load: loaded " + weapons.size() + " weapons");
     }
 
     public static boolean isWeaponStatic(ItemStack itemStack) {

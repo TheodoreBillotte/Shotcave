@@ -46,6 +46,7 @@ public class MobConfigManager implements IMobConfigManager {
     }
 
     public static void load() {
+        LoggerUtil.info("Enemy.load: loading entities...");
         YamlConfiguration config = Configs.getConfig("entities");
         if (config == null) {
             LoggerUtil.warning("Enemy.load: entitiesentities.yml not found");
@@ -57,6 +58,7 @@ public class MobConfigManager implements IMobConfigManager {
             MobConfig enemy = new MobConfig(enemyConfig);
             mobConfigs.put(id, enemy);
         }
+        LoggerUtil.info("Enemy.load: loaded " + mobConfigs.size() + " entities");
     }
 
     public static IDataContainer getDataStatic(Entity entity) {

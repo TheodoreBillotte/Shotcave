@@ -47,6 +47,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "bar" -> cmdBar(player, args);
             case "countboss" -> cmdCountBoss(player, args);
             case "range" -> cmdRange(player, args);
             case "specs" -> cmdSpecs(player, args);
@@ -74,6 +75,23 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdBar(Player player, String[] args) {
+        if (args.length != 7) {
+            player.sendMessage("§cFormat: value maxValue barSize colorFilled colorEmpty segmentFilled segmentEmpty");
+        }
+
+        String bar = UIManager.getBar(
+                Double.parseDouble(args[1]),
+                Double.parseDouble(args[2]),
+                Integer.parseInt(args[3]),
+                "§" + args[4],
+                "§" + args[5],
+                args[6],
+                args[7]
+        );
+        player.sendMessage("Bar: \"" + bar + "\"");
     }
 
     private void cmdCountBoss(Player player, String[] args) {
@@ -352,6 +370,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("bar");
             possibilities.add("range");
             possibilities.add("state");
             possibilities.add("specs");

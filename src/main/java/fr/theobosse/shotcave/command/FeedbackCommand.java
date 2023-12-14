@@ -10,10 +10,9 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.text.SimpleDateFormat;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
-import java.util.Set;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.*;
 
 public class FeedbackCommand implements CommandExecutor {
 
@@ -54,6 +53,7 @@ public class FeedbackCommand implements CommandExecutor {
 
         String message = String.join(" ", args);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm");
+        simpleDateFormat.setTimeZone(TimeZone.getTimeZone("Europe/Paris"));
 
         message = String.format("[%s %s] %s", simpleDateFormat.format(new Date()), player.getName(), message);
         feedback.set(System.currentTimeMillis() + "", message);

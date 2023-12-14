@@ -106,16 +106,16 @@ RaspberryBlaster:
 
 DoubleBerry:
   category: raycast
-  max-ammo: 30
+  max-ammo: 45
   ammo-per-shot: 1
-  damage: 2
+  damage: 3.3
   cooldown: 30
   range: 8
   burst-count: 2
-  burst-delay: 7
+  burst-delay: 10
   knockback: .2
   range-randomness: 1.0
-  spread: 7
+  spread: 5
   number-bullets: 6
   particle:
     size: 0.4
@@ -198,7 +198,7 @@ FlameThrower:
 Keytar:
   category: instrument
   max-ammo: 250
-  damage: 4
+  damage: 5
   cooldown: 4
   range: 20.0
   bullet-speed: 8.0
@@ -232,7 +232,7 @@ Keytar:
 Freezinator:
   category: raycast
   max-ammo: 50
-  damage: 8
+  damage: 12
   spread: 1
   cooldown: 30
   knockback: 1

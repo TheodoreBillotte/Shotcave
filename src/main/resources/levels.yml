@@ -244,6 +244,7 @@ mushroomcave_3:
     ShulkerEnemyStrong: 5
     Slime: 30
     SlimeBig: 10
+    MushroomDad: 2
   rooms:
     - mushroomcave
     - mushroomcave_boss_1

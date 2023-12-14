@@ -8,3 +8,4 @@ explosive-petroleum:
       player-friendly: true
     remove-effect:
       remove: petroleum-soak
+      

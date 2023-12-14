@@ -580,20 +580,11 @@ public class Game implements IGame {
     }
 
     public boolean start() {
-        LoggerUtil.broadcast("test test ");
         // Kick offline players
         for (int i = getPlayers().size() - 1; i >= 0; i--) {
-            LoggerUtil.broadcast("i = " + i);
             IGamePlayer gamePlayer = getPlayers().get(i);
             if (!gamePlayer.getOfflinePlayer().isOnline()) {
-                LoggerUtil.broadcast("del i = " + i);
                 this.removePlayer(gamePlayer);
-            }
-        }
-
-        for (IGamePlayer gamePlayer : getPlayers()) {
-            if (!gamePlayer.getOfflinePlayer().isOnline()) {
-                removePlayer(gamePlayer);
             }
         }
 

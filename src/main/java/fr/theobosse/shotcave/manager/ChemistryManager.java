@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
 import fr.theobosse.shotcave.chemistry.consequences.ExplosionConsequence;
-import fr.theobosse.shotcave.chemistry.consequences.RemoveEffectConsequence;
+import fr.theobosse.shotcave.chemistry.consequences.RemoveEffectsConsequence;
 import fr.theobosse.shotcave.chemistry.effects.BurnEffect;
 import fr.theobosse.shotcave.chemistry.effects.FrostEffect;
 import fr.theobosse.shotcave.chemistry.effects.PetroleumSoakEffect;
@@ -167,7 +167,7 @@ public class ChemistryManager implements IChemistryManager {
         reactionConsequenceClasses = new HashMap<>();
 
         reactionConsequenceClasses.put("explosion", ExplosionConsequence.class);
-        reactionConsequenceClasses.put("remove-effect", RemoveEffectConsequence.class);
+        reactionConsequenceClasses.put("remove-effects", RemoveEffectsConsequence.class);
     }
 
     ///////////////////////////////////////

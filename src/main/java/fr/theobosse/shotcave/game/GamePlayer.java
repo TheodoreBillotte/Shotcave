@@ -133,7 +133,8 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         Player player = getPlayer();
         if (player == null) return;
         this.setState(PlayerState.DEAD);
-        this.corpse.getRunnable().stop();
+        if (this.corpse != null)
+            this.corpse.getRunnable().stop();
         this.corpse = null;
 
         enableGhostMode();
@@ -260,19 +261,24 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public void hideToAllPlayers() {
         Player player = getPlayer();
         if (player == null) return;
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers())
+        this.game.forAllTotalGamePlayers(gamePlayer -> {
+            Player onlinePlayer = gamePlayer.getPlayer();
+            if (onlinePlayer == null)
+                return;
             onlinePlayer.hidePlayer(Shotcave.instance, player);
+        });
     }
 
     public void showToAllPlayers() {
         Player player = getPlayer();
         if (player == null) return;
-        for (IGamePlayer gamePlayer : game.getPlayers()) {
+
+        this.game.forAllTotalGamePlayers(gamePlayer -> {
             Player onlinePlayer = gamePlayer.getPlayer();
-            if (!gamePlayer.isAlive() || onlinePlayer == null)
-                continue;
+            if (onlinePlayer == null)
+                return;
             onlinePlayer.showPlayer(Shotcave.instance, player);
-        }
+        });
     }
 
     public boolean isGhost() {

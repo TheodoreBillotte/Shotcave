@@ -1,17 +1,20 @@
 package fr.theobosse.shotcave.chemistry.consequences;
 
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import org.bukkit.configuration.ConfigurationSection;
 
-public class RemoveEffectConsequence extends ReactionConsequence {
-    private final String effectId;
+import java.util.List;
 
-    public RemoveEffectConsequence(ConfigurationSection config) {
+public class RemoveEffectsConsequence extends ReactionConsequence {
+    private final List<String> effectIds;
+
+    public RemoveEffectsConsequence(ConfigurationSection config) {
         super(config);
 
-        this.effectId = config.getString("remove");
+        this.effectIds = config.getStringList("effects");
     }
 
     @Override
@@ -20,6 +23,8 @@ public class RemoveEffectConsequence extends ReactionConsequence {
             return;
         }
 
-        gameLivingEntity.removeEffect(this.effectId);
+        for (String effectId: this.effectIds) {
+            gameLivingEntity.removeEffect(effectId);
+        }
     };
 }

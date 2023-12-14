@@ -110,8 +110,9 @@ public abstract class Collectible implements ICollectible {
             DisplayText.spawnFollowingText(item, new Vector3d(0, .2, 0),
                 Text.get(
                     switch (getCollectMethod()) {
-                        case SNEAK -> "ui.prompt-sneak-collect";
-                        case RIGHT_CLICK -> "ui.prompt-right-click-collect";
+                        case SNEAK -> "ui.prompt.collect.sneak";
+                        case RIGHT_CLICK -> "ui.prompt.collect.right-click";
+                        case SNEAK_OR_CLICK -> "ui.prompt.collect.sneak-or-click";
                         default -> "";
                     }
                 )

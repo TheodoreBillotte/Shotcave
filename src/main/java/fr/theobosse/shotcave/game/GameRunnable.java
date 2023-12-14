@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.api.game.EndCause;
+import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
@@ -41,14 +42,16 @@ public class GameRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        game.getScoreboard().updateScoreboard();
         int spawnedMobs = (int) (game.getLevelSpawnedMobs() * (game.getLevel().getEndKillPercentage() / 100));
         int remainingMobs = spawnedMobs - (game.getLevelSpawnedMobs() - game.getRemainingMobs());
 
+        // Update UI
+        {
+            game.getScoreboard().updateScoreboard();
 
-        // Update boss bar
-        double percentageLeft = ((double) remainingMobs) / ((double) spawnedMobs);
-        updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), remainingMobs);
+            double percentageLeft = ((double) remainingMobs) / ((double) spawnedMobs);
+            updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), remainingMobs);
+        }
 
         if (game.getPlayers().isEmpty()) {
             game.end(false, EndCause.QUIT);

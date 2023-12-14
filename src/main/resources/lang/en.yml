@@ -488,9 +488,13 @@ shopdisplay:
 ui:
   health-bar: "§c❤ {0} {1}" # Example: "❤ 6 ||||||...."
   time-left: "§9⌚ §r%.2fs" # Example: "⌚ 0.4s"
-  prompt-sneak-collect: "§7Sneak to collect" # Button prompt above ammo items
-  prompt-right-click-collect: "§7Right click to collect" # Button prompt above ammo items
-  prompt-sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
+  prompt:
+    collect:
+      # Button prompt collectibles
+      sneak: "§7Sneak to collect"
+      right-click: "§7Right click to collect"
+      sneak-or-click: "§7Sneak or right click"
+    sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
 
   shop:
     not-enough-money: "§cNot enough money!"

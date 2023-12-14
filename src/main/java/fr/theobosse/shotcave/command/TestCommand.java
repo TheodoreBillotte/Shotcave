@@ -47,6 +47,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "show" -> cmdShow(player, args);
+            case "hide" -> cmdHide(player, args);
             case "bar" -> cmdBar(player, args);
             case "countboss" -> cmdCountBoss(player, args);
             case "range" -> cmdRange(player, args);
@@ -75,6 +77,21 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdShow(Player player, String[] args) {
+        Player target = Bukkit.getPlayer(args[1]);
+        if (target == null) return;
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            onlinePlayer.showPlayer(Shotcave.instance, target);
+        }
+    }
+
+    private void cmdHide(Player player, String[] args) {
+        Player target = Bukkit.getPlayer(args[1]);
+        if (target == null) return;
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers())
+            onlinePlayer.hidePlayer(Shotcave.instance, target);
     }
 
     private void cmdBar(Player player, String[] args) {
@@ -370,6 +387,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("hide");
+            possibilities.add("show");
             possibilities.add("bar");
             possibilities.add("range");
             possibilities.add("state");

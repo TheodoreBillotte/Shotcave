@@ -191,13 +191,13 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         return this.state == PlayerState.ALIVE;
     }
 
-    public static boolean isAttackable(Player player) {
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null)
-            return player.getGameMode().equals(GameMode.ADVENTURE) || player.getGameMode().equals(GameMode.SURVIVAL);
-
-        return gamePlayer.isAlive();
-    }
+//    public static boolean isAttackable(Player player) {
+//        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+//        if (gamePlayer == null)
+//            return player.getGameMode().equals(GameMode.ADVENTURE) || player.getGameMode().equals(GameMode.SURVIVAL);
+//
+//        return gamePlayer.isAlive();
+//    }
 
     @Override
     public void init() {

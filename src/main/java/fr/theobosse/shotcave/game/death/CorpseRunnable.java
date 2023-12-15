@@ -226,7 +226,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
             progressBar.setCustomName(
                 Text.format(
                     "game.progress-death-seconds",
-                    String.format("%.2f", Math.max(0, remainingTime / 1000)),
+                    String.format("%.1f", Math.max(0, remainingTime / 1000)),
                     UIManager.getBar(
                         Math.max(0, remainingTime),
                         this.faintDuration,

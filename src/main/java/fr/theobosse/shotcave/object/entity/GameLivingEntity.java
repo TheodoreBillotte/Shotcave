@@ -270,6 +270,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             if (timeElapsed > iterations * effect.getIntervalMillis()) {
                 this.updateEffect(effect);
             }
+            LoggerUtil.broadcast(effectId + " : " + getEffectDurationMillis(effectId) + " " + getEffectIterations(effectId));
             if (timeElapsed > getEffectDurationMillis(effectId)) {
                 this.removeEffect(effectId);
             }

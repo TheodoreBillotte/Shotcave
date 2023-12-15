@@ -365,7 +365,7 @@ public class Game implements IGame {
             return;
         }
         ShotcaveGameManager.addPlayerStatic(gamePlayer);
-        gamePlayer.reset();
+        gamePlayer.init();
         player.getInventory().clear();
 
         players.add(gamePlayer);
@@ -388,7 +388,7 @@ public class Game implements IGame {
 
     protected void addGamePlayer(GamePlayer gamePlayer) {
         ShotcaveGameManager.addPlayerStatic(gamePlayer);
-        gamePlayer.reset();
+        gamePlayer.init();
         players.add(gamePlayer);
         if (gamePlayer.getPlayer() != null)
             gamePlayer.getPlayer().getInventory().clear();

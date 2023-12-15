@@ -193,6 +193,7 @@ public class ArmorManager {
         return getArmorPropertySum(entity, (IArmor::getFaintBonusMillis));
     }
     public static double getEffectDurationBonus(LivingEntity entity) {
+        LoggerUtil.broadcast("getEffectDurationBonus " + (1 + getArmorPropertySum(entity, (IArmor::getEffectDurationBonus))));
         return 1 + getArmorPropertySum(entity, (IArmor::getEffectDurationBonus));
     }
 

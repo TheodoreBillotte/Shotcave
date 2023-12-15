@@ -120,6 +120,9 @@ public class Armor extends ItemStack implements IArmor {
         if (cooldownReduction != 0) {
             itemLore.add(Text.format("armor.lore.cooldown-reduction", cooldownReduction), 4);
         }
+        if (cooldownReduction != 0) {
+            itemLore.add(Text.format("armor.lore.effect-duration-bonus", effectDurationBonus*100), 4);
+        }
         if (attackSpeed != 0) {
             itemLore.add(Text.format("armor.lore.attack-speed", attackSpeed), 4);
         }

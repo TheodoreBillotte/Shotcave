@@ -36,6 +36,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class GamePlayer extends GameAlly implements IGamePlayer {
@@ -198,6 +199,14 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         return gamePlayer.isAlive();
     }
 
+    @Override
+    public void init() {
+        this.data.setStringArray("effects", new ArrayList<>());
+
+        this.reset();
+    }
+
+    @Override
     public void reset() {
         Player player = getPlayer();
         if (player == null) return;

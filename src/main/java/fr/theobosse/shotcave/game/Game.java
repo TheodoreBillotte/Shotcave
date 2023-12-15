@@ -25,11 +25,9 @@ import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2d;
 import org.joml.Vector3f;
 import org.joml.Vector3i;
@@ -359,7 +357,7 @@ public class Game implements IGame {
     }
 
     public void addPlayer(Player player) {
-        GamePlayer gamePlayer;
+        IGamePlayer gamePlayer;
         try {
             gamePlayer = new GamePlayer(player, this);
         } catch (NotAGameEntityException e) {
@@ -369,6 +367,7 @@ public class Game implements IGame {
         ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.reset();
         player.getInventory().clear();
+
         players.add(gamePlayer);
     }
 

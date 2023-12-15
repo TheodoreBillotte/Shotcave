@@ -164,6 +164,7 @@ public class MobConfig implements IMobConfig {
     protected IGameEntity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) throws NotAGameEntityException {
         DataContainer dataContainer = new DataContainer(entity);
         IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
+
         dataContainer.setString("type", "enemy");
         dataContainer.setString("id", id);
         dataContainer.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
@@ -183,6 +184,12 @@ public class MobConfig implements IMobConfig {
         } else {
             dataContainer.setString("game", "[null]");
         }
+
+        ///////////////////////////////////////////////////
+        // Return if player
+        ///////////////////////////////////////////////////
+        if (entity instanceof Player)
+            return EntityManager.getGameEntityStatic(entity);
 
         // Baby / adult
         if (entity instanceof Ageable ageable) {

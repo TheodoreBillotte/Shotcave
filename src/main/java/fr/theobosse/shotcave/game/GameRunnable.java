@@ -195,9 +195,9 @@ public class GameRunnable extends BukkitRunnable {
             }
         }
 
-//        for (IGamePlayer gamePlayer: game.getPlayers()) {
-//            gamePlayer.updateEffects();
-//        }
+        for (IGamePlayer gamePlayer: game.getPlayers()) {
+            gamePlayer.updateEffects();
+        }
     }
 
     private void updateBossBar(double percentageKilled, int remainingMobs) {

@@ -38,6 +38,10 @@ public class Ammo extends Collectible {
         IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
+        if (!CollectibleManager.isValidCollectible(item) || gamePlayer == null) {
+            return false;
+        }
+
         // Prevent guns with full ammo from being picked up
         if (weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo()) {
             UIManager.newNotification(player, Text.get("game.ammo-full"));

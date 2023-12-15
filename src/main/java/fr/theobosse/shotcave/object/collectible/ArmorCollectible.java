@@ -27,6 +27,9 @@ public class ArmorCollectible extends CollectibleItem {
     public boolean collect(Item item, Player player) {
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
+        if (gamePlayer == null)
+            return false;
+
         CollectInfo collectInfo = this.giveItem(item, player);
         if (collectInfo != null) {
             // Call the event

@@ -25,7 +25,6 @@ import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.object.armor.Armor;
-import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -178,20 +177,17 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public boolean kill(@Nullable IGamePlayer gamePlayer, DamageReason reason) {
-        if (entity.isDead()) return false;
-
-        DataContainer data = new DataContainer(entity);
         if (!isAlive())
             return false;
 
-        if (entity instanceof Tameable tameable) {
-            tameable.setOwner(null);
-        }
+        // Call the death event
+        GameLivingEntityDeathEvent deathEvent = new GameLivingEntityDeathEvent(this, gamePlayer, reason);
+        Bukkit.getPluginManager().callEvent(deathEvent);
 
-        if (entity instanceof Damageable) {
-            ((Damageable) entity).setHealth(0.0);
-        } else {
-            entity.remove();
+        if (gamePlayer != null) {
+            // Call the kill event
+            GamePlayerKillGameLivingEntityEvent killEvent = new GamePlayerKillGameLivingEntityEvent(gamePlayer, this, reason);
+            Bukkit.getPluginManager().callEvent(killEvent);
         }
 
         data.setBoolean("is-alive", false);
@@ -208,14 +204,13 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                 game.subRemainingMobs(1);
         }
 
-        // Call the death event
-        GameLivingEntityDeathEvent deathEvent = new GameLivingEntityDeathEvent(this, gamePlayer, reason);
-        Bukkit.getPluginManager().callEvent(deathEvent);
+        if (entity instanceof Tameable tameable)
+            tameable.setOwner(null);
 
-        if (gamePlayer != null) {
-            // Call the kill event
-            GamePlayerKillGameLivingEntityEvent killEvent = new GamePlayerKillGameLivingEntityEvent(gamePlayer, this, reason);
-            Bukkit.getPluginManager().callEvent(killEvent);
+        if (entity instanceof Damageable damageable) {
+            damageable.setHealth(0.0);
+        } else {
+            entity.remove();
         }
         return true;
     }
@@ -249,8 +244,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         if (this.hasEffect(effect.getId()) && this.getEffectRemainingMillis(effect.getId()) > GameUtil.ticksToMillis(durationTicks)) {
             return;
         }
-
-        String[] effects = this.data.getStringArray("effects");
 
         effect.startEffect(this, durationTicks);
     }

@@ -26,6 +26,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import javax.swing.plaf.metal.MetalTheme;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.function.Predicate;
@@ -198,7 +199,7 @@ public abstract class Weapon implements IWeapon {
     public double computeExtraDamage(LivingEntity attacker) {
         // Armor boost
         double armorDamageBoost = getArmorDamageBoost(attacker);
-        return getDamage() * (1 + (armorDamageBoost / 100));
+        return getDamage() * armorDamageBoost;
     }
 
     public void hit(LivingEntity damager, Damageable victim, Location hitLocation) {
@@ -219,15 +220,16 @@ public abstract class Weapon implements IWeapon {
 
     }
 
-    protected void applyEffectsToVictim(IGameLivingEntity victim) {
+    protected void applyEffectsToVictim(IGameLivingEntity damager, IGameLivingEntity victim) {
         for (GameEffectParameters effectParam: this.effects) {
-            victim.applyEffect(effectParam.effect(), effectParam.durationTicks());
+            double duration = effectParam.durationTicks() * ArmorManager.getEffectDurationBonus(damager.getLivingEntity());
+            victim.applyEffect(effectParam.effect(), (int) duration);
         }
     }
 
     protected double getArmorDamageBoost(LivingEntity shooter) {
         // Should be overridden in child classes
-        return 0;
+        return 1;
     }
 
     public String getName() {

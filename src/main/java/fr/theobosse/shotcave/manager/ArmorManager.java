@@ -160,7 +160,7 @@ public class ArmorManager {
     }
 
     public static double getBulletDamage(LivingEntity entity) {
-        return getArmorPropertySum(entity, (Armor::getBulletDamage) );
+        return 1 + getArmorPropertySum(entity, (Armor::getBulletDamage) );
     }
 
     public static double getTotalDefense(LivingEntity entity) {
@@ -171,7 +171,7 @@ public class ArmorManager {
     }
 
     public static double getMeleeDamage(LivingEntity entity) {
-        return getArmorPropertySum(entity, (Armor::getMeleeDamage) );
+        return 1 + getArmorPropertySum(entity, (Armor::getMeleeDamage) );
     }
 
     public static double getCooldownReduction(LivingEntity entity) {
@@ -192,13 +192,44 @@ public class ArmorManager {
     public static double getFaintBonusMillis(LivingEntity entity) {
         return getArmorPropertySum(entity, (IArmor::getFaintBonusMillis));
     }
+    public static double getEffectDurationBonus(LivingEntity entity) {
+        return 1 + getArmorPropertySum(entity, (IArmor::getEffectDurationBonus));
+    }
 
     public static ArmorSlot getArmorSlot(Material material) {
         return switch (material) {
-            case LEATHER_HELMET, IRON_HELMET, GOLDEN_HELMET, CHAINMAIL_HELMET, DIAMOND_HELMET, NETHERITE_HELMET, PLAYER_HEAD -> ArmorSlot.HELMET;
-            case LEATHER_CHESTPLATE, IRON_CHESTPLATE, GOLDEN_CHESTPLATE, CHAINMAIL_CHESTPLATE, DIAMOND_CHESTPLATE, NETHERITE_CHESTPLATE, ELYTRA -> ArmorSlot.CHESTPLATE;
-            case LEATHER_LEGGINGS, IRON_LEGGINGS, GOLDEN_LEGGINGS, CHAINMAIL_LEGGINGS, DIAMOND_LEGGINGS, NETHERITE_LEGGINGS -> ArmorSlot.LEGGINGS;
-            case LEATHER_BOOTS, IRON_BOOTS, GOLDEN_BOOTS, CHAINMAIL_BOOTS, DIAMOND_BOOTS, NETHERITE_BOOTS -> ArmorSlot.BOOTS;
+            case LEATHER_HELMET,
+                    IRON_HELMET,
+                    GOLDEN_HELMET,
+                    CHAINMAIL_HELMET,
+                    DIAMOND_HELMET,
+                    NETHERITE_HELMET,
+                    PLAYER_HEAD,
+                    TURTLE_HELMET,
+                    CARVED_PUMPKIN
+                    -> ArmorSlot.HELMET;
+            case LEATHER_CHESTPLATE,
+                    IRON_CHESTPLATE,
+                    GOLDEN_CHESTPLATE,
+                    CHAINMAIL_CHESTPLATE,
+                    DIAMOND_CHESTPLATE,
+                    NETHERITE_CHESTPLATE,
+                    ELYTRA
+                    -> ArmorSlot.CHESTPLATE;
+            case LEATHER_LEGGINGS,
+                    IRON_LEGGINGS,
+                    GOLDEN_LEGGINGS,
+                    CHAINMAIL_LEGGINGS,
+                    DIAMOND_LEGGINGS,
+                    NETHERITE_LEGGINGS
+                    -> ArmorSlot.LEGGINGS;
+            case LEATHER_BOOTS,
+                    IRON_BOOTS,
+                    GOLDEN_BOOTS,
+                    CHAINMAIL_BOOTS,
+                    DIAMOND_BOOTS,
+                    NETHERITE_BOOTS
+                    -> ArmorSlot.BOOTS;
             default -> ArmorSlot.INVALID;
         };
     }

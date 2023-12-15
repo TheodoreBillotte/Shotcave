@@ -15,6 +15,7 @@ import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.sound.SoundPlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.ItemLore;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -233,13 +234,14 @@ public abstract class Gun extends Weapon implements IGun {
 
     }
 
+    // TODO: should use IGameLivingEntity
     @Override
     public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
         IGameEntity gameEntity = EntityManager.getGameEntityStatic(victim);
         if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
             return;
 
-        this.applyEffectsToVictim(gameLivingEntity);
+        this.applyEffectsToVictim(EntityManager.getGameLivingEntityStatic(damager), gameLivingEntity);
     }
 
     @Override

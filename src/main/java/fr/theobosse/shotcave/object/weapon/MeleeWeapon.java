@@ -64,7 +64,7 @@ public class MeleeWeapon extends Weapon {
         if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
             return;
 
-        this.applyEffectsToVictim(gameLivingEntity);
+        this.applyEffectsToVictim(EntityManager.getGameLivingEntityStatic(player), gameLivingEntity);
     }
 
     @Override

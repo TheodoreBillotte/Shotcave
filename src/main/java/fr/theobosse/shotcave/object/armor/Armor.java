@@ -8,6 +8,7 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
+import net.minecraft.util.Unit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemFlag;
@@ -30,6 +31,7 @@ public class Armor extends ItemStack implements IArmor {
     private final double summonLifeDuration;
     private final double reviveReduction;
     private final double faintBonusMillis;
+    private final double effectDurationBonus;
     private final String id;
     private String name;
     private final List<String> lore;
@@ -59,13 +61,14 @@ public class Armor extends ItemStack implements IArmor {
         this.speed = config.getDouble("speed", 0);
         this.maxHealth = config.getDouble("max-health", 0);
 
-        this.bulletDamage = config.getDouble("bullet-damage", 0);
-        this.meleeDamage = config.getDouble("melee-damage", 0);
+        this.bulletDamage = config.getDouble("bullet-damage", 0) / 100;
+        this.meleeDamage = config.getDouble("melee-damage", 0) / 100;
         this.cooldownReduction = config.getDouble("cooldown-reduction", 0);
         this.attackSpeed = config.getDouble("attack-speed", 0);
         this.summonLifeDuration = config.getDouble("summon-life-duration", 0);
         this.reviveReduction = config.getDouble("revive-reduction", 0.0);
         this.faintBonusMillis = GameUtil.ticksToMillis(config.getInt("faint-time-bonus", 0));
+        this.effectDurationBonus = config.getDouble("effect-duration-bonus", 100.0) / 100.0;
 
         this.lore = config.getStringList("lore");
 
@@ -154,62 +157,76 @@ public class Armor extends ItemStack implements IArmor {
         return itemStack;
     }
 
+    @Override
     public double getDefense() {
         return defense;
     }
 
+    @Override
     public double getDefenseToughness() {
         return defenseToughness;
     }
 
+    @Override
     public double getBulletDamage() {
         return bulletDamage;
     }
 
+    @Override
     public double getSummonLifeDuration() {
         return summonLifeDuration;
     }
 
+    @Override
     public double getMeleeDamage() {
         return meleeDamage;
     }
 
+    @Override
     public double getCooldownReduction() {
         return cooldownReduction;
     }
 
+    @Override
     public double getAttackSpeed() {
         return attackSpeed;
     }
 
+    @Override
     public double getMaxHealth() {
         return maxHealth;
     }
 
+    @Override
     public List<String> getLore() {
         return lore;
     }
 
+    @Override
     public double getSpeed() {
         return speed;
     }
 
+    @Override
     public double getReviveReduction() {
         return reviveReduction;
     }
-
+    @Override
     public String getName() {
         return name;
     }
 
+    @Override
     public String getId() {
         return id;
     }
 
+    @Override
     public ArmorSlot getSlot() {
         return slot;
     }
 
+    @Override
     public ArrayList<GameEffectParameters> getRevengeEffects() {
         return revengeEffects;
     }
@@ -217,5 +234,10 @@ public class Armor extends ItemStack implements IArmor {
     @Override
     public double getFaintBonusMillis() {
         return faintBonusMillis;
+    }
+
+    @Override
+    public double getEffectDurationBonus() {
+        return effectDurationBonus;
     }
 }

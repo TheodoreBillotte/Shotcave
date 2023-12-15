@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.api.game;
 
 import fr.theobosse.shotcave.api.generation.MazeInfo;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.Location;
@@ -91,6 +92,7 @@ public interface IGame {
     void subMoney(int amount);
     void addBoss(IGameLivingEntity boss);
     void removeBoss(IGameLivingEntity boss);
+    void addAllPassengersAsBosses(IGameEntity gameEntity);
 
 
       /////////////////////////////

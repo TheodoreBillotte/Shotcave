@@ -859,18 +859,14 @@ public class Game implements IGame {
 
         Location bossSpawnLoc = endPos.clone().add(0, 1, 0);
 
-        level.getBosses().forEach(mobConfig -> {
-            IGameEntity gameEntity = mobConfig.spawn(bossSpawnLoc, this, true, null);
-            if (gameEntity == null) return;
-            this.addAllPassengersAsBosses(gameEntity);
-        });
+        level.getBosses().forEach(mobConfig -> mobConfig.spawn(bossSpawnLoc, this, true, null));
     }
 
-    private void addAllPassengersAsBosses(IGameEntity gameEntity) {
-        if (gameEntity == null)
+    public void addAllPassengersAsBosses(IGameEntity gameEntity) {
+        if (!(gameEntity instanceof IGameLivingEntity livingEntity))
             return;
 
-        addBoss((IGameLivingEntity) gameEntity);
+        addBoss(livingEntity);
         for (Entity passenger: gameEntity.getEntity().getPassengers()) {
             IGameEntity gamePassenger = EntityManager.getGameEntityStatic(passenger);
             addAllPassengersAsBosses(gamePassenger);

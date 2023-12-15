@@ -80,6 +80,8 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
     @Override
     public void onSpawn(GameEntitySpawnEvent event) {
         event.getGameEntity().getDataContainer().setInt(PHASE_PROPERTY, -1);
+
+        phases.get(0).getModules().forEach(module -> module.onSpawn(event));
     }
 
     @Override
@@ -91,8 +93,10 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
         if (currentPhase < phases.size() - 1) {
             int healthCap = healthCaps[currentPhase + 1];
 
-            if (healthPercentage <= healthCap)
+            if (healthPercentage <= healthCap) {
                 currentPhase = increasePhase(gameEntity);
+                phases.get(currentPhase).getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));
+            }
         }
 
         phases.get(currentPhase).getModules().forEach(module -> module.onDamaged(event));

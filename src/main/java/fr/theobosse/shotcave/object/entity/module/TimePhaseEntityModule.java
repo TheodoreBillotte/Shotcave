@@ -56,6 +56,8 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
         IDataContainer data = event.getGameEntity().getDataContainer();
         event.getGameEntity().getEntity().setTicksLived(1);
         setPhase(data, 0);
+
+        phases.get(0).getModules().forEach(module -> module.onSpawn(event));
     }
 
     @Override
@@ -66,6 +68,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
         if (gameEntity.getEntity().getTicksLived() % phaseDelay == 0) {
             currentPhase = (currentPhase + 1) % phases.size();
             setPhase(data, currentPhase);
+            phases.get(currentPhase).getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));
         }
 
         phases.get(currentPhase).getUpdateModules().forEach(module -> module.onUpdate(gameEntity));

@@ -540,7 +540,7 @@ SuperWolf:
   entity-type: WOLF
   is-enemy: false
   is-headshottable: false
-  lifespan: 200
+  lifespan: 400
 
 SuperPufferfish:
   hp: 4
@@ -763,7 +763,7 @@ Guardian:
   damage: 12
   speed: 3
   knockback: 0.3
-  entity-type: DROWNED
+  entity-type: GUARDIAN
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
@@ -774,7 +774,7 @@ Drowned:
   damage: 12
   speed: 3
   knockback: 0.3
-  entity-type: GUARDIAN
+  entity-type: DROWNED
   is-enemy: true
   is-headshottable: true
   loot-id: loot-generic
@@ -1024,7 +1024,7 @@ HoneyPatch:
       amplifier: 3
 
 SlimeSporeBoss:
-  hp: 400
+  hp: 250
   name: "§4Mushroom Spore"
   damage: 10
   knockback: 0.3
@@ -1044,11 +1044,92 @@ SlimeSporeBoss:
     rays: 48
     offset:
       y: -1.5
+  health-phases:
+    100:
+      player-spawn:
+        mob-id: BabySlimeSpore
+        amount: 2
+        cooldown: 160
+        range: 30
+    66:
+      player-spawn:
+          mob-id: BabySlimeSpore
+          amount: 3
+          cooldown: 140
+          range: 30
+    33:
+      player-spawn:
+          mob-id: BabySlimeSpore
+          amount: 4
+          cooldown: 120
+          range: 30
+  death-spawn:
+    mob-id: LittleSlimeSporeBoss
+    amount: 2
   speed: 1.5
   entity-type: SLIME
   size: 5
   is-enemy: true
   loot-id: loot-boss
+  is-headshottable: false
+
+LittleSlimeSporeBoss:
+  hp: 150
+  name: "§4Mushroom Spore"
+  damage: 8
+  knockback: 0.3
+  particle:
+    type: VILLAGER_ANGRY
+    offset:
+      x: 2
+      y: 2
+      z: 2
+    location:
+      x: 0
+      y: 2
+      z: 0
+    count: 15
+  circular-shoot:
+    weapon: SlimeShockwaveGun
+    rays: 48
+    offset:
+      y: -1.5
+  death-spawn:
+    mob-id: SmallSlimeSporeBoss
+    amount: 2
+  speed: 1.5
+  entity-type: SLIME
+  size: 4
+  is-enemy: true
+  loot-id: empty
+  is-headshottable: false
+
+SmallSlimeSporeBoss:
+  hp: 50
+  name: "§4Mushroom Spore"
+  damage: 6
+  knockback: 0.3
+  particle:
+    type: VILLAGER_ANGRY
+    offset:
+      x: 2
+      y: 2
+      z: 2
+    location:
+      x: 0
+      y: 2
+      z: 0
+    count: 10
+  circular-shoot:
+    weapon: SlimeShockwaveGun
+    rays: 48
+    offset:
+      y: -1.5
+  speed: 1.5
+  entity-type: SLIME
+  size: 3
+  is-enemy: true
+  loot-id: empty
   is-headshottable: false
 
 BabySlimeSpore:

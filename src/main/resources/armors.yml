@@ -146,7 +146,7 @@ HighVisHelmet:
       material: IRON
 
 HighVisChestplate:
-  defense: 5
+  defense: 3
   speed: 12.5
   item:
     material: LEATHER_CHESTPLATE
@@ -274,7 +274,7 @@ RookieHelmet:
       r: 0
       g: 0
       b: 0
-  defense: 2
+  defense: 1
   cooldown-reduction: 5
 
 RookieChestplate:
@@ -286,7 +286,7 @@ RookieChestplate:
       g: 0
       b: 0
   max-health: 4
-  defense: 6
+  defense: 4
 
 RookieLeggings:
   item:
@@ -296,7 +296,7 @@ RookieLeggings:
       r: 0
       g: 0
       b: 0
-  defense: 4
+  defense: 3
   speed: 5
 
 RookieBoots:
@@ -307,7 +307,7 @@ RookieBoots:
       r: 0
       g: 0
       b: 0
-  defense: 2
+  defense: 1
   bullet-damage: 7.5
 
 ########################### Gunner Armor ################################
@@ -329,7 +329,7 @@ GunnerChestplate:
     trim:
       pattern: EYE
       material: REDSTONE
-  defense: 5
+  defense: 4
   bullet-damage: 30
 
 GunnerLeggings:
@@ -339,7 +339,7 @@ GunnerLeggings:
     trim:
       pattern: RIB
       material: REDSTONE
-  defense: 4
+  defense: 3
   bullet-damage: 20
 
 GunnerBoots:
@@ -349,7 +349,7 @@ GunnerBoots:
     trim:
       pattern: RIB
       material: REDSTONE
-  defense: 2
+  defense: 1
   bullet-damage: 10
 
 ########################### Tactician Armor ################################
@@ -379,7 +379,7 @@ TacticianChestplate:
     trim:
       pattern: WILD
       material: LAPIS
-  defense: 5
+  defense: 4
   cooldown-reduction: 10
 #  attack-speed: 15
 
@@ -394,7 +394,7 @@ TacticianLeggings:
     trim:
       pattern: WILD
       material: LAPIS
-  defense: 4
+  defense: 3
   cooldown-reduction: 5
 
 TacticianBoots:
@@ -408,7 +408,7 @@ TacticianBoots:
     trim:
       pattern: WILD
       material: LAPIS
-  defense: 2
+  defense: 1
   cooldown-reduction: 3
 
 ########################### Berserker Armor ################################
@@ -503,7 +503,7 @@ WizardChestplate:
     trim:
       pattern: VEX
       material: AMETHYST
-  defense: 3
+  defense: 4
   cooldown-reduction: 10
   summon-life-duration: 50
 
@@ -518,7 +518,7 @@ WizardLeggings:
     trim:
       pattern: VEX
       material: AMETHYST
-  defense: 2
+  defense: 3
   cooldown-reduction: 7
   summon-life-duration: 25
 
@@ -715,3 +715,61 @@ HealerBoots:
   speed: 5
   revive-reduction: 0.1
   faint-time-bonus: 100
+
+########################### infest Armor ################################
+
+InfectHelmet:
+  item:
+    name: "§6Infect Helmet"
+    material: LEATHER_HELMET
+    color:
+      r: 50
+      g: 255
+      b: 50
+    trim:
+      pattern: WARD
+      material: EMERALD
+  defense: 3
+  effect-duration-bonus: 15
+
+InfectChestplate:
+  item: 
+    name: "§6Infect chestplate"
+    material: LEATHER_CHESTPLATE
+    color:
+      r: 50
+      g: 255
+      b: 50
+    trim:
+      pattern: WARD
+      material: EMERALD
+  defense: 6
+  effect-duration-bonus: 40
+
+InfectLeggings:
+  item:
+    name: "§6Infect Leggings"
+    material: LEATHER_LEGGINGS
+    color:
+      r: 50
+      g: 255
+      b: 50
+    trim:
+      pattern: WARD
+      material: EMERALD
+  defense: 5
+  effect-duration-bonus: 30
+
+InfectBoots:
+  item:
+    name: "§6Infect Boots"
+    material: LEATHER_BOOTS
+    color:
+      r: 50
+      g: 255
+      b: 50
+    trim:
+      pattern: WARD
+      material: EMERALD
+  defense: 3
+  effect-duration-bonus: 15

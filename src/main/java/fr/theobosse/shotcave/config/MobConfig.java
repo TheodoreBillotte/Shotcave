@@ -154,6 +154,10 @@ public class MobConfig implements IMobConfig {
             // Call the event
             GameEntitySpawnEvent event = new GameEntitySpawnEvent(propertiesAssigned);
             Bukkit.getPluginManager().callEvent(event);
+
+            if (isBoss) {
+                game.addAllPassengersAsBosses(propertiesAssigned);
+            }
             return propertiesAssigned;
         } catch (NotAGameEntityException e) {
             LoggerUtil.warning("Enemy.spawn: " + e.getMessage());

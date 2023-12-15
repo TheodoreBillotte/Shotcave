@@ -27,6 +27,9 @@ public class CollectibleItem extends Collectible {
     public boolean collect(Item item, Player player) {
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
+        if (gamePlayer == null)
+            return false;
+
         // Call the event
         GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(gamePlayer, this, item.getItemStack().getAmount());
         Bukkit.getPluginManager().callEvent(event);

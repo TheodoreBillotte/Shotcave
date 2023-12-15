@@ -540,7 +540,7 @@ SuperWolf:
   entity-type: WOLF
   is-enemy: false
   is-headshottable: false
-  lifespan: 200
+  lifespan: 400
 
 SuperPufferfish:
   hp: 4

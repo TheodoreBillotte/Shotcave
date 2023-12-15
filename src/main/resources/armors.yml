@@ -715,3 +715,20 @@ HealerBoots:
   speed: 5
   revive-reduction: 0.1
   faint-time-bonus: 100
+
+########################### infest Armor ################################
+
+InfectHelmet:
+  item:
+    name: "Infect Helmet"
+    material: LEATHER_LEGGINGS
+    color:
+      r: 50
+      g: 255
+      b: 50
+      trim:
+      pattern: WARD
+      material: EMERALD
+  defense: 3
+  
+

@@ -762,7 +762,7 @@ Guardian:
   damage: 12
   speed: 3
   knockback: 0.3
-  entity-type: DROWNED
+  entity-type: GUARDIAN
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
@@ -773,7 +773,7 @@ Drowned:
   damage: 12
   speed: 3
   knockback: 0.3
-  entity-type: GUARDIAN
+  entity-type: DROWNED
   is-enemy: true
   is-headshottable: true
   loot-id: loot-generic

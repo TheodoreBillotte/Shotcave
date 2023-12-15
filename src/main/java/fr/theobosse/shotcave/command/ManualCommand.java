@@ -1,12 +1,15 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.translation.Text;
+import fr.theobosse.shotcave.ui.GameMenu;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public class ManualCommand implements CommandExecutor {
@@ -18,7 +21,10 @@ public class ManualCommand implements CommandExecutor {
             return false;
         }
 
-//        Inventory inventory = Bukkit.createInventory(player, );
+        GameMenu menu = new GameMenu(player, 6);
+        menu.getInventory().setItem(0, new ItemStack(Material.DIRT, 1));
+        menu.getInventory().setItem(8, new ItemStack(Material.GOLD_BLOCK, 1));
+        player.openInventory(menu.getInventory());
 
         return true;
     }

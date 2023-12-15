@@ -53,7 +53,7 @@ debug:
     z: 9999.5
   dungeon-size: 400
   levels:
-    - coalmine_1
+    - debuglevel
   mob-spawn-protection: 3
   max-weapons: 0
   end-kill-percent: 90

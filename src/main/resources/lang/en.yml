@@ -196,6 +196,7 @@ armor:
     speed: "§b☄ Speed: §a+{0}%"
     revive-reduction: "§d❤ Revive time: §a-{0}%"
     faint-time-bonus: "§d⌚ Faint time: §a+{0}s"
+    thorns: "§c☀ Thorns: §a+{0}% × total defense"
 
 enemy:
   Zombie: "Zombie"

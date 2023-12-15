@@ -41,59 +41,58 @@ public class GameRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        try {
-            int spawnedMobs = (int) (game.getLevelSpawnedMobs() * (game.getLevel().getEndKillPercentage() / 100));
-            int remainingMobs = spawnedMobs - (game.getLevelSpawnedMobs() - game.getRemainingMobs());
+        int spawnedMobs = (int) (game.getLevelSpawnedMobs() * (game.getLevel().getEndKillPercentage() / 100));
+        int remainingMobs = spawnedMobs - (game.getLevelSpawnedMobs() - game.getRemainingMobs());
 
-            // Update UI
-            {
-                game.getScoreboard().updateScoreboard();
+        // Update UI
+        {
+            game.getScoreboard().updateScoreboard();
 
-                double percentageLeft = ((double) remainingMobs) / ((double) spawnedMobs);
-                updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), remainingMobs);
-            }
+            double percentageLeft = ((double) remainingMobs) / ((double) spawnedMobs);
+            updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), remainingMobs);
+        }
 
-            if (game.getPlayers().isEmpty()) {
-                game.end(false, EndCause.QUIT);
+        if (game.getPlayers().isEmpty()) {
+            game.end(false, EndCause.QUIT);
+            return;
+        }
+
+        if (game.getAlivePlayers().isEmpty()) {
+            game.fail();
+            return;
+        }
+
+        this.updateEntities();
+
+        // State management
+        if (state == LevelState.CLEARING) {
+            if (!onClearing(remainingMobs))
                 return;
-            }
+        }
 
-            if (game.getAlivePlayers().isEmpty()) {
-                game.fail();
-                return;
-            }
-
-            this.updateEntities();
-
-            // State management
-            if (state == LevelState.CLEARING) {
-                if (!onClearing(remainingMobs))
-                    return;
-            }
-
-            if (state == LevelState.WAITING_BOSS) {
-                if (game.isPlayerInsideBossRoom()) {
-                    state = LevelState.BOSS;
-                    game.spawnBoss();
-                }
-            }
-
-            if (state == LevelState.BOSS) {
-                if (!this.onBoss())
-                    return;
-            }
-
-            // Progress to next level if a player has dropped into the exit hole
-            if (state == LevelState.CLEARED) {
-                this.onLevelCleared();
-            }
-        } catch (Exception e) {
-            LoggerUtil.broadcast("--------");
-            StackTraceElement[] li = e.getStackTrace();
-            for (StackTraceElement stackTraceElement : li) {
-                LoggerUtil.broadcast("- " + stackTraceElement);
+        if (state == LevelState.WAITING_BOSS) {
+            if (game.isPlayerInsideBossRoom()) {
+                state = LevelState.BOSS;
+                game.spawnBoss();
             }
         }
+
+        if (state == LevelState.BOSS) {
+            if (!this.onBoss())
+                return;
+        }
+
+        // Progress to next level if a player has dropped into the exit hole
+        if (state == LevelState.CLEARED) {
+            this.onLevelCleared();
+        }
+//        } catch (Exception e) {
+//            LoggerUtil.broadcast("--------");
+//            StackTraceElement[] li = e.getStackTrace();
+//            for (StackTraceElement stackTraceElement : li) {
+//                LoggerUtil.broadcast("- " + stackTraceElement);
+//            }
+//        }
     }
 
     private boolean onClearing(int remainingMobs) {

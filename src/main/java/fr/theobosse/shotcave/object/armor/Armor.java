@@ -8,7 +8,6 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
-import net.minecraft.util.Unit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemFlag;
@@ -32,6 +31,7 @@ public class Armor extends ItemStack implements IArmor {
     private final double reviveReduction;
     private final double faintBonusMillis;
     private final double effectDurationBonus;
+    private final double thornsPercentage;
     private final String id;
     private String name;
     private final List<String> lore;
@@ -69,6 +69,7 @@ public class Armor extends ItemStack implements IArmor {
         this.reviveReduction = config.getDouble("revive-reduction", 0.0);
         this.faintBonusMillis = GameUtil.ticksToMillis(config.getInt("faint-time-bonus", 0));
         this.effectDurationBonus = config.getDouble("effect-duration-bonus", 0.0) / 100.0;
+        this.thornsPercentage = config.getDouble("thorns", 0.0) / 100.0;
 
         this.lore = config.getStringList("lore");
 
@@ -120,7 +121,7 @@ public class Armor extends ItemStack implements IArmor {
         if (cooldownReduction != 0) {
             itemLore.add(Text.format("armor.lore.cooldown-reduction", cooldownReduction), 4);
         }
-        if (cooldownReduction != 0) {
+        if (effectDurationBonus != 0) {
             itemLore.add(Text.format("armor.lore.effect-duration-bonus", effectDurationBonus*100), 4);
         }
         if (attackSpeed != 0) {
@@ -128,6 +129,9 @@ public class Armor extends ItemStack implements IArmor {
         }
         if (summonLifeDuration != 0) {
             itemLore.add(Text.format("armor.lore.ally-lifespan", summonLifeDuration), 4);
+        }
+        if (thornsPercentage != 0) {
+            itemLore.add(Text.format("armor.lore.thorns", thornsPercentage * 100), 4);
         }
         if (speed != 0) {
             itemLore.add(Text.format("armor.lore.speed", speed), 5);
@@ -242,5 +246,10 @@ public class Armor extends ItemStack implements IArmor {
     @Override
     public double getEffectDurationBonus() {
         return effectDurationBonus;
+    }
+
+    @Override
+    public double getThornsPercentage() {
+        return thornsPercentage;
     }
 }

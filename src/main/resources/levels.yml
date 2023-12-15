@@ -465,7 +465,7 @@ debuglevel:
   world-level-name: "debug"
 
   generation:
-    dungeon-rooms: 1
+    dungeon-rooms: 5
     room-size: 4
     room-height: 8
     branch-spawn-chance: 0

@@ -42,4 +42,6 @@ public interface IArmor {
     double getFaintBonusMillis();
 
     double getEffectDurationBonus();
+
+    double getThornsPercentage();
 }

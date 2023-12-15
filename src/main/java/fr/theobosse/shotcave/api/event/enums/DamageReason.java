@@ -21,7 +21,7 @@ public enum DamageReason {
      * Death when the entity's passenger dies.
      */
     PASSENGER_DEATH,
-    UNKNOWN
+    THORNS, UNKNOWN
 }
 
 

@@ -110,6 +110,7 @@ ExplosivePufferfish:
   explosive:
     range: 4
     damage: 15
+    activate-radius: 4
     chain-reaction: true
     effects:
       poison:

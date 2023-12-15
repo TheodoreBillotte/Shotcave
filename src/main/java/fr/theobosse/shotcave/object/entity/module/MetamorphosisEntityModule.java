@@ -38,11 +38,11 @@ public class MetamorphosisEntityModule extends GameEntityUpdateModule {
     @Override
     public void onUpdate(IGameEntity gameEntity) {
         Entity entity = gameEntity.getEntity();
-        if (entity.getTicksLived() % 20 != 0 || (!(gameEntity instanceof IGameLivingEntity livingEntity)))
+        if (entity.getTicksLived() % 20 != 0 || (!(gameEntity instanceof IGameLivingEntity gameLivingEntity)))
             return;
 
-        IGameAlly enemy = GameUtil.getNearestAttackableAlly(entity, range);
-        if (enemy == null)
+        IGameAlly ally = GameUtil.getNearestAttackableAlly(entity, range);
+        if (ally == null)
             return;
 
         Location location = entity.getLocation();
@@ -52,7 +52,7 @@ public class MetamorphosisEntityModule extends GameEntityUpdateModule {
         if (!EntityUtil.canSpawn(mob.getEntityType(), location))
             return;
 
-        livingEntity.remove();
-        mob.spawn(location, gameEntity.getGame(), gameEntity.isBoss(), livingEntity.getLivingEntity(), this.isSpawnedImportant);
+        gameLivingEntity.remove();
+        mob.spawn(location, gameEntity.getGame(), gameEntity.isBoss(), gameLivingEntity.getLivingEntity(), this.isSpawnedImportant);
     }
 }

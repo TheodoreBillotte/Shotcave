@@ -44,7 +44,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
                 YamlConfiguration config = Configs.getConfig("entities");
                 if (config != null) {
                     ArrayList<String> mobs = new ArrayList<>(config.getKeys(false));
-                    Collections.sort(mobs);
+//                    Collections.sort(mobs);
 
                     player.sendMessage(" ");
                     player.sendMessage("Shotcave mobs:");

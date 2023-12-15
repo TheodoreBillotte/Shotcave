@@ -459,3 +459,38 @@ debug:
         BurningSkeletonWeak: 4
   rooms:
     - hell
+
+debuglevel:
+  world: coalmine
+  world-level-name: "debug"
+
+  generation:
+    dungeon-rooms: 1
+    room-size: 4
+    room-height: 8
+    branch-spawn-chance: 0
+    branch-length: 0
+    main-rotation-chance: 0
+    branch-rotation-chance: 0
+    treasure-spawn-chance: 0
+    main-width: 2
+    branch-width: 1
+    boss-room-size: 5
+    generator-type: SNAKE
+  mob-spawn-chance: 0
+  end-kill-percentage: 0
+  boss:
+    - CorruptedMiner
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - PACKED_MUD
+    - COARSE_DIRT
+    - BROWN_TERRACOTTA
+
+  mob-spawn-protection: 3 # rooms around the entrance
+  mobs:
+    MinerZombie: 40
+  rooms:
+    - coalmine
+    - coalmine_boss_1

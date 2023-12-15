@@ -608,10 +608,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     public void applyRandomArmorRevengeEffects(IGameLivingEntity victim) {
         GameMath math = new GameMath(game.getRandom());
         for (Armor armor: this.getArmors()) {
-            //ertetrertztet  + TODO use probability directly in applyEffect
+            // TODO use probability directly in applyEffect
             for (GameEffectParameters effectParams: armor.getRevengeEffects()) {
                 if (math.randDoubleUnit() < effectParams.probability()) {
-                    victim.applyEffect(effectParams.effect(), effectParams.durationTicks());
+                    double duration = effectParams.durationTicks() * ArmorManager.getEffectDurationBonus(getLivingEntity());
+                    victim.applyEffect(effectParams.effect(), (int) duration);
                 }
             }
         }

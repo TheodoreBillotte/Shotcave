@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
 import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.EntityManager;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
@@ -142,6 +143,15 @@ public class GameUtil {
             IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameAlly ally) || !ally.isAlive())
                 continue;
+            if (nearbyGameEnt instanceof IGamePlayer gamePlayer) {
+                if (!gamePlayer.isAlive())
+                    continue;
+                if (gamePlayer.getPlayer() != null && (
+                        gamePlayer.getPlayer().getGameMode().equals(GameMode.SPECTATOR) ||
+                        gamePlayer.getPlayer().getGameMode().equals(GameMode.CREATIVE)
+                ))
+                    continue;
+            }
 
             double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
 

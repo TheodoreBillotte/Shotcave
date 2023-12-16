@@ -38,7 +38,7 @@ public class MobConfig implements IMobConfig {
     public final ArrayList<GameEntityUpdateModule> updateModules = new ArrayList<>();
 
     public final int damage;
-    private final double life;
+    private final double health;
     private final boolean isInvulnerable;
     private final double speed;
     private final String name;
@@ -73,7 +73,7 @@ public class MobConfig implements IMobConfig {
 
         this.isEnemy = config.getBoolean("is-enemy", true);
 
-        this.life = config.getInt("hp", -1);
+        this.health = config.getInt("hp", -1);
         this.damage = config.getInt("damage", 1);
         this.speed = config.getDouble("speed", 1.0);
         this.knockback = config.getDouble("knockback", .4);
@@ -145,9 +145,8 @@ public class MobConfig implements IMobConfig {
             GameEntitySpawnEvent event = new GameEntitySpawnEvent(propertiesAssigned);
             Bukkit.getPluginManager().callEvent(event);
 
-            if (isBoss) {
+            if (isBoss)
                 game.addAllPassengersAsBosses(propertiesAssigned);
-            }
             return propertiesAssigned;
         } catch (NotAGameEntityException e) {
             LoggerUtil.warning("Enemy.spawn: " + e.getMessage());
@@ -160,7 +159,8 @@ public class MobConfig implements IMobConfig {
 
         dataContainer.setString("type", "enemy");
         dataContainer.setString("id", id);
-        dataContainer.setDouble("life", life);
+        dataContainer.setDouble("health", health);
+        dataContainer.setDouble("max-health", health);
         dataContainer.setBoolean("is-boss", isBoss);
         dataContainer.setBoolean("show-hp", this.showHP);
         dataContainer.setBoolean("has-shown-hp", false);
@@ -311,7 +311,7 @@ public class MobConfig implements IMobConfig {
     }
 
     public double getMaxHealth() {
-        return life;
+        return health;
     }
 
     public double getKnockback() {

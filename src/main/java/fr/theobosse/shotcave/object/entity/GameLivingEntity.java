@@ -81,13 +81,8 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public int getDamage() {
-        return mobConfig.getDamage();
-    }
-
-    @Override
     public double getMaxHealth() {
-        return mobConfig.getMaxHealth();
+        return data.getDouble("max-health");
     }
 
     @Override
@@ -147,7 +142,19 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public void setHealth(double health) {
-        data.setDouble("life", health);
+        data.setDouble("health", health);
+    }
+
+    @Override
+    public void setMaxHealth(double maxHealth) {
+        data.setDouble("max-health", maxHealth);
+    }
+
+    @Override
+    public void setDamage(double damage) {
+        AttributeInstance attribute = livingEntity.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
+        if (attribute != null)
+            attribute.setBaseValue(damage);
     }
 
     @Override
@@ -634,7 +641,15 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public double getHealth() {
-        return data.getDouble("life");
+        return data.getDouble("health");
+    }
+
+    @Override
+    public double getDamage() {
+        AttributeInstance attribute = livingEntity.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
+        if (attribute != null)
+            return attribute.getBaseValue();
+        return 0;
     }
 
     @Override

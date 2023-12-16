@@ -878,6 +878,8 @@ CorruptedMiner:
       y: 1.25
       z: 0
     count: 3
+  adaptive:
+    hp: 100 # the percentage of the boss hp added per player present in the game
   time-phases:
     phase-delay: 200
     Nothing_1:

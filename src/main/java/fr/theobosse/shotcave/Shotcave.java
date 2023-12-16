@@ -179,6 +179,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("lifespan", LifespanEntityModule.class);
         GameEntityModuleManager.addModuleStatic("speed", SpeedEntityModule.class);
         GameEntityModuleManager.addModuleStatic("equipment", EquipmentEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("adaptive", AdaptiveEntityModule.class);
         GameEntityModuleManager.addModuleStatic("test", TestEntityModule.class);
 
         // LOAD

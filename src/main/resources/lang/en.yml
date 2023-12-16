@@ -83,28 +83,28 @@ weapon:
     description: "Ouch."
   ShardDagger:
     name: "§eShard Dagger"
-    description: "§7Les piques, ça pique."
+    description: "Les piques, ça pique."
   Hammer:
     name: "§eHammer"
-    description: "§7BONG!"
+    description: "BONG!"
   SpeedItem:
     name: "§eFast boi"
-    description: "§7Gotta go fast"
+    description: "Gotta go fast"
   ShamanWand:
     name: "§eShaman Wand"
-    description: "§7Woof woof!"
+    description: "Woof woof!"
   WandOfTheHusk:
     name: "§eMummified Wand"
-    description: "§7Buuuuhhh"
+    description: "Buuuuhhh"
   WandOfTheSilverfish:
     name: "§eWand Of The Silverfish"
-    description: "§7What noises do they even make?"
+    description: "What noises do they even make?"
   Dynamite:
     name: "§eDynamite Sticks"
-    description: "§7Boom!"
+    description: "Boom!"
   FireballLauncher:
     name: "§eFireball Launcher"
-    description: "§7Whoooooshhh Boom"
+    description: "Whoooooshhh Boom"
   TestLowAmmo:
     name: Test Low Ammo
     description: hello
@@ -116,10 +116,19 @@ weapon:
     description: "bzzzztt"
   CorruptedPickaxe:
     name: "§eCorrupted Pickaxe"
-    description: "§7Pick Pick"
+    description: "Pick Pick"
   BroodmotherWand:
-    name: "Broodmother Wand"
-    description: "§7arachnophobic"
+    name: "§eBroodmother Wand"
+    description: "arachnophobic"
+  ToxicSaber:
+    name: "§eToxic Saber"
+    description: "Hem"
+  WeaponOfTheElementalGod:
+    name: "§eWeapon Of The Elemental God"
+    description: "Die"
+
+
+
   lore:
     ammo: "§6⛄ §lAmmo§r§6: §f{0}/{1} {2}"
     damage: "§4☠ §lDamage§r§4: §a{0} ❤"

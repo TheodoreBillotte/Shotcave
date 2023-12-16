@@ -983,7 +983,7 @@ MushroomBoss:
     is-important: false
     spawn-chance: 0.1
     amount: 1
-  loot-id: random-spore-armor
+  loot-id: weapon-or-toxic-saber
   equipment:
     main:
       type: ITEM

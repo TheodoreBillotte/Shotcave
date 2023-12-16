@@ -412,6 +412,17 @@ CorruptedPickaxe:
   item:
     material: "DIAMOND_PICKAXE"
 
+ToxicSaber:
+  category: melee
+  damage: 6
+  cooldown: 12
+  knockback: 1
+  effects:
+    poison:
+      duration: 60
+  item:
+    material: "WOODEN_SWORD"
+
 
 ################# Summoning Weapons ################
 

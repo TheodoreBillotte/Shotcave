@@ -192,9 +192,11 @@ armor:
     cooldown-reduction: "§d\uD83E\uDDEA Cooldown Reduction: §a +{0}%"
     attack-speed: "§d\uD83D\uDDE1 Attack Speed: §a +{0}%"
     ally-lifespan: "§d⌚ Ally Lifespan: §a +{0}%"
+    effect-duration-bonus: "§d⚗ Effect Duration: §a +{0}%"
     speed: "§b☄ Speed: §a+{0}%"
     revive-reduction: "§d❤ Revive time: §a-{0}%"
     faint-time-bonus: "§d⌚ Faint time: §a+{0}s"
+    thorns: "§c☀ Thorns: §a+{0}% × total defense"
 
 enemy:
   Zombie: "Zombie"

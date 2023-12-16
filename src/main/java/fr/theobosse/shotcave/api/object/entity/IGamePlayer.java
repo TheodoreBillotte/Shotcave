@@ -49,6 +49,9 @@ public interface IGamePlayer extends IGameAlly {
     void revive(@Nullable IGamePlayer reviver, Location reviveLocation, double reviveHealth);
 
     void refillHealth();
+
+    void init();
+
     void reset();
 
     void enableGhostMode();

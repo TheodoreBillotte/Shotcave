@@ -192,8 +192,13 @@ public class ArmorManager {
     public static double getFaintBonusMillis(LivingEntity entity) {
         return getArmorPropertySum(entity, (IArmor::getFaintBonusMillis));
     }
+
     public static double getEffectDurationBonus(LivingEntity entity) {
         return 1 + getArmorPropertySum(entity, (IArmor::getEffectDurationBonus));
+    }
+
+    public static double getThornsPercentage(LivingEntity entity) {
+        return getArmorPropertySum(entity, (IArmor::getThornsPercentage));
     }
 
     public static ArmorSlot getArmorSlot(Material material) {

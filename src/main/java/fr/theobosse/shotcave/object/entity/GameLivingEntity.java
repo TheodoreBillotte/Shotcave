@@ -50,6 +50,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.logging.Logger;
 
 import static fr.theobosse.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
 
@@ -521,11 +522,18 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             }
         }
 
-        // Revenge armor effects
         if (reason == DamageReason.MELEE || reason == DamageReason.MELEE_WEAK || reason == DamageReason.ENTITY_MELEE) {
             IGameLivingEntity gameAttacker = EntityManager.getGameLivingEntityStatic(attacker);
             if (gameAttacker != null) {
+                // Revenge armor effects
                 this.applyRandomArmorRevengeEffects(gameAttacker);
+
+                // Armor thorns
+                double thornsPercentage = ArmorManager.getThornsPercentage(this.getLivingEntity());
+                if (thornsPercentage > 0.0) {
+                    double damage = thornsPercentage * ArmorManager.getTotalDefense(this.getLivingEntity());
+                    gameAttacker.damage(this.getEntity(), damage, DamageReason.THORNS);
+                }
             }
         }
 

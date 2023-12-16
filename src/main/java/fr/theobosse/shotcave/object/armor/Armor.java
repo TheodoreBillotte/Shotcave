@@ -8,7 +8,6 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
-import net.minecraft.util.Unit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemFlag;
@@ -32,6 +31,7 @@ public class Armor extends ItemStack implements IArmor {
     private final double reviveReduction;
     private final double faintBonusMillis;
     private final double effectDurationBonus;
+    private final double thornsPercentage;
     private final String id;
     private String name;
     private final List<String> lore;
@@ -68,7 +68,8 @@ public class Armor extends ItemStack implements IArmor {
         this.summonLifeDuration = config.getDouble("summon-life-duration", 0);
         this.reviveReduction = config.getDouble("revive-reduction", 0.0);
         this.faintBonusMillis = GameUtil.ticksToMillis(config.getInt("faint-time-bonus", 0));
-        this.effectDurationBonus = config.getDouble("effect-duration-bonus", 100.0) / 100.0;
+        this.effectDurationBonus = config.getDouble("effect-duration-bonus", 0.0) / 100.0;
+        this.thornsPercentage = config.getDouble("thorns", 0.0) / 100.0;
 
         this.lore = config.getStringList("lore");
 
@@ -112,19 +113,25 @@ public class Armor extends ItemStack implements IArmor {
         }
         if (bulletDamage != 0) {
 //            itemLore.add("§4\uD83C\uDFF9 Bullet Damage: §a +" + bulletDamage + "%", 4);
-            itemLore.add(Text.format("armor.lore.bullet-damage", bulletDamage), 4);
+            itemLore.add(Text.format("armor.lore.bullet-damage", bulletDamage * 100), 4);
         }
         if (meleeDamage != 0) {
-            itemLore.add(Text.format("armor.lore.melee-damage", meleeDamage), 4);
+            itemLore.add(Text.format("armor.lore.melee-damage", meleeDamage * 100), 4);
         }
         if (cooldownReduction != 0) {
             itemLore.add(Text.format("armor.lore.cooldown-reduction", cooldownReduction), 4);
+        }
+        if (effectDurationBonus != 0) {
+            itemLore.add(Text.format("armor.lore.effect-duration-bonus", effectDurationBonus*100), 4);
         }
         if (attackSpeed != 0) {
             itemLore.add(Text.format("armor.lore.attack-speed", attackSpeed), 4);
         }
         if (summonLifeDuration != 0) {
             itemLore.add(Text.format("armor.lore.ally-lifespan", summonLifeDuration), 4);
+        }
+        if (thornsPercentage != 0) {
+            itemLore.add(Text.format("armor.lore.thorns", thornsPercentage * 100), 4);
         }
         if (speed != 0) {
             itemLore.add(Text.format("armor.lore.speed", speed), 5);
@@ -239,5 +246,10 @@ public class Armor extends ItemStack implements IArmor {
     @Override
     public double getEffectDurationBonus() {
         return effectDurationBonus;
+    }
+
+    @Override
+    public double getThornsPercentage() {
+        return thornsPercentage;
     }
 }

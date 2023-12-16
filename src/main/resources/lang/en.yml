@@ -235,15 +235,25 @@ enemy:
   Hoglin: "Hoglin"
   BatEnemy: "Bat"
   WitchEnemy: "Witch"
-  BabySpiderBroodmother: "Broodmother's Baby Spider"
   HoneyPatch: "Honey Patch"
 
-  CaveWarden: "Cave Warden"
+  # World 1
+  CorruptedMiner: "Corrupted Miner"
+  CorruptedSbir: "Corrupted Miner"
   BurningSkeleton: "Blazing Coal Skeleton"
   Broodmother: "Broodmother"
-  CorruptedMiner: "Corrupted Miner"
-  BigBadMushroomSpores: "Infected Honey Slime"
+  BabySpiderBroodmother: "Broodmother's Baby Spider"
+
+  # World 2
+  MushroomBoss: "Mushroom Boss"
+  MushroomBossSbir: "Mushroom Boss"
+  MushroomBossBaby: "Mushroom Boss"
+  SlimeSporeBoss: "Infected Honey Slime"
+  LittleSlimeSporeBoss: "Infected Honey Slime"
+  SmallSlimeSpore: "Infected Honey Slime"
+  BabySlimeSpore: "Infected Honey Slime"
   BeeQueen: "Queen Bee"
+  BeeSwarm: "Queen Bee"
 
   ShopKeeper: "Shopkeeper"
 

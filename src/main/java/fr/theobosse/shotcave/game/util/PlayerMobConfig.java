@@ -104,11 +104,6 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public boolean isFireType() {
-        return false;
-    }
-
-    @Override
     public boolean isSilent() {
         return false;
     }

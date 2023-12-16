@@ -121,7 +121,7 @@ public class Level implements ILevel {
     }
 
     public static void load() {
-        LoggerUtil.info("Level.load: loading levels...");
+        LoggerUtil.info("loading levels...");
         YamlConfiguration config = Configs.getConfig("levels");
         if (config == null) return;
         levels.clear();
@@ -130,7 +130,7 @@ public class Level implements ILevel {
             if (section == null) continue;
             levels.put(levelName, new Level(section));
         }
-        LoggerUtil.info("Level.load: loaded " + levels.size() + " levels");
+        LoggerUtil.info("loaded " + levels.size() + " levels");
     }
 
     public Material getWallDungeonBlock(Vector3i globalPos, Vector3i relativePos, Random random) {

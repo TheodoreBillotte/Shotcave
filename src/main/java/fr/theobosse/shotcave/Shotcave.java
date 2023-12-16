@@ -162,7 +162,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         // SKILLS
         GameEntityModuleManager.addModuleStatic("death-spawn", DeathSpawnEntityModule.class);
         GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("shopkeeper", ShopKeeperEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("angry", AngryEntityModule.class);
         GameEntityModuleManager.addModuleStatic("metamorphosis", MetamorphosisEntityModule.class);
         GameEntityModuleManager.addModuleStatic("spawn-when-nearby", SpawnWhenNearbyEntityModule.class);
         GameEntityModuleManager.addModuleStatic("damaged-spawn", DamagedSpawnEntityModule.class);
@@ -178,6 +178,9 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("particle", ParticleEntityModule.class);
         GameEntityModuleManager.addModuleStatic("effect", EffectEntityModule.class);
         GameEntityModuleManager.addModuleStatic("lifespan", LifespanEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("speed", SpeedEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("equipment", EquipmentEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("adaptive", AdaptiveEntityModule.class);
         GameEntityModuleManager.addModuleStatic("test", TestEntityModule.class);
 
         // LOAD

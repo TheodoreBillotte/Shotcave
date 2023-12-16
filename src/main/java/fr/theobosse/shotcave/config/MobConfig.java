@@ -3,19 +3,19 @@ package fr.theobosse.shotcave.config;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
-import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.game.loot.LootTableManager;
-import fr.theobosse.shotcave.manager.*;
+import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.MobConfigManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.entity.GameLivingEntity;
-import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -26,7 +26,6 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -38,9 +37,8 @@ public class MobConfig implements IMobConfig {
     public final ArrayList<GameEntityModule> modules = new ArrayList<>();
     public final ArrayList<GameEntityUpdateModule> updateModules = new ArrayList<>();
 
-
     public final int damage;
-    private final double life;
+    private final double health;
     private final boolean isInvulnerable;
     private final double speed;
     private final String name;
@@ -61,7 +59,6 @@ public class MobConfig implements IMobConfig {
     private final boolean isSilent;
     private final boolean requiresHeadshot;
     private final double headSize;
-    private final boolean isFireType; // TODO: remove ?
     private final boolean isKillOnPassengerDeath;
     private final boolean hasSaddle;
     private final ArrayList<Element> elements;
@@ -76,7 +73,7 @@ public class MobConfig implements IMobConfig {
 
         this.isEnemy = config.getBoolean("is-enemy", true);
 
-        this.life = config.getInt("hp", -1);
+        this.health = config.getInt("hp", -1);
         this.damage = config.getInt("damage", 1);
         this.speed = config.getDouble("speed", 1.0);
         this.knockback = config.getDouble("knockback", .4);
@@ -86,7 +83,6 @@ public class MobConfig implements IMobConfig {
         this.isBaby = config.getBoolean("is-baby", false);
         this.isInvisible = config.getBoolean("is-invisible", false);
         this.isSilent = config.getBoolean("is-silent", false);
-        this.isFireType = config.getBoolean("is-fire-type", false);
         this.hasSaddle = config.getBoolean("has-saddle", false);
         this.hasAI = config.getBoolean("has-ai", true);
 
@@ -98,12 +94,6 @@ public class MobConfig implements IMobConfig {
         this.headSize = config.getDouble("head-size", 0.25);
 
         this.elements = ChemistryManager.getElementsStatic(config.getStringList("elements"));
-
-        try {
-            particleValue = Particle.valueOf(config.getString("particle", "null").toUpperCase());
-        } catch (IllegalArgumentException ignored) {
-            particleValue = null;
-        }
 
         this.showHP = config.getBoolean("show-hp", true);
         this.showHPAfterDamage = config.getBoolean("show-hp-after-damage", false);
@@ -155,9 +145,8 @@ public class MobConfig implements IMobConfig {
             GameEntitySpawnEvent event = new GameEntitySpawnEvent(propertiesAssigned);
             Bukkit.getPluginManager().callEvent(event);
 
-            if (isBoss) {
+            if (isBoss)
                 game.addAllPassengersAsBosses(propertiesAssigned);
-            }
             return propertiesAssigned;
         } catch (NotAGameEntityException e) {
             LoggerUtil.warning("Enemy.spawn: " + e.getMessage());
@@ -167,11 +156,11 @@ public class MobConfig implements IMobConfig {
 
     protected IGameEntity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) throws NotAGameEntityException {
         DataContainer dataContainer = new DataContainer(entity);
-        IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
 
         dataContainer.setString("type", "enemy");
         dataContainer.setString("id", id);
-        dataContainer.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
+        dataContainer.setDouble("health", health);
+        dataContainer.setDouble("max-health", health);
         dataContainer.setBoolean("is-boss", isBoss);
         dataContainer.setBoolean("show-hp", this.showHP);
         dataContainer.setBoolean("has-shown-hp", false);
@@ -259,7 +248,7 @@ public class MobConfig implements IMobConfig {
         // Attack damage
         AttributeInstance attribute = livingEnt.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
-            attribute.setBaseValue(damage + (difficulty == null ? 0 : (damage * difficulty.getDamageMultiplier() * game.getCurrentLevel())));
+            attribute.setBaseValue(damage);
 
         // Speed
         gameLivingEntity.setBaseSpeed();
@@ -289,51 +278,11 @@ public class MobConfig implements IMobConfig {
         if (summoner instanceof Player player && gameLivingEntity instanceof IGameAlly ally)
             ally.setSummoner(ShotcaveGameManager.getGamePlayerStatic(player));
 
-        // Equipment
-        this.setMobEquipment(dataContainer, livingEnt);
-
         gameLivingEntity.updateName();
         if (this.showHP)
             gameLivingEntity.initHPBar();
 
         return gameEntity;
-    }
-
-    private void setMobEquipment(DataContainer dataContainer, LivingEntity mob) {
-        if (mob.getEquipment() == null)
-            return;
-
-        mob.getEquipment().clear();
-        if (section.contains("equipment.helmet"))
-            mob.getEquipment().setHelmet(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.helmet"))
-            );
-        if (section.contains("equipment.chestplate"))
-            mob.getEquipment().setChestplate(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.chestplate"))
-            );
-        if (section.contains("equipment.leggings"))
-            mob.getEquipment().setLeggings(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.leggings"))
-            );
-        if (section.contains("equipment.boots"))
-            mob.getEquipment().setBoots(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.boots"))
-            );
-        if (section.contains("equipment.main")) {
-            ItemStack handItem = LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.main"));
-            mob.getEquipment().setItemInMainHand(handItem);
-
-            IWeapon weapon = WeaponConfigManager.getWeaponStatic(handItem);
-            if (weapon instanceof Gun) {
-                dataContainer.setBoolean("is-shooter", true);
-                dataContainer.setInt("gun-cooldown", 0);
-            }
-        }
-        if (section.contains("equipment.offhand"))
-            mob.getEquipment().setItemInOffHand(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("equipment.offhand"))
-            );
     }
 
     public ConfigurationSection getSection() {
@@ -362,7 +311,7 @@ public class MobConfig implements IMobConfig {
     }
 
     public double getMaxHealth() {
-        return life;
+        return health;
     }
 
     public double getKnockback() {
@@ -415,10 +364,6 @@ public class MobConfig implements IMobConfig {
 
     public boolean isInvulnerable() {
         return isInvulnerable;
-    }
-
-    public boolean isFireType() {
-        return isFireType;
     }
 
     public boolean isSilent() {

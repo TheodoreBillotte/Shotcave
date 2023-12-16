@@ -475,7 +475,7 @@ Rookie:
   entity-type: ZOMBIE
   is-enemy: true
   is-headshottable: true
-  loot-id: random-low-tier-armor
+  loot-id: random-rookie-armor
   equipment:
     helmet:
       type: ARMOR
@@ -866,7 +866,7 @@ CorruptedMiner:
   name: "§4Corrupted Miner"
   damage: 5
   speed: 1.5
-  knockback: 0.3
+  knockback: 0.1
   particle:
     type: VILLAGER_ANGRY
     offset:
@@ -878,6 +878,34 @@ CorruptedMiner:
       y: 1.25
       z: 0
     count: 3
+  adaptive:
+    hp: 100 # the percentage of the boss hp added per player present in the game
+  time-phases:
+    phase-delay: 200
+    Nothing_1:
+      do_nothing: true
+    SpawnMiners:
+      spawn:
+        mob-id: CorruptedSbir
+        amount: 3~5
+        cooldown: 0
+        instant-spawn: true
+      particle:
+        type: SPELL_MOB_AMBIENT
+        offset:
+          x: .25
+          y: 1
+          z: .25
+        location:
+          x: 0
+          y: 1.25
+          z: 0
+        count: 10
+      speed: 0
+    Reset:
+      speed: 1.5
+    Nothing_2:
+      do_nothing: true
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-boss-corrupted-miner
@@ -902,14 +930,152 @@ CorruptedMiner:
       type: ARMOR
       armor-type: RookieBoots
 
+CorruptedSbir:
+    hp: 25
+    name: "§4Corrupted Miner"
+    damage: 5
+    speed: 1.2
+    knockback: 0.3
+    particle:
+        type: VILLAGER_ANGRY
+        offset:
+          x: .25
+          y: 1
+          z: .25
+        location:
+          x: 0
+          y: 1.25
+          z: 0
+        count: 1
+    entity-type: ZOMBIE
+    is-enemy: true
+    loot-id: loot-generic-ammo
+    is-headshottable: true
+    equipment:
+        main:
+          type: ITEM
+          material: DIAMOND_PICKAXE
+        offhand:
+          type: ITEM
+          material: SOUL_TORCH
+        chestplate:
+          type: ARMOR
+          armor-type: RookieChestplate
+
+MushroomBoss:
+  hp: 250
+  name: "§4Mushroom Boss"
+  damage: 11
+  speed: 1
+  knockback: 0.3
+  entity-type: HUSK
+  is-enemy: true
+  is-headshottable: true
+  damaged-spawn:
+    mob-id: MushroomBossSbir
+    is-important: false
+    spawn-chance: 0.1
+    amount: 1
+  loot-id: weapon-or-toxic-saber
+  equipment:
+    main:
+      type: ITEM
+      material: WARPED_FUNGUS
+    offhand:
+      type: ITEM
+      material: WARPED_FUNGUS
+    helmet:
+      type: ARMOR
+      armor-type: SporeHelmet
+    chestplate:
+      type: ARMOR
+      armor-type: SporeChestplate
+    leggings:
+      type: ARMOR
+      armor-type: SporeLeggings
+    boots:
+      type: ARMOR
+      armor-type: SporeBoots
+
+MushroomBossSbir:
+  hp: 35
+  name: "§4Mushroom Boss"
+  damage: 6
+  speed: 1
+  knockback: 0.3
+  entity-type: HUSK
+  is-enemy: true
+  is-headshottable: true
+  damaged-spawn:
+    mob-id: MushroomBossBaby
+    is-important: false
+    spawn-chance: 0.5
+    amount: 1
+  loot-id: loot-generic-ammo
+  equipment:
+    main:
+      type: ITEM
+      material: WARPED_FUNGUS
+    offhand:
+      type: ITEM
+      material: WARPED_FUNGUS
+    helmet:
+      type: ARMOR
+      armor-type: MushroomHood
+    chestplate:
+      type: ARMOR
+      armor-type: RedMushroomChestplate
+    leggings:
+      type: ARMOR
+      armor-type: RedMushroomLeggings
+    boots:
+      type: ARMOR
+      armor-type: RedMushroomBoots
+
+MushroomBossBaby:
+    hp: 1
+    damage: 4
+    speed: 0.8
+    knockback: 0.3
+    entity-type: HUSK
+    is-enemy: true
+    is-baby: true
+    is-headshottable: true
+    loot-id: empty
+    equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomSporeHead
+        chestplate:
+          type: ARMOR
+          armor-type: RedMushroomChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RedMushroomLeggings
+        boots:
+          type: ARMOR
+          armor-type: RedMushroomBoots
+
 ShopKeeper:
   hp: 300
   show-hp: false
   show-hp-after-damage: true
   knockback: 0.3
-  shopkeeper:
-    weapon: EnemyShotgun
-  speed: 2
+  angry:
+    shoot:
+      weapon: EnemyShotgun
+    speed: 2
+    equipment:
+      main:
+        type: ITEM
+        material: STONE_HOE
+  speed: 0
   damage: 6
   entity-type: VINDICATOR
   is-headshottable: true
@@ -967,7 +1133,7 @@ MushroomJockey:
 BeeQueen:
   hp: 400
   entity-type: BEE
-  knockback: 0.3
+  knockback: 0
   bee:
     anger: true
     hive: false
@@ -979,7 +1145,7 @@ BeeQueen:
     phase-delay: 250
     SpawnSwarms:
       spawn:
-        mob-id: BeeSmall
+        mob-id: BeeSwarm
         amount: 2~5
         cooldown: 80
     SpawnHoneyOnPlayer:
@@ -988,9 +1154,25 @@ BeeQueen:
         amount: 1
         cooldown: 60
         range: 20
-  damage: 4
+  damage: 10
   is-enemy: true
   loot-id: loot-boss
+  is-headshottable: false
+
+BeeSwarm:
+  hp: 25
+  speed: 2
+  entity-type: BEE
+  is-baby: true
+  knockback: 0.3
+  bee:
+    anger: true
+    hive: false
+    sting: false
+    nectar: false
+  damage: 8
+  is-enemy: true
+  loot-id: empty
   is-headshottable: false
 
 HoneyPatch:
@@ -1139,10 +1321,10 @@ BabySlimeSpore:
   speed: 3
   knockback: 0.3
   entity-type: SLIME
-  slime-size: 2
+  size: 2
   is-enemy: true
   is-headshottable: false
-  loot-id: loot-generic
+  loot-id: empty
   lifespan: 250
 
 LaserDolphin:

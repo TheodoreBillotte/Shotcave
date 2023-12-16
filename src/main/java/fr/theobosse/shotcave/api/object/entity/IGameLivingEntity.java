@@ -20,7 +20,7 @@ import java.util.function.Consumer;
 
 public interface IGameLivingEntity extends IGameEntity {
 
-    int getDamage();
+    double getDamage();
 
     double getSpeed();
     double getMaxHealth();
@@ -67,6 +67,8 @@ public interface IGameLivingEntity extends IGameEntity {
     void setBaseSpeed();
     void setSpeed(double speed);
     void setHealth(double health);
+    void setMaxHealth(double maxHealth);
+    void setDamage(double damage);
     void setShowHP(boolean showHP);
 
     boolean getShowHP();

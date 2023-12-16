@@ -144,7 +144,7 @@ mushroomcave_1:
   branch-important: true
   mob-spawn-chance: 2 # 3
   end-kill-percentage: 65
-  boss: MushroomJockey
+  boss: MushroomBoss
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:

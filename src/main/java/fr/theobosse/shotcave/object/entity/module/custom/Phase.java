@@ -15,8 +15,8 @@ public class Phase {
     public void addModule(GameEntityModule module) {
         modules.add(module);
 
-        if (module instanceof GameEntityUpdateModule) {
-            updateModules.add((GameEntityUpdateModule) module);
+        if (module instanceof GameEntityUpdateModule updateModule) {
+            updateModules.add(updateModule);
         }
     }
 

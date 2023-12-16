@@ -11,7 +11,6 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerDamageGameEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.object.IDataContainer;
@@ -50,7 +49,6 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.logging.Logger;
 
 import static fr.theobosse.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
 
@@ -83,13 +81,8 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     @Override
-    public int getDamage() {
-        return mobConfig.getDamage();
-    }
-
-    @Override
     public double getMaxHealth() {
-        return mobConfig.getMaxHealth();
+        return data.getDouble("max-health");
     }
 
     @Override
@@ -139,19 +132,29 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         if (!(entity instanceof LivingEntity mob))
             return;
 
-        IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
-
         AttributeInstance attribute;
         attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
         if (attribute != null)
-            attribute.setBaseValue((speed * 0.2) + (difficulty == null ? 0 : (speed * 0.2 * difficulty.getSpeedMultiplier() * game.getCurrentLevel())));
+            attribute.setBaseValue(speed * 0.2);
         else
             LoggerUtil.warning("Enemy.setBaseSpeed: no movement speed attribute is present");
     }
 
     @Override
     public void setHealth(double health) {
-        data.setDouble("life", health);
+        data.setDouble("health", health);
+    }
+
+    @Override
+    public void setMaxHealth(double maxHealth) {
+        data.setDouble("max-health", maxHealth);
+    }
+
+    @Override
+    public void setDamage(double damage) {
+        AttributeInstance attribute = livingEntity.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
+        if (attribute != null)
+            attribute.setBaseValue(damage);
     }
 
     @Override
@@ -638,7 +641,15 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
 
     @Override
     public double getHealth() {
-        return data.getDouble("life");
+        return data.getDouble("health");
+    }
+
+    @Override
+    public double getDamage() {
+        AttributeInstance attribute = livingEntity.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
+        if (attribute != null)
+            return attribute.getBaseValue();
+        return 0;
     }
 
     @Override

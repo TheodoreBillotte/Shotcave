@@ -32,7 +32,6 @@ public interface IMobConfig {
     boolean requiresHeadshot();
     boolean isShowHP();
     boolean isInvulnerable();
-    boolean isFireType();
     boolean isSilent();
     boolean isShowHPAfterDamage();
 

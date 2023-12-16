@@ -128,11 +128,6 @@ random-weapon-tier-1:
       weapon-type: Dynamite
       weight: 50
       amount: 1~1
-    5_4:
-      type: WEAPON
-      weapon-type: TeslaGun
-      weight: 50
-      amount: 1~1
     6:
       type: WEAPON
       weapon-type: WandOfTheSilverfish
@@ -165,6 +160,11 @@ random-weapon-tier-2:
     4_3:
       type: WEAPON
       weapon-type: DoubleBerry
+      weight: 50
+      amount: 1~1
+    5_4:
+      type: WEAPON
+      weapon-type: TeslaGun
       weight: 50
       amount: 1~1
     5_12:
@@ -254,6 +254,22 @@ loot-generic:
     1:
       type: LOOT_TABLE
       loot-id: random-collectible
+      probability: 10
+
+loot-generic-heavy:
+  random-type: DROP
+  entries:
+    1:
+    type: LOOT_TABLE
+    loot-id: random-collectible
+    probability: 20
+
+loot-generic-ammo:
+  random-type: DROP
+  entries:
+    1:
+      type: AMMO
+      amount: 100
       probability: 10
 
 loot-boss:
@@ -359,6 +375,31 @@ loot-boss-broodmother:
       type: LOOT_TABLE
       loot-id: generic-boss-loot
       probability: 100
+
+weapon-or-toxic-saber:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: random-weapon-tier-2
+      weight: 30
+    2:
+      type: WEAPON
+      weapon-type: ToxicSaber
+      weight: 60
+
+Loot-Bosse-mushroom-boss:
+  adaptive: false
+  random-type: DROP
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: weapon-or-toxic-saber
+      probability: 75
+    2:
+      type: LOOT_TABLE
+      loot-id: generic-boss-loot
+      probability: 100    
 
 loot-miner-zombie:
   entries:

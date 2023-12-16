@@ -799,7 +799,7 @@ FastPistol:
 EnemySlowPistol:
   category: raycast
   max-ammo: 100
-  bullet-speed: 4
+  bullet-speed: 6
   damage: 9
   cooldown: 20
   knockback: 1

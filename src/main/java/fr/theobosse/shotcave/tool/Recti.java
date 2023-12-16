@@ -85,4 +85,8 @@ public class Recti {
             }
         }
     }
+
+    public int area() {
+        return width() * height();
+    }
 }

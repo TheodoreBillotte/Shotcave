@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.ui.menu;
 
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.Recti;
 import fr.theobosse.shotcave.tool.UIUtil;
 import org.bukkit.inventory.ItemStack;
@@ -55,6 +54,9 @@ public abstract class UIElement {
     public int getHeight() {
         return this.rect.height();
     }
+    public int getArea() {
+        return this.rect.area();
+    }
 
     public void setSize(Vector2i size) {
         this.rect.setSize(size);
@@ -83,7 +85,7 @@ public abstract class UIElement {
         return children;
     }
 
-    public UIElement addChild(UIElement child) {
+    public <T extends UIElement> T addChild(T child) {
         this.context.addElement(child);
 
         child.setParent(this);

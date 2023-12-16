@@ -55,7 +55,7 @@ public class UIContext {
         return elements.get(0);
     }
 
-    public UIElement addElement(UIElement element) {
+    public <T extends UIElement> T addElement(T element) {
         element.setContext(this);
         element.setId(this.getElements().size());
         element.init();

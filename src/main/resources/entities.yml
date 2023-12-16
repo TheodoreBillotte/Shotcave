@@ -1014,7 +1014,7 @@ MushroomBossSbir:
   is-enemy: true
   is-headshottable: true
   damaged-spawn:
-    mob-id: MushroomSpore
+    mob-id: MushroomBossBaby
     is-important: false
     spawn-chance: 0.5
     amount: 1

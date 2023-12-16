@@ -11,7 +11,6 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerDamageGameEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDamagedByGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEvent;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.object.IDataContainer;
@@ -50,7 +49,6 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.logging.Logger;
 
 import static fr.theobosse.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
 
@@ -139,12 +137,10 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         if (!(entity instanceof LivingEntity mob))
             return;
 
-        IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
-
         AttributeInstance attribute;
         attribute = mob.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED);
         if (attribute != null)
-            attribute.setBaseValue((speed * 0.2) + (difficulty == null ? 0 : (speed * 0.2 * difficulty.getSpeedMultiplier() * game.getCurrentLevel())));
+            attribute.setBaseValue(speed * 0.2);
         else
             LoggerUtil.warning("Enemy.setBaseSpeed: no movement speed attribute is present");
     }

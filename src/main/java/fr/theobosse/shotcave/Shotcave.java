@@ -161,7 +161,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         // SKILLS
         GameEntityModuleManager.addModuleStatic("death-spawn", DeathSpawnEntityModule.class);
         GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("shopkeeper", ShopKeeperEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("angry", AngryEntityModule.class);
         GameEntityModuleManager.addModuleStatic("metamorphosis", MetamorphosisEntityModule.class);
         GameEntityModuleManager.addModuleStatic("spawn-when-nearby", SpawnWhenNearbyEntityModule.class);
         GameEntityModuleManager.addModuleStatic("damaged-spawn", DamagedSpawnEntityModule.class);

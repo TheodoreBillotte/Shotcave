@@ -8,7 +8,6 @@ import java.util.ArrayList;
 
 public interface IGameStructure {
     ArrayList<ILevel> getLevels();
-    IGameDifficulty getDifficulty();
     IGameEquipment getEquipments();
     String getName();
     boolean canRegen();

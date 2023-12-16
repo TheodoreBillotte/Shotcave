@@ -3,7 +3,6 @@ package fr.theobosse.shotcave.config;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
@@ -167,11 +166,10 @@ public class MobConfig implements IMobConfig {
 
     protected IGameEntity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) throws NotAGameEntityException {
         DataContainer dataContainer = new DataContainer(entity);
-        IGameDifficulty difficulty = game == null ? null : game.getStructure().getDifficulty();
 
         dataContainer.setString("type", "enemy");
         dataContainer.setString("id", id);
-        dataContainer.setDouble("life", life + (game == null ? 0 : (life * difficulty.getHealthMultiplier() * game.getCurrentLevel())));
+        dataContainer.setDouble("life", life);
         dataContainer.setBoolean("is-boss", isBoss);
         dataContainer.setBoolean("show-hp", this.showHP);
         dataContainer.setBoolean("has-shown-hp", false);
@@ -259,7 +257,7 @@ public class MobConfig implements IMobConfig {
         // Attack damage
         AttributeInstance attribute = livingEnt.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
-            attribute.setBaseValue(damage + (difficulty == null ? 0 : (damage * difficulty.getDamageMultiplier() * game.getCurrentLevel())));
+            attribute.setBaseValue(damage);
 
         // Speed
         gameLivingEntity.setBaseSpeed();

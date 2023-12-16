@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.game;
 
-import fr.theobosse.shotcave.api.game.IGameDifficulty;
 import fr.theobosse.shotcave.api.game.IGameEquipment;
 import fr.theobosse.shotcave.api.game.IGameStructure;
 import fr.theobosse.shotcave.api.game.ILevel;
@@ -22,7 +21,6 @@ public class GameStructure implements IGameStructure {
     private final ArrayList<ILevel> levels;
     private final boolean canRegen;
     private final boolean friendlyFire;
-    private final IGameDifficulty difficulty;
     private final IGameEquipment equipments;
     private final String name;
     @NotNull
@@ -47,7 +45,6 @@ public class GameStructure implements IGameStructure {
         this.minPlayers = section.getInt("min-players", 1);
         this.maxPlayers = section.getInt("max-players", 4);
 
-        this.difficulty = new GameDifficulty(section.getConfigurationSection("difficulty"));
         this.equipments = new GameEquipment(this, section.getConfigurationSection("equipment"));
         this.lobby = new Lobby(section.getConfigurationSection("lobby"));
 
@@ -68,7 +65,7 @@ public class GameStructure implements IGameStructure {
     }
 
     public static void load() {
-        LoggerUtil.info("GameStructure.load: loading game structures...");
+        LoggerUtil.info("loading game structures...");
         YamlConfiguration gameConfig = Configs.getConfig("games");
         if (gameConfig == null) {
             LoggerUtil.warning("GameStructure.load: Unable to load game config");
@@ -80,7 +77,7 @@ public class GameStructure implements IGameStructure {
             if (gameSection == null) continue;
             addStructure(new GameStructure(gameSection));
         }
-        LoggerUtil.info("GameStructure.load: loaded " + structures.size() + " game structures");
+        LoggerUtil.info("loaded " + structures.size() + " game structures");
     }
 
     public static void addStructure(GameStructure structure) {
@@ -93,10 +90,6 @@ public class GameStructure implements IGameStructure {
 
     public ArrayList<ILevel> getLevels() {
         return levels;
-    }
-
-    public IGameDifficulty getDifficulty() {
-        return difficulty;
     }
 
     public IGameEquipment getEquipments() {

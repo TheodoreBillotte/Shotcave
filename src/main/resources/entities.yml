@@ -956,18 +956,9 @@ CorruptedSbir:
         offhand:
           type: ITEM
           material: SOUL_TORCH
-        helmet:
-          type: ARMOR
-          armor-type: RookieHelmet
         chestplate:
           type: ARMOR
           armor-type: RookieChestplate
-        leggings:
-          type: ARMOR
-          armor-type: RookieLeggings
-        boots:
-          type: ARMOR
-          armor-type: RookieBoots
 
 MushroomBoss:
   hp: 250
@@ -1074,9 +1065,11 @@ ShopKeeper:
   show-hp: false
   show-hp-after-damage: true
   knockback: 0.3
-  shopkeeper:
-    weapon: EnemyShotgun
-  speed: 2
+  angry:
+    shoot:
+      weapon: EnemyShotgun
+    speed: 2
+  speed: 0
   damage: 6
   entity-type: VINDICATOR
   is-headshottable: true

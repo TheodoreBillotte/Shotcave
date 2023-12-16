@@ -475,7 +475,7 @@ Rookie:
   entity-type: ZOMBIE
   is-enemy: true
   is-headshottable: true
-  loot-id: random-low-tier-armor
+  loot-id: random-rookie-armor
   equipment:
     helmet:
       type: ARMOR

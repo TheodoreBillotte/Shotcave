@@ -1,21 +1,18 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.object.entity.IGameAlly;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.manager.ChemistryManager;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.api.object.entity.IGameAlly;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.object.Explosion;
-import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.tool.GameUtil;
-import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 
@@ -69,12 +66,12 @@ public class ExplosiveEntityModule extends GameEntityUpdateModule {
     @Override
     public void onDeath(GameLivingEntityDeathEvent event) {
         IDataContainer container = event.getGameEntity().getDataContainer();
-        if (container.getBoolean("has-exploded"))
+        if (container.getBoolean("has-exploded") || !event.getGameEntity().isAlive() || event.getGameEntity().getEntity().isDead())
             return;
 
+        container.setBoolean("has-exploded", true);
         Explosion explosion = new Explosion(event.getGameEntity().getEntity(), explosionRange, explosionDamage, false, this.effects);
         explosion.spawn();
-        container.setBoolean("has-exploded", true);
     }
 
     @Override

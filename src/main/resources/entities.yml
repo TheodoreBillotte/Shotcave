@@ -866,7 +866,7 @@ CorruptedMiner:
   name: "§4Corrupted Miner"
   damage: 5
   speed: 1.5
-  knockback: 0.3
+  knockback: 0.1
   particle:
     type: VILLAGER_ANGRY
     offset:
@@ -881,10 +881,11 @@ CorruptedMiner:
   time-phases:
     phase-delay: 200
     Nothing_1:
+      do_nothing: true
     SpawnMiners:
       spawn:
-        mob-id: AngryMinerZombie
-        amount: 4~7
+        mob-id: CorruptedSbir
+        amount: 3~5
         cooldown: 0
         instant-spawn: true
       particle:
@@ -902,6 +903,7 @@ CorruptedMiner:
     Reset:
       speed: 1.5
     Nothing_2:
+      do_nothing: true
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-boss-corrupted-miner
@@ -925,6 +927,147 @@ CorruptedMiner:
     boots:
       type: ARMOR
       armor-type: RookieBoots
+
+CorruptedSbir:
+    hp: 25
+    name: "§4Corrupted Miner"
+    damage: 5
+    speed: 1.2
+    knockback: 0.3
+    particle:
+        type: VILLAGER_ANGRY
+        offset:
+          x: .25
+          y: 1
+          z: .25
+        location:
+          x: 0
+          y: 1.25
+          z: 0
+        count: 1
+    entity-type: ZOMBIE
+    is-enemy: true
+    loot-id: loot-generic-ammo
+    is-headshottable: true
+    equipment:
+        main:
+          type: ITEM
+          material: DIAMOND_PICKAXE
+        offhand:
+          type: ITEM
+          material: SOUL_TORCH
+        helmet:
+          type: ARMOR
+          armor-type: RookieHelmet
+        chestplate:
+          type: ARMOR
+          armor-type: RookieChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RookieLeggings
+        boots:
+          type: ARMOR
+          armor-type: RookieBoots
+
+MushroomBoss:
+  hp: 250
+  name: "§4Mushroom Boss"
+  damage: 11
+  speed: 1
+  knockback: 0.3
+  entity-type: HUSK
+  is-enemy: true
+  is-headshottable: true
+  damaged-spawn:
+    mob-id: MushroomBossSbir
+    is-important: false
+    spawn-chance: 0.1
+    amount: 1
+  loot-id: random-spore-armor
+  equipment:
+    main:
+      type: ITEM
+      material: WARPED_FUNGUS
+    offhand:
+      type: ITEM
+      material: WARPED_FUNGUS
+    helmet:
+      type: ARMOR
+      armor-type: SporeHelmet
+    chestplate:
+      type: ARMOR
+      armor-type: SporeChestplate
+    leggings:
+      type: ARMOR
+      armor-type: SporeLeggings
+    boots:
+      type: ARMOR
+      armor-type: SporeBoots
+
+MushroomBossSbir:
+  hp: 35
+  name: "§4Mushroom Boss"
+  damage: 6
+  speed: 1
+  knockback: 0.3
+  entity-type: HUSK
+  is-enemy: true
+  is-headshottable: true
+  damaged-spawn:
+    mob-id: MushroomSpore
+    is-important: false
+    spawn-chance: 0.5
+    amount: 1
+  loot-id: loot-generic-ammo
+  equipment:
+    main:
+      type: ITEM
+      material: WARPED_FUNGUS
+    offhand:
+      type: ITEM
+      material: WARPED_FUNGUS
+    helmet:
+      type: ARMOR
+      armor-type: MushroomHood
+    chestplate:
+      type: ARMOR
+      armor-type: RedMushroomChestplate
+    leggings:
+      type: ARMOR
+      armor-type: RedMushroomLeggings
+    boots:
+      type: ARMOR
+      armor-type: RedMushroomBoots
+
+MushroomBossBaby:
+    hp: 1
+    damage: 4
+    speed: 0.8
+    knockback: 0.3
+    entity-type: HUSK
+    is-enemy: true
+    is-baby: true
+    is-headshottable: true
+    loot-id: empty
+    equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomSporeHead
+        chestplate:
+          type: ARMOR
+          armor-type: RedMushroomChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RedMushroomLeggings
+        boots:
+          type: ARMOR
+          armor-type: RedMushroomBoots
 
 ShopKeeper:
   hp: 300

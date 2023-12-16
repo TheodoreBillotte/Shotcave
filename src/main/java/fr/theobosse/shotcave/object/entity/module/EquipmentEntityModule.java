@@ -1,0 +1,55 @@
+package fr.theobosse.shotcave.object.entity.module;
+
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
+import fr.theobosse.shotcave.game.loot.LootTableManager;
+import fr.theobosse.shotcave.object.entity.module.custom.GameEntityEquipment;
+import org.bukkit.configuration.ConfigurationSection;
+
+public class EquipmentEntityModule extends GameEntityModule {
+
+    public GameEntityEquipment equipment = new GameEntityEquipment();
+
+    public EquipmentEntityModule(ConfigurationSection section) {
+        super(section);
+    }
+
+    @Override
+    public void onLoad() {
+        ConfigurationSection section = getSection();
+
+        if (section.contains("helmet"))
+            equipment.setHelmet(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("helmet"))
+            );
+        if (section.contains("chestplate"))
+            equipment.setChestplate(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("chestplate"))
+            );
+        if (section.contains("leggings"))
+            equipment.setLeggings(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("leggings"))
+            );
+        if (section.contains("boots"))
+            equipment.setBoots(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("boots"))
+            );
+        if (section.contains("main"))
+            equipment.setMainHand(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("main"))
+            );
+        if (section.contains("offhand"))
+            equipment.setOffHand(
+                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("offhand"))
+            );
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event) {
+        if (!(event.getGameEntity() instanceof IGameLivingEntity living))
+            return;
+
+        equipment.equip(living.getLivingEntity());
+    }
+}

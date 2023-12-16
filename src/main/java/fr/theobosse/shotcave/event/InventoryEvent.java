@@ -1,0 +1,75 @@
+package fr.theobosse.shotcave.event;
+
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.tool.UIUtil;
+import fr.theobosse.shotcave.ui.UIManager;
+import fr.theobosse.shotcave.ui.menu.UIContext;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryAction;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+import org.joml.Vector2i;
+
+public class InventoryEvent implements Listener {
+    @EventHandler
+    public void uiMenuClick(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player))
+            return;
+
+        ItemStack clickedItem = event.getCurrentItem();
+        if (clickedItem == null)
+            return;
+        Inventory inventory = event.getInventory();
+        UIContext canvas = UIManager.getContext(inventory);
+        if (canvas == null)
+            return;
+
+//        DataContainer data = new DataContainer(clickedItem);
+//        if (!data.getBoolean("ui-element", false))
+//            return;
+
+        event.setCancelled(true);
+        Vector2i position = UIUtil.slotToPosition(event.getSlot());
+        canvas.onClick(clickedItem, position);
+    }
+
+    @EventHandler
+    public void onCanvasClose(InventoryCloseEvent event) {
+        if (!(event.getPlayer() instanceof Player player))
+            return;
+
+        Inventory inventory = event.getInventory();
+        UIContext canvas = UIManager.getContext(inventory);
+        if (canvas == null)
+            return;
+
+        UIManager.removeContext(inventory);
+    }
+
+    @EventHandler
+    public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player))
+            return;
+        int slot = event.getSlot();
+        int hotbarSlot = event.getHotbarButton();
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+
+        if (gamePlayer == null)
+            return;
+        int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
+        if ((slot < maxWeapons ||
+                ((event.getAction().equals(InventoryAction.HOTBAR_SWAP) || event.getAction().equals(InventoryAction.HOTBAR_MOVE_AND_READD))
+                        && hotbarSlot < maxWeapons))
+                && !gamePlayer.isGhost()) {
+            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            event.setCancelled(true);
+        }
+    }
+}

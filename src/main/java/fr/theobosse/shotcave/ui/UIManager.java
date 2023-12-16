@@ -1,13 +1,20 @@
 package fr.theobosse.shotcave.ui;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.ui.menu.UIContext;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
+
+import java.util.HashMap;
 
 
 public class UIManager {
     private static UIRunnable runnable;
+    private static HashMap<Inventory, UIContext> contexts;
 
     public static void load() {
+        contexts = new HashMap<>();
+
         runnable = new UIRunnable();
         runnable.runTaskTimer(Shotcave.instance, 0L, 5L);
     }
@@ -40,7 +47,7 @@ public class UIManager {
 
     public static String getBar(double value, double maxValue, int barSize, String colorFilled, String colorEmpty,
                                 String segmentFilled, String segmentEmpty, String highlightColor) {
-        UIBar bar = new UIBar();
+        TextBar bar = new TextBar();
 
         bar.setBarSize(barSize)
            .setColorFilled(colorFilled)
@@ -50,5 +57,21 @@ public class UIManager {
            .setHighlightColor(highlightColor);
 
         return bar.getString(value / maxValue);
+    }
+
+    public static HashMap<Inventory, UIContext> getContexts() {
+        return contexts;
+    }
+
+    public static void newContext(UIContext context) {
+        contexts.put(context.getInventory(), context);
+    }
+
+    public static UIContext getContext(Inventory inventory) {
+        return contexts.get(inventory);
+    }
+
+    public static void removeContext(Inventory inventory) {
+        contexts.remove(inventory);
     }
 }

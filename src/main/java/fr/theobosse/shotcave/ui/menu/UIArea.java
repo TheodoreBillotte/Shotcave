@@ -1,0 +1,52 @@
+package fr.theobosse.shotcave.ui.menu;
+
+import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.tool.LoggerUtil;
+import org.bukkit.inventory.ItemStack;
+
+public class UIArea extends UIDiv {
+    private ItemStack itemStack;
+    private DataContainer itemData;
+    public UIArea(ItemStack itemStack) {
+        this(0, 0, 1, 1, itemStack);
+
+    }
+    public UIArea(int x, int y, ItemStack itemStack) {
+        this(x, y, 1, 1, itemStack);
+    }
+    public UIArea(int x, int y, int w, int h, ItemStack itemStack) {
+        super(x, y, w, h);
+
+        this.itemStack = itemStack;
+        if (itemStack != null) {
+            this.itemData = new DataContainer(itemStack);
+            this.itemData.setBoolean("ui-element", true);
+        } else {
+            this.itemData = null;
+        }
+    }
+
+    public void draw() {
+        this.drawRect(this.getRect(), this.getItemStack());
+    }
+
+    @Override
+    public void init() {
+        if (this.getItemData() == null)
+            return;
+        this.getItemData().setInt("ui-id", this.getId());
+    }
+
+    public ItemStack getItemStack() {
+        return itemStack;
+    }
+
+    public void setItemStack(ItemStack itemStack) {
+        this.itemStack = itemStack;
+        this.itemData = new DataContainer(itemStack);
+    }
+
+    public DataContainer getItemData() {
+        return this.itemData;
+    }
+}

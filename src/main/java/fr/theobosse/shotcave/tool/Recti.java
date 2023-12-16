@@ -2,9 +2,11 @@ package fr.theobosse.shotcave.tool;
 
 import org.joml.Vector2i;
 
+import java.util.function.Consumer;
+
 public class Recti {
-    private final Vector2i a;
-    private final Vector2i b;
+    private Vector2i a;
+    private Vector2i b;
 
     public Recti(Vector2i a, Vector2i b) {
         this.a = a;
@@ -20,8 +22,12 @@ public class Recti {
         return new Recti(new Vector2i(ax, ay), new Vector2i(bx, by));
     }
 
-    public boolean isPointIn(int x, int y) {
+    // TODO remove this and only use isPointIn (this is SCOTCH!!!)
+    public boolean isPointInInclusive(int x, int y) {
         return (a.x <= x && x <= b.x) && (a.y <= y && y <= b.y);
+    }
+    public boolean isPointIn(int x, int y) {
+        return (a.x <= x && x < b.x) && (a.y <= y && y < b.y);
     }
 
     public int width() {
@@ -41,8 +47,46 @@ public class Recti {
     public Vector2i getA() {
         return a;
     }
-
     public Vector2i getB() {
         return b;
+    }
+    public Vector2i a() {
+        return a;
+    }
+    public Vector2i b() {
+        return b;
+    }
+
+    public Vector2i position() {
+        return new Vector2i(a.x, a.y);
+    }
+    public void setPosition(Vector2i position) {
+        int diffX = position.x - this.a.x;
+        int diffY = position.y - this.a.y;
+        this.a.x = position.x();
+        this.a.y = position.y();
+        this.b.x += diffX;
+        this.b.y += diffY;
+    }
+
+    public void setSize(Vector2i size) {
+        this.b.x = this.a.x + size.x();
+        this.b.y = this.b.y + size.y();
+    }
+
+    public Vector2i size() {
+        return new Vector2i(width(), height());
+    }
+
+    public void forAllPoints(Consumer<Vector2i> func) {
+        for (int ix = a.x(); ix < b.x(); ix++) {
+            for (int iy = a.y(); iy < b.y(); iy++) {
+                func.accept(new Vector2i(ix, iy));
+            }
+        }
+    }
+
+    public int area() {
+        return width() * height();
     }
 }

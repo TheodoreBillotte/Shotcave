@@ -878,6 +878,8 @@ CorruptedMiner:
       y: 1.25
       z: 0
     count: 3
+  adaptive:
+    hp: 100 # the percentage of the boss hp added per player present in the game
   time-phases:
     phase-delay: 200
     Nothing_1:
@@ -956,18 +958,9 @@ CorruptedSbir:
         offhand:
           type: ITEM
           material: SOUL_TORCH
-        helmet:
-          type: ARMOR
-          armor-type: RookieHelmet
         chestplate:
           type: ARMOR
           armor-type: RookieChestplate
-        leggings:
-          type: ARMOR
-          armor-type: RookieLeggings
-        boots:
-          type: ARMOR
-          armor-type: RookieBoots
 
 MushroomBoss:
   hp: 250
@@ -1074,9 +1067,15 @@ ShopKeeper:
   show-hp: false
   show-hp-after-damage: true
   knockback: 0.3
-  shopkeeper:
-    weapon: EnemyShotgun
-  speed: 2
+  angry:
+    shoot:
+      weapon: EnemyShotgun
+    speed: 2
+    equipment:
+      main:
+        type: ITEM
+        material: STONE_HOE
+  speed: 0
   damage: 6
   entity-type: VINDICATOR
   is-headshottable: true

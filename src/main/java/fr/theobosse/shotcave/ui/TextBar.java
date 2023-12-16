@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.ui;
 
-public class UIBar {
+public class TextBar {
     private int barSize;
     private String colorFilled;
     private String colorEmpty;
@@ -10,11 +10,11 @@ public class UIBar {
     private int separatorInterval;
     private String separatorString;
 
-    public UIBar() {
+    public TextBar() {
         this(10);
     }
 
-    public UIBar(int barSize) {
+    public TextBar(int barSize) {
         this.barSize = barSize;
 
         this.colorFilled = "§f";
@@ -62,7 +62,7 @@ public class UIBar {
         return barSize;
     }
 
-    public UIBar setBarSize(int barSize) {
+    public TextBar setBarSize(int barSize) {
         this.barSize = barSize;
         return this;
     }
@@ -71,7 +71,7 @@ public class UIBar {
         return colorFilled;
     }
 
-    public UIBar setColorFilled(String colorFilled) {
+    public TextBar setColorFilled(String colorFilled) {
         this.colorFilled = colorFilled;
         return this;
     }
@@ -80,7 +80,7 @@ public class UIBar {
         return colorEmpty;
     }
 
-    public UIBar setColorEmpty(String colorEmpty) {
+    public TextBar setColorEmpty(String colorEmpty) {
         this.colorEmpty = colorEmpty;
         return this;
     }
@@ -89,7 +89,7 @@ public class UIBar {
         return segmentFilled;
     }
 
-    public UIBar setSegmentFilled(String segmentFilled) {
+    public TextBar setSegmentFilled(String segmentFilled) {
         this.segmentFilled = segmentFilled;
         return this;
     }
@@ -98,7 +98,7 @@ public class UIBar {
         return segmentEmpty;
     }
 
-    public UIBar setSegmentEmpty(String segmentEmpty) {
+    public TextBar setSegmentEmpty(String segmentEmpty) {
         this.segmentEmpty = segmentEmpty;
         return this;
     }
@@ -107,7 +107,7 @@ public class UIBar {
         return highlightColor;
     }
 
-    public UIBar setHighlightColor(String highlightColor) {
+    public TextBar setHighlightColor(String highlightColor) {
         this.highlightColor = highlightColor;
         return this;
     }
@@ -116,7 +116,7 @@ public class UIBar {
         return separatorInterval;
     }
 
-    public UIBar setSeparatorInterval(int separatorInterval) {
+    public TextBar setSeparatorInterval(int separatorInterval) {
         this.separatorInterval = separatorInterval;
         return this;
     }
@@ -125,7 +125,7 @@ public class UIBar {
         return separatorString;
     }
 
-    public UIBar setSeparatorString(String separatorString) {
+    public TextBar setSeparatorString(String separatorString) {
         this.separatorString = separatorString;
         return this;
     }

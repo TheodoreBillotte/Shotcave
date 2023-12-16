@@ -27,7 +27,6 @@ import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.*;
 import org.bukkit.util.Vector;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2d;
 import org.joml.Vector3f;
 import org.joml.Vector3i;
@@ -794,7 +793,7 @@ public class Game implements IGame {
         for (IGamePlayer gamePlayer : getAlivePlayers()) {
             Player player = gamePlayer.getPlayer();
             if (player == null) continue;
-            if (bossRoom.isPointIn(player.getLocation().getBlockX(), player.getLocation().getBlockZ()))
+            if (bossRoom.isPointInInclusive(player.getLocation().getBlockX(), player.getLocation().getBlockZ()))
                 return true;
         }
         return false;

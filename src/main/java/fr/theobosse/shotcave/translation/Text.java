@@ -56,14 +56,14 @@ public class Text {
     }
 
     public static void load() {
-        LoggerUtil.info("Text.load: loading translations...");
+        LoggerUtil.info("loading translations...");
         String defLanguageId = GameConfig.getConfig().getLanguage();
         languages = new HashMap<>();
 
         for (String languageId: languageIds) {
             ConfigurationSection langConfig = Configs.getConfig("lang/" + languageId);
             if (langConfig == null) {
-                LoggerUtil.warning("Text.load: config file for '" + languageId + "' doesn't exist.");
+                LoggerUtil.warning("config file for '" + languageId + "' doesn't exist.");
                 continue;
             }
             languages.put(languageId, new Language(languageId, langConfig));

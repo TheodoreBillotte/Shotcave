@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.ui;
 
-import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGameScoreboard;
 import fr.theobosse.shotcave.api.game.ILevel;
@@ -62,7 +61,7 @@ public class GameScoreboard implements IGameScoreboard {
         newLines.add("§l§6" + Text.format("game.level-title", level.getWorldLevelName()));
         newLines.add("§7" + level.getWorldName());
 
-        UIBar bar = new UIBar();
+        TextBar bar = new TextBar();
         bar.setBarSize(game.getStructure().getLevels().size());
         bar.setColorFilled("§7");
         bar.setColorEmpty("§8");

@@ -53,7 +53,7 @@ public abstract class LootCrate  implements ILootCrate {
     public abstract void open(Block block, LivingEntity opener);
 
     public static void load() {
-        LoggerUtil.info("LootCrate.load: loading loot crates...");
+        LoggerUtil.info("loading loot crates...");
         YamlConfiguration config = Configs.getConfig("lootcrates");
         if (config == null) {
             LoggerUtil.warning("LootCrate.load: lootcrates.yml not found");
@@ -75,7 +75,7 @@ public abstract class LootCrate  implements ILootCrate {
                 }
             );
         }
-        LoggerUtil.info("LootCrate.load: loaded " + lootCrates.size() + " loot crates");
+        LoggerUtil.info("loaded " + lootCrates.size() + " loot crates");
     }
 
     @Nullable

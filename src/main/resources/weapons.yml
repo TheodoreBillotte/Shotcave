@@ -828,9 +828,9 @@ EnemySlowPistol:
 BeeBossDartGun:
   category: raycast
   max-ammo: 100
-  bullet-speed: 4
-  damage: 1
-  knockback: 1
+  bullet-speed: 6
+  damage: 8
+  knockback: 2
   cooldown: 1
   range: 20.0
   attack-speed: 0.1
@@ -852,6 +852,7 @@ BeeBossDartGun:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
+
 DebugGun:
   category: raycast
   damage: 500

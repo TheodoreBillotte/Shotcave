@@ -880,8 +880,7 @@ CorruptedMiner:
     count: 3
   time-phases:
     phase-delay: 200
-    Nothing:
-      OK: "OK"
+    Nothing_1:
     SpawnMiners:
       spawn:
         mob-id: AngryMinerZombie
@@ -902,6 +901,7 @@ CorruptedMiner:
       speed: 0
     Reset:
       speed: 1.5
+    Nothing_2:
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-boss-corrupted-miner
@@ -991,7 +991,7 @@ MushroomJockey:
 BeeQueen:
   hp: 400
   entity-type: BEE
-  knockback: 0.3
+  knockback: 0
   bee:
     anger: true
     hive: false
@@ -1003,7 +1003,7 @@ BeeQueen:
     phase-delay: 250
     SpawnSwarms:
       spawn:
-        mob-id: BeeSmall
+        mob-id: BeeSwarm
         amount: 2~5
         cooldown: 80
     SpawnHoneyOnPlayer:
@@ -1012,9 +1012,25 @@ BeeQueen:
         amount: 1
         cooldown: 60
         range: 20
-  damage: 4
+  damage: 10
   is-enemy: true
   loot-id: loot-boss
+  is-headshottable: false
+
+BeeSwarm:
+  hp: 25
+  speed: 2
+  entity-type: BEE
+  is-baby: true
+  knockback: 0.3
+  bee:
+    anger: true
+    hive: false
+    sting: false
+    nectar: false
+  damage: 8
+  is-enemy: true
+  loot-id: empty
   is-headshottable: false
 
 HoneyPatch:

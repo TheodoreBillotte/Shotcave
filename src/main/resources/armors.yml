@@ -773,3 +773,45 @@ InfectBoots:
       material: EMERALD
   defense: 3
   effect-duration-bonus: 15
+
+########################### Prismarine Armor ################################
+
+PrismarineHelmet:
+  item:
+    name: "§6prismarine Helmet"
+    material: DIAMOND_HELMET
+    trim:
+      pattern: WARD
+      material: LAPIS
+  defense: 3
+  thorns: 25
+
+PrismarineChestplate:
+  item:
+    name: "§6prismarine Chestplate"
+    material: DIAMOND_CHESTPLATE
+    trim:
+      pattern: WARD
+      material: LAPIS
+  defense: 7
+  thorns: 55
+
+PrismarineLeggings:
+  item:
+    name: "§6prismarine Leggings"
+    material: DIAMOND_LEGGINGS
+    trim:
+      pattern: WARD
+      material: LAPIS
+  defense: 5
+  thorns: 45
+
+PrismarineBoots:
+  item:
+    name: "§6prismarine Boots"
+    material: DIAMOND_BOOTS
+    trim:
+      pattern: WARD
+      material: LAPIS
+  defense: 2
+  thorns: 25

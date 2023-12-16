@@ -126,11 +126,61 @@ public class DataContainer implements IDataContainer {
                 persistentDataContainer -> (IDataContainer) new DataContainer(persistentDataContainer)
         ).toList();
     }
+    @Override
     public boolean getBoolean(String data) {
         return get(data, PersistentDataType.BOOLEAN);
     }
 
+    /////
 
+    public int getInt(String data, int defaultValue) {
+        if (!containsInt(data))
+            return defaultValue;
+        return get(data, PersistentDataType.INTEGER);
+    }
+    public double getDouble(String data, double defaultValue) {
+        if (!containsDouble(data))
+            return defaultValue;
+        return get(data, PersistentDataType.DOUBLE);
+    }
+    public long getLong(String data, long defaultValue) {
+        if (!containsLong(data))
+            return defaultValue;
+        return get(data, PersistentDataType.LONG);
+    }
+    public float getFloat(String data, float defaultValue) {
+        if (!containsFloat(data))
+            return defaultValue;
+        return get(data, PersistentDataType.FLOAT);
+    }
+    public String getString(String data, String defaultValue) {
+        if (!containsString(data))
+            return defaultValue;
+        return get(data, PersistentDataType.STRING);
+    }
+
+    public String[] getStringArray(String data, String[] defaultValue) {
+        if (!containsStringArray(data))
+            return defaultValue;
+        return getStringArray(data);
+    }
+    public DataContainer getDataContainer(String data, DataContainer defaultValue) {
+        if (!containsDataContainer(data))
+            return defaultValue;
+        return getDataContainer(data);
+    }
+    public List<IDataContainer> getDataContainerArray(String data, List<IDataContainer> defaultValue) {
+        if (!containsDataContainerArray(data))
+            return defaultValue;
+        return getDataContainerArray(data);
+    }
+    public boolean getBoolean(String data, boolean defaultValue) {
+        if (!containsBoolean(data))
+            return defaultValue;
+        return getBoolean(data);
+    }
+
+    ////////////
     public boolean isInStringArray(String data, String value) {
         String[] strings = getStringArray(data);
         if (!containsStringArray(data))

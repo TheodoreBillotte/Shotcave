@@ -9,7 +9,7 @@ import java.util.Random;
 public class TestAmountRange {
 
     public static void testRand() {
-//        LoggerUtil.broadcast("=== TEST RAND. ");
+
         double moy = 0;
         int iterations = 100000;
         GameMath math = new GameMath(new Random());
@@ -37,8 +37,9 @@ public class TestAmountRange {
     }
 
     public static void testRange() {
-//        LoggerUtil.broadcast("=== TEST RANGE. ");
-//        LoggerUtil.broadcast("=== 1. ");
+
+
+
 //        AmountRange range = new AmountRange(1, 2);
 //        double moy = 0;
 //        int iterations = 100000;
@@ -58,7 +59,7 @@ public class TestAmountRange {
 //        assert invalid ==-1 :("1. INVALID NUMBER " + invalid);
 //        LoggerUtil.info("1. TEST RANGE : " + nb1 + ", " + nb2 + ", moy=" + (moy / ((double) iterations)));
 //
-//        LoggerUtil.broadcast("=== 2. ");
+
 //        range = new AmountRange(0, 2.1);
 //        int nb0 = 0;
 //        nb1 = 0;
@@ -84,7 +85,7 @@ public class TestAmountRange {
 //        LoggerUtil.info("2. TEST RANGE : " + nb0 + ", " + nb1 + ", " + nb2 + ", " + nb3 + ", moy=" + (moy / ((double) iterations)));
 //
 //
-//        LoggerUtil.broadcast("=== 3. ");
+
 //        range = new AmountRange(1, 1.5);
 //        nb1 = 0;
 //        nb2 = 0;

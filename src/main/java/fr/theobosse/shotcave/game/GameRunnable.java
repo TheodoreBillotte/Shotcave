@@ -87,10 +87,10 @@ public class GameRunnable extends BukkitRunnable {
             this.onLevelCleared();
         }
 //        } catch (Exception e) {
-//            LoggerUtil.broadcast("--------");
+
 //            StackTraceElement[] li = e.getStackTrace();
 //            for (StackTraceElement stackTraceElement : li) {
-//                LoggerUtil.broadcast("- " + stackTraceElement);
+
 //            }
 //        }
     }

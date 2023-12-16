@@ -95,6 +95,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         // EVENTS
         pm.registerEvents(new BlockGameEvent(), this);
         pm.registerEvents(new GamePlayerEvent(), this);
+        pm.registerEvents(new InventoryEvent(), this);
         pm.registerEvents(new GhostEvent(), this);
         pm.registerEvents(new LootCrateEvent(), this);
         pm.registerEvents(new EntityEvent(), this);

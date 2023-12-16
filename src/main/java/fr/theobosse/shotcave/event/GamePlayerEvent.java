@@ -108,26 +108,6 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
     }
 
-    @EventHandler
-    public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
-        if (!(event.getWhoClicked() instanceof Player player))
-            return;
-        int slot = event.getSlot();
-        int hotbarSlot = event.getHotbarButton();
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-
-        if (gamePlayer == null)
-            return;
-        int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
-        if ((slot < maxWeapons ||
-                ((event.getAction().equals(InventoryAction.HOTBAR_SWAP) || event.getAction().equals(InventoryAction.HOTBAR_MOVE_AND_READD))
-                        && hotbarSlot < maxWeapons))
-                && !gamePlayer.isGhost()) {
-            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
-            event.setCancelled(true);
-        }
-    }
-
     @EventHandler(priority = EventPriority.LOWEST)
     public void playerDamageGameEnded(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player) || event.isCancelled())

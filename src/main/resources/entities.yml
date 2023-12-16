@@ -1069,6 +1069,10 @@ ShopKeeper:
     shoot:
       weapon: EnemyShotgun
     speed: 2
+    equipment:
+      main:
+        type: ITEM
+        material: STONE_HOE
   speed: 0
   damage: 6
   entity-type: VINDICATOR

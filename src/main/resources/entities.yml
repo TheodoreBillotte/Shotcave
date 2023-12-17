@@ -577,8 +577,8 @@ MotherSpider:
 SuperWolf:
   hp: 5
   name: "§dSuper Wolf"
-  damage: 3
-  speed: 1.75
+  damage: 5
+  speed: 2.25
   knockback: 0.3
   loot-id: empty
   entity-type: WOLF

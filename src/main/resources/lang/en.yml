@@ -516,6 +516,11 @@ ui:
       right-click: "§7Right click to collect"
       sneak-or-click: "§7Sneak or right click"
     sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
+  manual:
+    title: "Shotcave Manual"
+    next: "Next page"
+    prev: "Previous page"
+    count: "Page {0}/{1}"
 
   shop:
     not-enough-money: "§cNot enough money!"

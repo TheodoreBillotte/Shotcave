@@ -61,7 +61,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
 
             String id = args[0];
-            IMobConfig enemy = MobConfigManager.getConfigEntityStatic(id);
+            IMobConfig enemy = MobConfigManager.getMobConfigStatic(id);
             IGameEntity entity;
 
             if (enemy == null) {

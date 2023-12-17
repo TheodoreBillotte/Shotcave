@@ -19,7 +19,7 @@ public class SpawnerCommand implements CommandExecutor {
         if (!(sender instanceof Player player)) return false;
 
         if (args.length != 1) return false;
-        IMobConfig enemy = MobConfigManager.getConfigEntityStatic(args[0]);
+        IMobConfig enemy = MobConfigManager.getMobConfigStatic(args[0]);
         if (enemy == null) {
             player.sendMessage("§cInvalid enemy id.");
             return true;

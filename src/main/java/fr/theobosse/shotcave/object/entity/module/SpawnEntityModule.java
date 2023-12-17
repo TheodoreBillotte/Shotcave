@@ -28,7 +28,7 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        this.mobToSpawn = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO ID]"));
+        this.mobToSpawn = MobConfigManager.getMobConfigStatic(getSection().getString("mob-id", "[NO ID]"));
         this.cooldown = getSection().getInt("cooldown", 0);
         this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
         this.spawnChance = getSection().getDouble("spawn-chance", 1);

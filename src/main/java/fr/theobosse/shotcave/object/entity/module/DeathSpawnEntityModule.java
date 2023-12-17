@@ -22,7 +22,7 @@ public class DeathSpawnEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        this.mobToSPawn = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO ID]"));
+        this.mobToSPawn = MobConfigManager.getMobConfigStatic(getSection().getString("mob-id", "[NO ID]"));
         if (mobToSPawn == null) {
             LoggerUtil.warning("Mob id " + getSection().getString("mob-id") + " not found for DeathSpawnEntityModule");
         }

@@ -10,8 +10,8 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 
 public class UIDiv extends UIElement {
-    public UIDiv(int x, int y, int w, int h) {
-        super(x, y, w, h);
+    public UIDiv(UIContext context, int x, int y, int w, int h) {
+        super(context, x, y, w, h);
     }
 
     @Override

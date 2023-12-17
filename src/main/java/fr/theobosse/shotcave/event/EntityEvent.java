@@ -39,7 +39,7 @@ public class EntityEvent implements Listener {
             if (!(arrow.getShooter() instanceof Mob mob)) return;
             if (!(event.getEntity() instanceof Player)) return;
 
-            IMobConfig enemyConfig = MobConfigManager.getConfigEntityStatic(mob);
+            IMobConfig enemyConfig = MobConfigManager.getMobConfigStatic(mob);
 
             if (enemyConfig == null) return;
             event.setDamage(enemyConfig.getDamage());
@@ -226,7 +226,7 @@ public class EntityEvent implements Listener {
                 !(bullet.getShooter() instanceof Shulker shulker))
             return;
 
-        IMobConfig enemy = MobConfigManager.getConfigEntityStatic(shulker);
+        IMobConfig enemy = MobConfigManager.getMobConfigStatic(shulker);
         if (enemy == null) return;
 
         DataContainer bulletData = new DataContainer(bullet);

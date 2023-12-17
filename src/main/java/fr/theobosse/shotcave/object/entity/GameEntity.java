@@ -20,7 +20,7 @@ public class GameEntity implements IGameEntity {
     protected final IGame game;
 
     public GameEntity(Entity entity) throws NotAGameEntityException {
-        this.mobConfig = MobConfigManager.getConfigEntityStatic(entity);
+        this.mobConfig = MobConfigManager.getMobConfigStatic(entity);
         this.data = new DataContainer(entity);
         this.entity = entity;
         this.game = ShotcaveGameManager.getGameStatic(data.getString("game"));
@@ -32,7 +32,7 @@ public class GameEntity implements IGameEntity {
     }
 
     public GameEntity(Entity entity, IGame game) throws NotAGameEntityException {
-        this.mobConfig = MobConfigManager.getConfigEntityStatic(entity);
+        this.mobConfig = MobConfigManager.getMobConfigStatic(entity);
         this.data = new DataContainer(entity);
         this.entity = entity;
         this.game = game;

@@ -172,7 +172,7 @@ ShulkerHead:
 
   is-headshottable: true
   requires-headshot: true
-  head-size: 0.25 #0.2 #0.1875
+  head-size: 0.35 # 0.25
   particle:
     type: END_ROD
     offset:

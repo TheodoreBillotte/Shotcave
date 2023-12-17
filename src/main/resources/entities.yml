@@ -359,16 +359,16 @@ MushroomDad:
       material: WARPED_FUNGUS
     helmet:
       type: ARMOR
-      armor-type: SporeHelmet
+      armor-type: MushroomDadHelmet
     chestplate:
       type: ARMOR
-      armor-type: SporeChestplate
+      armor-type: MushroomDadChestplate
     leggings:
       type: ARMOR
-      armor-type: SporeLeggings
+      armor-type: MushroomDadLeggings
     boots:
       type: ARMOR
-      armor-type: SporeBoots
+      armor-type: MushroomDadBoots
       
 MushroomGuySbire:
   hp: 35
@@ -1033,16 +1033,16 @@ MushroomBoss:
       material: WARPED_FUNGUS
     helmet:
       type: ARMOR
-      armor-type: SporeHelmet
+      armor-type: MushroomDadHelmet
     chestplate:
       type: ARMOR
-      armor-type: SporeChestplate
+      armor-type: MushroomDadChestplate
     leggings:
       type: ARMOR
-      armor-type: SporeLeggings
+      armor-type: MushroomDadLeggings
     boots:
       type: ARMOR
-      armor-type: SporeBoots
+      armor-type: MushroomDadBoots
 
 MushroomBossSbir:
   hp: 35

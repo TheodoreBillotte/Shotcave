@@ -359,6 +359,33 @@ WeaponOfTheElementalGod:
       pitch: 2.0
       random-offset: 0.2
 
+HeavyBlaster:
+  category: raycast
+  max-ammo: 30
+  damage: 25
+  cooldown: 40
+  range: 35.0
+  range-randomness: 3.0
+  spread: 0
+  knockback: 0.5
+  particle:
+    size: 0.6
+    color:
+      r: 200
+      g: 40
+      b: 40
+  item:
+    material: "NETHERITE_AXE"
+  sound:
+    shoot:
+      name: ENTITY_GENERIC_EXPLODE
+      pitch: 1.9
+      random-offset: 0.1
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
 #################   Melee weapons   ####################
 
 Knife:
@@ -369,6 +396,17 @@ Knife:
   cooldown: 12
   item:
     material: "STONE_SWORD"
+
+CoralDagger:
+  category: melee
+  damage: 7
+  knockback: 2
+  #  attack-speed: 0.1
+  item:
+    material: "AMETHYST_CLUSTER"
+  effect:
+    poison: #remplacer par effet de seignement qd implémenté pour monde 3#
+      duration: 60
 
 
 IceSaber:
@@ -708,13 +746,6 @@ PufferfishGun:
       pitch: 1.5
       random-offset: 0.2
 ##################### Disable Weapons #####################
-ShardDagger:
-  category: melee
-  damage: 6
-  knockback: 2
-  #  attack-speed: 0.1
-  item:
-    material: "AMETHYST_CLUSTER"
 
 Hammer:
   category: melee

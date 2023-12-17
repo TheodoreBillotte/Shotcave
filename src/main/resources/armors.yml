@@ -129,6 +129,65 @@ RedMushroomBoots:
       g: 60
       b: 64
 
+########################### Mushroom Dad Armor ############################
+
+MushroomDadHelmet:
+  item:
+    name: "§6Mushroom Dad Helmet"
+    material: LEATHER_HELMET
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  defense: 2
+  speed: 5
+  
+MushroomDadChestplate:
+  item:
+    name: "§6Mushroom Dad Chestplate"
+    material: LEATHER_CHESTPLATE
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  defense: 5
+  speed: 5
+  
+  
+MushroomDadLeggings:
+  item:
+    name: "§6Mushroom Dad Leggings"
+    material: LEATHER_LEGGINGS
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  defense: 4
+  speed: 5
+  
+MushroomDadBoots:
+  item:
+    name: "§6Mushroom Dad Boots"
+    material: LEATHER_BOOTS
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  defense: 2
+  speed: 5
+
 ########################### High Vis Armor ################################
 
 HighVisHelmet:

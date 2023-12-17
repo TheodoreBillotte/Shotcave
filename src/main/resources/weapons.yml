@@ -297,7 +297,6 @@ PotatoCannon:
       random-offset: 0.2
 
 
-
 FireballLauncher:
   category: projectile
   projectile:

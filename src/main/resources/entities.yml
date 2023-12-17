@@ -199,9 +199,10 @@ ShulkerEnemy:
   is-enemy: true
   loot-id: loot-generic
   is-headshottable: false
-  death-spawn:
-    mob-id: ShulkerHead
-    amount: 1
+  on-death:
+    spawn:
+      mob-id: ShulkerHead
+      amount: 1
   health-phases:
     100:
       color: GREEN
@@ -219,9 +220,10 @@ ShulkerEnemyStrong:
   is-enemy: true
   loot-id: loot-generic
   is-headshottable: false
-  death-spawn:
-    mob-id: ShulkerHead
-    amount: 1
+  on-death:
+    spawn:
+      mob-id: ShulkerHead
+      amount: 1
   on-damage:
     color: RED
     delay:
@@ -283,9 +285,10 @@ Slime:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  death-spawn:
-    mob-id: SlimeSmall
-    amount: 2~4
+  on-death:
+    spawn:
+      mob-id: SlimeSmall
+      amount: 2~4
 
 SlimeBig:
   hp: 60
@@ -298,9 +301,10 @@ SlimeBig:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  death-spawn:
-    mob-id: Slime
-    amount: 2~4
+  on-death:
+    spawn:
+      mob-id: Slime
+      amount: 2~4
 
 MushroomGuy:
   hp: 35
@@ -310,11 +314,13 @@ MushroomGuy:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
-  damaged-spawn:
-    mob-id: MushroomSpore
-    is-important: false
-    spawn-chance: 0.5
-    amount: 1
+  on-damaged:
+    random:
+      probability: 50
+      spawn:
+        mob-id: MushroomSpore
+        is-important: false
+        amount: 1
   loot-id: loot-mushroomguy
   equipment:
     main:
@@ -344,11 +350,13 @@ MushroomDad:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
-  damaged-spawn:
-    mob-id: MushroomGuySbire
-    is-important: false
-    spawn-chance: 0.1
-    amount: 1
+  on-damaged:
+    random:
+      probability: 10
+      spawn:
+        mob-id: MushroomGuySbire
+        is-important: false
+        amount: 1
   loot-id: random-spore-armor
   equipment:
     main:
@@ -378,11 +386,13 @@ MushroomGuySbire:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
-  damaged-spawn:
-    mob-id: MushroomSpore
-    is-important: false
-    spawn-chance: 0.5
-    amount: 1
+  on-damaged:
+    random:
+      probability: 50
+      spawn:
+        mob-id: MushroomSpore
+        is-important: false
+        amount: 1
   loot-id: empty
   equipment:
     main:
@@ -452,11 +462,12 @@ ManEatingPlant:
   particle:
     type: SOUL_FIRE_FLAME
     count: 10
-  spawn-when-nearby:
-    range: 0.6
-    mob-id: PlantFang
+  on-nearby-ally:
     cooldown: 20
-    on-ground: true
+    range: 0.8
+    spawn:
+      mob-id: PlantFang
+      on-ground: true
   equipment:
     helmet:
       type: ARMOR
@@ -571,9 +582,10 @@ MotherSpider:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  death-spawn:
-    mob-id: BabySpider
-    amount: 3~5
+  on-death:
+    spawn:
+      mob-id: BabySpider
+      amount: 3~5
 
 SuperWolf:
   hp: 5
@@ -636,13 +648,92 @@ DynamiteEntity:
   name: "§4Dynamite Stick"
   damage: 20
   range: 5
-  dynamite:
-    fuse-time: 20
-    fuse-randomness: 10
+  time-phases:
+    phase-delay: 5
+    RED:
+      item-display:
+        item:
+          material: RED_CANDLE
+        translation:
+          y: 0.3
+        scale:
+          x: 0.6
+          y: 0.6
+          z: 0.6
+    WHITE:
+      item-display:
+        item:
+          material: WHITE_CANDLE
+        translation:
+          y: 0.3
+        scale:
+          x: 0.6
+          y: 0.6
+          z: 0.6
+  delay:
+    duration: 10~30
+    explosion:
+      player-friendly: false
+      damage: 20
+      range: 5
+    remove: true
+  on-ground:
+    y: 0.1
+  sound:
+    sound: ENTITY_CREEPER_PRIMED
+    volume: 1
+    pitch: 1
+  on-update:
+    cooldown: 5
+    branch:
+      LAVA_PARTICLE:
+        particle:
+          type: LAVA
+          location:
+            y: 0.8
+          offset:
+            x: 0.1
+            y: 0.1
+            z: 0.1
+          count: 1
+      FLAME_PARTICLE:
+        particle:
+          type: FLAME
+          location:
+            y: 0.8
+          offset:
+            x: 0.1
+            y: 0.1
+            z: 0.1
+          count: 1
+          extra: 1
+      SMOKE_PARTICLE:
+        particle:
+          type: SMOKE_NORMAL
+          location:
+            y: 0.8
+          offset:
+            x: 0.1
+            y: 0.1
+            z: 0.1
+          count: 2
+          extra: 1
+      CRIT_PARTICLE:
+        particle:
+          type: CRIT
+          location:
+            y: 0.8
+          offset:
+            x: 0.1
+            y: 0.1
+            z: 0.1
+          count: 2
+          extra: 1
   speed: 0
   entity-type: ITEM_DISPLAY
   loot-id: empty
   is-headshottable: false
+  is-enemy: false
 
 IronGolem:
   hp: 50
@@ -677,9 +768,10 @@ MagmaCube:
     FIRE_RESISTANCE: 0
   is-enemy: true
   loot-id: loot-generic
-  death-spawn:
-    mob-id: MagmaCubeSmall
-    amount: 2~3
+  on-death:
+    spawn:
+      mob-id: MagmaCubeSmall
+      amount: 2~3
 
 Hoglin:
   hp: 50
@@ -700,10 +792,12 @@ BatEnemy:
   knockback: 0.3
   effect:
     FIRE_RESISTANCE: 0
-  metamorphosis:
-    range: 5
-    mob-id: WitchEnemy
-    on-ground: true
+  on-nearby-ally:
+    range: 4
+    cooldown: 5
+    metamorphosis:
+      mob-id: WitchEnemy
+      on-ground: true
   damage: 6
   is-headshottable: false
   entity-type: BAT
@@ -902,9 +996,10 @@ Broodmother:
   is-enemy: true
   loot-id: loot-boss-broodmother
   is-headshottable: false
-  death-spawn:
-    mob-id: BabySpider
-    amount: 15~20
+  on-death:
+    spawn:
+      mob-id: BabySpider
+      amount: 15~20
 
 CorruptedMiner:
   hp: 175
@@ -1018,11 +1113,13 @@ MushroomBoss:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
-  damaged-spawn:
-    mob-id: MushroomBossSbir
-    is-important: false
-    spawn-chance: 0.1
-    amount: 1
+  on-damaged:
+    random:
+      probability: 10
+      spawn:
+        mob-id: MushroomBossSbir
+        is-important: false
+        amount: 1
   loot-id: weapon-or-toxic-saber
   equipment:
     main:
@@ -1053,11 +1150,13 @@ MushroomBossSbir:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
-  damaged-spawn:
-    mob-id: MushroomBossBaby
-    is-important: false
-    spawn-chance: 0.5
-    amount: 1
+  on-damaged:
+    random:
+      probability: 50
+      spawn:
+        mob-id: MushroomBossBaby
+        is-important: false
+        amount: 1
   loot-id: loot-generic-ammo
   equipment:
     main:
@@ -1226,7 +1325,7 @@ HoneyPatch:
   entity-type: BLOCK_DISPLAY
   is-headshottable: false
   loot-id: empty
-  display:
+  block-display:
     material: HONEY_BLOCK
     translation:
       x: -0.5
@@ -1292,9 +1391,10 @@ SlimeSporeBoss:
           amount: 4
           cooldown: 120
           range: 30
-  death-spawn:
-    mob-id: LittleSlimeSporeBoss
-    amount: 2
+  on-death:
+    spawn:
+      mob-id: LittleSlimeSporeBoss
+      amount: 2
   speed: 1.5
   entity-type: SLIME
   size: 5
@@ -1323,9 +1423,10 @@ LittleSlimeSporeBoss:
     rays: 48
     offset:
       y: -1.5
-  death-spawn:
-    mob-id: SmallSlimeSporeBoss
-    amount: 2
+  on-death:
+    spawn:
+      mob-id: SmallSlimeSporeBoss
+      amount: 2
   speed: 1.5
   entity-type: SLIME
   size: 4

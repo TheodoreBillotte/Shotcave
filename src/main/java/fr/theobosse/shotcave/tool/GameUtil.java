@@ -163,6 +163,30 @@ public class GameUtil {
         return nearest;
     }
 
+    public static IGamePlayer getNearestGamePlayer(Entity entity, double range) {
+        IGamePlayer nearest = null;
+        double nearestDist = Double.POSITIVE_INFINITY;
+
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
+            if (!(nearbyGameEnt instanceof IGamePlayer player) || !player.isAlive())
+                continue;
+            if (player.getPlayer() != null && (
+                    player.getPlayer().getGameMode().equals(GameMode.SPECTATOR) ||
+                    player.getPlayer().getGameMode().equals(GameMode.CREATIVE)
+            ))
+                continue;
+
+            double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
+
+            if (distSqr < nearestDist) {
+                nearest = player;
+                nearestDist = distSqr;
+            }
+        }
+        return nearest;
+    }
+
     public static IGameEnemy getNearestAttackableEnemy(Entity entity, double range)
     {
         IGameEnemy nearest = null;

@@ -466,13 +466,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         IGameLivingEntity enemy = EntityManager.getGameLivingEntityStatic(attacker);
         IGamePlayer gamePlayer = enemy instanceof IGamePlayer ? (IGamePlayer) enemy : null;
         if (enemy != null) {
-            if (gamePlayer != null) {
-                // Call game player damage entity event
-                GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
-                Bukkit.getPluginManager().callEvent(event);
-                if (event.isCancelled()) return;
-                amount = event.getDamage();
-            }
+            // Call entity damage entity event
+            GameLivingEntityDamageGameLivingEntityEvent damageEvent = new GameLivingEntityDamageGameLivingEntityEvent(enemy, this, amount);
+            Bukkit.getPluginManager().callEvent(damageEvent);
+            if (damageEvent.isCancelled()) return;
+            amount = damageEvent.getDamage();
 
             if (this instanceof IGamePlayer currentPlayer) {
                 // Call game player damage entity event
@@ -483,11 +481,13 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             }
         }
 
-        // Call entity damage entity event
-        GameLivingEntityDamageGameLivingEntityEvent damageEvent = new GameLivingEntityDamageGameLivingEntityEvent(enemy, this, amount);
-        Bukkit.getPluginManager().callEvent(damageEvent);
-        if (damageEvent.isCancelled()) return;
-        amount = damageEvent.getDamage();
+        if (gamePlayer != null) {
+            // Call game player damage entity event
+            GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
+            Bukkit.getPluginManager().callEvent(event);
+            if (event.isCancelled()) return;
+            amount = event.getDamage();
+        }
 
         // Call the game entity damaged event
         GameLivingEntityDamagedEvent damagedEvent = new GameLivingEntityDamagedEvent(this, gamePlayer, enemy, reason, amount);

@@ -41,7 +41,6 @@ public class ExplosiveEntityModule extends GameEntityUpdateModule {
             this.effects = new ArrayList<>();
     }
 
-
     @Override
     public void onUpdate(IGameEntity gameEntity) {
         if (activateRadius == 0.0)

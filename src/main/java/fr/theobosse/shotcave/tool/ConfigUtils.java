@@ -13,6 +13,7 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2d;
 import org.joml.Vector2i;
+import org.joml.Vector3d;
 import org.joml.Vector3f;
 
 public class ConfigUtils {
@@ -141,6 +142,16 @@ public class ConfigUtils {
                 (float) section.getDouble("x", 0),
                 (float) section.getDouble("y", 0),
                 (float) section.getDouble("z", 0)
+        );
+    }
+
+    public static Vector3d getVector3d(ConfigurationSection section) {
+        if (section == null)
+            return new Vector3d();
+        return new Vector3d(
+                section.getDouble("x", 0),
+                section.getDouble("y", 0),
+                section.getDouble("z", 0)
         );
     }
 }

@@ -96,6 +96,8 @@ public class AngryEntityModule extends GameEntityUpdateModule {
     }
 
     public boolean isAngry(IDataContainer data) {
+        if (!data.containsBoolean(ANGRY_PROPERTY))
+            return false;
         return data.getBoolean(ANGRY_PROPERTY);
     }
 }

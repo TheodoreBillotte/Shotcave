@@ -34,7 +34,7 @@ public class ParticleEntityModule extends GameEntityUpdateModule {
         this.count = getSection().getInt("count", 5);
         this.location = ConfigUtils.getVector3f(getSection().getConfigurationSection("location"));
         this.offset = ConfigUtils.getVector3f(getSection().getConfigurationSection("offset"));
-        this.extra = getSection().getInt("extra", 0);
+        this.extra = getSection().getInt("extra", 1);
     }
 
     @Override

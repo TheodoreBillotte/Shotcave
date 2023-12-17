@@ -160,6 +160,9 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("on-damaged", OnDamagedEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-retarget", OnRetargetEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-update", OnUpdateEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-nearby-ally", OnNearbyAllyEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-nearby-enemy", OnNearbyEnemyEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-nearby-player", OnNearbyPlayerEntityModule.class);
 
         // UTILS
         GameEntityModuleManager.addModuleStatic("random", RandomEntityModule.class);
@@ -169,16 +172,21 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("color", ColorableEntityModule.class);
         GameEntityModuleManager.addModuleStatic("bee", BeeEntityModule.class);
         GameEntityModuleManager.addModuleStatic("dolphin", DolphinEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("display", DisplayEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("block-display", BlockDisplayEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("item-display", ItemDisplayEntityModule.class);
         GameEntityModuleManager.addModuleStatic("drop", DropEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("remove", RemoveEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("heal", HealEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("attack", AttackEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("explosion", ExplosionEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("sound", SoundEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-ground", OnGroundEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("branch", BranchEntityModule.class);
 
         // SKILLS
-        GameEntityModuleManager.addModuleStatic("death-spawn", DeathSpawnEntityModule.class);
         GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);
         GameEntityModuleManager.addModuleStatic("angry", AngryEntityModule.class);
         GameEntityModuleManager.addModuleStatic("metamorphosis", MetamorphosisEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("spawn-when-nearby", SpawnWhenNearbyEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("damaged-spawn", DamagedSpawnEntityModule.class);
         GameEntityModuleManager.addModuleStatic("fire-trail", FireTrailEntityModule.class);
         GameEntityModuleManager.addModuleStatic("leap", LeapEntityModule.class);
         GameEntityModuleManager.addModuleStatic("shoot", ShootEntityModule.class);
@@ -186,7 +194,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("spherical-shoot", SphericalShootEntityModule.class);
         GameEntityModuleManager.addModuleStatic("spawn", SpawnEntityModule.class);
         GameEntityModuleManager.addModuleStatic("player-spawn", SpawnAtPlayerEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("dynamite", DynamiteEntityModule.class);
         GameEntityModuleManager.addModuleStatic("cloud", CloudEntityModule.class);
         GameEntityModuleManager.addModuleStatic("particle", ParticleEntityModule.class);
         GameEntityModuleManager.addModuleStatic("effect", EffectEntityModule.class);

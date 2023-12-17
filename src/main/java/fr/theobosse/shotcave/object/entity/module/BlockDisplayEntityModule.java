@@ -10,13 +10,13 @@ import org.bukkit.entity.BlockDisplay;
 import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
 
-public class DisplayEntityModule extends GameEntityModule {
+public class BlockDisplayEntityModule extends GameEntityModule {
     private Material material;
     private Vector3f translation;
     private Vector3f scale;
     private boolean visible;
 
-    public DisplayEntityModule(ConfigurationSection section) {
+    public BlockDisplayEntityModule(ConfigurationSection section) {
         super(section);
     }
 

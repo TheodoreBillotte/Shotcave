@@ -18,6 +18,7 @@ public class TestEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onSpawn(GameEntitySpawnEvent event) {
+        message = message.replace("{LOCATION}", event.getGameEntity().getEntity().getLocation().toString());
         event.getGameEntity().getGame().broadcast(message);
     }
 }

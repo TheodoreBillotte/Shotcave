@@ -10,7 +10,7 @@ import java.util.List;
 
 public class OnUpdateEntityModule extends GameEntityUpdateModule {
     private Phase phase;
-    private int delay;
+    private int cooldown;
 
     public OnUpdateEntityModule(ConfigurationSection section) {
         super(section);
@@ -19,9 +19,9 @@ public class OnUpdateEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection();
-        List<String> blacklist = List.of("delay");
+        List<String> blacklist = List.of("cooldown");
 
-        this.delay = section.getInt("delay", 0);
+        this.cooldown = section.getInt("cooldown", 0);
         this.phase = new Phase(section, blacklist);
     }
 
@@ -32,7 +32,7 @@ public class OnUpdateEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onUpdate(IGameEntity gameEntity) {
-        if (delay > 0 && gameEntity.getEntity().getTicksLived() % delay != 0)
+        if (cooldown > 0 && gameEntity.getEntity().getTicksLived() % cooldown != 0)
             return;
 
         phase.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));

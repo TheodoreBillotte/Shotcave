@@ -456,7 +456,6 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
     }
 
     protected void finalApplyDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
-
         Location loc = entity.getLocation();
 
         if (getHealth() < 0) {
@@ -472,6 +471,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                 GamePlayerDamageGameEntityEvent event = new GamePlayerDamageGameEntityEvent(gamePlayer, reason, this, amount);
                 Bukkit.getPluginManager().callEvent(event);
                 if (event.isCancelled()) return;
+                amount = event.getDamage();
             }
 
             if (this instanceof IGamePlayer currentPlayer) {
@@ -479,18 +479,21 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                 GamePlayerDamagedByGameLivingEntityEvent event = new GamePlayerDamagedByGameLivingEntityEvent(currentPlayer, enemy, amount);
                 Bukkit.getPluginManager().callEvent(event);
                 if (event.isCancelled()) return;
+                amount = event.getDamage();
             }
         }
 
         // Call entity damage entity event
-        GameLivingEntityDamageGameLivingEntityEvent damageEvent = new GameLivingEntityDamageGameLivingEntityEvent(this, enemy, amount);
+        GameLivingEntityDamageGameLivingEntityEvent damageEvent = new GameLivingEntityDamageGameLivingEntityEvent(enemy, this, amount);
         Bukkit.getPluginManager().callEvent(damageEvent);
         if (damageEvent.isCancelled()) return;
+        amount = damageEvent.getDamage();
 
         // Call the game entity damaged event
         GameLivingEntityDamagedEvent damagedEvent = new GameLivingEntityDamagedEvent(this, gamePlayer, enemy, reason, amount);
         Bukkit.getPluginManager().callEvent(damagedEvent);
         if (damagedEvent.isCancelled()) return;
+        amount = damagedEvent.getDamage();
 
         if (attacker != null && (reason == DamageReason.RAYCAST || reason == DamageReason.EXPLOSION || reason == DamageReason.PROJECTILE)) {
             if (weapon != null) {

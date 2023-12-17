@@ -691,44 +691,25 @@ DynamiteEntity:
           type: LAVA
           location:
             y: 0.8
-          offset:
-            x: 0.1
-            y: 0.1
-            z: 0.1
           count: 1
       FLAME_PARTICLE:
         particle:
           type: FLAME
           location:
             y: 0.8
-          offset:
-            x: 0.1
-            y: 0.1
-            z: 0.1
           count: 1
-          extra: 1
       SMOKE_PARTICLE:
         particle:
           type: SMOKE_NORMAL
           location:
             y: 0.8
-          offset:
-            x: 0.1
-            y: 0.1
-            z: 0.1
           count: 2
-          extra: 1
       CRIT_PARTICLE:
         particle:
           type: CRIT
           location:
             y: 0.8
-          offset:
-            x: 0.1
-            y: 0.1
-            z: 0.1
           count: 2
-          extra: 1
   speed: 0
   entity-type: ITEM_DISPLAY
   loot-id: empty

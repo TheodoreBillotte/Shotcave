@@ -1,8 +1,5 @@
 package fr.theobosse.shotcave.object.weapon.projectile_gun.summoner_gun;
 
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.object.entity.module.DynamiteEntityModule;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -15,26 +12,7 @@ public class DynamiteWeapon extends SummonerGun {
     public void initLore() {
         super.initLore();
 
-        DynamiteEntityModule dyn = null;
-        for (GameEntityModule module : mob.getModules()) {
-            if (module instanceof DynamiteEntityModule) {
-                dyn = (DynamiteEntityModule) module;
-                break;
-            }
-        }
-
-        if (dyn == null) {
-            LoggerUtil.warning("DynamiteWeapon.initLore: cannot find DynamiteEntityModule");
-            return;
-        }
-
         itemLore.clearBucket(12);
         itemLore.add(Text.get("weapon.lore.explosion.title"), 12);
-        itemLore.add(Text.format("weapon.lore.explosion.damage", dyn.getRange()), 12);
-        itemLore.add(Text.format("weapon.lore.explosion.fuse-time",
-                ((double) (dyn.getFuseTime() - dyn.getFuseRandomness())) / 20.0,
-                ((double) (dyn.getFuseTime() + dyn.getFuseRandomness())) / 20.0
-        ), 12);
-        itemLore.add(Text.format("weapon.lore.explosion.range", dyn.getRange()), 12);
     }
 }

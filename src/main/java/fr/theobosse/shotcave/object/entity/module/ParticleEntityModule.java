@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.tool.ConfigUtils;
@@ -41,6 +42,21 @@ public class ParticleEntityModule extends GameEntityUpdateModule {
     public void onUpdate(IGameEntity gameEntity) {
         Entity entity = gameEntity.getEntity();
         if (particle == null || entity == null || !entity.isValid() || entity.getTicksLived() % 5 != 0)
+            return;
+
+        entity.getWorld().spawnParticle(
+                particle,
+                entity.getLocation().add(location.x, location.y, location.z),
+                count,
+                offset.x, offset.y, offset.z,
+                extra
+        );
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event) {
+        Entity entity = event.getGameEntity().getEntity();
+        if (particle == null || entity == null || !entity.isValid())
             return;
 
         entity.getWorld().spawnParticle(

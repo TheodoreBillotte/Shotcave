@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.custom.Phase;
 import org.bukkit.configuration.ConfigurationSection;
@@ -52,5 +53,10 @@ public class BranchEntityModule extends GameEntityUpdateModule {
     @Override
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event) {
         branches.forEach(branch -> branch.getModules().forEach(module -> module.onTargetChanged(event)));
+    }
+
+    @Override
+    public void onUpdate(IGameEntity gameEntity) {
+        branches.forEach(branch -> branch.getUpdateModules().forEach(module -> module.onUpdate(gameEntity)));
     }
 }

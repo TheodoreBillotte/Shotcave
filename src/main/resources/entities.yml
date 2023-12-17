@@ -258,6 +258,7 @@ RainbowShulker:
     lime:
       color: LIME
   on-damaged:
+    damage: 1
     drop: single-money
 
 SlimeSmall:

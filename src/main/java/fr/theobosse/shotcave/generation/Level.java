@@ -58,12 +58,12 @@ public class Level implements ILevel {
 
         if (section.contains("boss")) {
             if (section.isString("boss")) {
-                IMobConfig bossMob = MobConfigManager.getConfigEntityStatic(section.getString("boss", ""));
+                IMobConfig bossMob = MobConfigManager.getMobConfigStatic(section.getString("boss", ""));
                 if (bossMob != null)
                     this.boss.add(bossMob);
             } else if (section.isList("boss")) {
                 for (String bossName : section.getStringList("boss")) {
-                    IMobConfig bossMob = MobConfigManager.getConfigEntityStatic(bossName);
+                    IMobConfig bossMob = MobConfigManager.getMobConfigStatic(bossName);
                     if (bossMob == null) continue;
                     this.boss.add(bossMob);
                 }

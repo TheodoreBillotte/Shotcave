@@ -1,24 +1,22 @@
 package fr.theobosse.shotcave.ui.menu;
 
+import fr.theobosse.shotcave.tool.LoggerUtil;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collection;
 
 public class UITabber extends UIElement {
     private ArrayList<UIElement> tabs;
-    private HashMap<Integer, UIButton> buttons;
-    private int curTabIndex;
+    protected int curTabIndex;
 
-    public UITabber(int x, int y, int w, int h, ArrayList<UIElement> tabs) {
-        super(x, y, w, h);
+    public UITabber(UIContext context, int x, int y, int w, int h) {
+        super(context, x, y, w, h);
 
-        this.tabs = tabs;
+        this.tabs = new ArrayList<>();
         this.curTabIndex = 0;
-        this.buttons = new HashMap<>();
-        if (this.tabs.size() > 0) {
-            this.addChild(this.tabs.get(0));
-        }
     }
 
     @Override
@@ -28,8 +26,10 @@ public class UITabber extends UIElement {
 
     @Override
     public void draw() {
-        if (this.tabs.size() == 0)
+        if (this.tabs.size() == 0) {
+            new UIArea(getContext(), 0, 0, this.getWidth(), this.getHeight(), new ItemStack(Material.AIR)).draw();
             return;
+        }
 
         UIElement currentTab = this.getCurrentTab();
         if (currentTab == null)
@@ -38,11 +38,25 @@ public class UITabber extends UIElement {
         currentTab.draw();
     }
 
-    public void connectButton(UIButton button, int tabIndex) {
+    public void connectButton(UIButton button, UIElement tab) {
+        this.connectButton(button, tab, () -> {});
+    }
+    public void connectButton(UIButton button, UIElement tab, Runnable postClick) {
+        int tabIndex = this.tabs.size();
         button.setOnClick(() -> {
-            this.changeCurrentTab(tabIndex);
+            this.setCurrentTab(tabIndex);
+            postClick.run();
         });
-        this.buttons.put(tabIndex, button);
+        this.addTab(tab);
+    }
+
+    public void addTab(UIElement tab) {
+        this.tabs.add(tab);
+        if (this.tabs.size() == 1)
+            this.setCurrentTab(0);
+    }
+    public void addTabs(Collection<? extends UIElement> tabColl) {
+        tabColl.forEach(this::addTab);
     }
 
     @Nullable
@@ -56,11 +70,28 @@ public class UITabber extends UIElement {
         return curTabIndex;
     }
 
-    public void changeCurrentTab(int index) {
+    public void setCurrentTab(int index) {
+        if (!(0 <= index && index < this.tabs.size()))
+            return;
         this.curTabIndex = index;
         this.getChildren().clear();
         this.addChild(this.getCurrentTab());
 
         this.getContext().draw();
+    }
+
+    public void nextTab() {
+        int newIndex = this.curTabIndex + 1;
+        if (0 <= newIndex && newIndex < this.tabs.size())
+            this.setCurrentTab(newIndex);
+    }
+    public void prevTab() {
+        int newIndex = this.curTabIndex - 1;
+        if (0 <= newIndex && newIndex < this.tabs.size())
+            this.setCurrentTab(newIndex);
+    }
+
+    public ArrayList<UIElement> getTabs() {
+        return tabs;
     }
 }

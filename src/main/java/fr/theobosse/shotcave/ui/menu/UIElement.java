@@ -9,16 +9,19 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 
 public abstract class UIElement {
+    private final UIContext context;
     private int id;
-    private UIContext context;
     private Recti rect;
     private ArrayList<UIElement> children;
     private UIElement parent;
+    private Runnable preDraw = () -> {};
 
-    public UIElement(int x, int y, int w, int h) {
+    public UIElement(UIContext context, int x, int y, int w, int h) {
         this.rect = new Recti(x, y, w, h);
+        this.context = context;
 
         this.children = new ArrayList<>();
+        context.addElement(this);
     }
 
     public Vector2i getPosition() {
@@ -31,6 +34,15 @@ public abstract class UIElement {
     public abstract void init();
 
     public abstract void draw();
+    public void setPreDraw(Runnable func) {
+        this.preDraw = func;
+    }
+    public Runnable getPreDraw() {
+        return this.preDraw;
+    }
+    public void preDraw() {
+        this.preDraw.run();
+    }
 
     ////////
 
@@ -71,10 +83,6 @@ public abstract class UIElement {
 
     public int getId() {
         return id;
-    }
-
-    public void setContext(UIContext context) {
-        this.context = context;
     }
 
     public void setId(int id) {

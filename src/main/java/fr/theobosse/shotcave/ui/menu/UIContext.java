@@ -1,18 +1,14 @@
 package fr.theobosse.shotcave.ui.menu;
 
 import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.Recti;
-import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 
 public class UIContext {
@@ -31,7 +27,7 @@ public class UIContext {
         UIManager.newContext(this);
 
         // Add body
-        this.addElement(new UIDiv(0, 0, 9, numberLines));
+        this.addElement(new UIDiv(this, 0, 0, 9, numberLines));
     }
 
     public Inventory getInventory() {
@@ -56,7 +52,6 @@ public class UIContext {
     }
 
     public <T extends UIElement> T addElement(T element) {
-        element.setContext(this);
         element.setId(this.getElements().size());
         element.init();
 
@@ -88,7 +83,9 @@ public class UIContext {
     }
 
     private void drawRecursive(UIElement element) {
+        element.preDraw();
         element.draw();
+
         for (UIElement child: element.getChildren()) {
             drawRecursive(child);
         }

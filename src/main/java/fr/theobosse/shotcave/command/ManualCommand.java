@@ -1,9 +1,13 @@
 package fr.theobosse.shotcave.command;
 
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.manager.ArmorManager;
+import fr.theobosse.shotcave.manager.GameEntityModuleManager;
+import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
+import fr.theobosse.shotcave.object.entity.module.EquipmentEntityModule;
 import fr.theobosse.shotcave.tool.Configs;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.menu.*;
@@ -14,10 +18,13 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
 
 public class ManualCommand implements CommandExecutor {
 
@@ -28,41 +35,51 @@ public class ManualCommand implements CommandExecutor {
             return false;
         }
 
-        UIContext context = new UIContext(player, 6, "manual");
+        UIContext context = new UIContext(player, 6, Text.get("ui.manual.title"));
 
-        ArrayList<UIElement> tabs = new ArrayList<>();
-        UITabber tabber = context.getBody().addChild(new UITabber(0, 1, 9, 4, tabs));
-
+        // Header
         UIArea header = context.getBody().addChild(
-                new UIArea(0, 0, 9, 1, new ItemStack(Material.WHITE_STAINED_GLASS_PANE))
+                new UIArea(context, 0, 0, 9, 1, new ItemStack(Material.LIGHT_BLUE_STAINED_GLASS_PANE))
         );
+        UIButton buttonWeapon  = header.addChild(new UIButton(context, 0, 0, getRenamedItem(Material.WOODEN_HOE, 1, "Weapons")));
+        UIButton buttonArmor   = header.addChild(new UIButton(context, 1, 0, getRenamedItem(Material.LEATHER_CHESTPLATE, 1, "Armors")));
+        UIButton buttonEnemies = header.addChild(new UIButton(context, 2, 0, getRenamedItem(Material.ZOMBIE_HEAD, 1, "Enemies")));
 
-        UIButton buttonWeapon  = header.addChild(new UIButton(0, 0, new ItemStack(Material.WOODEN_HOE)));
-        UIButton buttonArmor   = header.addChild(new UIButton(1, 0, new ItemStack(Material.LEATHER_CHESTPLATE)));
-        UIButton buttonEnemies = header.addChild(new UIButton(2, 0, new ItemStack(Material.ZOMBIE_HEAD)));
-        tabber.connectButton(buttonWeapon, 0);
-        tabber.connectButton(buttonArmor, 1);
-        tabber.connectButton(buttonEnemies, 2);
+        // Viewer pages
+        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getWeaponStatic(str).build(), false);
+        UIArea armors = getConfigNavigator(context, "armors", (str) -> ArmorManager.getArmor(str).build(), true);
+        UIArea enemies = getConfigNavigator(context, "entities", (str) -> {
+            IMobConfig config = MobConfigManager.getMobConfigStatic(str);
+            if (config == null)
+                return new ItemStack(Material.BARRIER);
+            EquipmentEntityModule equipmentModule = (EquipmentEntityModule) config.getModules()
+                    .stream()
+                    .filter(module -> module instanceof EquipmentEntityModule)
+                    .findFirst()
+                    .orElse(null);
 
-        int i;
-        UIArea weapons = context.addElement(new UIArea(0, 0, 9, 4, new ItemStack(Material.STONE_HOE)));
-        YamlConfiguration config = Configs.getConfig("weapons");
-        if (config != null) {
-            i = 0;
-            for (String wpName : config.getKeys(false)) {
-                if (i > weapons.getArea())
-                    continue;
-                Vector2i pos = UIUtil.slotToPosition(i);
-                weapons.addChild(new UIArea(pos.x, pos.y, WeaponConfigManager.getWeaponStatic(wpName).build()));
-                i++;
+            ItemStack icon;
+            boolean nonNullEquipment = equipmentModule != null && equipmentModule.getEquipment() != null;
+            if (nonNullEquipment
+                    && equipmentModule.getEquipment().getHelmet() != null
+                    && equipmentModule.getEquipment().getHelmet().getType().equals(Material.PLAYER_HEAD)) {
+                icon = equipmentModule.getEquipment().getHelmet();
+            } else {
+                icon = new ItemStack(Material.ZOMBIE_HEAD);
             }
-        }
-        UIArea armors = context.addElement(new UIArea(0, 0, 9, 4, new ItemStack(Material.LEATHER_CHESTPLATE)));
-        UIArea enemies = context.addElement(new UIArea(0, 0, 9, 4, new ItemStack(Material.ZOMBIE_HEAD)));
 
-        tabs.add(weapons);
-        tabs.add(armors);
-        tabs.add(enemies);
+            ItemMeta itemMeta = icon.getItemMeta();
+            assert itemMeta != null;
+            itemMeta.setDisplayName("§f" + MobConfigManager.getMobConfigStatic(str).getName());
+            icon.setItemMeta(itemMeta);
+            return icon;
+        }, false);
+
+        UITabber tabber = context.getBody().addChild(new UITabber(context, 0, 1, 9, 5));
+        tabber.connectButton(buttonWeapon, weapons);
+        tabber.connectButton(buttonArmor, armors);
+        tabber.connectButton(buttonEnemies, enemies);
+        tabber.setCurrentTab(0);
 
         context.draw();
         context.openInventory(player);
@@ -70,22 +87,74 @@ public class ManualCommand implements CommandExecutor {
         return true;
     }
 
-//    context.getBody().addChild(
-//                new UIArea(0, 0, 1, 1, new ItemStack(Material.RED_STAINED_GLASS_PANE))
-//            );
-//        context.getBody().addChild(
-//                new UIArea(1, 0, 1, 1, new ItemStack(Material.ORANGE_STAINED_GLASS_PANE))
-//            );
-//        context.getBody().addChild(
-//                new UIArea(2, 0, 1, 1, new ItemStack(Material.YELLOW_STAINED_GLASS_PANE))
-//            );
-//        context.getBody().addChild(
-//                new UIArea(3, 0, 1, 1, new ItemStack(Material.LIME_STAINED_GLASS_PANE))
-//            );
-//        context.getBody().addChild(
-//                new UIArea(0, 1, 1, 1, new ItemStack(Material.PURPLE_STAINED_GLASS_PANE))
-//            );
-//        context.getBody().addChild(
-//                new UIArea(0, 2, 1, 1, new ItemStack(Material.BLUE_STAINED_GLASS_PANE))
-//            );
+    private static UIArea getConfigNavigator(UIContext context, String configName, Function<String, ItemStack> builder, boolean vertical) {
+        YamlConfiguration manualConfig = Configs.getConfig("manual");
+
+        UIArea navigator = context.addElement(new UIArea(context, 0, 0, 9, 5, new ItemStack(Material.WHITE_STAINED_GLASS_PANE)));
+        // Viewer tabber
+        ArrayList<UIArea> pages = new ArrayList<>();
+        int pageW = 9;
+        int pageH = 4;
+        int pageArea = pageW * pageH;
+        {
+            YamlConfiguration config = Configs.getConfig(configName);
+            if (config == null) {
+                return navigator;
+            }
+
+            List<String> keys = manualConfig.getStringList(configName);
+            UIArea page = null;
+            for (int i = 0; i < keys.size(); i++) {
+                if (i % pageArea == 0) {
+                    page = new UIArea(context, 0, 0, pageW, pageH, null);
+                    context.addElement(page);
+                    pages.add(page);
+                }
+                String key = keys.get(i);
+                Vector2i pos = UIUtil.slotToPosition(i % pageArea, vertical ? pageH : 9);
+                if (vertical)
+                    pos = new Vector2i(pos.y, pos.x);
+                page.addChild(new UIArea(context, pos.x, pos.y, builder.apply(key)));
+            }
+        }
+        UIAnimatedTabber pagesTabber = new UIAnimatedTabber(context, 0, 0, 9, 4);
+        pagesTabber.addTabs(pages);
+        pagesTabber.initTabs();
+//        pagesTabber.setCurrentTab(0);
+        navigator.addChild(pagesTabber);
+
+        // Bottom Navbar
+        UIArea navbar = new UIArea(context, 0, pageH, 9, 1, new ItemStack(Material.LIGHT_BLUE_STAINED_GLASS_PANE));
+        navigator.addChild(navbar);
+        {
+            UIArea counter = new UIArea(context, 4, 0, new ItemStack(Material.PAPER));
+            counter.setPreDraw(() -> {
+                counter.setItemStack(getRenamedItem(
+                        Material.PAPER, pagesTabber.getCurrentTabIndex()+1,
+                        Text.format("ui.manual.count", pagesTabber.getCurrentTabIndex()+1, pagesTabber.getTabs().size())
+                ));
+            });
+
+            UIButton prevButton = new UIButton(context, 3, 0, getRenamedItem(Material.ARROW, 1, Text.get("ui.manual.prev")));
+            UIButton nextButton = new UIButton(context, 5, 0, getRenamedItem(Material.ARROW, 1, Text.get("ui.manual.next")));
+            prevButton.setOnClick(pagesTabber::prevTab);
+            nextButton.setOnClick(pagesTabber::nextTab);
+            navbar.addChild(prevButton);
+            navbar.addChild(nextButton);
+            navbar.addChild(counter);
+        }
+
+        return navigator;
+    }
+
+    private static ItemStack getRenamedItem(Material material, int amount, String name) {
+        ItemStack itemStack = new ItemStack(material, amount);
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta == null)
+            return itemStack;
+
+        itemMeta.setDisplayName("§r" + name);
+        itemStack.setItemMeta(itemMeta);
+        return itemStack;
+    }
 }

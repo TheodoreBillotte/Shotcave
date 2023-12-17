@@ -4,6 +4,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 public class GameEntityEquipment {
 
@@ -14,26 +15,32 @@ public class GameEntityEquipment {
     private ItemStack mainHand = null;
     private ItemStack offHand = null;
 
+    @Nullable
     public ItemStack getHelmet() {
         return helmet;
     }
 
+    @Nullable
     public ItemStack getChestplate() {
         return chestplate;
     }
 
+    @Nullable
     public ItemStack getLeggings() {
         return leggings;
     }
 
+    @Nullable
     public ItemStack getBoots() {
         return boots;
     }
 
+    @Nullable
     public ItemStack getMainHand() {
         return mainHand;
     }
 
+    @Nullable
     public ItemStack getOffHand() {
         return offHand;
     }

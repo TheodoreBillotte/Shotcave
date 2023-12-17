@@ -56,6 +56,10 @@ public class UIUtil {
         return new Vector2i(slot % 9, slot / 9);
     }
 
+    public static Vector2i slotToPosition(int slot, int w) {
+        return new Vector2i(slot % w, slot / w);
+    }
+
     /**
      * Converts an inventory position into an inventory slot index, starting from the top left. This function
      * supposes that the inventory is similar to the one of a chest (the grid is a rectangle of width 9).<br>

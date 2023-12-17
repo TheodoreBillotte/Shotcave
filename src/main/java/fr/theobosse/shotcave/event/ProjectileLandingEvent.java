@@ -76,7 +76,7 @@ public class ProjectileLandingEvent implements Listener {
         if (!projData.containsString("summon-mob"))
             return;
 
-        IMobConfig enemy = MobConfigManager.getConfigEntityStatic(projData.getString("summon-mob"));
+        IMobConfig enemy = MobConfigManager.getMobConfigStatic(projData.getString("summon-mob"));
         Player player = shooter instanceof Player ? (Player) shooter : null;
 
         if (player == null || enemy == null)

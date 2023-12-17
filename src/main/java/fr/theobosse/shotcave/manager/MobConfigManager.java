@@ -21,14 +21,14 @@ import java.util.Objects;
 public class MobConfigManager implements IMobConfigManager {
     private static final HashMap<String, MobConfig> mobConfigs = new HashMap<>();
 
-    public static IMobConfig getConfigEntityStatic(String id) {
+    public static IMobConfig getMobConfigStatic(String id) {
         if (!mobConfigs.containsKey(id))
             return null;
         return mobConfigs.get(id);
     }
 
     @Nullable
-    public static IMobConfig getConfigEntityStatic(Entity entity) {
+    public static IMobConfig getMobConfigStatic(Entity entity) {
         if (entity == null)
             return null;
         DataContainer dataContainer = new DataContainer(entity);
@@ -38,7 +38,7 @@ public class MobConfigManager implements IMobConfigManager {
         if (!(dataContainer.containsString("type") && dataContainer.getString("type").equals("enemy"))) {
             return null;
         }
-        return getConfigEntityStatic(dataContainer.getString("id"));
+        return getMobConfigStatic(dataContainer.getString("id"));
     }
 
     public static ArrayList<IMobConfig> getMobConfigsStatic() {
@@ -68,13 +68,13 @@ public class MobConfigManager implements IMobConfigManager {
     @Nullable
     @Override
     public IMobConfig getConfigEntity(Entity entity) {
-        return getConfigEntityStatic(entity);
+        return getMobConfigStatic(entity);
     }
 
     @Nullable
     @Override
     public IMobConfig getConfigEntity(String id) {
-        return getConfigEntityStatic(id);
+        return getMobConfigStatic(id);
     }
 
     @Override

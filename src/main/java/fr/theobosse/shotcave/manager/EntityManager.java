@@ -31,7 +31,7 @@ public class EntityManager implements IEntityManager {
         if (entity instanceof Player)
             return ShotcaveGameManager.getGamePlayerStatic((Player) entity);
 
-        IMobConfig configEnemy = MobConfigManager.getConfigEntityStatic(entity);
+        IMobConfig configEnemy = MobConfigManager.getMobConfigStatic(entity);
         DataContainer data = new DataContainer(entity);
 
         try {

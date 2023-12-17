@@ -267,4 +267,14 @@ public class GameUtil {
         return Color.fromRGB((int) (255*rgb[0]), ((int) (255*rgb[1])), ((int) (255*rgb[2])));
 
     }
+
+    public static double lerp(double a, double b, double t){
+        return a + t * (b - a);
+    }
+    public static double easeOutQuad(double a, double b, double t) {
+        return a + (1 - (t-1)*(t-1)) * (b - a);
+    }
+    public static double easeOutQuartic(double a, double b, double t) {
+        return a + (1 - (t-1)*(t-1)*(t-1)*(t-1)) * (b - a);
+    }
 }

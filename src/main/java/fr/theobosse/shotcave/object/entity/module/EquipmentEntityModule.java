@@ -52,4 +52,8 @@ public class EquipmentEntityModule extends GameEntityModule {
 
         equipment.equip(living.getLivingEntity());
     }
+
+    public GameEntityEquipment getEquipment() {
+        return equipment;
+    }
 }

@@ -41,7 +41,6 @@ TeslaGun:
       pitch: 1.9
       random-offset: 0.1
 
-
 Unicorn:
   category: unicorn
   max-ammo: 150
@@ -72,8 +71,6 @@ Unicorn:
       name: "BLOCK_IRON_DOOR_OPEN"
       pitch: 2.0
       random-offset: 0.2
-
-
 
 RaspberryBlaster:
   category: raycast

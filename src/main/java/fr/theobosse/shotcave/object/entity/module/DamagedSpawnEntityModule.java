@@ -23,7 +23,7 @@ public class DamagedSpawnEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[NO  ID]"));
+        this.mob = MobConfigManager.getMobConfigStatic(getSection().getString("mob-id", "[NO  ID]"));
         this.spawnChance = getSection().getDouble("spawn-chance", 1);
         this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
         this.isSpawnedEntityImportant = getSection().getBoolean("is-important", false);

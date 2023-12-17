@@ -26,7 +26,7 @@ public class MetamorphosisEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         this.range = getSection().getInt("range", 5);
-        this.mob = MobConfigManager.getConfigEntityStatic(getSection().getString("mob-id", "[mob-id]"));
+        this.mob = MobConfigManager.getMobConfigStatic(getSection().getString("mob-id", "[mob-id]"));
         this.spawnOnGround = getSection().getBoolean("on-ground", false);
         this.isSpawnedImportant = getSection().getBoolean("is-important", false);
 

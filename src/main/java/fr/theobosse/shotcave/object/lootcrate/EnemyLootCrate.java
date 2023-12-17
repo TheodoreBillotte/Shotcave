@@ -20,7 +20,7 @@ public class EnemyLootCrate extends BlockLootCrate {
         super(lootTableConfig);
 
         String enemyString = lootTableConfig.getString("enemy.id", "[null]");
-        this.enemyToSpawn = MobConfigManager.getConfigEntityStatic(enemyString);
+        this.enemyToSpawn = MobConfigManager.getMobConfigStatic(enemyString);
         if (this.enemyToSpawn == null) {
             throw new IllegalStateException("EnemyLootCrate.<init>: enemy provided ('" + enemyString + "') is invalid");
         }

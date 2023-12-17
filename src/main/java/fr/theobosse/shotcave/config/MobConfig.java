@@ -265,7 +265,7 @@ public class MobConfig implements IMobConfig {
 
         // Passengers
         if (this.passengerId != null) {
-            IMobConfig passengerEnemy = MobConfigManager.getConfigEntityStatic(this.passengerId);
+            IMobConfig passengerEnemy = MobConfigManager.getMobConfigStatic(this.passengerId);
             if (passengerEnemy != null) {
                 IGameEntity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
                 entity.addPassenger(passenger.getEntity());

@@ -7,15 +7,15 @@ import org.bukkit.inventory.ItemStack;
 public class UIArea extends UIDiv {
     private ItemStack itemStack;
     private DataContainer itemData;
-    public UIArea(ItemStack itemStack) {
-        this(0, 0, 1, 1, itemStack);
+    public UIArea(UIContext context, ItemStack itemStack) {
+        this(context, 0, 0, 1, 1, itemStack);
 
     }
-    public UIArea(int x, int y, ItemStack itemStack) {
-        this(x, y, 1, 1, itemStack);
+    public UIArea(UIContext context, int x, int y, ItemStack itemStack) {
+        this(context, x, y, 1, 1, itemStack);
     }
-    public UIArea(int x, int y, int w, int h, ItemStack itemStack) {
-        super(x, y, w, h);
+    public UIArea(UIContext context, int x, int y, int w, int h, ItemStack itemStack) {
+        super(context, x, y, w, h);
 
         this.itemStack = itemStack;
         if (itemStack != null) {

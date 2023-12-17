@@ -202,6 +202,13 @@ ShulkerEnemy:
   death-spawn:
     mob-id: ShulkerHead
     amount: 1
+  health-phases:
+    100:
+      color: GREEN
+    50:
+      color: YELLOW
+    20:
+      color: RED
 
 ShulkerEnemyStrong:
   hp: 50
@@ -215,6 +222,43 @@ ShulkerEnemyStrong:
   death-spawn:
     mob-id: ShulkerHead
     amount: 1
+  on-damage:
+    color: RED
+    delay:
+      duration: 20
+      color: MAGENTA
+
+RainbowShulker:
+  hp: 15
+  color: WHITE
+  damage: 10
+  speed: 1
+  entity-type: SHULKER
+  is-enemy: true
+  loot-id: loot-generic
+  is-headshottable: false
+  time-phases:
+    phase-delay: 3
+    yellow:
+      color: YELLOW
+    orange:
+      color: ORANGE
+    red:
+      color: RED
+    purple:
+      color: PURPLE
+    magenta:
+      color: MAGENTA
+    light-blue:
+      color: LIGHT_BLUE
+    blue:
+      color: BLUE
+    green:
+      color: GREEN
+    lime:
+      color: LIME
+  on-damaged:
+    drop: single-money
 
 SlimeSmall:
   hp: 5
@@ -880,6 +924,8 @@ CorruptedMiner:
     count: 3
   adaptive:
     hp: 100 # the percentage of the boss hp added per player present in the game
+    damage: 0
+    speed: 0
   time-phases:
     phase-delay: 200
     Nothing_1:

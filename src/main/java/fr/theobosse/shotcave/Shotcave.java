@@ -17,6 +17,7 @@ import fr.theobosse.shotcave.generation.roomblock.ShopDisplayBlock;
 import fr.theobosse.shotcave.generation.roomblock.SkullBlock;
 import fr.theobosse.shotcave.generation.roomblock.SpawnerBlock;
 import fr.theobosse.shotcave.manager.*;
+import fr.theobosse.shotcave.object.entity.RandomEntityModule;
 import fr.theobosse.shotcave.object.entity.module.*;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
 import fr.theobosse.shotcave.tool.Configs;
@@ -151,13 +152,24 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("time-phases", TimePhaseEntityModule.class);
         GameEntityModuleManager.addModuleStatic("health-phases", HealthPhaseEntityModule.class);
 
+        // EVENTS
+        GameEntityModuleManager.addModuleStatic("on-death", OnDeathEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-damage", OnDamageEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-damage-player", OnDamagePlayerEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-damaged", OnDamagedEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-retarget", OnRetargetEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-update", OnUpdateEntityModule.class);
+
         // UTILS
+        GameEntityModuleManager.addModuleStatic("random", RandomEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("delay", DelayEntityModule.class);
         GameEntityModuleManager.addModuleStatic("climbless", ClimblessEntityModule.class);
         GameEntityModuleManager.addModuleStatic("size", SizeEntityModule.class);
         GameEntityModuleManager.addModuleStatic("color", ColorableEntityModule.class);
         GameEntityModuleManager.addModuleStatic("bee", BeeEntityModule.class);
         GameEntityModuleManager.addModuleStatic("dolphin", DolphinEntityModule.class);
         GameEntityModuleManager.addModuleStatic("display", DisplayEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("drop", DropEntityModule.class);
 
         // SKILLS
         GameEntityModuleManager.addModuleStatic("death-spawn", DeathSpawnEntityModule.class);

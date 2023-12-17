@@ -159,6 +159,7 @@ mushroomcave_1:
     ManEatingPlant: 20
     ShulkerEnemy: 20
     Slime: 20
+    RainbowShulker: 1
   rooms:
     - mushroomcave
     - mushroomcave_boss_1
@@ -200,6 +201,7 @@ mushroomcave_2:
     ShulkerEnemy: 10
     Slime: 20
     SlimeSmall: 10
+    RainbowShulker: 1
   #    MushroomJockey: 13
   rooms:
     - mushroomcave
@@ -245,6 +247,7 @@ mushroomcave_3:
     Slime: 30
     SlimeBig: 10
     MushroomDad: 2
+    RainbowShulker: 1
   rooms:
     - mushroomcave
     - mushroomcave_boss_1

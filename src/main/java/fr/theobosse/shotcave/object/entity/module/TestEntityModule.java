@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -17,7 +17,7 @@ public class TestEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameEntity gameEntity) {
-        gameEntity.getGame().broadcast(message);
+    public void onSpawn(GameEntitySpawnEvent event) {
+        event.getGameEntity().getGame().broadcast(message);
     }
 }

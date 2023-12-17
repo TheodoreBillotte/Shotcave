@@ -4,9 +4,7 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.object.entity.module.custom.Phase;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -22,17 +20,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection();
-        for (String moduleKey : section.getKeys(false)) {
-            ConfigurationSection moduleSection = section.getConfigurationSection(moduleKey);
-            if (moduleSection == null)
-                moduleSection = section;
-
-            GameEntityModule module = GameEntityModuleManager.getModuleStatic(moduleKey, moduleSection);
-            if (module == null)
-                continue;
-            phase.addModule(module);
-            module.onLoad();
-        }
+        phase = new Phase(section);
     }
 
     @Override

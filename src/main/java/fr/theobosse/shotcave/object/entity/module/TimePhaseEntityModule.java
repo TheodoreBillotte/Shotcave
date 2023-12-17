@@ -4,9 +4,7 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.object.entity.module.custom.Phase;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -33,21 +31,10 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
             if (key.equals("phase-delay")) continue;
 
             ConfigurationSection phaseSection = getSection().getConfigurationSection(key);
-            if (phaseSection == null) continue;
+            if (phaseSection == null)
+                continue;
 
-            Phase phase = new Phase();
-            for (String moduleKey : phaseSection.getKeys(false)) {
-                ConfigurationSection moduleSection = phaseSection.getConfigurationSection(moduleKey);
-                if (moduleSection == null)
-                    moduleSection = phaseSection;
-
-                GameEntityModule module = GameEntityModuleManager.getModuleStatic(moduleKey, moduleSection);
-                if (module == null)
-                    continue;
-                phase.addModule(module);
-                module.onLoad();
-            }
-            phases.add(phase);
+            phases.add(new Phase(phaseSection));
         }
     }
 

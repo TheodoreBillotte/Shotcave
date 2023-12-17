@@ -260,9 +260,9 @@ loot-generic-heavy:
   random-type: DROP
   entries:
     1:
-    type: LOOT_TABLE
-    loot-id: random-collectible
-    probability: 20
+      type: LOOT_TABLE
+      loot-id: random-collectible
+      probability: 20
 
 loot-generic-ammo:
   random-type: DROP
@@ -271,6 +271,14 @@ loot-generic-ammo:
       type: AMMO
       amount: 100
       probability: 10
+
+single-money:
+  random-type: DROP
+  entries:
+    1:
+      type: MONEY
+      amount: 1
+      probability: 100
 
 loot-boss:
   adaptive: true

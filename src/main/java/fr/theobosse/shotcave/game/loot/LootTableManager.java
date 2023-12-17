@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.game.loot;
 
 import fr.theobosse.shotcave.api.loots.ILootEntry;
+import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.loots.LootType;
 import fr.theobosse.shotcave.game.loot.loot_entry.*;
 import fr.theobosse.shotcave.tool.Configs;
@@ -87,5 +88,14 @@ public class LootTableManager {
             return null;
         }
         return config.getConfigurationSection(id);
+    }
+
+    public static ILootTableContainer getLootEntry(String id) {
+        ConfigurationSection lootConfig = getLootTableConfigById(id);
+        if (lootConfig == null) {
+            LoggerUtil.warning("LootTableManager.getLootEntryById: loot config is null");
+            return null;
+        }
+        return new LootTableContainer(lootConfig);
     }
 }

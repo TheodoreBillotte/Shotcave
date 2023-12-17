@@ -1,12 +1,10 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
-import fr.theobosse.shotcave.manager.GameEntityModuleManager;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.custom.Phase;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import net.minecraft.util.Tuple;
@@ -49,19 +47,8 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
                 continue;
             }
 
-            Phase phase = new Phase();
+            Phase phase = new Phase(phaseSection);
             healthCapsList.add(new Tuple<>(healthCap, phase));
-            for (String moduleKey : phaseSection.getKeys(false)) {
-                ConfigurationSection moduleSection = phaseSection.getConfigurationSection(moduleKey);
-                if (moduleSection == null)
-                    moduleSection = phaseSection;
-
-                GameEntityModule module = GameEntityModuleManager.getModuleStatic(moduleKey, moduleSection);
-                if (module == null)
-                    continue;
-                phase.addModule(module);
-                module.onLoad();
-            }
         }
 
         if (healthCapsList.stream().noneMatch(e -> e.getA() == 100)) {

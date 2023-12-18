@@ -55,8 +55,13 @@ public class MobConfigManager implements IMobConfigManager {
         mobConfigs.clear();
         for (String id : config.getKeys(false)) {
             ConfigurationSection enemyConfig = Objects.requireNonNull(config.getConfigurationSection(id));
-            MobConfig enemy = new MobConfig(enemyConfig);
-            mobConfigs.put(id, enemy);
+            try {
+                MobConfig enemy = new MobConfig(enemyConfig);
+                mobConfigs.put(id, enemy);
+            } catch (Exception e) {
+                LoggerUtil.warning("Enemy.load: error while loading enemy " + id);
+                LoggerUtil.warning(e.getMessage());
+            }
         }
         LoggerUtil.info("loaded " + mobConfigs.size() + " entities");
     }

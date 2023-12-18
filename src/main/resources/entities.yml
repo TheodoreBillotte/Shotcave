@@ -251,7 +251,7 @@ RainbowShulker:
   speed: 1
   entity-type: SHULKER
   is-enemy: true
-  loot-id: loot-generic
+  loot-id: empty
   is-headshottable: false
 
   icon:
@@ -1360,7 +1360,9 @@ ShopKeeper:
   show-hp-after-damage: true
   knockback: 0.3
   icon:
-    ee011aac817259f2b48da3e5ef266094703866608b3d7d1754432bf249cd2234
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: ee011aac817259f2b48da3e5ef266094703866608b3d7d1754432bf249cd2234
   angry:
     shoot:
       weapon: EnemyShotgun

@@ -78,10 +78,10 @@ armors:
   - MinerChestplate
   - MinerLeggings
   - MinerBoots
-  - AdventurerHelmet
-  - AdventurerChestplate
-  - AdventurerLeggings
-  - AdventurerBoots
+#  - AdventurerHelmet
+#  - AdventurerChestplate
+#  - AdventurerLeggings
+#  - AdventurerBoots
   - RookieHelmet
   - RookieChestplate
   - RookieLeggings

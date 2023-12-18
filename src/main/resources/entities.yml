@@ -1429,6 +1429,9 @@ MushroomJockey: #Disable#
   entity-type: MUSHROOM_COW
   is-enemy: true
   loot-id: loot-generic
+  icon:
+    type: ARMOR
+    armor-type: MushroomSkeletonHead
   kill-on-passenger-death: true
   passenger: MushroomSkeleton
 

@@ -921,6 +921,8 @@ BurningSkeleton:
       y: 2
       z: 0
     count: 3
+  adaptive:
+    hp: 25
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-boss-burning-skeleton
@@ -955,6 +957,8 @@ Broodmother:
       y: .25
       z: 0
     count: 6
+  adaptive:
+    hp: 25
   speed: 1.5
   entity-type: SPIDER
   climbless: true
@@ -1000,9 +1004,9 @@ CorruptedMiner:
       z: 0
     count: 3
   adaptive:
-    hp: 100 # the percentage of the boss hp added per player present in the game
-    damage: 0
-    speed: 0
+    hp: 65 # the percentage of the boss hp added per player present in the game
+    damage: 10
+    speed: 5
   time-phases:
     phase-delay: 200
     Nothing_1:
@@ -1025,8 +1029,16 @@ CorruptedMiner:
           z: 0
         count: 10
       speed: 0
+      on-damaged:
+        cancel: true
+        sound:
+          sound: ENTITY_IRON_GOLEM_HURT
+          pitch: 1.0
+          volume: 1.0
     Reset:
       speed: 1.5
+      adaptive:
+        speed: 5
     Nothing_2:
       do_nothing: true
   entity-type: ZOMBIE
@@ -1070,6 +1082,8 @@ CorruptedSbir:
           y: 1.25
           z: 0
         count: 1
+    adaptive:
+      hp: 25
     entity-type: ZOMBIE
     is-enemy: true
     loot-id: loot-generic-ammo
@@ -1101,6 +1115,8 @@ MushroomBoss:
         mob-id: MushroomBossSbir
         is-important: false
         amount: 1
+  adaptive:
+    hp: 30
   loot-id: weapon-or-toxic-saber
   equipment:
     main:
@@ -1131,6 +1147,8 @@ MushroomBossSbir:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
+  adaptive:
+    hp: 25
   on-damaged:
     random:
       probability: 50
@@ -1168,6 +1186,8 @@ MushroomBossBaby:
     is-enemy: true
     is-baby: true
     is-headshottable: true
+    adaptive:
+      hp: 25
     loot-id: empty
     equipment:
         main:
@@ -1216,6 +1236,9 @@ BabySpiderBroodmother:
   knockback: 0.3
   name: "§4Baby Spider Broodmother"
   damage: 2
+  adaptive:
+    hp: 25
+    damage: 50
   speed: 1.5
   entity-type: CAVE_SPIDER
   is-enemy: true
@@ -1223,7 +1246,7 @@ BabySpiderBroodmother:
   lifespan: 250
   is-headshottable: false
 
-MushroomSkeleton:
+MushroomSkeleton: #Disable#
   hp: 300
   damage: 10
   shoot:
@@ -1243,7 +1266,7 @@ MushroomSkeleton:
       type: ARMOR
       armor-type: MushroomSkeletonHead
 
-MushroomJockey:
+MushroomJockey: #Disable#
   hp: 50
   show-hp: false
   damage: 2
@@ -1282,6 +1305,8 @@ BeeQueen:
         cooldown: 60
         range: 20
   damage: 10
+  adaptive:
+    hp: 25
   is-enemy: true
   loot-id: loot-boss
   is-headshottable: false
@@ -1336,6 +1361,9 @@ SlimeSporeBoss:
   hp: 250
   name: "§4Mushroom Spore"
   damage: 10
+  adaptive:
+    hp: 35
+    speed: 15
   knockback: 0.3
   particle:
     type: VILLAGER_ANGRY
@@ -1387,6 +1415,8 @@ LittleSlimeSporeBoss:
   hp: 150
   name: "§4Mushroom Spore"
   damage: 8
+  adaptive:
+    hp: 25
   knockback: 0.3
   particle:
     type: VILLAGER_ANGRY
@@ -1437,6 +1467,8 @@ SmallSlimeSporeBoss:
     offset:
       y: -1.5
   speed: 1.5
+  adaptive:
+    hp: 25
   entity-type: SLIME
   size: 3
   is-enemy: true
@@ -1447,6 +1479,8 @@ BabySlimeSpore:
   hp: 5
   name: "§4Baby Slime Spore"
   damage: 2
+  adaptive:
+    hp: 25
   speed: 3
   knockback: 0.3
   entity-type: SLIME
@@ -1460,6 +1494,8 @@ LaserDolphin:
   hp: 150
   name: "§4Laser Dolphin"
   damage: 12
+  adaptive:
+    hp: 25
   speed: 3
   knockback: 0.3
   entity-type: DOLPHIN

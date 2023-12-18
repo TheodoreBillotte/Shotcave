@@ -1201,42 +1201,42 @@ CorruptedMiner:
       armor-type: RookieBoots
 
 CorruptedSbir:
+  hp: 25
+  name: "§4Corrupted Miner"
+  damage: 5
+  speed: 1.2
+  knockback: 0.3
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
+  particle:
+    type: VILLAGER_ANGRY
+    offset:
+      x: .25
+      y: 1
+      z: .25
+    location:
+      x: 0
+      y: 1.25
+      z: 0
+    count: 1
+  adaptive:
     hp: 25
-    name: "§4Corrupted Miner"
-    damage: 5
-    speed: 1.2
-    knockback: 0.3
-    icon:
+  entity-type: ZOMBIE
+  is-enemy: true
+  loot-id: loot-generic-ammo
+  is-headshottable: true
+  equipment:
+    main:
       type: ITEM
-      material: PLAYER_HEAD
-      head-url: b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
-    particle:
-        type: VILLAGER_ANGRY
-        offset:
-          x: .25
-          y: 1
-          z: .25
-        location:
-          x: 0
-          y: 1.25
-          z: 0
-        count: 1
-    adaptive:
-      hp: 25
-    entity-type: ZOMBIE
-    is-enemy: true
-    loot-id: loot-generic-ammo
-    is-headshottable: true
-    equipment:
-        main:
-          type: ITEM
-          material: DIAMOND_PICKAXE
-        offhand:
-          type: ITEM
-          material: SOUL_TORCH
-        chestplate:
-          type: ARMOR
-          armor-type: RookieChestplate
+      material: DIAMOND_PICKAXE
+    offhand:
+      type: ITEM
+      material: SOUL_TORCH
+    chestplate:
+      type: ARMOR
+      armor-type: RookieChestplate
 
 MushroomBoss:
   hp: 250
@@ -1559,16 +1559,16 @@ SlimeSporeBoss:
         range: 30
     66:
       player-spawn:
-          mob-id: BabySlimeSpore
-          amount: 3
-          cooldown: 140
-          range: 30
+        mob-id: BabySlimeSpore
+        amount: 3
+        cooldown: 140
+        range: 30
     33:
       player-spawn:
-          mob-id: BabySlimeSpore
-          amount: 4
-          cooldown: 120
-          range: 30
+        mob-id: BabySlimeSpore
+        amount: 4
+        cooldown: 120
+        range: 30
   on-death:
     spawn:
       mob-id: LittleSlimeSporeBoss

@@ -2,67 +2,67 @@
 EmeraldCowHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/bf42874d35099ace91fcc408ca31739db23ff00da17c6ae7a58283f6f283944c
+    head-url: http://textures.minecraft.net/texture/bf42874d35099ace91fcc408ca31739db23ff00da17c6ae7a58283f6f283944c
 
 ZombieMinerHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
+    head-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
 
 CorruptedZombieMinerHead:
   item:
     material: PLAYER_HEAD
-    skull-url: https://textures.minecraft.net/texture/b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
+    head-url: https://textures.minecraft.net/texture/b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
 
 PlantHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/93da3f3845193e17554825a013b7b417aecbd5285d5954e2751cf2b8e77c9467
+    head-url: http://textures.minecraft.net/texture/93da3f3845193e17554825a013b7b417aecbd5285d5954e2751cf2b8e77c9467
 
 AngryZombieMinerHead:
   item:
     material: PLAYER_HEAD
-    skull-url: https://textures.minecraft.net/texture/4896f97c0ed0d4ace72b321136890de3d166520f4824265e497d3eea1261353b
+    head-url: https://textures.minecraft.net/texture/4896f97c0ed0d4ace72b321136890de3d166520f4824265e497d3eea1261353b
 
 TNTHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/cc568a152db570593cc89fabc031becdb9bdbddd1ebb9037ebae48da98f0e7c7
+    head-url: http://textures.minecraft.net/texture/cc568a152db570593cc89fabc031becdb9bdbddd1ebb9037ebae48da98f0e7c7
 
 MushroomStriderHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/c6fab4ae2c87ea8657f5fc95e0ca727d33cd0528b4be8780fdd2355c18dd7c46
+    head-url: http://textures.minecraft.net/texture/c6fab4ae2c87ea8657f5fc95e0ca727d33cd0528b4be8780fdd2355c18dd7c46
 
 MushroomSkeletonHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/1aac4d1eabb70a4877177ad379fb2b9e46575791ca10f9f440d55cb31891f77d
+    head-url: http://textures.minecraft.net/texture/1aac4d1eabb70a4877177ad379fb2b9e46575791ca10f9f440d55cb31891f77d
 
 MushroomHood:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/c6fab4ae2c87ea8657f5fc95e0ca727d33cd0528b4be8780fdd2355c18dd7c46
+    head-url: http://textures.minecraft.net/texture/c6fab4ae2c87ea8657f5fc95e0ca727d33cd0528b4be8780fdd2355c18dd7c46
 
 MushroomSporeHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/c42518278b6a887014ca7f73d690bb3c0f87f190c0a25e8acfff5db201fba217
+    head-url: http://textures.minecraft.net/texture/c42518278b6a887014ca7f73d690bb3c0f87f190c0a25e8acfff5db201fba217
 
 BurningWitherHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/91f4f4dc3b098481d8175d84892c14637859ace6b52417d4edfedf58e6db54f9
+    head-url: http://textures.minecraft.net/texture/91f4f4dc3b098481d8175d84892c14637859ace6b52417d4edfedf58e6db54f9
 
 SoulBurningWitherHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/837f1617c0149a56076b3025cda257b0012f2a2fb5eada3fd7304b2fdda89fc0
+    head-url: http://textures.minecraft.net/texture/837f1617c0149a56076b3025cda257b0012f2a2fb5eada3fd7304b2fdda89fc0
 
 #TNTHead:
 #  item:
 #    material: PLAYER_HEAD
-#    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+#    head-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
 
 ########################### TNT Armor ################################
 
@@ -252,7 +252,7 @@ HighVisBoots:
 MinerHead:
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
+    head-url: http://textures.minecraft.net/texture/412c1696ab5fa5f7c03e2ad049e0dbdf51d1709f4d891856600015ead4f7d3d2
 
 MinerHelmet:
   defense: 1
@@ -874,3 +874,77 @@ PrismarineBoots:
       material: LAPIS
   defense: 2
   thorns: 25
+
+########################### Electric Armor ################################
+
+ElectricHelmet:
+  item:
+    name: "§6Spore Helmet"
+    material: LEATHER_HELMET
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+
+  electric:
+    number: 3
+    range: 3
+  defense: 2
+  speed: 5
+
+ElectricChestplate:
+  item:
+    name: "§6Spore Chestplate"
+    material: LEATHER_CHESTPLATE
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+
+  electric:
+    number: 3
+    range: 3
+  defense: 5
+  speed: 5
+
+
+ElectricLeggings:
+  item:
+    name: "§6Spore Leggings"
+    material: LEATHER_LEGGINGS
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+
+  electric:
+    number: 3
+    range: 3
+  defense: 4
+  speed: 5
+
+ElectricBoots:
+  item:
+    name: "§6Spore Boots"
+    material: LEATHER_BOOTS
+    color:
+      r: 225
+      g: 85
+      b: 237
+    trim:
+      pattern: TIDE
+      material: REDSTONE
+  electric:
+    number: 3
+    range: 3
+  defense: 2
+  speed: 5

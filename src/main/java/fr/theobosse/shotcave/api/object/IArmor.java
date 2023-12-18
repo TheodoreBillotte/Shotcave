@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.api.object;
 
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.object.Ricochet;
 import fr.theobosse.shotcave.object.armor.ArmorSlot;
 import org.bukkit.inventory.ItemStack;
 
@@ -44,4 +45,6 @@ public interface IArmor {
     double getEffectDurationBonus();
 
     double getThornsPercentage();
+
+    Ricochet getElectricSpark();
 }

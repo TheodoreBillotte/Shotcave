@@ -21,11 +21,13 @@ import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.*;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -62,6 +64,7 @@ public class MobConfig implements IMobConfig {
     private final boolean isKillOnPassengerDeath;
     private final boolean hasSaddle;
     private final ArrayList<Element> elements;
+    private final ItemStack icon;
 
     public MobConfig(ConfigurationSection config) {
         Particle particleValue;
@@ -106,6 +109,9 @@ public class MobConfig implements IMobConfig {
             LoggerUtil.warning("MobConfig.<init>: No loot table defined for '" +this.id + "'");
             this.lootTable = new LootTableContainer();
         }
+
+        this.icon = config.contains("icon") ? LootTableManager.getItemFromLootEntry(config.getConfigurationSection("icon")) : null;
+        LoggerUtil.info("Icon of "+ this.name + ": " + (this.icon == null ? "null" : this.icon.getType()));
     }
 
     public IGameEntity spawn(Location loc, IGame game) {
@@ -292,6 +298,11 @@ public class MobConfig implements IMobConfig {
     @Override
     public boolean isKillOnPassengerDeath() {
         return isKillOnPassengerDeath;
+    }
+
+    @Override
+    public ItemStack getIcon() {
+        return this.icon;
     }
 
     public String getName() {

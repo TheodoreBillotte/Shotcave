@@ -9,6 +9,7 @@ import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 
@@ -58,4 +59,5 @@ public interface IMobConfig {
     ConfigurationSection getSection();
 
     boolean isKillOnPassengerDeath();
+    ItemStack getIcon();
 }

@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.ui.menu;
 
+import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
@@ -14,15 +15,29 @@ public class UIButton extends UIArea {
         this(context, 0, 0, 1, 1, itemStack, onClick);
     }
 
+    public UIButton(UIContext context, int x, int y, ItemStack itemStack) {
+        this(context, x, y, 1, 1, itemStack, null);
+    }
+    public UIButton(UIContext context, int x, int y, Material material) {
+        this(context, x, y, 1, 1, new ItemStack(material), null);
+    }
+
     public UIButton(UIContext context, int x, int y, ItemStack itemStack, Runnable onClick) {
         this(context, x, y, 1, 1, itemStack, onClick);
     }
-    public UIButton(UIContext context, int x, int y, ItemStack itemStack) {
-        this(context, x, y, 1, 1, itemStack, null);
+    public UIButton(UIContext context, int x, int y, Material material, Runnable onClick) {
+        this(context, x, y, 1, 1, new ItemStack(material), onClick);
     }
 
     public UIButton(UIContext context, int x, int y, int w, int h, ItemStack itemStack) {
         this(context, x, y, w, h, itemStack, null);
+    }
+    public UIButton(UIContext context, int x, int y, int w, int h, Material material) {
+        this(context, x, y, w, h, new ItemStack(material), null);
+    }
+
+    public UIButton(UIContext context, int x, int y, int w, int h, Material material, Runnable onClick) {
+        this(context, x, y, w, h, new ItemStack(material), onClick);
     }
     public UIButton(UIContext context, int x, int y, int w, int h, ItemStack itemStack, Runnable onClick) {
         super(context, x, y, w, h, itemStack);

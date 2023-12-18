@@ -1,3 +1,48 @@
+manual:
+  body:
+    header:
+      type: AREA
+      rect: 0,0,9,1
+      button_weapons:
+        type: BUTTON
+        item:
+          material: WOODEN_HOE
+        rect: 0,0
+        on_click: navigator.setTab(0)
+      button_armors:
+        type: BUTTON
+        rect: 1,0
+        on_click: navigator.setTab(1)
+      button_enemies:
+        type: BUTTON
+        rect: 2,0
+        on_click: navigator.setTab(2)
+    viewer:
+      type: TABBER
+      rect: 0,1,9,4
+      tabs:
+        weapons:
+          type: AREA
+          rect: 0,0,9,4
+        armors:
+          type: AREA
+          rect: 0,0,9,4
+        enemies:
+          type: AREA
+          rect: 0,0,9,4
+    footer:
+      type: TABBER
+      rect: 0,5,9,1
+      prev_button:
+        type: BUTTON
+        rect: 4,0
+        on_click: viewer.getTab.asType(TABBER).prev
+      next_button:
+        type: BUTTON
+        rect: 6,0
+        on_click: viewer.getTab.asType(TABBER).next
+
+
 weapons:
   - Knife
   - Darter
@@ -75,11 +120,24 @@ armors:
   - PrismarineBoots
 
 entities:
+  # World 1
   - MinerZombie
   - AngryMinerZombie
   - TNTZombie
-  - ExplosivePufferfish
+#  - ExplosivePufferfish
   - MinerSkeleton
+  - AngryMinerSkeleton
+  - Rookie
+  - BabySpider
+  - MotherSpider
+  # W1 bosses
+  - BurningSkeleton
+  - Broodmother
+  - BabySpiderBroodmother
+  - CorruptedMiner
+  - CorruptedSbir
+
+  # World 2
   - ShulkerHead
   - ShulkerEnemy
   - ShulkerEnemyStrong
@@ -92,44 +150,39 @@ entities:
   - MushroomGuySbire
   - MushroomSpore
   - ManEatingPlant
-  - PlantFang
   - BeeSmall
-  - AngryMinerSkeleton
-  - Rookie
-  - BabySpider
-  - SpiderMate
-  - MotherSpider
-  - SuperWolf
-  - SuperPufferfish
-  - SuperHusk
-  - SuperSilverfish
-  - MagmaCubeSmall
-  - MagmaCube
-  - Hoglin
-  - BatEnemy
-  - WitchEnemy
-  - BurningSkeletonWeak
-  - Piglin
-  - HoglinJockey
+  # W2 Bosses
+  - MushroomSkeleton
+  - MushroomJockey
+  - MushroomBoss
+  - MushroomBossSbir
+  - MushroomBossBaby
+  - BeeQueen
+  - BeeSwarm
+  - SlimeSporeBoss
+  - BabySlimeSpore
+  - LittleSlimeSporeBoss
+  - SmallSlimeSporeBoss
+  #  - BatEnemy
+  #  - WitchEnemy
+
   - GlowSquid
   - Squid
   - Guardian
   - Drowned
-  - BurningSkeleton
-  - Broodmother
-  - CorruptedMiner
-  - CorruptedSbir
-  - MushroomBoss
-  - MushroomBossSbir
-  - MushroomBossBaby
-  - ShopKeeper
-  - BabySpiderBroodmother
-  - MushroomSkeleton
-  - MushroomJockey
-  - BeeQueen
-  - BeeSwarm
-  - SlimeSporeBoss
-  - LittleSlimeSporeBoss
-  - SmallSlimeSporeBoss
-  - BabySlimeSpore
   - LaserDolphin
+
+  - MagmaCubeSmall
+  - MagmaCube
+  - Hoglin
+  - BurningSkeletonWeak
+  - Piglin
+  - HoglinJockey
+
+  - ShopKeeper
+
+  - SpiderMate
+  - SuperWolf
+  - SuperPufferfish
+  - SuperHusk
+  - SuperSilverfish

@@ -109,8 +109,15 @@ public class ItemBuilder {
     public ItemStack getItem() {
         ItemStack item;
         item = new ItemStack(Objects.requireNonNullElse(material, Material.BARRIER));
-        if (material == Material.PLAYER_HEAD && section.contains("skull-url")) {
-            item = SkullCreator.itemFromUrl(section.getString("skull-url"));
+        if (material == Material.PLAYER_HEAD && section.contains("head-url")) {
+            String url = section.getString("head-url");
+            if (!url.matches("https://textures\\.minecraft\\.net/texture/.+")) {
+                url = "https://textures.minecraft.net/texture/" + url;
+            }
+            item = SkullCreator.itemFromUrl(url);
+        }
+        if (material == Material.PLAYER_HEAD && section.contains("head-base64")) {
+            item = SkullCreator.itemFromBase64(section.getString("head-base64"));
         }
 
         item.setDurability(dura);

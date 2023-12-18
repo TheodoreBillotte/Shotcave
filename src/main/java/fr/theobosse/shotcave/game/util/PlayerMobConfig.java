@@ -13,6 +13,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 
@@ -187,5 +188,10 @@ public class PlayerMobConfig implements IMobConfig {
     @Override
     public boolean isKillOnPassengerDeath() {
         return false;
+    }
+
+    @Override
+    public ItemStack getIcon() {
+        return null;
     }
 }

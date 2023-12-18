@@ -107,11 +107,11 @@ public class Text {
 
         text = defaultLanguage.get(textId);
         if (text != null) {
-            LoggerUtil.warning("Text.get: failed getting translation '" + currentLanguageId +"/"+ textId + "'. Defaulting to '" + defaultLanguageId + "' language.");
+//            LoggerUtil.warning("Text.get: failed getting translation '" + currentLanguageId +"/"+ textId + "'. Defaulting to '" + defaultLanguageId + "' language.");
             return text;
         }
 
-        LoggerUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "' OR default language (" + defaultLanguageId + ").");
+//        LoggerUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "' OR default language (" + defaultLanguageId + ").");
         return textId;
     }
 

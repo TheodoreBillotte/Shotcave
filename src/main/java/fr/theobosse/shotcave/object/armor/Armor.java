@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.api.object.IArmor;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.object.Ricochet;
 import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;
@@ -36,6 +37,7 @@ public class Armor extends ItemStack implements IArmor {
     private String name;
     private final List<String> lore;
     private final ArmorSlot slot;
+    private final Ricochet electricSpark;
     private final ArrayList<GameEffectParameters> revengeEffects;
 
 
@@ -72,6 +74,7 @@ public class Armor extends ItemStack implements IArmor {
         this.thornsPercentage = config.getDouble("thorns", 0.0) / 100.0;
 
         this.lore = config.getStringList("lore");
+        this.electricSpark = config.contains("electric") ? new Ricochet(config.getConfigurationSection("electric")) : null;
 
         this.revengeEffects = ChemistryManager.buildEffectParameterList(config.getConfigurationSection("revenge-effects"));
 
@@ -251,5 +254,10 @@ public class Armor extends ItemStack implements IArmor {
     @Override
     public double getThornsPercentage() {
         return thornsPercentage;
+    }
+
+    @Override
+    public Ricochet getElectricSpark() {
+        return electricSpark;
     }
 }

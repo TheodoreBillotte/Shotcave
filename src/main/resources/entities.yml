@@ -673,7 +673,7 @@ DynamiteEntity:
   delay:
     duration: 10~30
     explosion:
-      player-friendly: false
+      player-friendly: true
       damage: 20
       range: 5
     remove: true
@@ -1178,36 +1178,36 @@ MushroomBossSbir:
       armor-type: RedMushroomBoots
 
 MushroomBossBaby:
-    hp: 1
-    damage: 4
-    speed: 0.8
-    knockback: 0.3
-    entity-type: HUSK
-    is-enemy: true
-    is-baby: true
-    is-headshottable: true
-    adaptive:
-      hp: 25
-    loot-id: empty
-    equipment:
-        main:
-          type: ITEM
-          material: WARPED_FUNGUS
-        offhand:
-          type: ITEM
-          material: WARPED_FUNGUS
-        helmet:
-          type: ARMOR
-          armor-type: MushroomSporeHead
-        chestplate:
-          type: ARMOR
-          armor-type: RedMushroomChestplate
-        leggings:
-          type: ARMOR
-          armor-type: RedMushroomLeggings
-        boots:
-          type: ARMOR
-          armor-type: RedMushroomBoots
+  hp: 1
+  damage: 4
+  speed: 0.8
+  knockback: 0.3
+  entity-type: HUSK
+  is-enemy: true
+  is-baby: true
+  is-headshottable: true
+  adaptive:
+    hp: 25
+  loot-id: empty
+  equipment:
+    main:
+      type: ITEM
+      material: WARPED_FUNGUS
+    offhand:
+      type: ITEM
+      material: WARPED_FUNGUS
+    helmet:
+      type: ARMOR
+      armor-type: MushroomSporeHead
+    chestplate:
+      type: ARMOR
+      armor-type: RedMushroomChestplate
+    leggings:
+      type: ARMOR
+      armor-type: RedMushroomLeggings
+    boots:
+      type: ARMOR
+      armor-type: RedMushroomBoots
 
 ShopKeeper:
   hp: 300

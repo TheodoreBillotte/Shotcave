@@ -208,6 +208,7 @@ armor:
     thorns: "§c☀ Thorns: §a+{0}% × total defense"
 
 enemy:
+  # World 1 mobs
   Zombie: "Zombie"
   MinerZombie: "Miner Zombie"
   AngryMinerZombie: "Angry Miner Zombie"

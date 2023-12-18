@@ -111,7 +111,6 @@ public class MobConfig implements IMobConfig {
         }
 
         this.icon = config.contains("icon") ? LootTableManager.getItemFromLootEntry(config.getConfigurationSection("icon")) : null;
-        LoggerUtil.info("Icon of "+ this.name + ": " + (this.icon == null ? "null" : this.icon.getType()));
     }
 
     public IGameEntity spawn(Location loc, IGame game) {

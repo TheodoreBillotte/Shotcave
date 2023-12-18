@@ -618,6 +618,11 @@ SpiderMate:
   is-enemy: false
   is-headshottable: false
   lifespan: 250
+  particle:
+    type: HEART
+#    location:
+#      y: 0.8
+    count: 1
   icon:
     type: ITEM
     material: PLAYER_HEAD
@@ -1201,6 +1206,10 @@ CorruptedSbir:
     damage: 5
     speed: 1.2
     knockback: 0.3
+    icon:
+      type: ITEM
+      material: PLAYER_HEAD
+      head-url: b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
     particle:
         type: VILLAGER_ANGRY
         offset:
@@ -1350,6 +1359,8 @@ ShopKeeper:
   show-hp: false
   show-hp-after-damage: true
   knockback: 0.3
+  icon:
+    ee011aac817259f2b48da3e5ef266094703866608b3d7d1754432bf249cd2234
   angry:
     shoot:
       weapon: EnemyShotgun
@@ -1481,6 +1492,7 @@ HoneyPatch:
   entity-type: BLOCK_DISPLAY
   is-headshottable: false
   loot-id: empty
+  on-ground: true
   block-display:
     material: HONEY_BLOCK
     translation:

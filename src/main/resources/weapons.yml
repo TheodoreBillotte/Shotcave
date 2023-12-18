@@ -302,7 +302,7 @@ FireballLauncher:
     speed: 0.75
   max-ammo: 45
   damage: 8
-  cooldown: 30
+  cooldown: 15
   knockback: 1
   effects:
     TODO

@@ -13,6 +13,7 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerKillGameLivingEntityEven
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
+import fr.theobosse.shotcave.api.object.IArmor;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
@@ -533,6 +534,8 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             if (gameAttacker != null) {
                 // Revenge armor effects
                 this.applyRandomArmorRevengeEffects(gameAttacker);
+                // Electric spark
+                this.applyElectricRevenge(gameAttacker);
 
                 // Armor thorns
                 double thornsPercentage = ArmorManager.getThornsPercentage(this.getLivingEntity());
@@ -554,6 +557,14 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             float hitSoundPitch = 1.0f;
             if (isBonusDamage) hitSoundPitch = 1.4f;
             player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, hitSoundPitch);
+        }
+    }
+
+    private void applyElectricRevenge(IGameLivingEntity gameAttacker) {
+        for (IArmor armor: getArmors()) {
+            if (armor.getElectricSpark() != null) {
+                armor.getElectricSpark().spawn(this.livingEntity, gameAttacker.getLivingEntity(), null);
+            }
         }
     }
 

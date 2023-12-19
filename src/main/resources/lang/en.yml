@@ -208,6 +208,7 @@ armor:
     thorns: "§c☀ Thorns: §a+{0}% × total defense"
 
 enemy:
+  # World 1 mobs
   Zombie: "Zombie"
   MinerZombie: "Miner Zombie"
   AngryMinerZombie: "Angry Miner Zombie"
@@ -225,7 +226,9 @@ enemy:
   SuperWolf: "Super Wolf"
   SuperHusk: "Super Husk"
 
+  # World 2 mobs
   MushroomGuy: "Mushroom Mage"
+  MushroomDad: "Mushroom Dad"
   MushroomSpore: "Mushroom Spore"
   Shulker: "Shulker"
   MiniSlime: "Mini Slime"
@@ -236,10 +239,13 @@ enemy:
   HeadshotZombie: "Headshot Zombie"
   ShulkerHead: "Shulker Head"
   ShulkerEnemy: "Fungus Shulker"
-  SlimeSmall: "Small Slime"
-  Slime: "Slime"
+  SlimeSmall: "Small Honey Slime"
+  Slime: "Slime Honey"
+  SlimeBig: "Big Honey Slime"
   BeeSmall: "Bee"
   IronGolem: "Iron Golem"
+
+  # World 3
   MagmaCube: "Magma Cube"
   Hoglin: "Hoglin"
   BatEnemy: "Bat"
@@ -261,6 +267,7 @@ enemy:
   LittleSlimeSporeBoss: "Infected Honey Slime"
   SmallSlimeSpore: "Infected Honey Slime"
   BabySlimeSpore: "Infected Honey Slime"
+  SmallSlimeSporeBoss: "Infected Honey Slime"
   BeeQueen: "Queen Bee"
   BeeSwarm: "Queen Bee"
 

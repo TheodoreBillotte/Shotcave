@@ -27,8 +27,9 @@ TeslaGun:
   damage: 6
   spread: 1
   cooldown: 8
-  ricochet-amount: 3
-  ricochet-range: 3
+  ricochet:
+    number: 3
+    range: 3
   range: 10.0
   particle:
     type: ELECTRIC_SPARK
@@ -301,7 +302,7 @@ FireballLauncher:
     speed: 0.75
   max-ammo: 45
   damage: 8
-  cooldown: 30
+  cooldown: 15
   knockback: 1
   effects:
     TODO
@@ -589,7 +590,7 @@ Dynamite:
   item:
     material: WOODEN_SHOVEL
   #    material: PLAYER_HEAD
-  #    skull-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+  #    head-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
   sound:
     shoot:
       name: "ENTITY_SNOWBALL_THROW"
@@ -725,7 +726,7 @@ PufferfishGun:
     type: SNOWBALL
     item:
       material: PLAYER_HEAD
-      skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
+      head-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
     speed: 1.25
   summon-mob: SuperPufferfish
   max-ammo: 150
@@ -734,7 +735,7 @@ PufferfishGun:
   knockback: 0.5
   item:
     material: PLAYER_HEAD
-    skull-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
+    head-url: http://textures.minecraft.net/texture/292350c9f0993ed54db2c7113936325683ffc20104a9b622aa457d37e708d931
 
   sound:
     shoot:

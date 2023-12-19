@@ -61,19 +61,19 @@ public class UIAnimatedTabber extends UITabber {
             double r = 0.0;
             @Override
             public void run() {
-                try {
-                    if (tabber.bigTab != null) {
-                        tabber.bigTab.setPosition(new Vector2i(
-                            (int) GameUtil.lerp(-oldIndex * tabber.getWidth(), -index * tabber.getWidth(), r), 0
-                        ));
-                    }
-                    r += 1 / (double) iterations;
+                if (r > 1) {
+                    tabber.bigTab.setPosition(new Vector2i(-index * tabber.getWidth(), 0));
                     tabber.getContext().draw();
-                    if (r > 1)
-                        this.cancel();
-                } catch (Exception e) {
-                    LoggerUtil.broadcast(e.getMessage());
+                    this.cancel();
+                    return;
                 }
+                if (tabber.bigTab != null) {
+                    tabber.bigTab.setPosition(new Vector2i(
+                        (int) GameUtil.lerp(-oldIndex * tabber.getWidth(), -index * tabber.getWidth(), r), 0
+                    ));
+                }
+                r += 1 / (double) iterations;
+                tabber.getContext().draw();
             }
         };
         runnable.runTaskTimer(Shotcave.instance, 0, 1);

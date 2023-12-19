@@ -1117,7 +1117,7 @@ MushroomBoss:
         amount: 1
   adaptive:
     hp: 30
-  loot-id: weapon-or-toxic-saber
+  loot-id: Loot-Boss-mushroom-boss
   equipment:
     main:
       type: ITEM

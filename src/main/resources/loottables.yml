@@ -396,7 +396,7 @@ weapon-or-toxic-saber:
       weapon-type: ToxicSaber
       weight: 60
 
-Loot-Bosse-mushroom-boss:
+Loot-Boss-mushroom-boss:
   adaptive: false
   random-type: DROP
   entries:

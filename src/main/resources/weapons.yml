@@ -654,6 +654,34 @@ EnemyShotgun:
       pitch: 1.5
       random-offset: 0.1
 
+BeeBossDartGun:
+  category: raycast
+  max-ammo: 100
+  bullet-speed: 6
+  damage: 8
+  knockback: 2
+  cooldown: 1
+  range: 20.0
+  attack-speed: 0.1
+  spread: 10
+  particle:
+    color:
+      r: 200
+      g: 200
+      b: 40
+    size: 0.6
+  item:
+    material: "STONE_HOE"
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
+
 EnemyFireballLauncher:
   category: projectile
   projectile:
@@ -864,33 +892,6 @@ EnemySlowPistol:
       random-offset: 0.2
 
 
-BeeBossDartGun:
-  category: raycast
-  max-ammo: 100
-  bullet-speed: 6
-  damage: 8
-  knockback: 2
-  cooldown: 1
-  range: 20.0
-  attack-speed: 0.1
-  spread: 10
-  particle:
-    color:
-      r: 200
-      g: 200
-      b: 40
-    size: 0.6
-  item:
-    material: "STONE_HOE"
-  sound:
-    shoot:
-      name: "ENTITY_FIREWORK_ROCKET_BLAST"
-      pitch: 1.2
-      random-offset: 0.2
-    no-ammo:
-      name: "BLOCK_IRON_DOOR_OPEN"
-      pitch: 2.0
-      random-offset: 0.2
 
 DebugGun:
   category: raycast

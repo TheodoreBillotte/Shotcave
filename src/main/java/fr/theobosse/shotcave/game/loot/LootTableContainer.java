@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.game.loot;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.*;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.game.loot.random_law.RandomLawDrop;
 import fr.theobosse.shotcave.game.loot.random_law.RandomLawWeighted;
 import fr.theobosse.shotcave.tool.ConfigUtils;
@@ -100,13 +101,13 @@ public class LootTableContainer implements ILootTableContainer {
     }
 
     @Override
-    public ArrayList<Item> dropRandomItems(IGame game, Location location) {
+    public ArrayList<IGameEntity> dropRandomItems(IGame game, Location location) {
         return this.dropRandomItems(game, location, true);
     }
 
     @Override
-    public ArrayList<Item> dropRandomItems(IGame game, Location location, boolean showNametags) {
-        ArrayList<Item> items = new ArrayList<>();
+    public ArrayList<IGameEntity> dropRandomItems(IGame game, Location location, boolean showNametags) {
+        ArrayList<IGameEntity> items = new ArrayList<>();
         int n = this.isAdaptive ? game.getPlayers().size() : 1;
         for (int i = 0; i < n; i++) {
             items.addAll(this.randomLaw.dropRandomItems(game, this.lootEntries, location, showNametags));

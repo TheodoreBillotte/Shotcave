@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.api.chemistry;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import org.bukkit.configuration.ConfigurationSection;
 
 public abstract class ReactionConsequence {
@@ -9,5 +9,5 @@ public abstract class ReactionConsequence {
     public ReactionConsequence(ConfigurationSection config) {
         this.config = config;
     }
-    public abstract void onReact(IGameEntity gameEntity);
+    public abstract void onReact(IGameConfigurableEntity gameEntity);
 }

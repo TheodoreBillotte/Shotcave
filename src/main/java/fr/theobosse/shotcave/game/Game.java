@@ -7,13 +7,13 @@ import fr.theobosse.shotcave.api.generation.BossRoomInfo;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
-import fr.theobosse.shotcave.config.GameConfig;
-import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
+import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -25,7 +25,10 @@ import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
-import org.bukkit.entity.*;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import org.joml.Vector2d;
 import org.joml.Vector3f;
@@ -38,7 +41,7 @@ import java.util.logging.Level;
 public class Game implements IGame {
 
     protected final List<MazeInfo> generationInfos = new ArrayList<>();
-    protected final List<Entity> entities = new ArrayList<>();
+    protected final HashMap<UUID, IGameEntity> entities = new HashMap<>();
     private final List<IGameLivingEntity> boss = new ArrayList<>();
     protected final GameStructure structure;
     protected final List<IGamePlayer> players;
@@ -271,8 +274,20 @@ public class Game implements IGame {
         return dungeonStart;
     }
 
-    public List<Entity> getEntities() {
+    public List<IGameEntity> getEntities() {
+        return entities.values().stream().toList();
+    }
+
+    public IGameEntity getEntity(Entity entity) {
+        return entities.get(entity.getUniqueId());
+    }
+
+    public HashMap<UUID, IGameEntity> getEntitiesMap() {
         return entities;
+    }
+
+    public void removeEntity(IGameEntity entity) {
+        entities.remove(entity.getEntity().getUniqueId());
     }
 
     public Random getRandom() {
@@ -393,8 +408,16 @@ public class Game implements IGame {
             gamePlayer.getPlayer().getInventory().clear();
     }
 
-    public void addEntity(Entity entity) {
-        entities.add(entity);
+    public void addEntity(IGameEntity entity) {
+        if (entity == null || entity.getEntity() == null)
+            return;
+        if (!(entity.getDataContainer().containsString("game") && entity.getDataContainer().getString("game").equals(getName())))
+            entity.getDataContainer().setString("game", getName());
+        entities.put(entity.getEntity().getUniqueId(), entity);
+    }
+
+    public void addAllEntities(List<? extends IGameEntity> entitiesList) {
+        entitiesList.forEach(this::addEntity);
     }
 
     public BossBar getProgressBossBar() {
@@ -866,7 +889,7 @@ public class Game implements IGame {
 
         addBoss(livingEntity);
         for (Entity passenger: gameEntity.getEntity().getPassengers()) {
-            IGameEntity gamePassenger = EntityManager.getGameEntityStatic(passenger);
+            IGameEntity gamePassenger = ShotcaveGameManager.getGameEntityStatic(passenger);
             addAllPassengersAsBosses(gamePassenger);
         }
     }
@@ -920,17 +943,13 @@ public class Game implements IGame {
         List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.get(level.getName());
 
         if (pendingEnemies != null) {
-            pendingEnemies.forEach(pendingEnemy -> {
-                IGameEntity entity = pendingEnemy.enemy().spawn(pendingEnemy.location(), this);
-                if (entity == null) return;
-                entities.add(entity.getEntity());
-            });
+            pendingEnemies.forEach(pendingEnemy -> addEntity(pendingEnemy.enemy().spawn(pendingEnemy.location(), this)));
             pendingEnemies.clear();
         }
 
         if (pendingShopDisplays != null) {
             pendingShopDisplays.forEach(pendingShopDisplay ->
-                    entities.add(ShopDisplay.spawn(this, pendingShopDisplay.location(), pendingShopDisplay.lootTable(), pendingShopDisplay.price())));
+                    addEntity(ShopDisplay.spawn(this, pendingShopDisplay.location(), pendingShopDisplay.lootTable(), pendingShopDisplay.price())));
             pendingShopDisplays.clear();
         }
     }
@@ -952,7 +971,7 @@ public class Game implements IGame {
     }
 
     public void clearMobs() {
-        entities.forEach(e -> {
+        getEntities().forEach(e -> {
             if (e != null)
                 e.remove();
         });

@@ -1,75 +1,81 @@
 package fr.theobosse.shotcave.object.entity;
 
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.object.entity.IMobConfig;
-import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.manager.MobConfigManager;
-import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
 public class GameEntity implements IGameEntity {
 
-    protected final IMobConfig mobConfig;
     protected final Entity entity;
     protected final DataContainer data;
     protected final IGame game;
 
     public GameEntity(Entity entity) throws NotAGameEntityException {
-        this.mobConfig = MobConfigManager.getMobConfigStatic(entity);
-        this.data = new DataContainer(entity);
         this.entity = entity;
+        if (entity == null)
+            throw new NotAGameEntityException("Entity is null");
+        this.data = new DataContainer(entity);
         this.game = ShotcaveGameManager.getGameStatic(data.getString("game"));
 
-        if (this.mobConfig == null)
-            throw new NotAGameEntityException("ConfigEntity is null for entity " + entity.getName() + " (" + entity.getType() + ")");
-        if (getGame() == null)
+        if (game == null)
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
     }
 
     public GameEntity(Entity entity, IGame game) throws NotAGameEntityException {
-        this.mobConfig = MobConfigManager.getMobConfigStatic(entity);
-        this.data = new DataContainer(entity);
         this.entity = entity;
+        if (entity == null)
+            throw new NotAGameEntityException("Entity is null");
+        this.data = new DataContainer(entity);
         this.game = game;
 
-        if (this.mobConfig == null)
-            throw new NotAGameEntityException("ConfigEntity is null for entity " + entity.getName() + " (" + entity.getType() + ")");
         if (game == null)
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
     }
+
     @Override
-    public String getName() {
-        return mobConfig.getName();
+    public boolean isBoss() {
+        return data.getBoolean("is-boss");
     }
 
     @Override
-    public String getId() {
-        return mobConfig.getId();
+    public boolean isAlive() {
+        return entity != null && !entity.isDead() && (!data.containsBoolean("is-alive") || data.getBoolean("is-alive"));
     }
 
     @Override
-    public String getPassengerId() {
-        return mobConfig.getPassengerId();
+    public boolean isDead() {
+        return !isAlive();
+    }
+
+    @Override
+    public boolean isImportant() {
+        return data.containsBoolean("is-important") && data.getBoolean("is-important");
+    }
+
+    @Override
+    public void remove() {
+        entity.remove();
+        game.getEntities().forEach(e -> {
+            if (e == null || e.getEntity().isDead() || e.getEntity().getUniqueId().equals(entity.getUniqueId()))
+                game.removeEntity(e);
+        });
+
+        if (isBoss())
+            game.removeBoss((IGameLivingEntity) this);
+
+        if (isImportant())
+            game.subRemainingMobs(1);
     }
 
     @Override
     public EntityType getEntityType() {
         return entity.getType();
-    }
-
-    @Override
-    public boolean isHeadshottable() {
-        return mobConfig.isHeadshottable();
-    }
-
-    @Override
-    public boolean isInvisible() {
-        return mobConfig.isInvisible();
     }
 
     @Override
@@ -83,49 +89,7 @@ public class GameEntity implements IGameEntity {
     }
 
     @Override
-    public boolean isEnemy() {
-        return mobConfig.isEnemy();
-    }
-
-    @Override
-    public boolean isBoss() {
-        return data.getBoolean("is-boss");
-    }
-
-    @Override
-    public boolean isAlive() {
-        return data.containsBoolean("is-alive") && data.getBoolean("is-alive");
-    }
-
-    @Override
-    public boolean isImportant() {
-        return data.containsBoolean("is-important") && data.getBoolean("is-important");
-    }
-
-    @Override
-    public void remove() {
-        entity.remove();
-        game.getEntities().removeIf(e -> e == null || e.isDead() || e.getUniqueId().equals(entity.getUniqueId()));
-
-        if (isBoss())
-            game.removeBoss((IGameLivingEntity) this);
-
-        if (isImportant())
-            game.subRemainingMobs(1);
-    }
-
-    @Override
-    public IMobConfig getMobConfig() {
-        return mobConfig;
-    }
-
-    @Override
     public IDataContainer getDataContainer() {
         return data;
-    }
-
-    @Override
-    public boolean isAlly() {
-        return !isEnemy();
     }
 }

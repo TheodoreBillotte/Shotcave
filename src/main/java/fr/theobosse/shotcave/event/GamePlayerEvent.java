@@ -12,9 +12,11 @@ import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
 import fr.theobosse.shotcave.api.generation.rooms.RoomType;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.config.GameConfig;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
@@ -33,8 +35,6 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.inventory.InventoryAction;
-import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
@@ -176,12 +176,12 @@ public class GamePlayerEvent implements Listener {
             return;
         }
 
+        IGameEntity gameItem = EntityManager.getGameEntityStatic(item, gamePlayer.getGame());
         Collectible collectible = CollectibleManager.getCollectible("item");
         assert collectible instanceof CollectibleItem;
         CollectibleItem collectibleItem = (CollectibleItem) collectible;
-        collectibleItem.markItemAsCollectible(item, 1);
-
-        gamePlayer.getGame().getEntities().add(item);
+        collectibleItem.markItemAsCollectible(gameItem, 1);
+        gamePlayer.getGame().addEntity(gameItem);
 
         // Dropping weapons
         onWeaponDrop(event, itemStack, gamePlayer);

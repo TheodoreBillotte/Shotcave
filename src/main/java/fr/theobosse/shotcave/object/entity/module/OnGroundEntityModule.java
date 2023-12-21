@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -28,7 +28,7 @@ public class OnGroundEntityModule extends GameEntityModule {
 
     @Override
     public void onSpawn(GameEntitySpawnEvent event) {
-        IGameEntity gameEntity = event.getGameEntity();
+        IGameConfigurableEntity gameEntity = event.getGameEntity();
         Entity entity = gameEntity.getEntity();
 
         Location sourceLoc = GameUtil.findLowestSolidBlock(entity.getLocation());

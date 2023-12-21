@@ -1,15 +1,15 @@
-package fr.theobosse.shotcave.object.entity;
+package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.object.entity.module.custom.Phase;
+import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import fr.theobosse.shotcave.tool.GameMath;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
 public class RandomEntityModule extends GameEntityModule {
-    private Phase phase;
+    private ModuleContainer moduleContainer;
     private int probability;
 
     public RandomEntityModule(ConfigurationSection section) {
@@ -22,7 +22,7 @@ public class RandomEntityModule extends GameEntityModule {
         List<String> blacklist = section.getStringList("probability");
 
         this.probability = section.getInt("probability", 0);
-        this.phase = new Phase(section, blacklist);
+        this.moduleContainer = new ModuleContainer(section, blacklist);
     }
 
     @Override
@@ -31,6 +31,6 @@ public class RandomEntityModule extends GameEntityModule {
         if (gameMath.randInt(0, 100) > probability)
             return;
 
-        phase.getModules().forEach(module -> module.onSpawn(event));
+        moduleContainer.getModules().forEach(module -> module.onSpawn(event));
     }
 }

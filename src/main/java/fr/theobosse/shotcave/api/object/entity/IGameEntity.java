@@ -7,23 +7,14 @@ import org.bukkit.entity.EntityType;
 
 public interface IGameEntity {
 
-    String getName();
-    String getId();
-    String getPassengerId();
-
-    IDataContainer getDataContainer();
-    EntityType getEntityType();
-    IMobConfig getMobConfig();
-    Entity getEntity();
-    IGame getGame();
-
-    boolean isHeadshottable();
-    boolean isInvisible();
-    boolean isEnemy();
-    boolean isAlly();
     boolean isBoss();
     boolean isAlive();
+    boolean isDead();
     boolean isImportant();
-
     void remove();
+    EntityType getEntityType();
+    Entity getEntity();
+    IGame getGame();
+    IDataContainer getDataContainer();
+
 }

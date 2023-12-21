@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.manager.MobConfigManager;
@@ -39,7 +39,7 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity) {
         if (mob == null) return;
         if (gameEntity.getEntity().getTicksLived() % cooldown != 0) return;
         GameMath math = new GameMath(gameEntity.getGame());

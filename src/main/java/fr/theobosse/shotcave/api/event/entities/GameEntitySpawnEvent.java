@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.api.event.entities;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 
 public class GameEntitySpawnEvent extends GameEntityEvent {
-    public GameEntitySpawnEvent(IGameEntity gameEntity) {
+    public GameEntitySpawnEvent(IGameConfigurableEntity gameEntity) {
         super(gameEntity);
     }
 }

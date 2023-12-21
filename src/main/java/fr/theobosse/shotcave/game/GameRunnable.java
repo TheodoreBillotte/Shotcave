@@ -3,17 +3,12 @@ package fr.theobosse.shotcave.game;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
-import fr.theobosse.shotcave.api.object.entity.IGameAlly;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.api.object.entity.*;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.boss.BarColor;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -169,19 +164,18 @@ public class GameRunnable extends BukkitRunnable {
     }
 
     private void updateEntities() {
-        game.getEntities().removeIf(e -> e == null || e.isDead());
-        List<Entity> entities = game.getEntities().stream().toList();
-        for (Entity entity: entities) {
-            IGameEntity gameEntity = EntityManager.getGameEntityStatic(entity);
-            if (gameEntity == null)
+        for (IGameEntity entity : game.getEntities()) {
+            if (entity.isDead())
+                game.removeEntity(entity);
+            if (!(entity instanceof IGameConfigurableEntity gameEntity))
                 continue;
 
             // Update entity modules
             gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
 
-            if (gameEntity instanceof IGameAlly ally && entity instanceof Mob mob) {
-                IGameLivingEntity target = EntityManager.getGameLivingEntityStatic(mob.getTarget());
-                if (target == null || target.isAlly()) {
+            if (gameEntity instanceof IGameAlly ally && entity.getEntity() instanceof Mob mob) {
+                IGameLivingEntity target = ShotcaveGameManager.getGameLivingEntityStatic(mob.getTarget());
+                if (target == null || target.isAlly() || target.isDead()) {
                     IGameLivingEntity newTarget = GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange());
                     if (newTarget != null)
                         mob.setTarget(newTarget.getLivingEntity());
@@ -194,9 +188,8 @@ public class GameRunnable extends BukkitRunnable {
             }
         }
 
-        for (IGamePlayer gamePlayer: game.getPlayers()) {
+        for (IGamePlayer gamePlayer: game.getPlayers())
             gamePlayer.updateEffects();
-        }
     }
 
     private void updateBossBar(double percentageKilled, int remainingMobs) {

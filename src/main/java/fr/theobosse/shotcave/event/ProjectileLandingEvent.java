@@ -2,12 +2,12 @@ package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.entity.GameLivingEntity;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
@@ -50,25 +50,19 @@ public class ProjectileLandingEvent implements Listener {
         DataContainer projData = new DataContainer(projectileEntity);
 
         // Sanity checks
-        if (!projData.containsString("type")) return;
-        if (!projData.getString("type").equals("projectile")) return;
-        assert projData.containsString("weapon-id"): "Projectile doesn't have weapon-id property";
-        IWeapon sourceWeapon = WeaponConfigManager.getWeaponStatic(projData.getString("weapon-id"));
-        assert (sourceWeapon != null): "Projectile doesn't have a valid Weapon associated with it";
+        if (!projData.getString("type", "").equals("projectile")) return;
 
         if (projData.containsDouble("damage")) {
             double damage = projData.getDouble("damage");
             Entity hitEntity = event.getHitEntity();
-            IGameEntity hitGameEnt = EntityManager.getGameEntityStatic(hitEntity);
+            IGameEntity hitGameEnt = ShotcaveGameManager.getGameEntityStatic(hitEntity);
             if (hitGameEnt instanceof GameLivingEntity hitLivingGameEnt) {
                 if (hitEntity instanceof Damageable hitDamageable && hitLivingGameEnt.isDamageInteractionLegal(shooter, location)) {
                     hitLivingGameEnt.damage(shooter, damage, DamageReason.PROJECTILE, location);
-                    sourceWeapon.onHit(shooter, hitDamageable, location);
-//                    if (hitLivingGameEnt.isEnemy()) {
-//                        hitLivingGameEnt.damage(shooter, damage, DamageReason.PROJECTILE, location);
-//                    } else {
-//                        hitDamageable.damage(damage);
-//                    }
+
+                    IWeapon sourceWeapon = WeaponConfigManager.getWeaponStatic(projData.getString("weapon-id", ""));
+                    if (sourceWeapon != null)
+                        sourceWeapon.onHit(shooter, hitDamageable, location);
                 }
             }
         }
@@ -83,7 +77,7 @@ public class ProjectileLandingEvent implements Listener {
             return;
 
         IGame game = ShotcaveGameManager.getGameStatic(player);
-        IGameEntity ally = enemy.spawn(location, game, player);
+        IGameConfigurableEntity ally = enemy.spawn(location, game, player);
 
         if (ally != null && ally.getEntity() instanceof Tameable tameable)
             tameable.setOwner(player);

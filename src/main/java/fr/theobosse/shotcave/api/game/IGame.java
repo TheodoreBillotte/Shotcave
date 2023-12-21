@@ -10,8 +10,7 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 public interface IGame {
 
@@ -53,7 +52,9 @@ public interface IGame {
     IGamePlayer getHost();
     ILevel getLevel();
 
-    List<Entity> getEntities();
+    IGameEntity getEntity(Entity entity);
+    Collection<IGameEntity> getEntities();
+    HashMap<UUID, IGameEntity> getEntitiesMap();
     List<IGamePlayer> getPlayers();
     List<IGamePlayer> getSpectators();
     List<String> getPlayerNames();
@@ -87,7 +88,9 @@ public interface IGame {
     void addSpectator(Player player);
     void removePlayer(Player player);
     void removeSpectator(Player player);
-    void addEntity(Entity entity);
+    void addEntity(IGameEntity entity);
+    void addAllEntities(List<? extends IGameEntity> entitiesList);
+    void removeEntity(IGameEntity entity);
     void addMoney(int amount);
     void subMoney(int amount);
     void addBoss(IGameLivingEntity boss);

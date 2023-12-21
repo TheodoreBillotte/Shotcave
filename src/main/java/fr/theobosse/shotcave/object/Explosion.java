@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.game.GamePlayer;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
 import fr.theobosse.shotcave.tool.GameMath;
 import org.bukkit.Location;
@@ -71,7 +72,7 @@ public class Explosion {
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
             if (filter.test(ent) && !GamePlayer.isPlayerGhost(ent)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
-                IGameLivingEntity livingEnt = EntityManager.getGameLivingEntityStatic(ent);
+                IGameLivingEntity livingEnt = ShotcaveGameManager.getGameLivingEntityStatic(ent);
 
                 if (livingEnt != null) {
                     livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);

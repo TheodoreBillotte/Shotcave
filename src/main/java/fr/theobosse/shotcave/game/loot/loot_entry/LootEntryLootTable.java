@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.game.loot.loot_entry;
 
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.Configs;
@@ -9,7 +10,6 @@ import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
@@ -68,8 +68,8 @@ public class LootEntryLootTable extends LootEntry {
     }
 
     @Override
-    public ArrayList<Item> dropItems(IGame game, Location location, boolean showNametags) {
-        ArrayList<Item> drops = new ArrayList<>();
+    public ArrayList<IGameEntity> dropItems(IGame game, Location location, boolean showNametags) {
+        ArrayList<IGameEntity> drops = new ArrayList<>();
         int amount = getRandomAmount(game);
         for (int i = 0; i < amount; i++) {
             drops.addAll(this.lootTable.dropRandomItems(game, location, showNametags));

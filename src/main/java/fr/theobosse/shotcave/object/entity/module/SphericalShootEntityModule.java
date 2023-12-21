@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
@@ -49,7 +49,7 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity) {
         if (weapon == null) return;
         if (gameEntity.getEntity().getTicksLived() % Math.max(1, cooldown) != 0) return;
         if (!(gameEntity.getEntity() instanceof Mob mob)) return;

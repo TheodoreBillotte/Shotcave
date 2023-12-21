@@ -1,22 +1,17 @@
 package fr.theobosse.shotcave.object.weapon;
 
-import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.manager.ChemistryManager;
-import fr.theobosse.shotcave.tool.DataContainer;
-import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
-import fr.theobosse.shotcave.object.collectible.CollectibleItem;
-import fr.theobosse.shotcave.tool.GameUtil;
-import fr.theobosse.shotcave.tool.ItemBuilder;
-import fr.theobosse.shotcave.tool.ItemLore;
-import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.manager.ArmorManager;
+import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -26,7 +21,6 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
-import javax.swing.plaf.metal.MetalTheme;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.function.Predicate;
@@ -162,7 +156,7 @@ public abstract class Weapon implements IWeapon {
 
         damage = this.computeExtraDamage(damager);
 
-        IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntityStatic(victim);
+        IGameLivingEntity victimGameLivEnt = ShotcaveGameManager.getGameLivingEntityStatic(victim);
         if (victimGameLivEnt == null)
             return;
 //        ExtraDamageInfo damageInfo = victimGameLivEnt.computeExtraDamage(damager, damage, damageReason, damageLocation);
@@ -188,7 +182,7 @@ public abstract class Weapon implements IWeapon {
             if (victim instanceof Projectile)
                 return true;
 
-            IGameLivingEntity livingVictim = EntityManager.getGameLivingEntityStatic(victim);
+            IGameLivingEntity livingVictim = ShotcaveGameManager.getGameLivingEntityStatic(victim);
             if (livingVictim == null)
                 return false;
 
@@ -203,7 +197,7 @@ public abstract class Weapon implements IWeapon {
     }
 
     public void hit(LivingEntity damager, Damageable victim, Location hitLocation) {
-        IGameEntity gameEntity = EntityManager.getGameEntityStatic(victim);
+        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(victim);
         if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
             return;
 

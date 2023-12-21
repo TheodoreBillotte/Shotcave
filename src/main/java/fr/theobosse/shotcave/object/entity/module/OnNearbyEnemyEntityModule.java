@@ -2,16 +2,16 @@ package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.object.entity.module.custom.Phase;
+import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import fr.theobosse.shotcave.tool.GameUtil;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
 public class OnNearbyEnemyEntityModule extends GameEntityUpdateModule {
-    private Phase phase;
+    private ModuleContainer moduleContainer;
     private int cooldown;
     private double range;
 
@@ -26,17 +26,17 @@ public class OnNearbyEnemyEntityModule extends GameEntityUpdateModule {
 
         this.cooldown = section.getInt("cooldown", 0);
         this.range = section.getDouble("range", 0);
-        this.phase = new Phase(section, blacklist);
+        this.moduleContainer = new ModuleContainer(section, blacklist);
     }
 
     @Override
-    public void onUpdate(IGameEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity) {
         if (cooldown > 0 && gameEntity.getEntity().getTicksLived() % cooldown != 0)
             return;
         IGameEnemy ally = GameUtil.getNearestAttackableEnemy(gameEntity.getEntity(), range);
         if (ally == null)
             return;
 
-        phase.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));
+        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));
     }
 }

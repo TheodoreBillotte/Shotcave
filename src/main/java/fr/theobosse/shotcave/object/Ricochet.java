@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import net.minecraft.util.Tuple;
@@ -50,7 +51,7 @@ public class Ricochet {
         double range = ricochetRange;
 
         for (Entity nearbyEnt: victim.getNearbyEntities(range, range, range)) {
-            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
+            IGameLivingEntity nearbyGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameEnemy) || !nearbyGameEnt.isAlive() || nearbyEnt == victim )
                 continue;
 

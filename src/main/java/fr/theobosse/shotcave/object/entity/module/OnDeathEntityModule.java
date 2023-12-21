@@ -3,11 +3,11 @@ package fr.theobosse.shotcave.object.entity.module;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.object.entity.module.custom.Phase;
+import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class OnDeathEntityModule extends GameEntityModule {
-    private Phase phase;
+    private ModuleContainer moduleContainer;
 
     public OnDeathEntityModule(ConfigurationSection section) {
         super(section);
@@ -16,11 +16,11 @@ public class OnDeathEntityModule extends GameEntityModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection();
-        phase = new Phase(section);
+        moduleContainer = new ModuleContainer(section);
     }
 
     @Override
     public void onDeath(GameLivingEntityDeathEvent event) {
-        phase.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameLivingEntity())));
+        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameLivingEntity())));
     }
 }

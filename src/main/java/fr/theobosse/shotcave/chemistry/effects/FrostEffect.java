@@ -45,7 +45,7 @@ public class FrostEffect extends GameEffect {
 
         float width = (float) livingEntity.getWidth() + 0.1f;
         DisplayText.spawnFollowingBlockDisplay(
-                gameLivingEntity.getLivingEntity(),
+                gameLivingEntity,
                 new Vector3d(0, livingEntity.getHeight()-width/2, 0),
                 Material.ICE,
                 (entity -> {

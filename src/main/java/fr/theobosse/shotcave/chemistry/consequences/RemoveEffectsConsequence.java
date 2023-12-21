@@ -1,8 +1,7 @@
 package fr.theobosse.shotcave.chemistry.consequences;
 
-import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -18,7 +17,7 @@ public class RemoveEffectsConsequence extends ReactionConsequence {
     }
 
     @Override
-    public void onReact(IGameEntity gameEntity) {
+    public void onReact(IGameConfigurableEntity gameEntity) {
         if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity)) {
             return;
         }

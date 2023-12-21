@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.chemistry.consequences;
 
 import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.object.Explosion;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -19,7 +19,7 @@ public class ExplosionConsequence extends ReactionConsequence {
     }
 
     @Override
-    public void onReact(IGameEntity gameEntity) {
+    public void onReact(IGameConfigurableEntity gameEntity) {
         Explosion explosion = new Explosion(gameEntity.getEntity().getLocation(), range, damage, isPlayerFriendly);
         explosion.spawn();
     };

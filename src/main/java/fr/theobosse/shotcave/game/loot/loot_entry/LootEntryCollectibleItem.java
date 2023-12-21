@@ -2,10 +2,10 @@ package fr.theobosse.shotcave.game.loot.loot_entry;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.tool.ItemBuilder;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -27,8 +27,8 @@ public class LootEntryCollectibleItem extends LootEntryCollectible {
     }
 
     @Override
-    public ArrayList<Item> dropItems(IGame game, Location location, boolean showNameTags) {
-        ArrayList<Item> drops = new ArrayList<>();
+    public ArrayList<IGameEntity> dropItems(IGame game, Location location, boolean showNameTags) {
+        ArrayList<IGameEntity> drops = new ArrayList<>();
         ItemStack itemStack = getItemStack(game);
         drops.add(CollectibleManager.dropCollectibleItem(game, location, itemStack, showNameTags));
         return drops;

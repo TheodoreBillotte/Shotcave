@@ -2,6 +2,8 @@ package fr.theobosse.shotcave.manager;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.IGameManager;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.OfflinePlayer;
@@ -82,6 +84,24 @@ public class ShotcaveGameManager implements IGameManager {
         players.remove(player.getUniqueId());
     }
 
+    public static IGameEntity getGameEntityStatic(Entity entity) {
+        if (entity == null)
+            return null;
+        if (entity instanceof Player player)
+            return getGamePlayerStatic(player);
+        IGame game = getGameStatic(entity);
+        if (game == null)
+            return null;
+        return game.getEntity(entity);
+    }
+
+    public static IGameLivingEntity getGameLivingEntityStatic(Entity entity) {
+        IGameEntity gameEntity = getGameEntityStatic(entity);
+        if (gameEntity instanceof IGameLivingEntity livingEntity)
+            return livingEntity;
+        return null;
+    }
+
     @Override
     public IGame getGame(String name) {
         return getGameStatic(name);
@@ -135,5 +155,10 @@ public class ShotcaveGameManager implements IGameManager {
     @Override
     public void removePlayer(IGamePlayer player) {
         removePlayerStatic(player);
+    }
+
+    @Override
+    public IGameEntity getGameEntity(Entity entity) {
+        return getGameEntityStatic(entity);
     }
 }

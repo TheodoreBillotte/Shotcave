@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameAlly;
 import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -140,7 +140,7 @@ public class GameUtil {
         double nearestDist = Double.POSITIVE_INFINITY;
 
         for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
-            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
+            IGameLivingEntity nearbyGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameAlly ally) || !ally.isAlive())
                 continue;
             if (nearbyGameEnt instanceof IGamePlayer gamePlayer) {
@@ -168,7 +168,7 @@ public class GameUtil {
         double nearestDist = Double.POSITIVE_INFINITY;
 
         for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
-            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
+            IGameLivingEntity nearbyGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGamePlayer player) || !player.isAlive())
                 continue;
             if (player.getPlayer() != null && (
@@ -193,7 +193,7 @@ public class GameUtil {
         double nearestDist = Double.POSITIVE_INFINITY;
 
         for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
-            IGameLivingEntity nearbyGameEnt = EntityManager.getGameLivingEntityStatic(nearbyEnt);
+            IGameLivingEntity nearbyGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameEnemy enemy) || !nearbyGameEnt.isAlive())
                 continue;
 

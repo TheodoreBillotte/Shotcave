@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.object.lootcrate;
 
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -29,9 +30,9 @@ public class BlockLootCrate extends LootCrate {
             return;
 
         breakBlock(block);
-        List<Item> drops = lootTable.dropRandomItems(game, block.getLocation().add(.5, .5, .5), true);
-        for (Item drop : drops) {
-            drop.setPickupDelay(0);
+        List<IGameEntity> drops = lootTable.dropRandomItems(game, block.getLocation().add(.5, .5, .5), true);
+        for (IGameEntity drop : drops) {
+            ((Item) drop.getEntity()).setPickupDelay(0);
             game.addEntity(drop);
         }
         this.breakSoundPlayer.play(block.getLocation());

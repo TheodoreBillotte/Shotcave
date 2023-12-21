@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.command;
 
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
@@ -122,12 +123,12 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        IGameEntity boss = game.getBosses().get(0);
+        IGameConfigurableEntity boss = game.getBosses().get(0);
 
         int count = 0;
-        for (Entity entity: game.getEntities()) {
-            if (entity.getUniqueId().equals(boss.getEntity().getUniqueId())) {
-                player.sendMessage("- " + boss.getEntity().getUniqueId() + " // " + entity.getUniqueId());
+        for (IGameEntity entity: game.getEntities()) {
+            if (entity.getEntity().getUniqueId().equals(boss.getEntity().getUniqueId())) {
+                player.sendMessage("- " + boss.getEntity().getUniqueId() + " // " + entity.getEntity().getUniqueId());
                 count += 1;
             }
         }
@@ -209,7 +210,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
                 continue;
             if (nearbyEnt == player)
                 continue;
-            IGameLivingEntity gameLivingEntity = EntityManager.getGameLivingEntityStatic(livingEntity);
+            IGameLivingEntity gameLivingEntity = ShotcaveGameManager.getGameLivingEntityStatic(livingEntity);
             player.sendMessage("Effects : " + new ArrayList<>(gameLivingEntity.getEffectIds().stream().map(s -> "'" + s + "'").toList()));
         }
     }

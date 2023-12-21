@@ -3,9 +3,12 @@ package fr.theobosse.shotcave.object.collectible;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
+import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.api.object.collectible.ICollectible;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -48,41 +51,43 @@ public abstract class Collectible implements ICollectible {
         return getRawItemStack(amount);
     }
 
-    public Item spawnItem(IGame game, Location location, int amount) {
+    public IGameEntity spawnItem(IGame game, Location location, int amount) {
         return dropItem(game, location, amount, getItemStack());
     }
 
-    public Item dropItem(IGame game, Location location, int amount) {
+    public IGameEntity dropItem(IGame game, Location location, int amount) {
         return dropItem(game, location, amount, true);
     }
 
-    public Item dropItem(IGame game, Location location, int amount, boolean showNametags) {
+    public IGameEntity dropItem(IGame game, Location location, int amount, boolean showNametags) {
         return dropItem(game, location, amount, getItemStack(), showNametags);
     }
 
-    public Item dropItem(IGame game, Location location, int amount, ItemStack itemStack) {
+    public IGameEntity dropItem(IGame game, Location location, int amount, ItemStack itemStack) {
         return dropItem(game, location, amount, itemStack, true);
     }
 
-    public Item dropItem(IGame game, Location location, int amount, ItemStack itemStack, boolean showNametags) {
+    public IGameEntity dropItem(IGame game, Location location, int amount, ItemStack itemStack, boolean showNametags) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, itemStack);
+        IGameEntity gameItem = EntityManager.getGameEntityStatic(item, game);
 
-        markItemAsCollectible(item, amount, showNametags);
+        markItemAsCollectible(gameItem, amount, showNametags);
 
         Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> {
             Location loc = item.getLocation();
             if (!game.isInBounds(loc))
                 item.teleport(location);
         }, OUT_OF_BOUNDS_TELEPORT_DELAY_TICKS);
-        return item;
+        return gameItem;
     }
 
-    public void markItemAsCollectible(Item item, int amount) {
+    public void markItemAsCollectible(IGameEntity item, int amount) {
         markItemAsCollectible(item, amount, true);
     }
-    public void markItemAsCollectible(Item item, int amount, boolean showNametags) {
-        DataContainer data = new DataContainer(item);
+    public void markItemAsCollectible(IGameEntity item, int amount, boolean showNametags) {
+        IDataContainer data = item.getDataContainer();
+        Item itemEntity = (Item) item.getEntity();
 
         data.setString("type", "collectible-entity");
         data.setString("collectible-id", this.collectibleId);
@@ -90,19 +95,19 @@ public abstract class Collectible implements ICollectible {
         data.setLong("drop-time-millis", System.currentTimeMillis());
         data.setInt("amount", amount);
 
-        item.setGlowing(true);
-        item.setInvulnerable(true);
+        itemEntity.setGlowing(true);
+        itemEntity.setInvulnerable(true);
 
-        String droppedName = this.getDroppedName(this.getAmount(item));
-        item.setCustomName(droppedName);
-        item.setCustomNameVisible(false);
+        String droppedName = this.getDroppedName(this.getAmount(itemEntity));
+        itemEntity.setCustomName(droppedName);
+        itemEntity.setCustomNameVisible(false);
 
         if (!showNametags)
             return;
 
         if (droppedName != null) {
             DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
-                    armorStand.setCustomName(this.getDroppedName(this.getAmount(item)))
+                    armorStand.setCustomName(this.getDroppedName(this.getAmount(itemEntity)))
             );
         }
 

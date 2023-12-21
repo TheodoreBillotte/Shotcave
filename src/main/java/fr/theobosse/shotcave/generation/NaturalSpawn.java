@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.generation.MobSpawn;
 import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.tool.Recti;
@@ -35,7 +35,7 @@ public class NaturalSpawn implements INaturalSpawn {
         throw new IllegalStateException("No mob found");
     }
 
-    public IGameEntity spawnMob(@Nullable IGame game, Location baseLoc, int floor, final GenerationRoomType roomType) {
+    public IGameConfigurableEntity spawnMob(@Nullable IGame game, Location baseLoc, int floor, final GenerationRoomType roomType) {
         ILevelFloor levelFloor = level.getFloors().get(floor);
         if (game.getRandom().nextInt(100) > (levelFloor.getMobSpawnChance() * game.getPlayers().size() * (roomType == GenerationRoomType.ROOM ? 1 : 1.5)))
             return null;

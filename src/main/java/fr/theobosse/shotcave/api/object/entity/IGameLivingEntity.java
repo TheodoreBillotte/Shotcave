@@ -18,7 +18,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.function.Consumer;
 
-public interface IGameLivingEntity extends IGameEntity {
+public interface IGameLivingEntity extends IGameConfigurableEntity {
 
     double getDamage();
 

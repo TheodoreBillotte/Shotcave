@@ -8,19 +8,19 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Phase {
+public class ModuleContainer {
 
     private final List<GameEntityModule> modules = new ArrayList<>();
     private final List<GameEntityUpdateModule> updateModules = new ArrayList<>();
 
-    public Phase() {
+    public ModuleContainer() {
     }
 
-    public Phase(ConfigurationSection section) {
+    public ModuleContainer(ConfigurationSection section) {
         this(section, new ArrayList<>());
     }
 
-    public Phase(ConfigurationSection section, List<String> blacklist) {
+    public ModuleContainer(ConfigurationSection section, List<String> blacklist) {
         for (String key : section.getKeys(false)) {
             if (blacklist.contains(key))
                 continue;

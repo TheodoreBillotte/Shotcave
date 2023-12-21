@@ -6,8 +6,8 @@ import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -51,7 +51,7 @@ public class EntityEvent implements Listener {
         if (event.isCancelled()) return;
 
         Entity victim = event.getEntity();
-        IGameLivingEntity victimGameEnt = EntityManager.getGameLivingEntityStatic(victim);
+        IGameLivingEntity victimGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(victim);
         double damage = event.getFinalDamage();
 
         if (!(victim instanceof Damageable damageableVictim) || victimGameEnt == null)
@@ -70,7 +70,7 @@ public class EntityEvent implements Listener {
         } else {
             // Other natural damage causes
 
-            if (event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) {
+            if (event.getCause().equals(EntityDamageEvent.DamageCause.FALL) || event.getCause().equals(EntityDamageEvent.DamageCause.SUFFOCATION)) {
                 event.setCancelled(true);
                 return;
             }
@@ -81,8 +81,8 @@ public class EntityEvent implements Listener {
     }
 
     private boolean onEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Entity victim, double damage) {
-        IGameLivingEntity victimGameLivEnt = EntityManager.getGameLivingEntityStatic(victim);
-        IGameLivingEntity damagerGameLivEnt = EntityManager.getGameLivingEntityStatic(event.getDamager());
+        IGameLivingEntity victimGameLivEnt = ShotcaveGameManager.getGameLivingEntityStatic(victim);
+        IGameLivingEntity damagerGameLivEnt = ShotcaveGameManager.getGameLivingEntityStatic(event.getDamager());
 
         if (!(victim instanceof Damageable damageableVictim)) {
             LoggerUtil.warning("EnemiesEvent.onEntityDamageByEntityEvent: event was called on a non damageable, this is NOT normal!");
@@ -148,7 +148,7 @@ public class EntityEvent implements Listener {
 
     @EventHandler
     public void onEnemyDeath(EntityDeathEvent event) {
-        IGameEntity gameEntity = EntityManager.getGameEntityStatic(event.getEntity());
+        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(event.getEntity());
         if (gameEntity == null)
             return;
 
@@ -156,7 +156,7 @@ public class EntityEvent implements Listener {
 
         // Show vehicle HP if applicable
         if (gameEntity.getEntity().getVehicle() != null) {
-            IGameLivingEntity gameVehicle = EntityManager.getGameLivingEntityStatic(gameEntity.getEntity().getVehicle());
+            IGameLivingEntity gameVehicle = ShotcaveGameManager.getGameLivingEntityStatic(gameEntity.getEntity().getVehicle());
             if (gameVehicle != null) {
                 if (gameVehicle.isKillOnPassengerDeath()) {
                     gameVehicle.kill(null, DamageReason.PASSENGER_DEATH);
@@ -189,7 +189,7 @@ public class EntityEvent implements Listener {
         if (!(projectileSource instanceof Witch witch))
             return;
 
-        IGameLivingEntity witchEnemy = EntityManager.getGameLivingEntityStatic(witch);
+        IGameLivingEntity witchEnemy = ShotcaveGameManager.getGameLivingEntityStatic(witch);
         if (witchEnemy == null)
             return;
 
@@ -232,7 +232,7 @@ public class EntityEvent implements Listener {
         DataContainer bulletData = new DataContainer(bullet);
         bullet.setGlowing(true);
 
-        bulletData.setString("type", "enemy");
+        bulletData.setString("type", "projectile");
         bulletData.setBoolean("is-alive", true);
         bulletData.setString("id", enemy.getId());
         bulletData.setDouble("damage", enemy.getDamage());

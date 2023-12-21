@@ -14,7 +14,8 @@ public interface IEntityManager {
      * @param entity
      * @return IGameEntity or null if not a game entity
      */
-    @Nullable IGameEntity getGameEntity(Entity entity);
+    @Nullable
+    IGameEntity getGameEntity(Entity entity);
     IGameLivingEntity getGameLivingEntity(Entity entity);
 
 }

@@ -50,11 +50,11 @@ public interface IMobConfig {
     EntityType getEntityType();
     ILootTableContainer getLootTable();
 
-    IGameEntity spawn(Location loc, IGame game);
-    IGameEntity spawn(Location loc, IGame game, boolean isImportant);
-    IGameEntity spawn(Location loc, IGame game, LivingEntity summoner);
-    IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner);
-    IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant);
+    IGameConfigurableEntity spawn(Location loc, IGame game);
+    IGameConfigurableEntity spawn(Location loc, IGame game, boolean isImportant);
+    IGameConfigurableEntity spawn(Location loc, IGame game, LivingEntity summoner);
+    IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner);
+    IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant);
 
     ConfigurationSection getSection();
 

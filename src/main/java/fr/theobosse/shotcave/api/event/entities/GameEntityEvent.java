@@ -1,17 +1,17 @@
 package fr.theobosse.shotcave.api.event.entities;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.event.game.GameEvent;
 
 public class GameEntityEvent extends GameEvent {
-    private final IGameEntity gameEntity;
+    private final IGameConfigurableEntity gameEntity;
 
-    public GameEntityEvent(IGameEntity gameEntity) {
+    public GameEntityEvent(IGameConfigurableEntity gameEntity) {
         super(gameEntity.getGame());
         this.gameEntity = gameEntity;
     }
 
-    public IGameEntity getGameEntity() {
+    public IGameConfigurableEntity getGameEntity() {
         return gameEntity;
     }
 }

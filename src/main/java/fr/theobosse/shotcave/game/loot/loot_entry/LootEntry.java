@@ -2,15 +2,15 @@ package fr.theobosse.shotcave.game.loot.loot_entry;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootEntry;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2d;
-import org.joml.Vector2i;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -39,16 +39,17 @@ abstract class LootEntry implements ILootEntry {
     public abstract ItemStack getItemStack(IGame game);
 
     @Override
-    public ArrayList<Item> dropItems(IGame game, Location location, boolean showNametags) {
-        ArrayList<Item> drops = new ArrayList<>();
+    public ArrayList<IGameEntity> dropItems(IGame game, Location location, boolean showNametags) {
+        ArrayList<IGameEntity> drops = new ArrayList<>();
 
         assert location.getWorld() != null;
         ItemStack itemStack = this.getItemStack(game);
         Item item = location.getWorld().dropItem(location, itemStack);
         item.setGlowing(true);
         item.teleport(location.clone().add(0.5, 0.5, 0.5));
+        IGameEntity gameItem = EntityManager.getGameEntityStatic(item, game);
 
-        drops.add(item);
+        drops.add(gameItem);
         return drops;
     }
 

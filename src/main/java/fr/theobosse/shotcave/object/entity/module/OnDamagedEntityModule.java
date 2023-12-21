@@ -3,13 +3,13 @@ package fr.theobosse.shotcave.object.entity.module;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.object.entity.module.custom.Phase;
+import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
 public class OnDamagedEntityModule extends GameEntityModule {
-    private Phase phase;
+    private ModuleContainer moduleContainer;
     private boolean cancel;
     private int damage;
 
@@ -24,7 +24,7 @@ public class OnDamagedEntityModule extends GameEntityModule {
 
         this.cancel = section.getBoolean("cancel", false);
         this.damage = section.getInt("damage", -1);
-        this.phase = new Phase(section, blacklist);
+        this.moduleContainer = new ModuleContainer(section, blacklist);
     }
 
     @Override
@@ -33,6 +33,6 @@ public class OnDamagedEntityModule extends GameEntityModule {
         if (damage > 0)
             event.setDamage(damage);
 
-        phase.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameLivingEntity())));
+        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameLivingEntity())));
     }
 }

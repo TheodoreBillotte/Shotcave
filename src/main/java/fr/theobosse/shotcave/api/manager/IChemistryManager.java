@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.chemistry.ChemistryReaction;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -24,5 +24,5 @@ public interface IChemistryManager {
     void addReaction(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences);
 
     void forAllReactions(Consumer<ChemistryReaction> function);
-    void applyReaction(IGameEntity gameEntity, Element baseReactant, Element outsideReactant);
+    void applyReaction(IGameConfigurableEntity gameEntity, Element baseReactant, Element outsideReactant);
 }

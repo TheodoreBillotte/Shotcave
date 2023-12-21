@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.manager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.chemistry.*;
 import fr.theobosse.shotcave.api.manager.IChemistryManager;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
 import fr.theobosse.shotcave.chemistry.consequences.ExplosionConsequence;
@@ -112,7 +112,7 @@ public class ChemistryManager implements IChemistryManager {
         }
     }
 
-    public static void applyReactionStatic(IGameEntity gameEntity, Element baseReactant, Element outsideReactant) {
+    public static void applyReactionStatic(IGameConfigurableEntity gameEntity, Element baseReactant, Element outsideReactant) {
         ArrayList<ReactionConsequence> consequences = getConsequencesStatic(baseReactant, outsideReactant);
         if (consequences == null)
             return;
@@ -306,7 +306,7 @@ public class ChemistryManager implements IChemistryManager {
     }
 
     @Override
-    public void applyReaction(IGameEntity gameEntity, Element baseReactant, Element outsideReactant) {
+    public void applyReaction(IGameConfigurableEntity gameEntity, Element baseReactant, Element outsideReactant) {
         ChemistryManager.applyReactionStatic(gameEntity, baseReactant, outsideReactant);
     }
 }

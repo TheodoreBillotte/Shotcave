@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
@@ -21,7 +22,6 @@ import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -113,23 +113,23 @@ public class MobConfig implements IMobConfig {
         this.icon = config.contains("icon") ? LootTableManager.getItemFromLootEntry(config.getConfigurationSection("icon")) : null;
     }
 
-    public IGameEntity spawn(Location loc, IGame game) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game) {
         return spawn(loc, game, false, null);
     }
 
-    public IGameEntity spawn(Location loc, IGame game, boolean isImportant) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isImportant) {
         return spawn(loc, game, false, null, isImportant);
     }
 
-    public IGameEntity spawn(Location loc, IGame game, LivingEntity summoner) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, LivingEntity summoner) {
         return spawn(loc, game, false, summoner);
     }
 
-    public IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
         return spawn(loc, game, isBoss, summoner, false);
     }
 
-    public IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         if (loc.getWorld() == null)
             return null;
 
@@ -144,7 +144,7 @@ public class MobConfig implements IMobConfig {
             spawnedEntity = loc.getWorld().spawnEntity(loc, entityType, false);
 
         try {
-            IGameEntity propertiesAssigned = assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
+            IGameConfigurableEntity propertiesAssigned = assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
 
             // Call the event
             GameEntitySpawnEvent event = new GameEntitySpawnEvent(propertiesAssigned);
@@ -159,7 +159,7 @@ public class MobConfig implements IMobConfig {
         }
     }
 
-    protected IGameEntity assignProperties(Entity entity, @Nullable IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) throws NotAGameEntityException {
+    protected IGameConfigurableEntity assignProperties(Entity entity, IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) throws NotAGameEntityException {
         DataContainer dataContainer = new DataContainer(entity);
 
         dataContainer.setString("type", "enemy");
@@ -178,7 +178,6 @@ public class MobConfig implements IMobConfig {
         dataContainer.setBoolean("is-alive", true);
         if (game != null) {
             dataContainer.setString("game", game.getHost().getName());
-            game.getEntities().add(entity);
         } else {
             dataContainer.setString("game", "[null]");
         }
@@ -187,7 +186,7 @@ public class MobConfig implements IMobConfig {
         // Return if player
         ///////////////////////////////////////////////////
         if (entity instanceof Player)
-            return EntityManager.getGameEntityStatic(entity);
+            return (IGameConfigurableEntity) ShotcaveGameManager.getGameEntityStatic(entity);
 
         // Baby / adult
         if (entity instanceof Ageable ageable) {
@@ -242,9 +241,10 @@ public class MobConfig implements IMobConfig {
         IGameEntity gameEntity = EntityManager.getGameEntityStatic(entity);
         if (gameEntity == null)
             throw new NotAGameEntityException("Entity '" + entity.getType() + "' is not a GameEntity");
+        gameEntity.getGame().addEntity(gameEntity);
 
         if (!(gameEntity instanceof GameLivingEntity gameLivingEntity))
-            return gameEntity;
+            return (IGameConfigurableEntity) gameEntity;
         LivingEntity livingEnt = gameLivingEntity.getLivingEntity();
 
         livingEnt.setInvisible(this.isInvisible);
@@ -272,7 +272,7 @@ public class MobConfig implements IMobConfig {
         if (this.passengerId != null) {
             IMobConfig passengerEnemy = MobConfigManager.getMobConfigStatic(this.passengerId);
             if (passengerEnemy != null) {
-                IGameEntity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
+                IGameConfigurableEntity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
                 entity.addPassenger(passenger.getEntity());
             } else {
                 LoggerUtil.warning("Enemy.spawn: passenger for enemy '" + this.name + "' cannot be found ('" + this.passengerId + "')");
@@ -287,7 +287,7 @@ public class MobConfig implements IMobConfig {
         if (this.showHP)
             gameLivingEntity.initHPBar();
 
-        return gameEntity;
+        return gameLivingEntity;
     }
 
     public ConfigurationSection getSection() {

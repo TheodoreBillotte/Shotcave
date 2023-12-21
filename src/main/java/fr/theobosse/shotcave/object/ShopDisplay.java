@@ -3,11 +3,13 @@ package fr.theobosse.shotcave.object;
 import fr.theobosse.shotcave.api.event.player.GamePlayerBuyEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
-import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -35,18 +37,18 @@ public class ShopDisplay {
     public ShopDisplay() {
     }
 
-    public static Entity spawn(IGame game, Location loc, ILootTableContainer lootTable, int price) {
+    public static IGameEntity spawn(IGame game, Location loc, ILootTableContainer lootTable, int price) {
         World world = loc.getWorld();
         assert world != null;
 
         Location bufferLoc = new Location(loc.getWorld(), 0, 30000, 0);
-        ArrayList<Item> items = lootTable.dropRandomItems(game, bufferLoc, false);
+        ArrayList<IGameEntity> items = lootTable.dropRandomItems(game, bufferLoc, false);
         Item item;
         if (items.isEmpty()) {
             item = world.dropItem(bufferLoc, new ItemStack(Material.BARRIER));
             LoggerUtil.warning("ShopDisplay.spawn: the loot table '" + lootTable.getName() + "' dropped nothing, defaulting to a barrier item");
         } else {
-            item = items.get(0);
+            item = (Item) items.get(0).getEntity();
             for (int i = 2; i < items.size(); i++) {
                 items.get(i).remove();
             }
@@ -72,15 +74,17 @@ public class ShopDisplay {
             if (name != null) itemName = name;
         }
 
-        ArmorStand nameText = DisplayText.spawnFollowingText(item, new Vector3d(0, 0.65, 0), itemName);
-        ArmorStand priceText = DisplayText.spawnFollowingText(item, new Vector3d(0, 0.4, 0), Text.format("money.label", price));
-
+        itemData.setString("game", game.getName());
         itemData.setBoolean("is-shopdisplay", true);
         itemData.setBoolean("is-sold", false);
         itemData.setInt("price", price);
+
+        IGameEntity gameItem = EntityManager.getGameEntityStatic(item);
+        ArmorStand nameText = DisplayText.spawnFollowingText(gameItem, new Vector3d(0, 0.65, 0), itemName);
+        ArmorStand priceText = DisplayText.spawnFollowingText(gameItem, new Vector3d(0, 0.4, 0), Text.format("money.label", price));
         itemData.setString("name-armor-stand-id", nameText.getUniqueId().toString());
         itemData.setString("price-armor-stand-id", priceText.getUniqueId().toString());
-        return item;
+        return gameItem;
     }
 
     public static boolean isShopDisplay(@Nullable Entity entity) {

@@ -2,9 +2,9 @@ package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.object.entity.module.custom.Phase;
+import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
@@ -12,7 +12,7 @@ import java.util.List;
 
 public class BranchEntityModule extends GameEntityUpdateModule {
 
-    List<Phase> branches = new ArrayList<>();
+    List<ModuleContainer> branches = new ArrayList<>();
 
     public BranchEntityModule(ConfigurationSection section) {
         super(section);
@@ -22,7 +22,7 @@ public class BranchEntityModule extends GameEntityUpdateModule {
     public void onLoad() {
         ConfigurationSection section = getSection();
 
-        section.getKeys(false).forEach(key -> branches.add(new Phase(section.getConfigurationSection(key))));
+        section.getKeys(false).forEach(key -> branches.add(new ModuleContainer(section.getConfigurationSection(key))));
     }
 
     @Override
@@ -56,7 +56,7 @@ public class BranchEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity) {
         branches.forEach(branch -> branch.getUpdateModules().forEach(module -> module.onUpdate(gameEntity)));
     }
 }

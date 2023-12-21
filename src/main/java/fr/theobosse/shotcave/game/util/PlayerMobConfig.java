@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.game.util;
 
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
@@ -156,27 +156,27 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public IGameEntity spawn(Location loc, IGame game) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game) {
         return null;
     }
 
     @Override
-    public IGameEntity spawn(Location loc, IGame game, boolean isImportant) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isImportant) {
         return null;
     }
 
     @Override
-    public IGameEntity spawn(Location loc, IGame game, LivingEntity summoner) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, LivingEntity summoner) {
         return null;
     }
 
     @Override
-    public IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
         return null;
     }
 
     @Override
-    public IGameEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
         return null;
     }
 

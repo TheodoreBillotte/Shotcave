@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.object.collectible.*;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -81,12 +82,12 @@ public class CollectibleManager {
         return collectibles.get("ammo").getItemStack();
     }
 
-    public static Item spawnAmmoItem(IGame game, Location location, int amount) {
+    public static IGameEntity spawnAmmoItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("ammo");
         return collectibles.get("ammo").spawnItem(game, location, amount);
     }
 
-    public static Item dropAmmoItem(IGame game, Location location, int amount) {
+    public static IGameEntity dropAmmoItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("ammo");
         return collectibles.get("ammo").dropItem(game, location, amount);
     }
@@ -96,12 +97,12 @@ public class CollectibleManager {
         return collectibles.get("health").getItemStack();
     }
 
-    public static Item spawnHealthItem(IGame game, Location location, int amount) {
+    public static IGameEntity spawnHealthItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("health");
         return collectibles.get("health").spawnItem(game, location, amount);
     }
 
-    public static Item dropHealthItem(IGame game, Location location, int amount) {
+    public static IGameEntity dropHealthItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("health");
         return collectibles.get("health").dropItem(game, location, amount);
     }
@@ -111,12 +112,12 @@ public class CollectibleManager {
         return collectibles.get("money").getItemStack(amount);
     }
 
-    public static Item spawnMoneyItem(IGame game, Location location, int amount) {
+    public static IGameEntity spawnMoneyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("money");
         return collectibles.get("money").spawnItem(game, location, amount);
     }
 
-    public static Item dropMoneyItem(IGame game, Location location, int amount) {
+    public static IGameEntity dropMoneyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("money");
         return collectibles.get("money").dropItem(game, location, amount);
     }
@@ -126,7 +127,7 @@ public class CollectibleManager {
         return collectibles.get("key").getItemStack(amount);
     }
 
-    public static Item dropKeyItem(IGame game, Location location, int amount) {
+    public static IGameEntity dropKeyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("key");
         return collectibles.get("key").dropItem(game, location, amount);
     }
@@ -136,7 +137,7 @@ public class CollectibleManager {
         return collectibles.get("item").getItemStack();
     }
 
-    public static Item dropCollectibleItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
+    public static IGameEntity dropCollectibleItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("item");
         return collectibles.get("item").dropItem(game, location, 1, itemStack, showNameTags);
     }
@@ -146,7 +147,7 @@ public class CollectibleManager {
         assert collectibles.containsKey("armor");
         return collectibles.get("armor").getItemStack(amount);
     }
-    public static Item dropArmorItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
+    public static IGameEntity dropArmorItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("armor");
         return collectibles.get("armor").dropItem(game, location, 1, itemStack, showNameTags);
     }

@@ -99,60 +99,70 @@ public class DataContainer implements IDataContainer {
     public int getInt(String data) {
         return get(data, PersistentDataType.INTEGER);
     }
+
     public double getDouble(String data) {
         return get(data, PersistentDataType.DOUBLE);
     }
+
     public long getLong(String data) {
         return get(data, PersistentDataType.LONG);
     }
+
     public float getFloat(String data) {
         return get(data, PersistentDataType.FLOAT);
     }
+
     public String getString(String data) {
         return get(data, PersistentDataType.STRING);
     }
+
     public String[] getStringArray(String data) {
         String string = get(data, PersistentDataType.STRING);
-        if (string.length() == 0)
+        if (string.isEmpty())
             return new String[]{};
         return string.split("\\$");
     }
+
     public DataContainer getDataContainer(String data) {
         return new DataContainer(get(data, PersistentDataType.TAG_CONTAINER));
     }
+
     public List<IDataContainer> getDataContainerArray(String data) {
         PersistentDataContainer[] persistentDataContainers = get(data, PersistentDataType.TAG_CONTAINER_ARRAY);
         return Arrays.stream(persistentDataContainers).map(
                 persistentDataContainer -> (IDataContainer) new DataContainer(persistentDataContainer)
         ).toList();
     }
+
     @Override
     public boolean getBoolean(String data) {
-        return get(data, PersistentDataType.BOOLEAN);
+        return containsBoolean(data) && get(data, PersistentDataType.BOOLEAN);
     }
-
-    /////
 
     public int getInt(String data, int defaultValue) {
         if (!containsInt(data))
             return defaultValue;
         return get(data, PersistentDataType.INTEGER);
     }
+
     public double getDouble(String data, double defaultValue) {
         if (!containsDouble(data))
             return defaultValue;
         return get(data, PersistentDataType.DOUBLE);
     }
+
     public long getLong(String data, long defaultValue) {
         if (!containsLong(data))
             return defaultValue;
         return get(data, PersistentDataType.LONG);
     }
+
     public float getFloat(String data, float defaultValue) {
         if (!containsFloat(data))
             return defaultValue;
         return get(data, PersistentDataType.FLOAT);
     }
+
     public String getString(String data, String defaultValue) {
         if (!containsString(data))
             return defaultValue;
@@ -164,16 +174,19 @@ public class DataContainer implements IDataContainer {
             return defaultValue;
         return getStringArray(data);
     }
+
     public DataContainer getDataContainer(String data, DataContainer defaultValue) {
         if (!containsDataContainer(data))
             return defaultValue;
         return getDataContainer(data);
     }
+
     public List<IDataContainer> getDataContainerArray(String data, List<IDataContainer> defaultValue) {
         if (!containsDataContainerArray(data))
             return defaultValue;
         return getDataContainerArray(data);
     }
+
     public boolean getBoolean(String data, boolean defaultValue) {
         if (!containsBoolean(data))
             return defaultValue;
@@ -203,12 +216,15 @@ public class DataContainer implements IDataContainer {
     public void setFloat(String data, float value) {
         set(data, PersistentDataType.FLOAT, value);
     }
+
     public void setLong(String data, long value) {
         set(data, PersistentDataType.LONG, value);
     }
+
     public void setString(String data, String value) {
         set(data, PersistentDataType.STRING, value);
     }
+
     public void setStringArray(String data, Collection<String> values) {
         set(data, PersistentDataType.STRING, String.join("$", values));
     }
@@ -220,6 +236,7 @@ public class DataContainer implements IDataContainer {
     public void setDataContainer(String data, IDataContainer value) {
         set(data, PersistentDataType.TAG_CONTAINER, value.getContainer());
     }
+
     public void setDataContainerArray(String data, Collection<IDataContainer> values) {
         // "This is so much verbose that is hurts me inside." – Natix, from StackOverflow
         PersistentDataContainer[] persistentDataContainers = (PersistentDataContainer[]) values.stream().map(IDataContainer::getContainer).toArray();
@@ -239,6 +256,7 @@ public class DataContainer implements IDataContainer {
     public boolean containsFloat(String name) {
         return contains(name, PersistentDataType.FLOAT);
     }
+
     public boolean containsLong(String name) {
         return contains(name, PersistentDataType.LONG);
     }
@@ -246,6 +264,7 @@ public class DataContainer implements IDataContainer {
     public boolean containsString(String name) {
         return contains(name, PersistentDataType.STRING);
     }
+
     public boolean containsStringArray(String name) {
         return contains(name, PersistentDataType.STRING);
     }
@@ -253,9 +272,11 @@ public class DataContainer implements IDataContainer {
     public boolean containsBoolean(String name) {
         return contains(name, PersistentDataType.BOOLEAN);
     }
+
     public boolean containsDataContainer(String name) {
         return contains(name, PersistentDataType.TAG_CONTAINER);
     }
+
     public boolean containsDataContainerArray(String name) {
         return contains(name, PersistentDataType.TAG_CONTAINER_ARRAY);
     }

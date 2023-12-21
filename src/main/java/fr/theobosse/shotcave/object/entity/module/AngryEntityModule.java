@@ -3,15 +3,15 @@ package fr.theobosse.shotcave.object.entity.module;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.object.entity.module.custom.Phase;
+import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class AngryEntityModule extends GameEntityUpdateModule {
 
     public static final String ANGRY_PROPERTY = "angry";
-    public Phase phase = new Phase();
+    public ModuleContainer moduleContainer = new ModuleContainer();
 
     public AngryEntityModule(ConfigurationSection section) {
         super(section);
@@ -20,7 +20,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection();
-        phase = new Phase(section);
+        moduleContainer = new ModuleContainer(section);
     }
 
     @Override
@@ -37,7 +37,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
             return;
         }
 
-        phase.getModules().forEach(module -> module.onTargetChanged(event));
+        moduleContainer.getModules().forEach(module -> module.onTargetChanged(event));
     }
 
     @Override
@@ -46,22 +46,22 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data) && event.getDamage() > 0) {
             setAngry(data, true);
             event.getGameLivingEntity().setShowHP(true);
-            phase.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameEntity())));
+            moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameEntity())));
         }
 
         if (!isAngry(data))
             return;
 
-        phase.getModules().forEach(module -> module.onDamaged(event));
+        moduleContainer.getModules().forEach(module -> module.onDamaged(event));
     }
 
     @Override
-    public void onUpdate(IGameEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity) {
         IDataContainer data = gameEntity.getDataContainer();
         if (!isAngry(data))
             return;
 
-        phase.getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
+        moduleContainer.getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
     }
 
     @Override
@@ -70,7 +70,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        phase.getModules().forEach(module -> module.onDamagingGameLivingEntity(event));
+        moduleContainer.getModules().forEach(module -> module.onDamagingGameLivingEntity(event));
     }
 
     @Override
@@ -79,7 +79,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        phase.getModules().forEach(module -> module.onDamagingGamePlayer(event));
+        moduleContainer.getModules().forEach(module -> module.onDamagingGamePlayer(event));
     }
 
     @Override
@@ -88,7 +88,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        phase.getModules().forEach(module -> module.onDeath(event));
+        moduleContainer.getModules().forEach(module -> module.onDeath(event));
     }
 
     private void setAngry(IDataContainer data, boolean isAngry) {

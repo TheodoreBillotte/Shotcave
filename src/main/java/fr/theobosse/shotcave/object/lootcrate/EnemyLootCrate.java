@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.object.lootcrate;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
@@ -39,13 +39,13 @@ public class EnemyLootCrate extends BlockLootCrate {
         GameMath math = new GameMath(game);
         int number = math.randInt(spawnNumberRange.x, spawnNumberRange.y);
         for (int i = 0; i < number; i++) {
-            IGameEntity spawned = this.spawnEnemy(block, opener, game);
+            IGameConfigurableEntity spawned = this.spawnEnemy(block, opener, game);
             if (spawned != null)
-                game.addEntity(spawned.getEntity());
+                game.addEntity(spawned);
         }
     }
 
-    protected IGameEntity spawnEnemy(Block block, LivingEntity crateOpener, IGame game) {
+    protected IGameConfigurableEntity spawnEnemy(Block block, LivingEntity crateOpener, IGame game) {
         return this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5), game, crateOpener); // ADD GAME?
     }
 }

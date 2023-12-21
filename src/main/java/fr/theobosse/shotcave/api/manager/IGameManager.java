@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -25,4 +26,5 @@ public interface IGameManager {
     void addPlayer(IGamePlayer player);
     void removePlayer(IGamePlayer player);
 
+    IGameEntity getGameEntity(Entity entity);
 }

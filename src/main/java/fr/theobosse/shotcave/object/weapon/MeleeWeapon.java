@@ -1,10 +1,11 @@
 package fr.theobosse.shotcave.object.weapon;
 
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -60,11 +61,11 @@ public class MeleeWeapon extends Weapon {
     public void onMeleeAttack(@NotNull Player player, @Nullable Damageable victim, double damage) {
         super.onMeleeAttack(player, victim, damage);
 
-        IGameEntity gameEntity = EntityManager.getGameEntityStatic(victim);
+        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(victim);
         if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
             return;
 
-        this.applyEffectsToVictim(EntityManager.getGameLivingEntityStatic(player), gameLivingEntity);
+        this.applyEffectsToVictim(ShotcaveGameManager.getGameLivingEntityStatic(player), gameLivingEntity);
     }
 
     @Override

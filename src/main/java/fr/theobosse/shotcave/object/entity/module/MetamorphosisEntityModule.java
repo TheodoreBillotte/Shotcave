@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
@@ -35,7 +35,7 @@ public class MetamorphosisEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onSpawn(GameEntitySpawnEvent event) {
-        IGameEntity gameEntity = event.getGameEntity();
+        IGameConfigurableEntity gameEntity = event.getGameEntity();
         Entity entity = gameEntity.getEntity();
 
         if (!(gameEntity instanceof IGameLivingEntity livingEntity))

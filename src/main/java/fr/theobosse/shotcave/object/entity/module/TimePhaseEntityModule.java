@@ -3,9 +3,9 @@ package fr.theobosse.shotcave.object.entity.module;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.object.entity.module.custom.Phase;
+import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
@@ -15,7 +15,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
 
     private final String PHASE_PROPERTY = "time-phase";
 
-    private final List<Phase> phases = new ArrayList<>();
+    private final List<ModuleContainer> moduleContainers = new ArrayList<>();
     private int phaseDelay;
 
     public TimePhaseEntityModule(ConfigurationSection section) {
@@ -26,7 +26,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     public void onLoad() {
         this.phaseDelay = getSection().getInt("phase-delay", 20);
 
-        phases.clear();
+        moduleContainers.clear();
         for (String key : getSection().getKeys(false)) {
             if (key.equals("phase-delay")) continue;
 
@@ -34,7 +34,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
             if (phaseSection == null)
                 continue;
 
-            phases.add(new Phase(phaseSection));
+            moduleContainers.add(new ModuleContainer(phaseSection));
         }
     }
 
@@ -44,51 +44,51 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
         event.getGameEntity().getEntity().setTicksLived(1);
         setPhase(data, 0);
 
-        phases.get(0).getModules().forEach(module -> module.onSpawn(event));
+        moduleContainers.get(0).getModules().forEach(module -> module.onSpawn(event));
     }
 
     @Override
-    public void onUpdate(IGameEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity) {
         IDataContainer data = gameEntity.getDataContainer();
         int currentPhase = getPhase(data);
 
         if (gameEntity.getEntity().getTicksLived() % phaseDelay == 0) {
-            currentPhase = (currentPhase + 1) % phases.size();
+            currentPhase = (currentPhase + 1) % moduleContainers.size();
             setPhase(data, currentPhase);
-            phases.get(currentPhase).getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));
+            moduleContainers.get(currentPhase).getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));
         }
 
-        phases.get(currentPhase).getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
+        moduleContainers.get(currentPhase).getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
     }
 
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        phases.get(getPhase(data)).getModules().forEach(module -> module.onDamaged(event));
+        moduleContainers.get(getPhase(data)).getModules().forEach(module -> module.onDamaged(event));
     }
 
     @Override
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        phases.get(getPhase(data)).getModules().forEach(module -> module.onTargetChanged(event));
+        moduleContainers.get(getPhase(data)).getModules().forEach(module -> module.onTargetChanged(event));
     }
 
     @Override
     public void onDeath(GameLivingEntityDeathEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        phases.get(getPhase(data)).getModules().forEach(module -> module.onDeath(event));
+        moduleContainers.get(getPhase(data)).getModules().forEach(module -> module.onDeath(event));
     }
 
     @Override
     public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        phases.get(getPhase(data)).getModules().forEach(module -> module.onDamagingGameLivingEntity(event));
+        moduleContainers.get(getPhase(data)).getModules().forEach(module -> module.onDamagingGameLivingEntity(event));
     }
 
     @Override
     public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        phases.get(getPhase(data)).getModules().forEach(module -> module.onDamagingGamePlayer(event));
+        moduleContainers.get(getPhase(data)).getModules().forEach(module -> module.onDamagingGamePlayer(event));
     }
 
     public int getPhase(IDataContainer data) {

@@ -15,15 +15,17 @@ import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.object.IArmor;
 import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.exception.NotAGameConfigurableEntityException;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.exception.NotAGameLivingEntityException;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
-import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -53,10 +55,10 @@ import java.util.function.Consumer;
 
 import static fr.theobosse.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
 
-public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
+public class GameLivingEntity extends GameConfigurableEntity implements IGameLivingEntity {
     private final LivingEntity livingEntity;
 
-    public GameLivingEntity(Entity entity) throws NotAGameEntityException {
+    public GameLivingEntity(Entity entity) throws NotAGameEntityException, NotAGameConfigurableEntityException {
         super(entity);
 
         if (!(entity instanceof LivingEntity livingEntity))
@@ -66,7 +68,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         this.livingEntity = livingEntity;
     }
 
-    public GameLivingEntity(Entity entity, IGame game) throws NotAGameEntityException {
+    public GameLivingEntity(Entity entity, IGame game) throws NotAGameEntityException, NotAGameConfigurableEntityException {
         super(entity, game);
 
         if (!(entity instanceof LivingEntity livingEntity))
@@ -114,8 +116,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
                 return false;
         }
 
-        IGameEntity gameEntity = EntityManager.getGameEntityStatic(attacker);
-        return gameEntity != null && gameEntity.isAlly() != isAlly();
+        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(attacker);
+        if (!(gameEntity instanceof IGameConfigurableEntity entity))
+            return false;
+
+        return entity.isAlly() != isAlly();
     }
 
     @Override
@@ -196,11 +201,11 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         }
 
         data.setBoolean("is-alive", false);
-        List<Item> loots = getLootTableManager().dropRandomItems(game, entity.getLocation().add(.5, 0, .5));
+        List<IGameEntity> loots = getLootTableManager().dropRandomItems(game, entity.getLocation().add(.5, 0, .5));
 
         if (game != null) {
-            game.getEntities().removeIf(e -> e.getUniqueId().equals(entity.getUniqueId()) || e.isDead());
-            game.getEntities().addAll(loots);
+            game.removeEntity(this);
+            game.addAllEntities(loots);
 
             if (isBoss())
                 game.removeBoss(this);
@@ -464,7 +469,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             return;
         }
 
-        IGameLivingEntity enemy = EntityManager.getGameLivingEntityStatic(attacker);
+        IGameLivingEntity enemy = ShotcaveGameManager.getGameLivingEntityStatic(attacker);
         IGamePlayer gamePlayer = enemy instanceof IGamePlayer ? (IGamePlayer) enemy : null;
         if (enemy != null) {
             // Call entity damage entity event
@@ -530,7 +535,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
         }
 
         if (reason == DamageReason.MELEE || reason == DamageReason.MELEE_WEAK || reason == DamageReason.ENTITY_MELEE) {
-            IGameLivingEntity gameAttacker = EntityManager.getGameLivingEntityStatic(attacker);
+            IGameLivingEntity gameAttacker = ShotcaveGameManager.getGameLivingEntityStatic(attacker);
             if (gameAttacker != null) {
                 // Revenge armor effects
                 this.applyRandomArmorRevengeEffects(gameAttacker);
@@ -617,7 +622,7 @@ public class GameLivingEntity extends GameEntity implements IGameLivingEntity {
             // Use an armor stand to show invisible mobs' HP
             LivingEntity livingEntity = this.getLivingEntity();
             livingEntity.setInvisible(true);
-            DisplayText.spawnFollowingText(livingEntity, new Vector3d(0, livingEntity.getHeight(), 0), " ",
+            DisplayText.spawnFollowingText(this, new Vector3d(0, livingEntity.getHeight(), 0), " ",
                     armorStand -> armorStand.setCustomName(livingEntity.getCustomName()));
         }
     }

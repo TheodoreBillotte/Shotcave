@@ -2,12 +2,10 @@ package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.game.GameState;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.game.Game;
-import fr.theobosse.shotcave.game.GameDebug;
 import fr.theobosse.shotcave.game.GameStructure;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -17,7 +15,6 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -193,15 +190,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        game.getEntities().forEach(Entity::remove);
-        game.getEntities().clear();
-        game.setRemainingMobs(0);
-
-        if (game.getBosses() != null) {
-            game.getBosses().forEach(IGameEntity::remove);
-            game.getBosses().clear();
-        }
-
+        game.clearMobs();
         player.sendMessage(Text.get("command.game.cleared"));
     }
 

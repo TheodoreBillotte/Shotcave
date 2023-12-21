@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
@@ -62,7 +62,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
 
             String id = args[0];
             IMobConfig enemy = MobConfigManager.getMobConfigStatic(id);
-            IGameEntity entity;
+            IGameConfigurableEntity entity;
 
             if (enemy == null) {
                 player.sendMessage("§cEnemy '" + id + "' not found.");

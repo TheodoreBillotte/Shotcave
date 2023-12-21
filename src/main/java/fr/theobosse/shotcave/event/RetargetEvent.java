@@ -1,9 +1,11 @@
 package fr.theobosse.shotcave.event;
 
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
+import fr.theobosse.shotcave.api.object.entity.IGameAlly;
+import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
-import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.GameUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
@@ -18,7 +20,7 @@ public class RetargetEvent implements Listener {
     public void onRetarget(EntityTargetLivingEntityEvent event) {
         Entity entity = event.getEntity();
         Entity target = event.getTarget();
-        IGameLivingEntity gameEntity = EntityManager.getGameLivingEntityStatic(entity);
+        IGameLivingEntity gameEntity = ShotcaveGameManager.getGameLivingEntityStatic(entity);
 
         if (target == null || gameEntity == null || !gameEntity.isEnemy())
             return;
@@ -38,12 +40,17 @@ public class RetargetEvent implements Listener {
     @EventHandler
     public void onAllyRetarget(GameLivingEntityChangeTargetEvent event) {
         IGameLivingEntity gameEntity = event.getGameLivingEntity();
-        if (gameEntity == null || !gameEntity.isAlly())
+        if (!(gameEntity instanceof IGameAlly ally) || !(gameEntity.getLivingEntity() instanceof Mob mob))
             return;
 
         Entity target = event.getTarget();
-        IGameEntity gameEntityTarget = EntityManager.getGameEntityStatic(target);
-        if (gameEntityTarget != null && gameEntityTarget.isAlly() && gameEntity.getLivingEntity() instanceof Mob mob)
+        IGameEntity gameEntityTarget = event.getGame().getEntity(target);
+
+        if (!(gameEntityTarget instanceof IGameEnemy)) {
             mob.setTarget(GameUtil.getNearestAttackableEnemy(mob, gameEntity.getMobConfig().getRange()).getLivingEntity());
+        }
+        if (mob.getTarget() == null && ally.getSummoner() != null) {
+            mob.setTarget(ally.getSummoner().getLivingEntity());
+        }
     }
 }

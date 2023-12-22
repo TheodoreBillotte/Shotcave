@@ -45,7 +45,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         IDataContainer data = event.getGameEntity().getDataContainer();
         if (!isAngry(data) && event.getDamage() > 0) {
             setAngry(data, true);
-            event.getGameLivingEntity().setShowHP(true);
+            event.getGameLivingEntity().setShowHealth(true);
             moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameEntity())));
         }
 

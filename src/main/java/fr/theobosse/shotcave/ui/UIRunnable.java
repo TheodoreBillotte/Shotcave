@@ -38,6 +38,8 @@ public class UIRunnable extends BukkitRunnable {
         Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
         for (Player player : playerList) {
             IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+            if (gamePlayer == null)
+                continue;
 
             // Being a ghost overwrites everything
             StringBuilder message = new StringBuilder();
@@ -61,7 +63,7 @@ public class UIRunnable extends BukkitRunnable {
                 player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.you-are-ghost")));
             }
 
-            int ammo = Gun.getAmmo(player);
+            int ammo = Gun.getAmmo(gamePlayer);
             if (ammo != -1) {
                 if (ammo == 0) {
                     player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.ammo-none")));

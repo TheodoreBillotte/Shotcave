@@ -1,6 +1,8 @@
 package fr.theobosse.shotcave.game.util;
 
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
@@ -11,7 +13,6 @@ import fr.theobosse.shotcave.tool.EntityUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -19,9 +20,11 @@ import java.util.ArrayList;
 
 public class PlayerMobConfig implements IMobConfig {
     private final Player player;
+    private final IGamePlayer gamePlayer;
 
-    public PlayerMobConfig(Player player) {
+    public PlayerMobConfig(Player player, IGamePlayer gamePlayer) {
         this.player = player;
+        this.gamePlayer = gamePlayer;
     }
 
     @Override
@@ -166,17 +169,17 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public IGameConfigurableEntity spawn(Location loc, IGame game, LivingEntity summoner) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, IGameEntity summoner) {
         return null;
     }
 
     @Override
-    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner) {
         return null;
     }
 
     @Override
-    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner, boolean isImportant) {
         return null;
     }
 

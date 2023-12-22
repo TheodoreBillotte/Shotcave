@@ -3,12 +3,10 @@ package fr.theobosse.shotcave.config;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.object.entity.IGameAlly;
-import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.api.object.entity.IMobConfig;
+import fr.theobosse.shotcave.api.object.entity.*;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.theobosse.shotcave.exception.NotAGameConfigurableEntityException;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.game.loot.LootTableManager;
@@ -22,7 +20,6 @@ import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.ConfigurationSection;
@@ -67,7 +64,6 @@ public class MobConfig implements IMobConfig {
     private final ItemStack icon;
 
     public MobConfig(ConfigurationSection config) {
-        Particle particleValue;
         this.section = config;
 
         this.id = config.getCurrentPath();
@@ -94,7 +90,7 @@ public class MobConfig implements IMobConfig {
 
         this.isHeadshottable = config.getBoolean("is-headshottable", false);
         this.requiresHeadshot = config.getBoolean("requires-headshot", false);
-        this.headSize = config.getDouble("head-size", 0.25);
+        this.headSize = config.getDouble("head-size", 0.5);
 
         this.elements = ChemistryManager.getElementsStatic(config.getStringList("elements"));
 
@@ -121,15 +117,15 @@ public class MobConfig implements IMobConfig {
         return spawn(loc, game, false, null, isImportant);
     }
 
-    public IGameConfigurableEntity spawn(Location loc, IGame game, LivingEntity summoner) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, IGameEntity summoner) {
         return spawn(loc, game, false, summoner);
     }
 
-    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner) {
         return spawn(loc, game, isBoss, summoner, false);
     }
 
-    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant) {
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner, boolean isImportant) {
         if (loc.getWorld() == null)
             return null;
 
@@ -159,34 +155,39 @@ public class MobConfig implements IMobConfig {
         }
     }
 
-    protected IGameConfigurableEntity assignProperties(Entity entity, IGame game, boolean isBoss, @Nullable LivingEntity summoner, boolean isImportant) throws NotAGameEntityException {
-        DataContainer dataContainer = new DataContainer(entity);
+    protected IGameConfigurableEntity assignProperties(Entity entity, IGame game, boolean isBoss, @Nullable IGameEntity summoner, boolean isImportant) throws NotAGameEntityException {
+        if (game == null) {
+            LoggerUtil.warning("Enemy.spawn: game is null");
+            return null;
+        }
 
+        DataContainer dataContainer = new DataContainer(entity);
+        dataContainer.setString("game", game.getName());
         dataContainer.setString("type", "enemy");
         dataContainer.setString("id", id);
-        dataContainer.setDouble("health", health);
-        dataContainer.setDouble("max-health", health);
-        dataContainer.setBoolean("is-boss", isBoss);
-        dataContainer.setBoolean("show-hp", this.showHP);
-        dataContainer.setBoolean("has-shown-hp", false);
-
-        dataContainer.setBoolean("is-shooter", false);
-        dataContainer.setInt("gun-cooldown", 0);
 
         dataContainer.setStringArray("effects", new ArrayList<>());
 
-        dataContainer.setBoolean("is-alive", true);
-        if (game != null) {
-            dataContainer.setString("game", game.getHost().getName());
-        } else {
-            dataContainer.setString("game", "[null]");
+        IGameEntity e = EntityManager.getGameEntityStatic(entity);
+        if (!(e instanceof IGameConfigurableEntity gameEntity))
+            throw new NotAGameConfigurableEntityException("Entity '" + entity.getType() + "' is not a GameEntity");
+        gameEntity.getGame().addEntity(gameEntity);
+
+        // Important enemies count towards the enemy count
+        gameEntity.setImportant(isImportant);
+        gameEntity.setBoss(isBoss);
+        if (isImportant) {
+            game.addLevelSpawnedMobs(1);
+            game.addRemainingMobs(1);
         }
+
+        if (entity instanceof Player)
+            return (IGameConfigurableEntity) ShotcaveGameManager.getGameEntityStatic(entity);
+
 
         ///////////////////////////////////////////////////
         // Return if player
         ///////////////////////////////////////////////////
-        if (entity instanceof Player)
-            return (IGameConfigurableEntity) ShotcaveGameManager.getGameEntityStatic(entity);
 
         // Baby / adult
         if (entity instanceof Ageable ageable) {
@@ -219,36 +220,27 @@ public class MobConfig implements IMobConfig {
         }
 
         // Fang summoner
-        if (entity instanceof EvokerFangs fangs && summoner != null) {
-            fangs.setOwner(summoner);
-        }
-
-        // Important enemies count towards the enemy count
-        dataContainer.setBoolean("is-important", isImportant);
-        if (game != null && isImportant) {
-            game.addLevelSpawnedMobs(1);
-            game.addRemainingMobs(1);
-        }
-
-        if (this.showHPAfterDamage) {
-            dataContainer.setBoolean("has-shown-hp", false);
-        }
+        if (entity instanceof EvokerFangs fangs && summoner instanceof IGameLivingEntity living)
+            fangs.setOwner(living.getLivingEntity());
 
         /////////////////////////////////////////////////////////
         // From this point on, only properties of LivingEntity //
         /////////////////////////////////////////////////////////
 
-        IGameEntity gameEntity = EntityManager.getGameEntityStatic(entity);
-        if (gameEntity == null)
-            throw new NotAGameEntityException("Entity '" + entity.getType() + "' is not a GameEntity");
-        gameEntity.getGame().addEntity(gameEntity);
-
         if (!(gameEntity instanceof GameLivingEntity gameLivingEntity))
-            return (IGameConfigurableEntity) gameEntity;
+            return gameEntity;
         LivingEntity livingEnt = gameLivingEntity.getLivingEntity();
 
         livingEnt.setInvisible(this.isInvisible);
         livingEnt.setAI(this.hasAI);
+
+        gameLivingEntity.setMaxHealth(health);
+        gameLivingEntity.setHealth(health);
+        gameLivingEntity.setSpeed(speed);
+        gameLivingEntity.setDamage(damage);
+        gameLivingEntity.setKnockback(knockback);
+        gameLivingEntity.setRange(range);
+        gameLivingEntity.setShowHealth(showHP);
 
         // Attack damage
         AttributeInstance attribute = livingEnt.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
@@ -280,8 +272,8 @@ public class MobConfig implements IMobConfig {
         }
 
         // Summoned allies lifespan
-        if (summoner instanceof Player player && gameLivingEntity instanceof IGameAlly ally)
-            ally.setSummoner(ShotcaveGameManager.getGamePlayerStatic(player));
+        if (summoner instanceof IGamePlayer player && gameLivingEntity instanceof IGameAlly ally)
+            ally.setSummoner(player);
 
         gameLivingEntity.updateName();
         if (this.showHP)

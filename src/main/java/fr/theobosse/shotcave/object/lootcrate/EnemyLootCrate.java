@@ -2,14 +2,13 @@ package fr.theobosse.shotcave.object.lootcrate;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.LivingEntity;
 import org.joml.Vector2i;
 
 public class EnemyLootCrate extends BlockLootCrate {
@@ -29,12 +28,9 @@ public class EnemyLootCrate extends BlockLootCrate {
     }
 
     @Override
-    public void open(Block block, LivingEntity opener) {
+    public void open(Block block, IGameEntity opener) {
         super.open(block, opener);
-        IGame game = ShotcaveGameManager.getGameStatic(opener);
-
-        if (game == null)
-            return;
+        IGame game = opener.getGame();
 
         GameMath math = new GameMath(game);
         int number = math.randInt(spawnNumberRange.x, spawnNumberRange.y);
@@ -45,7 +41,7 @@ public class EnemyLootCrate extends BlockLootCrate {
         }
     }
 
-    protected IGameConfigurableEntity spawnEnemy(Block block, LivingEntity crateOpener, IGame game) {
-        return this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5), game, crateOpener); // ADD GAME?
+    protected IGameConfigurableEntity spawnEnemy(Block block, IGameEntity crateOpener, IGame game) {
+        return this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5), game, crateOpener);
     }
 }

@@ -40,7 +40,7 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
         GameMath math = new GameMath(livingEntity.getGame());
         int amount = math.randInt(this.amount);
         for (int i = 0; i < amount; i++) {
-            mobToSpawn.spawn(livingEntity.getEntity().getLocation(), livingEntity.getGame(), livingEntity.isBoss(), livingEntity.getLivingEntity(), this.isSpawnedImportant);
+            mobToSpawn.spawn(livingEntity.getEntity().getLocation(), livingEntity.getGame(), livingEntity.isBoss(), livingEntity, this.isSpawnedImportant);
         }
     }
 }

@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.manager;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.manager.IGameManager;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
@@ -99,6 +100,12 @@ public class ShotcaveGameManager implements IGameManager {
         IGameEntity gameEntity = getGameEntityStatic(entity);
         if (gameEntity instanceof IGameLivingEntity livingEntity)
             return livingEntity;
+        return null;
+    }
+
+    public static IGameConfigurableEntity getGameConfigurableEntityStatic(Entity entity) {
+        if (getGameEntityStatic(entity) instanceof IGameConfigurableEntity configurableEntity)
+            return configurableEntity;
         return null;
     }
 

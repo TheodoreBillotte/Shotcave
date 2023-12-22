@@ -28,10 +28,14 @@ public class HealthCommand implements CommandExecutor {
         }
 
         Player target;
-
         if (args.length == 0) {
             // Set to max health
             Player player = ((Player) commandSender);
+            IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+            if (gamePlayer == null) {
+                commandSender.sendMessage(Text.get("command.game.not-in-game"));
+                return false;
+            }
             player.setHealth(EntityUtil.getMaxHeath(player));
             return true;
         }

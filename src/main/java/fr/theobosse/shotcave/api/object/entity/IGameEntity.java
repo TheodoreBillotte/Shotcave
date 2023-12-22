@@ -17,4 +17,7 @@ public interface IGameEntity {
     IGame getGame();
     IDataContainer getDataContainer();
 
+    void setBoss(boolean boss);
+    void setImportant(boolean important);
+
 }

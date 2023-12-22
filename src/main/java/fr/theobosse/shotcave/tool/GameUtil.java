@@ -1,10 +1,7 @@
 package fr.theobosse.shotcave.tool;
 
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.object.entity.IGameAlly;
-import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
-import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.api.object.entity.*;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
@@ -116,12 +113,16 @@ public class GameUtil {
      * @return The location of the damage or `null` if no point was found
      */
     @Nullable
-    public static Location raytraceDamageLocation(LivingEntity damager, Entity victim) {
-        RayTraceResult result = damager.getWorld().rayTraceEntities(
-                damager.getEyeLocation(), damager.getEyeLocation().getDirection(), 5, 0, (ent) -> (ent == victim)
+    public static Location raytraceDamageLocation(IGameEntity damager, IGameLivingEntity victim) {
+        if (!(damager instanceof IGameLivingEntity living) || victim == null)
+            return null;
+        LivingEntity damagerEntity = living.getLivingEntity();
+
+        RayTraceResult result = damagerEntity.getWorld().rayTraceEntities(
+                damagerEntity.getEyeLocation(), damagerEntity.getEyeLocation().getDirection(), 5, 0, (ent) -> (ent == victim.getEntity())
         );
         if (result != null) {
-            return result.getHitPosition().toLocation(damager.getWorld());
+            return result.getHitPosition().toLocation(damagerEntity.getWorld());
         }
         return null;
     }

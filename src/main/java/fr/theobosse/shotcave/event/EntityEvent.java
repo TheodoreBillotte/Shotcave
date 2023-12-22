@@ -69,12 +69,11 @@ public class EntityEvent implements Listener {
                 return;
         } else {
             // Other natural damage causes
-
             if (event.getCause().equals(EntityDamageEvent.DamageCause.FALL) || event.getCause().equals(EntityDamageEvent.DamageCause.SUFFOCATION)) {
                 event.setCancelled(true);
                 return;
             }
-            victimGameEnt.damage(damageableVictim, damage, DamageReason.NATURAL, null, false);
+            victimGameEnt.damage(victimGameEnt, damage, DamageReason.NATURAL, null, false);
         }
 
         event.setDamage(0);
@@ -84,7 +83,7 @@ public class EntityEvent implements Listener {
         IGameLivingEntity victimGameLivEnt = ShotcaveGameManager.getGameLivingEntityStatic(victim);
         IGameLivingEntity damagerGameLivEnt = ShotcaveGameManager.getGameLivingEntityStatic(event.getDamager());
 
-        if (!(victim instanceof Damageable damageableVictim)) {
+        if (!(victim instanceof Damageable)) {
             LoggerUtil.warning("EnemiesEvent.onEntityDamageByEntityEvent: event was called on a non damageable, this is NOT normal!");
             return false;
         }
@@ -95,15 +94,15 @@ public class EntityEvent implements Listener {
         LivingEntity damager = damagerGameLivEnt.getLivingEntity();
 
         // Friendly fire
-        if (!victimGameLivEnt.isDamageInteractionLegal(damager)) {
+        if (!victimGameLivEnt.isDamageInteractionLegal(damagerGameLivEnt)) {
             event.setCancelled(true);
             return false;
         }
 
         // Check if damager has a weapon
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(damager);
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(damagerGameLivEnt);
         if (weapon == null) {
-            victimGameLivEnt.damage(damager, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.ENTITY_MELEE, null, false);
+            victimGameLivEnt.damage(damagerGameLivEnt, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.ENTITY_MELEE, null, false);
             return true;
         }
 
@@ -114,7 +113,7 @@ public class EntityEvent implements Listener {
                 event.setCancelled(true);
                 return false;
             }
-            weapon.onMeleeAttack(player, damageableVictim, damage);
+            weapon.onMeleeAttack(damagerGameLivEnt, victimGameLivEnt, damage);
         }
 
         return true;
@@ -161,8 +160,8 @@ public class EntityEvent implements Listener {
                 if (gameVehicle.isKillOnPassengerDeath()) {
                     gameVehicle.kill(null, DamageReason.PASSENGER_DEATH);
                 } else {
-                    if (!gameVehicle.getShowHP()) {
-                        gameVehicle.setShowHP(true);
+                    if (!gameVehicle.isShowHealth()) {
+                        gameVehicle.setShowHealth(true);
                         gameVehicle.initHPBar();
                     }
                 }
@@ -252,7 +251,7 @@ public class EntityEvent implements Listener {
 
         LivingEntity currentTarget = victim.getTarget();
 
-        if (!event.getGameLivingEntity().isDamageInteractionLegal(enemy.getLivingEntity()))
+        if (!event.getGameLivingEntity().isDamageInteractionLegal(enemy))
             return;
 
         if (currentTarget != null) {

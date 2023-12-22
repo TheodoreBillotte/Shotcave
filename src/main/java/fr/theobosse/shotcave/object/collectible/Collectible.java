@@ -8,6 +8,7 @@ import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.api.object.collectible.ICollectible;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -142,8 +143,8 @@ public abstract class Collectible implements ICollectible {
      * @return The string that should be displayed above the item.
      */
     public abstract String getDroppedName(int amount);
-    public abstract boolean collect(Item item, Player player);
-    public abstract CollectInfo giveItem(Item item, Player player);
+    public abstract boolean collect(Item item, IGamePlayer player);
+    public abstract CollectInfo giveItem(Item item, IGamePlayer player);
 
 
     /**

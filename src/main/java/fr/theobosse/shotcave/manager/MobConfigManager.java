@@ -32,8 +32,8 @@ public class MobConfigManager implements IMobConfigManager {
         if (entity == null)
             return null;
         DataContainer dataContainer = new DataContainer(entity);
-        if (entity instanceof Player)
-            return new PlayerMobConfig((Player) entity);
+        if (entity instanceof Player player)
+            return new PlayerMobConfig(player, ShotcaveGameManager.getGamePlayerStatic(player));
 
         if (!(dataContainer.containsString("type") && dataContainer.getString("type").equals("enemy"))) {
             return null;

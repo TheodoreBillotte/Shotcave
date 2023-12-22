@@ -137,16 +137,12 @@ public class ShopDisplay {
     }
 
     private static boolean attemptToGiveItem(IGamePlayer gameBuyer, Item item) {
-        Player buyer = gameBuyer.getPlayer();
-        if (buyer == null)
-            return false;
-
         if (CollectibleManager.isValidCollectible(item)) {
             DataContainer itemData = new DataContainer(item);
             Collectible collectible = CollectibleManager.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
 
-            CollectInfo collectInfo = collectible.giveItem(item, buyer);
+            CollectInfo collectInfo = collectible.giveItem(item, gameBuyer);
             return collectInfo != null;
 
         } else {

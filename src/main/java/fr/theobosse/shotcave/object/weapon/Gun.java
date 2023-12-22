@@ -5,12 +5,11 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.sounds.ISoundPlayer;
 import fr.theobosse.shotcave.api.object.weapons.IGun;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.sound.SoundPlayer;
@@ -22,7 +21,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -78,7 +76,7 @@ public abstract class Gun extends Weapon implements IGun {
      * @param player The player to check for
      * @return The ammo of the gun, or -1 if no gun is held
      */
-    public static int getAmmo(Player player) {
+    public static int getAmmo(IGamePlayer player) {
         IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
         IDataContainer dataContainer = WeaponConfigManager.getWeaponDataStatic(player);
         if (weapon instanceof Gun && dataContainer != null && dataContainer.containsInt("ammo")) {
@@ -87,27 +85,33 @@ public abstract class Gun extends Weapon implements IGun {
         return -1;
     }
 
-    public boolean shoot(LivingEntity shooter) {
-        return shoot(shooter, shooter.getEyeLocation(), shooter.getLocation().getDirection());
+    public boolean shoot(IGameEntity shooter) {
+        Location shootLocation = shooter.getEntity() instanceof LivingEntity living ?
+                living.getEyeLocation() :
+                shooter.getEntity().getLocation();
+        return shoot(shooter, shootLocation, shootLocation.getDirection());
     }
 
-    public boolean shoot(LivingEntity shooter, Vector direction) {
-        return shoot(shooter, shooter.getEyeLocation(), direction);
+    public boolean shoot(IGameEntity shooter, Vector direction) {
+        Location shootLocation = shooter.getEntity() instanceof LivingEntity living ?
+                living.getEyeLocation() :
+                shooter.getEntity().getLocation();
+        return shoot(shooter, shootLocation, direction);
     }
 
-    public boolean shoot(LivingEntity shooter, Location location) {
+    public boolean shoot(IGameEntity shooter, Location location) {
         return shoot(shooter, location, location.getDirection());
     }
 
-    public boolean shoot(LivingEntity shooter, Location location, Vector direction) {
-        IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(shooter);
-
+    public boolean shoot(IGameEntity shooter, Location location, Vector direction) {
         int ammo;
         ItemStack itemStack;
 
         // check for Cooldown and Ammo
-        if (shooter instanceof Player player) {
-            if (weaponDataContainer == null)
+        if (shooter instanceof IGamePlayer gamePlayer) {
+            IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(gamePlayer);
+            Player player = gamePlayer.getPlayer();
+            if (weaponDataContainer == null || player == null)
                 return false;
 
             itemStack = player.getInventory().getItemInMainHand();
@@ -125,14 +129,14 @@ public abstract class Gun extends Weapon implements IGun {
 
             // Update lore
             this.update(itemStack);
-            player.setCooldown(itemStack.getType(), (int) Math.max((getCooldown() * (1 - ArmorManager.getCooldownReduction(shooter) / 100)), 0));
+            player.setCooldown(itemStack.getType(), (int) Math.max((getCooldown() * (1 - ArmorManager.getCooldownReduction(gamePlayer) / 100)), 0));
         } else {
             ammo = -1;
             itemStack = null;
         }
 
-        IGame game = ShotcaveGameManager.getGameStatic(shooter);
-        Random random = game == null ? new Random() : game.getRandom();
+        IGame game = shooter.getGame();
+        Random random = game.getRandom();
 
         final int range = (this instanceof RaycastGun ray) ? (int) ray.getRange() : 10;
 
@@ -189,7 +193,7 @@ public abstract class Gun extends Weapon implements IGun {
         }
     }
 
-    public abstract void shootBullet(LivingEntity shooter, Location location, Vector direction);
+    public abstract void shootBullet(IGameEntity shooter, Location location, Vector direction);
 
     @Override
     public ItemStack build() {
@@ -235,16 +239,12 @@ public abstract class Gun extends Weapon implements IGun {
 
     // TODO: should use IGameLivingEntity
     @Override
-    public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
-        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(victim);
-        if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
-            return;
-
-        this.applyEffectsToVictim(ShotcaveGameManager.getGameLivingEntityStatic(damager), gameLivingEntity);
+    public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
+        this.applyEffectsToVictim(damager, victim);
     }
 
     @Override
-    protected double getArmorDamageBoost(LivingEntity shooter) {
+    protected double getArmorDamageBoost(IGameLivingEntity shooter) {
         return ArmorManager.getBulletDamage(shooter);
     }
 

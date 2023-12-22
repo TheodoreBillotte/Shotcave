@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.weapon.projectile_gun.summoner_gun;
 
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.object.entity.module.LifespanEntityModule;
@@ -10,7 +11,6 @@ import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Projectile;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -66,7 +66,7 @@ public class SummonerGun extends ProjectileGun {
     }
 
     @Override
-    protected Projectile shootProjectile(LivingEntity shooter, Location location, Vector direction, double projectileDamage) {
+    protected Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
         Projectile projectileEntity = super.shootProjectile(shooter, location, direction, projectileDamage);
 
         DataContainer dataContainer = new DataContainer(projectileEntity);

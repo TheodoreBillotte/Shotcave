@@ -49,6 +49,6 @@ public class MetamorphosisEntityModule extends GameEntityUpdateModule {
             return;
 
         gameEntity.remove();
-        mob.spawn(location, gameEntity.getGame(), gameEntity.isBoss(), livingEntity.getLivingEntity(), this.isSpawnedImportant);
+        mob.spawn(location, gameEntity.getGame(), gameEntity.isBoss(), livingEntity, this.isSpawnedImportant);
     }
 }

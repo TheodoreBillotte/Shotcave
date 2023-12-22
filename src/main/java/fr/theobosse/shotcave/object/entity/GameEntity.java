@@ -16,6 +16,10 @@ public class GameEntity implements IGameEntity {
     protected final DataContainer data;
     protected final IGame game;
 
+    protected boolean isBoss = false;
+    protected boolean isImportant = false;
+    protected boolean isAlive = true;
+
     public GameEntity(Entity entity) throws NotAGameEntityException {
         this.entity = entity;
         if (entity == null)
@@ -40,12 +44,12 @@ public class GameEntity implements IGameEntity {
 
     @Override
     public boolean isBoss() {
-        return data.getBoolean("is-boss");
+        return isBoss;
     }
 
     @Override
     public boolean isAlive() {
-        return entity != null && !entity.isDead() && (!data.containsBoolean("is-alive") || data.getBoolean("is-alive"));
+        return !entity.isDead() && isAlive;
     }
 
     @Override
@@ -55,7 +59,7 @@ public class GameEntity implements IGameEntity {
 
     @Override
     public boolean isImportant() {
-        return data.containsBoolean("is-important") && data.getBoolean("is-important");
+        return isImportant;
     }
 
     @Override
@@ -91,5 +95,17 @@ public class GameEntity implements IGameEntity {
     @Override
     public IDataContainer getDataContainer() {
         return data;
+    }
+
+    public void setImportant(boolean important) {
+        isImportant = important;
+    }
+
+    public void setBoss(boolean boss) {
+        isBoss = boss;
+    }
+
+    public void setAlive(boolean alive) {
+        isAlive = alive;
     }
 }

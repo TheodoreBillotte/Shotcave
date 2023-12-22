@@ -1,18 +1,16 @@
 package fr.theobosse.shotcave.object.collectible;
 
-import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.exception.CannotWearArmorException;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class ArmorCollectible extends CollectibleItem {
@@ -24,16 +22,11 @@ public class ArmorCollectible extends CollectibleItem {
     }
 
     @Override
-    public boolean collect(Item item, Player player) {
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-
-        if (gamePlayer == null)
-            return false;
-
+    public boolean collect(Item item, IGamePlayer player) {
         CollectInfo collectInfo = this.giveItem(item, player);
         if (collectInfo != null) {
             // Call the event
-            GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(gamePlayer, this, collectInfo.amount());
+            GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(player, this, collectInfo.amount());
             Bukkit.getPluginManager().callEvent(event);
 
             item.remove();
@@ -43,21 +36,16 @@ public class ArmorCollectible extends CollectibleItem {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, Player player) {
+    public CollectInfo giveItem(Item item, IGamePlayer player) {
         Armor armor = ArmorManager.getArmor(item.getItemStack());
         if (armor == null) {
             LoggerUtil.warning("ArmorCollectible.giveItem: item is not Armor");
             return null;
         }
 
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null) {
-            return null;
-        }
-
         ItemStack oldArmor ;
         try {
-            oldArmor = gamePlayer.swapArmor(item.getItemStack(), armor);
+            oldArmor = player.swapArmor(item.getItemStack(), armor);
         } catch (CannotWearArmorException e) {
             LoggerUtil.warning("ArmorCollectible.giveItem: cannot wear armor");
             return null;

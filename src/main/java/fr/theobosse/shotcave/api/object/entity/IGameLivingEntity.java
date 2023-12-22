@@ -7,9 +7,9 @@ import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.object.armor.Armor;
 import org.bukkit.Location;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
@@ -59,7 +59,7 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     double getHealth();
     double getKnockback();
 
-    boolean isShowHP();
+    boolean isShowHealth();
 
     LivingEntity getLivingEntity();
     ILootTableContainer getLootTableManager();
@@ -69,9 +69,12 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     void setHealth(double health);
     void setMaxHealth(double maxHealth);
     void setDamage(double damage);
-    void setShowHP(boolean showHP);
-
-    boolean getShowHP();
+    void setShowHealth(boolean showHealth);
+    void setAlive(boolean alive);
+    void setElements(ArrayList<Element> elements);
+    void setKnockback(double knockback);
+    void setLootTable(LootTableContainer lootTable);
+    void setRange(double range);
 
     void addHealth(double health);
 
@@ -79,11 +82,11 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
 
     boolean kill(@Nullable IGamePlayer gamePlayer, DamageReason reason);
 
-    void damage(@Nullable Entity attacker, double amount, DamageReason reason);
-    void damage(@Nullable Entity attacker, double amount, DamageReason reason, boolean isBonusDamage);
-    void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation);
-    void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon);
-    void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage);
+    void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason);
+    void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, boolean isBonusDamage);
+    void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation);
+    void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon);
+    void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage);
     //void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage);
 
     HashSet<Element> getTotalElements();
@@ -94,13 +97,13 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
 
     void forAllTotalElements(Consumer<Element> consumer);
 
-    void knockback(@Nullable Entity attacker, double multiplier);
+    void knockback(@Nullable IGameEntity attacker, double multiplier);
 
 
-    ExtraDamageInfo computeExtraDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation);
+    ExtraDamageInfo computeExtraDamage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation);
 
-    boolean isDamageInteractionLegal(@Nullable Entity attacker, @Nullable Location hitLocation);
-    boolean isDamageInteractionLegal(@Nullable Entity attacker);
+    boolean isDamageInteractionLegal(@Nullable IGameEntity attacker, @Nullable Location hitLocation);
+    boolean isDamageInteractionLegal(@Nullable IGameEntity attacker);
 
     void updateName();
 

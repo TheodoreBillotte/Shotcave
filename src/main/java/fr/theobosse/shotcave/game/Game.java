@@ -12,7 +12,6 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
-import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.tool.EntityUtil;
@@ -982,6 +981,7 @@ public class Game implements IGame {
                 b.getEntity().remove();
         });
         boss.clear();
+        remainingMobs = 0;
     }
 
     public void spawnLobby() {

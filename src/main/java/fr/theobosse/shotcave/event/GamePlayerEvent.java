@@ -208,10 +208,14 @@ public class GamePlayerEvent implements Listener {
 
     @EventHandler
     public void disableItemDurability(PlayerItemDamageEvent event) {
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(event.getPlayer());
-        if (weapon != null) {
+        Player player = event.getPlayer();
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        if (gamePlayer == null)
+            return;
+
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(gamePlayer);
+        if (weapon != null)
             event.setCancelled(true);
-        }
     }
 
     @EventHandler

@@ -8,7 +8,6 @@ import fr.theobosse.shotcave.api.chemistry.Element;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -52,9 +51,9 @@ public interface IMobConfig {
 
     IGameConfigurableEntity spawn(Location loc, IGame game);
     IGameConfigurableEntity spawn(Location loc, IGame game, boolean isImportant);
-    IGameConfigurableEntity spawn(Location loc, IGame game, LivingEntity summoner);
-    IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner);
-    IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, LivingEntity summoner, boolean isImportant);
+    IGameConfigurableEntity spawn(Location loc, IGame game, IGameEntity summoner);
+    IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner);
+    IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner, boolean isImportant);
 
     ConfigurationSection getSection();
 

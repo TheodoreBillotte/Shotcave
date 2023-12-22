@@ -84,7 +84,7 @@ public class LeapEntityModule extends GameEntityUpdateModule {
         int spiderToSpawn = math.randInt(amount);
         for (int i = 0; i < spiderToSpawn; i++) {
             Location spawnLoc = entity.getLocation().clone().add(spawnOffset);
-            IGameConfigurableEntity spider = mobToSpawn.spawn(spawnLoc, gameEntity.getGame(), false, mob, gameEntity.isImportant());
+            IGameConfigurableEntity spider = mobToSpawn.spawn(spawnLoc, gameEntity.getGame(), false, gameEntity, gameEntity.isImportant());
             Mob spiderMob = (Mob) spider.getEntity();
             spiderMob.setVelocity(target.getLocation().clone().add(0, spawnedHeight, 0).subtract(location).toVector().normalize().multiply(spawnedVelocity));
             spiderMob.setTarget(target);

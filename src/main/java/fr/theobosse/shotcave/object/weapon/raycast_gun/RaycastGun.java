@@ -1,5 +1,8 @@
 package fr.theobosse.shotcave.object.weapon.raycast_gun;
 
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.bullet.RaycastTravellingBullet;
@@ -58,7 +61,7 @@ public class RaycastGun extends Gun {
             itemLore.add(Text.format("weapon.lore.bullet-speed", this.bulletSpeed), 4);
     }
 
-    public void shootBullet(LivingEntity shooter, Location location, Vector shootDirection) {
+    public void shootBullet(IGameEntity shooter, Location location, Vector shootDirection) {
         if (this.bulletSpeed == 0)
             shootInstantBullet(shooter,  location, shootDirection);
         else
@@ -71,7 +74,7 @@ public class RaycastGun extends Gun {
      * @param shooter         The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
-    public void shootTravellingBullet(LivingEntity shooter, Location location, Vector shootDirection) {
+    public void shootTravellingBullet(IGameEntity shooter, Location location, Vector shootDirection) {
         new RaycastTravellingBullet(location, shootDirection, getRandomRange(), this, shooter);
     }
 
@@ -81,9 +84,10 @@ public class RaycastGun extends Gun {
      * @param shooter         The player that is shooting
      * @param shootDirection The direction to shoot the bullet
      */
-    // TODO: shootDirection is useless, remove it
-    public void shootInstantBullet(LivingEntity shooter, Location location, Vector shootDirection) {
-        World world = shooter.getWorld();
+    public void shootInstantBullet(IGameEntity shooter, Location location, Vector shootDirection) {
+        World world = location.getWorld();
+        if (world == null)
+            return;
         double localRange = getRandomRange();
 
         Predicate<Entity> hitCondition = getHitCondition(shooter);
@@ -152,10 +156,13 @@ public class RaycastGun extends Gun {
         return new Particle.DustOptions(this.particleColor, (float) this.particleSize);
     }
 
-    public void onRaytraceHit(RayTraceResult rayTraceResult, Location startLoc, LivingEntity shooter) {
+    public void onRaytraceHit(RayTraceResult rayTraceResult, Location startLoc, IGameEntity shooter) {
         World world = startLoc.getWorld();
-        assert world != null;
+        if (world == null)
+            return;
+
         Block hitBlock = rayTraceResult.getHitBlock();
+        Entity entity = rayTraceResult.getHitEntity();
         Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
         if (hitBlock != null) {
             // Hit block
@@ -167,13 +174,14 @@ public class RaycastGun extends Gun {
                     hitBlock.getType().createBlockData());
             Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
             world.playSound(hitLocation, hitSound, 0.8f, 1f);
-        } else if (rayTraceResult.getHitEntity() != null) {
+        } else if (entity != null) {
             // Hit entity
-            if (rayTraceResult.getHitEntity() instanceof Damageable hitEntity)
-                this.hit(shooter, hitEntity, rayTraceResult.getHitPosition().toLocation(shooter.getWorld()));
-            else
-                rayTraceResult.getHitEntity().remove();
+            IGameLivingEntity livingTarget = ShotcaveGameManager.getGameLivingEntityStatic(entity);
 
+            if (livingTarget != null)
+                this.hit(shooter, livingTarget, hitLocation);
+            else
+                entity.remove();
         }
     }
 

@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.manager;
 
 import fr.theobosse.shotcave.api.manager.IWeaponConfigManager;
 import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.object.weapon.MeleeWeapon;
 import fr.theobosse.shotcave.object.weapon.Weapon;
@@ -18,7 +19,6 @@ import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -44,9 +44,10 @@ public class WeaponConfigManager implements IWeaponConfigManager {
     }
 
     @Nullable
-    public static IWeapon getWeaponStatic(LivingEntity entity) {
-        if (entity.getEquipment() == null) return null;
-        return getWeaponStatic(entity.getEquipment().getItemInMainHand());
+    public static IWeapon getWeaponStatic(IGameLivingEntity entity) {
+        if (entity.getLivingEntity().getEquipment() == null)
+            return null;
+        return getWeaponStatic(entity.getLivingEntity().getEquipment().getItemInMainHand());
     }
 
     @Nullable
@@ -108,11 +109,11 @@ public class WeaponConfigManager implements IWeaponConfigManager {
     }
 
     @Nullable
-    public static IDataContainer getWeaponDataStatic(LivingEntity shooter) {
-        if (shooter.getEquipment() == null)
+    public static IDataContainer getWeaponDataStatic(IGameLivingEntity shooter) {
+        if (shooter.getLivingEntity().getEquipment() == null)
             return null;
 
-        ItemStack itemStack = shooter.getEquipment().getItemInMainHand();
+        ItemStack itemStack = shooter.getLivingEntity().getEquipment().getItemInMainHand();
         return getWeaponDataStatic(itemStack);
     }
 
@@ -130,31 +131,31 @@ public class WeaponConfigManager implements IWeaponConfigManager {
         return isWeaponStatic(itemStack);
     }
 
-    @org.jetbrains.annotations.Nullable
+    @Nullable
     @Override
     public IWeapon getWeapon(String id) {
         return getWeaponStatic(id);
     }
 
-    @org.jetbrains.annotations.Nullable
+    @Nullable
     @Override
-    public IWeapon getWeapon(LivingEntity entity) {
+    public IWeapon getWeapon(IGameLivingEntity entity) {
         return getWeaponStatic(entity);
     }
 
-    @org.jetbrains.annotations.Nullable
+    @Nullable
     @Override
     public IWeapon getWeapon(ItemStack itemStack) {
         return getWeaponStatic(itemStack);
     }
 
-    @org.jetbrains.annotations.Nullable
+    @Nullable
     @Override
-    public IDataContainer getWeaponData(LivingEntity shooter) {
+    public IDataContainer getWeaponData(IGameLivingEntity shooter) {
         return getWeaponDataStatic(shooter);
     }
 
-    @org.jetbrains.annotations.Nullable
+    @Nullable
     @Override
     public IDataContainer getWeaponData(ItemStack itemStack) {
         return getWeaponDataStatic(itemStack);

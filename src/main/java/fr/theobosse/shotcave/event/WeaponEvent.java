@@ -34,19 +34,19 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
-        if (weapon == null)
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        if (gamePlayer == null)
             return;
+
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(gamePlayer);
+
         if (weapon instanceof Gun gun) {
             // Call the shoot event
-            IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-            if (gamePlayer != null) {
-                GamePlayerShootEvent shootEvent = new GamePlayerShootEvent(gamePlayer, gun);
-                Bukkit.getPluginManager().callEvent(shootEvent);
-                if (shootEvent.isCancelled()) return;
-            }
+            GamePlayerShootEvent shootEvent = new GamePlayerShootEvent(gamePlayer, gun);
+            Bukkit.getPluginManager().callEvent(shootEvent);
+            if (shootEvent.isCancelled()) return;
 
-            gun.shoot(player);
+            gun.shoot(gamePlayer);
         }
     }
 
@@ -57,19 +57,20 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        if (gamePlayer == null)
+            return;
+
+        IWeapon weapon = WeaponConfigManager.getWeaponStatic(gamePlayer);
         if (weapon == null || weapon instanceof Gun)
             return;
 
-        // Call the hit event
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer != null) {
-            GamePlayerHitEvent hitEvent = new GamePlayerHitEvent(gamePlayer, weapon);
-            Bukkit.getPluginManager().callEvent(hitEvent);
-            if (hitEvent.isCancelled()) return;
-        }
+        // Call the hit event;
+        GamePlayerHitEvent hitEvent = new GamePlayerHitEvent(gamePlayer, weapon);
+        Bukkit.getPluginManager().callEvent(hitEvent);
+        if (hitEvent.isCancelled()) return;
 
-        weapon.onMeleeAttack(player, null, 0);
+        weapon.onMeleeAttack(gamePlayer, null, 0);
     }
 
     /**

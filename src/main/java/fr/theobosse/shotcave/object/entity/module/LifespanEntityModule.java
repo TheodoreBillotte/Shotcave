@@ -35,7 +35,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
         double height = (size == null ? 0 : size.y) + 0.25;
 
         if (gameEntity instanceof IGameAlly ally && ally.getSummoner() != null) {
-            setLifespan(ally, lifespan + (int) (ArmorManager.getSummonLifeDuration(ally.getSummoner().getLivingEntity()) * lifespan / 100D));
+            setLifespan(ally, lifespan + (int) (ArmorManager.getSummonLifeDuration(ally.getSummoner()) * lifespan / 100D));
         } else {
             setLifespan(event.getGameEntity(), lifespan);
         }

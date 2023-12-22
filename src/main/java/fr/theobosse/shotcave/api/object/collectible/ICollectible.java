@@ -2,9 +2,9 @@ package fr.theobosse.shotcave.api.object.collectible;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.Location;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public interface ICollectible {
@@ -47,8 +47,8 @@ public interface ICollectible {
      //     IMPLEMENTATIONS     //
     /////////////////////////////
 
-    boolean collect(Item item, Player player);
-    CollectInfo giveItem(Item item, Player player);
+    boolean collect(Item item, IGamePlayer player);
+    CollectInfo giveItem(Item item, IGamePlayer player);
 
     IGameEntity dropItem(IGame game, Location location, int amount);
     IGameEntity dropItem(IGame game, Location location, int amount, boolean showNametags);

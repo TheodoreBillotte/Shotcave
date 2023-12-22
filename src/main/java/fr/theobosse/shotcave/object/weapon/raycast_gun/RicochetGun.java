@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.object.weapon.raycast_gun;
 
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.object.Ricochet;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
-import org.bukkit.entity.LivingEntity;
 
 public class RicochetGun extends RaycastGun  {
     private Ricochet ricochet;
@@ -22,7 +22,7 @@ public class RicochetGun extends RaycastGun  {
     }
 
     @Override
-    public void onHit(LivingEntity damager, Damageable victim, Location hitLocation){
+    public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation){
         super.onHit(damager, victim, hitLocation);
         if (ricochet == null)
             return;

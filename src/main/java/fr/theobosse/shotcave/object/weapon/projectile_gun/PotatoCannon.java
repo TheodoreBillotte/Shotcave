@@ -1,13 +1,14 @@
 package fr.theobosse.shotcave.object.weapon.projectile_gun;
 
 import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Projectile;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -25,10 +26,13 @@ public class PotatoCannon extends ProjectileGun {
         this.specialShotMaterial = Material.valueOf(section.getString("special-shot-material", "POISONOUS_POTATO").toUpperCase());
         this.specialShotDamage = section.getDouble("special-shot-damage", this.getDamage() * 3);
     }
-    @Override
-    protected Projectile shootProjectile(LivingEntity shooter, Location location, Vector direction, double projectileDamage) {
 
-        IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(shooter);
+    @Override
+    protected Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
+        if (!(shooter instanceof IGameLivingEntity livingShooter))
+            return super.shootProjectile(shooter, location, direction, projectileDamage);
+
+        IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(livingShooter);
         if (weaponDataContainer == null){
             LoggerUtil.warning("PotatoCannon.shootProjectile: weaponDataManager is null");
             return super.shootProjectile(shooter, location, direction, projectileDamage);

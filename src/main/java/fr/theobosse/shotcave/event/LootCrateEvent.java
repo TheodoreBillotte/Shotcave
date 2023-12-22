@@ -24,21 +24,15 @@ public class LootCrateEvent implements Listener {
 
 //        Block clickedBlock = event.getClickedBlock(); // For some reason this causes problems (figure out why?)
         Block clickedBlock = event.getPlayer().getTargetBlockExact(5, FluidCollisionMode.NEVER);
-        if (clickedBlock == null) {
+        if (clickedBlock == null)
             return;
-        }
 
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
-        if (gamePlayer == null)
-            return;
-        if (gamePlayer.isGhost())
+        if (gamePlayer == null || gamePlayer.isGhost())
             return;
 
         Player player = gamePlayer.getPlayer();
-        if (player == null)
-            return;
-
-        if (!LootCrate.isLootCrate(clickedBlock))
+        if (player == null || !LootCrate.isLootCrate(clickedBlock))
             return;
 
         TileState tileState = (TileState) clickedBlock.getState();
@@ -54,6 +48,6 @@ public class LootCrateEvent implements Listener {
         if (openLootCrateEvent.isCancelled()) return;
 
         // Open the lootcrate
-        lootCrate.open(clickedBlock, player);
+        lootCrate.open(clickedBlock, gamePlayer);
     }
 }

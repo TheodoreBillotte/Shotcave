@@ -4,14 +4,9 @@ import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -52,24 +47,19 @@ public class MeleeWeapon extends Weapon {
     }
 
     @Override
-    public void hit(LivingEntity damager, Damageable victim, Location hitLocation) {
+    public void hit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
         // Do nothing, damage is dealt in onMeleeAttack
         assert true;
     }
 
     @Override
-    public void onMeleeAttack(@NotNull Player player, @Nullable Damageable victim, double damage) {
-        super.onMeleeAttack(player, victim, damage);
-
-        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(victim);
-        if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
-            return;
-
-        this.applyEffectsToVictim(ShotcaveGameManager.getGameLivingEntityStatic(player), gameLivingEntity);
+    public void onMeleeAttack(@NotNull IGameEntity attacker, @Nullable IGameLivingEntity victim, double damage) {
+        super.onMeleeAttack(attacker, victim, damage);
+        this.applyEffectsToVictim(attacker, victim);
     }
 
     @Override
-    protected double getArmorDamageBoost(LivingEntity shooter) {
+    protected double getArmorDamageBoost(IGameLivingEntity shooter) {
         return ArmorManager.getMeleeDamage(shooter);
     }
 }

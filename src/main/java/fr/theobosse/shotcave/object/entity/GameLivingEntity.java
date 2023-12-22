@@ -14,18 +14,16 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.object.IArmor;
-import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.exception.NotAGameConfigurableEntityException;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.exception.NotAGameLivingEntityException;
+import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -58,7 +56,19 @@ import static fr.theobosse.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
 public class GameLivingEntity extends GameConfigurableEntity implements IGameLivingEntity {
     private final LivingEntity livingEntity;
 
-    public GameLivingEntity(Entity entity) throws NotAGameEntityException, NotAGameConfigurableEntityException {
+    protected double health = 0;
+    protected double maxHealth = 0;
+    protected double damage = 0;
+    protected double speed = 0;
+    protected double knockback = 0;
+    protected double range = 0;
+
+    protected ArrayList<Element> elements = new ArrayList<>();
+    protected LootTableContainer lootTable = null;
+
+    protected boolean showHealth = false;
+
+    public GameLivingEntity(Entity entity) throws NotAGameEntityException {
         super(entity);
 
         if (!(entity instanceof LivingEntity livingEntity))
@@ -68,7 +78,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         this.livingEntity = livingEntity;
     }
 
-    public GameLivingEntity(Entity entity, IGame game) throws NotAGameEntityException, NotAGameConfigurableEntityException {
+    public GameLivingEntity(Entity entity, IGame game) throws NotAGameEntityException {
         super(entity, game);
 
         if (!(entity instanceof LivingEntity livingEntity))
@@ -80,35 +90,35 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public double getSpeed() {
-        return mobConfig.getSpeed();
+        return speed;
     }
 
     @Override
     public double getMaxHealth() {
-        return data.getDouble("max-health");
+        return maxHealth;
     }
 
     @Override
     public double getKnockback() {
-        return mobConfig.getKnockback();
+        return knockback;
     }
 
     @Override
-    public boolean isShowHP() {
-        return mobConfig.isShowHP();
+    public boolean isShowHealth() {
+        return showHealth;
     }
 
     @Override
-    public boolean isDamageInteractionLegal(@Nullable Entity attacker) {
+    public boolean isDamageInteractionLegal(@Nullable IGameEntity attacker) {
         return isDamageInteractionLegal(attacker, null);
     }
 
     @Override
-    public boolean isDamageInteractionLegal(@Nullable Entity attacker, @Nullable Location hitLocation) {
+    public boolean isDamageInteractionLegal(@Nullable IGameEntity attacker, @Nullable Location hitLocation) {
         if (attacker == null)
             return true;
 
-        if (!(entity instanceof Damageable || entity instanceof Projectile) || !isAlive())
+        if (!(entity instanceof Damageable || entity instanceof Projectile) || isDead() || !(attacker instanceof IGameConfigurableEntity gameAttacker))
             return false;
 
         if (hitLocation != null) {
@@ -116,11 +126,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
                 return false;
         }
 
-        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(attacker);
-        if (!(gameEntity instanceof IGameConfigurableEntity entity))
-            return false;
-
-        return entity.isAlly() != isAlly();
+        return gameAttacker.isAlly() != isAlly();
     }
 
     @Override
@@ -144,16 +150,17 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             attribute.setBaseValue(speed * 0.2);
         else
             LoggerUtil.warning("Enemy.setBaseSpeed: no movement speed attribute is present");
+        this.speed = speed;
     }
 
     @Override
     public void setHealth(double health) {
-        data.setDouble("health", health);
+        this.health = health;
     }
 
     @Override
     public void setMaxHealth(double maxHealth) {
-        data.setDouble("max-health", maxHealth);
+        this.maxHealth = maxHealth;
     }
 
     @Override
@@ -161,16 +168,12 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         AttributeInstance attribute = livingEntity.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         if (attribute != null)
             attribute.setBaseValue(damage);
+        this.damage = damage;
     }
 
     @Override
-    public void setShowHP(boolean showHP) {
-        data.setBoolean("show-hp", showHP);
-    }
-
-    @Override
-    public boolean getShowHP() {
-        return data.getBoolean("show-hp");
+    public void setShowHealth(boolean showHealth) {
+        this.showHealth = showHealth;
     }
 
     @Override
@@ -200,7 +203,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             Bukkit.getPluginManager().callEvent(killEvent);
         }
 
-        data.setBoolean("is-alive", false);
+        this.isAlive = false;
         List<IGameEntity> loots = getLootTableManager().dropRandomItems(game, entity.getLocation().add(.5, 0, .5));
 
         if (game != null) {
@@ -230,9 +233,11 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     public boolean checkHeadshot(Location hitLocation) {
         if (!mobConfig.isHeadshottable() || hitLocation == null)
             return false;
+
+        double headSize = mobConfig.getHeadSize() / 2D;
         if (entity instanceof LivingEntity livingEntity) {
             double y = livingEntity.getEyeLocation().getY();
-            return (hitLocation.getY() - 0.25 <= y && y <= hitLocation.getY() + 0.25);
+            return (hitLocation.getY() - headSize <= y && y <= hitLocation.getY() + headSize);
         }
         return false;
     }
@@ -365,8 +370,8 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
      */
     @Override
     public HashSet<Element> getTotalElements() {
-        HashSet<Element> elements = new HashSet<>(this.mobConfig.getElements());
-        for (GameEffect effect: getEffects()) {
+        HashSet<Element> elements = new HashSet<>(this.elements);
+        for (GameEffect effect : getEffects()) {
             elements.addAll(effect.getElements());
         }
         return elements;
@@ -374,12 +379,12 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public ArrayList<Element> getElements() {
-        return this.mobConfig.getElements();
+        return this.elements;
     }
 
     @Override
     public boolean hasElement(Element element) {
-        return this.mobConfig.getElements().contains(element);
+        return elements.contains(element);
     }
     @Override
     public boolean hasElement(String elementName) {
@@ -412,41 +417,42 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     @Override
-    public void knockback(Entity attacker, double amount) {
+    public void knockback(IGameEntity attacker, double amount) {
         if (!(attacker instanceof LivingEntity))
             return;
-        Location attackerLoc = attacker.getLocation();
+
+        amount *= knockback;
+        Location attackerLoc = attacker.getEntity().getLocation();
         Location entityLoc = entity.getLocation();
 
         Vector knockbackVec = entityLoc.toVector().subtract(attackerLoc.toVector()).normalize().multiply(amount);
         try {
             entity.setVelocity(entity.getVelocity().clone().add(knockbackVec));
-        } catch (IllegalArgumentException ignored) {
-        }
+        } catch (IllegalArgumentException ignored) {}
     }
 
     @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason) {
+    public void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason) {
         damage(attacker, amount, reason, null);
     }
 
     @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, boolean isBonusDamage) {
+    public void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, boolean isBonusDamage) {
         this.damage(attacker, amount, reason, null, isBonusDamage);
     }
 
     @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+    public void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation) {
         this.damage(attacker, amount, reason, damageLocation, null);
     }
 
     @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
+    public void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage) {
         this.finalApplyDamage(attacker, amount, reason, damageLocation, null, isBonusDamage);
     }
 
     @Override
-    public void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon) {
+    public void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon) {
         if (!isDamageInteractionLegal(attacker, damageLocation) || livingEntity.getNoDamageTicks() > 0)
             return;
 
@@ -461,7 +467,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         this.finalApplyDamage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
     }
 
-    protected void finalApplyDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
+    protected void finalApplyDamage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
         Location loc = entity.getLocation();
 
         if (getHealth() < 0) {
@@ -469,18 +475,18 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             return;
         }
 
-        IGameLivingEntity enemy = ShotcaveGameManager.getGameLivingEntityStatic(attacker);
-        IGamePlayer gamePlayer = enemy instanceof IGamePlayer ? (IGamePlayer) enemy : null;
-        if (enemy != null) {
+        IGameLivingEntity living = attacker instanceof IGameLivingEntity tempLiving ? tempLiving : null;
+        IGamePlayer gamePlayer = living instanceof IGamePlayer ? (IGamePlayer) living : null;
+        if (living != null) {
             // Call entity damage entity event
-            GameLivingEntityDamageGameLivingEntityEvent damageEvent = new GameLivingEntityDamageGameLivingEntityEvent(enemy, this, amount);
+            GameLivingEntityDamageGameLivingEntityEvent damageEvent = new GameLivingEntityDamageGameLivingEntityEvent(living, this, amount);
             Bukkit.getPluginManager().callEvent(damageEvent);
             if (damageEvent.isCancelled()) return;
             amount = damageEvent.getDamage();
 
             if (this instanceof IGamePlayer currentPlayer) {
                 // Call game player damage entity event
-                GamePlayerDamagedByGameLivingEntityEvent event = new GamePlayerDamagedByGameLivingEntityEvent(currentPlayer, enemy, amount);
+                GamePlayerDamagedByGameLivingEntityEvent event = new GamePlayerDamagedByGameLivingEntityEvent(currentPlayer, living, amount);
                 Bukkit.getPluginManager().callEvent(event);
                 if (event.isCancelled()) return;
                 amount = event.getDamage();
@@ -496,16 +502,16 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         }
 
         // Call the game entity damaged event
-        GameLivingEntityDamagedEvent damagedEvent = new GameLivingEntityDamagedEvent(this, gamePlayer, enemy, reason, amount);
+        GameLivingEntityDamagedEvent damagedEvent = new GameLivingEntityDamagedEvent(this, gamePlayer, living, reason, amount);
         Bukkit.getPluginManager().callEvent(damagedEvent);
         if (damagedEvent.isCancelled()) return;
         amount = damagedEvent.getDamage();
 
         if (attacker != null && (reason == DamageReason.RAYCAST || reason == DamageReason.EXPLOSION || reason == DamageReason.PROJECTILE)) {
             if (weapon != null) {
-                this.knockback(attacker, mobConfig.getKnockback() * weapon.getKnockback());
+                this.knockback(attacker, weapon.getKnockback());
             } else {
-                this.knockback(attacker, mobConfig.getKnockback());
+                this.knockback(attacker, 1);
             }
         }
 
@@ -526,27 +532,23 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         }
         DisplayText.spawnFloatingText(loc, floatingTextPrefix + Math.round(amount), 1.0, 10);
 
-        if (this.getMobConfig().isShowHPAfterDamage()) {
-            data.setBoolean("show-hp", true);
-            if (!data.getBoolean("has-shown-hp")) {
-                data.setBoolean("has-shown-hp", true);
-                this.initHPBar();
-            }
+        if (this.getMobConfig().isShowHPAfterDamage() && !isShowHealth()) {
+            setShowHealth(true);
+            this.initHPBar();
         }
 
         if (reason == DamageReason.MELEE || reason == DamageReason.MELEE_WEAK || reason == DamageReason.ENTITY_MELEE) {
-            IGameLivingEntity gameAttacker = ShotcaveGameManager.getGameLivingEntityStatic(attacker);
-            if (gameAttacker != null) {
+            if (living != null) {
                 // Revenge armor effects
-                this.applyRandomArmorRevengeEffects(gameAttacker);
+                this.applyRandomArmorRevengeEffects(living);
                 // Electric spark
-                this.applyElectricRevenge(gameAttacker);
+                this.applyElectricRevenge(living);
 
                 // Armor thorns
-                double thornsPercentage = ArmorManager.getThornsPercentage(this.getLivingEntity());
+                double thornsPercentage = ArmorManager.getThornsPercentage(this);
                 if (thornsPercentage > 0.0) {
-                    double damage = thornsPercentage * ArmorManager.getTotalDefense(this.getLivingEntity());
-                    gameAttacker.damage(this.getEntity(), damage, DamageReason.THORNS);
+                    double damage = thornsPercentage * ArmorManager.getTotalDefense(this);
+                    living.damage(this, damage, DamageReason.THORNS);
                 }
             }
         }
@@ -568,13 +570,13 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     private void applyElectricRevenge(IGameLivingEntity gameAttacker) {
         for (IArmor armor: getArmors()) {
             if (armor.getElectricSpark() != null) {
-                armor.getElectricSpark().spawn(this.livingEntity, gameAttacker.getLivingEntity(), null);
+                armor.getElectricSpark().spawn(this, gameAttacker, null);
             }
         }
     }
 
     @Override
-    public ExtraDamageInfo computeExtraDamage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation) {
+    public ExtraDamageInfo computeExtraDamage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation) {
         boolean isBonusDamage = false;
         if (!mobConfig.requiresHeadshot() && this.checkHeadshot(damageLocation)) {
             amount *= HEADSHOT_MULTIPLIER;
@@ -592,10 +594,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public void updateName() {
-        IDataContainer data = getDataContainer();
-
-        double health = getHealth();
-        double maxHealth = getMaxHealth();
         int roundHealth = (int) Math.ceil(health);
 
         GameMath math = new GameMath();
@@ -609,7 +607,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
                 )
         ));
 
-        entity.setCustomNameVisible(data.getBoolean("show-hp"));
+        entity.setCustomNameVisible(showHealth);
     }
 
     @Override
@@ -634,7 +632,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             // TODO use probability directly in applyEffect
             for (GameEffectParameters effectParams: armor.getRevengeEffects()) {
                 if (math.randDoubleUnit() < effectParams.probability()) {
-                    double duration = effectParams.durationTicks() * ArmorManager.getEffectDurationBonus(getLivingEntity());
+                    double duration = effectParams.durationTicks() * ArmorManager.getEffectDurationBonus(this);
                     victim.applyEffect(effectParams.effect(), (int) duration);
                 }
             }
@@ -660,20 +658,37 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public double getHealth() {
-        return data.getDouble("health");
+        return health;
     }
 
     @Override
     public double getDamage() {
-        AttributeInstance attribute = livingEntity.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
-        if (attribute != null)
-            return attribute.getBaseValue();
-        return 0;
+        return damage;
     }
 
     @Override
     public LivingEntity getLivingEntity() {
         return livingEntity;
+    }
+
+    public EntityEquipment getEquipment() {
+        return livingEntity.getEquipment();
+    }
+
+    public void setElements(ArrayList<Element> elements) {
+        this.elements = elements;
+    }
+
+    public void setKnockback(double knockback) {
+        this.knockback = knockback;
+    }
+
+    public void setLootTable(LootTableContainer lootTable) {
+        this.lootTable = lootTable;
+    }
+
+    public void setRange(double range) {
+        this.range = range;
     }
 
 }

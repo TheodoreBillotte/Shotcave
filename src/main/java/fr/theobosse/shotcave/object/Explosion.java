@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.object;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.game.GamePlayer;
@@ -23,7 +23,7 @@ import java.util.function.Predicate;
 
 public class Explosion {
     @NotNull private final Location explosionLoc;
-    @Nullable private final Entity sourceEntity;
+    @Nullable private final IGameEntity sourceEntity;
     private final double range;
     private final double damage;
     private final Predicate<Entity> filter;
@@ -37,23 +37,23 @@ public class Explosion {
         this(explosionLoc, null, range, damage, playerFriendly ? (e) -> (!(e instanceof Player)) : (e) -> true);
     }
 
-    public Explosion(Entity entity, double range, double damage, boolean playerFriendly) {
+    public Explosion(IGameEntity entity, double range, double damage, boolean playerFriendly) {
         this(entity, range, damage, playerFriendly, new ArrayList<>());
     }
 
-    public Explosion(Entity entity, double range, double damage, boolean playerFriendly, ArrayList<GameEffectParameters> effects) {
-        this(entity.getLocation(), null, range, damage,
+    public Explosion(IGameEntity entity, double range, double damage, boolean playerFriendly, ArrayList<GameEffectParameters> effects) {
+        this(entity.getEntity().getLocation(), entity, range, damage,
                 playerFriendly ?
                 (e) -> !(e instanceof Player || e == entity || e.isDead()) :
                 (e) -> !(e == entity || e.isDead()),
         effects);
     }
 
-    public Explosion(@NotNull Location explosionLoc, @Nullable Entity sourceEntity, double range, double damage, Predicate<Entity> filter) {
+    public Explosion(@NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage, Predicate<Entity> filter) {
         this(explosionLoc, sourceEntity, range, damage, filter, new ArrayList<>());
     }
 
-    public Explosion(@NotNull Location explosionLoc, @Nullable Entity sourceEntity, double range, double damage,
+    public Explosion(@NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage,
                      Predicate<Entity> filter, ArrayList<GameEffectParameters> effects) {
         this.explosionLoc = explosionLoc;
         this.sourceEntity = sourceEntity;
@@ -80,11 +80,11 @@ public class Explosion {
                         livingEnt.applyEffect(effectParam.effect(), effectParam.durationTicks());
                     }
                 }
-//                else if (ent instanceof Player victim) {
-//                    victim.damage(dmg, sourceEntity);
-//                }
             }
         }
+
+        if (sourceEntity == null)
+            return;
 
         int r = (int) Math.round(range);
         for (int ix = -r; ix <= r; ix++) {
@@ -94,7 +94,7 @@ public class Explosion {
                         Block block = explosionLoc.clone().add(ix, iy, iz).getBlock();
                         LootCrate lootCrate = LootCrate.getLootCrate(block);
                         if (lootCrate != null)
-                            lootCrate.open(block, null);
+                            lootCrate.open(block, sourceEntity);
                     }
                 }
             }

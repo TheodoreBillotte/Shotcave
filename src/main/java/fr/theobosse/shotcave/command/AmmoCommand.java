@@ -25,9 +25,15 @@ public class AmmoCommand implements CommandExecutor {
             return false;
         }
 
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        if (gamePlayer == null) {
+            commandSender.sendMessage(Text.get("command.game.not-in-game"));
+            return false;
+        }
+
         if (args.length == 0) {
-            IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
-            IDataContainer weaponData = WeaponConfigManager.getWeaponDataStatic(player);
+            IWeapon weapon = WeaponConfigManager.getWeaponStatic(gamePlayer);
+            IDataContainer weaponData = WeaponConfigManager.getWeaponDataStatic(gamePlayer);
             if (weaponData == null || !(weapon instanceof Gun gun)) {
                 commandSender.sendMessage(Text.get("command.ammo.invalid-weapon-held"));
                 return false;
@@ -55,13 +61,6 @@ public class AmmoCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-
-                if (gamePlayer == null) {
-                    commandSender.sendMessage(Text.get("command.game.not-in-game"));
-                    return false;
-                }
-
                 CollectibleManager.dropAmmoItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
                 return true;
             }

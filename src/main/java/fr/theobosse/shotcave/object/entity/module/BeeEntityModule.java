@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.object.entity.module;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.tool.GameUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Bee;

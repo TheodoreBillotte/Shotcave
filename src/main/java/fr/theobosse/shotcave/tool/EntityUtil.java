@@ -3,12 +3,11 @@ package fr.theobosse.shotcave.tool;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.attribute.Attributable;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
 import org.joml.Vector2d;
 
 import javax.annotation.Nullable;
@@ -144,18 +143,13 @@ public class EntityUtil {
             null,
     };
 
-    public static double getMaxHeath(Damageable damageable) {
-        if (damageable instanceof Attributable attributable) {
-            AttributeInstance attribute = attributable.getAttribute(Attribute.GENERIC_MAX_HEALTH);
-            if (attribute == null) {
-                LoggerUtil.warning("EntityUtil.getMaxHeath: Attempt to get max health of entity without GENERIC_MAX_HEALTH attribute");
-                return -1.0;
-            }
-            return attribute.getValue();
-        } else {
-            LoggerUtil.warning("EntityUtil.getMaxHeath: Attempt to get max health of non attributable entity");
+    public static double getMaxHeath(LivingEntity livingEntity) {
+        AttributeInstance attribute = livingEntity.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        if (attribute == null) {
+            LoggerUtil.warning("EntityUtil.getMaxHeath: Attempt to get max health of entity without GENERIC_MAX_HEALTH attribute");
             return -1.0;
         }
+        return attribute.getValue();
     }
 
     public static net.minecraft.world.entity.EntityType<?> getNMSEntityType(EntityType type) {

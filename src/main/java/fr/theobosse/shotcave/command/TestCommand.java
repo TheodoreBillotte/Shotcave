@@ -1,16 +1,15 @@
 package fr.theobosse.shotcave.command;
 
-import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.manager.CollectibleManager;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.EntityManager;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
@@ -369,11 +368,12 @@ public class TestCommand implements CommandExecutor, TabCompleter {
 
     private void cmdShoot(Player player, String[] args) {
         for (Entity entity: player.getWorld().getEntities()) {
-            if (entity instanceof LivingEntity livingEntity) {
-                IWeapon weapon = WeaponConfigManager.getWeaponStatic(livingEntity);
-                if (weapon instanceof Gun gun)
-                    gun.shoot(livingEntity);
-            }
+            IGameLivingEntity living = ShotcaveGameManager.getGameLivingEntityStatic(entity);
+            if (living == null)
+                continue;
+            IWeapon weapon = WeaponConfigManager.getWeaponStatic(living);
+            if (weapon instanceof Gun gun)
+                gun.shoot(living);
         }
     }
 

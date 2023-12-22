@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.api.manager;
 
 import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
@@ -13,11 +13,11 @@ public interface IWeaponConfigManager {
     @Nullable
     IWeapon getWeapon(String id);
     @Nullable
-    IWeapon getWeapon(LivingEntity entity);
+    IWeapon getWeapon(IGameLivingEntity entity);
     @Nullable
     IWeapon getWeapon(ItemStack itemStack);
     @Nullable
-    IDataContainer getWeaponData(LivingEntity shooter);
+    IDataContainer getWeaponData(IGameLivingEntity shooter);
     @Nullable
     IDataContainer getWeaponData(ItemStack itemStack);
 

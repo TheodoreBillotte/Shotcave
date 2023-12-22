@@ -51,6 +51,6 @@ public class ShootEntityModule extends GameEntityUpdateModule {
         if (target == null) return;
 
         Location shootLocation = mob.getEyeLocation().clone().add(offset.x, offset.y, offset.z);
-        weapon.shoot(mob, shootLocation);
+        weapon.shoot(gameEntity, shootLocation);
     }
 }

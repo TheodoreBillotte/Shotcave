@@ -64,7 +64,7 @@ public class CircularShootEntityModule extends GameEntityUpdateModule {
 
         for (double angle = 0; angle < Math.PI * 2; angle += step) {
             Vector shootDirection = new Vector(Math.cos(angle), 0, Math.sin(angle));
-            weapon.shoot(mob, shootLocation, shootDirection);
+            weapon.shoot(gameEntity, shootLocation, shootDirection);
         }
     }
 }

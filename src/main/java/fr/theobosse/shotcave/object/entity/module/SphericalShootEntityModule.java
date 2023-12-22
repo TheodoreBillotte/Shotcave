@@ -62,7 +62,7 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
         int rays = math.randInt(this.rays);
 
         for (int i = 0; i < rays; i++) {
-            weapon.shoot(mob, shootLocation, math.gaussianVector());
+            weapon.shoot(gameEntity, shootLocation, math.gaussianVector());
         }
     }
 }

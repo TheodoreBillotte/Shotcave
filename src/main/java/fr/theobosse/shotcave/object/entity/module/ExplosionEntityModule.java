@@ -33,9 +33,7 @@ public class ExplosionEntityModule extends GameEntityModule {
 
     @Override
     public void onSpawn(GameEntitySpawnEvent event) {
-        Entity entity = event.getGameEntity().getEntity();
-
-        Explosion explosion = new Explosion(entity, range, damage, playerFriendly, effects);
+        Explosion explosion = new Explosion(event.getGameEntity(), range, damage, playerFriendly, effects);
         explosion.spawn();
     }
 }

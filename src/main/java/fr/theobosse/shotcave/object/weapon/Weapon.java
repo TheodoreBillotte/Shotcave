@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
@@ -15,7 +16,9 @@ import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -143,27 +146,34 @@ public abstract class Weapon implements IWeapon {
     }
 
     @Override
-    public void onMeleeAttack(@NotNull Player damager, @Nullable Damageable victim, double damage) {
-        ItemStack itemStack = damager.getInventory().getItemInMainHand();
-        if (damager.getCooldown(itemStack.getType()) > 0) {
-            return;
-        }
+    public void onMeleeAttack(@NotNull IGameEntity damager, @Nullable IGameLivingEntity victim, double damage) {
+        Entity livingEntity = damager.getEntity();
 
-        damager.setCooldown(itemStack.getType(), (int) Math.max(getMeleeCooldown() * (1 - ArmorManager.getAttackSpeedIncrease(damager) / 100), 0));
+        if (damager instanceof IGamePlayer playerDamager) {
+            Player player = playerDamager.getPlayer();
+            if (player == null)
+                return;
+
+            ItemStack itemStack = player.getInventory().getItemInMainHand();
+            if (player.getCooldown(itemStack.getType()) > 0)
+                return;
+
+            double attackSpeed = ArmorManager.getAttackSpeedIncrease(playerDamager);
+            player.setCooldown(itemStack.getType(), (int) Math.max(getMeleeCooldown() * (1 - attackSpeed / 100), 0));
+        }
 
         Location damageLocation = GameUtil.raytraceDamageLocation(damager, victim);
         DamageReason damageReason = this.getMeleeDamageReason();
 
         damage = this.computeExtraDamage(damager);
 
-        IGameLivingEntity victimGameLivEnt = ShotcaveGameManager.getGameLivingEntityStatic(victim);
-        if (victimGameLivEnt == null)
-            return;
 //        ExtraDamageInfo damageInfo = victimGameLivEnt.computeExtraDamage(damager, damage, damageReason, damageLocation);
 //        damage = damageInfo.amount();
 
-        victimGameLivEnt.damage(damager, damage, damageReason, damageLocation, this);//, damageInfo.isBonusDamage());
+        if (victim == null)
+            return;
 
+        victim.damage(damager, damage, damageReason, damageLocation, this);//, damageInfo.isBonusDamage());
         this.onMeleeHit(damager, victim, null);
     }
 
@@ -171,13 +181,13 @@ public abstract class Weapon implements IWeapon {
         return DamageReason.MELEE_WEAK;
     }
 
-    public Predicate<Entity> getHitCondition(LivingEntity attacker) {
+    public Predicate<Entity> getHitCondition(IGameEntity attacker) {
         return (victim) -> {
-            if (victim == attacker)
+            if (victim == attacker.getEntity())
                 return false;
 
             if (victim instanceof Player)
-                return !(attacker instanceof Player);
+                return !(attacker instanceof IGamePlayer);
 
             if (victim instanceof Projectile)
                 return true;
@@ -190,38 +200,39 @@ public abstract class Weapon implements IWeapon {
         };
     }
 
-    public double computeExtraDamage(LivingEntity attacker) {
+    public double computeExtraDamage(IGameEntity attacker) {
         // Armor boost
-        double armorDamageBoost = getArmorDamageBoost(attacker);
+        double armorDamageBoost = attacker instanceof IGameLivingEntity living ? getArmorDamageBoost(living): 1;
         return getDamage() * armorDamageBoost;
     }
 
-    public void hit(LivingEntity damager, Damageable victim, Location hitLocation) {
-        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(victim);
-        if (!(gameEntity instanceof IGameLivingEntity gameLivingEntity))
-            return;
-
+    public void hit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
         double damageVal = this.computeExtraDamage(damager);
-        gameLivingEntity.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation, this);
+        victim.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation, this);
 
         this.onHit(damager, victim, hitLocation);
     };
 
-    public void onHit(LivingEntity damager, Damageable victim, Location hitLocation) {
-
-    }
-    public void onMeleeHit(LivingEntity damager, Damageable victim, Location hitLocation) {
+    public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
 
     }
 
-    protected void applyEffectsToVictim(IGameLivingEntity damager, IGameLivingEntity victim) {
+    public void onMeleeHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
+
+    }
+
+    protected void applyEffectsToVictim(IGameEntity damager, IGameLivingEntity victim) {
+        if (victim == null)
+            return;
+
+        double durationBonus = damager instanceof IGameLivingEntity living ? ArmorManager.getEffectDurationBonus(living) : 1;
         for (GameEffectParameters effectParam: this.effects) {
-            double duration = effectParam.durationTicks() * ArmorManager.getEffectDurationBonus(damager.getLivingEntity());
+            double duration = effectParam.durationTicks() * durationBonus;
             victim.applyEffect(effectParam.effect(), (int) duration);
         }
     }
 
-    protected double getArmorDamageBoost(LivingEntity shooter) {
+    protected double getArmorDamageBoost(IGameLivingEntity shooter) {
         // Should be overridden in child classes
         return 1;
     }

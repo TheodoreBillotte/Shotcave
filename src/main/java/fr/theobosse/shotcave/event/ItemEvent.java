@@ -23,6 +23,9 @@ public class ItemEvent implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void itemInteracted(PlayerInteractEvent event) {
         Player player = event.getPlayer();
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        if (gamePlayer == null)
+            return;
 
         RayTraceResult result = player.getWorld().rayTraceEntities(
                 player.getEyeLocation(), player.getEyeLocation().getDirection(),
@@ -44,13 +47,13 @@ public class ItemEvent implements Listener {
                 player.playSound(item, Sound.ENTITY_VILLAGER_NO, 1, 1);
             }
         } else {
-            cancelEvent = onCollectibleInteract(item, player);
+            cancelEvent = onCollectibleInteract(item, gamePlayer);
         }
 
         event.setCancelled(cancelEvent);
     }
 
-    private boolean onCollectibleInteract(Item item, Player player) {
+    private boolean onCollectibleInteract(Item item, IGamePlayer player) {
         Collectible collectible = CollectibleManager.getCollectible(item);
         if (collectible == null)
             return false;
@@ -104,12 +107,7 @@ public class ItemEvent implements Listener {
             return;
         }
 
-//        if (collectMethod.isRightClick()) {
-//            // NOTE: this might not be great if we add more collect methods
-//            return;
-//        }
-
-        collectible.collect(event.getItem(), player);
+        collectible.collect(event.getItem(), gamePlayer);
     }
 
 

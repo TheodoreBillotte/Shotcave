@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.weapon.projectile_gun;
 
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.ItemBuilder;
@@ -7,8 +8,12 @@ import fr.theobosse.shotcave.tool.VersionMapper;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.*;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Fireball;
+import org.bukkit.entity.Projectile;
+import org.bukkit.entity.Snowball;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.util.Vector;
 
 public class ProjectileGun extends Gun {
@@ -35,12 +40,14 @@ public class ProjectileGun extends Gun {
     }
 
 
-    public void shootBullet(LivingEntity shooter, Location location, Vector direction) {
+    public void shootBullet(IGameEntity shooter, Location location, Vector direction) {
         shootProjectile(shooter, location, direction, projectileDamage);
     }
 
-    protected Projectile shootProjectile(LivingEntity shooter, Location location, Vector direction, double projectileDamage) {
-        World world = shooter.getWorld();
+    protected Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
+        World world = location.getWorld();
+        if (world == null)
+            return null;
 
         Projectile projectileEntity = (Projectile) world.spawnEntity(location, this.getProjectileType());
         projectileEntity.setVelocity(direction.clone().multiply(this.getProjectileSpeed()));
@@ -58,7 +65,7 @@ public class ProjectileGun extends Gun {
         dataContainer.setString("type", "projectile");
         dataContainer.setString("weapon-id", this.getId());
 
-        projectileEntity.setShooter(shooter);
+        projectileEntity.setShooter((ProjectileSource) shooter.getEntity());
 
         double damage = this.computeExtraDamage(shooter);
         dataContainer.setDouble("damage", damage);

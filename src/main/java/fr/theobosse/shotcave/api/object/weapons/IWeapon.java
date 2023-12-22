@@ -2,13 +2,11 @@ package fr.theobosse.shotcave.api.object.weapons;
 
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
-import fr.theobosse.shotcave.api.object.collectible.ICollectible;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -38,7 +36,7 @@ public interface IWeapon {
 
     int getCooldown();
 
-    Predicate<Entity> getHitCondition(LivingEntity attacker);
+    Predicate<Entity> getHitCondition(IGameEntity attacker);
     ArrayList<Element> getElements();
     ArrayList<GameEffectParameters> getEffects();
 
@@ -49,9 +47,9 @@ public interface IWeapon {
 
     ItemStack build();
     void initLore();
-    void onMeleeAttack(@NotNull Player player, @Nullable Damageable attacked, double damage);
-    double computeExtraDamage(LivingEntity attacker);
-    void hit(LivingEntity damager, Damageable victim, Location hitLocation);
-    void onHit(LivingEntity damager, Damageable victim, Location hitLocation);
+    void onMeleeAttack(@NotNull IGameEntity attacker, @Nullable IGameLivingEntity victim, double damage);
+    double computeExtraDamage(IGameEntity attacker);
+    void hit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation);
+    void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation);
 
 }

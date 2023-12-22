@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.object.collectible;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.VersionMapper;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -32,36 +32,28 @@ public class Key extends CollectibleStack {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, Player player) {
-        IGame game = ShotcaveGameManager.getGameStatic(player);
+    public CollectInfo giveItem(Item item, IGamePlayer gamePlayer) {
+        IGame game = gamePlayer.getGame();
+        Player player = gamePlayer.getPlayer();
+        if (player == null)
+            return null;
 
-        if (game != null) {
-            int maxWeapons = game.getStructure().getMaxWeapons();
-            ItemStack invItemStack = player.getInventory().getItem(maxWeapons);
+        int maxWeapons = game.getStructure().getMaxWeapons();
+        ItemStack invItemStack = player.getInventory().getItem(maxWeapons);
 
-            int playerAmount = (invItemStack == null) ? 0 : invItemStack.getAmount();
-            int collectedAmount = getPickupAmount(item, playerAmount, 64);
-            if (collectedAmount == 0)
-                return null;
+        int playerAmount = (invItemStack == null) ? 0 : invItemStack.getAmount();
+        int collectedAmount = getPickupAmount(item, playerAmount, 64);
+        if (collectedAmount == 0)
+            return null;
 
-            ItemStack newKey = getRawItemStack();
-            newKey.setAmount(playerAmount + collectedAmount);
-            player.getInventory().setItem(maxWeapons, newKey);
+        ItemStack newKey = getRawItemStack();
+        newKey.setAmount(playerAmount + collectedAmount);
+        player.getInventory().setItem(maxWeapons, newKey);
 
-            // Particles & Sound
-            UIManager.newNotification(player, Text.format("key.collected-notif", collectedAmount));
-            playEffects(player, "key.collected-popup", collectedAmount, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
-
-            return new CollectInfo(collectedAmount);
-
-        } else {
-            int itemAmount = getTotalItemAmount(item);
-            ItemStack newKey = getRawItemStack();
-            newKey.setAmount(itemAmount);
-            player.getInventory().addItem(newKey);
-
-            return new CollectInfo(itemAmount);
-        }
+        // Particles & Sound
+        UIManager.newNotification(player, Text.format("key.collected-notif", collectedAmount));
+        playEffects(player, "key.collected-popup", collectedAmount, Sound.ENTITY_EXPERIENCE_ORB_PICKUP);
+        return new CollectInfo(collectedAmount);
     }
 
     public ItemStack getRawItemStack() {

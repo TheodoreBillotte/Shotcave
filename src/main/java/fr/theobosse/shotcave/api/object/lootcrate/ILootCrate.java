@@ -1,11 +1,10 @@
 package fr.theobosse.shotcave.api.object.lootcrate;
 
-import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
 public interface ILootCrate {
@@ -45,7 +44,7 @@ public interface ILootCrate {
      * @param block The block to open
      * @param opener The LivingEntity opening this loot crate
      */
-    void open(Block block, LivingEntity opener);
+    void open(Block block, IGameEntity opener);
 
     /**
      * Creates a loot crate in the world at the given Location.

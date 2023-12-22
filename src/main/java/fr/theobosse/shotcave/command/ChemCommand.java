@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.command.Command;

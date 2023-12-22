@@ -2,18 +2,15 @@ package fr.theobosse.shotcave.object;
 
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import net.minecraft.util.Tuple;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.Vector;
@@ -31,7 +28,7 @@ public class Ricochet {
     public Ricochet(ConfigurationSection config) {
         this(config, null);
     }
-    public Ricochet(ConfigurationSection config, IWeapon weapon) {
+    public Ricochet(@NotNull ConfigurationSection config, IWeapon weapon) {
         this.weapon = weapon;
 
         this.ricochetNumber = config.getInt("number", 3);
@@ -44,18 +41,18 @@ public class Ricochet {
             this.damage = config.getDouble("damage", 6);
     }
 
-    public void spawn(@Nullable LivingEntity damager, @NotNull Damageable victim, Location hitLocation) {
+    public void spawn(@Nullable IGameEntity damager, @NotNull IGameLivingEntity victim, Location hitLocation) {
         int maxDistIndex = 0;
         int numberOfElementsInList = 0;
         Tuple<Double, IGameEnemy>[] nearList = new Tuple[ricochetNumber];
         double range = ricochetRange;
 
-        for (Entity nearbyEnt: victim.getNearbyEntities(range, range, range)) {
+        for (Entity nearbyEnt: victim.getEntity().getNearbyEntities(range, range, range)) {
             IGameLivingEntity nearbyGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameEnemy) || !nearbyGameEnt.isAlive() || nearbyEnt == victim )
                 continue;
 
-            double distSqr = nearbyEnt.getLocation().distanceSquared(victim.getLocation());
+            double distSqr = nearbyEnt.getLocation().distanceSquared(victim.getEntity().getLocation());
 
             if (numberOfElementsInList < ricochetNumber){
                 if (nearList[maxDistIndex] == null || distSqr > nearList[maxDistIndex].getA()){
@@ -100,7 +97,7 @@ public class Ricochet {
 
             LivingEntity victimHit = nearList[0].getB().getLivingEntity();
             Location victimHitLocation = victimHit.getLocation();
-            Vector vector = victim.getLocation().add(0,victim.getHeight()/3,0).subtract(victimHitLocation.add(0,victimHit.getHeight()/3,0)).toVector();
+            Vector vector = victim.getLivingEntity().getLocation().add(0,victim.getLivingEntity().getHeight()/3,0).subtract(victimHitLocation.add(0,victimHit.getHeight()/3,0)).toVector();
             double length = vector.length();
             Vector normalized = vector.normalize();
             spawnParticlesLine(victimHitLocation.add(0,victimHit.getHeight()/3,0), normalized ,length);
@@ -123,6 +120,7 @@ public class Ricochet {
             loc.add(directionToAdd);
             world.spawnParticle(Particle.ELECTRIC_SPARK, loc, 1, 0, 0, 0, .01);
             m += particleSpacing;
+            iterations++;
         }
     }
 }

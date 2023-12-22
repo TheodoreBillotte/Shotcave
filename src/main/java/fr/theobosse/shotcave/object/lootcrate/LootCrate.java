@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.object.lootcrate;
 
-import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
@@ -16,13 +15,12 @@ import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Objects;
 
-public abstract class LootCrate  implements ILootCrate {
+public abstract class LootCrate implements ILootCrate {
     public static final ArrayList<LootCrate> lootCrates = new ArrayList<>();
     private final String id;
     private final String lootTableId;
@@ -50,7 +48,7 @@ public abstract class LootCrate  implements ILootCrate {
         }
     }
 
-    public abstract void open(Block block, LivingEntity opener);
+    public abstract void open(Block block, IGameEntity opener);
 
     public static void load() {
         LoggerUtil.info("loading loot crates...");
@@ -121,15 +119,12 @@ public abstract class LootCrate  implements ILootCrate {
         return dataContainer.getString("type").equals("loot-crate");
     }
 
-    public static void onShot(Block block, LivingEntity source) {
+    public static void onShot(Block block, IGameEntity source) {
         LootCrate lootCrate = getLootCrate(block);
         if (lootCrate == null) {
             LoggerUtil.warning("LootCrate.onShot: lootCrate.getLootCrate returned null. Aborting.");
             return;
         }
-        IGame game = ShotcaveGameManager.getGameStatic(source);
-        if (game == null)
-            return;
         lootCrate.open(block, source);
     }
 

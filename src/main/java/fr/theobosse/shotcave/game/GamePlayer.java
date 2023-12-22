@@ -1,22 +1,23 @@
 package fr.theobosse.shotcave.game;
 
-import fr.theobosse.shotcave.api.event.enums.DamageReason;
-import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.Shotcave;
-import fr.theobosse.shotcave.api.game.death.ICorpse;
-import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.event.player.GamePlayerDeathEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerFaintEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerReviveEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
+import fr.theobosse.shotcave.api.game.death.ICorpse;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.exception.CannotWearArmorException;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
+import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.CorpseSummoner;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.object.armor.ArmorSlot;
 import fr.theobosse.shotcave.object.entity.GameAlly;
@@ -114,13 +115,13 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
     @Override
-    protected void finalApplyDamage(@org.jetbrains.annotations.Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
+    protected void finalApplyDamage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
         Player player = getPlayer();
         if (player == null) return;
 
         // Thanks to https://www.spigotmc.org/threads/tutorial-calculating-damage-taken-by-a-player-manually.424680/
-        double points = ArmorManager.getTotalDefense(player);
-        double toughness = ArmorManager.getTotalDefenseToughness(player);
+        double points = ArmorManager.getTotalDefense(this);
+        double toughness = ArmorManager.getTotalDefenseToughness(this);
         PotionEffect effect = player.getPotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
         int resistance = effect == null ? 0 : effect.getAmplifier();
         int epf = GameUtil.getEPF(player.getInventory());

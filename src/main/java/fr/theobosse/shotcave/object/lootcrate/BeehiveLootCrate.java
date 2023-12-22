@@ -2,10 +2,11 @@ package fr.theobosse.shotcave.object.lootcrate;
 
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Bee;
-import org.bukkit.entity.LivingEntity;
 
 public class BeehiveLootCrate extends EnemyLootCrate {
     public BeehiveLootCrate(ConfigurationSection lootTableConfig) {
@@ -13,12 +14,13 @@ public class BeehiveLootCrate extends EnemyLootCrate {
     }
 
     @Override
-    protected IGameConfigurableEntity spawnEnemy(Block block, LivingEntity crateOpener, IGame game) {
+    protected IGameConfigurableEntity spawnEnemy(Block block, IGameEntity crateOpener, IGame game) {
         IGameConfigurableEntity enemy = this.enemyToSpawn.spawn(block.getLocation().clone().add(0.5, 0.5, 0.5), game, crateOpener);
         if (!(enemy.getEntity() instanceof Bee bee))
             return enemy;
 
-        bee.setTarget(crateOpener);
+        if (crateOpener instanceof IGameLivingEntity living)
+            bee.setTarget(living.getLivingEntity());
         return enemy;
     }
 }

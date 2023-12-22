@@ -1,14 +1,12 @@
 package fr.theobosse.shotcave.object.collectible;
 
-import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.Player;
 
 public class CollectibleItem extends Collectible {
     public CollectibleItem(String collectibleId, Material material, CollectMethod collectMethod) {
@@ -24,14 +22,12 @@ public class CollectibleItem extends Collectible {
     }
 
     @Override
-    public boolean collect(Item item, Player player) {
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-
-        if (gamePlayer == null)
+    public boolean collect(Item item, IGamePlayer player) {
+        if (player == null)
             return false;
 
         // Call the event
-        GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(gamePlayer, this, item.getItemStack().getAmount());
+        GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(player, this, item.getItemStack().getAmount());
         Bukkit.getPluginManager().callEvent(event);
 
         if (event.isCancelled())
@@ -45,15 +41,10 @@ public class CollectibleItem extends Collectible {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, Player player) {
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null) {
-            player.getInventory().addItem(item.getItemStack());
-        } else {
-            boolean success = gamePlayer.giveItem(item.getItemStack());
-            if (!success)
-                return null;
-        }
+    public CollectInfo giveItem(Item item, IGamePlayer player) {
+        boolean success = player.giveItem(item.getItemStack());
+        if (!success)
+            return null;
 
         return new CollectInfo(item.getItemStack().getAmount()); // TODO: adapt number collected
     }

@@ -178,7 +178,7 @@ ShulkerHead:
   loot-id: loot-generic
   is-headshottable: true
   requires-headshot: true
-  head-size: 0.35 # 0.25
+  head-size: 0.70 # 0.25
   particle:
     type: END_ROD
     offset:
@@ -500,11 +500,11 @@ ManEatingPlant:
     type: SOUL_FIRE_FLAME
     count: 10
   on-nearby-ally:
-    cooldown: 20
+    cooldown: 10
     range: 0.8
     spawn:
       mob-id: PlantFang
-      on-ground: true
+      amount: 1
   equipment:
     helmet:
       type: ARMOR
@@ -801,7 +801,7 @@ IronGolem:
   damage: 6
   knockback: 0.3
   is-headshottable: true
-  head-size: 0.3125
+  head-size: 0.625
   entity-type: IRON_GOLEM
   is-enemy: true
   loot-id: loot-generic
@@ -887,7 +887,7 @@ WitchEnemy:
   knockback: 0.3
   damage: 6
   is-headshottable: true
-  head-size: 0.3125
+  head-size: 0.625
   effect:
     FIRE_RESISTANCE: 0
   entity-type: WITCH
@@ -921,7 +921,7 @@ BurningSkeletonWeak:
   loot-id: loot-generic
   elements: [fire]
   is-headshottable: true
-  head-size: 0.25
+  head-size: 0.5
   equipment:
     helmet:
       type: ARMOR
@@ -1054,7 +1054,7 @@ BurningSkeleton:
   loot-id: loot-boss-burning-skeleton
   elements: [fire]
   is-headshottable: true
-  head-size: 0.25
+  head-size: 0.5
   circular-shoot:
     weapon: EnemyFireballLauncher
     rays: 6
@@ -1375,7 +1375,7 @@ ShopKeeper:
   damage: 6
   entity-type: VINDICATOR
   is-headshottable: true
-  head-size: 0.3125
+  head-size: 0.625
   is-enemy: true
   loot-id: loot-shopkeeper
 

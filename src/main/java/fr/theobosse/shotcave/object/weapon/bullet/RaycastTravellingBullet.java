@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.object.weapon.bullet;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
@@ -17,7 +17,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
 
     private static final List<TravellingBullet> bullets = new ArrayList<>();
 
-    public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, LivingEntity shooter) {
+    public RaycastTravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, IGameEntity shooter) {
         TravellingBullet bullet = new TravellingBullet(bulletLoc, bulletDir, range, weapon, shooter);
         bullets.add(bullet);
 
@@ -40,11 +40,11 @@ public class RaycastTravellingBullet extends BukkitRunnable {
         private final Vector bulletDir;
         private final double range;
         private final RaycastGun weapon;
-        private final LivingEntity shooter;
+        private final IGameEntity shooter;
         private double distanceTravelled = 0.0;
         private double particleProgress = 0.0;
 
-        public TravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, LivingEntity shooter) {
+        public TravellingBullet(Location bulletLoc, Vector bulletDir, double range, RaycastGun weapon, IGameEntity shooter) {
             this.world = bulletLoc.getWorld();
             this.bulletLoc = bulletLoc.clone();
             this.bulletDir = bulletDir.clone();
@@ -65,7 +65,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
                 return false;
             }
             // Disable particles if they're too close to the eyes
-            if (bulletLoc.distanceSquared(shooter.getEyeLocation()) >= 0.25 * 0.25)
+            if (bulletLoc.distanceSquared(shooter.getEntity().getLocation()) >= 0.25 * 0.25)
                 weapon.spawnParticlesLine(bulletLoc, bulletDir.clone(), tickVelAmount, particleProgress);
 
             bulletLoc.add(tickVelocity);
@@ -86,7 +86,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
             return weapon;
         }
 
-        public LivingEntity getShooter() {
+        public IGameEntity getShooter() {
             return shooter;
         }
     }

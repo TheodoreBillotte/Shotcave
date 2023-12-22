@@ -93,4 +93,8 @@ public class UIContext {
     public void draw() {
         drawRecursive(this.getBody());
     }
+
+    public Player getPlayer() {
+        return player;
+    }
 }

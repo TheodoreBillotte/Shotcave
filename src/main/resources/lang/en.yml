@@ -415,6 +415,10 @@ command:
     list:
       title: "§aLast feedbacks:"
 
+  manual:
+    usage: "/shotcave manual"
+    description: "Browse the content from the game"
+
 game:
   nametag-start-tutorial: §fUse §2/shotcave game start §fto begin the game.
 

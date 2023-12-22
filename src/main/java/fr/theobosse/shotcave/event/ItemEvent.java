@@ -8,6 +8,8 @@ import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.object.collectible.Collectible;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Sound;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -16,10 +18,54 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.ItemDespawnEvent;
+import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.RayTraceResult;
 
+import java.text.MessageFormat;
+
 public class ItemEvent implements Listener {
+    @EventHandler
+    public void itemMerge(ItemMergeEvent event) {
+        Item itemMain = event.getEntity();
+        Item itemTarget = event.getTarget();
+
+        boolean isMainCollectible = CollectibleManager.isValidCollectible(itemMain);
+        boolean isTargetCollectible = CollectibleManager.isValidCollectible(itemTarget);
+        if (!isMainCollectible && !isTargetCollectible) {
+            return;
+        }
+        if (isMainCollectible != isTargetCollectible) {
+            // If non-collectible attempts to merge with collectible
+            event.setCancelled(true);
+            return;
+        }
+        Collectible collectibleMain = CollectibleManager.getCollectible(itemMain);
+        Collectible collectibleTarget = CollectibleManager.getCollectible(itemTarget);
+        if (collectibleMain != collectibleTarget) {
+            event.setCancelled(true);
+            LoggerUtil.warning("Collectibles of different types (" + collectibleMain.getCollectibleId() + " and " + collectibleTarget + ") attempted to merge");
+            return;
+        }
+
+        DataContainer dataMain = new DataContainer(itemMain);
+        DataContainer dataTarget = new DataContainer(itemTarget);
+
+        int amountMain = collectibleMain.getAmount(itemMain);
+        int amountMerged = collectibleTarget.getAmount(itemTarget);
+
+        LoggerUtil.broadcast("main " + amountMain + " merged " + amountMerged);
+
+        dataTarget.setInt("amount", amountMain + amountMerged);
+        ItemStack itemStackTarget = itemTarget.getItemStack();
+        itemStackTarget.setAmount(1);
+        itemTarget.setItemStack(itemStackTarget);
+
+        itemMain.getItemStack().setAmount(0);
+        itemMain.remove();
+    }
+
     @EventHandler(priority = EventPriority.LOWEST)
     public void itemInteracted(PlayerInteractEvent event) {
         Player player = event.getPlayer();

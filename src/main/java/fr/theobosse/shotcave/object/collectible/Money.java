@@ -21,7 +21,7 @@ import org.bukkit.entity.Player;
 public class Money extends CollectibleStack {
 
     public Money() {
-        super("money", Material.EMERALD, CollectMethod.SNEAK_OR_CLICK);
+        super("money", Material.EMERALD, CollectMethod.INSTANT);
     }
 
     @Override

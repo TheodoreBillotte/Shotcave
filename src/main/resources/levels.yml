@@ -471,8 +471,8 @@ debuglevel:
     dungeon-rooms: 5
     room-size: 4
     room-height: 8
-    branch-spawn-chance: 0
-    branch-length: 0
+    branch-spawn-chance: 100
+    branch-length: 1
     main-rotation-chance: 0
     branch-rotation-chance: 0
     treasure-spawn-chance: 0
@@ -480,10 +480,10 @@ debuglevel:
     branch-width: 1
     boss-room-size: 5
     generator-type: SNAKE
-  mob-spawn-chance: 0
+  mob-spawn-chance: 100
   end-kill-percentage: 0
   boss:
-    - CorruptedMiner
+    - Dummy
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -493,7 +493,7 @@ debuglevel:
 
   mob-spawn-protection: 3 # rooms around the entrance
   mobs:
-    MinerZombie: 40
+    Dummy: 40
   rooms:
     - coalmine
     - coalmine_boss_1

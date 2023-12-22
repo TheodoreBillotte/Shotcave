@@ -16,6 +16,7 @@ import fr.theobosse.shotcave.ui.DisplayText;
 import org.bukkit.*;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.joml.Vector3d;
@@ -117,7 +118,7 @@ public abstract class Collectible implements ICollectible {
                     switch (getCollectMethod()) {
                         case SNEAK -> "ui.prompt.collect.sneak";
                         case RIGHT_CLICK -> "ui.prompt.collect.right-click";
-                        case SNEAK_OR_CLICK -> "ui.prompt.collect.sneak-or-click";
+//                        case SNEAK_OR_CLICK -> "ui.prompt.collect.sneak-or-click";
                         default -> "";
                     }
                 )
@@ -163,6 +164,7 @@ public abstract class Collectible implements ICollectible {
             LoggerUtil.warning("Collectible.pickupItem: attempt to collect item with stack size 0");
             return 0;
         }
+
         int amountPerItem = itemDataContainer.getInt("amount");
         int totalItemAmount = amountPerItem * stackSize;
 

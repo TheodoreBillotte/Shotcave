@@ -41,9 +41,9 @@ beehive-loot:
       type: HEALTH
       weight: 200
       amount: 2~4
-    4:
-      type: KEY
-      weight: 20
+#    4:
+#      type: KEY
+#      weight: 20
 
 random-collectible:
   random-type: WEIGHTED

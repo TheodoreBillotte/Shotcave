@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 public class UIArea extends UIDiv {
     private ItemStack itemStack;
@@ -48,9 +49,10 @@ public class UIArea extends UIDiv {
         return itemStack;
     }
 
-    public void setItemStack(ItemStack itemStack) {
+    public void setItemStack(@Nullable ItemStack itemStack) {
         this.itemStack = itemStack;
-        this.itemData = new DataContainer(itemStack);
+        if (itemStack != null)
+            this.itemData = new DataContainer(itemStack);
     }
 
     public DataContainer getItemData() {

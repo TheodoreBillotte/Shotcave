@@ -69,6 +69,19 @@ public class Recti {
         this.b.y += diffY;
     }
 
+    public void setWidth(int w) {
+        this.b.x = this.a.x + w;
+    }
+    public void addWidth(int w) {
+        this.b.x = this.b.x + w;
+    }
+    public void setHeight(int h) {
+        this.b.y = this.a.y + h;
+    }
+    public void addHeight(int h) {
+        this.b.y = this.b.y + h;
+    }
+
     public void setSize(Vector2i size) {
         this.b.x = this.a.x + size.x();
         this.b.y = this.b.y + size.y();

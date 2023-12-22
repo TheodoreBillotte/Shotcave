@@ -604,7 +604,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
                 (isEnemy() ? "§r" : "§a") + roundHealth,
                 UIManager.getBar(
                         (int) Math.round(health), (int) maxHealth,
-                        math.clamp((int) (maxHealth / 4), 5, 50),
+                        math.clamp((int) (maxHealth / 6), 5, 50),
                         (health <= maxHealth * 0.2) ? "§c" : (isEnemy() ? "§r" : "§a")
                 )
         ));

@@ -76,6 +76,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         if (mobConfig.getMaxHealth() == -1)
             throw new NotAGameLivingEntityException("Mob hp property is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
         this.livingEntity = livingEntity;
+        initVariables();
     }
 
     public GameLivingEntity(Entity entity, IGame game) throws NotAGameEntityException {
@@ -86,6 +87,18 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         if (mobConfig.getMaxHealth() == -1)
             throw new NotAGameLivingEntityException("Mob hp property is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
         this.livingEntity = livingEntity;
+        initVariables();
+    }
+
+    private void initVariables() {
+        contextVariables.setValue("entity_health", () -> String.valueOf(this.getHealth()));
+        contextVariables.setValue("entity_max_health", () -> String.valueOf(this.getMaxHealth()));
+        contextVariables.setValue("entity_damage", () -> String.valueOf(this.getDamage()));
+        contextVariables.setValue("entity_speed", () -> String.valueOf(this.getSpeed()));
+        contextVariables.setValue("entity_knockback", () -> String.valueOf(this.getKnockback()));
+        contextVariables.setValue("entity_range", () -> String.valueOf(range));
+        contextVariables.setValue("entity_show_health", () -> String.valueOf(this.isShowHealth()));
+        contextVariables.setValue("entity_elements", () -> String.join(",", this.getElements().stream().map(Element::getName).toList()));
     }
 
     @Override

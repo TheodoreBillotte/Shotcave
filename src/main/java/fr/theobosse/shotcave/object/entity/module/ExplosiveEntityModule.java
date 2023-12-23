@@ -13,6 +13,8 @@ import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.object.Explosion;
 import fr.theobosse.shotcave.tool.GameUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 
@@ -25,24 +27,26 @@ public class ExplosiveEntityModule extends GameEntityUpdateModule {
     private double activateRadius;
     private ArrayList<GameEffectParameters> effects;
 
-    public ExplosiveEntityModule(ConfigurationSection section) {
+    public ExplosiveEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.explosionRange = getSection().getDouble("range", 5.0);
-        this.explosionDamage = getSection().getDouble("damage", 15.0);
-        this.chainReaction = getSection().getBoolean("chain-reaction", false);
-        this.activateRadius = getSection().getDouble("activate-radius", 0.0);
-        if (this.getSection().contains("effects"))
-            this.effects = ChemistryManager.buildEffectParameterList(this.getSection().getConfigurationSection("effects"));
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        this.explosionRange = section.getDouble("range", 5.0);
+        this.explosionDamage = section.getDouble("damage", 15.0);
+        this.chainReaction = section.getBoolean("chain-reaction", false);
+        this.activateRadius = section.getDouble("activate-radius", 0.0);
+        if (section.contains("effects"))
+            this.effects = ChemistryManager.buildEffectParameterList(section.getConfigurationSection("effects"));
         else
             this.effects = new ArrayList<>();
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         if (activateRadius == 0.0)
             return;
         Entity entity = gameEntity.getEntity();
@@ -57,13 +61,13 @@ public class ExplosiveEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
         data.setBoolean("has-exploded", false);
     }
 
     @Override
-    public void onDeath(GameLivingEntityDeathEvent event) {
+    public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
         IDataContainer container = event.getGameEntity().getDataContainer();
         if (container.getBoolean("has-exploded") || !event.getGameEntity().isAlive() || event.getGameEntity().getEntity().isDead())
             return;
@@ -74,7 +78,7 @@ public class ExplosiveEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onDamaged(GameLivingEntityDamagedEvent event) {
+    public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage) {
         IDataContainer container = event.getGameEntity().getDataContainer();
         IGameLivingEntity gameLivingEntity = event.getGameLivingEntity();
         if (gameLivingEntity == null)

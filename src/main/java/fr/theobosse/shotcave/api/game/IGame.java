@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.variables.ContextVariables;
 import org.bukkit.Location;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.ArmorStand;
@@ -60,6 +61,8 @@ public interface IGame {
     List<String> getPlayerNames();
     List<MazeInfo> getGenerationInfos();
     List<IGamePlayer> getAlivePlayers();
+
+    ContextVariables getContextVariables();
 
 
       /////////////////////

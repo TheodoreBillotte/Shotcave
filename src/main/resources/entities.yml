@@ -505,6 +505,15 @@ ManEatingPlant:
     spawn:
       mob-id: PlantFang
       amount: 1
+    test: "{entity_name} has {entity_health}/{entity_max_health} hp"
+  on-damaged:
+    test: "{math_{event_damage}*10} damage // {event_reason} {string_equals_{event_reason}_RAYCAST}"
+  if:
+    condition: xxx
+    conditions:
+      - xxx
+      - xxx
+    test: "OK"
   equipment:
     helmet:
       type: ARMOR

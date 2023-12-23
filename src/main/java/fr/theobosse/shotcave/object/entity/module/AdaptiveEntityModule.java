@@ -3,6 +3,8 @@ package fr.theobosse.shotcave.object.entity.module;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class AdaptiveEntityModule extends GameEntityModule {
@@ -11,13 +13,13 @@ public class AdaptiveEntityModule extends GameEntityModule {
     private double damage;
     private double speed;
 
-    public AdaptiveEntityModule(ConfigurationSection section) {
+    public AdaptiveEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection();
+        ConfigurationSection section = getSection().getConfigurationSection();
 
         this.hp = section.getInt("hp", 0);
         this.damage = section.getInt("damage", 0);
@@ -25,7 +27,7 @@ public class AdaptiveEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         if (!(event.getGameEntity() instanceof IGameLivingEntity living))
             return;
 

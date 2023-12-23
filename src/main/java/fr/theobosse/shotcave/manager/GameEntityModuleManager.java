@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.lang.reflect.InvocationTargetException;
@@ -58,7 +59,7 @@ public class GameEntityModuleManager implements IGameEntityModuleManager {
             return null;
 
         try {
-            return module.getConstructor(ConfigurationSection.class).newInstance(config);
+            return module.getConstructor(ConfigurationContext.class).newInstance(new ConfigurationContext(config));
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
             e.fillInStackTrace();
             return null;

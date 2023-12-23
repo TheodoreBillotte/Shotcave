@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.event;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -11,37 +12,37 @@ public class GameEntityModuleEvent implements Listener {
     @EventHandler
     public void onGameEntitySpawn(GameEntitySpawnEvent event) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
-        gameEntity.getMobConfig().getModules().forEach(module -> module.onSpawn(event));
+        gameEntity.getMobConfig().getModules().forEach(module -> module.onSpawn(event, new VariablesPackage(gameEntity)));
     }
 
     @EventHandler
     public void onGameEntityDeath(GameLivingEntityDeathEvent event) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
-        gameEntity.getMobConfig().getModules().forEach(module -> module.onDeath(event));
+        gameEntity.getMobConfig().getModules().forEach(module -> module.onDeath(event, new VariablesPackage(gameEntity)));
     }
 
     @EventHandler
     public void onGameEntityChangeTarget(GameLivingEntityChangeTargetEvent event) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
-        gameEntity.getMobConfig().getModules().forEach(module -> module.onTargetChanged(event));
+        gameEntity.getMobConfig().getModules().forEach(module -> module.onTargetChanged(event, new VariablesPackage(gameEntity)));
     }
 
     @EventHandler
     public void onGameEntityDamaged(GameLivingEntityDamagedEvent event) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
-        gameEntity.getMobConfig().getModules().forEach(module -> module.onDamaged(event));
+        gameEntity.getMobConfig().getModules().forEach(module -> module.onDamaged(event, new VariablesPackage(gameEntity)));
     }
 
     @EventHandler
     public void onGameEntityDamageGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
-        gameEntity.getMobConfig().getModules().forEach(module -> module.onDamagingGameLivingEntity(event));
+        gameEntity.getMobConfig().getModules().forEach(module -> module.onDamagingGameLivingEntity(event, new VariablesPackage(gameEntity)));
     }
 
     @EventHandler
     public void onGameEntityDamageGameGamePlayer(GameLivingEntityDamageGamePlayerEvent event) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
-        gameEntity.getMobConfig().getModules().forEach(module -> module.onDamagingGamePlayer(event));
+        gameEntity.getMobConfig().getModules().forEach(module -> module.onDamagingGamePlayer(event, new VariablesPackage(gameEntity)));
     }
 
 }

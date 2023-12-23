@@ -4,6 +4,8 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
@@ -12,13 +14,13 @@ public class OnUpdateEntityModule extends GameEntityUpdateModule {
     private ModuleContainer moduleContainer;
     private int cooldown;
 
-    public OnUpdateEntityModule(ConfigurationSection section) {
+    public OnUpdateEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection();
+        ConfigurationSection section = getSection().getConfigurationSection();
         List<String> blacklist = List.of("cooldown");
 
         this.cooldown = section.getInt("cooldown", 0);
@@ -26,15 +28,15 @@ public class OnUpdateEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         event.getGameEntity().getEntity().setTicksLived(1);
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         if (cooldown > 0 && gameEntity.getEntity().getTicksLived() % cooldown != 0)
             return;
 
-        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));
+        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity), variablesPackage));
     }
 }

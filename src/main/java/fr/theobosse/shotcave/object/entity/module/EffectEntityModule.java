@@ -2,6 +2,8 @@ package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
@@ -14,13 +16,13 @@ public class EffectEntityModule extends GameEntityModule {
 
     private final List<PotionEffect> effects = new ArrayList<>();
 
-    public EffectEntityModule(ConfigurationSection section) {
+    public EffectEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection();
+        ConfigurationSection section = getSection().getConfigurationSection();
 
         for (String effectName : section.getKeys(false)) {
             if (effectName.equalsIgnoreCase("clear")) {
@@ -38,7 +40,7 @@ public class EffectEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         if (effects.isEmpty() || !(event.getGameEntity().getEntity() instanceof LivingEntity entity))
             return;
 

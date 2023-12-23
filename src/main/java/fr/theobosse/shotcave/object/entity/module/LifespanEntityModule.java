@@ -9,6 +9,8 @@ import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.joml.Vector2d;
@@ -17,17 +19,19 @@ import org.joml.Vector3d;
 public class LifespanEntityModule extends GameEntityUpdateModule {
     private int lifespan;
 
-    public LifespanEntityModule(ConfigurationSection section) {
+    public LifespanEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.lifespan = getSection().getInt("lifespan", 100);
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        this.lifespan = section.getInt("lifespan", 100);
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         Entity entity = event.getGameEntity().getEntity();
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         entity.setTicksLived(1);
@@ -45,7 +49,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         if (gameEntity.getEntity().getTicksLived() >= getLifespan(gameEntity))
             gameEntity.remove();
     }

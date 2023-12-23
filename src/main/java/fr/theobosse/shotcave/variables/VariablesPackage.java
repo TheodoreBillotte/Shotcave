@@ -1,0 +1,59 @@
+package fr.theobosse.shotcave.variables;
+
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Stack;
+
+public class VariablesPackage {
+
+    private final List<ContextVariables> globalVariables;
+    private final Stack<ContextVariables> localVariables;
+
+    public VariablesPackage() {
+        this.globalVariables = new ArrayList<>();
+        this.localVariables = new Stack<>();
+    }
+
+    public VariablesPackage(IGameEntity entity) {
+        this.globalVariables = new ArrayList<>();
+        this.localVariables = new Stack<>();
+        this.globalVariables.add(entity.getContextVariables());
+        this.globalVariables.add(entity.getGame().getContextVariables());
+    }
+
+    public VariablesPackage(IGame game) {
+        this.globalVariables = new ArrayList<>();
+        this.localVariables = new Stack<>();
+        this.globalVariables.add(game.getContextVariables());
+    }
+
+    public void addGlobalVariable(ContextVariables variable) {
+        this.globalVariables.add(variable);
+    }
+
+    public void addLocalVariable(ContextVariables variable) {
+        this.localVariables.add(variable);
+    }
+
+    public ContextVariables popLocalVariable() {
+        return this.localVariables.pop();
+    }
+
+    public VariableValue getValue(String variable) {
+        for (ContextVariables contextVariables : this.localVariables) {
+            VariableValue value = contextVariables.getValue(variable);
+            if (value != null)
+                return value;
+        }
+
+        for (ContextVariables contextVariables : this.globalVariables) {
+            VariableValue value = contextVariables.getValue(variable);
+            if (value != null)
+                return value;
+        }
+        return null;
+    }
+}

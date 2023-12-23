@@ -3,6 +3,8 @@ package fr.theobosse.shotcave.object.entity.module;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.tool.ConfigUtils;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -16,20 +18,22 @@ public class BlockDisplayEntityModule extends GameEntityModule {
     private Vector3f scale;
     private boolean visible;
 
-    public BlockDisplayEntityModule(ConfigurationSection section) {
+    public BlockDisplayEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.material = Material.getMaterial(getSection().getString("material", "").toUpperCase());
-        this.translation = ConfigUtils.getVector3f(getSection().getConfigurationSection("translation"));
-        this.scale = ConfigUtils.getVector3f(getSection().getConfigurationSection("scale"));
-        this.visible = getSection().getBoolean("visible", true);
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        this.material = Material.getMaterial(section.getString("material", "").toUpperCase());
+        this.translation = ConfigUtils.getVector3f(section.getConfigurationSection("translation"));
+        this.scale = ConfigUtils.getVector3f(section.getConfigurationSection("scale"));
+        this.visible = section.getBoolean("visible", true);
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         if (!(event.getGameEntity().getEntity() instanceof BlockDisplay display))
             return;
 

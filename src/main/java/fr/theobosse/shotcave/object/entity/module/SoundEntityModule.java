@@ -2,6 +2,8 @@ package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 import org.bukkit.configuration.ConfigurationSection;
@@ -15,13 +17,13 @@ public class SoundEntityModule extends GameEntityModule {
     private float volume;
     private float pitch;
 
-    public SoundEntityModule(ConfigurationSection section) {
+    public SoundEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection();
+        ConfigurationSection section = getSection().getConfigurationSection();
         this.soundName = section.getString("sound", "ENTITY_CAT_DEATH");
         try {
             this.sound = Sound.valueOf(soundName.toUpperCase());
@@ -40,7 +42,7 @@ public class SoundEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         Entity entity = event.getGameEntity().getEntity();
         if (sound == null) {
             if (category == null)

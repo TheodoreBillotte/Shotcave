@@ -5,19 +5,21 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.game.loot.LootTableManager;
 import fr.theobosse.shotcave.object.entity.module.custom.GameEntityEquipment;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class EquipmentEntityModule extends GameEntityModule {
 
     public GameEntityEquipment equipment = new GameEntityEquipment();
 
-    public EquipmentEntityModule(ConfigurationSection section) {
+    public EquipmentEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection();
+        ConfigurationSection section = getSection().getConfigurationSection();
 
         if (section.contains("helmet"))
             equipment.setHelmet(
@@ -46,7 +48,7 @@ public class EquipmentEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         if (!(event.getGameEntity() instanceof IGameLivingEntity living))
             return;
 

@@ -8,6 +8,7 @@ import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.boss.BarColor;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -171,7 +172,7 @@ public class GameRunnable extends BukkitRunnable {
                 continue;
 
             // Update entity modules
-            gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
+            gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(gameEntity, new VariablesPackage(gameEntity)));
 
             if (gameEntity instanceof IGameAlly ally && entity.getEntity() instanceof Mob mob) {
                 IGameLivingEntity target = ShotcaveGameManager.getGameLivingEntityStatic(mob.getTarget());

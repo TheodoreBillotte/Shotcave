@@ -8,6 +8,8 @@ import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.tool.GameUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -18,23 +20,25 @@ public class MetamorphosisEntityModule extends GameEntityUpdateModule {
     private boolean spawnOnGround;
     private boolean isSpawnedImportant;
 
-    public MetamorphosisEntityModule(ConfigurationSection section) {
+    public MetamorphosisEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.mob = MobConfigManager.getMobConfigStatic(getSection().getString("mob-id", "[mob-id]"));
-        this.spawnOnGround = getSection().getBoolean("on-ground", false);
-        this.isSpawnedImportant = getSection().getBoolean("is-important", false);
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        this.mob = MobConfigManager.getMobConfigStatic(section.getString("mob-id", "[mob-id]"));
+        this.spawnOnGround = section.getBoolean("on-ground", false);
+        this.isSpawnedImportant = section.getBoolean("is-important", false);
 
         if (mob == null) {
-            throw new IllegalArgumentException("MetamorphosisEntityModule: mob-id is not valid for " + getSection().getCurrentPath());
+            throw new IllegalArgumentException("MetamorphosisEntityModule: mob-id is not valid for " + section.getCurrentPath());
         }
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         Entity entity = gameEntity.getEntity();
 

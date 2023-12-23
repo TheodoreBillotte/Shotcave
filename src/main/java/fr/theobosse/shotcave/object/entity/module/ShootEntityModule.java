@@ -10,6 +10,8 @@ import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Mob;
@@ -21,13 +23,15 @@ public class ShootEntityModule extends GameEntityUpdateModule {
     private double range = 0;
     private Vector3f offset;
 
-    public ShootEntityModule(ConfigurationSection section) {
+    public ShootEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        IWeapon wp = WeaponConfigManager.getWeaponStatic(getSection().getString("weapon"));
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        IWeapon wp = WeaponConfigManager.getWeaponStatic(section.getString("weapon"));
         if (wp instanceof Gun gun) {
             this.weapon = gun;
         }
@@ -36,13 +40,13 @@ public class ShootEntityModule extends GameEntityUpdateModule {
             LoggerUtil.warning("The gun " + getSection().getString("weapon") + " was not found");
         } else {
             this.cooldown = weapon.getCooldown();
-            this.range = (weapon instanceof RaycastGun ray) ? ray.getRange() : getSection().getDouble("range", 10.0d);
-            this.offset = ConfigUtils.getVector3f(getSection().getConfigurationSection("offset"));
+            this.range = (weapon instanceof RaycastGun ray) ? ray.getRange() : section.getDouble("range", 10.0d);
+            this.offset = ConfigUtils.getVector3f(section.getConfigurationSection("offset"));
         }
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         if (weapon == null) return;
         if (gameEntity.getEntity().getTicksLived() % Math.max(1, cooldown) != 0) return;
         if (!(gameEntity.getEntity() instanceof Mob mob)) return;

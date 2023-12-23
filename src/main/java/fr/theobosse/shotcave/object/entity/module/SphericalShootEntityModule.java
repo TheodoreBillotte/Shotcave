@@ -11,6 +11,8 @@ import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Mob;
@@ -24,13 +26,13 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
     private Vector2i rays;
     private Vector3f offset;
 
-    public SphericalShootEntityModule(ConfigurationSection section) {
+    public SphericalShootEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection();
+        ConfigurationSection section = getSection().getConfigurationSection();
         IWeapon wp = WeaponConfigManager.getWeaponStatic(section.getString("weapon"));
 
         if (wp instanceof Gun gun) {
@@ -49,7 +51,7 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         if (weapon == null) return;
         if (gameEntity.getEntity().getTicksLived() % Math.max(1, cooldown) != 0) return;
         if (!(gameEntity.getEntity() instanceof Mob mob)) return;

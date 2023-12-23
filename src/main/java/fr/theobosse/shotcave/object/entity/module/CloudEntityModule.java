@@ -6,6 +6,8 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.EntityUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Color;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
@@ -26,25 +28,27 @@ public class CloudEntityModule extends GameEntityUpdateModule {
     private double cloudRadiusOnUse;
     private double radiusPerTick;
 
-    public CloudEntityModule(ConfigurationSection section) {
+    public CloudEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.potionEffect = ConfigUtils.getPotionEffect(getSection().getConfigurationSection("effect"));
-        this.cloudMaxSpawnDelay = getSection().getInt("spawn-delay", 20);
-        this.cloudColor = ConfigUtils.getColor(getSection().getConfigurationSection("color"));
-        this.cloudDuration = getSection().getInt("duration", 200);
-        this.cloudRadius = getSection().getDouble("radius", 3);
-        this.cloudDurationOnUse = getSection().getInt("duration-on-use", 20 * 5);
-        this.cloudIsSingleUse = getSection().getBoolean("is-single-use", false);
-        this.cloudRadiusOnUse = getSection().getDouble("radius-on-use", 0.5);
-        this.radiusPerTick = getSection().getDouble("radius-per-tick", 0);
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        this.potionEffect = ConfigUtils.getPotionEffect(section.getConfigurationSection("effect"));
+        this.cloudMaxSpawnDelay = section.getInt("spawn-delay", 20);
+        this.cloudColor = ConfigUtils.getColor(section.getConfigurationSection("color"));
+        this.cloudDuration = section.getInt("duration", 200);
+        this.cloudRadius = section.getDouble("radius", 3);
+        this.cloudDurationOnUse = section.getInt("duration-on-use", 20 * 5);
+        this.cloudIsSingleUse = section.getBoolean("is-single-use", false);
+        this.cloudRadiusOnUse = section.getDouble("radius-on-use", 0.5);
+        this.radiusPerTick = section.getDouble("radius-per-tick", 0);
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         IDataContainer dataManager = event.getGameEntity().getDataContainer();
 
         dataManager.setInt("spawn-delay", this.cloudMaxSpawnDelay);
@@ -53,7 +57,7 @@ public class CloudEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         IDataContainer dataManager = gameEntity.getDataContainer();
         Entity entity = gameEntity.getEntity();
 

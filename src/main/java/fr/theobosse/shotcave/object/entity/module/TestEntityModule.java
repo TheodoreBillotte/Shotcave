@@ -2,12 +2,14 @@ package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import org.bukkit.configuration.ConfigurationSection;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.StringResult;
 
 public class TestEntityModule extends GameEntityUpdateModule {
-    private String message;
+    private StringResult message;
 
-    public TestEntityModule(ConfigurationSection section) {
+    public TestEntityModule(ConfigurationContext section) {
         super(section);
     }
 
@@ -17,8 +19,7 @@ public class TestEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
-        message = message.replace("{LOCATION}", event.getGameEntity().getEntity().getLocation().toString());
-        event.getGameEntity().getGame().broadcast(message);
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        event.getGameEntity().getGame().broadcast(message.get(variablesPackage));
     }
 }

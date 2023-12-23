@@ -6,6 +6,8 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.tool.TextUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -19,23 +21,25 @@ public class FireTrailEntityModule extends GameEntityUpdateModule {
 
     private int maxFireTrail;
 
-    public FireTrailEntityModule(ConfigurationSection section) {
+    public FireTrailEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.maxFireTrail = getSection().getInt("max-fire-trail", 10);
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        this.maxFireTrail = section.getInt("max-fire-trail", 10);
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
         data.setString("fire-trail", "");
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         Entity entity = gameEntity.getEntity();
         Location location = entity.getLocation();
         Block block = entity.getLocation().getBlock();
@@ -56,7 +60,7 @@ public class FireTrailEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onDeath(GameLivingEntityDeathEvent event) {
+    public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
         Entity entity = event.getGameEntity().getEntity();
 

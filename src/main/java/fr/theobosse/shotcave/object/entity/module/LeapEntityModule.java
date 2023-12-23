@@ -9,6 +9,8 @@ import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -32,37 +34,39 @@ public class LeapEntityModule extends GameEntityUpdateModule {
 
     private Vector spawnOffset;
 
-    public LeapEntityModule(ConfigurationSection section) {
+    public LeapEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.cooldown = getSection().getInt("cooldown", 100);
-        this.range = getSection().getInt("range", 5);
-        this.mobToSpawn = MobConfigManager.getMobConfigStatic(getSection().getString("mob-id", "[mob-id]"));
-        this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
+        ConfigurationSection section = getSection().getConfigurationSection();
 
-        this.spawnedHeight = getSection().getDouble("power.spawned.height", 2);
-        this.spawnedVelocity = getSection().getDouble("power.spawned.velocity", 1.4);
+        this.cooldown = section.getInt("cooldown", 100);
+        this.range = section.getInt("range", 5);
+        this.mobToSpawn = MobConfigManager.getMobConfigStatic(section.getString("mob-id", "[mob-id]"));
+        this.amount = ConfigUtils.getRangeInt(section, "amount");
 
-        this.entityHeight = getSection().getDouble("power.entity.height", 2);
-        this.entityVelocity = getSection().getDouble("power.entity.velocity", 1.4);
+        this.spawnedHeight = section.getDouble("power.spawned.height", 2);
+        this.spawnedVelocity = section.getDouble("power.spawned.velocity", 1.4);
 
-        this.spawnOffset = ConfigUtils.getVector(getSection().getConfigurationSection("spawn-offset"));
+        this.entityHeight = section.getDouble("power.entity.height", 2);
+        this.entityVelocity = section.getDouble("power.entity.velocity", 1.4);
+
+        this.spawnOffset = ConfigUtils.getVector(section.getConfigurationSection("spawn-offset"));
 
         if (mobToSpawn == null) {
-            LoggerUtil.warning("LeapEntityModule: mob-id is not valid for " + getSection().getCurrentPath());
+            LoggerUtil.warning("LeapEntityModule: mob-id is not valid for " + section.getCurrentPath());
         }
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         event.getGameEntity().getDataContainer().setBoolean("can-leap", false);
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         IDataContainer data = gameEntity.getDataContainer();
         if (gameEntity.getEntity().getTicksLived() % cooldown == 0)
             data.setBoolean("can-leap", true);

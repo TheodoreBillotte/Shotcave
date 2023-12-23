@@ -5,6 +5,8 @@ import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -17,29 +19,31 @@ public class ParticleEntityModule extends GameEntityUpdateModule {
     private int extra;
     private int count;
 
-    public ParticleEntityModule(ConfigurationSection section) {
+    public ParticleEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
+        ConfigurationSection section = getSection().getConfigurationSection();
+
         Particle particleValue;
         try {
-            particleValue = Particle.valueOf(getSection().getString("type", "FLAME").toUpperCase());
+            particleValue = Particle.valueOf(section.getString("type", "FLAME").toUpperCase());
         } catch (IllegalArgumentException e) {
             particleValue = null;
             LoggerUtil.warning("Invalid particle type: " + getSection().getString("type"));
         }
 
         this.particle = particleValue;
-        this.count = getSection().getInt("count", 5);
-        this.location = ConfigUtils.getVector3f(getSection().getConfigurationSection("location"));
-        this.offset = ConfigUtils.getVector3f(getSection().getConfigurationSection("offset"));
-        this.extra = getSection().getInt("extra", 0);
+        this.count = section.getInt("count", 5);
+        this.location = ConfigUtils.getVector3f(section.getConfigurationSection("location"));
+        this.offset = ConfigUtils.getVector3f(section.getConfigurationSection("offset"));
+        this.extra = section.getInt("extra", 0);
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         Entity entity = gameEntity.getEntity();
         if (particle == null || entity == null || !entity.isValid() || entity.getTicksLived() % 5 != 0)
             return;
@@ -54,7 +58,7 @@ public class ParticleEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         Entity entity = event.getGameEntity().getEntity();
         if (particle == null || entity == null || !entity.isValid())
             return;

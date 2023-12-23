@@ -20,6 +20,7 @@ import fr.theobosse.shotcave.tool.Recti;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.GameScoreboard;
+import fr.theobosse.shotcave.variables.ContextVariables;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -45,6 +46,7 @@ public class Game implements IGame {
     protected final GameStructure structure;
     protected final List<IGamePlayer> players;
     protected final List<IGamePlayer> spectators;
+    private ContextVariables contextVariables;
     private Location dungeonStart;
     private final Location dungeonLoc;
     protected final GameRunnable runnable;
@@ -106,6 +108,7 @@ public class Game implements IGame {
 
         // Register the game
         ShotcaveGameManager.addGameStatic(this);
+        this.contextVariables = loadVariables();
     }
 
     public void generateLevel() {
@@ -215,6 +218,33 @@ public class Game implements IGame {
                 farthestGame = game;
         }
         return farthestGame == null ? 0 : farthestGame.getDungeonLoc().getX() + structure.getDungeonSize() + 100;
+    }
+
+    private ContextVariables loadVariables() {
+        ContextVariables variables = new ContextVariables();
+        // STATIC VARIABLES
+        variables.setValue("game", this.getName());
+        variables.setValue("game_host", this.getHost().getName());
+        variables.setValue("game_max_players", String.valueOf(this.getStructure().getMaxPlayers()));
+        variables.setValue("game_min_players", String.valueOf(this.getStructure().getMinPlayers()));
+        variables.setValue("game_levels", String.valueOf(this.getStructure().getLevels().size()));
+
+        // DYNAMIC VARIABLES
+        variables.setValue("game_players", () -> String.valueOf(this.getPlayers().size()));
+        variables.setValue("game_level", () -> String.valueOf(this.getCurrentLevel() + 1));
+        variables.setValue("game_level_name", () -> this.getLevel().getName());
+        variables.setValue("game_state", () -> this.getState().name());
+        variables.setValue("game_money", () -> String.valueOf(this.getMoney()));
+        variables.setValue("game_remaining_mobs", () -> String.valueOf(this.getRemainingMobs()));
+        variables.setValue("game_level_spawned_mobs", () -> String.valueOf(this.getLevelSpawnedMobs()));
+        variables.setValue("game_bosses", () -> String.valueOf(this.getBosses().size()));
+        variables.setValue("game_bosses_health", () -> String.valueOf(this.getBossHealthSum()));
+        variables.setValue("game_bosses_max_health", () -> String.valueOf(this.getBossMaxHealthSum()));
+        variables.setValue("game_bosses_health_percent", () -> String.valueOf(this.getBossHealthSum() / this.getBossMaxHealthSum() * 100));
+        variables.setValue("game_duration_ms", () -> String.valueOf(System.currentTimeMillis() - this.getStartTimeMillis()));
+        variables.setValue("game_duration_s", () -> String.valueOf((System.currentTimeMillis() - this.getStartTimeMillis()) / 1000));
+
+        return variables;
     }
 
     public List<String> getPlayerNames() {
@@ -1072,5 +1102,9 @@ public class Game implements IGame {
     @Override
     public List<IGamePlayer> getSpectators() {
         return spectators;
+    }
+
+    public ContextVariables getContextVariables() {
+        return contextVariables;
     }
 }

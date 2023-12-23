@@ -8,6 +8,8 @@ import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector2i;
 
@@ -17,23 +19,25 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
     private Vector2i amount;
     private boolean isSpawnedImportant;
 
-    public SpawnEntityModule(ConfigurationSection section) {
+    public SpawnEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.mobToSpawn = MobConfigManager.getMobConfigStatic(getSection().getString("mob-id", "[NO ID]"));
-        this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
-        this.isSpawnedImportant = getSection().getBoolean("is-important", false);
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        this.mobToSpawn = MobConfigManager.getMobConfigStatic(section.getString("mob-id", "[NO ID]"));
+        this.amount = ConfigUtils.getRangeInt(section, "amount");
+        this.isSpawnedImportant = section.getBoolean("is-important", false);
 
         if (mobToSpawn == null) {
-            LoggerUtil.warning("Mob " + getSection().getString("mob-id") + " not found");
+            LoggerUtil.warning("Mob " + section.getString("mob-id") + " not found");
         }
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         if (mobToSpawn == null || !(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
             return;
 

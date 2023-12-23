@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.variables.ContextVariables;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
@@ -20,26 +21,48 @@ public class GameEntity implements IGameEntity {
     protected boolean isImportant = false;
     protected boolean isAlive = true;
 
+    protected final ContextVariables contextVariables;
+
     public GameEntity(Entity entity) throws NotAGameEntityException {
-        this.entity = entity;
         if (entity == null)
             throw new NotAGameEntityException("Entity is null");
+
+        this.entity = entity;
         this.data = new DataContainer(entity);
         this.game = ShotcaveGameManager.getGameStatic(data.getString("game"));
 
         if (game == null)
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
+
+        contextVariables = new ContextVariables();
+        initVariables();
     }
 
     public GameEntity(Entity entity, IGame game) throws NotAGameEntityException {
-        this.entity = entity;
         if (entity == null)
             throw new NotAGameEntityException("Entity is null");
+
+        this.entity = entity;
         this.data = new DataContainer(entity);
         this.game = game;
 
         if (game == null)
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
+
+        contextVariables = new ContextVariables();
+        initVariables();
+    }
+
+    private void initVariables() {
+        contextVariables.setValue("entity_type", entity.getType().name());
+        contextVariables.setValue("entity_uuid", entity.getUniqueId().toString());
+        contextVariables.setValue("entity_id", data.getString("id"));
+        contextVariables.setValue("entity_game", data.getString("game"));
+
+        contextVariables.setValue("entity_boss", () -> String.valueOf(isBoss()));
+        contextVariables.setValue("entity_important", () -> String.valueOf(isImportant()));
+        contextVariables.setValue("entity_name", entity::getName);
+        contextVariables.setValue("entity_alive", () -> String.valueOf(isAlive()));
     }
 
     @Override
@@ -107,5 +130,9 @@ public class GameEntity implements IGameEntity {
 
     public void setAlive(boolean alive) {
         isAlive = alive;
+    }
+
+    public ContextVariables getContextVariables() {
+        return contextVariables;
     }
 }

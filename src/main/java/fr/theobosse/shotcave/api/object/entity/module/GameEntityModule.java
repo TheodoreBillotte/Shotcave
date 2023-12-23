@@ -2,28 +2,29 @@ package fr.theobosse.shotcave.api.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
 public abstract class GameEntityModule {
 
-    private final ConfigurationSection section;
+    private final ConfigurationContext section;
 
-    public GameEntityModule(ConfigurationSection section) {
+    public GameEntityModule(ConfigurationContext section) {
         this.section = section;
     }
 
       ///////////////////////////
      //     ENTITY EVENTS     //
     ///////////////////////////
-    public void onSpawn(GameEntitySpawnEvent event) {}
-    public void onDeath(GameLivingEntityDeathEvent event) {}
-    public void onDamaged(GameLivingEntityDamagedEvent event) {}
-    public void onTargetChanged(GameLivingEntityChangeTargetEvent event) {}
-    public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event) {}
-    public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event) {}
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {}
+    public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {}
+    public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage) {}
+    public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {}
+    public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event, VariablesPackage variablesPackage) {}
+    public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event, VariablesPackage variablesPackage) {}
 
       ///////////////////////////
      //     GETTER/SETTER     //
@@ -31,7 +32,7 @@ public abstract class GameEntityModule {
 
     public Entity getSpawnedEntity(EntityType type, Location location) { return null; }
 
-    public ConfigurationSection getSection() {
+    public ConfigurationContext getSection() {
         return section;
     }
 

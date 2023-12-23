@@ -9,6 +9,8 @@ import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector2i;
 
@@ -20,26 +22,28 @@ public class SpawnAtPlayerEntityModule extends GameEntityUpdateModule {
     private int range;
     private boolean isSpawnedImportant;
 
-    public SpawnAtPlayerEntityModule(ConfigurationSection section) {
+    public SpawnAtPlayerEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.mob = MobConfigManager.getMobConfigStatic(getSection().getString("mob-id", "[NO ID]"));
-        this.cooldown = getSection().getInt("cooldown", 60);
-        this.amount = ConfigUtils.getRangeInt(getSection(), "amount");
-        this.spawnChance = getSection().getDouble("spawn-chance", 1);
-        this.range = getSection().getInt("range", 15);
-        this.isSpawnedImportant = getSection().getBoolean("is-important", false);
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        this.mob = MobConfigManager.getMobConfigStatic(section.getString("mob-id", "[NO ID]"));
+        this.cooldown = section.getInt("cooldown", 60);
+        this.amount = ConfigUtils.getRangeInt(section, "amount");
+        this.spawnChance = section.getDouble("spawn-chance", 1);
+        this.range = section.getInt("range", 15);
+        this.isSpawnedImportant = section.getBoolean("is-important", false);
 
         if (mob == null) {
-            LoggerUtil.warning("Mob " + getSection().getString("mob-id") + " not found");
+            LoggerUtil.warning("Mob " + section.getString("mob-id") + " not found");
         }
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
         if (mob == null) return;
         if (gameEntity.getEntity().getTicksLived() % cooldown != 0) return;
         GameMath math = new GameMath(gameEntity.getGame());

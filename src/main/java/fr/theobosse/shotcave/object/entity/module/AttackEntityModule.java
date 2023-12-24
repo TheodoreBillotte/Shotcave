@@ -6,11 +6,12 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.DoubleResult;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class AttackEntityModule extends GameEntityModule {
 
-    private double damage;
+    private DoubleResult damage;
 
     public AttackEntityModule(ConfigurationContext section) {
         super(section);
@@ -18,7 +19,7 @@ public class AttackEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
         this.damage = section.getDouble("damage", 1);
     }
 
@@ -27,6 +28,6 @@ public class AttackEntityModule extends GameEntityModule {
         if (!(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
             return;
 
-        livingEntity.damage(null, damage, DamageReason.UNKNOWN);
+        livingEntity.damage(null, damage.get(variablesPackage), DamageReason.UNKNOWN);
     }
 }

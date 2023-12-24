@@ -5,10 +5,11 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.DoubleResult;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class HealEntityModule extends GameEntityModule {
-    private double heal;
+    private DoubleResult heal;
 
     public HealEntityModule(ConfigurationContext section) {
         super(section);
@@ -16,7 +17,7 @@ public class HealEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
         heal = section.getDouble("heal", 1);
     }
@@ -26,6 +27,6 @@ public class HealEntityModule extends GameEntityModule {
         if (!(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
             return;
 
-        livingEntity.addHealth(heal);
+        livingEntity.addHealth(heal.get(variablesPackage));
     }
 }

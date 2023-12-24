@@ -6,16 +6,16 @@ import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.StringResult;
 
-public class TestEntityModule extends GameEntityUpdateModule {
+public class BroadcastEntityModule extends GameEntityUpdateModule {
     private StringResult message;
 
-    public TestEntityModule(ConfigurationContext section) {
+    public BroadcastEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.message = getSection().getString("test", "Hello world!");
+        this.message = getSection().getString("broadcast", "Hello world!");
     }
 
     @Override

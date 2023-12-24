@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.IntResult;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Phantom;
@@ -11,7 +12,7 @@ import org.bukkit.entity.Slime;
 
 public class SizeEntityModule extends GameEntityUpdateModule {
 
-    private int size;
+    private IntResult size;
 
     public SizeEntityModule(ConfigurationContext section) {
         super(section);
@@ -19,7 +20,7 @@ public class SizeEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
         this.size = section.getInt("size", 1);
     }
@@ -28,8 +29,8 @@ public class SizeEntityModule extends GameEntityUpdateModule {
     public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         Entity entity = event.getGameEntity().getEntity();
         if (entity instanceof Slime slime)
-            slime.setSize(size);
+            slime.setSize(size.get(variablesPackage));
         if (entity instanceof Phantom phantom)
-            phantom.setSize(size);
+            phantom.setSize(size.get(variablesPackage));
     }
 }

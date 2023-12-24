@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
@@ -13,6 +14,10 @@ import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.DoubleResult;
+import fr.theobosse.shotcave.variables.types.GunResult;
+import fr.theobosse.shotcave.variables.types.IntResult;
+import fr.theobosse.shotcave.variables.types.Vector3fResult;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Mob;
@@ -20,11 +25,10 @@ import org.joml.Vector2i;
 import org.joml.Vector3f;
 
 public class SphericalShootEntityModule extends GameEntityUpdateModule {
-    private Gun weapon = null;
-    private int cooldown = 0;
-    private double range;
-    private Vector2i rays;
-    private Vector3f offset;
+    private GunResult weapon = null;
+    private DoubleResult range;
+    private IntResult rays;
+    private Vector3fResult offset;
 
     public SphericalShootEntityModule(ConfigurationContext section) {
         super(section);
@@ -32,39 +36,39 @@ public class SphericalShootEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
-        IWeapon wp = WeaponConfigManager.getWeaponStatic(section.getString("weapon"));
+        ConfigurationContext section = getSection();
 
-        if (wp instanceof Gun gun) {
-            this.weapon = gun;
-        }
-
-        if (weapon == null) {
-            LoggerUtil.warning("The gun " + section.getString("weapon") + " was not found");
-        } else {
-            this.cooldown = weapon.getCooldown();
-            this.range = (weapon instanceof RaycastGun ray) ? ray.getRange() : section.getDouble("range", 10.0d);
-        }
-
-        this.rays = ConfigUtils.getRangeInt(section, "rays", 8);
-        this.offset = ConfigUtils.getVector3f(section.getConfigurationSection("offset"));
+        this.weapon = section.getGun("weapon");
+        this.range = section.getDouble("range", 10.0d);
+        this.rays = section.getInt("rays", 8);
+        this.offset = section.getVector3f("offset");
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
-        if (weapon == null) return;
-        if (gameEntity.getEntity().getTicksLived() % Math.max(1, cooldown) != 0) return;
-        if (!(gameEntity.getEntity() instanceof Mob mob)) return;
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        if (!(event.getGameEntity().getEntity() instanceof Mob mob)) return;
 
-        GameMath math = new GameMath(gameEntity.getGame());
-        Location shootLocation = mob.getEyeLocation().clone();
-        shootLocation.add(offset.x, offset.y, offset.z);
+        Gun gun = (Gun) weapon.get(variablesPackage);
+        if (gun == null)
+            return;
+        Vector3f offset = this.offset.get(variablesPackage);
+        double range;
+        if (gun instanceof RaycastGun raycastGun)
+            range = raycastGun.getRange();
+        else
+            range = this.range.get(variablesPackage);
+
+        Location mobLocation = mob.getLocation().clone();
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
         if (target == null) return;
-        int rays = math.randInt(this.rays);
+        mobLocation.add(offset.x, offset.y, offset.z);
+        double rays = this.rays.get(variablesPackage);
+
+        Location shootLocation = mob.getEyeLocation().clone().add(offset.x, offset.y, offset.z);
+        GameMath math = new GameMath(event.getGame());
 
         for (int i = 0; i < rays; i++) {
-            weapon.shoot(gameEntity, shootLocation, math.gaussianVector());
+            gun.shoot(event.getGameEntity(), shootLocation, math.gaussianVector());
         }
     }
 }

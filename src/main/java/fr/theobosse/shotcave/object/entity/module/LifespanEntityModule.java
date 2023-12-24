@@ -11,13 +11,14 @@ import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.IntResult;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.joml.Vector2d;
 import org.joml.Vector3d;
 
 public class LifespanEntityModule extends GameEntityUpdateModule {
-    private int lifespan;
+    private IntResult lifespan;
 
     public LifespanEntityModule(ConfigurationContext section) {
         super(section);
@@ -25,7 +26,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
         this.lifespan = section.getInt("lifespan", 100);
     }
@@ -37,6 +38,8 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
         entity.setTicksLived(1);
         Vector2d size = EntityUtil.getEntitySize(entity.getType());
         double height = (size == null ? 0 : size.y) + 0.25;
+
+        int lifespan = this.lifespan.get(variablesPackage);
 
         if (gameEntity instanceof IGameAlly ally && ally.getSummoner() != null) {
             setLifespan(ally, lifespan + (int) (ArmorManager.getSummonLifeDuration(ally.getSummoner()) * lifespan / 100D));
@@ -59,7 +62,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
     }
 
     public int getLifespan() {
-        return lifespan;
+        return lifespan.get(new VariablesPackage());
     }
 
     public int getLifespan(IGameEntity entity) {

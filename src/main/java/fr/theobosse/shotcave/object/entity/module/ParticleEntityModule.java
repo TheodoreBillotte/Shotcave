@@ -7,17 +7,21 @@ import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.IntResult;
+import fr.theobosse.shotcave.variables.types.ParticleResult;
+import fr.theobosse.shotcave.variables.types.Vector3dResult;
+import fr.theobosse.shotcave.variables.types.Vector3fResult;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.joml.Vector3f;
 
 public class ParticleEntityModule extends GameEntityUpdateModule {
-    private Particle particle;
-    private Vector3f location;
-    private Vector3f offset;
-    private int extra;
-    private int count;
+    private ParticleResult particle;
+    private Vector3fResult location;
+    private Vector3fResult offset;
+    private IntResult extra;
+    private IntResult count;
 
     public ParticleEntityModule(ConfigurationContext section) {
         super(section);
@@ -25,36 +29,13 @@ public class ParticleEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
-        Particle particleValue;
-        try {
-            particleValue = Particle.valueOf(section.getString("type", "FLAME").toUpperCase());
-        } catch (IllegalArgumentException e) {
-            particleValue = null;
-            LoggerUtil.warning("Invalid particle type: " + getSection().getString("type"));
-        }
-
-        this.particle = particleValue;
+        this.particle = section.getParticle("type", Particle.FLAME);
         this.count = section.getInt("count", 5);
-        this.location = ConfigUtils.getVector3f(section.getConfigurationSection("location"));
-        this.offset = ConfigUtils.getVector3f(section.getConfigurationSection("offset"));
+        this.location = section.getVector3f("location");
+        this.offset = section.getVector3f("offset");
         this.extra = section.getInt("extra", 0);
-    }
-
-    @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
-        Entity entity = gameEntity.getEntity();
-        if (particle == null || entity == null || !entity.isValid() || entity.getTicksLived() % 5 != 0)
-            return;
-
-        entity.getWorld().spawnParticle(
-                particle,
-                entity.getLocation().add(location.x, location.y, location.z),
-                count,
-                offset.x, offset.y, offset.z,
-                extra
-        );
     }
 
     @Override
@@ -63,12 +44,15 @@ public class ParticleEntityModule extends GameEntityUpdateModule {
         if (particle == null || entity == null || !entity.isValid())
             return;
 
+        Vector3f location = this.location.get(variablesPackage);
+        Vector3f offset = this.offset.get(variablesPackage);
+
         entity.getWorld().spawnParticle(
-                particle,
+                particle.get(variablesPackage),
                 entity.getLocation().add(location.x, location.y, location.z),
-                count,
+                count.get(variablesPackage),
                 offset.x, offset.y, offset.z,
-                extra
+                extra.get(variablesPackage)
         );
     }
 }

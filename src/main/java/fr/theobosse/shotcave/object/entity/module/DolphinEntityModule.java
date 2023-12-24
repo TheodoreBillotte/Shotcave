@@ -6,14 +6,15 @@ import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.tool.VersionMapper;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.BooleanResult;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Dolphin;
 
 public class DolphinEntityModule extends GameEntityModule {
 
-    private boolean agressive;
-    private boolean gotFish;
-    private boolean canDrown;
+    private BooleanResult agressive;
+    private BooleanResult gotFish;
+    private BooleanResult canDrown;
 
     public DolphinEntityModule(ConfigurationContext section) {
         super(section);
@@ -21,7 +22,7 @@ public class DolphinEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = this.getSection().getConfigurationSection();
+        ConfigurationContext section = this.getSection();
         this.agressive = section.getBoolean("agressive", false);
         this.gotFish = section.getBoolean("got-fish", false);
         this.canDrown = section.getBoolean("can-drown", true);
@@ -33,9 +34,9 @@ public class DolphinEntityModule extends GameEntityModule {
             return;
 
         net.minecraft.world.entity.animal.Dolphin dolphinEntity = (net.minecraft.world.entity.animal.Dolphin) VersionMapper.getNMSEntity(dolphin);
-        dolphinEntity.setAggressive(this.agressive);
-        dolphinEntity.setGotFish(this.gotFish);
-        dolphinEntity.setMoisntessLevel(this.canDrown ? 0 : Integer.MAX_VALUE);
+        dolphinEntity.setAggressive(this.agressive.get(variablesPackage));
+        dolphinEntity.setGotFish(this.gotFish.get(variablesPackage));
+        dolphinEntity.setMoisntessLevel(this.canDrown.get(variablesPackage) ? 0 : Integer.MAX_VALUE);
     }
 
     @Override

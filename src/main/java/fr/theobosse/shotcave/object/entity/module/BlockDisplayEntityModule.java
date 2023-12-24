@@ -5,6 +5,10 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.BooleanResult;
+import fr.theobosse.shotcave.variables.types.MaterialResult;
+import fr.theobosse.shotcave.variables.types.Vector3dResult;
+import fr.theobosse.shotcave.variables.types.Vector3fResult;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -13,10 +17,10 @@ import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
 
 public class BlockDisplayEntityModule extends GameEntityModule {
-    private Material material;
-    private Vector3f translation;
-    private Vector3f scale;
-    private boolean visible;
+    private MaterialResult material;
+    private Vector3fResult translation;
+    private Vector3fResult scale;
+    private BooleanResult visible;
 
     public BlockDisplayEntityModule(ConfigurationContext section) {
         super(section);
@@ -24,11 +28,11 @@ public class BlockDisplayEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
-        this.material = Material.getMaterial(section.getString("material", "").toUpperCase());
-        this.translation = ConfigUtils.getVector3f(section.getConfigurationSection("translation"));
-        this.scale = ConfigUtils.getVector3f(section.getConfigurationSection("scale"));
+        this.material = section.getMaterial("material", Material.STONE);
+        this.translation = section.getVector3f("translation");
+        this.scale = section.getVector3f("scale");
         this.visible = section.getBoolean("visible", true);
     }
 
@@ -37,16 +41,16 @@ public class BlockDisplayEntityModule extends GameEntityModule {
         if (!(event.getGameEntity().getEntity() instanceof BlockDisplay display))
             return;
 
-        display.setBlock(Bukkit.createBlockData(material));
+        display.setBlock(Bukkit.createBlockData(material.get(variablesPackage)));
         Transformation transformation = display.getTransformation();
         display.setTransformation(
                 new Transformation(
-                        translation,
+                        translation.get(variablesPackage),
                         transformation.getLeftRotation(),
-                        scale,
+                        scale.get(variablesPackage),
                         transformation.getRightRotation()
                 )
         );
-        display.setVisibleByDefault(visible);
+        display.setVisibleByDefault(visible.get(variablesPackage));
     }
 }

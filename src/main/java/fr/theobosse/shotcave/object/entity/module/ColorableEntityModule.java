@@ -5,15 +5,17 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.DyeColorResult;
 import org.bukkit.DyeColor;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Sheep;
 import org.bukkit.entity.Shulker;
+import org.bukkit.material.Colorable;
 
 public class ColorableEntityModule extends GameEntityModule {
 
-    private DyeColor color;
+    private DyeColorResult color;
 
     public ColorableEntityModule(ConfigurationContext section) {
         super(section);
@@ -21,20 +23,8 @@ public class ColorableEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
-
-        DyeColor c;
-        String colorStr = section.getString("color", null);
-        if (colorStr == null)
-            c = null;
-        else
-            try {
-                c = DyeColor.valueOf(colorStr.toUpperCase());
-            } catch (Exception ignored) {
-                c = null;
-                LoggerUtil.warning("ColorableEntityModule :: Color " + colorStr + " not found");
-            }
-        this.color = c;
+        ConfigurationContext section = getSection();
+        this.color = section.getDyeColor("color");
     }
 
     @Override
@@ -42,13 +32,7 @@ public class ColorableEntityModule extends GameEntityModule {
         if (color == null)
             return;
         Entity entity = event.getGameEntity().getEntity();
-        if (entity instanceof Shulker shulker)
-            shulker.setColor(color);
-        if (entity instanceof Sheep sheep)
-            sheep.setColor(color);
-    }
-
-    public DyeColor getColor() {
-        return color;
+        if (entity instanceof Colorable colorable)
+            colorable.setColor(color.get(variablesPackage));
     }
 }

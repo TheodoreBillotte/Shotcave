@@ -982,8 +982,10 @@ GlowSquid:
     type: ITEM
     material: PLAYER_HEAD
     head-url: d31bbecda582013144aab8c09abe29a21a1243b918327a4c5cd402c2a954180f
-  shoot:
-    weapon: GlowSquidGun
+  on-update:
+    cooldown: 20
+    shoot:
+      weapon: GlowSquidGun
 
 Squid:
   hp: 50
@@ -999,8 +1001,10 @@ Squid:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 01433be242366af126da434b8735df1eb5b3cb2cede39145974e9c483607bac
-  shoot:
-    weapon: SquidGun
+  on-update:
+    cooldown: 20
+    shoot:
+      weapon: SquidGun
 
 Guardian:
   hp: 75
@@ -1064,10 +1068,12 @@ BurningSkeleton:
   elements: [fire]
   is-headshottable: true
   head-size: 0.5
-  circular-shoot:
-    weapon: EnemyFireballLauncher
-    rays: 6
-    range: 30
+  on-update:
+    cooldown: 15
+    circular-shoot:
+      weapon: EnemyFireballLauncher
+      rays: 6
+      range: 30
   equipment:
     main:
       type: ITEM
@@ -1373,8 +1379,10 @@ ShopKeeper:
     material: PLAYER_HEAD
     head-url: ee011aac817259f2b48da3e5ef266094703866608b3d7d1754432bf249cd2234
   angry:
-    shoot:
-      weapon: EnemyShotgun
+    on-update:
+      cooldown: 20
+      shoot:
+        weapon: EnemyShotgun
     speed: 2
     equipment:
       main:
@@ -1412,8 +1420,10 @@ BabySpiderBroodmother:
 MushroomSkeleton: #Disable#
   hp: 300
   damage: 10
-  shoot:
-   weapon: EnemySlowPistol
+  on-update:
+    cooldown: 4
+    shoot:
+     weapon: EnemySlowPistol
   speed: 1
   knockback: 0.3
   entity-type: SKELETON
@@ -1459,8 +1469,10 @@ BeeQueen:
     hive: false
     sting: false
     nectar: false
-  shoot:
-    weapon: BeeBossDartGun
+  on-update:
+    cooldown: 20
+    shoot:
+      weapon: BeeBossDartGun
   time-phases:
     phase-delay: 250
     SpawnSwarms:
@@ -1556,11 +1568,13 @@ SlimeSporeBoss:
       y: 2
       z: 0
     count: 20
-  circular-shoot:
-    weapon: SlimeShockwaveGun
-    rays: 48
-    offset:
-      y: -1.5
+  on-update:
+    cooldown: 30
+    circular-shoot:
+      weapon: SlimeShockwaveGun
+      rays: 48
+      offset:
+        y: -1.5
   health-phases:
     100:
       player-spawn:
@@ -1613,11 +1627,13 @@ LittleSlimeSporeBoss:
       y: 2
       z: 0
     count: 15
-  circular-shoot:
-    weapon: SlimeShockwaveGun
-    rays: 48
-    offset:
-      y: -1.5
+  on-update:
+    cooldown: 35
+    circular-shoot:
+      weapon: SlimeShockwaveGun
+      rays: 48
+      offset:
+        y: -1.5
   on-death:
     spawn:
       mob-id: SmallSlimeSporeBoss
@@ -1649,11 +1665,13 @@ SmallSlimeSporeBoss:
       y: 2
       z: 0
     count: 10
-  circular-shoot:
-    weapon: SlimeShockwaveGun
-    rays: 48
-    offset:
-      y: -1.5
+  on-update:
+    cooldown: 40
+    circular-shoot:
+      weapon: SlimeShockwaveGun
+      rays: 48
+      offset:
+        y: -1.5
   speed: 1.5
   adaptive:
     hp: 25
@@ -1698,6 +1716,8 @@ LaserDolphin:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 8e9688b950d880b55b7aa2cfcd76e5a0fa94aac6d16f78e833f7443ea29fed3
-  spherical-shoot:
-    weapon: LaserDolphinGun
-    rays: 24
+  on-update:
+    cooldown: 25
+    spherical-shoot:
+      weapon: LaserDolphinGun
+      rays: 24

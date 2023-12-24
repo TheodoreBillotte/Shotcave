@@ -8,15 +8,16 @@ import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.BooleanResult;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Bee;
 import org.bukkit.entity.Player;
 
 public class BeeEntityModule extends GameEntityUpdateModule {
-    private boolean anger;
-    private boolean hive;
-    private boolean sting;
-    private boolean nectar;
+    private BooleanResult anger;
+    private BooleanResult hive;
+    private BooleanResult sting;
+    private BooleanResult nectar;
 
     public BeeEntityModule(ConfigurationContext section) {
         super(section);
@@ -24,7 +25,7 @@ public class BeeEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
         this.anger = section.getBoolean("anger", true);
         this.hive = section.getBoolean("hive", false);
         this.sting = section.getBoolean("sting", true);
@@ -39,12 +40,12 @@ public class BeeEntityModule extends GameEntityUpdateModule {
         bee.setFlower(null);
         bee.setHive(null);
 
-        if (anger)
+        if (anger.get(variablesPackage))
             bee.setAnger(Integer.MAX_VALUE);
-        if (!hive)
+        if (!hive.get(variablesPackage))
             bee.setCannotEnterHiveTicks(Integer.MAX_VALUE);
-        bee.setHasStung(sting);
-        bee.setHasNectar(nectar);
+        bee.setHasStung(sting.get(variablesPackage));
+        bee.setHasNectar(nectar.get(variablesPackage));
     }
 
     @Override

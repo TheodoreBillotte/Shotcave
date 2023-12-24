@@ -1,8 +1,11 @@
 package fr.theobosse.shotcave.object.entity.module;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.object.weapons.IGun;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
@@ -12,16 +15,18 @@ import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.DoubleResult;
+import fr.theobosse.shotcave.variables.types.GunResult;
+import fr.theobosse.shotcave.variables.types.Vector3fResult;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Mob;
 import org.joml.Vector3f;
 
 public class ShootEntityModule extends GameEntityUpdateModule {
-    protected Gun weapon = null;
-    private int cooldown = 0;
-    private double range = 0;
-    private Vector3f offset;
+    protected GunResult weapon = null;
+    private DoubleResult range;
+    private Vector3fResult offset;
 
     public ShootEntityModule(ConfigurationContext section) {
         super(section);
@@ -29,32 +34,26 @@ public class ShootEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
-        IWeapon wp = WeaponConfigManager.getWeaponStatic(section.getString("weapon"));
-        if (wp instanceof Gun gun) {
-            this.weapon = gun;
-        }
-
-        if (weapon == null) {
-            LoggerUtil.warning("The gun " + getSection().getString("weapon") + " was not found");
-        } else {
-            this.cooldown = weapon.getCooldown();
-            this.range = (weapon instanceof RaycastGun ray) ? ray.getRange() : section.getDouble("range", 10.0d);
-            this.offset = ConfigUtils.getVector3f(section.getConfigurationSection("offset"));
-        }
+        this.weapon = section.getGun("weapon");
+        this.range = section.getDouble("range", 10.0d);
+        this.offset = section.getVector3f("offset");
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
-        if (weapon == null) return;
-        if (gameEntity.getEntity().getTicksLived() % Math.max(1, cooldown) != 0) return;
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        IGameEntity gameEntity = event.getGameEntity();
         if (!(gameEntity.getEntity() instanceof Mob mob)) return;
 
+        IGun gun = this.weapon.get(variablesPackage);
+        if (gun == null) return;
+        double range = gun instanceof RaycastGun ray ? ray.getRange() : this.range.get(variablesPackage);
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
         if (target == null) return;
 
+        Vector3f offset = this.offset.get(variablesPackage);
         Location shootLocation = mob.getEyeLocation().clone().add(offset.x, offset.y, offset.z);
-        weapon.shoot(gameEntity, shootLocation);
+        gun.shoot(gameEntity, shootLocation);
     }
 }

@@ -33,8 +33,6 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
 
         moduleContainers.clear();
         for (String key : section.getKeys(false)) {
-            if (key.equals("phase-delay")) continue;
-
             ConfigurationSection phaseSection = section.getConfigurationSection(key);
             if (phaseSection == null) continue;
 

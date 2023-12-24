@@ -19,6 +19,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Predicate;
 
 public class Explosion {
@@ -27,7 +28,7 @@ public class Explosion {
     private final double range;
     private final double damage;
     private final Predicate<Entity> filter;
-    private final ArrayList<GameEffectParameters> effects;
+    private final List<GameEffectParameters> effects;
 
     public Explosion(Location explosionLoc, double range, double damage, Predicate<Entity> filter) {
         this(explosionLoc, null, range, damage, filter);
@@ -41,7 +42,7 @@ public class Explosion {
         this(entity, range, damage, playerFriendly, new ArrayList<>());
     }
 
-    public Explosion(IGameEntity entity, double range, double damage, boolean playerFriendly, ArrayList<GameEffectParameters> effects) {
+    public Explosion(IGameEntity entity, double range, double damage, boolean playerFriendly, List<GameEffectParameters> effects) {
         this(entity.getEntity().getLocation(), entity, range, damage,
                 playerFriendly ?
                 (e) -> !(e instanceof Player || e == entity || e.isDead()) :
@@ -54,7 +55,7 @@ public class Explosion {
     }
 
     public Explosion(@NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage,
-                     Predicate<Entity> filter, ArrayList<GameEffectParameters> effects) {
+                     Predicate<Entity> filter, List<GameEffectParameters> effects) {
         this.explosionLoc = explosionLoc;
         this.sourceEntity = sourceEntity;
         this.range = range;

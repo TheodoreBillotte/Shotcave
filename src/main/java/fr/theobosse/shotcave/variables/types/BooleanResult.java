@@ -2,16 +2,31 @@ package fr.theobosse.shotcave.variables.types;
 
 import fr.theobosse.shotcave.variables.VariableParser;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import org.bukkit.configuration.ConfigurationSection;
 
 public class BooleanResult {
     private final String rawValue;
     private final boolean cached;
     private final boolean cache;
 
-    public BooleanResult(String rawValue) {
-        this.rawValue = rawValue;
+    public BooleanResult(ConfigurationSection section, String key, boolean defaultValue) {
+        if (!section.contains(key)) {
+            this.cache = defaultValue;
+            this.cached = true;
+            this.rawValue = null;
+            return;
+        }
+
+        this.rawValue = section.getString(key);
+        if (rawValue == null) {
+            this.cache = defaultValue;
+            this.cached = true;
+            return;
+        }
+
         boolean cache;
         boolean cached;
+
         if (VariableParser.isStatic(rawValue)) {
             cache = getBoolean(rawValue);
             cached = true;
@@ -19,6 +34,7 @@ public class BooleanResult {
             cache = false;
             cached = false;
         }
+
         this.cache = cache;
         this.cached = cached;
     }

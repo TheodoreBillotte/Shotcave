@@ -7,14 +7,17 @@ import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.ContextVariables;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.BooleanResult;
+import fr.theobosse.shotcave.variables.types.DoubleResult;
+import fr.theobosse.shotcave.variables.types.IntResult;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
 public class OnDamagedEntityModule extends GameEntityModule {
     private ModuleContainer moduleContainer;
-    private boolean cancel;
-    private int damage;
+    private BooleanResult cancel;
+    private DoubleResult damage;
 
     public OnDamagedEntityModule(ConfigurationContext section) {
         super(section);
@@ -22,17 +25,19 @@ public class OnDamagedEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
         List<String> blacklist = List.of("cancel", "damage");
 
         this.cancel = section.getBoolean("cancel", false);
-        this.damage = section.getInt("damage", -1);
-        this.moduleContainer = new ModuleContainer(section, blacklist);
+        this.damage = section.getDouble("damage", -1);
+        this.moduleContainer = new ModuleContainer(section.getConfigurationSection(), blacklist);
     }
 
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage) {
-        event.setCancelled(cancel);
+        event.setCancelled(cancel.get(variablesPackage));
+
+        double damage = this.damage.get(variablesPackage);
         if (damage > 0)
             event.setDamage(damage);
 

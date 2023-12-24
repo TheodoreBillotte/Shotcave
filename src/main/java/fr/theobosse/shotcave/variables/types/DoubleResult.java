@@ -2,23 +2,45 @@ package fr.theobosse.shotcave.variables.types;
 
 import fr.theobosse.shotcave.variables.VariableParser;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import org.bukkit.configuration.ConfigurationSection;
 
 public class DoubleResult {
     private final String rawValue;
     private final boolean cached;
     private final double cache;
 
-    public DoubleResult(String rawValue) {
-        this.rawValue = rawValue;
+    public DoubleResult(ConfigurationSection section, String key, double defaultValue) {
+        if (!section.contains(key)) {
+            this.cache = defaultValue;
+            this.cached = true;
+            this.rawValue = null;
+            return;
+        }
+
+        this.rawValue = section.getString(key);
+        if (rawValue == null) {
+            this.cache = defaultValue;
+            this.cached = true;
+            return;
+        }
+
+        if (section.isDouble(key)) {
+            this.cache = section.getDouble(key);
+            this.cached = true;
+            return;
+        }
+
         double cache;
         boolean cached;
+
         try {
-            cache = Double.parseDouble(rawValue);
+            cache = Double.parseDouble(this.rawValue);
             cached = true;
-        } catch (NumberFormatException | NullPointerException ignored) {
-            cache = 0;
+        } catch (NumberFormatException ignored) {
+            cache = -1;
             cached = false;
         }
+
         this.cache = cache;
         this.cached = cached;
     }

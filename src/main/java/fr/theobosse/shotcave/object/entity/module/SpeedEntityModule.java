@@ -5,10 +5,11 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.DoubleResult;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class SpeedEntityModule extends GameEntityModule {
-    private double speed;
+    private DoubleResult speed;
 
     public SpeedEntityModule(ConfigurationContext section) {
         super(section);
@@ -16,7 +17,7 @@ public class SpeedEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
         this.speed = section.getDouble("speed", 1);
     }
 
@@ -24,6 +25,6 @@ public class SpeedEntityModule extends GameEntityModule {
     public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         if (!(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
             return;
-        livingEntity.setSpeed(speed);
+        livingEntity.setSpeed(speed.get(variablesPackage));
     }
 }

@@ -5,13 +5,14 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.DoubleResult;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class AdaptiveEntityModule extends GameEntityModule {
 
-    private double hp;
-    private double damage;
-    private double speed;
+    private DoubleResult hp;
+    private DoubleResult damage;
+    private DoubleResult speed;
 
     public AdaptiveEntityModule(ConfigurationContext section) {
         super(section);
@@ -19,10 +20,10 @@ public class AdaptiveEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
-        this.hp = section.getInt("hp", 0);
-        this.damage = section.getInt("damage", 0);
+        this.hp = section.getDouble("hp", 0);
+        this.damage = section.getDouble("damage", 0);
         this.speed = section.getDouble("speed", 0);
     }
 
@@ -33,8 +34,13 @@ public class AdaptiveEntityModule extends GameEntityModule {
 
         int playerMultiplicator = living.getGame().getPlayers().size() - 1;
 
-        living.setHealth(living.getHealth() + (living.getHealth() * hp / 100 * playerMultiplicator));
+        double hp = this.hp.get(variablesPackage);
+        double damage = this.damage.get(variablesPackage);
+        double speed = this.speed.get(variablesPackage);
+
         living.setMaxHealth(living.getMaxHealth() + (living.getMaxHealth() * hp / 100 * playerMultiplicator));
+        living.setHealth(living.getMaxHealth());
+
         living.setDamage(living.getDamage() + (living.getDamage() * damage / 100 * playerMultiplicator));
         living.setSpeed(living.getSpeed() + (living.getSpeed() * speed / 100 * playerMultiplicator));
         living.updateName();

@@ -7,13 +7,15 @@ import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.Vector3dResult;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.joml.Vector3d;
+import org.joml.Vector3f;
 
 public class OnGroundEntityModule extends GameEntityModule {
-    private Vector3d offset;
+    private Vector3dResult offset;
 
     public OnGroundEntityModule(ConfigurationContext section) {
         super(section);
@@ -21,11 +23,8 @@ public class OnGroundEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
-        if (section.contains("on-ground"))
-            this.offset = new Vector3d();
-        else
-            this.offset = ConfigUtils.getVector3d(section);
+        ConfigurationContext section = getSection();
+        this.offset = section.getVector3d("");
     }
 
     @Override
@@ -34,6 +33,7 @@ public class OnGroundEntityModule extends GameEntityModule {
         Entity entity = gameEntity.getEntity();
 
         Location sourceLoc = GameUtil.findLowestSolidBlock(entity.getLocation());
+        Vector3d offset = this.offset.get(variablesPackage);
         sourceLoc.add(offset.x, offset.y, offset.z);
         entity.teleport(sourceLoc);
     }

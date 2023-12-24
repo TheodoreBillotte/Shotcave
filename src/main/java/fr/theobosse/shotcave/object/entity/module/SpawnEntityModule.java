@@ -10,14 +10,17 @@ import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.BooleanResult;
+import fr.theobosse.shotcave.variables.types.IntResult;
+import fr.theobosse.shotcave.variables.types.MobConfigResult;
 import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector2i;
 
 public class SpawnEntityModule extends GameEntityUpdateModule {
 
-    private IMobConfig mobToSpawn;
-    private Vector2i amount;
-    private boolean isSpawnedImportant;
+    private MobConfigResult mobToSpawn;
+    private IntResult amount;
+    private BooleanResult isSpawnedImportant;
 
     public SpawnEntityModule(ConfigurationContext section) {
         super(section);
@@ -25,26 +28,24 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
-        this.mobToSpawn = MobConfigManager.getMobConfigStatic(section.getString("mob-id", "[NO ID]"));
-        this.amount = ConfigUtils.getRangeInt(section, "amount");
+        this.mobToSpawn = section.getMobConfig("mob-id");
+        this.amount = section.getInt("amount");
         this.isSpawnedImportant = section.getBoolean("is-important", false);
-
-        if (mobToSpawn == null) {
-            LoggerUtil.warning("Mob " + section.getString("mob-id") + " not found");
-        }
     }
 
     @Override
     public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        IMobConfig mobToSpawn = this.mobToSpawn.get(variablesPackage);
         if (mobToSpawn == null || !(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
             return;
 
-        GameMath math = new GameMath(livingEntity.getGame());
-        int amount = math.randInt(this.amount);
+        int amount = this.amount.get(variablesPackage);
+        boolean isSpawnedImportant = this.isSpawnedImportant.get(variablesPackage);
+
         for (int i = 0; i < amount; i++) {
-            mobToSpawn.spawn(livingEntity.getEntity().getLocation(), livingEntity.getGame(), livingEntity.isBoss(), livingEntity, this.isSpawnedImportant);
+            mobToSpawn.spawn(livingEntity.getEntity().getLocation(), livingEntity.getGame(), livingEntity.isBoss(), livingEntity, isSpawnedImportant);
         }
     }
 }

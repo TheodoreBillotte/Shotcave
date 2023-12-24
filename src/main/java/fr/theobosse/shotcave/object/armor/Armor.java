@@ -148,7 +148,8 @@ public class Armor extends ItemStack implements IArmor {
         }
         for (GameEffectParameters effectParams: this.revengeEffects) {
             GameEffect effect = effectParams.effect();
-            itemLore.add(effect.getLoreText(effectParams), 7);
+            String probText = (effectParams.probability() < 1.0) ? Text.format("weapon.lore.effect.probability", effectParams.probability()*100) : "";
+            itemLore.add(effect.getLoreText(effectParams) + probText, 7);
         }
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);

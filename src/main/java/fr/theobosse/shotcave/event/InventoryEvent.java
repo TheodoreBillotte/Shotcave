@@ -2,10 +2,10 @@ package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.ui.UIManager;
 import fr.theobosse.shotcave.ui.menu.UIContext;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -41,13 +41,13 @@ public class InventoryEvent implements Listener {
     }
 
     @EventHandler
-    public void onCanvasClose(InventoryCloseEvent event) {
+    public void onUIContextClose(InventoryCloseEvent event) {
         if (!(event.getPlayer() instanceof Player player))
             return;
 
         Inventory inventory = event.getInventory();
-        UIContext canvas = UIManager.getContext(inventory);
-        if (canvas == null)
+        UIContext context = UIManager.getContext(inventory);
+        if (context == null)
             return;
 
         UIManager.removeContext(inventory);
@@ -64,10 +64,13 @@ public class InventoryEvent implements Listener {
         if (gamePlayer == null)
             return;
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
-        if ((slot < maxWeapons ||
-                ((event.getAction().equals(InventoryAction.HOTBAR_SWAP) || event.getAction().equals(InventoryAction.HOTBAR_MOVE_AND_READD))
-                        && hotbarSlot < maxWeapons))
-                && !gamePlayer.isGhost()) {
+
+        // Actions to cancel
+        InventoryAction action = event.getAction();
+        boolean isDroppingEmptySlot = UIUtil.isDropAction(action) && event.getCurrentItem().getType().equals(Material.GRAY_DYE);
+        boolean isHotbarAction = UIUtil.isHotbarAction(action) && (hotbarSlot >= maxWeapons || slot >= maxWeapons);
+        boolean isNonDropAction = (slot < maxWeapons) && (!UIUtil.isDropAction(action)) && !isHotbarAction;
+        if (!gamePlayer.isGhost() && (isNonDropAction || isDroppingEmptySlot || isHotbarAction)) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);
         }

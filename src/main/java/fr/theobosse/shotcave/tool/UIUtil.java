@@ -31,6 +31,12 @@ public class UIUtil {
             default -> false;
         };
     }
+    public static boolean isHotbarAction(InventoryAction action) {
+        return switch (action) {
+            case HOTBAR_SWAP, HOTBAR_MOVE_AND_READD -> true;
+            default -> false;
+        };
+    }
     public static boolean isPlaceAction(InventoryAction action) {
         return switch (action) {
             case PLACE_ALL, PLACE_SOME, PLACE_ONE -> true;

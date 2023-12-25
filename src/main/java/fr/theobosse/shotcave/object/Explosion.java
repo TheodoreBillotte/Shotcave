@@ -8,7 +8,6 @@ import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.GameMath;
 import org.bukkit.Location;
@@ -97,7 +96,7 @@ public class Explosion {
                 for (int iz = -r; iz <= r; iz++) {
                     if ((ix*ix + iy*iy + iz*iz) <= range * range) {
                         Block block = explosionLoc.clone().add(ix, iy, iz).getBlock();
-                        ILootCrate lootCrate = LootCrateManager.getLootCrate(this.game, block);
+                        ILootCrate lootCrate = LootCrateManager.getLootCrateConfig(this.game, block);
                         if (lootCrate != null)
                             lootCrate.open(sourceEntity);
                     }

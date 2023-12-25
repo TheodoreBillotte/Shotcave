@@ -3,7 +3,6 @@ package fr.theobosse.shotcave.command;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrateConfig;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.DataContainer;
@@ -44,7 +43,7 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
         }
 
         String crateId = args[1];
-        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrate(crateId);
+        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrateConfig(crateId);
         if (lootCrateConfig == null) {
             player.sendMessage("§cLoot crate '" + crateId + "' not found.");
             return false;

@@ -1103,4 +1103,9 @@ public class Game implements IGame {
     public HashMap<Block, ILootCrate> getLootCrates() {
         return lootCrates;
     }
+
+    @Override
+    public boolean isLootCrate(Block clickedBlock) {
+        return this.getLootCrates().containsKey(clickedBlock);
+    }
 }

@@ -43,7 +43,7 @@ public class LootCrateManager {
     }
 
     @Nullable
-    public static ILootCrateConfig getLootCrate(String id) {
+    public static ILootCrateConfig getLootCrateConfig(String id) {
         if (id == null) {
             LoggerUtil.warning("LootCrateManager.getLootCrate: id provided is null");
             return null;
@@ -75,19 +75,8 @@ public class LootCrateManager {
 //        }
 //        return getLootCrate((TileState) block.getState());
 //    }
-    public static ILootCrate getLootCrate(IGame game, Block block) {
+    public static ILootCrate getLootCrateConfig(IGame game, Block block) {
         return game.getLootCrate(block);
-    }
-
-    public static boolean isLootCrate(IGame game, Block block) {
-        return game.getLootCrate(block) != null;
-//        if (!(block.getState() instanceof TileState tileState)) {
-//            return false;
-//        }
-//        DataContainer dataContainer = new DataContainer(tileState);
-//        if (!dataContainer.containsString("type"))
-//            return false;
-//        return dataContainer.getString("type").equals("loot-crate");
     }
 
     public static ArrayList<ILootCrateConfig> getLootCrates() {

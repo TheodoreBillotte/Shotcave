@@ -3,7 +3,6 @@ package fr.theobosse.shotcave.event;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
-import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -33,11 +32,11 @@ public class LootCrateEvent implements Listener {
             return;
 
         Player player = gamePlayer.getPlayer();
-        if (player == null || !LootCrateManager.isLootCrate(gamePlayer.getGame(), clickedBlock))
+        if (player == null || !gamePlayer.getGame().isLootCrate(clickedBlock))
             return;
 
 //        TileState tileState = (TileState) clickedBlock.getState();
-        ILootCrate lootCrate = LootCrateManager.getLootCrate(gamePlayer.getGame(), clickedBlock);
+        ILootCrate lootCrate = LootCrateManager.getLootCrateConfig(gamePlayer.getGame(), clickedBlock);
         if (lootCrate == null) {
             LoggerUtil.warning("LootCrateEvent.opened: lootCrate is null");
             return;

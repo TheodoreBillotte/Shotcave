@@ -11,7 +11,6 @@ import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.Location;
@@ -45,7 +44,7 @@ public class ProjectileLandingEvent implements Listener {
                     .add(new Vector(.5, 0, .5));
             Block block = event.getHitBlock();
             IGame game = shooterGameEnt.getGame();
-            ILootCrate lootCrate = LootCrateManager.getLootCrate(game, block);
+            ILootCrate lootCrate = LootCrateManager.getLootCrateConfig(game, block);
             if (lootCrate != null) {
                 lootCrate.open(shooterGameEnt);
             }

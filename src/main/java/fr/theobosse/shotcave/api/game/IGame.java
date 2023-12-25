@@ -134,4 +134,6 @@ public interface IGame {
     void registerLootCrate(ILootCrate lootCrate, Block block);
 
     HashMap<Block, ILootCrate> getLootCrates();
+
+    boolean isLootCrate(Block clickedBlock);
 }

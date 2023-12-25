@@ -4,7 +4,6 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.rooms.IRoomBlock;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrateConfig;
-import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.Location;
@@ -21,7 +20,7 @@ public class LootcrateBlock implements IRoomBlock {
 
     @Override
     public void spawnBlock(IGame game, ILevel level, Location loc, String data, Vector3i pos) {
-        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrate(data);
+        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrateConfig(data);
         if (lootCrateConfig == null) return;
         lootCrateConfig.create(game, loc);
     }
@@ -39,7 +38,7 @@ public class LootcrateBlock implements IRoomBlock {
         if (!dataContainer.containsString("loot-crate-id"))
             return null;
 
-        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrate(dataContainer.getString("loot-crate-id"));
+        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrateConfig(dataContainer.getString("loot-crate-id"));
 
         if (lootCrateConfig == null) return null;
         return lootCrateConfig.getId();

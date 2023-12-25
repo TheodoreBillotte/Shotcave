@@ -317,7 +317,7 @@ command:
     description: "Spawn a mob."
     not-found: "§cMob not found: '{0}'"
   lootcrate:
-    usage: "/shotcave lootcrate <lootcrate>"
+    usage: "/shotcave lootcrate <block|roomblock> <lootcrate>"
     description: "Spawn loot crate at your location."
     not-found: "§cLootcrate not found: '{0}'"
   armor:

@@ -6,16 +6,16 @@ import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
-import org.bukkit.block.TileState;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -45,9 +45,9 @@ public class ProjectileLandingEvent implements Listener {
                     .add(new Vector(.5, 0, .5));
             Block block = event.getHitBlock();
             IGame game = shooterGameEnt.getGame();
-            LootCrate lootCrate = LootCrateManager.getLootCrate(game, block);
+            ILootCrate lootCrate = LootCrateManager.getLootCrate(game, block);
             if (lootCrate != null) {
-                lootCrate.open(block, shooterGameEnt);
+                lootCrate.open(shooterGameEnt);
             }
         }
 

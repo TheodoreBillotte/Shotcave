@@ -2,14 +2,14 @@ package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
-import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.block.Block;
-import org.bukkit.block.TileState;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -37,7 +37,7 @@ public class LootCrateEvent implements Listener {
             return;
 
 //        TileState tileState = (TileState) clickedBlock.getState();
-        LootCrate lootCrate = LootCrateManager.getLootCrate(gamePlayer.getGame(), clickedBlock);
+        ILootCrate lootCrate = LootCrateManager.getLootCrate(gamePlayer.getGame(), clickedBlock);
         if (lootCrate == null) {
             LoggerUtil.warning("LootCrateEvent.opened: lootCrate is null");
             return;
@@ -49,6 +49,6 @@ public class LootCrateEvent implements Listener {
         if (openLootCrateEvent.isCancelled()) return;
 
         // Open the lootcrate
-        lootCrate.open(clickedBlock, gamePlayer);
+        lootCrate.open(gamePlayer);
     }
 }

@@ -1,12 +1,11 @@
 package fr.theobosse.shotcave.object.lootcrate;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.object.entity.IGameEntity;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrateConfig;
 import fr.theobosse.shotcave.tool.Configs;
-import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.block.Block;
-import org.bukkit.block.TileState;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.jetbrains.annotations.Nullable;
@@ -16,7 +15,7 @@ import java.util.Objects;
 
 public class LootCrateManager {
 
-    public static final ArrayList<LootCrate> lootCrates = new ArrayList<>();
+    public static final ArrayList<ILootCrateConfig> lootCrateConfigs = new ArrayList<>();
     public static void load() {
         LoggerUtil.info("loading loot crates...");
         YamlConfiguration config = Configs.getConfig("lootcrates");
@@ -24,33 +23,34 @@ public class LootCrateManager {
             LoggerUtil.warning("LootCrateManager.load: lootcrates.yml not found");
             return;
         }
-        lootCrates.clear();
+        lootCrateConfigs.clear();
         for (String id : config.getKeys(false)) {
             ConfigurationSection configurationSection = Objects.requireNonNull(config.getConfigurationSection(id));
             String crateType = configurationSection.getString("crate-type", "NORMAL");
-            lootCrates.add(
+            lootCrateConfigs.add(
                     switch (crateType) {
-                        case "NORMAL" -> new BlockLootCrate(configurationSection);
-                        case "ENEMY" -> new EnemyLootCrate(configurationSection);
-                        case "BEEHIVE" -> new BeehiveLootCrate(configurationSection);
+                        case "NORMAL" -> new BlockLootCrateConfig(configurationSection);
+                        case "ENEMY" -> new EnemyLootCrateConfig(configurationSection);
+                        case "BEEHIVE" -> new BeehiveLootCrateConfig(configurationSection);
                         default -> {
                             LoggerUtil.warning("LootCrateManager.load: loot crate '" + id + "' was provided invalid crate-type: '" + crateType + "'");
-                            yield new BlockLootCrate(configurationSection);
+                            yield new BlockLootCrateConfig(configurationSection);
                         }
                     }
             );
         }
-        LoggerUtil.info("loaded " + lootCrates.size() + " loot crates");
+        LoggerUtil.info("loaded " + lootCrateConfigs.size() + " loot crates");
     }
 
     @Nullable
-    public static LootCrate getLootCrate(String id) {
+    public static ILootCrateConfig getLootCrate(String id) {
         if (id == null) {
             LoggerUtil.warning("LootCrateManager.getLootCrate: id provided is null");
             return null;
         }
-        for (LootCrate lootCrate : lootCrates)
-            if (lootCrate.getId().equals(id)) return lootCrate;
+        for (ILootCrateConfig lootCrateConfig : lootCrateConfigs)
+            if (lootCrateConfig.getId().equals(id))
+                return lootCrateConfig;
         LoggerUtil.warning("LootCrateManager.getLootCrate: loot crate with id '" + id + "' not found.");
         return null;
     }
@@ -75,7 +75,7 @@ public class LootCrateManager {
 //        }
 //        return getLootCrate((TileState) block.getState());
 //    }
-    public static LootCrate getLootCrate(IGame game, Block block) {
+    public static ILootCrate getLootCrate(IGame game, Block block) {
         return game.getLootCrate(block);
     }
 
@@ -90,16 +90,7 @@ public class LootCrateManager {
 //        return dataContainer.getString("type").equals("loot-crate");
     }
 
-    public static void onShot(Block block, IGameEntity source) {
-        LootCrate lootCrate = getLootCrate(source.getGame(), block);
-        if (lootCrate == null) {
-            LoggerUtil.warning("LootCrateManager.onShot: LootCrateManager.getLootCrate returned null. Aborting.");
-            return;
-        }
-        lootCrate.open(block, source);
-    }
-
-    public static ArrayList<LootCrate> getLootCrates() {
-        return lootCrates;
+    public static ArrayList<ILootCrateConfig> getLootCrates() {
+        return lootCrateConfigs;
     }
 }

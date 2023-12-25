@@ -1,12 +1,18 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrateConfig;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
+import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
+import org.bukkit.Material;
+import org.bukkit.Nameable;
+import org.bukkit.block.Block;
+import org.bukkit.block.TileState;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -26,28 +32,56 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
         if (!(sender instanceof Player player)) return false;
+        if (args.length != 2) {
+            player.sendMessage("§cInvalid number of arguments. Type /help lootcrate for usage.");
+            return false;
+        }
 
-        if (args.length == 1) {
-            if (Configs.getConfig("lootcrates") == null) {
-                LoggerUtil.warnSenderAndLogger(sender, "§clootcrates.yml doesn't exist, or cannot be accessed.");
-                return false;
-            }
+        YamlConfiguration config = Configs.getConfig("lootcrates");
+        if (config == null) {
+            LoggerUtil.warnSenderAndLogger(sender, "§clootcrates.yml doesn't exist, or cannot be accessed.");
+            return false;
+        }
 
-            String id = args[0];
-            LootCrate lootCrate = LootCrateManager.getLootCrate(id);
-            if (lootCrate == null) {
-                LoggerUtil.warnSenderAndLogger(sender, "§cLoot crate '" + id + "' not found.");
-                return false;
-            }
+        String crateId = args[1];
+        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrate(crateId);
+        if (lootCrateConfig == null) {
+            player.sendMessage("§cLoot crate '" + crateId + "' not found.");
+            return false;
+        }
+
+        String subcommand = args[0];
+        if (subcommand.equals("block")) {
             IGame game = ShotcaveGameManager.getGameStatic(player);
             if (game == null) {
                 player.sendMessage(Text.get("command.game.not-in-game"));
                 return false;
             }
-            lootCrate.create(game, player.getLocation());
+            lootCrateConfig.create(game, player.getLocation());
+
+        } else if (subcommand.equals("roomblock")) {
+            Block block = player.getWorld().getBlockAt(player.getLocation());
+            block.setType(lootCrateConfig.getBlockMaterial());
+            if (!(block.getState() instanceof TileState)) {
+                block.setType(Material.BARREL);
+            }
+            if (!(block.getState() instanceof TileState tileState)) {
+                player.sendMessage("§cBlock could not be set to tile entity");
+                return false;
+            }
+
+            DataContainer dataContainer = new DataContainer(tileState);
+            dataContainer.setString("type", "loot-crate-room-block");
+            dataContainer.setString("loot-crate-id", crateId);
+
+            if (tileState instanceof Nameable nameable) {
+                nameable.setCustomName("§eLoot crate: §r'" + crateId + "'");
+            }
+
         } else {
-            player.sendMessage("§cInvalid number of arguments. Type /help lootcrate for usage.");
+            player.sendMessage("§cInvalid command: " + args[0]);
         }
+
 
         return false;
     }

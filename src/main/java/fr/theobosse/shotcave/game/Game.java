@@ -10,11 +10,13 @@ import fr.theobosse.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.Recti;
@@ -70,7 +72,7 @@ public class Game implements IGame {
 
     private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
-    private HashMap<Block, LootCrate> lootCrates;
+    private HashMap<Block, ILootCrate> lootCrates;
 
     public Game(GameStructure structure, Player host) {
         this(structure, host, false);
@@ -942,13 +944,13 @@ public class Game implements IGame {
     }
 
     @Override
-    public void registerLootCrate(LootCrate lootCrate, Block block) {
+    public void registerLootCrate(ILootCrate lootCrate, Block block) {
         this.lootCrates.put(block, lootCrate);
     }
 
     @Nullable
     @Override
-    public LootCrate getLootCrate(Block block) {
+    public ILootCrate getLootCrate(Block block) {
         return this.lootCrates.get(block);
     }
 
@@ -1098,7 +1100,7 @@ public class Game implements IGame {
     }
 
     @Override
-    public HashMap<Block, LootCrate> getLootCrates() {
+    public HashMap<Block, ILootCrate> getLootCrates() {
         return lootCrates;
     }
 }

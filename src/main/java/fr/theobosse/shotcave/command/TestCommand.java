@@ -91,7 +91,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         for (Block block: game.getLootCrates().keySet()) {
-            player.sendMessage("- (" + block.getX() + ", " + block.getY() + ", " + block.getZ() + ") : " + game.getLootCrates().get(block).getId());
+            player.sendMessage("- (" + block.getX() + ", " + block.getY() + ", " + block.getZ() + ") : " + game.getLootCrates().get(block).getConfig().getId());
         }
     }
 

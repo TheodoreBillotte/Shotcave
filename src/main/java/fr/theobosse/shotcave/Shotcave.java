@@ -19,7 +19,6 @@ import fr.theobosse.shotcave.generation.roomblock.SpawnerBlock;
 import fr.theobosse.shotcave.manager.*;
 import fr.theobosse.shotcave.object.entity.module.RandomEntityModule;
 import fr.theobosse.shotcave.object.entity.module.*;
-import fr.theobosse.shotcave.object.lootcrate.LootCrate;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.translation.Text;

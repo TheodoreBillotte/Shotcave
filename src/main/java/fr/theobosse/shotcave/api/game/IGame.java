@@ -4,7 +4,8 @@ import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.boss.BossBar;
@@ -34,7 +35,7 @@ public interface IGame {
     long getLastCollectedMoneyTimeMillis();
 
     @Nullable
-    LootCrate getLootCrate(Block block);
+    ILootCrate getLootCrate(Block block);
 
     void removeLootCrate(Block block);
 
@@ -130,7 +131,7 @@ public interface IGame {
     void sendTitle(String title, String subtitle);
     void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut);
 
-    void registerLootCrate(LootCrate lootCrate, Block block);
+    void registerLootCrate(ILootCrate lootCrate, Block block);
 
-    HashMap<Block, LootCrate> getLootCrates();
+    HashMap<Block, ILootCrate> getLootCrates();
 }

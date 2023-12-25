@@ -3,15 +3,14 @@ package fr.theobosse.shotcave.object.lootcrate;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 
 import java.util.List;
 
-public class BlockLootCrate extends LootCrate {
-    public BlockLootCrate(ConfigurationSection lootTableConfig) {
+public class BlockLootCrateConfig extends LootCrateConfig {
+    public BlockLootCrateConfig(ConfigurationSection lootTableConfig) {
         super(lootTableConfig);
     }
 

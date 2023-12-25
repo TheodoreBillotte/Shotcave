@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.api.event.player;
 
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrateConfig;
 import org.bukkit.block.Block;
 import org.bukkit.event.Cancellable;
 

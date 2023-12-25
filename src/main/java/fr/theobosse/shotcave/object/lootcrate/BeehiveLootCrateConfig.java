@@ -8,8 +8,8 @@ import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Bee;
 
-public class BeehiveLootCrate extends EnemyLootCrate {
-    public BeehiveLootCrate(ConfigurationSection lootTableConfig) {
+public class BeehiveLootCrateConfig extends EnemyLootCrateConfig {
+    public BeehiveLootCrateConfig(ConfigurationSection lootTableConfig) {
         super(lootTableConfig);
     }
 

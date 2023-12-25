@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;
@@ -88,12 +89,14 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
+            return GameUtil.getCommandCompletions(args[0], "block", "roomblock");
+        } else if (args.length == 2) {
             YamlConfiguration config = Configs.getConfig("lootcrates");
             if (config == null) return null;
             ArrayList<String> loots = new ArrayList<>(config.getKeys(false));
             ArrayList<String> completions = new ArrayList<>();
 
-            StringUtil.copyPartialMatches(args[0], loots, completions);
+            StringUtil.copyPartialMatches(args[1], loots, completions);
             Collections.sort(completions);
             return completions;
         }

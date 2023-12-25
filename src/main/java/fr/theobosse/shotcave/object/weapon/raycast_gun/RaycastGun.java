@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.translation.Text;
@@ -166,8 +167,8 @@ public class RaycastGun extends Gun {
         Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
         if (hitBlock != null) {
             // Hit block
-            if (LootCrate.isLootCrate(hitBlock))
-                LootCrate.onShot(hitBlock, shooter);
+            if (LootCrateManager.isLootCrate(shooter.getGame(), hitBlock))
+                LootCrateManager.onShot(hitBlock, shooter);
 
             // Particles & sounds
             world.spawnParticle(Particle.BLOCK_DUST, hitLocation, 8, 0, 0, 0,

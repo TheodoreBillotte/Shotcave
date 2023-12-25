@@ -20,6 +20,7 @@ import fr.theobosse.shotcave.manager.*;
 import fr.theobosse.shotcave.object.entity.module.RandomEntityModule;
 import fr.theobosse.shotcave.object.entity.module.*;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -83,7 +84,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         ArmorManager.load();
         MobConfigManager.load();
         WeaponConfigManager.load();
-        LootCrate.load();
+        LootCrateManager.load();
         Level.load();
         GameStructure.load();
 
@@ -289,7 +290,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         ArmorManager.load();
         MobConfigManager.load();
         WeaponConfigManager.load();
-        LootCrate.load();
+        LootCrateManager.load();
         Level.load();
         GameStructure.load();
         GameEntityModuleManager.load();

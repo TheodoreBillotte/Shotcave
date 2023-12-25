@@ -1,8 +1,12 @@
 package fr.theobosse.shotcave.command;
 
+import fr.theobosse.shotcave.api.game.IGame;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -30,12 +34,17 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
             }
 
             String id = args[0];
-            LootCrate lootCrate = LootCrate.getLootCrate(id);
+            LootCrate lootCrate = LootCrateManager.getLootCrate(id);
             if (lootCrate == null) {
                 LoggerUtil.warnSenderAndLogger(sender, "§cLoot crate '" + id + "' not found.");
                 return false;
             }
-            lootCrate.create(player.getLocation());
+            IGame game = ShotcaveGameManager.getGameStatic(player);
+            if (game == null) {
+                player.sendMessage(Text.get("command.game.not-in-game"));
+                return false;
+            }
+            lootCrate.create(game, player.getLocation());
         } else {
             player.sendMessage("§cInvalid number of arguments. Type /help lootcrate for usage.");
         }

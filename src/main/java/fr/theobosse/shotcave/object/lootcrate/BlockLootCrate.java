@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.object.lootcrate;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
@@ -22,7 +23,7 @@ public class BlockLootCrate extends LootCrate {
             return;
         }
 
-        breakBlock(block);
+        breakBlock(opener.getGame(), block);
         List<IGameEntity> drops = lootTable.dropRandomItems(opener.getGame(), block.getLocation().add(.5, .5, .5), true);
         for (IGameEntity drop : drops) {
             ((Item) drop.getEntity()).setPickupDelay(0);

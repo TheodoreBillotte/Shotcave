@@ -14,6 +14,7 @@ import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.ShopDisplay;
+import fr.theobosse.shotcave.object.lootcrate.LootCrate;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.Recti;
@@ -21,6 +22,7 @@ import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.GameScoreboard;
 import org.bukkit.*;
+import org.bukkit.block.Block;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
@@ -29,6 +31,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2d;
 import org.joml.Vector3f;
 import org.joml.Vector3i;
@@ -67,6 +70,7 @@ public class Game implements IGame {
 
     private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
+    private HashMap<Block, LootCrate> lootCrates;
 
     public Game(GameStructure structure, Player host) {
         this(structure, host, false);
@@ -74,6 +78,7 @@ public class Game implements IGame {
 
     public Game(GameStructure structure, Player host, boolean queueStart) {
         this.queueStart = queueStart;
+        this.lootCrates = new HashMap<>();
 
         this.structure = structure;
         this.scoreboard = new GameScoreboard(this);
@@ -936,6 +941,22 @@ public class Game implements IGame {
         Bukkit.getPluginManager().callEvent(event);
     }
 
+    @Override
+    public void registerLootCrate(LootCrate lootCrate, Block block) {
+        this.lootCrates.put(block, lootCrate);
+    }
+
+    @Nullable
+    @Override
+    public LootCrate getLootCrate(Block block) {
+        return this.lootCrates.get(block);
+    }
+
+    @Override
+    public void removeLootCrate(Block block) {
+        this.lootCrates.remove(block);
+    }
+    
     private void spawnPending() {
         ILevel level = structure.getLevels().get(currentLevel);
         List<PendingEnemy> pendingEnemies = this.pendingEnemies.get(level.getName());
@@ -1061,10 +1082,12 @@ public class Game implements IGame {
         return dungeonSpawn;
     }
 
+    @Override
     public long getStartTimeMillis() {
         return startTimeMillis;
     }
 
+    @Override
     public boolean isQueueStart() {
         return queueStart;
     }
@@ -1072,5 +1095,10 @@ public class Game implements IGame {
     @Override
     public List<IGamePlayer> getSpectators() {
         return spectators;
+    }
+
+    @Override
+    public HashMap<Block, LootCrate> getLootCrates() {
+        return lootCrates;
     }
 }

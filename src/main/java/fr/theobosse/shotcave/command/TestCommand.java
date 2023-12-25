@@ -20,6 +20,7 @@ import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -47,6 +48,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "crates" -> cmdCrates(player, args);
+            case "hashlocation" -> cmdHashLocation(player, args);
             case "show" -> cmdShow(player, args);
             case "hide" -> cmdHide(player, args);
             case "bar" -> cmdBar(player, args);
@@ -78,6 +81,49 @@ public class TestCommand implements CommandExecutor, TabCompleter {
 
         return true;
     }
+
+    private void cmdCrates(Player player, String[] args) {
+        IGame game = ShotcaveGameManager.getGameStatic(player);
+
+        if (game == null) {
+            player.sendMessage(Text.get("command.game.not-in-game"));
+            return;
+        }
+
+        for (Block block: game.getLootCrates().keySet()) {
+            player.sendMessage("- (" + block.getX() + ", " + block.getY() + ", " + block.getZ() + ") : " + game.getLootCrates().get(block).getId());
+        }
+    }
+
+    private void cmdHashLocation(Player player, String[] args) {
+        HashMap<Location, Integer> map = new HashMap<>();
+
+        Location loc1 = new Location(player.getWorld(), 0, 0, 0);
+        Location loc2 = new Location(player.getWorld(), 0, 0, 0);
+        player.sendMessage("loc1 = loc2 : " + (loc1.equals(loc2)));
+
+        map.put(loc1, 1);
+        map.put(loc2, 2);
+
+        player.sendMessage("map[loc1] = " + map.get(loc1));
+        player.sendMessage("map[loc2] = " + map.get(loc2));
+
+        player.sendMessage("------------------------------");
+
+        HashMap<Block, Integer> map2 = new HashMap<>();
+
+        Block block1 = player.getWorld().getBlockAt(0, 0, 0);
+        Block block2 = player.getWorld().getBlockAt(0, 0, 0);
+        player.sendMessage("b1 == b2 " + (block1 == block2));
+        player.sendMessage("b1.equals(b2) " + (block1.equals(block2)));
+
+        map2.put(block1, 1);
+        map2.put(block2, 2);
+
+        player.sendMessage("map2[block1] = " + map2.get(block1));
+        player.sendMessage("map2[block2] = " + map2.get(block2));
+    }
+
 
     private void cmdShow(Player player, String[] args) {
         Player target = Bukkit.getPlayer(args[1]);
@@ -388,6 +434,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("crates");
+            possibilities.add("hashlocation");
             possibilities.add("hide");
             possibilities.add("show");
             possibilities.add("bar");

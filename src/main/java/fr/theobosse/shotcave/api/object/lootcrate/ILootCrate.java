@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.api.object.lootcrate;
 
+import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import org.bukkit.Location;
@@ -50,5 +51,5 @@ public interface ILootCrate {
      * Creates a loot crate in the world at the given Location.
      * @param loc The location of the loot crate
      */
-    void create(Location loc);
+    void create(IGame game, Location loc);
 }

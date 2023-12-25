@@ -36,7 +36,7 @@ public class LootCrateEvent implements Listener {
             return;
 
 //        TileState tileState = (TileState) clickedBlock.getState();
-        ILootCrate lootCrate = LootCrateManager.getLootCrateConfig(gamePlayer.getGame(), clickedBlock);
+        ILootCrate lootCrate = LootCrateManager.getLootCrate(gamePlayer.getGame(), clickedBlock);
         if (lootCrate == null) {
             LoggerUtil.warning("LootCrateEvent.opened: lootCrate is null");
             return;

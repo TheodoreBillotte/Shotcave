@@ -96,7 +96,7 @@ public class Explosion {
                 for (int iz = -r; iz <= r; iz++) {
                     if ((ix*ix + iy*iy + iz*iz) <= range * range) {
                         Block block = explosionLoc.clone().add(ix, iy, iz).getBlock();
-                        ILootCrate lootCrate = LootCrateManager.getLootCrateConfig(this.game, block);
+                        ILootCrate lootCrate = LootCrateManager.getLootCrate(this.game, block);
                         if (lootCrate != null)
                             lootCrate.open(sourceEntity);
                     }

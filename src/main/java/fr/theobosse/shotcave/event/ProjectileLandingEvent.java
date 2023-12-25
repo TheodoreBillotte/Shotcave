@@ -44,7 +44,7 @@ public class ProjectileLandingEvent implements Listener {
                     .add(new Vector(.5, 0, .5));
             Block block = event.getHitBlock();
             IGame game = shooterGameEnt.getGame();
-            ILootCrate lootCrate = LootCrateManager.getLootCrateConfig(game, block);
+            ILootCrate lootCrate = LootCrateManager.getLootCrate(game, block);
             if (lootCrate != null) {
                 lootCrate.open(shooterGameEnt);
             }

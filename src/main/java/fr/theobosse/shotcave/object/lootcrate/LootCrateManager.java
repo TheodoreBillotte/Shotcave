@@ -75,7 +75,7 @@ public class LootCrateManager {
 //        }
 //        return getLootCrate((TileState) block.getState());
 //    }
-    public static ILootCrate getLootCrateConfig(IGame game, Block block) {
+    public static ILootCrate getLootCrate(IGame game, Block block) {
         return game.getLootCrate(block);
     }
 

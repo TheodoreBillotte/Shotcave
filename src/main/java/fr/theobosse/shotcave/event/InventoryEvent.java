@@ -2,6 +2,7 @@ package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.ui.UIManager;
 import fr.theobosse.shotcave.ui.menu.UIContext;
@@ -61,16 +62,20 @@ public class InventoryEvent implements Listener {
         int hotbarSlot = event.getHotbarButton();
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
-        if (gamePlayer == null)
+        if (gamePlayer == null || gamePlayer.isGhost())
             return;
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
 
         // Actions to cancel
         InventoryAction action = event.getAction();
-        boolean isDroppingEmptySlot = UIUtil.isDropAction(action) && event.getCurrentItem().getType().equals(Material.GRAY_DYE);
-        boolean isHotbarAction = UIUtil.isHotbarAction(action) && (hotbarSlot >= maxWeapons || slot >= maxWeapons);
-        boolean isNonDropAction = (slot < maxWeapons) && (!UIUtil.isDropAction(action)) && !isHotbarAction;
-        if (!gamePlayer.isGhost() && (isNonDropAction || isDroppingEmptySlot || isHotbarAction)) {
+//        boolean isDroppingEmptySlot = UIUtil.isDropAction(action) && event.getCurrentItem().getType().equals(Material.GRAY_DYE);
+//        boolean isHotbarAction = UIUtil.isHotbarAction(action) && (hotbarSlot >= maxWeapons || slot >= maxWeapons);
+//        boolean isNonDropAction = (slot < maxWeapons) && (!UIUtil.isDropAction(action)) && !isHotbarAction;
+        Material itemMaterial = event.getCurrentItem() == null ? null : event.getCurrentItem().getType();
+        boolean isDroppingWeapon = UIUtil.isDropAction(action) && (slot < maxWeapons) && itemMaterial != Material.GRAY_DYE;
+        boolean isWeaponSwap = UIUtil.isHotbarAction(action) && (0 <= hotbarSlot && hotbarSlot < maxWeapons && 0 <= slot && slot < maxWeapons);
+
+        if (!(isDroppingWeapon || isWeaponSwap)) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);
         }

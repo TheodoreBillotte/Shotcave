@@ -1,11 +1,8 @@
 package fr.theobosse.shotcave.object.lootcrate;
 
-import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrateConfig;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.LoggerUtil;
-import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.jetbrains.annotations.Nullable;
@@ -48,7 +45,7 @@ public class LootCrateManager {
             LoggerUtil.warning("LootCrateManager.getLootCrate: id provided is null");
             return null;
         }
-        for (ILootCrateConfig lootCrateConfig : lootCrateConfigs)
+        for (ILootCrateConfig lootCrateConfig : getLootCrateConfigs())
             if (lootCrateConfig.getId().equals(id))
                 return lootCrateConfig;
         LoggerUtil.warning("LootCrateManager.getLootCrate: loot crate with id '" + id + "' not found.");
@@ -75,11 +72,8 @@ public class LootCrateManager {
 //        }
 //        return getLootCrate((TileState) block.getState());
 //    }
-    public static ILootCrate getLootCrate(IGame game, Block block) {
-        return game.getLootCrate(block);
-    }
 
-    public static ArrayList<ILootCrateConfig> getLootCrates() {
+    public static ArrayList<ILootCrateConfig> getLootCrateConfigs() {
         return lootCrateConfigs;
     }
 }

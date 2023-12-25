@@ -96,7 +96,7 @@ public class Explosion {
                 for (int iz = -r; iz <= r; iz++) {
                     if ((ix*ix + iy*iy + iz*iz) <= range * range) {
                         Block block = explosionLoc.clone().add(ix, iy, iz).getBlock();
-                        ILootCrate lootCrate = LootCrateManager.getLootCrate(this.game, block);
+                        ILootCrate lootCrate = this.game.getLootCrate(block);
                         if (lootCrate != null)
                             lootCrate.open(sourceEntity);
                     }
@@ -120,5 +120,33 @@ public class Explosion {
         double distFac = 1 - (source.distance(victim) / range);
         distFac = math.clamp(distFac * 2, 0.0, 1.0);
         return damage * distFac;
+    }
+
+    public ArrayList<GameEffectParameters> getEffects() {
+        return effects;
+    }
+
+    public double getRange() {
+        return range;
+    }
+
+    public double getDamage() {
+        return damage;
+    }
+
+    public IGame getGame() {
+        return game;
+    }
+
+    public @Nullable IGameEntity getSourceEntity() {
+        return sourceEntity;
+    }
+
+    public @NotNull Location getExplosionLoc() {
+        return explosionLoc;
+    }
+
+    public Predicate<Entity> getFilter() {
+        return filter;
     }
 }

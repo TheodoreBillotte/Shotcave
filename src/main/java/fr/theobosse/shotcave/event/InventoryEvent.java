@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.ui.UIManager;
 import fr.theobosse.shotcave.ui.menu.UIContext;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -60,9 +60,11 @@ public class InventoryEvent implements Listener {
             return;
         int slot = event.getSlot();
         int hotbarSlot = event.getHotbarButton();
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
 
         if (gamePlayer == null || gamePlayer.isGhost())
+            return;
+        if (player.getGameMode().equals(GameMode.CREATIVE))
             return;
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
 

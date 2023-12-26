@@ -23,7 +23,6 @@ import org.joml.Vector3i;
 import java.util.*;
 
 public class Level implements ILevel {
-
     private static final HashMap<String, Level> levels = new HashMap<>();
 
     private final IDungeonGenerator generator;

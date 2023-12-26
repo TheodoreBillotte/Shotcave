@@ -72,7 +72,7 @@ public class NaturalSpawn implements INaturalSpawn {
 
             for (int iz = 0; iz < generation.maze().length; iz++) {
                 for (int ix = 0; ix < generation.maze().length; ix++) {
-                    if (rect.isPointInInclusive(ix, iz))
+                    if (rect.containsInclusive(ix, iz))
                         continue;
                     roomType = generation.maze()[iz][ix];
                     if (!(roomType == GenerationRoomType.ROOM || roomType == GenerationRoomType.BRANCH ||

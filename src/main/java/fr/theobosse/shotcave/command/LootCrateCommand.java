@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrateConfig;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.DataContainer;
@@ -52,7 +52,7 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
 
         String subcommand = args[0];
         if (subcommand.equals("block")) {
-            IGame game = ShotcaveGameManager.getGameStatic(player);
+            IGame game = GameManager.getGameStatic(player);
             if (game == null) {
                 player.sendMessage(Text.get("command.game.not-in-game"));
                 return false;

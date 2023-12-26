@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.MobConfigManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -51,7 +51,7 @@ public class EntityEvent implements Listener {
         if (event.isCancelled()) return;
 
         Entity victim = event.getEntity();
-        IGameLivingEntity victimGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(victim);
+        IGameLivingEntity victimGameEnt = GameManager.getGameLivingEntityStatic(victim);
         double damage = event.getFinalDamage();
 
         if (!(victim instanceof Damageable damageableVictim) || victimGameEnt == null)
@@ -80,8 +80,8 @@ public class EntityEvent implements Listener {
     }
 
     private boolean onEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Entity victim, double damage) {
-        IGameLivingEntity victimGameLivEnt = ShotcaveGameManager.getGameLivingEntityStatic(victim);
-        IGameLivingEntity damagerGameLivEnt = ShotcaveGameManager.getGameLivingEntityStatic(event.getDamager());
+        IGameLivingEntity victimGameLivEnt = GameManager.getGameLivingEntityStatic(victim);
+        IGameLivingEntity damagerGameLivEnt = GameManager.getGameLivingEntityStatic(event.getDamager());
 
         if (!(victim instanceof Damageable)) {
             LoggerUtil.warning("EnemiesEvent.onEntityDamageByEntityEvent: event was called on a non damageable, this is NOT normal!");
@@ -147,7 +147,7 @@ public class EntityEvent implements Listener {
 
     @EventHandler
     public void onEnemyDeath(EntityDeathEvent event) {
-        IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(event.getEntity());
+        IGameEntity gameEntity = GameManager.getGameEntityStatic(event.getEntity());
         if (gameEntity == null)
             return;
 
@@ -155,7 +155,7 @@ public class EntityEvent implements Listener {
 
         // Show vehicle HP if applicable
         if (gameEntity.getEntity().getVehicle() != null) {
-            IGameLivingEntity gameVehicle = ShotcaveGameManager.getGameLivingEntityStatic(gameEntity.getEntity().getVehicle());
+            IGameLivingEntity gameVehicle = GameManager.getGameLivingEntityStatic(gameEntity.getEntity().getVehicle());
             if (gameVehicle != null) {
                 if (gameVehicle.isKillOnPassengerDeath()) {
                     gameVehicle.kill(null, DamageReason.PASSENGER_DEATH);
@@ -188,7 +188,7 @@ public class EntityEvent implements Listener {
         if (!(projectileSource instanceof Witch witch))
             return;
 
-        IGameLivingEntity witchEnemy = ShotcaveGameManager.getGameLivingEntityStatic(witch);
+        IGameLivingEntity witchEnemy = GameManager.getGameLivingEntityStatic(witch);
         if (witchEnemy == null)
             return;
 

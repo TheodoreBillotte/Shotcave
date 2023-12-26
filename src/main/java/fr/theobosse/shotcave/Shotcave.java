@@ -34,7 +34,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     public static Shotcave instance;
 
-    private final IGameManager gameManager = new ShotcaveGameManager();
+    private final IGameManager gameManager = new GameManager();
     private final IEntityManager entityManager = new EntityManager();
     private final IChemistryManager chemistryManager = new ChemistryManager();
     private final IGeneratorManager generatorManager = new GeneratorManager();

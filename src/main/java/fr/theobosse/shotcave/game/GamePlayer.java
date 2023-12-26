@@ -16,7 +16,7 @@ import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.CorpseSummoner;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.object.armor.ArmorSlot;
@@ -82,7 +82,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public static boolean isPlayerGhost(Entity entity) {
         if (!(entity instanceof Player player))
             return false;
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
         return gamePlayer != null && gamePlayer.isGhost();
     }
 

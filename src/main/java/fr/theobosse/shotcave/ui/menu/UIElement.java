@@ -104,7 +104,7 @@ public abstract class UIElement {
     ///////////
 
     public void setSlot(int x, int y, @Nullable ItemStack itemStack) {
-        if (!this.rect.isPointIn(x, y))
+        if (!this.rect.contains(x, y))
             return;
         if (this.parent == null) {
             if (itemStack == null)
@@ -118,7 +118,7 @@ public abstract class UIElement {
     }
 
     public void drawRect(Recti rect, ItemStack itemStack) {
-        rect.forAllPoints((pos) -> {
+        rect.iterate((pos) -> {
             this.setSlot(pos.x, pos.y, itemStack);
         });
     }

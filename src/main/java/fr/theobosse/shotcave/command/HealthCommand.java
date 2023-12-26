@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
@@ -31,7 +31,7 @@ public class HealthCommand implements CommandExecutor {
         if (args.length == 0) {
             // Set to max health
             Player player = ((Player) commandSender);
-            IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+            IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
             if (gamePlayer == null) {
                 commandSender.sendMessage(Text.get("command.game.not-in-game"));
                 return false;
@@ -50,7 +50,7 @@ public class HealthCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(((Player) commandSender));
+                IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(((Player) commandSender));
 
                 if (gamePlayer == null) {
                     commandSender.sendMessage(Text.get("command.game.not-in-game"));

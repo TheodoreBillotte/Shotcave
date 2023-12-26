@@ -1,5 +1,7 @@
 package fr.theobosse.shotcave.tool;
 
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
 import java.util.function.Consumer;
@@ -18,15 +20,16 @@ public class Recti {
         this.b = new Vector2i(x + w, y + h);
     }
 
-    public static Recti fromBounds(int ax, int ay, int bx, int by) {
+    @Contract("_, _, _, _ -> new")
+    public static @NotNull Recti fromBounds(int ax, int ay, int bx, int by) {
         return new Recti(new Vector2i(ax, ay), new Vector2i(bx, by));
     }
 
     // TODO remove this and only use isPointIn (this is SCOTCH!!!)
-    public boolean isPointInInclusive(int x, int y) {
+    public boolean containsInclusive(int x, int y) {
         return (a.x <= x && x <= b.x) && (a.y <= y && y <= b.y);
     }
-    public boolean isPointIn(int x, int y) {
+    public boolean contains(int x, int y) {
         return (a.x <= x && x < b.x) && (a.y <= y && y < b.y);
     }
 
@@ -91,7 +94,7 @@ public class Recti {
         return new Vector2i(width(), height());
     }
 
-    public void forAllPoints(Consumer<Vector2i> func) {
+    public void iterate(Consumer<Vector2i> func) {
         for (int ix = a.x(); ix < b.x(); ix++) {
             for (int iy = a.y(); iy < b.y(); iy++) {
                 func.accept(new Vector2i(ix, iy));

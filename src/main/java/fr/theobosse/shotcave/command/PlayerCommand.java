@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.command;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.game.GamePlayer;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -48,7 +48,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                     target = p;
                 }
 
-                IGamePlayer gp = ShotcaveGameManager.getGamePlayerStatic(target);
+                IGamePlayer gp = GameManager.getGamePlayerStatic(target);
                 if (gp != null) {
                     gp.reset();
                 } else {
@@ -63,7 +63,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             case "info" -> {
-                IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+                IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
                 if (gamePlayer == null) {
                     player.sendMessage("§cYou are not in a game!");
                     return false;
@@ -75,7 +75,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
             case "revive" -> {
                 IGamePlayer target = null;
                 if (args.length == 1) {
-                    target = ShotcaveGameManager.getGamePlayerStatic(player);
+                    target = GameManager.getGamePlayerStatic(player);
                     if (target == null) {
                         try {
                             target = (new GamePlayer(player, null)); // this is ugly

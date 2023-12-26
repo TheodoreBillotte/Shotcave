@@ -8,7 +8,7 @@ import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -101,7 +101,7 @@ public class ShopDisplay {
             return false;
 
         int price = itemData.getInt("price");
-        IGamePlayer gameBuyer = ShotcaveGameManager.getGamePlayerStatic(buyer);
+        IGamePlayer gameBuyer = GameManager.getGamePlayerStatic(buyer);
         IGame game = gameBuyer.getGame();
         if (game == null) {
             UIManager.newNotification(buyer, Text.get("command.game.not-in-game"));

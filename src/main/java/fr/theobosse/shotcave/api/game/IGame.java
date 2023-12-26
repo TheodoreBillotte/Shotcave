@@ -5,7 +5,9 @@ import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
-import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
+import fr.theobosse.shotcave.tool.Cuboidi;
+import fr.theobosse.shotcave.tool.Recti;
+import fr.theobosse.shotcave.tool.Tuple;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.boss.BossBar;
@@ -13,6 +15,7 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3i;
 
 import java.util.*;
 
@@ -46,6 +49,8 @@ public interface IGame {
 
     Random getRandom();
 
+
+    MazeInfo getCurrentGenerationInfo();
 
     Location getDungeonLoc();
     Location getDungeonStart();
@@ -124,6 +129,11 @@ public interface IGame {
     void stop();
     void stop(boolean instant);
     void levelCleared();
+
+    Recti getBossActivationBounds();
+
+    Cuboidi getBossRoomBounds();
+
     void spawnBoss();
     void nextLevel();
     void clearMobs();

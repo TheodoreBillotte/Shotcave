@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.object.ShopDisplay;
@@ -57,7 +57,7 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
 
     private void spawnDisplay(Player player, String[] args) {
         LootTableContainer lootTable = new LootTableContainer(args[1]);
-        IGame game = ShotcaveGameManager.getGameStatic(player);
+        IGame game = GameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage("§cYou are not in a game!");
             return;

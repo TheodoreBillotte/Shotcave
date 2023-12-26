@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.custom.ModuleContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
-import net.minecraft.util.Tuple;
+import fr.theobosse.shotcave.tool.Tuple;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;

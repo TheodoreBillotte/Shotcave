@@ -1,17 +1,12 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.raycast_gun.RaycastGun;
-import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.DoubleResult;
@@ -19,9 +14,7 @@ import fr.theobosse.shotcave.variables.types.GunResult;
 import fr.theobosse.shotcave.variables.types.IntResult;
 import fr.theobosse.shotcave.variables.types.Vector3fResult;
 import org.bukkit.Location;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Mob;
-import org.joml.Vector2i;
 import org.joml.Vector3f;
 
 public class SphericalShootEntityModule extends GameEntityUpdateModule {

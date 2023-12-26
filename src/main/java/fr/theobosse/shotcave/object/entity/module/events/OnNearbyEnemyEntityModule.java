@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.object.entity.module.events;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
 import fr.theobosse.shotcave.tool.GameUtil;

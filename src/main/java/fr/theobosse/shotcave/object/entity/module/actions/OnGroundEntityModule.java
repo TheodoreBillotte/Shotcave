@@ -3,16 +3,13 @@ package fr.theobosse.shotcave.object.entity.module.actions;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.Vector3dResult;
 import org.bukkit.Location;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.joml.Vector3d;
-import org.joml.Vector3f;
 
 public class OnGroundEntityModule extends GameEntityModule {
     private Vector3dResult offset;

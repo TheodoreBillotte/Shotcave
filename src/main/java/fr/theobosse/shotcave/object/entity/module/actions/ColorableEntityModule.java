@@ -1,16 +1,11 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.DyeColorResult;
-import org.bukkit.DyeColor;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Sheep;
-import org.bukkit.entity.Shulker;
 import org.bukkit.material.Colorable;
 
 public class ColorableEntityModule extends GameEntityModule {

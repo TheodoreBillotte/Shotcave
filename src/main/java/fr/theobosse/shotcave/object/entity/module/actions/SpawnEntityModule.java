@@ -4,17 +4,11 @@ import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.theobosse.shotcave.manager.MobConfigManager;
-import fr.theobosse.shotcave.tool.ConfigUtils;
-import fr.theobosse.shotcave.tool.GameMath;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.BooleanResult;
 import fr.theobosse.shotcave.variables.types.IntResult;
 import fr.theobosse.shotcave.variables.types.MobConfigResult;
-import org.bukkit.configuration.ConfigurationSection;
-import org.joml.Vector2i;
 
 public class SpawnEntityModule extends GameEntityUpdateModule {
 

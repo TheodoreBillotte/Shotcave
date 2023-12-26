@@ -12,7 +12,6 @@ import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.IntResult;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.joml.Vector2d;
 import org.joml.Vector3d;

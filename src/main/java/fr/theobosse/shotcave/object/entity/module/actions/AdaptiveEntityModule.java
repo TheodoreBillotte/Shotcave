@@ -6,7 +6,6 @@ import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.DoubleResult;
-import org.bukkit.configuration.ConfigurationSection;
 
 public class AdaptiveEntityModule extends GameEntityModule {
 

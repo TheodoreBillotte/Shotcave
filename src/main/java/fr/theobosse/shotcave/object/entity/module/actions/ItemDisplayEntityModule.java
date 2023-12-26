@@ -2,18 +2,15 @@ package fr.theobosse.shotcave.object.entity.module.actions;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.ItemBuilder;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.BooleanResult;
 import fr.theobosse.shotcave.variables.types.Vector3fResult;
 import org.bukkit.Material;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Transformation;
-import org.joml.Vector3f;
 
 public class ItemDisplayEntityModule extends GameEntityModule {
     private ItemStack item;

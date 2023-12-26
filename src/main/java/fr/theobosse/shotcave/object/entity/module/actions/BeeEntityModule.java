@@ -9,7 +9,6 @@ import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.BooleanResult;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Bee;
 import org.bukkit.entity.Player;
 

@@ -124,6 +124,10 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
         }
+        if (!game.getHost().getOfflinePlayer().getUniqueId().equals(player.getUniqueId())) {
+            player.sendMessage(Text.get("command.game.not-host"));
+            return;
+        }
         if (args.length <= 1) {
             player.sendMessage(Text.get("command.generic.no-player-specified"));
             return;

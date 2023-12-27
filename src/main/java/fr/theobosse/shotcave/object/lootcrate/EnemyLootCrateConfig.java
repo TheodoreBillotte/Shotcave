@@ -11,11 +11,11 @@ import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector2i;
 
-public class EnemyLootCrate extends BlockLootCrate {
+public class EnemyLootCrateConfig extends BlockLootCrateConfig {
     protected final IMobConfig enemyToSpawn;
     protected Vector2i spawnNumberRange;
 
-    public EnemyLootCrate(ConfigurationSection lootTableConfig) {
+    public EnemyLootCrateConfig(ConfigurationSection lootTableConfig) {
         super(lootTableConfig);
 
         String enemyString = lootTableConfig.getString("enemy.id", "[null]");

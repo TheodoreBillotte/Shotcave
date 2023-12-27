@@ -9,8 +9,8 @@ import org.bukkit.entity.Item;
 
 import java.util.List;
 
-public class BlockLootCrate extends LootCrate {
-    public BlockLootCrate(ConfigurationSection lootTableConfig) {
+public class BlockLootCrateConfig extends LootCrateConfig {
+    public BlockLootCrateConfig(ConfigurationSection lootTableConfig) {
         super(lootTableConfig);
     }
 
@@ -22,7 +22,7 @@ public class BlockLootCrate extends LootCrate {
             return;
         }
 
-        breakBlock(block);
+        breakBlock(opener.getGame(), block);
         List<IGameEntity> drops = lootTable.dropRandomItems(opener.getGame(), block.getLocation().add(.5, .5, .5), true);
         for (IGameEntity drop : drops) {
             ((Item) drop.getEntity()).setPickupDelay(0);

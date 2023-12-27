@@ -2,17 +2,16 @@ package fr.theobosse.shotcave.object.weapon.raycast_gun;
 
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.object.lootcrate.LootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.MainHand;
 import org.bukkit.util.RayTraceResult;
@@ -166,8 +165,9 @@ public class RaycastGun extends Gun {
         Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
         if (hitBlock != null) {
             // Hit block
-            if (LootCrate.isLootCrate(hitBlock))
-                LootCrate.onShot(hitBlock, shooter);
+            ILootCrate lootCrate = shooter.getGame().getLootCrate(hitBlock);
+            if (lootCrate != null)
+                lootCrate.open(shooter);
 
             // Particles & sounds
             world.spawnParticle(Particle.BLOCK_DUST, hitLocation, 8, 0, 0, 0,

@@ -252,7 +252,7 @@ BOSS_CLOSED:
     1,0,5: minecraft:sponge
     1,0,6: minecraft:sponge
     1,0,7: minecraft:sponge
-    1,0,8: minecraft:sponge
+    1,0,8: minecraft:mycelium[snowy=false]
     1,0,9: minecraft:shroomlight
     1,0,10: minecraft:shroomlight
     1,0,11: minecraft:sponge
@@ -265,29 +265,82 @@ BOSS_CLOSED:
     1,0,18: minecraft:sponge
     1,0,19: minecraft:sponge
     1,1,0: minecraft:sponge
+    1,1,1: minecraft:sponge
+    1,1,2: minecraft:sponge
+    1,1,3: minecraft:sponge
+    1,1,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,1,6: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=true]
+    1,1,8: minecraft:crimson_fungus
+    1,1,14: minecraft:sponge
+    1,1,15: minecraft:sponge
+    1,1,16: minecraft:sponge
+    1,1,17: minecraft:sponge
+    1,1,18: minecraft:sponge
     1,1,19: minecraft:sponge
     1,2,0: minecraft:sponge
+    1,2,1: minecraft:sponge
+    1,2,2: minecraft:sponge
+    1,2,3: skull:skull;NORTH_WEST;de9e9368d1d096f55f384f914d119aa5e9ad28c58e38248ab6b02553df57464c
+    1,2,16: minecraft:sponge
+    1,2,17: minecraft:sponge
+    1,2,18: minecraft:sponge
     1,2,19: minecraft:sponge
     1,3,0: minecraft:sponge
+    1,3,1: minecraft:verdant_froglight[axis=z]
+    1,3,2: minecraft:sponge
+    1,3,17: minecraft:sponge
+    1,3,18: minecraft:sponge
     1,3,19: minecraft:sponge
     1,4,0: minecraft:sponge
+    1,4,1: minecraft:sponge
+    1,4,2: minecraft:sponge
     1,4,17: minecraft:light[level=15,waterlogged=false]
+    1,4,18: minecraft:sponge
     1,4,19: minecraft:sponge
     1,5,0: minecraft:sponge
+    1,5,1: minecraft:sponge
+    1,5,9: minecraft:mud_brick_slab[type=top,waterlogged=false]
     1,5,19: minecraft:sponge
     1,6,0: minecraft:sponge
+    1,6,4: minecraft:brown_stained_glass
+    1,6,5: lootcrate:beehive
+    1,6,9: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=true]
+    1,6,10: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=true,up=true,west=true]
+    1,6,18: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,6,19: minecraft:sponge
     1,7,0: minecraft:sponge
-    1,7,5: minecraft:light[level=15,waterlogged=false]
-    1,7,8: minecraft:light[level=15,waterlogged=false]
+    1,7,4: minecraft:brown_mushroom_block[down=true,east=false,north=true,south=false,up=true,west=true]
+    1,7,5: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=false,up=true,west=true]
+    1,7,6: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=true]
+    1,7,8: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=true]
+    1,7,9: minecraft:mud_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+    1,7,11: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,7,12: minecraft:light[level=15,waterlogged=false]
     1,7,19: minecraft:sponge
     1,8,0: minecraft:sponge
+    1,8,5: lootcrate:beehive
+    1,8,6: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
+    1,8,7: minecraft:brown_concrete
+    1,8,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,8,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,8,18: minecraft:sponge
     1,8,19: minecraft:sponge
     1,9,0: minecraft:sponge
+    1,9,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,9,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,9,12: lootcrate:beehive
+    1,9,16: minecraft:sponge
+    1,9,17: minecraft:sponge
+    1,9,18: minecraft:sponge
     1,9,19: minecraft:sponge
     1,10,0: minecraft:sponge
-    1,10,19: minecraft:shroomlight
+    1,10,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,10,14: minecraft:sponge
+    1,10,15: minecraft:sponge
+    1,10,16: minecraft:sponge
+    1,10,17: minecraft:sponge
+    1,10,18: minecraft:sponge
+    1,10,19: minecraft:sponge
     1,11,0: minecraft:sponge
     1,11,1: minecraft:sponge
     1,11,2: minecraft:sponge
@@ -329,24 +382,66 @@ BOSS_CLOSED:
     2,0,18: minecraft:sponge
     2,0,19: minecraft:sponge
     2,1,0: minecraft:sponge
+    2,1,1: minecraft:sponge
+    2,1,2: minecraft:sponge
+    2,1,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,1,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=false,west=false]
+    2,1,7: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=false,west=true]
+    2,1,17: minecraft:sponge
+    2,1,18: minecraft:sponge
     2,1,19: minecraft:sponge
     2,2,0: minecraft:sponge
+    2,2,1: minecraft:sponge
+    2,2,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=true]
+    2,2,7: minecraft:diorite
+    2,2,18: minecraft:sponge
     2,2,19: minecraft:sponge
     2,3,0: minecraft:sponge
+    2,3,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,3,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
     2,3,19: minecraft:sponge
     2,4,0: minecraft:sponge
+    2,4,6: minecraft:bone_block[axis=y]
+    2,4,10: minecraft:brown_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
     2,4,19: minecraft:sponge
     2,5,0: minecraft:sponge
+    2,5,6: minecraft:mushroom_stem[down=false,east=false,north=true,south=true,up=true,west=true]
+    2,5,10: minecraft:brown_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
+    2,5,14: minecraft:weeping_vines[age=19]
     2,5,19: minecraft:sponge
     2,6,0: minecraft:sponge
+    2,6,10: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=false]
+    2,6,14: minecraft:weeping_vines_plant
+    2,6,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     2,6,19: minecraft:sponge
     2,7,0: minecraft:sponge
+    2,7,4: minecraft:brown_mushroom_block[down=true,east=false,north=true,south=false,up=true,west=false]
+    2,7,5: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=false]
+    2,7,8: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=false]
+    2,7,9: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    2,7,14: minecraft:nether_wart_block
+    2,7,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     2,7,19: minecraft:sponge
     2,8,0: minecraft:sponge
+    2,8,5: minecraft:mud_brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+    2,8,6: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    2,8,7: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=true]
+    2,8,8: minecraft:brown_stained_glass
+    2,8,14: minecraft:nether_wart_block
+    2,8,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     2,8,19: minecraft:sponge
     2,9,0: minecraft:sponge
+    2,9,7: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
+    2,9,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,9,18: minecraft:sponge
     2,9,19: minecraft:sponge
     2,10,0: minecraft:sponge
+    2,10,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,10,16: minecraft:sponge
+    2,10,17: minecraft:sponge
+    2,10,18: minecraft:sponge
     2,10,19: minecraft:sponge
     2,11,0: minecraft:sponge
     2,11,1: minecraft:sponge
@@ -376,38 +471,88 @@ BOSS_CLOSED:
     3,0,5: minecraft:sponge
     3,0,6: minecraft:sponge
     3,0,7: minecraft:sponge
-    3,0,8: minecraft:dark_oak_planks
+    3,0,8: minecraft:sponge
     3,0,9: minecraft:sponge
     3,0,10: minecraft:sponge
     3,0,11: minecraft:sponge
     3,0,12: minecraft:sponge
     3,0,13: minecraft:sponge
     3,0,14: minecraft:sponge
-    3,0,15: minecraft:dark_oak_planks
+    3,0,15: minecraft:mycelium[snowy=false]
     3,0,16: minecraft:sponge
     3,0,17: minecraft:sponge
     3,0,18: minecraft:sponge
     3,0,19: minecraft:sponge
     3,1,0: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,1,6: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,1,7: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=false]
+    3,1,8: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=true]
     3,1,12: minecraft:light[level=15,waterlogged=false]
+    3,1,15: minecraft:warped_roots
+    3,1,18: minecraft:sponge
     3,1,19: minecraft:sponge
     3,2,0: minecraft:sponge
+    3,2,7: skull:skull;NORTH_WEST;72dd7990177c504731bb3a7e491247b4ca3e8fdfdeb285955034f4df2b3e5bea
+    3,2,18: skull:skull;SOUTH_WEST;e7c29ad29bb51801df46eb9804e6dcb077b6edd043d96ff273b7a40413f483ea
     3,2,19: minecraft:sponge
     3,3,0: minecraft:sponge
     3,3,19: minecraft:sponge
     3,4,0: minecraft:sponge
+    3,4,13: minecraft:weeping_vines[age=20]
+    3,4,15: minecraft:weeping_vines[age=12]
     3,4,19: minecraft:sponge
     3,5,0: minecraft:sponge
+    3,5,3: minecraft:brown_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
+    3,5,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=false]
+    3,5,13: minecraft:nether_wart_block
+    3,5,15: minecraft:weeping_vines_plant
     3,5,19: minecraft:sponge
     3,6,0: minecraft:sponge
+    3,6,3: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    3,6,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,6,7: minecraft:bone_block[axis=y]
+    3,6,9: minecraft:brown_mushroom_block[down=true,east=false,north=true,south=true,up=false,west=true]
+    3,6,13: minecraft:nether_wart_block
+    3,6,14: minecraft:weeping_vines[age=21]
+    3,6,15: minecraft:nether_wart_block
     3,6,19: minecraft:sponge
     3,7,0: minecraft:sponge
+    3,7,3: minecraft:brown_concrete
+    3,7,4: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=false]
+    3,7,5: minecraft:mud_brick_slab[type=top,waterlogged=false]
+    3,7,6: minecraft:ochre_froglight[axis=x]
+    3,7,7: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=true]
+    3,7,8: lootcrate:beehive
+    3,7,9: minecraft:brown_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,7,13: minecraft:nether_wart_block
+    3,7,14: minecraft:weeping_vines_plant
+    3,7,15: minecraft:nether_wart_block
+    3,7,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     3,7,19: minecraft:sponge
     3,8,0: minecraft:sponge
+    3,8,4: minecraft:brown_stained_glass_pane[east=false,north=false,south=true,waterlogged=false,west=false]
+    3,8,5: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    3,8,6: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=false]
+    3,8,7: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=false]
+    3,8,8: minecraft:brown_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=true]
+    3,8,13: minecraft:nether_wart_block
+    3,8,14: minecraft:nether_wart_block
+    3,8,15: minecraft:nether_wart_block
+    3,8,18: lootcrate:beehive
     3,8,19: minecraft:sponge
     3,9,0: minecraft:sponge
+    3,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,9,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    3,9,7: minecraft:brown_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
+    3,9,14: minecraft:nether_wart_block
+    3,9,18: minecraft:sponge
     3,9,19: minecraft:sponge
     3,10,0: minecraft:sponge
+    3,10,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,10,14: minecraft:red_nether_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]
+    3,10,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,10,18: minecraft:sponge
     3,10,19: minecraft:sponge
     3,11,0: minecraft:sponge
     3,11,1: minecraft:sponge
@@ -433,7 +578,7 @@ BOSS_CLOSED:
     4,0,1: minecraft:sponge
     4,0,2: minecraft:sponge
     4,0,3: minecraft:sponge
-    4,0,4: minecraft:dark_oak_planks
+    4,0,4: minecraft:mycelium[snowy=false]
     4,0,5: minecraft:sponge
     4,0,6: minecraft:sponge
     4,0,7: minecraft:sponge
@@ -450,7 +595,9 @@ BOSS_CLOSED:
     4,0,18: minecraft:shroomlight
     4,0,19: minecraft:sponge
     4,1,0: minecraft:sponge
+    4,1,4: minecraft:red_mushroom
     4,1,6: minecraft:light[level=15,waterlogged=false]
+    4,1,18: minecraft:sponge
     4,1,19: minecraft:sponge
     4,2,0: minecraft:sponge
     4,2,19: minecraft:sponge
@@ -461,14 +608,32 @@ BOSS_CLOSED:
     4,5,0: minecraft:sponge
     4,5,19: minecraft:sponge
     4,6,0: minecraft:sponge
+    4,6,9: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=false]
+    4,6,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     4,6,19: minecraft:sponge
     4,7,0: minecraft:sponge
+    4,7,4: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=false]
+    4,7,5: minecraft:brown_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=false]
+    4,7,6: minecraft:mud_brick_stairs[facing=west,half=top,shape=straight,waterlogged=false]
+    4,7,8: minecraft:brown_concrete
+    4,7,14: minecraft:nether_wart_block
+    4,7,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     4,7,19: minecraft:sponge
     4,8,0: minecraft:sponge
+    4,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    4,8,5: minecraft:brown_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
+    4,8,6: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=false]
+    4,8,7: minecraft:brown_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
+    4,8,14: minecraft:nether_wart_block
     4,8,19: minecraft:sponge
     4,9,0: minecraft:sponge
+    4,9,1: minecraft:verdant_froglight[axis=x]
+    4,9,6: minecraft:mud_brick_slab[type=bottom,waterlogged=false]
     4,9,19: minecraft:sponge
     4,10,0: minecraft:sponge
+    4,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    4,10,15: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    4,10,18: minecraft:sponge
     4,10,19: minecraft:sponge
     4,11,0: minecraft:sponge
     4,11,1: minecraft:sponge
@@ -501,7 +666,7 @@ BOSS_CLOSED:
     5,0,8: minecraft:sponge
     5,0,9: minecraft:sponge
     5,0,10: minecraft:sponge
-    5,0,11: minecraft:dark_oak_planks
+    5,0,11: minecraft:sponge
     5,0,12: minecraft:sponge
     5,0,13: minecraft:sponge
     5,0,14: minecraft:sponge
@@ -511,25 +676,45 @@ BOSS_CLOSED:
     5,0,18: minecraft:sponge
     5,0,19: minecraft:sponge
     5,1,0: minecraft:sponge
+    5,1,18: minecraft:sponge
     5,1,19: minecraft:sponge
     5,2,0: minecraft:sponge
     5,2,19: minecraft:sponge
     5,3,0: minecraft:sponge
+    5,3,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,3,19: minecraft:sponge
     5,4,0: minecraft:sponge
+    5,4,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,4,19: minecraft:sponge
     5,5,0: minecraft:sponge
     5,5,1: minecraft:light[level=15,waterlogged=false]
+    5,5,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,5,19: minecraft:sponge
     5,6,0: minecraft:sponge
+    5,6,5: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    5,6,8: minecraft:brown_stained_glass
+    5,6,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,6,19: minecraft:sponge
     5,7,0: minecraft:sponge
+    5,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,7,5: minecraft:smooth_quartz_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+    5,7,6: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=false,up=false,west=true]
+    5,7,7: minecraft:brown_mushroom_block[down=true,east=true,north=false,south=true,up=true,west=true]
     5,7,19: minecraft:sponge
     5,8,0: minecraft:sponge
+    5,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,8,6: minecraft:brown_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
     5,8,19: minecraft:sponge
     5,9,0: minecraft:sponge
+    5,9,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,9,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,9,19: minecraft:sponge
     5,10,0: minecraft:sponge
+    5,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,10,13: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,10,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,10,18: minecraft:sponge
     5,10,19: minecraft:sponge
     5,11,0: minecraft:sponge
     5,11,1: minecraft:sponge
@@ -554,15 +739,15 @@ BOSS_CLOSED:
     6,0,0: minecraft:sponge
     6,0,1: minecraft:sponge
     6,0,2: minecraft:sponge
-    6,0,3: minecraft:coal_block
+    6,0,3: minecraft:sponge
     6,0,4: minecraft:sponge
     6,0,5: minecraft:sponge
     6,0,6: minecraft:sponge
     6,0,7: minecraft:sponge
     6,0,8: minecraft:sponge
-    6,0,9: minecraft:dark_oak_planks
+    6,0,9: minecraft:sponge
     6,0,10: minecraft:sponge
-    6,0,11: minecraft:sponge
+    6,0,11: minecraft:mycelium[snowy=false]
     6,0,12: minecraft:sponge
     6,0,13: minecraft:sponge
     6,0,14: minecraft:sponge
@@ -572,24 +757,38 @@ BOSS_CLOSED:
     6,0,18: minecraft:sponge
     6,0,19: minecraft:sponge
     6,1,0: minecraft:sponge
+    6,1,11: minecraft:warped_fungus
+    6,1,14: minecraft:end_rod[facing=up]
     6,1,19: minecraft:sponge
     6,2,0: minecraft:sponge
+    6,2,14: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
     6,2,19: minecraft:sponge
     6,3,0: minecraft:sponge
     6,3,19: minecraft:sponge
     6,4,0: minecraft:sponge
     6,4,19: minecraft:sponge
     6,5,0: minecraft:sponge
+    6,5,18: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,5,19: minecraft:sponge
     6,6,0: minecraft:sponge
+    6,6,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,6,19: minecraft:sponge
     6,7,0: minecraft:sponge
+    6,7,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,7,19: minecraft:sponge
     6,8,0: minecraft:sponge
+    6,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,8,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,8,19: minecraft:sponge
     6,9,0: minecraft:sponge
+    6,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,9,18: minecraft:verdant_froglight[axis=z]
     6,9,19: minecraft:sponge
     6,10,0: minecraft:sponge
+    6,10,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,10,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,10,16: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,10,19: minecraft:sponge
     6,11,0: minecraft:sponge
     6,11,1: minecraft:sponge
@@ -614,26 +813,28 @@ BOSS_CLOSED:
     7,0,0: minecraft:sponge
     7,0,1: minecraft:sponge
     7,0,2: minecraft:sponge
-    7,0,3: minecraft:coal_block
+    7,0,3: minecraft:sponge
     7,0,4: minecraft:sponge
     7,0,5: minecraft:sponge
-    7,0,6: minecraft:dark_oak_planks
+    7,0,6: minecraft:sponge
     7,0,7: minecraft:sponge
     7,0,8: minecraft:sponge
-    7,0,9: minecraft:dark_oak_planks
-    7,0,10: minecraft:dark_oak_planks
+    7,0,9: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    7,0,10: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=true,west=true]
     7,0,11: minecraft:sponge
     7,0,12: minecraft:sponge
     7,0,13: minecraft:sponge
     7,0,14: minecraft:sponge
-    7,0,15: minecraft:dark_oak_planks
+    7,0,15: minecraft:sponge
     7,0,16: minecraft:sponge
     7,0,17: minecraft:sponge
     7,0,18: minecraft:sponge
     7,0,19: minecraft:sponge
     7,1,0: minecraft:sponge
+    7,1,1: minecraft:end_rod[facing=up]
     7,1,19: minecraft:sponge
     7,2,0: minecraft:sponge
+    7,2,1: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
     7,2,19: minecraft:sponge
     7,3,0: minecraft:sponge
     7,3,19: minecraft:sponge
@@ -644,12 +845,22 @@ BOSS_CLOSED:
     7,6,0: minecraft:sponge
     7,6,19: minecraft:sponge
     7,7,0: minecraft:sponge
+    7,7,18: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     7,7,19: minecraft:sponge
     7,8,0: minecraft:sponge
+    7,8,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     7,8,19: minecraft:sponge
     7,9,0: minecraft:sponge
+    7,9,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     7,9,19: minecraft:sponge
     7,10,0: minecraft:sponge
+    7,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,10: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,15: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,16: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     7,10,19: minecraft:sponge
     7,11,0: minecraft:sponge
     7,11,1: minecraft:sponge
@@ -678,11 +889,11 @@ BOSS_CLOSED:
     8,0,4: minecraft:sponge
     8,0,5: minecraft:sponge
     8,0,6: minecraft:sponge
-    8,0,7: minecraft:sponge
-    8,0,8: minecraft:dark_oak_slab[type=double,waterlogged=false]
-    8,0,9: minecraft:dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-    8,0,10: minecraft:dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-    8,0,11: minecraft:dark_oak_slab[type=double,waterlogged=false]
+    8,0,7: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    8,0,8: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=true]
+    8,0,9: minecraft:red_mushroom_block[down=true,east=false,north=true,south=false,up=true,west=true]
+    8,0,10: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=false]
+    8,0,11: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=true]
     8,0,12: minecraft:sponge
     8,0,13: minecraft:sponge
     8,0,14: minecraft:sponge
@@ -694,10 +905,12 @@ BOSS_CLOSED:
     8,1,0: minecraft:spruce_log[axis=y]
     8,1,1: minecraft:dark_oak_planks
     8,1,2: minecraft:dark_oak_log[axis=y]
+    8,1,18: minecraft:sponge
     8,1,19: minecraft:sponge
     8,2,0: minecraft:spruce_log[axis=y]
     8,2,1: minecraft:dark_oak_planks
     8,2,2: minecraft:dark_oak_log[axis=y]
+    8,2,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     8,2,19: minecraft:sponge
     8,3,0: minecraft:spruce_log[axis=y]
     8,3,1: minecraft:dark_oak_planks
@@ -714,14 +927,30 @@ BOSS_CLOSED:
     8,6,0: minecraft:dark_oak_planks
     8,6,1: minecraft:dark_oak_planks
     8,6,2: minecraft:dark_oak_planks
+    8,6,12: minecraft:warped_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     8,6,19: minecraft:sponge
     8,7,0: minecraft:sponge
+    8,7,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,7,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     8,7,19: minecraft:sponge
     8,8,0: minecraft:sponge
+    8,8,5: minecraft:shroomlight
+    8,8,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,8,17: minecraft:warped_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     8,8,19: minecraft:sponge
     8,9,0: minecraft:sponge
+    8,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,9,5: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    8,9,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,9,12: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,9,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,9,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     8,9,19: minecraft:sponge
     8,10,0: minecraft:sponge
+    8,10,5: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    8,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,10,13: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     8,10,19: minecraft:sponge
     8,11,0: minecraft:sponge
     8,11,1: minecraft:sponge
@@ -748,26 +977,32 @@ BOSS_CLOSED:
     9,0,2: minecraft:sponge
     9,0,3: minecraft:sponge
     9,0,4: minecraft:sponge
-    9,0,5: minecraft:sponge
-    9,0,6: minecraft:dark_oak_planks
-    9,0,7: minecraft:dark_oak_planks
-    9,0,8: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
-    9,0,9: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    9,0,10: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    9,0,11: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-    9,0,12: minecraft:dark_oak_planks
-    9,0,13: minecraft:dark_oak_planks
+    9,0,5: minecraft:mycelium[snowy=false]
+    9,0,6: minecraft:sponge
+    9,0,7: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=false]
+    9,0,8: minecraft:red_concrete
+    9,0,9: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=false]
+    9,0,10: minecraft:red_mushroom_block[down=true,east=false,north=false,south=false,up=true,west=false]
+    9,0,11: minecraft:mangrove_planks
+    9,0,12: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=true]
+    9,0,13: minecraft:sponge
     9,0,14: minecraft:sponge
     9,0,15: minecraft:sponge
-    9,0,16: minecraft:sponge
+    9,0,16: minecraft:mycelium[snowy=false]
     9,0,17: minecraft:sponge
     9,0,18: minecraft:sponge
     9,0,19: minecraft:sponge
     9,1,1: minecraft:chiseled_nether_bricks
+    9,1,5: minecraft:brown_mushroom
+    9,1,16: minecraft:crimson_fungus
+    9,1,17: minecraft:sponge
+    9,1,18: minecraft:sponge
     9,1,19: minecraft:sponge
     9,2,1: minecraft:chiseled_nether_bricks
+    9,2,18: minecraft:sponge
     9,2,19: minecraft:sponge
     9,3,1: minecraft:chiseled_nether_bricks
+    9,3,18: minecraft:sponge
     9,3,19: minecraft:sponge
     9,4,0: minecraft:dark_oak_stairs[facing=west,half=top,shape=straight,waterlogged=false]
     9,4,1: minecraft:chiseled_nether_bricks
@@ -782,13 +1017,18 @@ BOSS_CLOSED:
     9,6,2: minecraft:dark_oak_planks
     9,6,19: minecraft:sponge
     9,7,0: minecraft:sponge
+    9,7,1: lootcrate:beehive
     9,7,19: minecraft:sponge
     9,8,0: minecraft:sponge
     9,8,18: minecraft:light[level=15,waterlogged=false]
     9,8,19: minecraft:sponge
     9,9,0: minecraft:sponge
+    9,9,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     9,9,19: minecraft:sponge
     9,10,0: minecraft:sponge
+    9,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    9,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    9,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     9,10,19: minecraft:sponge
     9,11,0: minecraft:sponge
     9,11,1: minecraft:sponge
@@ -817,14 +1057,14 @@ BOSS_CLOSED:
     10,0,4: minecraft:sponge
     10,0,5: minecraft:sponge
     10,0,6: minecraft:sponge
-    10,0,7: minecraft:dark_oak_planks
-    10,0,8: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
-    10,0,9: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    10,0,10: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    10,0,11: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-    10,0,12: minecraft:dark_oak_planks
-    10,0,13: minecraft:dark_oak_planks
-    10,0,14: minecraft:dark_oak_planks
+    10,0,7: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=false]
+    10,0,8: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=false]
+    10,0,9: minecraft:mangrove_planks
+    10,0,10: minecraft:red_mushroom_block[down=true,east=false,north=false,south=false,up=true,west=false]
+    10,0,11: minecraft:red_concrete
+    10,0,12: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=false]
+    10,0,13: minecraft:sponge
+    10,0,14: minecraft:sponge
     10,0,15: minecraft:sponge
     10,0,16: minecraft:sponge
     10,0,17: minecraft:sponge
@@ -832,8 +1072,11 @@ BOSS_CLOSED:
     10,0,19: minecraft:sponge
     10,1,1: minecraft:chiseled_nether_bricks
     10,1,5: minecraft:light[level=15,waterlogged=false]
+    10,1,17: minecraft:sponge
+    10,1,18: minecraft:sponge
     10,1,19: minecraft:sponge
     10,2,1: minecraft:chiseled_nether_bricks
+    10,2,18: minecraft:sponge
     10,2,19: minecraft:sponge
     10,3,1: minecraft:chiseled_nether_bricks
     10,3,19: minecraft:sponge
@@ -843,20 +1086,28 @@ BOSS_CLOSED:
     10,4,19: minecraft:sponge
     10,5,0: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
     10,5,1: minecraft:dark_oak_planks
-    10,5,2: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
     10,5,19: minecraft:sponge
     10,6,0: minecraft:dark_oak_planks
     10,6,1: minecraft:dark_oak_planks
-    10,6,2: minecraft:dark_oak_planks
     10,6,19: minecraft:sponge
     10,7,0: minecraft:sponge
     10,7,1: minecraft:light[level=15,waterlogged=false]
     10,7,19: minecraft:sponge
     10,8,0: minecraft:sponge
+    10,8,6: minecraft:purple_concrete
     10,8,19: minecraft:sponge
     10,9,0: minecraft:sponge
+    10,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,9,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     10,9,19: minecraft:sponge
     10,10,0: minecraft:sponge
+    10,10,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,13: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,14: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,17: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     10,10,19: minecraft:sponge
     10,11,0: minecraft:sponge
     10,11,1: minecraft:sponge
@@ -886,11 +1137,11 @@ BOSS_CLOSED:
     11,0,5: minecraft:sponge
     11,0,6: minecraft:sponge
     11,0,7: minecraft:sponge
-    11,0,8: minecraft:dark_oak_slab[type=double,waterlogged=false]
-    11,0,9: minecraft:dark_oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-    11,0,10: minecraft:dark_oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-    11,0,11: minecraft:dark_oak_slab[type=double,waterlogged=false]
-    11,0,12: minecraft:sponge
+    11,0,8: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    11,0,9: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=false]
+    11,0,10: minecraft:red_concrete
+    11,0,11: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    11,0,12: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=false]
     11,0,13: minecraft:sponge
     11,0,14: minecraft:sponge
     11,0,15: minecraft:sponge
@@ -901,6 +1152,8 @@ BOSS_CLOSED:
     11,1,0: minecraft:spruce_log[axis=y]
     11,1,1: minecraft:dark_oak_planks
     11,1,2: minecraft:dark_oak_log[axis=y]
+    11,1,17: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,1,18: minecraft:sponge
     11,1,19: minecraft:sponge
     11,2,0: minecraft:spruce_log[axis=y]
     11,2,1: minecraft:dark_oak_planks
@@ -913,23 +1166,35 @@ BOSS_CLOSED:
     11,4,0: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
     11,4,1: minecraft:dark_oak_planks
     11,4,2: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
-    11,4,18: minecraft:light[level=15,waterlogged=false]
     11,4,19: minecraft:sponge
     11,5,0: minecraft:dark_oak_stairs[facing=south,half=top,shape=straight,waterlogged=false]
-    11,5,1: minecraft:dark_oak_planks
-    11,5,2: minecraft:dark_oak_stairs[facing=north,half=top,shape=straight,waterlogged=false]
+    11,5,18: minecraft:brown_stained_glass
     11,5,19: minecraft:sponge
     11,6,0: minecraft:dark_oak_planks
-    11,6,1: minecraft:dark_oak_planks
-    11,6,2: minecraft:dark_oak_planks
+    11,6,7: minecraft:purple_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
+    11,6,18: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=false,west=true]
     11,6,19: minecraft:sponge
     11,7,0: minecraft:sponge
+    11,7,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    11,7,7: minecraft:purple_concrete_powder
+    11,7,18: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
     11,7,19: minecraft:sponge
     11,8,0: minecraft:sponge
+    11,8,2: minecraft:light[level=15,waterlogged=false]
+    11,8,5: minecraft:purple_terracotta
+    11,8,7: minecraft:crimson_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
     11,8,19: minecraft:sponge
     11,9,0: minecraft:sponge
+    11,9,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,9,5: minecraft:purple_concrete
+    11,9,15: minecraft:shroomlight
     11,9,19: minecraft:sponge
     11,10,0: minecraft:sponge
+    11,10,2: minecraft:light[level=15,waterlogged=false]
+    11,10,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,10,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,10,13: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,10,15: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     11,10,19: minecraft:sponge
     11,11,0: minecraft:sponge
     11,11,1: minecraft:sponge
@@ -957,14 +1222,14 @@ BOSS_CLOSED:
     12,0,3: minecraft:sponge
     12,0,4: minecraft:sponge
     12,0,5: minecraft:sponge
-    12,0,6: minecraft:dark_oak_planks
+    12,0,6: minecraft:sponge
     12,0,7: minecraft:sponge
     12,0,8: minecraft:sponge
-    12,0,9: minecraft:dark_oak_planks
-    12,0,10: minecraft:dark_oak_planks
-    12,0,11: minecraft:sponge
-    12,0,12: minecraft:sponge
-    12,0,13: minecraft:dark_oak_planks
+    12,0,9: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    12,0,10: minecraft:mushroom_stem[down=true,east=true,north=false,south=false,up=true,west=true]
+    12,0,11: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=false]
+    12,0,12: minecraft:mycelium[snowy=false]
+    12,0,13: minecraft:sponge
     12,0,14: minecraft:sponge
     12,0,15: minecraft:sponge
     12,0,16: minecraft:sponge
@@ -972,6 +1237,7 @@ BOSS_CLOSED:
     12,0,18: minecraft:sponge
     12,0,19: minecraft:wet_sponge
     12,1,0: minecraft:sponge
+    12,1,12: minecraft:brown_mushroom
     12,1,19: minecraft:sponge
     12,2,0: minecraft:sponge
     12,2,19: minecraft:sponge
@@ -982,14 +1248,36 @@ BOSS_CLOSED:
     12,5,0: minecraft:sponge
     12,5,19: minecraft:sponge
     12,6,0: minecraft:sponge
+    12,6,6: minecraft:purple_concrete
+    12,6,17: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=true]
+    12,6,18: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=false,west=false]
     12,6,19: minecraft:sponge
     12,7,0: minecraft:sponge
+    12,7,4: minecraft:purple_concrete
+    12,7,5: minecraft:purple_concrete
+    12,7,7: minecraft:pearlescent_froglight[axis=x]
+    12,7,8: minecraft:purple_concrete
+    12,7,16: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=true,west=true]
+    12,7,17: minecraft:red_concrete
+    12,7,18: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=false,west=false]
     12,7,19: minecraft:sponge
     12,8,0: minecraft:sponge
+    12,8,3: minecraft:purple_concrete
+    12,8,4: minecraft:purple_concrete_powder
+    12,8,9: minecraft:purple_stained_glass
+    12,8,17: minecraft:mangrove_slab[type=bottom,waterlogged=false]
+    12,8,18: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
     12,8,19: minecraft:sponge
     12,9,0: minecraft:sponge
+    12,9,4: minecraft:crimson_slab[type=bottom,waterlogged=false]
+    12,9,6: minecraft:bone_block[axis=y]
+    12,9,11: lootcrate:beehive
     12,9,19: minecraft:sponge
     12,10,0: minecraft:sponge
+    12,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    12,10,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    12,10,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    12,10,11: minecraft:end_rod[facing=down]
     12,10,13: minecraft:light[level=15,waterlogged=false]
     12,10,19: minecraft:sponge
     12,11,0: minecraft:sponge
@@ -1014,15 +1302,15 @@ BOSS_CLOSED:
     12,11,19: minecraft:sponge
     13,0,0: minecraft:sponge
     13,0,1: minecraft:sponge
-    13,0,2: minecraft:sponge
+    13,0,2: minecraft:mycelium[snowy=false]
     13,0,3: minecraft:sponge
     13,0,4: minecraft:sponge
     13,0,5: minecraft:sponge
     13,0,6: minecraft:sponge
-    13,0,7: minecraft:sponge
+    13,0,7: minecraft:mycelium[snowy=false]
     13,0,8: minecraft:sponge
     13,0,9: minecraft:sponge
-    13,0,10: minecraft:dark_oak_planks
+    13,0,10: minecraft:sponge
     13,0,11: minecraft:sponge
     13,0,12: minecraft:sponge
     13,0,13: minecraft:sponge
@@ -1033,9 +1321,14 @@ BOSS_CLOSED:
     13,0,18: minecraft:sponge
     13,0,19: minecraft:wet_sponge
     13,1,0: minecraft:sponge
+    13,1,2: minecraft:crimson_fungus
+    13,1,7: minecraft:warped_fungus
     13,1,15: minecraft:light[level=15,waterlogged=false]
+    13,1,16: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    13,1,17: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=true]
     13,1,19: minecraft:sponge
     13,2,0: minecraft:sponge
+    13,2,17: skull:skull;SOUTH_SOUTH_EAST;de9e9368d1d096f55f384f914d119aa5e9ad28c58e38248ab6b02553df57464c
     13,2,19: minecraft:sponge
     13,3,0: minecraft:sponge
     13,3,19: minecraft:sponge
@@ -1044,14 +1337,40 @@ BOSS_CLOSED:
     13,5,0: minecraft:sponge
     13,5,19: minecraft:sponge
     13,6,0: minecraft:sponge
+    13,6,5: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    13,6,6: minecraft:purple_concrete
+    13,6,7: minecraft:purple_terracotta
+    13,6,16: minecraft:red_concrete
     13,6,19: minecraft:sponge
     13,7,0: minecraft:sponge
+    13,7,4: minecraft:purple_concrete
+    13,7,5: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=true]
+    13,7,6: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=true]
+    13,7,7: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=true]
+    13,7,8: minecraft:purple_concrete
+    13,7,9: minecraft:purple_stained_glass_pane[east=false,north=true,south=false,waterlogged=false,west=false]
+    13,7,16: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
     13,7,19: minecraft:sponge
     13,8,0: minecraft:sponge
+    13,8,3: minecraft:purple_concrete
+    13,8,5: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=true]
+    13,8,6: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=false,west=true]
+    13,8,9: minecraft:purple_concrete
+    13,8,16: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    13,8,17: minecraft:red_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=true]
+    13,8,18: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=false,west=false]
     13,8,19: minecraft:sponge
     13,9,0: minecraft:sponge
+    13,9,3: minecraft:purple_stained_glass
+    13,9,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=false]
+    13,9,9: skull:skull;EAST_NORTH_EAST;e7c29ad29bb51801df46eb9804e6dcb077b6edd043d96ff273b7a40413f483ea
+    13,9,17: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    13,9,18: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=true]
     13,9,19: minecraft:sponge
     13,10,0: minecraft:sponge
+    13,10,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    13,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    13,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     13,10,19: minecraft:sponge
     13,11,0: minecraft:sponge
     13,11,1: minecraft:sponge
@@ -1094,25 +1413,60 @@ BOSS_CLOSED:
     14,0,18: minecraft:shroomlight
     14,0,19: minecraft:wet_sponge
     14,1,0: minecraft:sponge
+    14,1,14: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    14,1,15: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    14,1,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=true]
+    14,1,17: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    14,1,18: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=true,west=true]
     14,1,19: minecraft:sponge
     14,2,0: minecraft:sponge
-    14,2,1: minecraft:light[level=15,waterlogged=false]
+    14,2,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=true]
+    14,2,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     14,2,19: minecraft:sponge
     14,3,0: minecraft:sponge
+    14,3,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=true,west=true]
+    14,3,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     14,3,19: minecraft:sponge
     14,4,0: minecraft:sponge
+    14,4,17: minecraft:mushroom_stem[down=false,east=false,north=true,south=true,up=true,west=true]
     14,4,19: minecraft:sponge
     14,5,0: minecraft:sponge
+    14,5,7: minecraft:purple_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
     14,5,19: minecraft:sponge
     14,6,0: minecraft:sponge
+    14,6,4: minecraft:crimson_slab[type=top,waterlogged=false]
+    14,6,5: minecraft:purple_concrete
+    14,6,6: minecraft:purple_concrete
+    14,6,7: minecraft:purple_concrete
+    14,6,8: minecraft:crimson_slab[type=top,waterlogged=false]
     14,6,19: minecraft:sponge
     14,7,0: minecraft:sponge
+    14,7,2: minecraft:purple_stained_glass_pane[east=false,north=false,south=true,waterlogged=false,west=false]
+    14,7,3: minecraft:purple_terracotta
+    14,7,4: minecraft:purple_concrete
+    14,7,6: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=false]
+    14,7,8: minecraft:purple_concrete
+    14,7,15: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    14,7,17: lootcrate:beehive
     14,7,19: minecraft:sponge
     14,8,0: minecraft:sponge
+    14,8,2: minecraft:purple_concrete
+    14,8,3: minecraft:purple_concrete
+    14,8,9: minecraft:purple_concrete
+    14,8,14: minecraft:mangrove_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+    14,8,15: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    14,8,16: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=true,west=false]
+    14,8,17: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=false]
     14,8,19: minecraft:sponge
     14,9,0: minecraft:sponge
+    14,9,9: minecraft:purple_terracotta
+    14,9,16: minecraft:red_stained_glass
+    14,9,17: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    14,9,18: minecraft:red_concrete
     14,9,19: minecraft:sponge
     14,10,0: minecraft:sponge
+    14,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    14,10,18: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     14,10,19: minecraft:sponge
     14,11,0: minecraft:sponge
     14,11,1: minecraft:sponge
@@ -1155,25 +1509,70 @@ BOSS_CLOSED:
     15,0,18: minecraft:sponge
     15,0,19: minecraft:wet_sponge
     15,1,0: minecraft:sponge
+    15,1,14: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    15,1,15: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    15,1,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    15,1,17: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    15,1,18: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=false,west=false]
     15,1,19: minecraft:sponge
     15,2,0: minecraft:sponge
+    15,2,15: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=true]
+    15,2,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    15,2,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    15,2,18: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     15,2,19: minecraft:sponge
     15,3,0: minecraft:sponge
+    15,3,15: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=true,west=true]
+    15,3,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    15,3,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    15,3,18: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=true,west=true]
     15,3,19: minecraft:sponge
     15,4,0: minecraft:sponge
+    15,4,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=true]
+    15,4,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=false]
     15,4,19: minecraft:sponge
     15,5,0: minecraft:sponge
-    15,5,1: minecraft:light[level=15,waterlogged=false]
+    15,5,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=true]
+    15,5,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     15,5,19: minecraft:sponge
     15,6,0: minecraft:sponge
+    15,6,6: minecraft:purple_stained_glass
+    15,6,14: minecraft:red_stained_glass
+    15,6,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=true]
+    15,6,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=true,west=true]
     15,6,19: minecraft:sponge
     15,7,0: minecraft:sponge
+    15,7,4: minecraft:purple_concrete
+    15,7,5: minecraft:purple_terracotta
+    15,7,7: minecraft:purple_stained_glass
+    15,7,14: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    15,7,15: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    15,7,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     15,7,19: minecraft:sponge
     15,8,0: minecraft:sponge
+    15,8,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,8,3: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    15,8,4: minecraft:purple_concrete
+    15,8,8: minecraft:purple_terracotta
+    15,8,14: minecraft:red_concrete
+    15,8,15: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=true,west=false]
+    15,8,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=true,up=true,west=true]
+    15,8,17: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=false,west=false]
     15,8,19: minecraft:sponge
     15,9,0: minecraft:sponge
+    15,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,9,15: minecraft:smooth_quartz_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+    15,9,16: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=true]
+    15,9,17: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=false]
+    15,9,18: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=true]
     15,9,19: minecraft:sponge
     15,10,0: minecraft:sponge
+    15,10,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,10,10: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,10,17: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    15,10,18: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=true]
     15,10,19: minecraft:sponge
     15,11,0: minecraft:sponge
     15,11,1: minecraft:sponge
@@ -1216,24 +1615,79 @@ BOSS_CLOSED:
     16,0,18: minecraft:sponge
     16,0,19: minecraft:wet_sponge
     16,1,0: minecraft:sponge
+    16,1,5: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,1,6: skull:skull;EAST_NORTH_EAST;e7c29ad29bb51801df46eb9804e6dcb077b6edd043d96ff273b7a40413f483ea
+    16,1,14: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=false,west=false]
+    16,1,15: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    16,1,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    16,1,17: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    16,1,18: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=false,west=false]
     16,1,19: minecraft:sponge
     16,2,0: minecraft:sponge
+    16,2,14: minecraft:bone_block[axis=y]
+    16,2,15: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,2,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,2,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,2,18: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=false]
     16,2,19: minecraft:sponge
     16,3,0: minecraft:sponge
+    16,3,15: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=false]
+    16,3,16: minecraft:mushroom_stem[down=false,east=true,north=false,south=false,up=false,west=false]
+    16,3,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,3,18: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=false,west=false]
     16,3,19: minecraft:sponge
     16,4,0: minecraft:sponge
+    16,4,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=false]
+    16,4,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,4,18: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=false,west=true]
     16,4,19: minecraft:sponge
     16,5,0: minecraft:sponge
+    16,5,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=false]
+    16,5,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,5,18: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=true]
     16,5,19: minecraft:sponge
     16,6,0: minecraft:sponge
+    16,6,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,6,13: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    16,6,15: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    16,6,16: minecraft:shroomlight
+    16,6,17: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=false]
     16,6,19: minecraft:sponge
     16,7,0: minecraft:sponge
+    16,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,7,4: minecraft:crimson_stairs[facing=west,half=top,shape=straight,waterlogged=false]
+    16,7,5: minecraft:purple_concrete
+    16,7,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    16,7,13: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=false,west=true]
+    16,7,15: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=false]
+    16,7,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    16,7,17: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=true]
     16,7,19: minecraft:sponge
     16,8,0: minecraft:sponge
+    16,8,4: minecraft:purple_stained_glass
+    16,8,6: minecraft:purple_stained_glass_pane[east=false,north=false,south=true,waterlogged=false,west=false]
+    16,8,7: minecraft:purple_concrete
+    16,8,13: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
+    16,8,14: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    16,8,15: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=true,west=true]
+    16,8,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=false]
+    16,8,17: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=false,west=false]
     16,8,19: minecraft:sponge
     16,9,0: minecraft:sponge
+    16,9,4: minecraft:purple_terracotta
+    16,9,14: minecraft:red_concrete
+    16,9,15: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=true,west=true]
+    16,9,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    16,9,17: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=false,west=false]
+    16,9,18: minecraft:bone_block[axis=x]
     16,9,19: minecraft:sponge
     16,10,0: minecraft:sponge
+    16,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,10,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,10,15: minecraft:smooth_quartz_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+    16,10,16: minecraft:red_mushroom_block[down=true,east=false,north=true,south=false,up=true,west=true]
+    16,10,17: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=true]
+    16,10,18: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=false]
     16,10,19: minecraft:sponge
     16,11,0: minecraft:sponge
     16,11,1: minecraft:sponge
@@ -1265,7 +1719,7 @@ BOSS_CLOSED:
     17,0,7: minecraft:sponge
     17,0,8: minecraft:sponge
     17,0,9: minecraft:sponge
-    17,0,10: minecraft:sponge
+    17,0,10: minecraft:mycelium[snowy=false]
     17,0,11: minecraft:sponge
     17,0,12: minecraft:sponge
     17,0,13: minecraft:sponge
@@ -1276,25 +1730,65 @@ BOSS_CLOSED:
     17,0,18: minecraft:sponge
     17,0,19: minecraft:wet_sponge
     17,1,0: minecraft:sponge
+    17,1,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,1,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,1,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,1,10: minecraft:red_mushroom
+    17,1,14: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=false]
+    17,1,15: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    17,1,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    17,1,17: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    17,1,18: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=false,west=false]
     17,1,19: minecraft:sponge
     17,2,0: minecraft:sponge
+    17,2,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,2,15: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=false]
+    17,2,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=true,west=false]
+    17,2,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    17,2,18: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=false]
     17,2,19: minecraft:sponge
     17,3,0: minecraft:sponge
+    17,3,16: minecraft:diorite
+    17,3,17: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=false]
+    17,3,18: lootcrate:beehive
     17,3,19: minecraft:sponge
     17,4,0: minecraft:sponge
+    17,4,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,4,17: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=false]
     17,4,19: minecraft:sponge
     17,5,0: minecraft:sponge
+    17,5,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,5,17: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=false]
     17,5,19: minecraft:sponge
     17,6,0: minecraft:sponge
     17,6,19: minecraft:sponge
     17,7,0: minecraft:sponge
+    17,7,12: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=true,west=true]
+    17,7,15: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=false,west=false]
+    17,7,16: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=false,west=false]
     17,7,19: minecraft:sponge
     17,8,0: minecraft:sponge
+    17,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,8,12: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    17,8,13: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    17,8,14: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=true]
+    17,8,15: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=false]
+    17,8,16: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=false]
     17,8,19: minecraft:sponge
     17,9,0: minecraft:sponge
+    17,9,9: minecraft:warped_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    17,9,14: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=false]
+    17,9,15: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    17,9,16: minecraft:red_mushroom_block[down=true,east=false,north=true,south=false,up=false,west=true]
+    17,9,17: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=false]
     17,9,19: minecraft:sponge
     17,10,0: minecraft:sponge
-    17,10,8: minecraft:light[level=15,waterlogged=false]
+    17,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,10,14: skull:skull;SOUTH_SOUTH_EAST;de9e9368d1d096f55f384f914d119aa5e9ad28c58e38248ab6b02553df57464c
+    17,10,15: minecraft:red_stained_glass
+    17,10,16: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    17,10,17: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=false]
+    17,10,18: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=false]
     17,10,19: minecraft:sponge
     17,11,0: minecraft:sponge
     17,11,1: minecraft:sponge
@@ -1337,26 +1831,86 @@ BOSS_CLOSED:
     18,0,18: minecraft:sponge
     18,0,19: minecraft:wet_sponge
     18,1,0: minecraft:sponge
+    18,1,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,15: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=false]
+    18,1,16: minecraft:mushroom_stem[down=true,east=true,north=false,south=false,up=false,west=false]
+    18,1,17: minecraft:mushroom_stem[down=true,east=true,north=false,south=false,up=false,west=false]
+    18,1,18: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=false]
     18,1,19: minecraft:sponge
     18,2,0: minecraft:sponge
+    18,2,4: minecraft:end_rod[facing=up]
+    18,2,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,2,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,2,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,2,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=false]
+    18,2,17: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=false]
     18,2,19: minecraft:sponge
     18,3,0: minecraft:sponge
+    18,3,4: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    18,3,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,3,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,3,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     18,3,19: minecraft:sponge
     18,4,0: minecraft:sponge
+    18,4,6: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,4,7: lootcrate:beehive
+    18,4,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     18,4,19: minecraft:sponge
     18,5,0: minecraft:sponge
-    18,5,4: minecraft:light[level=15,waterlogged=false]
+    18,5,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,5,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,5,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     18,5,11: minecraft:light[level=15,waterlogged=false]
     18,5,19: minecraft:sponge
     18,6,0: minecraft:sponge
+    18,6,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,6,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,6,12: minecraft:red_concrete
     18,6,19: minecraft:sponge
     18,7,0: minecraft:sponge
+    18,7,5: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,7,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,7,11: minecraft:mangrove_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+    18,7,12: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=false]
+    18,7,13: lootcrate:beehive
     18,7,19: minecraft:sponge
     18,8,0: minecraft:sponge
+    18,8,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,8,9: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,8,12: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
+    18,8,13: minecraft:red_mushroom_block[down=true,east=true,north=false,south=false,up=true,west=false]
+    18,8,14: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=false,west=false]
+    18,8,15: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=false,west=true]
+    18,8,16: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=true]
     18,8,19: minecraft:sponge
     18,9,0: minecraft:sponge
+    18,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,9,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,9,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,9,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,9,13: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    18,9,14: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=true,west=false]
+    18,9,15: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=false,west=true]
+    18,9,16: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=false]
+    18,9,17: minecraft:mangrove_slab[type=top,waterlogged=false]
     18,9,19: minecraft:sponge
     18,10,0: minecraft:shroomlight
+    18,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,14: minecraft:mangrove_slab[type=bottom,waterlogged=false]
+    18,10,15: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=true]
+    18,10,16: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=true,west=false]
+    18,10,17: minecraft:red_mushroom_block[down=true,east=true,north=false,south=false,up=true,west=false]
+    18,10,18: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
     18,10,19: minecraft:sponge
     18,11,0: minecraft:sponge
     18,11,1: minecraft:sponge
@@ -1872,7 +2426,7 @@ BOSS_OPEN:
     1,0,5: minecraft:sponge
     1,0,6: minecraft:sponge
     1,0,7: minecraft:sponge
-    1,0,8: minecraft:sponge
+    1,0,8: minecraft:mycelium[snowy=false]
     1,0,9: minecraft:shroomlight
     1,0,10: minecraft:shroomlight
     1,0,11: minecraft:sponge
@@ -1885,29 +2439,79 @@ BOSS_OPEN:
     1,0,18: minecraft:sponge
     1,0,19: minecraft:sponge
     1,1,0: minecraft:sponge
+    1,1,1: minecraft:sponge
+    1,1,2: minecraft:sponge
+    1,1,3: minecraft:sponge
+    1,1,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,1,6: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=true]
+    1,1,8: minecraft:crimson_fungus
+    1,1,14: minecraft:sponge
+    1,1,15: minecraft:sponge
+    1,1,16: minecraft:sponge
+    1,1,17: minecraft:sponge
+    1,1,18: minecraft:sponge
     1,1,19: minecraft:sponge
     1,2,0: minecraft:sponge
+    1,2,1: minecraft:sponge
+    1,2,2: minecraft:sponge
+    1,2,3: skull:skull;NORTH_WEST;de9e9368d1d096f55f384f914d119aa5e9ad28c58e38248ab6b02553df57464c
+    1,2,16: minecraft:sponge
+    1,2,17: minecraft:sponge
+    1,2,18: minecraft:sponge
     1,2,19: minecraft:sponge
     1,3,0: minecraft:sponge
+    1,3,1: minecraft:verdant_froglight[axis=z]
+    1,3,2: minecraft:sponge
+    1,3,17: minecraft:sponge
+    1,3,18: minecraft:sponge
     1,3,19: minecraft:sponge
     1,4,0: minecraft:sponge
+    1,4,1: minecraft:sponge
+    1,4,2: minecraft:sponge
     1,4,17: minecraft:light[level=15,waterlogged=false]
+    1,4,18: minecraft:sponge
     1,4,19: minecraft:sponge
     1,5,0: minecraft:sponge
+    1,5,1: minecraft:sponge
+    1,5,9: minecraft:mud_brick_slab[type=top,waterlogged=false]
     1,5,19: minecraft:sponge
     1,6,0: minecraft:sponge
+    1,6,4: minecraft:brown_stained_glass
+    1,6,9: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=true]
+    1,6,10: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=true,up=true,west=true]
+    1,6,18: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,6,19: minecraft:sponge
     1,7,0: minecraft:sponge
-    1,7,5: minecraft:light[level=15,waterlogged=false]
-    1,7,8: minecraft:light[level=15,waterlogged=false]
+    1,7,4: minecraft:brown_mushroom_block[down=true,east=false,north=true,south=false,up=true,west=true]
+    1,7,5: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=false,up=true,west=true]
+    1,7,6: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=true]
+    1,7,8: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=true]
+    1,7,9: minecraft:mud_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+    1,7,11: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     1,7,12: minecraft:light[level=15,waterlogged=false]
     1,7,19: minecraft:sponge
     1,8,0: minecraft:sponge
+    1,8,6: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
+    1,8,7: minecraft:brown_concrete
+    1,8,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,8,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,8,18: minecraft:sponge
     1,8,19: minecraft:sponge
     1,9,0: minecraft:sponge
+    1,9,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,9,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,9,16: minecraft:sponge
+    1,9,17: minecraft:sponge
+    1,9,18: minecraft:sponge
     1,9,19: minecraft:sponge
     1,10,0: minecraft:sponge
-    1,10,19: minecraft:shroomlight
+    1,10,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    1,10,14: minecraft:sponge
+    1,10,15: minecraft:sponge
+    1,10,16: minecraft:sponge
+    1,10,17: minecraft:sponge
+    1,10,18: minecraft:sponge
+    1,10,19: minecraft:sponge
     1,11,0: minecraft:sponge
     1,11,1: minecraft:sponge
     1,11,2: minecraft:sponge
@@ -1949,24 +2553,66 @@ BOSS_OPEN:
     2,0,18: minecraft:sponge
     2,0,19: minecraft:sponge
     2,1,0: minecraft:sponge
+    2,1,1: minecraft:sponge
+    2,1,2: minecraft:sponge
+    2,1,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,1,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=false,west=false]
+    2,1,7: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=false,west=true]
+    2,1,17: minecraft:sponge
+    2,1,18: minecraft:sponge
     2,1,19: minecraft:sponge
     2,2,0: minecraft:sponge
+    2,2,1: minecraft:sponge
+    2,2,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=true]
+    2,2,7: minecraft:diorite
+    2,2,18: minecraft:sponge
     2,2,19: minecraft:sponge
     2,3,0: minecraft:sponge
+    2,3,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,3,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
     2,3,19: minecraft:sponge
     2,4,0: minecraft:sponge
+    2,4,6: minecraft:bone_block[axis=y]
+    2,4,10: minecraft:brown_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
     2,4,19: minecraft:sponge
     2,5,0: minecraft:sponge
+    2,5,6: minecraft:mushroom_stem[down=false,east=false,north=true,south=true,up=true,west=true]
+    2,5,10: minecraft:brown_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
+    2,5,14: minecraft:weeping_vines[age=19]
     2,5,19: minecraft:sponge
     2,6,0: minecraft:sponge
+    2,6,10: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=false]
+    2,6,14: minecraft:weeping_vines_plant
+    2,6,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     2,6,19: minecraft:sponge
     2,7,0: minecraft:sponge
+    2,7,4: minecraft:brown_mushroom_block[down=true,east=false,north=true,south=false,up=true,west=false]
+    2,7,5: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=false]
+    2,7,8: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=false]
+    2,7,9: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    2,7,14: minecraft:nether_wart_block
+    2,7,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     2,7,19: minecraft:sponge
     2,8,0: minecraft:sponge
+    2,8,5: minecraft:mud_brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+    2,8,6: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    2,8,7: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=true]
+    2,8,8: minecraft:brown_stained_glass
+    2,8,14: minecraft:nether_wart_block
+    2,8,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     2,8,19: minecraft:sponge
     2,9,0: minecraft:sponge
+    2,9,7: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
+    2,9,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,9,18: minecraft:sponge
     2,9,19: minecraft:sponge
     2,10,0: minecraft:sponge
+    2,10,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    2,10,16: minecraft:sponge
+    2,10,17: minecraft:sponge
+    2,10,18: minecraft:sponge
     2,10,19: minecraft:sponge
     2,11,0: minecraft:sponge
     2,11,1: minecraft:sponge
@@ -1996,38 +2642,86 @@ BOSS_OPEN:
     3,0,5: minecraft:sponge
     3,0,6: minecraft:sponge
     3,0,7: minecraft:sponge
-    3,0,8: minecraft:dark_oak_planks
+    3,0,8: minecraft:sponge
     3,0,9: minecraft:sponge
     3,0,10: minecraft:sponge
     3,0,11: minecraft:sponge
     3,0,12: minecraft:sponge
     3,0,13: minecraft:sponge
     3,0,14: minecraft:sponge
-    3,0,15: minecraft:dark_oak_planks
+    3,0,15: minecraft:mycelium[snowy=false]
     3,0,16: minecraft:sponge
     3,0,17: minecraft:sponge
     3,0,18: minecraft:sponge
     3,0,19: minecraft:sponge
     3,1,0: minecraft:sponge
+    3,1,1: minecraft:sponge
+    3,1,6: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,1,7: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=false]
+    3,1,8: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=true]
     3,1,12: minecraft:light[level=15,waterlogged=false]
+    3,1,15: minecraft:warped_roots
+    3,1,18: minecraft:sponge
     3,1,19: minecraft:sponge
     3,2,0: minecraft:sponge
+    3,2,7: skull:skull;NORTH_WEST;72dd7990177c504731bb3a7e491247b4ca3e8fdfdeb285955034f4df2b3e5bea
+    3,2,18: skull:skull;SOUTH_WEST;e7c29ad29bb51801df46eb9804e6dcb077b6edd043d96ff273b7a40413f483ea
     3,2,19: minecraft:sponge
     3,3,0: minecraft:sponge
     3,3,19: minecraft:sponge
     3,4,0: minecraft:sponge
+    3,4,13: minecraft:weeping_vines[age=20]
+    3,4,15: minecraft:weeping_vines[age=12]
     3,4,19: minecraft:sponge
     3,5,0: minecraft:sponge
+    3,5,3: minecraft:brown_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
+    3,5,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=false]
+    3,5,13: minecraft:nether_wart_block
+    3,5,15: minecraft:weeping_vines_plant
     3,5,19: minecraft:sponge
     3,6,0: minecraft:sponge
+    3,6,3: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    3,6,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,6,7: minecraft:bone_block[axis=y]
+    3,6,9: minecraft:brown_mushroom_block[down=true,east=false,north=true,south=true,up=false,west=true]
+    3,6,13: minecraft:nether_wart_block
+    3,6,14: minecraft:weeping_vines[age=21]
+    3,6,15: minecraft:nether_wart_block
     3,6,19: minecraft:sponge
     3,7,0: minecraft:sponge
+    3,7,3: minecraft:brown_concrete
+    3,7,4: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=false]
+    3,7,5: minecraft:mud_brick_slab[type=top,waterlogged=false]
+    3,7,6: minecraft:ochre_froglight[axis=x]
+    3,7,7: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=true]
+    3,7,9: minecraft:brown_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=true]
+    3,7,13: minecraft:nether_wart_block
+    3,7,14: minecraft:weeping_vines_plant
+    3,7,15: minecraft:nether_wart_block
+    3,7,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     3,7,19: minecraft:sponge
     3,8,0: minecraft:sponge
+    3,8,4: minecraft:brown_stained_glass_pane[east=false,north=false,south=true,waterlogged=false,west=false]
+    3,8,5: minecraft:brown_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    3,8,6: minecraft:brown_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=false]
+    3,8,7: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=false,west=false]
+    3,8,8: minecraft:brown_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=true]
+    3,8,13: minecraft:nether_wart_block
+    3,8,14: minecraft:nether_wart_block
+    3,8,15: minecraft:nether_wart_block
     3,8,19: minecraft:sponge
     3,9,0: minecraft:sponge
+    3,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,9,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    3,9,7: minecraft:brown_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
+    3,9,14: minecraft:nether_wart_block
+    3,9,18: minecraft:sponge
     3,9,19: minecraft:sponge
     3,10,0: minecraft:sponge
+    3,10,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,10,14: minecraft:red_nether_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]
+    3,10,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    3,10,18: minecraft:sponge
     3,10,19: minecraft:sponge
     3,11,0: minecraft:sponge
     3,11,1: minecraft:sponge
@@ -2053,7 +2747,7 @@ BOSS_OPEN:
     4,0,1: minecraft:sponge
     4,0,2: minecraft:sponge
     4,0,3: minecraft:sponge
-    4,0,4: minecraft:dark_oak_planks
+    4,0,4: minecraft:mycelium[snowy=false]
     4,0,5: minecraft:sponge
     4,0,6: minecraft:sponge
     4,0,7: minecraft:sponge
@@ -2070,7 +2764,9 @@ BOSS_OPEN:
     4,0,18: minecraft:shroomlight
     4,0,19: minecraft:sponge
     4,1,0: minecraft:sponge
+    4,1,4: minecraft:red_mushroom
     4,1,6: minecraft:light[level=15,waterlogged=false]
+    4,1,18: minecraft:sponge
     4,1,19: minecraft:sponge
     4,2,0: minecraft:sponge
     4,2,19: minecraft:sponge
@@ -2081,14 +2777,32 @@ BOSS_OPEN:
     4,5,0: minecraft:sponge
     4,5,19: minecraft:sponge
     4,6,0: minecraft:sponge
+    4,6,9: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=false]
+    4,6,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     4,6,19: minecraft:sponge
     4,7,0: minecraft:sponge
+    4,7,4: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=false]
+    4,7,5: minecraft:brown_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=false]
+    4,7,6: minecraft:mud_brick_stairs[facing=west,half=top,shape=straight,waterlogged=false]
+    4,7,8: minecraft:brown_concrete
+    4,7,14: minecraft:nether_wart_block
+    4,7,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     4,7,19: minecraft:sponge
     4,8,0: minecraft:sponge
+    4,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    4,8,5: minecraft:brown_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
+    4,8,6: minecraft:brown_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=false]
+    4,8,7: minecraft:brown_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
+    4,8,14: minecraft:nether_wart_block
     4,8,19: minecraft:sponge
     4,9,0: minecraft:sponge
+    4,9,1: minecraft:verdant_froglight[axis=x]
+    4,9,6: minecraft:mud_brick_slab[type=bottom,waterlogged=false]
     4,9,19: minecraft:sponge
     4,10,0: minecraft:sponge
+    4,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    4,10,15: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    4,10,18: minecraft:sponge
     4,10,19: minecraft:sponge
     4,11,0: minecraft:sponge
     4,11,1: minecraft:sponge
@@ -2121,7 +2835,7 @@ BOSS_OPEN:
     5,0,8: minecraft:sponge
     5,0,9: minecraft:sponge
     5,0,10: minecraft:sponge
-    5,0,11: minecraft:dark_oak_planks
+    5,0,11: minecraft:sponge
     5,0,12: minecraft:sponge
     5,0,13: minecraft:sponge
     5,0,14: minecraft:sponge
@@ -2131,25 +2845,45 @@ BOSS_OPEN:
     5,0,18: minecraft:sponge
     5,0,19: minecraft:sponge
     5,1,0: minecraft:sponge
+    5,1,18: minecraft:sponge
     5,1,19: minecraft:sponge
     5,2,0: minecraft:sponge
     5,2,19: minecraft:sponge
     5,3,0: minecraft:sponge
+    5,3,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,3,19: minecraft:sponge
     5,4,0: minecraft:sponge
+    5,4,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,4,19: minecraft:sponge
     5,5,0: minecraft:sponge
     5,5,1: minecraft:light[level=15,waterlogged=false]
+    5,5,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,5,19: minecraft:sponge
     5,6,0: minecraft:sponge
+    5,6,5: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    5,6,8: minecraft:brown_stained_glass
+    5,6,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,6,19: minecraft:sponge
     5,7,0: minecraft:sponge
+    5,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,7,5: minecraft:smooth_quartz_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+    5,7,6: minecraft:brown_mushroom_block[down=true,east=true,north=true,south=false,up=false,west=true]
+    5,7,7: minecraft:brown_mushroom_block[down=true,east=true,north=false,south=true,up=true,west=true]
     5,7,19: minecraft:sponge
     5,8,0: minecraft:sponge
+    5,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,8,6: minecraft:brown_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
     5,8,19: minecraft:sponge
     5,9,0: minecraft:sponge
+    5,9,2: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,9,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     5,9,19: minecraft:sponge
     5,10,0: minecraft:sponge
+    5,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,10,13: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,10,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    5,10,18: minecraft:sponge
     5,10,19: minecraft:sponge
     5,11,0: minecraft:sponge
     5,11,1: minecraft:sponge
@@ -2174,15 +2908,15 @@ BOSS_OPEN:
     6,0,0: minecraft:sponge
     6,0,1: minecraft:sponge
     6,0,2: minecraft:sponge
-    6,0,3: minecraft:coal_block
+    6,0,3: minecraft:sponge
     6,0,4: minecraft:sponge
     6,0,5: minecraft:sponge
     6,0,6: minecraft:sponge
     6,0,7: minecraft:sponge
     6,0,8: minecraft:sponge
-    6,0,9: minecraft:dark_oak_planks
+    6,0,9: minecraft:sponge
     6,0,10: minecraft:sponge
-    6,0,11: minecraft:sponge
+    6,0,11: minecraft:mycelium[snowy=false]
     6,0,12: minecraft:sponge
     6,0,13: minecraft:sponge
     6,0,14: minecraft:sponge
@@ -2192,24 +2926,38 @@ BOSS_OPEN:
     6,0,18: minecraft:sponge
     6,0,19: minecraft:sponge
     6,1,0: minecraft:sponge
+    6,1,11: minecraft:warped_fungus
+    6,1,14: minecraft:end_rod[facing=up]
     6,1,19: minecraft:sponge
     6,2,0: minecraft:sponge
+    6,2,14: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
     6,2,19: minecraft:sponge
     6,3,0: minecraft:sponge
     6,3,19: minecraft:sponge
     6,4,0: minecraft:sponge
     6,4,19: minecraft:sponge
     6,5,0: minecraft:sponge
+    6,5,18: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,5,19: minecraft:sponge
     6,6,0: minecraft:sponge
+    6,6,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,6,19: minecraft:sponge
     6,7,0: minecraft:sponge
+    6,7,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,7,19: minecraft:sponge
     6,8,0: minecraft:sponge
+    6,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,8,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,8,19: minecraft:sponge
     6,9,0: minecraft:sponge
+    6,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,9,18: minecraft:verdant_froglight[axis=z]
     6,9,19: minecraft:sponge
     6,10,0: minecraft:sponge
+    6,10,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,10,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    6,10,16: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     6,10,19: minecraft:sponge
     6,11,0: minecraft:sponge
     6,11,1: minecraft:sponge
@@ -2234,26 +2982,28 @@ BOSS_OPEN:
     7,0,0: minecraft:sponge
     7,0,1: minecraft:sponge
     7,0,2: minecraft:sponge
-    7,0,3: minecraft:coal_block
+    7,0,3: minecraft:sponge
     7,0,4: minecraft:sponge
     7,0,5: minecraft:sponge
-    7,0,6: minecraft:dark_oak_planks
+    7,0,6: minecraft:sponge
     7,0,7: minecraft:sponge
     7,0,8: minecraft:sponge
-    7,0,9: minecraft:dark_oak_planks
-    7,0,10: minecraft:dark_oak_planks
+    7,0,9: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    7,0,10: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=true,west=true]
     7,0,11: minecraft:sponge
     7,0,12: minecraft:sponge
     7,0,13: minecraft:sponge
     7,0,14: minecraft:sponge
-    7,0,15: minecraft:dark_oak_planks
+    7,0,15: minecraft:sponge
     7,0,16: minecraft:sponge
     7,0,17: minecraft:sponge
     7,0,18: minecraft:sponge
     7,0,19: minecraft:sponge
     7,1,0: minecraft:sponge
+    7,1,1: minecraft:end_rod[facing=up]
     7,1,19: minecraft:sponge
     7,2,0: minecraft:sponge
+    7,2,1: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
     7,2,19: minecraft:sponge
     7,3,0: minecraft:sponge
     7,3,19: minecraft:sponge
@@ -2264,12 +3014,22 @@ BOSS_OPEN:
     7,6,0: minecraft:sponge
     7,6,19: minecraft:sponge
     7,7,0: minecraft:sponge
+    7,7,18: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     7,7,19: minecraft:sponge
     7,8,0: minecraft:sponge
+    7,8,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     7,8,19: minecraft:sponge
     7,9,0: minecraft:sponge
+    7,9,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     7,9,19: minecraft:sponge
     7,10,0: minecraft:sponge
+    7,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,10: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,15: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    7,10,16: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     7,10,19: minecraft:sponge
     7,11,0: minecraft:sponge
     7,11,1: minecraft:sponge
@@ -2298,11 +3058,11 @@ BOSS_OPEN:
     8,0,4: minecraft:sponge
     8,0,5: minecraft:sponge
     8,0,6: minecraft:sponge
-    8,0,7: minecraft:sponge
-    8,0,8: minecraft:dark_oak_slab[type=double,waterlogged=false]
-    8,0,9: minecraft:dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-    8,0,10: minecraft:dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
-    8,0,11: minecraft:dark_oak_slab[type=double,waterlogged=false]
+    8,0,7: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    8,0,8: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=true]
+    8,0,9: minecraft:red_mushroom_block[down=true,east=false,north=true,south=false,up=true,west=true]
+    8,0,10: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=false]
+    8,0,11: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=true]
     8,0,12: minecraft:sponge
     8,0,13: minecraft:sponge
     8,0,14: minecraft:sponge
@@ -2312,19 +3072,21 @@ BOSS_OPEN:
     8,0,18: minecraft:sponge
     8,0,19: minecraft:sponge
     8,1,0: minecraft:spruce_log[axis=y]
-    8,1,1: minecraft:dark_oak_planks
+    8,1,1: minecraft:chiseled_nether_bricks
     8,1,2: minecraft:dark_oak_log[axis=y]
+    8,1,18: minecraft:sponge
     8,1,19: minecraft:sponge
     8,2,0: minecraft:spruce_log[axis=y]
-    8,2,1: minecraft:dark_oak_planks
+    8,2,1: minecraft:chiseled_nether_bricks
     8,2,2: minecraft:dark_oak_log[axis=y]
+    8,2,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     8,2,19: minecraft:sponge
     8,3,0: minecraft:spruce_log[axis=y]
-    8,3,1: minecraft:dark_oak_planks
+    8,3,1: minecraft:chiseled_nether_bricks
     8,3,2: minecraft:dark_oak_log[axis=y]
     8,3,19: minecraft:sponge
     8,4,0: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-    8,4,1: minecraft:dark_oak_planks
+    8,4,1: minecraft:chiseled_nether_bricks
     8,4,2: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
     8,4,19: minecraft:sponge
     8,5,0: minecraft:dark_oak_stairs[facing=south,half=top,shape=straight,waterlogged=false]
@@ -2334,14 +3096,30 @@ BOSS_OPEN:
     8,6,0: minecraft:dark_oak_planks
     8,6,1: minecraft:dark_oak_planks
     8,6,2: minecraft:dark_oak_planks
+    8,6,12: minecraft:warped_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     8,6,19: minecraft:sponge
     8,7,0: minecraft:sponge
+    8,7,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,7,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     8,7,19: minecraft:sponge
     8,8,0: minecraft:sponge
+    8,8,5: minecraft:shroomlight
+    8,8,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,8,17: minecraft:warped_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     8,8,19: minecraft:sponge
     8,9,0: minecraft:sponge
+    8,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,9,5: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    8,9,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,9,12: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,9,17: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,9,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     8,9,19: minecraft:sponge
     8,10,0: minecraft:sponge
+    8,10,5: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    8,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    8,10,13: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     8,10,19: minecraft:sponge
     8,11,0: minecraft:sponge
     8,11,1: minecraft:sponge
@@ -2368,25 +3146,32 @@ BOSS_OPEN:
     9,0,2: minecraft:sponge
     9,0,3: minecraft:sponge
     9,0,4: minecraft:sponge
-    9,0,5: minecraft:sponge
-    9,0,6: minecraft:dark_oak_planks
-    9,0,7: minecraft:dark_oak_planks
-    9,0,8: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
-    9,0,9: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    9,0,10: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    9,0,11: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-    9,0,12: minecraft:dark_oak_planks
-    9,0,13: minecraft:dark_oak_planks
+    9,0,5: minecraft:mycelium[snowy=false]
+    9,0,6: minecraft:sponge
+    9,0,7: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=false]
+    9,0,8: minecraft:red_concrete
+    9,0,9: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=false]
+    9,0,10: minecraft:red_mushroom_block[down=true,east=false,north=false,south=false,up=true,west=false]
+    9,0,11: minecraft:mangrove_planks
+    9,0,12: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=true]
+    9,0,13: minecraft:sponge
     9,0,14: minecraft:sponge
     9,0,15: minecraft:sponge
-    9,0,16: minecraft:sponge
+    9,0,16: minecraft:mycelium[snowy=false]
     9,0,17: minecraft:sponge
     9,0,18: minecraft:sponge
     9,0,19: minecraft:sponge
+    9,1,5: minecraft:brown_mushroom
+    9,1,16: minecraft:crimson_fungus
+    9,1,17: minecraft:sponge
+    9,1,18: minecraft:sponge
     9,1,19: minecraft:sponge
+    9,2,18: minecraft:sponge
     9,2,19: minecraft:sponge
+    9,3,18: minecraft:sponge
     9,3,19: minecraft:sponge
     9,4,0: minecraft:dark_oak_stairs[facing=west,half=top,shape=straight,waterlogged=false]
+    9,4,1: minecraft:dark_oak_stairs[facing=west,half=top,shape=straight,waterlogged=false]
     9,4,2: minecraft:dark_oak_stairs[facing=west,half=top,shape=straight,waterlogged=false]
     9,4,19: minecraft:sponge
     9,5,0: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
@@ -2403,8 +3188,12 @@ BOSS_OPEN:
     9,8,18: minecraft:light[level=15,waterlogged=false]
     9,8,19: minecraft:sponge
     9,9,0: minecraft:sponge
+    9,9,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     9,9,19: minecraft:sponge
     9,10,0: minecraft:sponge
+    9,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    9,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    9,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     9,10,19: minecraft:sponge
     9,11,0: minecraft:sponge
     9,11,1: minecraft:sponge
@@ -2433,42 +3222,54 @@ BOSS_OPEN:
     10,0,4: minecraft:sponge
     10,0,5: minecraft:sponge
     10,0,6: minecraft:sponge
-    10,0,7: minecraft:dark_oak_planks
-    10,0,8: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
-    10,0,9: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    10,0,10: minecraft:dark_oak_slab[type=bottom,waterlogged=false]
-    10,0,11: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-    10,0,12: minecraft:dark_oak_planks
-    10,0,13: minecraft:dark_oak_planks
-    10,0,14: minecraft:dark_oak_planks
+    10,0,7: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=false]
+    10,0,8: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=false]
+    10,0,9: minecraft:mangrove_planks
+    10,0,10: minecraft:red_mushroom_block[down=true,east=false,north=false,south=false,up=true,west=false]
+    10,0,11: minecraft:red_concrete
+    10,0,12: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=false]
+    10,0,13: minecraft:sponge
+    10,0,14: minecraft:sponge
     10,0,15: minecraft:sponge
     10,0,16: minecraft:sponge
     10,0,17: minecraft:sponge
     10,0,18: minecraft:sponge
     10,0,19: minecraft:sponge
     10,1,5: minecraft:light[level=15,waterlogged=false]
+    10,1,17: minecraft:sponge
+    10,1,18: minecraft:sponge
     10,1,19: minecraft:sponge
+    10,2,18: minecraft:sponge
     10,2,19: minecraft:sponge
     10,3,19: minecraft:sponge
     10,4,0: minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]
+    10,4,1: minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]
     10,4,2: minecraft:dark_oak_stairs[facing=east,half=top,shape=straight,waterlogged=false]
     10,4,19: minecraft:sponge
     10,5,0: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
     10,5,1: minecraft:dark_oak_planks
-    10,5,2: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
     10,5,19: minecraft:sponge
     10,6,0: minecraft:dark_oak_planks
     10,6,1: minecraft:dark_oak_planks
-    10,6,2: minecraft:dark_oak_planks
     10,6,19: minecraft:sponge
     10,7,0: minecraft:sponge
     10,7,1: minecraft:light[level=15,waterlogged=false]
     10,7,19: minecraft:sponge
     10,8,0: minecraft:sponge
+    10,8,6: minecraft:purple_concrete
     10,8,19: minecraft:sponge
     10,9,0: minecraft:sponge
+    10,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,9,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     10,9,19: minecraft:sponge
     10,10,0: minecraft:sponge
+    10,10,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,13: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,14: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,17: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    10,10,18: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     10,10,19: minecraft:sponge
     10,11,0: minecraft:sponge
     10,11,1: minecraft:sponge
@@ -2498,50 +3299,64 @@ BOSS_OPEN:
     11,0,5: minecraft:sponge
     11,0,6: minecraft:sponge
     11,0,7: minecraft:sponge
-    11,0,8: minecraft:dark_oak_slab[type=double,waterlogged=false]
-    11,0,9: minecraft:dark_oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-    11,0,10: minecraft:dark_oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
-    11,0,11: minecraft:dark_oak_slab[type=double,waterlogged=false]
-    11,0,12: minecraft:sponge
+    11,0,8: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    11,0,9: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=false]
+    11,0,10: minecraft:red_concrete
+    11,0,11: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    11,0,12: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=false]
     11,0,13: minecraft:sponge
     11,0,14: minecraft:sponge
     11,0,15: minecraft:sponge
     11,0,16: minecraft:sponge
     11,0,17: minecraft:sponge
     11,0,18: minecraft:sponge
-    11,0,19: minecraft:sponge
+    11,0,19: minecraft:wet_sponge
     11,1,0: minecraft:spruce_log[axis=y]
-    11,1,1: minecraft:dark_oak_planks
+    11,1,1: minecraft:chiseled_nether_bricks
     11,1,2: minecraft:dark_oak_log[axis=y]
+    11,1,17: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,1,18: minecraft:sponge
     11,1,19: minecraft:sponge
     11,2,0: minecraft:spruce_log[axis=y]
-    11,2,1: minecraft:dark_oak_planks
+    11,2,1: minecraft:chiseled_nether_bricks
     11,2,2: minecraft:dark_oak_log[axis=y]
     11,2,19: minecraft:sponge
     11,3,0: minecraft:spruce_log[axis=y]
-    11,3,1: minecraft:dark_oak_planks
+    11,3,1: minecraft:chiseled_nether_bricks
     11,3,2: minecraft:dark_oak_log[axis=y]
     11,3,19: minecraft:sponge
     11,4,0: minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
-    11,4,1: minecraft:dark_oak_planks
+    11,4,1: minecraft:chiseled_nether_bricks
     11,4,2: minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
-    11,4,18: minecraft:light[level=15,waterlogged=false]
     11,4,19: minecraft:sponge
     11,5,0: minecraft:dark_oak_stairs[facing=south,half=top,shape=straight,waterlogged=false]
-    11,5,1: minecraft:dark_oak_planks
-    11,5,2: minecraft:dark_oak_stairs[facing=north,half=top,shape=straight,waterlogged=false]
+    11,5,18: minecraft:brown_stained_glass
     11,5,19: minecraft:sponge
     11,6,0: minecraft:dark_oak_planks
-    11,6,1: minecraft:dark_oak_planks
-    11,6,2: minecraft:dark_oak_planks
+    11,6,7: minecraft:purple_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
+    11,6,18: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=false,west=true]
     11,6,19: minecraft:sponge
     11,7,0: minecraft:sponge
+    11,7,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    11,7,7: minecraft:purple_concrete_powder
+    11,7,18: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
     11,7,19: minecraft:sponge
     11,8,0: minecraft:sponge
+    11,8,2: minecraft:light[level=15,waterlogged=false]
+    11,8,5: minecraft:purple_terracotta
+    11,8,7: minecraft:crimson_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
     11,8,19: minecraft:sponge
     11,9,0: minecraft:sponge
+    11,9,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,9,5: minecraft:purple_concrete
+    11,9,15: minecraft:shroomlight
     11,9,19: minecraft:sponge
     11,10,0: minecraft:sponge
+    11,10,2: minecraft:light[level=15,waterlogged=false]
+    11,10,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,10,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,10,13: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    11,10,15: minecraft:bamboo_fence[east=false,north=false,south=false,waterlogged=false,west=false]
     11,10,19: minecraft:sponge
     11,11,0: minecraft:sponge
     11,11,1: minecraft:sponge
@@ -2569,21 +3384,22 @@ BOSS_OPEN:
     12,0,3: minecraft:sponge
     12,0,4: minecraft:sponge
     12,0,5: minecraft:sponge
-    12,0,6: minecraft:dark_oak_planks
+    12,0,6: minecraft:sponge
     12,0,7: minecraft:sponge
     12,0,8: minecraft:sponge
-    12,0,9: minecraft:dark_oak_planks
-    12,0,10: minecraft:dark_oak_planks
-    12,0,11: minecraft:sponge
-    12,0,12: minecraft:sponge
-    12,0,13: minecraft:dark_oak_planks
+    12,0,9: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    12,0,10: minecraft:mushroom_stem[down=true,east=true,north=false,south=false,up=true,west=true]
+    12,0,11: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=false]
+    12,0,12: minecraft:mycelium[snowy=false]
+    12,0,13: minecraft:sponge
     12,0,14: minecraft:sponge
     12,0,15: minecraft:sponge
     12,0,16: minecraft:sponge
     12,0,17: minecraft:sponge
     12,0,18: minecraft:sponge
-    12,0,19: minecraft:sponge
+    12,0,19: minecraft:wet_sponge
     12,1,0: minecraft:sponge
+    12,1,12: minecraft:brown_mushroom
     12,1,19: minecraft:sponge
     12,2,0: minecraft:sponge
     12,2,19: minecraft:sponge
@@ -2594,14 +3410,35 @@ BOSS_OPEN:
     12,5,0: minecraft:sponge
     12,5,19: minecraft:sponge
     12,6,0: minecraft:sponge
+    12,6,6: minecraft:purple_concrete
+    12,6,17: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=true]
+    12,6,18: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=false,west=false]
     12,6,19: minecraft:sponge
     12,7,0: minecraft:sponge
+    12,7,4: minecraft:purple_concrete
+    12,7,5: minecraft:purple_concrete
+    12,7,7: minecraft:pearlescent_froglight[axis=x]
+    12,7,8: minecraft:purple_concrete
+    12,7,16: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=true,west=true]
+    12,7,17: minecraft:red_concrete
+    12,7,18: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=false,west=false]
     12,7,19: minecraft:sponge
     12,8,0: minecraft:sponge
+    12,8,3: minecraft:purple_concrete
+    12,8,4: minecraft:purple_concrete_powder
+    12,8,9: minecraft:purple_stained_glass
+    12,8,17: minecraft:mangrove_slab[type=bottom,waterlogged=false]
+    12,8,18: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
     12,8,19: minecraft:sponge
     12,9,0: minecraft:sponge
+    12,9,4: minecraft:crimson_slab[type=bottom,waterlogged=false]
+    12,9,6: minecraft:bone_block[axis=y]
     12,9,19: minecraft:sponge
     12,10,0: minecraft:sponge
+    12,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    12,10,3: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    12,10,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    12,10,11: minecraft:end_rod[facing=down]
     12,10,13: minecraft:light[level=15,waterlogged=false]
     12,10,19: minecraft:sponge
     12,11,0: minecraft:sponge
@@ -2626,15 +3463,15 @@ BOSS_OPEN:
     12,11,19: minecraft:sponge
     13,0,0: minecraft:sponge
     13,0,1: minecraft:sponge
-    13,0,2: minecraft:sponge
+    13,0,2: minecraft:mycelium[snowy=false]
     13,0,3: minecraft:sponge
     13,0,4: minecraft:sponge
     13,0,5: minecraft:sponge
     13,0,6: minecraft:sponge
-    13,0,7: minecraft:sponge
+    13,0,7: minecraft:mycelium[snowy=false]
     13,0,8: minecraft:sponge
     13,0,9: minecraft:sponge
-    13,0,10: minecraft:dark_oak_planks
+    13,0,10: minecraft:sponge
     13,0,11: minecraft:sponge
     13,0,12: minecraft:sponge
     13,0,13: minecraft:sponge
@@ -2643,11 +3480,16 @@ BOSS_OPEN:
     13,0,16: minecraft:sponge
     13,0,17: minecraft:sponge
     13,0,18: minecraft:sponge
-    13,0,19: minecraft:sponge
+    13,0,19: minecraft:wet_sponge
     13,1,0: minecraft:sponge
+    13,1,2: minecraft:crimson_fungus
+    13,1,7: minecraft:warped_fungus
     13,1,15: minecraft:light[level=15,waterlogged=false]
+    13,1,16: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    13,1,17: minecraft:mushroom_stem[down=true,east=false,north=true,south=true,up=true,west=true]
     13,1,19: minecraft:sponge
     13,2,0: minecraft:sponge
+    13,2,17: skull:skull;SOUTH_SOUTH_EAST;de9e9368d1d096f55f384f914d119aa5e9ad28c58e38248ab6b02553df57464c
     13,2,19: minecraft:sponge
     13,3,0: minecraft:sponge
     13,3,19: minecraft:sponge
@@ -2656,14 +3498,40 @@ BOSS_OPEN:
     13,5,0: minecraft:sponge
     13,5,19: minecraft:sponge
     13,6,0: minecraft:sponge
+    13,6,5: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    13,6,6: minecraft:purple_concrete
+    13,6,7: minecraft:purple_terracotta
+    13,6,16: minecraft:red_concrete
     13,6,19: minecraft:sponge
     13,7,0: minecraft:sponge
+    13,7,4: minecraft:purple_concrete
+    13,7,5: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=true]
+    13,7,6: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=true]
+    13,7,7: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=true]
+    13,7,8: minecraft:purple_concrete
+    13,7,9: minecraft:purple_stained_glass_pane[east=false,north=true,south=false,waterlogged=false,west=false]
+    13,7,16: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=true,west=false]
     13,7,19: minecraft:sponge
     13,8,0: minecraft:sponge
+    13,8,3: minecraft:purple_concrete
+    13,8,5: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=true]
+    13,8,6: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=false,west=true]
+    13,8,9: minecraft:purple_concrete
+    13,8,16: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    13,8,17: minecraft:red_mushroom_block[down=true,east=false,north=false,south=false,up=false,west=true]
+    13,8,18: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=false,west=false]
     13,8,19: minecraft:sponge
     13,9,0: minecraft:sponge
+    13,9,3: minecraft:purple_stained_glass
+    13,9,6: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=false]
+    13,9,9: skull:skull;EAST_NORTH_EAST;e7c29ad29bb51801df46eb9804e6dcb077b6edd043d96ff273b7a40413f483ea
+    13,9,17: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    13,9,18: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=true]
     13,9,19: minecraft:sponge
     13,10,0: minecraft:sponge
+    13,10,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    13,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    13,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     13,10,19: minecraft:sponge
     13,11,0: minecraft:sponge
     13,11,1: minecraft:sponge
@@ -2704,27 +3572,61 @@ BOSS_OPEN:
     14,0,16: minecraft:sponge
     14,0,17: minecraft:sponge
     14,0,18: minecraft:shroomlight
-    14,0,19: minecraft:sponge
+    14,0,19: minecraft:wet_sponge
     14,1,0: minecraft:sponge
+    14,1,14: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    14,1,15: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    14,1,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=true]
+    14,1,17: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    14,1,18: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=true,west=true]
     14,1,19: minecraft:sponge
     14,2,0: minecraft:sponge
-    14,2,1: minecraft:light[level=15,waterlogged=false]
+    14,2,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=true]
+    14,2,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     14,2,19: minecraft:sponge
     14,3,0: minecraft:sponge
+    14,3,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=true,west=true]
+    14,3,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     14,3,19: minecraft:sponge
     14,4,0: minecraft:sponge
+    14,4,17: minecraft:mushroom_stem[down=false,east=false,north=true,south=true,up=true,west=true]
     14,4,19: minecraft:sponge
     14,5,0: minecraft:sponge
+    14,5,7: minecraft:purple_stained_glass_pane[east=false,north=false,south=false,waterlogged=false,west=false]
     14,5,19: minecraft:sponge
     14,6,0: minecraft:sponge
+    14,6,4: minecraft:crimson_slab[type=top,waterlogged=false]
+    14,6,5: minecraft:purple_concrete
+    14,6,6: minecraft:purple_concrete
+    14,6,7: minecraft:purple_concrete
+    14,6,8: minecraft:crimson_slab[type=top,waterlogged=false]
     14,6,19: minecraft:sponge
     14,7,0: minecraft:sponge
+    14,7,2: minecraft:purple_stained_glass_pane[east=false,north=false,south=true,waterlogged=false,west=false]
+    14,7,3: minecraft:purple_terracotta
+    14,7,4: minecraft:purple_concrete
+    14,7,6: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=false]
+    14,7,8: minecraft:purple_concrete
+    14,7,15: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
     14,7,19: minecraft:sponge
     14,8,0: minecraft:sponge
+    14,8,2: minecraft:purple_concrete
+    14,8,3: minecraft:purple_concrete
+    14,8,9: minecraft:purple_concrete
+    14,8,14: minecraft:mangrove_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+    14,8,15: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=true]
+    14,8,16: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=true,west=false]
+    14,8,17: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=false]
     14,8,19: minecraft:sponge
     14,9,0: minecraft:sponge
+    14,9,9: minecraft:purple_terracotta
+    14,9,16: minecraft:red_stained_glass
+    14,9,17: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    14,9,18: minecraft:red_concrete
     14,9,19: minecraft:sponge
     14,10,0: minecraft:sponge
+    14,10,12: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    14,10,18: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
     14,10,19: minecraft:sponge
     14,11,0: minecraft:sponge
     14,11,1: minecraft:sponge
@@ -2765,27 +3667,72 @@ BOSS_OPEN:
     15,0,16: minecraft:sponge
     15,0,17: minecraft:sponge
     15,0,18: minecraft:sponge
-    15,0,19: minecraft:sponge
+    15,0,19: minecraft:wet_sponge
     15,1,0: minecraft:sponge
+    15,1,14: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    15,1,15: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    15,1,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    15,1,17: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    15,1,18: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=false,west=false]
     15,1,19: minecraft:sponge
     15,2,0: minecraft:sponge
+    15,2,15: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=true]
+    15,2,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    15,2,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    15,2,18: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     15,2,19: minecraft:sponge
     15,3,0: minecraft:sponge
+    15,3,15: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=true,west=true]
+    15,3,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    15,3,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    15,3,18: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=true,west=true]
     15,3,19: minecraft:sponge
     15,4,0: minecraft:sponge
+    15,4,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=true]
+    15,4,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=false]
     15,4,19: minecraft:sponge
     15,5,0: minecraft:sponge
-    15,5,1: minecraft:light[level=15,waterlogged=false]
+    15,5,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=true]
+    15,5,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     15,5,19: minecraft:sponge
     15,6,0: minecraft:sponge
+    15,6,6: minecraft:purple_stained_glass
+    15,6,14: minecraft:red_stained_glass
+    15,6,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=true]
+    15,6,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=true,west=true]
     15,6,19: minecraft:sponge
     15,7,0: minecraft:sponge
+    15,7,4: minecraft:purple_concrete
+    15,7,5: minecraft:purple_terracotta
+    15,7,7: minecraft:purple_stained_glass
+    15,7,14: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    15,7,15: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=true,west=true]
+    15,7,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=true]
     15,7,19: minecraft:sponge
     15,8,0: minecraft:sponge
+    15,8,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,8,3: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    15,8,4: minecraft:purple_concrete
+    15,8,8: minecraft:purple_terracotta
+    15,8,14: minecraft:red_concrete
+    15,8,15: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=true,west=false]
+    15,8,16: minecraft:mushroom_stem[down=false,east=false,north=true,south=true,up=true,west=true]
+    15,8,17: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=false,west=false]
     15,8,19: minecraft:sponge
     15,9,0: minecraft:sponge
+    15,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,9,15: minecraft:smooth_quartz_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+    15,9,16: minecraft:red_mushroom_block[down=true,east=true,north=true,south=false,up=true,west=true]
+    15,9,17: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=false]
+    15,9,18: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=true]
     15,9,19: minecraft:sponge
     15,10,0: minecraft:sponge
+    15,10,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,10,10: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    15,10,17: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    15,10,18: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=true]
     15,10,19: minecraft:sponge
     15,11,0: minecraft:sponge
     15,11,1: minecraft:sponge
@@ -2826,26 +3773,81 @@ BOSS_OPEN:
     16,0,16: minecraft:sponge
     16,0,17: minecraft:sponge
     16,0,18: minecraft:sponge
-    16,0,19: minecraft:sponge
+    16,0,19: minecraft:wet_sponge
     16,1,0: minecraft:sponge
+    16,1,5: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,1,6: skull:skull;EAST_NORTH_EAST;e7c29ad29bb51801df46eb9804e6dcb077b6edd043d96ff273b7a40413f483ea
+    16,1,14: minecraft:mushroom_stem[down=true,east=false,north=true,south=false,up=false,west=false]
+    16,1,15: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    16,1,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    16,1,17: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    16,1,18: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=false,west=false]
     16,1,19: minecraft:sponge
     16,2,0: minecraft:sponge
+    16,2,14: minecraft:bone_block[axis=y]
+    16,2,15: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,2,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,2,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,2,18: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=false]
     16,2,19: minecraft:sponge
     16,3,0: minecraft:sponge
+    16,3,15: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=false]
+    16,3,16: minecraft:mushroom_stem[down=false,east=true,north=false,south=false,up=false,west=false]
+    16,3,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,3,18: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=false,west=false]
     16,3,19: minecraft:sponge
     16,4,0: minecraft:sponge
+    16,4,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=false]
+    16,4,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,4,18: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=false,west=true]
     16,4,19: minecraft:sponge
     16,5,0: minecraft:sponge
+    16,5,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=false]
+    16,5,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    16,5,18: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=true]
     16,5,19: minecraft:sponge
     16,6,0: minecraft:sponge
+    16,6,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,6,13: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=true]
+    16,6,15: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=false,west=true]
+    16,6,16: minecraft:shroomlight
+    16,6,17: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=false]
     16,6,19: minecraft:sponge
     16,7,0: minecraft:sponge
+    16,7,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,7,4: minecraft:crimson_stairs[facing=west,half=top,shape=straight,waterlogged=false]
+    16,7,5: minecraft:purple_concrete
+    16,7,6: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    16,7,13: minecraft:red_mushroom_block[down=false,east=true,north=true,south=true,up=false,west=true]
+    16,7,15: minecraft:mushroom_stem[down=false,east=false,north=true,south=false,up=false,west=false]
+    16,7,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    16,7,17: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=true]
     16,7,19: minecraft:sponge
     16,8,0: minecraft:sponge
+    16,8,4: minecraft:purple_stained_glass
+    16,8,6: minecraft:purple_stained_glass_pane[east=false,north=false,south=true,waterlogged=false,west=false]
+    16,8,7: minecraft:purple_concrete
+    16,8,13: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=true]
+    16,8,14: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=true]
+    16,8,15: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=true,west=true]
+    16,8,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=true,up=false,west=false]
+    16,8,17: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=false,west=false]
     16,8,19: minecraft:sponge
     16,9,0: minecraft:sponge
+    16,9,4: minecraft:purple_terracotta
+    16,9,14: minecraft:red_concrete
+    16,9,15: minecraft:red_mushroom_block[down=true,east=true,north=false,south=true,up=true,west=true]
+    16,9,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    16,9,17: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=false,west=false]
+    16,9,18: minecraft:bone_block[axis=x]
     16,9,19: minecraft:sponge
     16,10,0: minecraft:sponge
+    16,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,10,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    16,10,15: minecraft:smooth_quartz_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+    16,10,16: minecraft:red_mushroom_block[down=true,east=false,north=true,south=false,up=true,west=true]
+    16,10,17: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=true]
+    16,10,18: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=false]
     16,10,19: minecraft:sponge
     16,11,0: minecraft:sponge
     16,11,1: minecraft:sponge
@@ -2877,7 +3879,7 @@ BOSS_OPEN:
     17,0,7: minecraft:sponge
     17,0,8: minecraft:sponge
     17,0,9: minecraft:sponge
-    17,0,10: minecraft:sponge
+    17,0,10: minecraft:mycelium[snowy=false]
     17,0,11: minecraft:sponge
     17,0,12: minecraft:sponge
     17,0,13: minecraft:sponge
@@ -2886,27 +3888,66 @@ BOSS_OPEN:
     17,0,16: minecraft:sponge
     17,0,17: minecraft:sponge
     17,0,18: minecraft:sponge
-    17,0,19: minecraft:sponge
+    17,0,19: minecraft:wet_sponge
     17,1,0: minecraft:sponge
+    17,1,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,1,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,1,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,1,10: minecraft:red_mushroom
+    17,1,14: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=false]
+    17,1,15: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    17,1,16: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    17,1,17: minecraft:mushroom_stem[down=true,east=false,north=false,south=false,up=false,west=false]
+    17,1,18: minecraft:mushroom_stem[down=true,east=false,north=false,south=true,up=false,west=false]
     17,1,19: minecraft:sponge
     17,2,0: minecraft:sponge
+    17,2,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,2,15: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=false]
+    17,2,16: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=true,west=false]
+    17,2,17: minecraft:mushroom_stem[down=false,east=false,north=false,south=false,up=false,west=false]
+    17,2,18: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=false]
     17,2,19: minecraft:sponge
     17,3,0: minecraft:sponge
+    17,3,16: minecraft:diorite
+    17,3,17: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=false]
     17,3,19: minecraft:sponge
     17,4,0: minecraft:sponge
+    17,4,1: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,4,17: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=false]
     17,4,19: minecraft:sponge
     17,5,0: minecraft:sponge
+    17,5,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,5,17: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=false]
     17,5,19: minecraft:sponge
     17,6,0: minecraft:sponge
     17,6,19: minecraft:sponge
     17,7,0: minecraft:sponge
+    17,7,12: minecraft:red_mushroom_block[down=true,east=false,north=true,south=true,up=true,west=true]
+    17,7,15: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=false,west=false]
+    17,7,16: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=false,west=false]
     17,7,19: minecraft:sponge
     17,8,0: minecraft:sponge
+    17,8,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,8,12: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    17,8,13: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    17,8,14: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=false,west=true]
+    17,8,15: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=false,west=false]
+    17,8,16: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=false]
     17,8,19: minecraft:sponge
     17,9,0: minecraft:sponge
+    17,9,9: minecraft:warped_fence[east=false,north=false,south=false,waterlogged=false,west=false]
+    17,9,14: minecraft:red_mushroom_block[down=false,east=false,north=true,south=true,up=true,west=false]
+    17,9,15: minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=true,west=true]
+    17,9,16: minecraft:red_mushroom_block[down=true,east=false,north=true,south=false,up=false,west=true]
+    17,9,17: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=false]
     17,9,19: minecraft:sponge
     17,10,0: minecraft:sponge
-    17,10,8: minecraft:light[level=15,waterlogged=false]
+    17,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    17,10,14: skull:skull;SOUTH_SOUTH_EAST;de9e9368d1d096f55f384f914d119aa5e9ad28c58e38248ab6b02553df57464c
+    17,10,15: minecraft:red_stained_glass
+    17,10,16: minecraft:red_mushroom_block[down=false,east=false,north=true,south=false,up=true,west=false]
+    17,10,17: minecraft:red_mushroom_block[down=false,east=false,north=false,south=false,up=true,west=false]
+    17,10,18: minecraft:red_mushroom_block[down=false,east=false,north=false,south=true,up=true,west=false]
     17,10,19: minecraft:sponge
     17,11,0: minecraft:sponge
     17,11,1: minecraft:sponge
@@ -2947,28 +3988,87 @@ BOSS_OPEN:
     18,0,16: minecraft:sponge
     18,0,17: minecraft:sponge
     18,0,18: minecraft:sponge
-    18,0,19: minecraft:sponge
+    18,0,19: minecraft:wet_sponge
     18,1,0: minecraft:sponge
+    18,1,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,1,15: minecraft:mushroom_stem[down=true,east=true,north=true,south=false,up=true,west=false]
+    18,1,16: minecraft:mushroom_stem[down=true,east=true,north=false,south=false,up=false,west=false]
+    18,1,17: minecraft:mushroom_stem[down=true,east=true,north=false,south=false,up=false,west=false]
+    18,1,18: minecraft:mushroom_stem[down=true,east=true,north=false,south=true,up=true,west=false]
     18,1,19: minecraft:sponge
     18,2,0: minecraft:sponge
+    18,2,4: minecraft:end_rod[facing=up]
+    18,2,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,2,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,2,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,2,16: minecraft:mushroom_stem[down=false,east=true,north=true,south=false,up=true,west=false]
+    18,2,17: minecraft:mushroom_stem[down=false,east=true,north=false,south=true,up=true,west=false]
     18,2,19: minecraft:sponge
     18,3,0: minecraft:sponge
+    18,3,4: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]
+    18,3,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,3,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,3,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     18,3,19: minecraft:sponge
     18,4,0: minecraft:sponge
+    18,4,6: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,4,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     18,4,19: minecraft:sponge
     18,5,0: minecraft:sponge
-    18,5,4: minecraft:light[level=15,waterlogged=false]
+    18,5,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,5,6: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,5,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
     18,5,11: minecraft:light[level=15,waterlogged=false]
     18,5,19: minecraft:sponge
     18,6,0: minecraft:sponge
+    18,6,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,6,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,6,12: minecraft:red_concrete
     18,6,19: minecraft:sponge
     18,7,0: minecraft:sponge
+    18,7,5: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,7,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,7,11: minecraft:mangrove_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+    18,7,12: minecraft:red_mushroom_block[down=true,east=true,north=true,south=true,up=false,west=false]
+    18,7,13: lootcrate:beehive
     18,7,19: minecraft:sponge
     18,8,0: minecraft:sponge
+    18,8,5: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,8,9: minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,8,12: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=false]
+    18,8,13: minecraft:red_mushroom_block[down=true,east=true,north=false,south=false,up=true,west=false]
+    18,8,14: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=false,west=false]
+    18,8,15: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=false,west=true]
+    18,8,16: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=true]
     18,8,19: minecraft:sponge
     18,9,0: minecraft:sponge
+    18,9,1: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,9,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,9,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,9,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,9,13: minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]
+    18,9,14: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=true,west=false]
+    18,9,15: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=false,west=true]
+    18,9,16: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=false,west=false]
+    18,9,17: minecraft:mangrove_slab[type=top,waterlogged=false]
     18,9,19: minecraft:sponge
     18,10,0: minecraft:shroomlight
+    18,10,2: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,4: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,7: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,8: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,9: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,10: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,11: minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]
+    18,10,14: minecraft:mangrove_slab[type=bottom,waterlogged=false]
+    18,10,15: minecraft:red_mushroom_block[down=false,east=true,north=true,south=false,up=true,west=true]
+    18,10,16: minecraft:red_mushroom_block[down=false,east=true,north=false,south=false,up=true,west=false]
+    18,10,17: minecraft:red_mushroom_block[down=true,east=true,north=false,south=false,up=true,west=false]
+    18,10,18: minecraft:red_mushroom_block[down=false,east=true,north=false,south=true,up=true,west=false]
     18,10,19: minecraft:sponge
     18,11,0: minecraft:sponge
     18,11,1: minecraft:sponge

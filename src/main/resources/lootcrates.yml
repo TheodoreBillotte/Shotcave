@@ -43,7 +43,7 @@ beehive:
       random-offset: 0.2
 
 snifferegg:
-  block: BARREL
+  block: SNIFFER_EGG
   loot-id: snifegg  
   sound:
     break:

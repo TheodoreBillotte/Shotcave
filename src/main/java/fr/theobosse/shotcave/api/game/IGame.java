@@ -4,12 +4,16 @@ import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
+import fr.theobosse.shotcave.object.lootcrate.LootCrateConfig;
 import fr.theobosse.shotcave.variables.ContextVariables;
 import org.bukkit.Location;
+import org.bukkit.block.Block;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -30,6 +34,11 @@ public interface IGame {
 
     long getStartTimeMillis();
     long getLastCollectedMoneyTimeMillis();
+
+    @Nullable
+    ILootCrate getLootCrate(Block block);
+
+    void removeLootCrate(Block block);
 
     boolean isInBounds(Location location);
     boolean isPlayerInsideBossRoom();
@@ -124,4 +133,10 @@ public interface IGame {
     void broadcast(String message);
     void sendTitle(String title, String subtitle);
     void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut);
+
+    void registerLootCrate(ILootCrate lootCrate, Block block);
+
+    HashMap<Block, ILootCrate> getLootCrates();
+
+    boolean isLootCrate(Block clickedBlock);
 }

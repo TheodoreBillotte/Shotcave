@@ -146,7 +146,7 @@ weapon:
       frost: "§b❄ Frost effect: §a{0} ❤ §7(over {1}s)"
       petroleum-soak: "§9⚗ Petroleum soak: §a{0}s"
       poison: "§2⚗ Poison: §a{0} ❤ §7(over {1}s)"
-      poison-prob: "§2⚗ Poison: {1} ❤ §7(over {2}s) (§a{0}% chance)"
+      probability: "§7(+{0}% chance)"
     explosion:
       title:     "§c☀ Explosion:"
       damage:    "  §c☠ Damage: §a{0} ❤"
@@ -317,7 +317,7 @@ command:
     description: "Spawn a mob."
     not-found: "§cMob not found: '{0}'"
   lootcrate:
-    usage: "/shotcave lootcrate <lootcrate>"
+    usage: "/shotcave lootcrate <block|roomblock> <lootcrate>"
     description: "Spawn loot crate at your location."
     not-found: "§cLootcrate not found: '{0}'"
   armor:
@@ -414,6 +414,10 @@ command:
       no-message: "§cPlease specify a message."
     list:
       title: "§aLast feedbacks:"
+
+  manual:
+    usage: "/shotcave manual"
+    description: "Browse the content from the game"
 
 game:
   nametag-start-tutorial: §fUse §2/shotcave game start §fto begin the game.

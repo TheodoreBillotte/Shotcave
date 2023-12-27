@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.ui.UIManager;
 import fr.theobosse.shotcave.ui.menu.UIContext;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -41,13 +42,13 @@ public class InventoryEvent implements Listener {
     }
 
     @EventHandler
-    public void onCanvasClose(InventoryCloseEvent event) {
+    public void onUIContextClose(InventoryCloseEvent event) {
         if (!(event.getPlayer() instanceof Player player))
             return;
 
         Inventory inventory = event.getInventory();
-        UIContext canvas = UIManager.getContext(inventory);
-        if (canvas == null)
+        UIContext context = UIManager.getContext(inventory);
+        if (context == null)
             return;
 
         UIManager.removeContext(inventory);
@@ -61,13 +62,20 @@ public class InventoryEvent implements Listener {
         int hotbarSlot = event.getHotbarButton();
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
-        if (gamePlayer == null)
+        if (gamePlayer == null || gamePlayer.isGhost())
             return;
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
-        if ((slot < maxWeapons ||
-                ((event.getAction().equals(InventoryAction.HOTBAR_SWAP) || event.getAction().equals(InventoryAction.HOTBAR_MOVE_AND_READD))
-                        && hotbarSlot < maxWeapons))
-                && !gamePlayer.isGhost()) {
+
+        // Actions to cancel
+        InventoryAction action = event.getAction();
+//        boolean isDroppingEmptySlot = UIUtil.isDropAction(action) && event.getCurrentItem().getType().equals(Material.GRAY_DYE);
+//        boolean isHotbarAction = UIUtil.isHotbarAction(action) && (hotbarSlot >= maxWeapons || slot >= maxWeapons);
+//        boolean isNonDropAction = (slot < maxWeapons) && (!UIUtil.isDropAction(action)) && !isHotbarAction;
+        Material itemMaterial = event.getCurrentItem() == null ? null : event.getCurrentItem().getType();
+        boolean isDroppingWeapon = UIUtil.isDropAction(action) && (slot < maxWeapons) && itemMaterial != Material.GRAY_DYE;
+        boolean isWeaponSwap = UIUtil.isHotbarAction(action) && (0 <= hotbarSlot && hotbarSlot < maxWeapons && 0 <= slot && slot < maxWeapons);
+
+        if (!(isDroppingWeapon || isWeaponSwap)) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);
         }

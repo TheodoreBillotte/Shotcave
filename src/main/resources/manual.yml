@@ -44,145 +44,154 @@ manual:
 
 
 weapons:
-  - Knife
-  - Darter
-  - TeslaGun
-  - Unicorn
-  - RaspberryBlaster
-  - DoubleBerry
-  - LaserBlaster
-  - FlameThrower
-  - Keytar
-  - Freezinator
-  - PetroleumHose
-  - PotatoCannon
-  - FireballLauncher
-  - WeaponOfTheElementalGod
-  - IceSaber
-  - FireSaber
-  - ToxicSaber
-  - MinerPickaxe
-  - CorruptedPickaxe
-  - BroodmotherWand
-  - ShamanWand
-  - WandOfTheHusk
-  - WandOfTheSilverfish
-  - Dynamite
+  guns:
+    - Darter
+    - TeslaGun
+    - Unicorn
+    - RaspberryBlaster
+    - DoubleBerry
+    - LaserBlaster
+    - FlameThrower
+    - Keytar
+    - Freezinator
+
+    - PetroleumHose
+    - PotatoCannon
+    - FireballLauncher
+    - WeaponOfTheElementalGod
+    - Dynamite
+  melee:
+    - Knife
+    - MinerPickaxe
+    - IceSaber
+    - FireSaber
+    - ToxicSaber
+    - CorruptedPickaxe
+  wands:
+    - BroodmotherWand
+    - ShamanWand
+    - WandOfTheHusk
+    - WandOfTheSilverfish
 
 armors:
-  - HighVisHelmet
-  - HighVisChestplate
-  - HighVisLeggings
-  - HighVisBoots
-  - MinerHelmet
-  - MinerChestplate
-  - MinerLeggings
-  - MinerBoots
-#  - AdventurerHelmet
-#  - AdventurerChestplate
-#  - AdventurerLeggings
-#  - AdventurerBoots
-  - RookieHelmet
-  - RookieChestplate
-  - RookieLeggings
-  - RookieBoots
-  - GunnerHelmet
-  - GunnerChestplate
-  - GunnerLeggings
-  - GunnerBoots
-  - TacticianHelmet
-  - TacticianChestplate
-  - TacticianLeggings
-  - TacticianBoots
-  - BerserkerHelmet
-  - BerserkerChestplate
-  - BerserkerLeggings
-  - BerserkerBoots
-  - WizardHelmet
-  - WizardChestplate
-  - WizardLeggings
-  - WizardBoots
-  - SporeHelmet
-  - SporeChestplate
-  - SporeLeggings
-  - SporeBoots
-  - HealerHelmet
-  - HealerChestplate
-  - HealerLeggings
-  - HealerBoots
-  - InfectHelmet
-  - InfectChestplate
-  - InfectLeggings
-  - InfectBoots
-  - PrismarineHelmet
-  - PrismarineChestplate
-  - PrismarineLeggings
-  - PrismarineBoots
+  armors:
+    - HighVisHelmet
+    - HighVisChestplate
+    - HighVisLeggings
+    - HighVisBoots
+    - MinerHelmet
+    - MinerChestplate
+    - MinerLeggings
+    - MinerBoots
+  #  - AdventurerHelmet
+  #  - AdventurerChestplate
+  #  - AdventurerLeggings
+  #  - AdventurerBoots
+    - RookieHelmet
+    - RookieChestplate
+    - RookieLeggings
+    - RookieBoots
+    - GunnerHelmet
+    - GunnerChestplate
+    - GunnerLeggings
+    - GunnerBoots
+    - TacticianHelmet
+    - TacticianChestplate
+    - TacticianLeggings
+    - TacticianBoots
+    - BerserkerHelmet
+    - BerserkerChestplate
+    - BerserkerLeggings
+    - BerserkerBoots
+    - WizardHelmet
+    - WizardChestplate
+    - WizardLeggings
+    - WizardBoots
+    - SporeHelmet
+    - SporeChestplate
+    - SporeLeggings
+    - SporeBoots
+    - HealerHelmet
+    - HealerChestplate
+    - HealerLeggings
+    - HealerBoots
+    - InfectHelmet
+    - InfectChestplate
+    - InfectLeggings
+    - InfectBoots
+  #  - PrismarineHelmet
+  #  - PrismarineChestplate
+  #  - PrismarineLeggings
+  #  - PrismarineBoots
 
 entities:
   # World 1
-  - MinerZombie
-  - AngryMinerZombie
-  - TNTZombie
+  w1:
+    - MinerZombie
+    - AngryMinerZombie
+    - TNTZombie
 #  - ExplosivePufferfish
-  - MinerSkeleton
-  - AngryMinerSkeleton
-  - Rookie
-  - BabySpider
-  - MotherSpider
+    - MinerSkeleton
+    - AngryMinerSkeleton
+    - BabySpider
+    - MotherSpider
+    - Rookie
   # W1 bosses
-  - BurningSkeleton
-  - Broodmother
-  - BabySpiderBroodmother
-  - CorruptedMiner
-  - CorruptedSbir
+  w1_bosses:
+    - BurningSkeleton
+    - Broodmother
+    - BabySpiderBroodmother
+    - CorruptedMiner
+    - CorruptedSbir
 
   # World 2
-  - ShulkerHead
-  - ShulkerEnemy
-  - ShulkerEnemyStrong
-  - RainbowShulker
-  - SlimeSmall
-  - Slime
-  - SlimeBig
-  - MushroomGuy
-  - MushroomDad
-  - MushroomGuySbire
-  - MushroomSpore
-  - ManEatingPlant
-  - BeeSmall
+  w2:
+    - ShulkerHead
+    - ShulkerEnemy
+    - ShulkerEnemyStrong
+    - RainbowShulker
+    - SlimeSmall
+    - Slime
+    - SlimeBig
+    - MushroomGuy
+    - MushroomDad
+    - MushroomGuySbire
+    - MushroomSpore
+    - ManEatingPlant
+    - BeeSmall
   # W2 Bosses
-  - MushroomSkeleton
-  - MushroomJockey
-  - MushroomBoss
-  - MushroomBossSbir
-  - MushroomBossBaby
-  - BeeQueen
-  - BeeSwarm
-  - SlimeSporeBoss
-  - BabySlimeSpore
-  - LittleSlimeSporeBoss
-  - SmallSlimeSporeBoss
+  w2_bosses:
+    - MushroomSkeleton
+    - MushroomJockey
+    - MushroomBoss
+    - MushroomBossSbir
+    - MushroomBossBaby
+    - BeeQueen
+    - BeeSwarm
+    - SlimeSporeBoss
+    - BabySlimeSpore
+    - LittleSlimeSporeBoss
+    - SmallSlimeSporeBoss
   #  - BatEnemy
   #  - WitchEnemy
 
-  - GlowSquid
-  - Squid
-  - Guardian
-  - Drowned
-  - LaserDolphin
-
-  - MagmaCubeSmall
-  - MagmaCube
-  - Hoglin
-  - BurningSkeletonWeak
-  - Piglin
-  - HoglinJockey
-
-  - ShopKeeper
-
-  - SpiderMate
-  - SuperWolf
-  - SuperPufferfish
-  - SuperHusk
-  - SuperSilverfish
+#  - GlowSquid
+#  - Squid
+#  - Guardian
+#  - Drowned
+#  - LaserDolphin
+#
+#  - MagmaCubeSmall
+#  - MagmaCube
+#  - Hoglin
+#  - BurningSkeletonWeak
+#  - Piglin
+#  - HoglinJockey
+#
+#  - ShopKeeper
+#
+#  - SpiderMate
+#  - SuperWolf
+#  - SuperPufferfish
+#  - SuperHusk
+#  - SuperSilverfish

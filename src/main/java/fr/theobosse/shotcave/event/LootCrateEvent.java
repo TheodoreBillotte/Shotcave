@@ -4,9 +4,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
-import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.manager.GameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.block.Block;
@@ -28,7 +26,7 @@ public class LootCrateEvent implements Listener {
         if (clickedBlock == null)
             return;
 
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
+        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
         if (gamePlayer == null || gamePlayer.isGhost())
             return;
 

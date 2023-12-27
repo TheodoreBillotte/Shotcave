@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.ui;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.Weapon;
@@ -37,7 +37,7 @@ public class UIRunnable extends BukkitRunnable {
     public void run() {
         Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
         for (Player player : playerList) {
-            IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+            IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
             if (gamePlayer == null)
                 continue;
 

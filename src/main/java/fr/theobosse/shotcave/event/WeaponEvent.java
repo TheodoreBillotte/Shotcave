@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerHitEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerShootEvent;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.tool.ActionUtil;
@@ -34,7 +34,7 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
 
@@ -57,7 +57,7 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
 

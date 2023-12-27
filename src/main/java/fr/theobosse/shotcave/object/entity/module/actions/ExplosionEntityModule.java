@@ -31,7 +31,7 @@ public class ExplosionEntityModule extends GameEntityModule {
 
     @Override
     public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        Explosion explosion = new Explosion(event.getGameEntity(), range.get(variablesPackage), damage.get(variablesPackage), playerFriendly.get(variablesPackage), effects.get(variablesPackage));
+        Explosion explosion = new Explosion(event.getGame(), event.getGameEntity(), range.get(variablesPackage), damage.get(variablesPackage), playerFriendly.get(variablesPackage), effects.get(variablesPackage));
         explosion.spawn();
     }
 }

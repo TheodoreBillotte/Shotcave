@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.GameUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -36,7 +36,7 @@ public class PurgeCommand implements CommandExecutor, TabCompleter {
                 if (killFlag && entity instanceof Damageable damageable) {
                     damageable.setHealth(0.0);
                 } else {
-                    IGameEntity gameEntity = ShotcaveGameManager.getGameEntityStatic(entity);
+                    IGameEntity gameEntity = GameManager.getGameEntityStatic(entity);
                     if (gameEntity != null)
                         gameEntity.remove();
                     entity.remove();

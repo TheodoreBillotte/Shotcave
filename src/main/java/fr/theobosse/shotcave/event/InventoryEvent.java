@@ -1,8 +1,7 @@
 package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.ui.UIManager;
 import fr.theobosse.shotcave.ui.menu.UIContext;
@@ -60,7 +59,7 @@ public class InventoryEvent implements Listener {
             return;
         int slot = event.getSlot();
         int hotbarSlot = event.getHotbarButton();
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
 
         if (gamePlayer == null || gamePlayer.isGhost())
             return;

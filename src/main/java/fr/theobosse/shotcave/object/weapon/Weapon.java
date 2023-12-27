@@ -11,7 +11,7 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
@@ -192,7 +192,7 @@ public abstract class Weapon implements IWeapon {
             if (victim instanceof Projectile)
                 return true;
 
-            IGameLivingEntity livingVictim = ShotcaveGameManager.getGameLivingEntityStatic(victim);
+            IGameLivingEntity livingVictim = GameManager.getGameLivingEntityStatic(victim);
             if (livingVictim == null)
                 return false;
 

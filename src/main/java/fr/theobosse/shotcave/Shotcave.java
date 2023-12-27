@@ -26,7 +26,6 @@ import fr.theobosse.shotcave.object.entity.module.branches.TimePhaseEntityModule
 import fr.theobosse.shotcave.object.entity.module.events.*;
 import fr.theobosse.shotcave.object.entity.module.meta.AngryEntityModule;
 import fr.theobosse.shotcave.object.entity.module.meta.DelayEntityModule;
-import fr.theobosse.shotcave.object.lootcrate.LootCrate;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.translation.Text;
@@ -42,7 +41,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     public static Shotcave instance;
 
-    private final IGameManager gameManager = new ShotcaveGameManager();
+    private final IGameManager gameManager = new GameManager();
     private final IEntityManager entityManager = new EntityManager();
     private final IChemistryManager chemistryManager = new ChemistryManager();
     private final IGeneratorManager generatorManager = new GeneratorManager();

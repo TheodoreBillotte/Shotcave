@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.game.GameStartEvent;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.GameState;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -36,7 +36,7 @@ public class GameDebug extends Game {
             LoggerUtil.log(Level.SEVERE, "Failed to add player to game: " + e.getMessage());
             return;
         }
-        ShotcaveGameManager.addPlayerStatic(gamePlayer);
+        GameManager.addPlayerStatic(gamePlayer);
         gamePlayer.reset();
         this.players.add(gamePlayer);
     }
@@ -68,7 +68,7 @@ public class GameDebug extends Game {
     }
 
     protected void addGamePlayer(GamePlayer gamePlayer) {
-        ShotcaveGameManager.addPlayerStatic(gamePlayer);
+        GameManager.addPlayerStatic(gamePlayer);
         gamePlayer.reset();
         players.add(gamePlayer);
     }
@@ -111,7 +111,7 @@ public class GameDebug extends Game {
                 gamePlayer.getCorpse().getRunnable().stop();
             Player player = gamePlayer.getPlayer();
             if (player == null) return;
-            ShotcaveGameManager.removePlayerStatic(gamePlayer);
+            GameManager.removePlayerStatic(gamePlayer);
             this.scoreboard.resetScoreboard(player);
         });
         this.players.clear();
@@ -135,9 +135,9 @@ public class GameDebug extends Game {
             Player receiver = gamePlayer.getPlayer();
             if (receiver == null) return;
             Text.sendMessage(receiver, "game.disband");
-            ShotcaveGameManager.removePlayerStatic(gamePlayer);
+            GameManager.removePlayerStatic(gamePlayer);
         });
-        ShotcaveGameManager.removeGameStatic(this);
+        GameManager.removeGameStatic(this);
     }
 
     @Override

@@ -6,7 +6,7 @@ import fr.theobosse.shotcave.api.game.PlayerState;
 import fr.theobosse.shotcave.api.game.death.ICorpseRunnable;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
 import fr.theobosse.shotcave.ui.UIManager;
@@ -90,7 +90,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
                     nearbyPlayer.isSneaking() &&
                     !nearbyPlayer.getUniqueId().equals(playerUUID))
             ) continue;
-            IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(nearbyPlayer);
+            IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(nearbyPlayer);
             if (gamePlayer == null) continue;
             nearbySneakingPlayers.add(gamePlayer);
         }

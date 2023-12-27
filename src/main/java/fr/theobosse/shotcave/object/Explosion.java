@@ -7,8 +7,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.game.GamePlayer;
-import fr.theobosse.shotcave.manager.ShotcaveGameManager;
-import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.GameMath;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -45,7 +44,7 @@ public class Explosion {
         this(game, entity, range, damage, playerFriendly, new ArrayList<>());
     }
 
-    public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean playerFriendly, ArrayList<GameEffectParameters> effects) {
+    public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean playerFriendly, List<GameEffectParameters> effects) {
         this(game, entity.getEntity().getLocation(), entity, range, damage,
                 playerFriendly ?
                 (e) -> !(e instanceof Player || e == entity || e.isDead()) :
@@ -58,7 +57,7 @@ public class Explosion {
     }
 
     public Explosion(IGame game, @NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage,
-                     Predicate<Entity> filter, ArrayList<GameEffectParameters> effects) {
+                     Predicate<Entity> filter, List<GameEffectParameters> effects) {
         this.game = game;
         this.explosionLoc = explosionLoc;
         this.sourceEntity = sourceEntity;
@@ -77,7 +76,7 @@ public class Explosion {
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
             if (filter.test(ent) && !GamePlayer.isPlayerGhost(ent)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
-                IGameLivingEntity livingEnt = ShotcaveGameManager.getGameLivingEntityStatic(ent);
+                IGameLivingEntity livingEnt = GameManager.getGameLivingEntityStatic(ent);
 
                 if (livingEnt != null) {
                     livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);
@@ -123,7 +122,7 @@ public class Explosion {
         return damage * distFac;
     }
 
-    public ArrayList<GameEffectParameters> getEffects() {
+    public List<GameEffectParameters> getEffects() {
         return effects;
     }
 

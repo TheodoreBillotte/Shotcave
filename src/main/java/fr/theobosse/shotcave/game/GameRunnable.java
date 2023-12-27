@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.game;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
@@ -172,7 +173,7 @@ public class GameRunnable extends BukkitRunnable {
                 continue;
 
             // Update entity modules
-            gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(gameEntity, new VariablesPackage(gameEntity)));
+            gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(new GameEntityEvent(gameEntity), new VariablesPackage(gameEntity)));
 
             if (gameEntity instanceof IGameAlly ally && entity.getEntity() instanceof Mob mob) {
                 IGameLivingEntity target = ShotcaveGameManager.getGameLivingEntityStatic(mob.getTarget());

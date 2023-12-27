@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
@@ -66,7 +67,8 @@ public class LeapEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        IGameConfigurableEntity gameEntity = event.getGameEntity();
         IDataContainer data = gameEntity.getDataContainer();
         if (gameEntity.getEntity().getTicksLived() % cooldown == 0)
             data.setBoolean("can-leap", true);
@@ -84,11 +86,11 @@ public class LeapEntityModule extends GameEntityUpdateModule {
         data.setBoolean("can-leap", false);
         entity.setVelocity(target.getLocation().clone().add(0, entityHeight, 0).subtract(location).toVector().normalize().multiply(entityVelocity));
 
-        GameMath math = new GameMath(gameEntity.getGame());
+        GameMath math = new GameMath(event.getGame());
         int spiderToSpawn = math.randInt(amount);
         for (int i = 0; i < spiderToSpawn; i++) {
             Location spawnLoc = entity.getLocation().clone().add(spawnOffset);
-            IGameConfigurableEntity spider = mobToSpawn.spawn(spawnLoc, gameEntity.getGame(), false, gameEntity, gameEntity.isImportant());
+            IGameConfigurableEntity spider = mobToSpawn.spawn(spawnLoc, event.getGame(), false, gameEntity, gameEntity.isImportant());
             Mob spiderMob = (Mob) spider.getEntity();
             spiderMob.setVelocity(target.getLocation().clone().add(0, spawnedHeight, 0).subtract(location).toVector().normalize().multiply(spawnedVelocity));
             spiderMob.setTarget(target);

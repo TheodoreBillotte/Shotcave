@@ -1,9 +1,9 @@
 package fr.theobosse.shotcave.object.entity.module.meta;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
@@ -58,12 +58,12 @@ public class AngryEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
-        IDataContainer data = gameEntity.getDataContainer();
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        IDataContainer data = event.getGameEntity().getDataContainer();
         if (!isAngry(data))
             return;
 
-        moduleContainer.getUpdateModules().forEach(module -> module.onUpdate(gameEntity, variablesPackage));
+        moduleContainer.getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage));
     }
 
     @Override

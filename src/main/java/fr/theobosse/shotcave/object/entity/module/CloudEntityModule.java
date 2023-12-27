@@ -1,8 +1,9 @@
 package fr.theobosse.shotcave.object.entity.module;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.IDataContainer;
-import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.EntityUtil;
@@ -57,7 +58,8 @@ public class CloudEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        IGameEntity gameEntity = event.getGameEntity();
         IDataContainer dataManager = gameEntity.getDataContainer();
         Entity entity = gameEntity.getEntity();
 

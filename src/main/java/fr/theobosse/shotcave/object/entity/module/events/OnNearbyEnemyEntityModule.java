@@ -1,8 +1,10 @@
 package fr.theobosse.shotcave.object.entity.module.events;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEnemy;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -32,7 +34,8 @@ public class OnNearbyEnemyEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        IGameConfigurableEntity gameEntity = event.getGameEntity();
         if (cooldown > 0 && gameEntity.getEntity().getTicksLived() % cooldown != 0)
             return;
         IGameEnemy ally = GameUtil.getNearestAttackableEnemy(gameEntity.getEntity(), range);

@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
@@ -51,7 +52,8 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        IGameConfigurableEntity gameEntity = event.getGameEntity();
         if (gameEntity.getEntity().getTicksLived() >= getLifespan(gameEntity))
             gameEntity.remove();
     }

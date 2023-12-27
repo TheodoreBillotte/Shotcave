@@ -8,12 +8,10 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
-public abstract class GameEntityModule {
-
-    private final ConfigurationContext section;
+public abstract class GameEntityModule extends GameEntityAction {
 
     public GameEntityModule(ConfigurationContext section) {
-        this.section = section;
+        super(section);
     }
 
       ///////////////////////////
@@ -25,20 +23,4 @@ public abstract class GameEntityModule {
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {}
     public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event, VariablesPackage variablesPackage) {}
     public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event, VariablesPackage variablesPackage) {}
-
-      ///////////////////////////
-     //     GETTER/SETTER     //
-    ///////////////////////////
-
-    public Entity getSpawnedEntity(EntityType type, Location location) { return null; }
-
-    public ConfigurationContext getSection() {
-        return section;
-    }
-
-       //////////////////////////////
-     //     ABSTRACT METHODS     //
-    /////////////////////////////
-
-    abstract public void onLoad();
 }

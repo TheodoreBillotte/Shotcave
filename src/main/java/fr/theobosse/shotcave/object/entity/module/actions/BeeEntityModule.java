@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
@@ -57,7 +58,8 @@ public class BeeEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        IGameConfigurableEntity gameEntity = event.getGameEntity();
         if (!(gameEntity.getEntity() instanceof Bee bee)) return;
         if (bee.getTarget() instanceof Player) return;
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(bee, gameEntity.getMobConfig().getRange());

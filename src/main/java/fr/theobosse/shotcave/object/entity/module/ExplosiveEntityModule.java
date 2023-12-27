@@ -1,13 +1,14 @@
 package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
-import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.manager.ChemistryManager;
@@ -46,11 +47,12 @@ public class ExplosiveEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
         if (activateRadius == 0.0)
             return;
+        IGameEntity gameEntity = event.getGameEntity();
         Entity entity = gameEntity.getEntity();
-        if (entity.getTicksLived() % 20 != 0 || (!(gameEntity instanceof IGameLivingEntity gameLivingEntity)))
+        if (entity.getTicksLived() % 20 != 0 || (!(event instanceof IGameLivingEntity gameLivingEntity)))
             return;
 
         IGameAlly ally = GameUtil.getNearestAttackableAlly(entity, explosionRange);

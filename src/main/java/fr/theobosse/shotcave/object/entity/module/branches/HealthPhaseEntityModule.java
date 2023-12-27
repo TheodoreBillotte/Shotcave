@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.branches;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
@@ -123,10 +124,11 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        IGameConfigurableEntity gameEntity = event.getGameEntity();
         int currentPhase = getPhase(gameEntity);
 
-        moduleContainers.get(currentPhase).getUpdateModules().forEach(module -> module.onUpdate(gameEntity, variablesPackage));
+        moduleContainers.get(currentPhase).getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage));
     }
 
     public int getPhase(IGameConfigurableEntity gameEntity) {

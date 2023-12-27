@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.object.weapon.projectile_gun.summoner_gun;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.manager.MobConfigManager;
-import fr.theobosse.shotcave.object.entity.module.LifespanEntityModule;
+import fr.theobosse.shotcave.object.entity.module.actions.LifespanEntityModule;
 import fr.theobosse.shotcave.object.weapon.projectile_gun.ProjectileGun;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;

@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.branches;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.object.IDataContainer;
@@ -57,7 +58,8 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        IGameConfigurableEntity gameEntity = event.getGameEntity();
         IDataContainer data = gameEntity.getDataContainer();
         int currentPhase = getPhase(data);
         Tuple<ModuleContainer, Integer> phase = this.moduleContainers.get(currentPhase);
@@ -68,7 +70,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
             moduleContainers.get(currentPhase).getA().getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity), variablesPackage));
         }
 
-        moduleContainers.get(currentPhase).getA().getUpdateModules().forEach(module -> module.onUpdate(gameEntity, variablesPackage));
+        moduleContainers.get(currentPhase).getA().getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage));
     }
 
     @Override

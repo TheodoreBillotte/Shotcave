@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.object.entity.module.branches;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
-import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
@@ -58,7 +58,7 @@ public class BranchEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getUpdateModules().forEach(module -> module.onUpdate(gameEntity, variablesPackage)));
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage)));
     }
 }

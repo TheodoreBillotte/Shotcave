@@ -1,15 +1,12 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.manager.GameEntityModuleManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
-import fr.theobosse.shotcave.object.entity.module.EquipmentEntityModule;
+import fr.theobosse.shotcave.object.entity.module.actions.EquipmentEntityModule;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.SkullCreator;
-import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.menu.*;
 import org.bukkit.Material;
@@ -21,7 +18,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector2i;
 
 import java.util.ArrayList;
 import java.util.List;

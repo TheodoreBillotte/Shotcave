@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.object.entity.module.events;
 
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
@@ -38,7 +37,7 @@ public class OnRetargetEntityModule extends GameEntityModule {
         contextVariables.setValue("event_target_name", () -> event.getTarget().getName());
 
         variablesPackage.addLocalVariable(contextVariables);
-        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameLivingEntity()), variablesPackage));
+        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
         variablesPackage.popLocalVariable();
     }
 }

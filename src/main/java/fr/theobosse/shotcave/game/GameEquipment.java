@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.game;
 
 import fr.theobosse.shotcave.api.game.IGameEquipment;
-import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.game.loot.LootTableManager;
 import fr.theobosse.shotcave.object.weapon.WeaponSlot;
 import org.bukkit.configuration.ConfigurationSection;

@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.object.entity.module.events;
 
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
@@ -23,6 +22,6 @@ public class OnDeathEntityModule extends GameEntityModule {
 
     @Override
     public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
-        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameLivingEntity()), variablesPackage));
+        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
     }
 }

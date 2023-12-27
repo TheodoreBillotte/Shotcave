@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.api.object.entity;
 
+import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
-import fr.theobosse.shotcave.api.chemistry.Element;
-import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.object.armor.Armor;

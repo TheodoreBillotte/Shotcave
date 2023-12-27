@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.ui.menu;
 
 import fr.theobosse.shotcave.tool.LoggerUtil;
-import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;

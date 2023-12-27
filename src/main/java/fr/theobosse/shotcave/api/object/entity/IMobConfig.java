@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.api.object.entity;
 
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
-import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
-import fr.theobosse.shotcave.api.chemistry.Element;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
+import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;

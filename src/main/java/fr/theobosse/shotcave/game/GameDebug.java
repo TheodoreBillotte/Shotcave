@@ -4,12 +4,12 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.game.GameStartEvent;
 import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.GameState;
-import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Player;
 
 import java.util.logging.Level;
 

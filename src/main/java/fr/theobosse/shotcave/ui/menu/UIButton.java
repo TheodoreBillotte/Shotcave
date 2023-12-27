@@ -2,7 +2,6 @@ package fr.theobosse.shotcave.ui.menu;
 
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.joml.Vector2i;
 
 public class UIButton extends UIArea {
     private Runnable onClick;

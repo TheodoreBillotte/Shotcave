@@ -1,9 +1,6 @@
 package fr.theobosse.shotcave.tool;
 
-import org.bukkit.entity.Player;
-
 import java.util.Random;
-import java.util.logging.Logger;
 
 public class AmountRange {
     private final GameMath math;

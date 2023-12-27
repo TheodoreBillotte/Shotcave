@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.object.entity.module.events;
 
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
@@ -45,7 +44,7 @@ public class OnDamagedEntityModule extends GameEntityModule {
         contextVariables.setValue("event_reason", () -> event.getReason().name());
 
         variablesPackage.addLocalVariable(contextVariables);
-        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(event.getGameLivingEntity()), variablesPackage));
+        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
         variablesPackage.popLocalVariable();
     }
 }

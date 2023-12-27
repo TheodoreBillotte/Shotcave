@@ -2,17 +2,10 @@ package fr.theobosse.shotcave.ui.menu;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.tool.GameUtil;
-import fr.theobosse.shotcave.tool.LoggerUtil;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.concurrent.atomic.AtomicReference;
 
 public class UIAnimatedTabber extends UITabber {
     private UIArea bigTab;

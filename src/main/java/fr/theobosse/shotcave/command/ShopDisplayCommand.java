@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.command;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.manager.GameManager;
-import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
+import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.tool.Configs;
+import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;

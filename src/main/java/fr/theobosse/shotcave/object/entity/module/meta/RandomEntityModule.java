@@ -1,6 +1,6 @@
-package fr.theobosse.shotcave.object.entity.module.branches;
+package fr.theobosse.shotcave.object.entity.module.meta;
 
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
 import fr.theobosse.shotcave.tool.GameMath;
@@ -28,11 +28,11 @@ public class RandomEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
         GameMath gameMath = new GameMath(event.getGame());
         if (gameMath.randInt(0, 100) > probability.get(variablesPackage))
             return;
 
-        moduleContainer.getModules().forEach(module -> module.onSpawn(event, variablesPackage));
+        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
     }
 }

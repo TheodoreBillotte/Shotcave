@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.object;
 
+import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
-import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.game.GamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;

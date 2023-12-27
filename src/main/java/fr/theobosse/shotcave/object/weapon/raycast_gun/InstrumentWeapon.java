@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.object.weapon.raycast_gun;
 
-import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.sound.MusicPlayer;
+import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;

@@ -1,8 +1,6 @@
 package fr.theobosse.shotcave.variables.types;
 
-import fr.theobosse.shotcave.variables.VariableParser;
 import fr.theobosse.shotcave.variables.VariablesPackage;
-import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector3i;
 

@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.event;
 
-import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
+import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

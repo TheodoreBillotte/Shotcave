@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.branches;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.event.entities.living_entity.*;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
@@ -49,12 +48,12 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
         event.getGameEntity().getEntity().setTicksLived(1);
         setPhase(data, 0);
 
-        moduleContainers.get(0).getA().getModules().forEach(module -> module.onSpawn(event, variablesPackage));
+        moduleContainers.get(0).getA().getModules().forEach(module -> module.action(event, variablesPackage));
     }
 
     @Override
@@ -67,7 +66,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
         if (gameEntity.getEntity().getTicksLived() % phase.getB() == 0) {
             currentPhase = (currentPhase + 1) % moduleContainers.size();
             setPhase(data, currentPhase);
-            moduleContainers.get(currentPhase).getA().getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity), variablesPackage));
+            moduleContainers.get(currentPhase).getA().getModules().forEach(module -> module.action(event, variablesPackage));
         }
 
         moduleContainers.get(currentPhase).getA().getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage));

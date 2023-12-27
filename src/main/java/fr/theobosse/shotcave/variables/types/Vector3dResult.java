@@ -3,7 +3,6 @@ package fr.theobosse.shotcave.variables.types;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector3d;
-import org.joml.Vector3i;
 
 public class Vector3dResult {
     private DoubleResult rawValueX;

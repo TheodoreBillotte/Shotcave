@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.tool.ItemBuilder;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
@@ -37,7 +37,7 @@ public class ItemDisplayEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
         if (!(event.getGameEntity().getEntity() instanceof ItemDisplay display))
             return;
 

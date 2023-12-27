@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
@@ -30,7 +30,7 @@ public class SpawnEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
         IMobConfig mobToSpawn = this.mobToSpawn.get(variablesPackage);
         if (mobToSpawn == null || !(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
             return;

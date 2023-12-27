@@ -4,7 +4,6 @@ import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.variables.types.*;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
-import org.checkerframework.checker.units.qual.A;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 import org.joml.Vector3i;

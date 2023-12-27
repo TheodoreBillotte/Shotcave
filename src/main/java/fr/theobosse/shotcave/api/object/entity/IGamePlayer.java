@@ -2,10 +2,10 @@ package fr.theobosse.shotcave.api.object.entity;
 
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.game.PlayerState;
+import fr.theobosse.shotcave.api.game.death.ICorpse;
 import fr.theobosse.shotcave.exception.CannotWearArmorException;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.object.armor.ArmorSlot;
-import fr.theobosse.shotcave.api.game.death.ICorpse;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;

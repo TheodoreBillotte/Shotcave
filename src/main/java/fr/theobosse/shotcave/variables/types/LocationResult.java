@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.variables.types;
 
-import com.google.errorprone.annotations.Var;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

@@ -1,12 +1,12 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.manager.ArmorManager;
+import fr.theobosse.shotcave.object.entity.module.tools.CooldownTask;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.DisplayText;
@@ -32,7 +32,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
         Entity entity = event.getGameEntity().getEntity();
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         entity.setTicksLived(1);
@@ -41,21 +41,13 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
 
         int lifespan = this.lifespan.get(variablesPackage);
 
-        if (gameEntity instanceof IGameAlly ally && ally.getSummoner() != null) {
-            setLifespan(ally, lifespan + (int) (ArmorManager.getSummonLifeDuration(ally.getSummoner()) * lifespan / 100D));
-        } else {
-            setLifespan(event.getGameEntity(), lifespan);
-        }
+        if (gameEntity instanceof IGameAlly ally && ally.getSummoner() != null)
+            lifespan += (int) (ArmorManager.getSummonLifeDuration(ally.getSummoner()) * lifespan / 100D);
+        setLifespan(gameEntity, lifespan);
 
         DisplayText.spawnFollowingText(gameEntity, new Vector3d(0, height, 0), getFormattedTimeLeft(gameEntity, 0), as ->
                 as.setCustomName(getFormattedTimeLeft(gameEntity, entity.getTicksLived())));
-    }
-
-    @Override
-    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
-        IGameConfigurableEntity gameEntity = event.getGameEntity();
-        if (gameEntity.getEntity().getTicksLived() >= getLifespan(gameEntity))
-            gameEntity.remove();
+        new CooldownTask(gameEntity::remove, lifespan);
     }
 
     private String getFormattedTimeLeft(IGameConfigurableEntity entity, int ticks) {

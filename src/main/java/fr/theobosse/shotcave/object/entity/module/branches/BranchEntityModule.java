@@ -61,4 +61,9 @@ public class BranchEntityModule extends GameEntityUpdateModule {
     public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
         branches.forEach(branch -> branch.getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage)));
     }
+
+    @Override
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.getModules().forEach(module -> module.action(event, variablesPackage)));
+    }
 }

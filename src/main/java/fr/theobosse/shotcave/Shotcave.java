@@ -17,15 +17,15 @@ import fr.theobosse.shotcave.generation.roomblock.ShopDisplayBlock;
 import fr.theobosse.shotcave.generation.roomblock.SkullBlock;
 import fr.theobosse.shotcave.generation.roomblock.SpawnerBlock;
 import fr.theobosse.shotcave.manager.*;
+import fr.theobosse.shotcave.object.entity.module.*;
 import fr.theobosse.shotcave.object.entity.module.actions.*;
 import fr.theobosse.shotcave.object.entity.module.branches.BranchEntityModule;
 import fr.theobosse.shotcave.object.entity.module.branches.HealthPhaseEntityModule;
-import fr.theobosse.shotcave.object.entity.module.branches.RandomEntityModule;
-import fr.theobosse.shotcave.object.entity.module.*;
 import fr.theobosse.shotcave.object.entity.module.branches.TimePhaseEntityModule;
 import fr.theobosse.shotcave.object.entity.module.events.*;
 import fr.theobosse.shotcave.object.entity.module.meta.AngryEntityModule;
 import fr.theobosse.shotcave.object.entity.module.meta.DelayEntityModule;
+import fr.theobosse.shotcave.object.entity.module.meta.RandomEntityModule;
 import fr.theobosse.shotcave.object.lootcrate.LootCrateManager;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.translation.Text;
@@ -159,10 +159,12 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         // PHASES
         GameEntityModuleManager.addModuleStatic("time-phases", TimePhaseEntityModule.class);
         GameEntityModuleManager.addModuleStatic("health-phases", HealthPhaseEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("branch", BranchEntityModule.class);
 
         // EVENTS
         GameEntityModuleManager.addModuleStatic("on-death", OnDeathEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-damage", OnDamageEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("on-spawn", OnSpawnEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-damage-player", OnDamagePlayerEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-damaged", OnDamagedEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-retarget", OnRetargetEntityModule.class);
@@ -184,11 +186,10 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("drop", DropEntityModule.class);
         GameEntityModuleManager.addModuleStatic("remove", RemoveEntityModule.class);
         GameEntityModuleManager.addModuleStatic("heal", HealEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("attack", DamageEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("damage", DamageEntityModule.class);
         GameEntityModuleManager.addModuleStatic("explosion", ExplosionEntityModule.class);
         GameEntityModuleManager.addModuleStatic("sound", SoundEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-ground", OnGroundEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("branch", BranchEntityModule.class);
 
         // SKILLS
         GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);

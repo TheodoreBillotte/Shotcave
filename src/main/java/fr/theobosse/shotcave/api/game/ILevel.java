@@ -1,11 +1,11 @@
 package fr.theobosse.shotcave.api.game;
 
 import fr.theobosse.shotcave.api.generation.ILevelFloor;
-import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.generation.INaturalSpawn;
 import fr.theobosse.shotcave.api.generation.WallPattern;
 import fr.theobosse.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.theobosse.shotcave.api.generation.rooms.IRoom;
+import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.joml.Vector3i;

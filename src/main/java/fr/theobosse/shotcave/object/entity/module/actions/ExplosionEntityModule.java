@@ -1,6 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.object.Explosion;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
@@ -30,7 +30,7 @@ public class ExplosionEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
         Explosion explosion = new Explosion(event.getGame(), event.getGameEntity(), range.get(variablesPackage), damage.get(variablesPackage), playerFriendly.get(variablesPackage), effects.get(variablesPackage));
         explosion.spawn();
     }

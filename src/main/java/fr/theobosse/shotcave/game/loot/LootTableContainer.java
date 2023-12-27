@@ -1,7 +1,10 @@
 package fr.theobosse.shotcave.game.loot;
 
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.loots.*;
+import fr.theobosse.shotcave.api.loots.ILootEntry;
+import fr.theobosse.shotcave.api.loots.ILootTableContainer;
+import fr.theobosse.shotcave.api.loots.IRandomLaw;
+import fr.theobosse.shotcave.api.loots.RandomType;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.game.loot.random_law.RandomLawDrop;
 import fr.theobosse.shotcave.game.loot.random_law.RandomLawWeighted;
@@ -9,7 +12,6 @@ import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 

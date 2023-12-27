@@ -1,8 +1,8 @@
 package fr.theobosse.shotcave.ui;
 
-import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.game.IGameScoreboard;
 import fr.theobosse.shotcave.api.game.ILevel;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.game.Game;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.TextUtil;

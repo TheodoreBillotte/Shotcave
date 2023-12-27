@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.object.entity.module.events;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
-import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
@@ -41,6 +40,6 @@ public class OnNearbyPlayerEntityModule extends GameEntityUpdateModule {
         if (ally == null)
             return;
 
-        moduleContainer.getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity), variablesPackage));
+        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
     }
 }

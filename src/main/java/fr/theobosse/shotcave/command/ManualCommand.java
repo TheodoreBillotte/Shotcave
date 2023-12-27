@@ -23,12 +23,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
-import java.util.function.Consumer;
 import java.util.function.Function;
-import java.util.logging.Logger;
 
 public class ManualCommand implements CommandExecutor {
 

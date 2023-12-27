@@ -1,7 +1,6 @@
 package fr.theobosse.shotcave.variables.types;
 
 import fr.theobosse.shotcave.variables.VariablesPackage;
-import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 

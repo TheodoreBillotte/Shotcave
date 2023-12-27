@@ -1,10 +1,10 @@
 package fr.theobosse.shotcave.object.armor;
 
+import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.api.object.IArmor;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.object.Ricochet;
 import fr.theobosse.shotcave.tool.*;

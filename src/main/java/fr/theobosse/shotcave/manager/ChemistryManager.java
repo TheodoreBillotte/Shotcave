@@ -4,8 +4,6 @@ import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.chemistry.*;
 import fr.theobosse.shotcave.api.manager.IChemistryManager;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.theobosse.shotcave.api.chemistry.GameEffect;
-import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
 import fr.theobosse.shotcave.chemistry.consequences.ExplosionConsequence;
 import fr.theobosse.shotcave.chemistry.consequences.RemoveEffectsConsequence;
 import fr.theobosse.shotcave.chemistry.effects.BurnEffect;

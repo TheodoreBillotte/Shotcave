@@ -1,6 +1,5 @@
 package fr.theobosse.shotcave.tests;
 
-import fr.theobosse.shotcave.tool.AmountRange;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 

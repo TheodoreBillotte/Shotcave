@@ -118,6 +118,11 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
+    public boolean canDrown() {
+        return true;
+    }
+
+    @Override
     public ArrayList<Element> getElements() {
         return null;
     }

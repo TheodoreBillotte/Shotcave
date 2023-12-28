@@ -1755,6 +1755,7 @@ SpongeBoss:
   loot-id: loot-generic
   size: 5
   is-headshottable: false
+  can-drown: false
   spawn-offset:
     offset:
       x: 0

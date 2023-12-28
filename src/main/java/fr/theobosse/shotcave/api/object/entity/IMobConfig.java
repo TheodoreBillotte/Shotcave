@@ -34,6 +34,7 @@ public interface IMobConfig {
     boolean isInvulnerable();
     boolean isSilent();
     boolean isShowHPAfterDamage();
+    boolean canDrown();
 
 
     ArrayList<Element> getElements();
@@ -59,4 +60,5 @@ public interface IMobConfig {
 
     boolean isKillOnPassengerDeath();
     ItemStack getIcon();
+
 }

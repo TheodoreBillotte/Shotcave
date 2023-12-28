@@ -36,6 +36,8 @@ public class CollectibleItem extends Collectible {
         CollectInfo collectInfo = this.giveItem(item, player);
         if (collectInfo == null)
             return false;
+
+        playEffects(player.getPlayer(), null, 0, null);
         item.remove();
         return true;
     }

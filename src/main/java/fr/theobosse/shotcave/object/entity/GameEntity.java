@@ -5,7 +5,7 @@ import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -25,7 +25,7 @@ public class GameEntity implements IGameEntity {
         if (entity == null)
             throw new NotAGameEntityException("Entity is null");
         this.data = new DataContainer(entity);
-        this.game = GameManager.getGameStatic(data.getString("game"));
+        this.game = ShotcaveGameManager.getGameStatic(data.getString("game"));
 
         if (game == null)
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");

@@ -4,11 +4,12 @@ import fr.theobosse.shotcave.api.event.player.GamePlayerHitEvent;
 import fr.theobosse.shotcave.api.event.player.GamePlayerShootEvent;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.tool.ActionUtil;
 import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -18,23 +19,31 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+
+import java.util.logging.Logger;
 
 public class WeaponEvent implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     public void shoot(PlayerInteractEvent event) {
+        LoggerUtil.broadcast("event.useInteractedBlock() = " + event.useInteractedBlock() + " event.useItemInHand() = " + event.useItemInHand());
         if (event.useInteractedBlock() == Event.Result.DENY && event.useItemInHand() == Event.Result.DENY) {
             return;
         }
+        if (event.getHand().equals(EquipmentSlot.OFF_HAND))
+            return;
+//        if (event.isCancelled())
+//            return;
 
         Action action = event.getAction();
         if (!action.equals(Action.RIGHT_CLICK_AIR) && !action.equals(Action.RIGHT_CLICK_BLOCK))
             return;
 
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
 
@@ -57,7 +66,7 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
 

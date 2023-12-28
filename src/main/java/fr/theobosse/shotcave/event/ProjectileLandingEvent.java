@@ -9,7 +9,7 @@ import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.MobConfigManager;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.Location;
@@ -33,7 +33,7 @@ public class ProjectileLandingEvent implements Listener {
         LivingEntity shooter = null;
         if (projectileEntity.getShooter() instanceof LivingEntity entity)
             shooter = entity;
-        IGameEntity shooterGameEnt = GameManager.getGameEntityStatic(shooter);
+        IGameEntity shooterGameEnt = ShotcaveGameManager.getGameEntityStatic(shooter);
         if (shooterGameEnt == null)
             return;
 
@@ -57,7 +57,7 @@ public class ProjectileLandingEvent implements Listener {
         if (projData.containsDouble("damage")) {
             double damage = projData.getDouble("damage");
             Entity hitEntity = event.getHitEntity();
-            IGameEntity hitGameEnt = GameManager.getGameEntityStatic(hitEntity);
+            IGameEntity hitGameEnt = ShotcaveGameManager.getGameEntityStatic(hitEntity);
             if (hitGameEnt instanceof IGameLivingEntity hitLivingGameEnt) {
                 if (hitLivingGameEnt.isDamageInteractionLegal(shooterGameEnt, location)) {
                     hitLivingGameEnt.damage(shooterGameEnt, damage, DamageReason.PROJECTILE, location);

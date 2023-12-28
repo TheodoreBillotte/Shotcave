@@ -16,7 +16,7 @@ import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.game.death.Corpse;
 import fr.theobosse.shotcave.game.death.CorpseSummoner;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.object.armor.ArmorSlot;
@@ -82,7 +82,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public static boolean isPlayerGhost(Entity entity) {
         if (!(entity instanceof Player player))
             return false;
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         return gamePlayer != null && gamePlayer.isGhost();
     }
 
@@ -360,8 +360,10 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (equipment == null)
             throw new CannotWearArmorException("Equipment is null");
 
-        ItemStack oldArmor = getArmor(armor.getSlot(), equipment);
-        setArmor(armor.getSlot(), equipment, itemStack);
+        ItemStack oldArmor = this.getArmor(armor.getSlot(), equipment);
+        if (oldArmor != null)
+            oldArmor = oldArmor.clone();
+        this.setArmor(armor.getSlot(), equipment, itemStack);
 
         return oldArmor;
     }

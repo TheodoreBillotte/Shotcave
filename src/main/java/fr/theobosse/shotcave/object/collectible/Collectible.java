@@ -13,11 +13,10 @@ import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import org.bukkit.*;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.joml.Vector3d;
@@ -108,13 +107,13 @@ public abstract class Collectible implements ICollectible {
             return;
 
         if (droppedName != null) {
-            DisplayText.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
+            FloatingDisplay.spawnFollowingText(item, new Vector3d(0, .5, 0), "§cAmount", (armorStand) ->
                     armorStand.setCustomName(this.getDroppedName(this.getAmount(itemEntity)))
             );
         }
 
         if (getCollectMethod() != CollectMethod.INSTANT) {
-            DisplayText.spawnFollowingText(item, new Vector3d(0, .2, 0),
+            FloatingDisplay.spawnFollowingText(item, new Vector3d(0, .2, 0),
                 Text.get(
                     switch (getCollectMethod()) {
                         case SNEAK -> "ui.prompt.collect.sneak";
@@ -201,17 +200,19 @@ public abstract class Collectible implements ICollectible {
         assert world != null;
         world.spawnParticle(Particle.CRIT, location, 10);
         world.playSound(location, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        world.playSound(location, extraPickupSound, 1.0f, 1.0f);
+        if (extraPickupSound != null)
+            world.playSound(location, extraPickupSound, 1.0f, 1.0f);
 
         // Spawn floating text
-        spawnFloatingText(player, popupTextId, collectedAmount, location);
+        if (popupTextId != null)
+            spawnFloatingText(player, popupTextId, collectedAmount, location);
     }
 
     public void spawnFloatingText(Player player, String textId, int collectedAmount, Location itemLocation) {
         Vector playerDirection = player.getLocation().getDirection();
         Vector forward = new Vector(playerDirection.getX(), 0, playerDirection.getZ());
         forward.normalize().multiply(1.5);
-        DisplayText.spawnFloatingText(itemLocation.clone().add(forward), Text.format(textId, collectedAmount), 0.0, 30);
+        FloatingDisplay.spawnFloatingText(itemLocation.clone().add(forward), Text.format(textId, collectedAmount), 0.0, 30);
     }
 
     public long getCollectDelayMillis() {

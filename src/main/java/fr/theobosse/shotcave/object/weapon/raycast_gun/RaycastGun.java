@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.object.weapon.raycast_gun;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.object.weapon.bullet.RaycastTravellingBullet;
 import fr.theobosse.shotcave.translation.Text;
@@ -175,7 +175,7 @@ public class RaycastGun extends Gun {
             world.playSound(hitLocation, hitSound, 0.8f, 1f);
         } else if (entity != null) {
             // Hit entity
-            IGameLivingEntity livingTarget = GameManager.getGameLivingEntityStatic(entity);
+            IGameLivingEntity livingTarget = ShotcaveGameManager.getGameLivingEntityStatic(entity);
 
             if (livingTarget != null)
                 this.hit(shooter, livingTarget, hitLocation);

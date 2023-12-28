@@ -13,14 +13,15 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import fr.theobosse.shotcave.ui.GameScoreboard;
 import org.bukkit.*;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.Waterlogged;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
@@ -65,6 +66,7 @@ public class Game implements IGame {
     protected ArmorStand beginningStartTutorial;
     protected final GameScoreboard scoreboard;
     protected boolean queueStart;
+    protected int bossRoomWaterLevel = -1;
 
     private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
@@ -108,7 +110,7 @@ public class Game implements IGame {
         if (event.isCancelled()) return;
 
         // Register the game
-        GameManager.addGameStatic(this);
+        ShotcaveGameManager.addGameStatic(this);
     }
 
     public void generateLevel() {
@@ -197,7 +199,7 @@ public class Game implements IGame {
             dungeonStart = dungeonLoc.clone().add(startPos, 1 - startGenerator.getRoomHeight(), startPos);
             Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
                 Vector3f lobbyOffset = structure.getLobby().getSpawnOffset();
-                beginningStartTutorial = DisplayText.spawnFloatingText(
+                beginningStartTutorial = FloatingDisplay.spawnFloatingText(
                         dungeonLoc.clone().add(lobbyOffset.x + 2, lobbyOffset.y - 1, lobbyOffset.z + 2),
                         Text.get("game.nametag-start-tutorial")
                 );
@@ -205,14 +207,14 @@ public class Game implements IGame {
                 Player player = host.getPlayer();
                 if (player == null) return;
                 teleportToGameLobby(player);
-                player.setGameMode(GameMode.ADVENTURE);
+                player.setGameMode(this.getStructure().getGameMode());
             });
         });
     }
 
     private double calculateOffset() {
         IGame farthestGame = null;
-        for (IGame game : GameManager.getGamesStatic().values()) {
+        for (IGame game : ShotcaveGameManager.getGamesStatic().values()) {
             if (game == this) continue;
             if (farthestGame == null || game.getDungeonLoc().getX() > farthestGame.getDungeonLoc().getX())
                 farthestGame = game;
@@ -385,7 +387,7 @@ public class Game implements IGame {
             LoggerUtil.log(Level.SEVERE, "Failed to add player to game: " + e.getMessage());
             return;
         }
-        GameManager.addPlayerStatic(gamePlayer);
+        ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.init();
         player.getInventory().clear();
 
@@ -400,7 +402,7 @@ public class Game implements IGame {
             LoggerUtil.log(Level.SEVERE, "Failed to add spectator to game: " + e.getMessage());
             return;
         }
-        GameManager.addPlayerStatic(gamePlayer);
+        ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.enableGhostMode();
         player.getInventory().clear();
         gamePlayer.setState(PlayerState.SPECTATOR);
@@ -408,7 +410,7 @@ public class Game implements IGame {
     }
 
     protected void addGamePlayer(GamePlayer gamePlayer) {
-        GameManager.addPlayerStatic(gamePlayer);
+        ShotcaveGameManager.addPlayerStatic(gamePlayer);
         gamePlayer.init();
         players.add(gamePlayer);
         if (gamePlayer.getPlayer() != null)
@@ -438,7 +440,7 @@ public class Game implements IGame {
         if (optionalGamePlayer.isEmpty())
             return;
         IGamePlayer gamePlayer = optionalGamePlayer.get();
-        GameManager.removePlayerStatic(gamePlayer);
+        ShotcaveGameManager.removePlayerStatic(gamePlayer);
         players.remove(gamePlayer);
     }
 
@@ -453,7 +455,7 @@ public class Game implements IGame {
         ).findFirst();
         if (optionalGamePlayer.isEmpty()) return;
         IGamePlayer gamePlayer = optionalGamePlayer.get();
-        GameManager.removePlayerStatic(gamePlayer);
+        ShotcaveGameManager.removePlayerStatic(gamePlayer);
         spectators.remove(gamePlayer);
     }
 
@@ -536,7 +538,7 @@ public class Game implements IGame {
         teleportToGameLobby(player);
         this.getScoreboard().addPlayer(player);
         this.getProgressBossBar().addPlayer(player);
-        player.setGameMode(GameMode.ADVENTURE);
+        player.setGameMode(this.getStructure().getGameMode());
         return false;
     }
 
@@ -584,7 +586,7 @@ public class Game implements IGame {
         this.scoreboard.resetScoreboard(player);
 
         if (this.players.isEmpty())
-            GameManager.removeGameStatic(this);
+            ShotcaveGameManager.removeGameStatic(this);
     }
 
     public void disband(Player player) {
@@ -604,7 +606,7 @@ public class Game implements IGame {
             Text.sendMessage(receiver, "game.disband");
             teleportToMainLobby(receiver);
         });
-        GameManager.removeGameStatic(this);
+        ShotcaveGameManager.removeGameStatic(this);
     }
 
     public boolean start() {
@@ -735,7 +737,7 @@ public class Game implements IGame {
             if (player == null) return;
 
             spectator.disableGhostMode();
-            GameManager.removePlayerStatic(spectator);
+            ShotcaveGameManager.removePlayerStatic(spectator);
         });
 
         this.forAllTotalPlayers(player -> {
@@ -744,7 +746,7 @@ public class Game implements IGame {
         });
 
         this.progressBossBar.removeAll();
-        GameManager.removeGameStatic(this);
+        ShotcaveGameManager.removeGameStatic(this);
     }
 
     public void victory() {
@@ -924,7 +926,7 @@ public class Game implements IGame {
 
         addBoss(livingEntity);
         for (Entity passenger: gameEntity.getEntity().getPassengers()) {
-            IGameEntity gamePassenger = GameManager.getGameEntityStatic(passenger);
+            IGameEntity gamePassenger = ShotcaveGameManager.getGameEntityStatic(passenger);
             addAllPassengersAsBosses(gamePassenger);
         }
     }
@@ -1036,20 +1038,23 @@ public class Game implements IGame {
         remainingMobs = 0;
     }
 
-    public void spawnLobby() {
+    protected void spawnLobby() {
         Lobby lobby = structure.getLobby();
         getLevel().getGenerator().spawnRoom(this, lobby.getRandomRoom(), 0, dungeonLoc, 0, 0);
     }
 
+    @Override
     public void teleportToMainLobby(Player player) {
         player.teleport(GameConfig.getConfig().getLobby());
     }
 
+    @Override
     public void teleportToGameLobby(Player player) {
         Vector3f offset = structure.getLobby().getSpawnOffset();
         player.teleport(dungeonLoc.clone().add(offset.x, offset.y, offset.z));
     }
 
+    @Override
     public void broadcast(String message) {
         Consumer<IGamePlayer> consumer = gamePlayer -> {
             Player player = gamePlayer.getPlayer();
@@ -1060,10 +1065,12 @@ public class Game implements IGame {
         spectators.forEach(consumer);
     }
 
+    @Override
     public void sendTitle(String title, String subtitle) {
         sendTitle(title, subtitle, 10, 20 * 5, 20);
     }
 
+    @Override
     public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
         this.forAllTotalPlayers(player -> player.sendTitle(title, subtitle, fadeIn, stay, fadeOut));
     }
@@ -1073,14 +1080,51 @@ public class Game implements IGame {
         sendTitle("§l§6" + Text.format("game.level-title", level.getWorldLevelName()), "§7" + level.getWorldName());
     }
 
+    @Override
     public List<IGamePlayer> getAlivePlayers() {
         return players.stream().filter(gamePlayer -> gamePlayer.getState() == PlayerState.ALIVE).toList();
     }
 
+    @Override
     public void addMoney(int amount) {
         this.money += amount;
         this.lastCollectedMoneyAmount = amount;
         this.lastCollectedMoneyTimeMillis = System.currentTimeMillis();
+    }
+
+    @Override
+    public void setBossRoomWaterLevel(int newLevel) {
+        Cuboidi bossBounds = this.getBossRoomBounds();
+        Vector3i a = bossBounds.getA();
+        Vector3i b = bossBounds.getB();
+
+        int newY = Math.min(a.y + newLevel, b.y - 1);
+        for (int ix = a.x + 1; ix < b.x - 1; ix++) {
+            for (int iz = a.z + 1; iz < b.z - 1; iz++) {
+                for (int iy = a.y; iy < newY; iy++) {
+                    Block block = this.getStructure().getWorld().getBlockAt(ix, iy, iz);
+                    if (block.getType() == Material.AIR) {
+                        block.setType(Material.WATER);
+                    }
+                    if (block.getBlockData() instanceof Waterlogged waterlogged) {
+                        waterlogged.setWaterlogged(true);
+                        block.setBlockData(waterlogged);
+                    }
+                }
+                for (int iy = newY; iy < b.y; iy++) {
+                    Block block = this.getStructure().getWorld().getBlockAt(ix, iy, iz);
+                    if (block.getType() == Material.WATER) {
+                        block.setType(Material.AIR);
+                    }
+                    if (block.getBlockData() instanceof Waterlogged waterlogged) {
+                        waterlogged.setWaterlogged(false);
+                        block.setBlockData(waterlogged);
+                    }
+                }
+            }
+        }
+
+        this.bossRoomWaterLevel = newLevel;
     }
 
     public void subMoney(int amount) {
@@ -1136,5 +1180,10 @@ public class Game implements IGame {
     @Override
     public boolean isLootCrate(Block clickedBlock) {
         return this.getLootCrates().containsKey(clickedBlock);
+    }
+
+    @Override
+    public int getBossRoomWaterLevel() {
+        return bossRoomWaterLevel;
     }
 }

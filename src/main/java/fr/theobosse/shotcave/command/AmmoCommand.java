@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.command;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
@@ -25,7 +25,7 @@ public class AmmoCommand implements CommandExecutor {
             return false;
         }
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null) {
             commandSender.sendMessage(Text.get("command.game.not-in-game"));
             return false;

@@ -21,7 +21,6 @@ import org.bukkit.inventory.ItemStack;
  * Class that manages abstract Ammo (rather than individual items).
  */
 public class Ammo extends Collectible {
-
     public Ammo() {
         super("ammo", Material.IRON_INGOT, CollectMethod.SNEAK_OR_CLICK);
     }
@@ -97,17 +96,19 @@ public class Ammo extends Collectible {
         weaponDataContainer.setDouble("last-collected-ammo-time", System.currentTimeMillis());
         weaponDataContainer.setInt("last-collected-ammo-amount", collectedAmount);
 
-        UIManager.newNotification(player, Text.format("ammo.collected-notif", collectedAmount));
         gun.update(player.getInventory().getItemInMainHand());
 
         // Particles & Sound
-        Location playerLocation = player.getLocation();
-        player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
-        player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
-        player.getWorld().playSound(playerLocation, Sound.ITEM_ARMOR_EQUIP_IRON, 1.0f, 1.0f);
+        UIManager.newNotification(player, Text.format("ammo.collected-notif", collectedAmount));
+        playEffects(player.getPlayer(), "ammo.collected-popup", collectedAmount, Sound.ITEM_ARMOR_EQUIP_IRON);
 
-        // Spawn floating text
-        spawnFloatingText(player, "ammo.collected-popup", collectedAmount, playerLocation);
+//        Location playerLocation = player.getLocation();
+//        player.getWorld().spawnParticle(Particle.CRIT, playerLocation, 10);
+//        player.getWorld().playSound(playerLocation, Sound.ENTITY_ITEM_PICKUP, 1.0f, 1.0f);
+//        player.getWorld().playSound(playerLocation, Sound.ITEM_ARMOR_EQUIP_IRON, 1.0f, 1.0f);
+//
+//        // Spawn floating text
+//        spawnFloatingText(player, "ammo.collected-popup", collectedAmount, playerLocation);
 
         return new CollectInfo(collectedAmount);
     }

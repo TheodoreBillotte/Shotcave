@@ -3,7 +3,6 @@ package fr.theobosse.shotcave.command;
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.game.IGame;
-import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
@@ -11,22 +10,18 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ArmorManager;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import fr.theobosse.shotcave.ui.UIManager;
-import net.minecraft.world.phys.AABB;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.block.Chest;
 import org.bukkit.block.data.Waterlogged;
-import org.bukkit.block.data.type.Lantern;
-import org.bukkit.block.data.type.Slab;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -43,7 +38,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
-import javax.swing.*;
 import java.util.*;
 
 public class TestCommand implements CommandExecutor, TabCompleter {
@@ -92,7 +86,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdWaterLevel(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -129,7 +123,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdCrates(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
 
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
@@ -204,7 +198,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdCountBoss(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage("§cYou are not in a game");
             return;
@@ -258,7 +252,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdSpecs(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage("you are not in a game");
             return;
@@ -270,7 +264,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdState(Player player, String[] args) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null) {
             player.sendMessage("you are not a game player");
             return;
@@ -279,8 +273,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdGameplayers(Player player, String[] args) {
-        for (UUID uuid: GameManager.getPlayersStatic().keySet()) {
-            IGamePlayer gp = GameManager.getPlayersStatic().get(uuid);
+        for (UUID uuid: ShotcaveGameManager.getPlayersStatic().keySet()) {
+            IGamePlayer gp = ShotcaveGameManager.getPlayersStatic().get(uuid);
             player.sendMessage(" - " + gp + ", game = " + gp.getGame());
         }
     }
@@ -301,7 +295,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
                 continue;
             if (nearbyEnt == player)
                 continue;
-            IGameLivingEntity gameLivingEntity = GameManager.getGameLivingEntityStatic(livingEntity);
+            IGameLivingEntity gameLivingEntity = ShotcaveGameManager.getGameLivingEntityStatic(livingEntity);
             player.sendMessage("Effects : " + new ArrayList<>(gameLivingEntity.getEffectIds().stream().map(s -> "'" + s + "'").toList()));
         }
     }
@@ -356,7 +350,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdDisplayText(Player player, String[] args) {
-        DisplayText.spawnFloatingText(player.getLocation(), "Hello armor stand!");
+        FloatingDisplay.spawnFloatingText(player.getLocation(), "Hello armor stand!");
     }
 
     private void cmdDisplay(Player player, String[] args) {
@@ -372,7 +366,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdKey(Player player, String[] args) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
         if (gamePlayer == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
@@ -383,7 +377,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdKillBoss(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null)
             return;
 
@@ -444,7 +438,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdTpBoss(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = ShotcaveGameManager.getGameStatic(player);
         if (game == null)
             return;
 
@@ -460,7 +454,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
 
     private void cmdShoot(Player player, String[] args) {
         for (Entity entity: player.getWorld().getEntities()) {
-            IGameLivingEntity living = GameManager.getGameLivingEntityStatic(entity);
+            IGameLivingEntity living = ShotcaveGameManager.getGameLivingEntityStatic(entity);
             if (living == null)
                 continue;
             IWeapon weapon = WeaponConfigManager.getWeaponStatic(living);

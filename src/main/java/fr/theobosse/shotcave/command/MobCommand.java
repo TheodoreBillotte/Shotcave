@@ -3,7 +3,7 @@ package fr.theobosse.shotcave.command;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
 import fr.theobosse.shotcave.tool.Configs;
 import org.bukkit.command.Command;
@@ -70,7 +70,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
 
             for (int i = 1; i <= nbMobSpawned; i++) {
-                IGame game = GameManager.getGameStatic(player);
+                IGame game = ShotcaveGameManager.getGameStatic(player);
                 entity = enemy.spawn(player.getLocation(), game);
             }
             return true;

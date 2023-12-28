@@ -17,7 +17,7 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.config.GameConfig;
 import fr.theobosse.shotcave.manager.EntityManager;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
 import fr.theobosse.shotcave.object.collectible.CollectibleItem;
@@ -36,6 +36,7 @@ import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
@@ -43,7 +44,7 @@ public class GamePlayerEvent implements Listener {
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
 
@@ -64,7 +65,7 @@ public class GamePlayerEvent implements Listener {
         if (!(event.getEntity() instanceof Player player))
             return;
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
         event.setFoodLevel(20);
@@ -75,15 +76,26 @@ public class GamePlayerEvent implements Listener {
         if (!(event.getEntity() instanceof Player player))
             return;
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
         event.setCancelled(!gamePlayer.getGame().getStructure().canRegen());
     }
 
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableOffhandEvents(PlayerInteractEvent event) {
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
+        if (gamePlayer == null)
+            return;
+
+        if (event.getHand().equals(EquipmentSlot.OFF_HAND)) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onInteractWorld(PlayerInteractEvent event) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
+    public void disableIllegalInteractions(PlayerInteractEvent event) {
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
         if (gamePlayer == null || event.getClickedBlock() == null)
             return;
 
@@ -98,13 +110,13 @@ public class GamePlayerEvent implements Listener {
 
     @EventHandler
     public void disableOffHand(PlayerSwapHandItemsEvent event) {
-        if (GameManager.isGamePlayerStatic(event.getPlayer()))
+        if (ShotcaveGameManager.isGamePlayerStatic(event.getPlayer()))
             event.setCancelled(true);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void disableArmorStandInteractions(PlayerArmorStandManipulateEvent event) {
-        if (GameManager.isGamePlayerStatic(event.getPlayer()))
+        if (ShotcaveGameManager.isGamePlayerStatic(event.getPlayer()))
             event.setCancelled(true);
     }
 
@@ -113,7 +125,7 @@ public class GamePlayerEvent implements Listener {
         if (!(event.getEntity() instanceof Player player) || event.isCancelled())
             return;
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null || gamePlayer.getGame().getState().equals(GameState.IN_GAME)) return;
 
         event.setCancelled(true);
@@ -127,11 +139,11 @@ public class GamePlayerEvent implements Listener {
         String resourcePackUrl = GameConfig.getConfig().getResourcePack();
         player.setResourcePack(resourcePackUrl);
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
         IGame game = gamePlayer.getGame();
-        player.setGameMode(GameMode.ADVENTURE);
+        player.setGameMode(game.getStructure().getGameMode());
         game.getScoreboard().addPlayer(player);
         game.getProgressBossBar().addPlayer(player);
 
@@ -144,7 +156,7 @@ public class GamePlayerEvent implements Listener {
     @EventHandler
     public void gamePlayerLeaveEvent(PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
         if (gamePlayer.getGame().getState() != GameState.IN_GAME)
@@ -168,7 +180,7 @@ public class GamePlayerEvent implements Listener {
         ItemStack itemStack = event.getItemDrop().getItemStack();
         Item item = event.getItemDrop();
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
         if (gamePlayer == null)
             return;
         if (gamePlayer.isGhost()) {
@@ -209,7 +221,7 @@ public class GamePlayerEvent implements Listener {
     @EventHandler
     public void disableItemDurability(PlayerItemDamageEvent event) {
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
 
@@ -226,10 +238,10 @@ public class GamePlayerEvent implements Listener {
 
         Switch leverBlock = (Switch) block.getBlockData();
         Block behindBlock = block.getRelative(leverBlock.getFacing().getOppositeFace());
-        if (!behindBlock.getType().equals(Material.CARVED_PUMPKIN)) // PUMPKIN is the lock
+        if (!behindBlock.getType().equals(Material.CARVED_PUMPKIN)) // CARVED_PUMPKIN is the lock
             return;
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
         if (gamePlayer == null) return;
 
         IGame game = gamePlayer.getGame();

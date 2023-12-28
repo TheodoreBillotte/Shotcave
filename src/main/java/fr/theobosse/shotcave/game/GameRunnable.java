@@ -4,7 +4,7 @@ import fr.theobosse.shotcave.api.game.EndCause;
 import fr.theobosse.shotcave.api.game.ILevel;
 import fr.theobosse.shotcave.api.generation.MazeInfo;
 import fr.theobosse.shotcave.api.object.entity.*;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
@@ -174,7 +174,7 @@ public class GameRunnable extends BukkitRunnable {
             gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(gameEntity));
 
             if (gameEntity instanceof IGameAlly ally && entity.getEntity() instanceof Mob mob) {
-                IGameLivingEntity target = GameManager.getGameLivingEntityStatic(mob.getTarget());
+                IGameLivingEntity target = ShotcaveGameManager.getGameLivingEntityStatic(mob.getTarget());
                 if (target == null || target.isAlly() || target.isDead()) {
                     IGameLivingEntity newTarget = GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange());
                     if (newTarget != null)

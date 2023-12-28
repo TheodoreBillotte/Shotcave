@@ -1,5 +1,6 @@
 package fr.theobosse.shotcave.event;
 
+import com.sk89q.jchronic.tags.Scalar;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
@@ -7,8 +8,9 @@ import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.object.ShopDisplay;
 import fr.theobosse.shotcave.object.collectible.Collectible;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import jline.internal.Log;
 import org.bukkit.Sound;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -52,8 +54,6 @@ public class ItemEvent implements Listener {
         int amountMain = collectibleMain.getAmount(itemMain);
         int amountMerged = collectibleTarget.getAmount(itemTarget);
 
-        LoggerUtil.broadcast("main " + amountMain + " merged " + amountMerged);
-
         dataTarget.setInt("amount", amountMain + amountMerged);
         ItemStack itemStackTarget = itemTarget.getItemStack();
         itemStackTarget.setAmount(1);
@@ -66,7 +66,7 @@ public class ItemEvent implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void itemInteracted(PlayerInteractEvent event) {
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
 
@@ -93,6 +93,7 @@ public class ItemEvent implements Listener {
             cancelEvent = onCollectibleInteract(item, gamePlayer);
         }
 
+        LoggerUtil.broadcast("cancel = " + cancelEvent);
         event.setCancelled(cancelEvent);
     }
 
@@ -101,13 +102,12 @@ public class ItemEvent implements Listener {
         if (collectible == null)
             return false;
 
-        if (! collectible.getCollectMethod().isRightClick())
+        if (!collectible.getCollectMethod().isRightClick())
             return false;
 
         IDataContainer data = new DataContainer(item);
         if (!data.containsLong("drop-time-millis"))
             return false;
-
         if (System.currentTimeMillis() - data.getLong("drop-time-millis") <= collectible.getCollectDelayMillis())
             return false;
 
@@ -121,7 +121,7 @@ public class ItemEvent implements Listener {
             return;
 
         // Check if player is not ghost
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         if (gamePlayer != null && gamePlayer.isGhost()) {
             event.setCancelled(true);
             return;
@@ -149,6 +149,11 @@ public class ItemEvent implements Listener {
         if (collectMethod.isSneak() && !player.isSneaking()) {
             return;
         }
+        DataContainer data = new DataContainer(item);
+        if (!data.containsLong("drop-time-millis"))
+            return;
+        if (System.currentTimeMillis() - data.getLong("drop-time-millis") <= collectible.getCollectDelayMillis())
+            return;
 
         collectible.collect(event.getItem(), gamePlayer);
     }

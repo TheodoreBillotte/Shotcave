@@ -16,7 +16,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     private final String PHASE_PROPERTY = "time-phase";
 
     private final List<ModuleContainer> moduleContainers = new ArrayList<>();
-    private int phaseDelay;
+    private int phaseDelayTicks;
 
     public TimePhaseEntityModule(ConfigurationSection section) {
         super(section);
@@ -24,7 +24,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onLoad() {
-        this.phaseDelay = getSection().getInt("phase-delay", 20);
+        this.phaseDelayTicks = getSection().getInt("phase-delay", 20);
 
         moduleContainers.clear();
         for (String key : getSection().getKeys(false)) {
@@ -52,7 +52,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
         IDataContainer data = gameEntity.getDataContainer();
         int currentPhase = getPhase(data);
 
-        if (gameEntity.getEntity().getTicksLived() % phaseDelay == 0) {
+        if (gameEntity.getEntity().getTicksLived() % phaseDelayTicks == 0) {
             currentPhase = (currentPhase + 1) % moduleContainers.size();
             setPhase(data, currentPhase);
             moduleContainers.get(currentPhase).getModules().forEach(module -> module.onSpawn(new GameEntitySpawnEvent(gameEntity)));

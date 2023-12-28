@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.UUID;
 
-public class GameManager implements IGameManager {
+public class ShotcaveGameManager implements IGameManager {
 
     private static final HashMap<String, IGame> games = new HashMap<>();
     private static final HashMap<UUID, IGamePlayer> players = new HashMap<>();
@@ -25,7 +25,7 @@ public class GameManager implements IGameManager {
     }
 
     public static void removeGameStatic(IGame game) {
-        game.getPlayers().forEach(GameManager::removePlayerStatic);
+        game.getPlayers().forEach(ShotcaveGameManager::removePlayerStatic);
         game.getPlayers().clear();
         games.remove(game.getHost().getName());
     }

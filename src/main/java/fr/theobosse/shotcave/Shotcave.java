@@ -34,7 +34,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     public static Shotcave instance;
 
-    private final IGameManager gameManager = new GameManager();
+    private final IGameManager gameManager = new ShotcaveGameManager();
     private final IEntityManager entityManager = new EntityManager();
     private final IChemistryManager chemistryManager = new ChemistryManager();
     private final IGeneratorManager generatorManager = new GeneratorManager();
@@ -182,6 +182,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("sound", SoundEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-ground", OnGroundEntityModule.class);
         GameEntityModuleManager.addModuleStatic("branch", BranchEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("following-block-display", FollowingBlockDisplayEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("spawn-offset", SpawnOffsetEntityModule.class);
 
         // SKILLS
         GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);
@@ -201,7 +203,9 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("speed", SpeedEntityModule.class);
         GameEntityModuleManager.addModuleStatic("equipment", EquipmentEntityModule.class);
         GameEntityModuleManager.addModuleStatic("adaptive", AdaptiveEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("boss-room-water-level", BossRoomWaterLevelEntityModule.class);
         GameEntityModuleManager.addModuleStatic("test", TestEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("remove-entites", RemoveEntityModule.class);
 
         // LOAD
         GameEntityModuleManager.load();

@@ -1,7 +1,7 @@
 package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -15,7 +15,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 
 public class GhostEvent implements Listener {
     private static boolean isGhost(Player player) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
         return gamePlayer != null && gamePlayer.isGhost();
     }
 

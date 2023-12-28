@@ -1,48 +1,3 @@
-manual:
-  body:
-    header:
-      type: AREA
-      rect: 0,0,9,1
-      button_weapons:
-        type: BUTTON
-        item:
-          material: WOODEN_HOE
-        rect: 0,0
-        on_click: navigator.setTab(0)
-      button_armors:
-        type: BUTTON
-        rect: 1,0
-        on_click: navigator.setTab(1)
-      button_enemies:
-        type: BUTTON
-        rect: 2,0
-        on_click: navigator.setTab(2)
-    viewer:
-      type: TABBER
-      rect: 0,1,9,4
-      tabs:
-        weapons:
-          type: AREA
-          rect: 0,0,9,4
-        armors:
-          type: AREA
-          rect: 0,0,9,4
-        enemies:
-          type: AREA
-          rect: 0,0,9,4
-    footer:
-      type: TABBER
-      rect: 0,5,9,1
-      prev_button:
-        type: BUTTON
-        rect: 4,0
-        on_click: viewer.getTab.asType(TABBER).prev
-      next_button:
-        type: BUTTON
-        rect: 6,0
-        on_click: viewer.getTab.asType(TABBER).next
-
-
 weapons:
   guns:
     - Darter
@@ -175,11 +130,12 @@ entities:
   #  - BatEnemy
   #  - WitchEnemy
 
-#  - GlowSquid
-#  - Squid
-#  - Guardian
-#  - Drowned
-#  - LaserDolphin
+  w3:
+    - GlowSquid
+    - Squid
+    - Guardian
+    - Drowned
+    - LaserDolphin
 #
 #  - MagmaCubeSmall
 #  - MagmaCube
@@ -190,8 +146,54 @@ entities:
 #
 #  - ShopKeeper
 #
-#  - SpiderMate
-#  - SuperWolf
-#  - SuperPufferfish
-#  - SuperHusk
-#  - SuperSilverfish
+  allies:
+    - SuperSilverfish
+#    - SuperPufferfish
+    - SuperWolf
+    - SuperHusk
+    - SpiderMate
+
+
+#manual:
+#  body:
+#    header:
+#      type: AREA
+#      rect: 0,0,9,1
+#      button_weapons:
+#        type: BUTTON
+#        item:
+#          material: WOODEN_HOE
+#        rect: 0,0
+#        on_click: navigator.setTab(0)
+#      button_armors:
+#        type: BUTTON
+#        rect: 1,0
+#        on_click: navigator.setTab(1)
+#      button_enemies:
+#        type: BUTTON
+#        rect: 2,0
+#        on_click: navigator.setTab(2)
+#    viewer:
+#      type: TABBER
+#      rect: 0,1,9,4
+#      tabs:
+#        weapons:
+#          type: AREA
+#          rect: 0,0,9,4
+#        armors:
+#          type: AREA
+#          rect: 0,0,9,4
+#        enemies:
+#          type: AREA
+#          rect: 0,0,9,4
+#    footer:
+#      type: TABBER
+#      rect: 0,5,9,1
+#      prev_button:
+#        type: BUTTON
+#        rect: 4,0
+#        on_click: viewer.getTab.asType(TABBER).prev
+#      next_button:
+#        type: BUTTON
+#        rect: 6,0
+#        on_click: viewer.getTab.asType(TABBER).next

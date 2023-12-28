@@ -1,6 +1,9 @@
 package fr.theobosse.shotcave.object.entity.module;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IMobConfig;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
@@ -11,8 +14,9 @@ import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
 import org.joml.Vector2i;
 
-public class SpawnEntityModule extends GameEntityUpdateModule {
+import java.util.ArrayList;
 
+public class SpawnEntityModule extends GameEntityUpdateModule {
     private IMobConfig mobToSpawn;
     private Vector2i amount;
     private boolean isSpawnedImportant;

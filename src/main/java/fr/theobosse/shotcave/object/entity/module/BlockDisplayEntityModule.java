@@ -7,6 +7,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
 import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
 
@@ -14,6 +15,7 @@ public class BlockDisplayEntityModule extends GameEntityModule {
     private Material material;
     private Vector3f translation;
     private Vector3f scale;
+    private Display.Billboard billboard;
     private boolean visible;
 
     public BlockDisplayEntityModule(ConfigurationSection section) {
@@ -26,6 +28,7 @@ public class BlockDisplayEntityModule extends GameEntityModule {
         this.translation = ConfigUtils.getVector3f(getSection().getConfigurationSection("translation"));
         this.scale = ConfigUtils.getVector3f(getSection().getConfigurationSection("scale"));
         this.visible = getSection().getBoolean("visible", true);
+        this.billboard = Display.Billboard.valueOf(getSection().getString("billboard", "FIXED").toUpperCase());
     }
 
     @Override
@@ -44,5 +47,6 @@ public class BlockDisplayEntityModule extends GameEntityModule {
                 )
         );
         display.setVisibleByDefault(visible);
+        display.setBillboard(billboard);
     }
 }

@@ -32,7 +32,7 @@ public class EntityManager implements IEntityManager {
             return null;
 
         if (entity instanceof Player)
-            return GameManager.getGamePlayerStatic((Player) entity);
+            return ShotcaveGameManager.getGamePlayerStatic((Player) entity);
 
         IMobConfig configEnemy = MobConfigManager.getMobConfigStatic(entity);
         if (configEnemy == null) {
@@ -47,7 +47,7 @@ public class EntityManager implements IEntityManager {
         DataContainer data = new DataContainer(entity);
 
         try {
-            if (GameManager.getGameStatic(data.getString("game")) == null)
+            if (ShotcaveGameManager.getGameStatic(data.getString("game")) == null)
                 return null;
             if (configEnemy.getMaxHealth() != -1 && entity instanceof LivingEntity)
                 if (configEnemy.isEnemy())
@@ -75,7 +75,7 @@ public class EntityManager implements IEntityManager {
             return null;
 
         if (entity instanceof Player)
-            return GameManager.getGamePlayerStatic((Player) entity);
+            return ShotcaveGameManager.getGamePlayerStatic((Player) entity);
 
         IMobConfig configEnemy = MobConfigManager.getMobConfigStatic(entity);
         if (configEnemy == null) {

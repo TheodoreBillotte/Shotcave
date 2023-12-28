@@ -13,7 +13,7 @@ import fr.theobosse.shotcave.game.loot.LootTableManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.MobConfigManager;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.object.entity.GameLivingEntity;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -182,7 +182,7 @@ public class MobConfig implements IMobConfig {
         }
 
         if (entity instanceof Player)
-            return (IGameConfigurableEntity) GameManager.getGameEntityStatic(entity);
+            return (IGameConfigurableEntity) ShotcaveGameManager.getGameEntityStatic(entity);
 
 
         ///////////////////////////////////////////////////

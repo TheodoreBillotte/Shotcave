@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Transformation;
@@ -15,6 +16,7 @@ public class ItemDisplayEntityModule extends GameEntityModule {
     private ItemStack item;
     private Vector3f translation;
     private Vector3f scale;
+    private Display.Billboard billboard;
     private boolean visible;
 
     public ItemDisplayEntityModule(ConfigurationSection section) {
@@ -31,6 +33,7 @@ public class ItemDisplayEntityModule extends GameEntityModule {
         this.translation = ConfigUtils.getVector3f(section.getConfigurationSection("translation"));
         this.scale = ConfigUtils.getVector3f(section.getConfigurationSection("scale"));
         this.visible = section.getBoolean("visible", true);
+        this.billboard = Display.Billboard.valueOf(section.getString("billboard", "FIXED").toUpperCase());
     }
 
     @Override
@@ -48,5 +51,6 @@ public class ItemDisplayEntityModule extends GameEntityModule {
                 )
         );
         display.setVisibleByDefault(visible);
+        display.setBillboard(billboard);
     }
 }

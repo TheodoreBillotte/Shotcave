@@ -8,7 +8,7 @@ import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.joml.Vector2d;
@@ -40,7 +40,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
             setLifespan(event.getGameEntity(), lifespan);
         }
 
-        DisplayText.spawnFollowingText(gameEntity, new Vector3d(0, height, 0), getFormattedTimeLeft(gameEntity, 0), as ->
+        FloatingDisplay.spawnFollowingText(gameEntity, new Vector3d(0, height, 0), getFormattedTimeLeft(gameEntity, 0), as ->
                 as.setCustomName(getFormattedTimeLeft(gameEntity, entity.getTicksLived())));
     }
 

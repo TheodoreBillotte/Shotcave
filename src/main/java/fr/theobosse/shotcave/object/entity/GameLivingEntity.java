@@ -29,7 +29,7 @@ import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -530,7 +530,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             entity.getWorld().spawnParticle(Particle.CRIT, ptcLoc, 12, 0, 0, 0, 0.4);
             floatingTextPrefix = "§l§6";
         }
-        DisplayText.spawnFloatingText(loc, floatingTextPrefix + Math.round(amount), 1.0, 10);
+        FloatingDisplay.spawnFloatingText(loc, floatingTextPrefix + Math.round(amount), 1.0, 10);
 
         if (this.getMobConfig().isShowHPAfterDamage() && !isShowHealth()) {
             setShowHealth(true);
@@ -620,7 +620,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             // Use an armor stand to show invisible mobs' HP
             LivingEntity livingEntity = this.getLivingEntity();
             livingEntity.setInvisible(true);
-            DisplayText.spawnFollowingText(this, new Vector3d(0, livingEntity.getHeight(), 0), " ",
+            FloatingDisplay.spawnFollowingText(this, new Vector3d(0, livingEntity.getHeight(), 0), " ",
                     armorStand -> armorStand.setCustomName(livingEntity.getCustomName()));
         }
     }

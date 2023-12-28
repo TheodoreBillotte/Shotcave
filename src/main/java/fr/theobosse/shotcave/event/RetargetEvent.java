@@ -2,7 +2,7 @@ package fr.theobosse.shotcave.event;
 
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.theobosse.shotcave.api.object.entity.*;
-import fr.theobosse.shotcave.manager.GameManager;
+import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.GameUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
@@ -17,11 +17,11 @@ public class RetargetEvent implements Listener {
     public void onRetarget(EntityTargetLivingEntityEvent event) {
         Entity entity = event.getEntity();
         Entity target = event.getTarget();
-        IGameLivingEntity gameEntity = GameManager.getGameLivingEntityStatic(entity);
+        IGameLivingEntity gameEntity = ShotcaveGameManager.getGameLivingEntityStatic(entity);
 
         if (target == null || gameEntity == null || !gameEntity.isEnemy())
             return;
-        IGameConfigurableEntity gameEntityTarget = GameManager.getGameConfigurableEntityStatic(target);
+        IGameConfigurableEntity gameEntityTarget = ShotcaveGameManager.getGameConfigurableEntityStatic(target);
 
         if (!gameEntity.isDamageInteractionLegal(gameEntityTarget)) {
             event.setCancelled(true);

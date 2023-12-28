@@ -7,7 +7,6 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.tool.Cuboidi;
 import fr.theobosse.shotcave.tool.Recti;
-import fr.theobosse.shotcave.tool.Tuple;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.boss.BossBar;
@@ -15,7 +14,6 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 import java.util.*;
 
@@ -106,6 +104,7 @@ public interface IGame {
     void addAllEntities(List<? extends IGameEntity> entitiesList);
     void removeEntity(IGameEntity entity);
     void addMoney(int amount);
+
     void subMoney(int amount);
     void addBoss(IGameLivingEntity boss);
     void removeBoss(IGameLivingEntity boss);
@@ -131,19 +130,22 @@ public interface IGame {
     void levelCleared();
 
     Recti getBossActivationBounds();
-
     Cuboidi getBossRoomBounds();
+    int getBossRoomWaterLevel();
+    void setBossRoomWaterLevel(int newLevel);
 
     void spawnBoss();
     void nextLevel();
     void clearMobs();
+
+    void teleportToMainLobby(Player player);
+    void teleportToGameLobby(Player player);
+
     void broadcast(String message);
     void sendTitle(String title, String subtitle);
     void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut);
 
     void registerLootCrate(ILootCrate lootCrate, Block block);
-
     HashMap<Block, ILootCrate> getLootCrates();
-
     boolean isLootCrate(Block clickedBlock);
 }

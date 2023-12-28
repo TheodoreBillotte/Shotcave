@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
@@ -44,7 +44,7 @@ public class FrostEffect extends GameEffect {
         livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, durationTicks, slownessAmplifier, false, false));
 
         float width = (float) livingEntity.getWidth() + 0.1f;
-        DisplayText.spawnFollowingBlockDisplay(
+        FloatingDisplay.spawnFollowingBlockDisplay(
                 gameLivingEntity,
                 new Vector3d(0, livingEntity.getHeight()-width/2, 0),
                 Material.ICE,

@@ -289,6 +289,80 @@ aquifer_1:
     - aquifer
     - aquifer_boss_1
 
+aquifer_2:
+  world: aquifer
+  world-level-name: "3-2"
+
+  generation:
+    dungeon-rooms: 30
+    room-size: 10
+    room-height: 11
+    branch-spawn-chance: 33
+    branch-length: 3
+    main-rotation-chance: 33
+    branch-rotation-chance: 15 # 50
+    boss-room-size: 3
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
+
+  mob-spawn-chance: 4 # 3
+  boss: SpongeBoss
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - BLACK_CONCRETE
+    - SCULK
+    - WARPED_WART_BLOCK
+
+  mob-spawn-protection: 1 # rooms around the entrance
+  mobs:
+    Guardian: 50
+    Squid: 20
+    GlowSquid: 10
+    LaserDolphin: 5
+
+  rooms:
+    - aquifer
+    - aquifer_boss_1
+
+aquifer_3:
+  world: aquifer
+  world-level-name: "3-3"
+
+  generation:
+    dungeon-rooms: 30
+    room-size: 10
+    room-height: 11
+    branch-spawn-chance: 33
+    branch-length: 3
+    main-rotation-chance: 33
+    branch-rotation-chance: 15 # 50
+    boss-room-size: 3
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
+
+  mob-spawn-chance: 4 # 3
+  boss: SpongeBoss
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - BLACK_CONCRETE
+    - SCULK
+    - WARPED_WART_BLOCK
+
+  mob-spawn-protection: 1 # rooms around the entrance
+  mobs:
+    Guardian: 50
+    Squid: 20
+    GlowSquid: 10
+    LaserDolphin: 5
+
+  rooms:
+    - aquifer
+    - aquifer_boss_1
+
 
 hell_1:
   world: hell

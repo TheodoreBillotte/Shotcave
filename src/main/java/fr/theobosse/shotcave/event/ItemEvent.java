@@ -93,7 +93,6 @@ public class ItemEvent implements Listener {
             cancelEvent = onCollectibleInteract(item, gamePlayer);
         }
 
-        LoggerUtil.broadcast("cancel = " + cancelEvent);
         event.setCancelled(cancelEvent);
     }
 

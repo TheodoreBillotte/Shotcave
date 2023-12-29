@@ -29,7 +29,6 @@ public class WeaponEvent implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     public void shoot(PlayerInteractEvent event) {
-        LoggerUtil.broadcast("event.useInteractedBlock() = " + event.useInteractedBlock() + " event.useItemInHand() = " + event.useItemInHand());
         if (event.useInteractedBlock() == Event.Result.DENY && event.useItemInHand() == Event.Result.DENY) {
             return;
         }

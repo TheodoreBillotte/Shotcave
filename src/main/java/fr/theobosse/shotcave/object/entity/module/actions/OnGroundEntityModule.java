@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.tool.GameUtil;
@@ -33,5 +34,10 @@ public class OnGroundEntityModule extends GameEntityModule {
         Vector3d offset = this.offset.get(variablesPackage);
         sourceLoc.add(offset.x, offset.y, offset.z);
         entity.teleport(sourceLoc);
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        action(event, variablesPackage);
     }
 }

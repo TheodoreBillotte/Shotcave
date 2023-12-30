@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
@@ -31,5 +32,10 @@ public class SizeEntityModule extends GameEntityUpdateModule {
             slime.setSize(size.get(variablesPackage));
         if (entity instanceof Phantom phantom)
             phantom.setSize(size.get(variablesPackage));
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        action(event, variablesPackage);
     }
 }

@@ -48,7 +48,11 @@ public class IntResult {
     public int get(VariablesPackage variablesPackage) {
         if (this.cached)
             return this.cache;
-        return Integer.parseInt(VariableParser.parse(this.rawValue, variablesPackage));
+        try {
+            return Integer.parseInt(VariableParser.parse(this.rawValue, variablesPackage));
+        } catch (NumberFormatException e) {
+            return cache;
+        }
     }
 
 }

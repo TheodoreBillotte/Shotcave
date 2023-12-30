@@ -20,7 +20,7 @@ public class CooldownTask extends BukkitRunnable {
         TASKS.add(new Task(runnable, delay + currentTime));
 
         if (TASKS.size() == 1) {
-            this.runTaskTimerAsynchronously(Shotcave.instance, 0, 1);
+            this.runTaskTimer(Shotcave.instance, 0, 1);
         }
     }
 

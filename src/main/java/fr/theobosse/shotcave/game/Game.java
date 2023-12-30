@@ -32,6 +32,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2d;
 import org.joml.Vector3f;
@@ -872,15 +873,7 @@ public class Game implements IGame {
         Location levelPosition = dungeonSpawn.clone();
         levelPosition.setY(info.entrance().y + 2);
 
-        double roomSize = generator.getRoomSize() * generator.getBossRoomSize();
-        int bossRoomOffset = generator.getBossEntryOffset();
-
-        Vector2d offset = switch (bossRoomInfo.rotation()) {
-            case 0 -> new Vector2d(roomSize / 2D, roomSize - bossRoomOffset);
-            case 1 -> new Vector2d(-bossRoomOffset, roomSize / 2D);
-            case 2 -> new Vector2d(roomSize / 2D, bossRoomOffset);
-            default -> new Vector2d(roomSize - bossRoomOffset, roomSize / 2D);
-        };
+        Vector2d offset = getPlayerOffsetInBossRoom(generator, bossRoomInfo);
 
         Location loc = levelPosition.clone().add(
                 bossRoomInfo.pos().x * generator.getRoomSize() + offset.x,
@@ -890,6 +883,21 @@ public class Game implements IGame {
 
         loc.setYaw(((bossRoomInfo.rotation() + 2) % 4) * 90F);
         return loc;
+    }
+
+    @NotNull
+    private static Vector2d getPlayerOffsetInBossRoom(IDungeonGenerator generator, BossRoomInfo bossRoomInfo) {
+        double roomSize = generator.getRoomSize() * generator.getBossRoomSize();
+        int bossRoomOffset = generator.getBossEntryOffset();
+
+        Vector2d offset = switch (bossRoomInfo.rotation()) {
+            case 0 -> new Vector2d(roomSize / 2D, roomSize - bossRoomOffset);
+            case 1 -> new Vector2d(roomSize - bossRoomOffset, roomSize / 2D);
+            case 2 -> new Vector2d(roomSize / 2D, bossRoomOffset);
+            case 3 -> new Vector2d(-bossRoomOffset, roomSize / 2D);
+            default -> throw new IllegalStateException("Unexpected value: " + bossRoomInfo.rotation());
+        };
+        return offset;
     }
 
     public void spawnBoss() {

@@ -4,6 +4,10 @@ import fr.theobosse.shotcave.variables.VariableParser;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
+import javax.script.ScriptEngine;
+import javax.script.ScriptEngineManager;
+import javax.script.ScriptException;
+
 public class BooleanResult {
     private final String rawValue;
     private final boolean cached;
@@ -44,8 +48,9 @@ public class BooleanResult {
     }
 
     public boolean get(VariablesPackage variablesPackage) {
-            if (this.cached)
-                return this.cache;
-            return getBoolean(VariableParser.parse(this.rawValue, variablesPackage));
-        }
+        if (this.cached)
+            return this.cache;
+        String parsed = VariableParser.parse(this.rawValue, variablesPackage);
+        return getBoolean(parsed);
+    }
 }

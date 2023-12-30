@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameAlly;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
@@ -48,6 +49,11 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
         DisplayText.spawnFollowingText(gameEntity, new Vector3d(0, height, 0), getFormattedTimeLeft(gameEntity, 0), as ->
                 as.setCustomName(getFormattedTimeLeft(gameEntity, entity.getTicksLived())));
         new CooldownTask(gameEntity::remove, lifespan);
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        action(event, variablesPackage);
     }
 
     private String getFormattedTimeLeft(IGameConfigurableEntity entity, int ticks) {

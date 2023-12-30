@@ -35,6 +35,7 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import javax.script.ScriptEngineManager;
 import java.util.Objects;
 
 public final class Shotcave extends JavaPlugin implements IShotcave {
@@ -49,6 +50,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     private final IRoomBlockManager roomBlockManager = new RoomBlockManager();
     private final IWeaponConfigManager weaponConfigManager = new WeaponConfigManager();
     private final IGameEntityModuleManager gameEntityModuleManager = new GameEntityModuleManager();
+    private final ScriptEngineManager manager = new ScriptEngineManager(null);
 
     @Override
     public void onEnable() {
@@ -285,6 +287,10 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     @Override
     public IWeaponConfigManager getWeaponConfigManager() {
         return weaponConfigManager;
+    }
+
+    public ScriptEngineManager getManager() {
+        return manager;
     }
 
     public void load() {

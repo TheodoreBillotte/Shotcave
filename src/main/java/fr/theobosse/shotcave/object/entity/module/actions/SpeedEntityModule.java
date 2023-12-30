@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module.actions;
 
 import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
+import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
@@ -25,5 +26,10 @@ public class SpeedEntityModule extends GameEntityModule {
         if (!(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
             return;
         livingEntity.setSpeed(speed.get(variablesPackage));
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        action(event, variablesPackage);
     }
 }

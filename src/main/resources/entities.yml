@@ -179,17 +179,19 @@ ShulkerHead:
   is-headshottable: true
   requires-headshot: true
   head-size: 0.70 # 0.25
-  particle:
-    type: END_ROD
-    offset:
-      x: 0
-      y: 0.5
-      z: 0
-    location:
-      x: 0
-      y: 0.5
-      z: 0
-    count: 7
+  on-update:
+    cooldown: 5
+    particle:
+      type: END_ROD
+      offset:
+        x: 0
+        y: 0.5
+        z: 0
+      location:
+        x: 0
+        y: 0.5
+        z: 0
+      count: 7
   equipment:
     helmet:
       type: ITEM
@@ -315,7 +317,7 @@ Slime:
   on-death:
     spawn:
       mob-id: SlimeSmall
-      amount: 2~4
+      amount: {rng_2,4}
 
 SlimeBig:
   hp: 60
@@ -335,7 +337,7 @@ SlimeBig:
   on-death:
     spawn:
       mob-id: Slime
-      amount: 2~4
+      amount: {rng_2,4}
 
 MushroomGuy:
   hp: 35
@@ -496,9 +498,11 @@ ManEatingPlant:
   is-headshottable: false
   loot-id: loot-generic
 
-  particle:
-    type: SOUL_FIRE_FLAME
-    count: 10
+  on-update:
+    cooldown: 5
+    particle:
+      type: SOUL_FIRE_FLAME
+      count: 10
   on-nearby-ally:
     cooldown: 10
     range: 0.8
@@ -506,13 +510,12 @@ ManEatingPlant:
       mob-id: PlantFang
       amount: 1
     test: "{entity_name} has {entity_health}/{entity_max_health} hp"
+    broadcast: "{rng_0,100} {rng_random} new Random().nextInt(100)"
   on-damaged:
     test: "{math_{event_damage}*10} damage // {event_reason} {string_equals_{event_reason}_RAYCAST}"
+    broadcast: "{event_damage} >= 4 && (\"{event_reason}\" == \"RAYCAST\")"
   if:
     condition: xxx
-    conditions:
-      - xxx
-      - xxx
     test: "OK"
   equipment:
     helmet:
@@ -627,10 +630,10 @@ SpiderMate:
   is-enemy: false
   is-headshottable: false
   lifespan: 250
-  particle:
-    type: HEART
-#    location:
-#      y: 0.8
+  on-update:
+    cooldown: 5
+    particle:
+      type: HEART
     count: 1
   icon:
     type: ITEM
@@ -652,7 +655,7 @@ MotherSpider:
   on-death:
     spawn:
       mob-id: BabySpider
-      amount: 3~5
+      amount: {rng_3,5}
 
   icon:
     type: ITEM
@@ -759,19 +762,20 @@ DynamiteEntity:
           x: 0.6
           y: 0.6
           z: 0.6
-  delay:
-    duration: 10~30
-    explosion:
-      player-friendly: true
-      damage: 20
-      range: 5
-    remove: true
+  on-spawn:
+    delay:
+      duration: {rng_10,30}
+      explosion:
+        player-friendly: true
+        damage: 20
+        range: 5
+      remove: true
+    sound:
+      sound: ENTITY_CREEPER_PRIMED
+      volume: 1
+      pitch: 1
   on-ground:
     y: 0.1
-  sound:
-    sound: ENTITY_CREEPER_PRIMED
-    volume: 1
-    pitch: 1
   on-update:
     cooldown: 5
     branch:
@@ -849,7 +853,7 @@ MagmaCube:
   on-death:
     spawn:
       mob-id: MagmaCubeSmall
-      amount: 2~3
+      amount: {rng_2,3}
 
 Hoglin:
   hp: 50
@@ -914,17 +918,19 @@ BurningSkeletonWeak:
   knockback: 0.3
   effect:
     FIRE_RESISTANCE: 0
-  particle:
-    type: SOUL_FIRE_FLAME
-    offset:
-      x: .25
-      y: .75
-      z: .25
-    location:
-      x: 0
-      y: 2
-      z: 0
-    count: 10
+  on-update:
+    cooldown: 5
+    particle:
+      type: SOUL_FIRE_FLAME
+      offset:
+        x: .25
+        y: .75
+        z: .25
+      location:
+        x: 0
+        y: 2
+        z: 0
+      count: 10
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-generic
@@ -1049,17 +1055,28 @@ BurningSkeleton:
   damage: 7
   speed: 1.1
   knockback: 0.3
-  particle:
-    type: FLAME
-    offset:
-      x: .25
-      y: .75
-      z: .25
-    location:
-      x: 0
-      y: 2
-      z: 0
-    count: 3
+  branch:
+    PARTICLES:
+      on-update:
+        cooldown: 5
+        particle:
+          type: FLAME
+          offset:
+            x: .25
+            y: .75
+            z: .25
+          location:
+            x: 0
+            y: 2
+            z: 0
+          count: 3
+    SHOOT:
+      on-update:
+        cooldown: 15
+        shoot:
+          weapon: EnemyFireballLauncher
+          range: 30
+          rays: 6
   adaptive:
     hp: 25
   entity-type: WITHER_SKELETON
@@ -1068,12 +1085,6 @@ BurningSkeleton:
   elements: [fire]
   is-headshottable: true
   head-size: 0.5
-  on-update:
-    cooldown: 15
-    circular-shoot:
-      weapon: EnemyFireballLauncher
-      rays: 6
-      range: 30
   equipment:
     main:
       type: ITEM
@@ -1092,17 +1103,19 @@ Broodmother:
     material: PLAYER_HEAD
     # https://minecraft-heads.com/custom-heads/head/23540-blood-spider
     head-url: 8300986ed0a04ea79904f6ae53f49ed3a0ff5b1df62bba622ecbd3777f156df8
-  particle:
-    type: VILLAGER_ANGRY
-    offset:
-      x: .5
-      y: .5
-      z: .5
-    location:
-      x: 0
-      y: .25
-      z: 0
-    count: 6
+  on-update:
+    cooldown: 5
+    particle:
+      type: VILLAGER_ANGRY
+      offset:
+        x: .5
+        y: .5
+        z: .5
+      location:
+        x: 0
+        y: .25
+        z: 0
+      count: 6
   adaptive:
     hp: 25
   speed: 1.5
@@ -1130,7 +1143,7 @@ Broodmother:
   on-death:
     spawn:
       mob-id: BabySpider
-      amount: 15~20
+      amount: {rng_15,20}
 
 CorruptedMiner:
   hp: 175
@@ -1142,17 +1155,19 @@ CorruptedMiner:
     type: ITEM
     material: PLAYER_HEAD
     head-url: b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
-  particle:
-    type: VILLAGER_ANGRY
-    offset:
-      x: .25
-      y: 1
-      z: .25
-    location:
-      x: 0
-      y: 1.25
-      z: 0
-    count: 3
+  on-update:
+    cooldown: 5
+    particle:
+      type: VILLAGER_ANGRY
+      offset:
+        x: .25
+        y: 1
+        z: .25
+      location:
+        x: 0
+        y: 1.25
+        z: 0
+      count: 3
   adaptive:
     hp: 65 # the percentage of the boss hp added per player present in the game
     damage: 10
@@ -1164,20 +1179,22 @@ CorruptedMiner:
     SpawnMiners:
       spawn:
         mob-id: CorruptedSbir
-        amount: 3~5
+        amount: {rng_3,5}
         cooldown: 0
         instant-spawn: true
-      particle:
-        type: SPELL_MOB_AMBIENT
-        offset:
-          x: .25
-          y: 1
-          z: .25
-        location:
-          x: 0
-          y: 1.25
-          z: 0
-        count: 10
+      on-update:
+        cooldown: 5
+        particle:
+          type: SPELL_MOB_AMBIENT
+          offset:
+            x: .25
+            y: 1
+            z: .25
+          location:
+            x: 0
+            y: 1.25
+            z: 0
+          count: 10
       speed: 0
       on-damaged:
         cancel: true
@@ -1225,17 +1242,19 @@ CorruptedSbir:
     type: ITEM
     material: PLAYER_HEAD
     head-url: b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
-  particle:
-    type: VILLAGER_ANGRY
-    offset:
-      x: .25
-      y: 1
-      z: .25
-    location:
-      x: 0
-      y: 1.25
-      z: 0
-    count: 1
+  on-update:
+    cooldown: 5
+    particle:
+      type: VILLAGER_ANGRY
+      offset:
+        x: .25
+        y: 1
+        z: .25
+      location:
+        x: 0
+        y: 1.25
+        z: 0
+      count: 1
   adaptive:
     hp: 25
   entity-type: ZOMBIE
@@ -1478,7 +1497,7 @@ BeeQueen:
     SpawnSwarms:
       spawn:
         mob-id: BeeSwarm
-        amount: 2~5
+        amount: {rng_2,4}
         cooldown: 80
     SpawnHoneyOnPlayer:
       player-spawn:
@@ -1557,24 +1576,29 @@ SlimeSporeBoss:
     type: ITEM
     material: PLAYER_HEAD
     head-url: be72b395d063dc4fb4792119eeb4858afb5dda5c2ecd72354aba6087824d4750
-  particle:
-    type: VILLAGER_ANGRY
-    offset:
-      x: 2
-      y: 2
-      z: 2
-    location:
-      x: 0
-      y: 2
-      z: 0
-    count: 20
-  on-update:
-    cooldown: 30
-    circular-shoot:
-      weapon: SlimeShockwaveGun
-      rays: 48
-      offset:
-        y: -1.5
+  branch:
+    PARTICLES:
+      on-update:
+        cooldown: 5
+        particle:
+          type: VILLAGER_ANGRY
+          offset:
+            x: 2
+            y: 2
+            z: 2
+          location:
+            x: 0
+            y: 2
+            z: 0
+          count: 20
+    SHOOT:
+      on-update:
+        cooldown: 30
+        circular-shoot:
+          weapon: SlimeShockwaveGun
+          rays: 48
+          offset:
+            y: -1.5
   health-phases:
     100:
       player-spawn:
@@ -1616,24 +1640,29 @@ LittleSlimeSporeBoss:
     type: ITEM
     material: PLAYER_HEAD
     head-url: be72b395d063dc4fb4792119eeb4858afb5dda5c2ecd72354aba6087824d4750
-  particle:
-    type: VILLAGER_ANGRY
-    offset:
-      x: 2
-      y: 2
-      z: 2
-    location:
-      x: 0
-      y: 2
-      z: 0
-    count: 15
-  on-update:
-    cooldown: 35
-    circular-shoot:
-      weapon: SlimeShockwaveGun
-      rays: 48
-      offset:
-        y: -1.5
+  branch:
+    PARTICLES:
+      on-update:
+        cooldown: 5
+        particle:
+          type: VILLAGER_ANGRY
+          offset:
+            x: 2
+            y: 2
+            z: 2
+          location:
+            x: 0
+            y: 2
+            z: 0
+          count: 15
+    SHOOT:
+      on-update:
+        cooldown: 35
+        circular-shoot:
+          weapon: SlimeShockwaveGun
+          rays: 48
+          offset:
+            y: -1.5
   on-death:
     spawn:
       mob-id: SmallSlimeSporeBoss
@@ -1654,24 +1683,29 @@ SmallSlimeSporeBoss:
     type: ITEM
     material: PLAYER_HEAD
     head-url: be72b395d063dc4fb4792119eeb4858afb5dda5c2ecd72354aba6087824d4750
-  particle:
-    type: VILLAGER_ANGRY
-    offset:
-      x: 2
-      y: 2
-      z: 2
-    location:
-      x: 0
-      y: 2
-      z: 0
-    count: 10
-  on-update:
-    cooldown: 40
-    circular-shoot:
-      weapon: SlimeShockwaveGun
-      rays: 48
-      offset:
-        y: -1.5
+  branch:
+    PARTICLES:
+      on-update:
+        cooldown: 5
+        particle:
+          type: VILLAGER_ANGRY
+          offset:
+            x: 2
+            y: 2
+            z: 2
+          location:
+            x: 0
+            y: 2
+            z: 0
+          count: 10
+    SHOOT:
+      on-update:
+        cooldown: 40
+        circular-shoot:
+          weapon: SlimeShockwaveGun
+          rays: 48
+          offset:
+            y: -1.5
   speed: 1.5
   adaptive:
     hp: 25

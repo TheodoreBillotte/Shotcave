@@ -48,7 +48,11 @@ public class DoubleResult {
     public double get(VariablesPackage variablesPackage) {
         if (this.cached)
             return this.cache;
-        return Double.parseDouble(VariableParser.parse(this.rawValue, variablesPackage));
+        try {
+            return Double.parseDouble(VariableParser.parse(this.rawValue, variablesPackage));
+        } catch (NumberFormatException e) {
+            return cache;
+        }
     }
 
 }

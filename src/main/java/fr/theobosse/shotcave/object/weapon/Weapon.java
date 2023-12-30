@@ -80,9 +80,6 @@ public abstract class Weapon implements IWeapon {
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
 
         this.elements = ChemistryManager.getElementsStatic(section.getStringList("elements"));
-        if (Objects.equals(this.id, "PetrolTest")) {
-            LoggerUtil.broadcast("elts = " + this.elements);
-        }
         this.effects = ChemistryManager.buildEffectParameterList(section.getConfigurationSection("effects"));
 
         this.itemLore = new ItemLore();
@@ -243,16 +240,13 @@ public abstract class Weapon implements IWeapon {
     }
 
     protected void applyElementInteractions(IGameEntity attacker, IGameLivingEntity victim) {
-        LoggerUtil.broadcast("apply v");
         if (victim == null) return;
 
         victim.forAllTotalElements((victimElement) -> {
             for (Element myElement : this.getElements()) {
-                LoggerUtil.broadcast("- my " + myElement + ", their " + victimElement);
                 ChemistryManager.applyReactionStatic(victim, victimElement, myElement);
             }
         });
-        LoggerUtil.broadcast("apply ^");
     }
 
     public String getName() {

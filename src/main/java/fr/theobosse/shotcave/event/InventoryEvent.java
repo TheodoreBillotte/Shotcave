@@ -59,7 +59,6 @@ public class InventoryEvent implements Listener {
     public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
-//        LoggerUtil.broadcast("inv event : " + event.getAction());
         int slot = event.getSlot();
         int hotbarSlot = event.getHotbarButton();
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);

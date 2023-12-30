@@ -71,11 +71,14 @@ public class ChemistryManager implements IChemistryManager {
             return;
         }
 
-        addReactionStatic(
-            getElementStatic(baseReactantName), getElementStatic(outsideReactantName),
-            newReactionConsequenceList(consequencesConfig)
-        );
+        Element baseElt = getElementStatic(baseReactantName);
+        Element outsideElt = getElementStatic(outsideReactantName);
+        ArrayList<ReactionConsequence> consequences = newReactionConsequenceList(consequencesConfig);
 
+        addReactionStatic(baseElt, outsideElt, consequences);
+        if (reactionConfig.getBoolean("reciprocal", false)) {
+            addReactionStatic(outsideElt, baseElt, consequences);
+        }
     }
 
     public static void addReactionStatic(ChemistryReaction reaction) {

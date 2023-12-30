@@ -21,8 +21,8 @@ normal:
     - mushroomcave_2
     - mushroomcave_3
     - aquifer_1
-    - aquifer_1
-    - aquifer_1
+    - aquifer_2
+    - aquifer_3
     - hell_1
     - hell_2
     - hell_3
@@ -57,11 +57,12 @@ debug:
     rooms: lobby
   dungeon-size: 400
   levels:
-    - debuglevel
+    - debug_aquifer_1
   max-weapons: 3
   regeneration: false
   friendly-fire: false
   glowing: true
+  gamemode: CREATIVE
   difficulty:
     health-multiplier: 0
     damage-multiplier: 0

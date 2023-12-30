@@ -36,6 +36,7 @@ import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
@@ -81,8 +82,19 @@ public class GamePlayerEvent implements Listener {
         event.setCancelled(!gamePlayer.getGame().getStructure().canRegen());
     }
 
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableOffhandEvents(PlayerInteractEvent event) {
+        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
+        if (gamePlayer == null)
+            return;
+
+        if (event.getHand().equals(EquipmentSlot.OFF_HAND)) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onInteractWorld(PlayerInteractEvent event) {
+    public void disableIllegalInteractions(PlayerInteractEvent event) {
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
         if (gamePlayer == null || event.getClickedBlock() == null)
             return;
@@ -102,7 +114,7 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void disableArmorStandInteractions(PlayerArmorStandManipulateEvent event) {
         if (GameManager.isGamePlayerStatic(event.getPlayer()))
             event.setCancelled(true);
@@ -131,7 +143,7 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
         IGame game = gamePlayer.getGame();
-        player.setGameMode(GameMode.ADVENTURE);
+        player.setGameMode(game.getStructure().getGameMode());
         game.getScoreboard().addPlayer(player);
         game.getProgressBossBar().addPlayer(player);
 
@@ -226,7 +238,7 @@ public class GamePlayerEvent implements Listener {
 
         Switch leverBlock = (Switch) block.getBlockData();
         Block behindBlock = block.getRelative(leverBlock.getFacing().getOppositeFace());
-        if (!behindBlock.getType().equals(Material.CARVED_PUMPKIN)) // PUMPKIN is the lock
+        if (!behindBlock.getType().equals(Material.CARVED_PUMPKIN)) // CARVED_PUMPKIN is the lock
             return;
 
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());

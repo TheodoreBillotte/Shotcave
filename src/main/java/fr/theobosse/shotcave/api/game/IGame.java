@@ -6,6 +6,8 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.variables.ContextVariables;
+import fr.theobosse.shotcave.tool.Cuboidi;
+import fr.theobosse.shotcave.tool.Recti;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.boss.BossBar;
@@ -46,6 +48,8 @@ public interface IGame {
 
     Random getRandom();
 
+
+    MazeInfo getCurrentGenerationInfo();
 
     Location getDungeonLoc();
     Location getDungeonStart();
@@ -97,12 +101,18 @@ public interface IGame {
     void subRemainingMobs(int amount);
     void addPlayer(Player player);
     void addSpectator(Player player);
+
+    boolean hasPlayer(IGamePlayer gamePlayer);
+
+    boolean hasPlayer(Player player);
+
     void removePlayer(Player player);
     void removeSpectator(Player player);
     void addEntity(IGameEntity entity);
     void addAllEntities(List<? extends IGameEntity> entitiesList);
     void removeEntity(IGameEntity entity);
     void addMoney(int amount);
+
     void subMoney(int amount);
     void addBoss(IGameLivingEntity boss);
     void removeBoss(IGameLivingEntity boss);
@@ -117,6 +127,9 @@ public interface IGame {
     boolean join(Player player);
     void spectate(Player player);
     void leave(Player player);
+
+    void kick(Player player);
+
     void disband(Player player);
     boolean start();
     void restart();
@@ -126,16 +139,24 @@ public interface IGame {
     void stop();
     void stop(boolean instant);
     void levelCleared();
+
+    Recti getBossActivationBounds();
+    Cuboidi getBossRoomBounds();
+    int getBossRoomWaterLevel();
+    void setBossRoomWaterLevel(int newLevel);
+
     void spawnBoss();
     void nextLevel();
     void clearMobs();
+
+    void teleportToMainLobby(Player player);
+    void teleportToGameLobby(Player player);
+
     void broadcast(String message);
     void sendTitle(String title, String subtitle);
     void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut);
 
     void registerLootCrate(ILootCrate lootCrate, Block block);
-
     HashMap<Block, ILootCrate> getLootCrates();
-
     boolean isLootCrate(Block clickedBlock);
 }

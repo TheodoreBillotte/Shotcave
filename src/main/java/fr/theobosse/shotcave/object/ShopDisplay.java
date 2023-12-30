@@ -13,7 +13,7 @@ import fr.theobosse.shotcave.object.collectible.Collectible;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -80,8 +80,8 @@ public class ShopDisplay {
         itemData.setInt("price", price);
 
         IGameEntity gameItem = EntityManager.getGameEntityStatic(item);
-        ArmorStand nameText = DisplayText.spawnFollowingText(gameItem, new Vector3d(0, 0.65, 0), itemName);
-        ArmorStand priceText = DisplayText.spawnFollowingText(gameItem, new Vector3d(0, 0.4, 0), Text.format("money.label", price));
+        ArmorStand nameText = FloatingDisplay.spawnFollowingText(gameItem, new Vector3d(0, 0.65, 0), itemName);
+        ArmorStand priceText = FloatingDisplay.spawnFollowingText(gameItem, new Vector3d(0, 0.4, 0), Text.format("money.label", price));
         itemData.setString("name-armor-stand-id", nameText.getUniqueId().toString());
         itemData.setString("price-armor-stand-id", priceText.getUniqueId().toString());
         return gameItem;

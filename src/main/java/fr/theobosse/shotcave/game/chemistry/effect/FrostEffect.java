@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.chemistry.effects;
+package fr.theobosse.shotcave.game.chemistry.effect;
 
 import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
@@ -7,7 +7,7 @@ import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
@@ -33,9 +33,7 @@ public class FrostEffect extends GameEffect {
     }
 
     @Override
-    public void startEffect(IGameLivingEntity gameLivingEntity, int durationTicks) {
-        this.assignEffectData(gameLivingEntity, durationTicks);
-
+    public void onStart(IGameLivingEntity gameLivingEntity, int durationTicks) {
         long startTime = System.currentTimeMillis();
         long durationMillis = GameUtil.ticksToMillis(durationTicks);
 
@@ -44,7 +42,7 @@ public class FrostEffect extends GameEffect {
         livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, durationTicks, slownessAmplifier, false, false));
 
         float width = (float) livingEntity.getWidth() + 0.1f;
-        DisplayText.spawnFollowingBlockDisplay(
+        FloatingDisplay.spawnFollowingBlockDisplay(
                 gameLivingEntity,
                 new Vector3d(0, livingEntity.getHeight()-width/2, 0),
                 Material.ICE,

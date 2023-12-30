@@ -81,7 +81,7 @@ public class Explosion {
                 if (livingEnt != null) {
                     livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);
                     for (GameEffectParameters effectParam: this.effects) {
-                        livingEnt.applyEffect(effectParam.effect(), effectParam.durationTicks());
+                        livingEnt.applyEffect(effectParam);
                     }
                 }
             }

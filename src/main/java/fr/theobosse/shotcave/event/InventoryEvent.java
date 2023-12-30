@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.UIUtil;
 import fr.theobosse.shotcave.ui.UIManager;
 import fr.theobosse.shotcave.ui.menu.UIContext;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -57,11 +58,14 @@ public class InventoryEvent implements Listener {
     public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
+//        LoggerUtil.broadcast("inv event : " + event.getAction());
         int slot = event.getSlot();
         int hotbarSlot = event.getHotbarButton();
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
 
         if (gamePlayer == null || gamePlayer.isGhost())
+            return;
+        if (player.getGameMode().equals(GameMode.CREATIVE))
             return;
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
 
@@ -73,6 +77,8 @@ public class InventoryEvent implements Listener {
         Material itemMaterial = event.getCurrentItem() == null ? null : event.getCurrentItem().getType();
         boolean isDroppingWeapon = UIUtil.isDropAction(action) && (slot < maxWeapons) && itemMaterial != Material.GRAY_DYE;
         boolean isWeaponSwap = UIUtil.isHotbarAction(action) && (0 <= hotbarSlot && hotbarSlot < maxWeapons && 0 <= slot && slot < maxWeapons);
+//        boolean isPickupWeapon = UIUtil.isPickupAction(action) && (0 <= slot && slot < maxWeapons);
+//        boolean isDropWeapon = UIUtil.isPlaceAction(action) && (0 <= slot && slot < maxWeapons);
 
         if (!(isDroppingWeapon || isWeaponSwap)) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);

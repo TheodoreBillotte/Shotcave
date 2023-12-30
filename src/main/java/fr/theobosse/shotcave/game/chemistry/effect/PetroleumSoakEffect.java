@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.chemistry.effects;
+package fr.theobosse.shotcave.game.chemistry.effect;
 
 import fr.theobosse.shotcave.api.IShotcave;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
@@ -18,9 +18,7 @@ public class PetroleumSoakEffect extends GameEffect {
     }
 
     @Override
-    public void startEffect(IGameLivingEntity gameLivingEntity, int durationTicks) {
-        this.assignEffectData(gameLivingEntity, durationTicks);
-
+    public void onStart(IGameLivingEntity gameLivingEntity, int durationTicks) {
         LivingEntity livingEntity = gameLivingEntity.getLivingEntity();
         livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, durationTicks, 1, false, false));
     }

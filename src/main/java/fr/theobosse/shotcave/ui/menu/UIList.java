@@ -40,22 +40,13 @@ public class UIList extends UIElement {
     }
 
     public void addItem(UIElement item) {
-        addItem(item, false);
-    }
-    public void addItem(UIElement item, boolean print) {
-        if (print)
-            LoggerUtil.broadcast("  v cursorpos " + this.cursorPos.x + ", " + this.cursorPos.y);
         this.preUpdateCursor(item);
-        if (print)
-            LoggerUtil.broadcast("  > cursorpos " + this.cursorPos.x + ", " + this.cursorPos.y);
 
         this.items.add(item);
         this.addChild(item);
         item.setPosition(this.cursorPos);
 
         this.updateCursor(item);
-        if (print)
-            LoggerUtil.broadcast("  ^ cursorpos " + this.cursorPos.x + ", " + this.cursorPos.y);
     }
 
     private void newLine() {

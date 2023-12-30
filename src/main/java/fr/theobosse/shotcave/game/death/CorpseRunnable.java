@@ -8,7 +8,7 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -42,7 +42,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
         this.playerUUID = player.getOfflinePlayer().getUniqueId();
 
         this.armorStand = armorStand;
-        this.progressBar = DisplayText.spawnFloatingText(deathLocation.clone().add(0, -0.1, 0), " ");
+        this.progressBar = FloatingDisplay.spawnFloatingText(deathLocation.clone().add(0, -0.1, 0), " ");
 
         this.deathTime = deathTime;
         this.deathLocation = deathLocation;

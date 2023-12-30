@@ -46,6 +46,19 @@ public class EntityEvent implements Listener {
         }
     }
 
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableEntityDrowning(EntityDamageEvent event) {
+        Entity victim = event.getEntity();
+        IGameLivingEntity victimGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(victim);
+        if (victimGameEnt == null)
+            return;
+
+        if (event.getCause().equals(EntityDamageEvent.DamageCause.DROWNING) && !victimGameEnt.getMobConfig().canDrown()) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler(priority = EventPriority.LOW)
     public void entityDamaged(EntityDamageEvent event) {
         if (event.isCancelled()) return;

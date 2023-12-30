@@ -25,6 +25,19 @@ public class UIUtil {
     COLLECT_TO_CURSOR,
     UNKNOWN,
      */
+    public enum SimpleInvAction {
+        NOTHING,
+        PICKUP,
+        PLACE,
+        SWAP_WITH_CURSOR,
+        DROP,
+        MOVE_TO_OTHER_INVENTORY,
+        HOTBAR,
+        CLONE_STACK,
+        COLLECT_TO_CURSOR,
+        UNKNOWN
+    };
+
     public static boolean isDropAction(InventoryAction action) {
         return switch (action) {
             case DROP_ALL_CURSOR, DROP_ONE_CURSOR, DROP_ALL_SLOT, DROP_ONE_SLOT -> true;

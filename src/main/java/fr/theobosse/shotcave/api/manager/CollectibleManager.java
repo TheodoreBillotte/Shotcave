@@ -126,7 +126,6 @@ public class CollectibleManager {
         assert collectibles.containsKey("key");
         return collectibles.get("key").getItemStack(amount);
     }
-
     public static IGameEntity dropKeyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("key");
         return collectibles.get("key").dropItem(game, location, amount);
@@ -136,14 +135,13 @@ public class CollectibleManager {
         assert collectibles.containsKey("item");
         return collectibles.get("item").getItemStack();
     }
-
     public static IGameEntity dropCollectibleItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("item");
         return collectibles.get("item").dropItem(game, location, 1, itemStack, showNameTags);
     }
 
 
-    public static ItemStack getKeyItemItem(int amount) {
+    public static ItemStack getArmorItem(int amount) {
         assert collectibles.containsKey("armor");
         return collectibles.get("armor").getItemStack(amount);
     }

@@ -60,6 +60,7 @@ public class MobConfig implements IMobConfig {
     private final double headSize;
     private final boolean isKillOnPassengerDeath;
     private final boolean hasSaddle;
+    private final boolean canDrown;
     private final ArrayList<Element> elements;
     private final ItemStack icon;
 
@@ -84,6 +85,7 @@ public class MobConfig implements IMobConfig {
         this.isSilent = config.getBoolean("is-silent", false);
         this.hasSaddle = config.getBoolean("has-saddle", false);
         this.hasAI = config.getBoolean("has-ai", true);
+        this.canDrown = config.getBoolean("can-drown", true);
 
         this.passengerId = config.getString("passenger", null);
         this.isKillOnPassengerDeath = config.getBoolean("kill-on-passenger-death", false);
@@ -379,6 +381,11 @@ public class MobConfig implements IMobConfig {
 
     public boolean isShowHPAfterDamage() {
         return showHPAfterDamage;
+    }
+
+    @Override
+    public boolean canDrown() {
+        return canDrown;
     }
 
     @Override

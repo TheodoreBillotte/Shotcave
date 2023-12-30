@@ -270,7 +270,81 @@ aquifer_1:
     generator-type: SNAKE
 
   mob-spawn-chance: 4 # 3
-  boss: BeeQueen
+  boss: SpongeBoss
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - BLACK_CONCRETE
+    - SCULK
+    - WARPED_WART_BLOCK
+
+  mob-spawn-protection: 1 # rooms around the entrance
+  mobs:
+    Guardian: 50
+    Squid: 20
+    GlowSquid: 10
+    LaserDolphin: 5
+
+  rooms:
+    - aquifer
+    - aquifer_boss_1
+
+aquifer_2:
+  world: aquifer
+  world-level-name: "3-2"
+
+  generation:
+    dungeon-rooms: 30
+    room-size: 10
+    room-height: 11
+    branch-spawn-chance: 33
+    branch-length: 3
+    main-rotation-chance: 33
+    branch-rotation-chance: 15 # 50
+    boss-room-size: 3
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
+
+  mob-spawn-chance: 4 # 3
+  boss: SpongeBoss
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - BLACK_CONCRETE
+    - SCULK
+    - WARPED_WART_BLOCK
+
+  mob-spawn-protection: 1 # rooms around the entrance
+  mobs:
+    Guardian: 50
+    Squid: 20
+    GlowSquid: 10
+    LaserDolphin: 5
+
+  rooms:
+    - aquifer
+    - aquifer_boss_1
+
+aquifer_3:
+  world: aquifer
+  world-level-name: "3-3"
+
+  generation:
+    dungeon-rooms: 30
+    room-size: 10
+    room-height: 11
+    branch-spawn-chance: 33
+    branch-length: 3
+    main-rotation-chance: 33
+    branch-rotation-chance: 15 # 50
+    boss-room-size: 3
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
+
+  mob-spawn-chance: 4 # 3
+  boss: SpongeBoss
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -422,47 +496,6 @@ hell_3:
     - hell
     - hell_boss_1
 
-
-debug:
-  world: hell
-  world-level-name: "4-3"
-
-  generation:
-    dungeon-rooms: 0
-    room-size: 4
-    room-height: 8
-    branch-spawn-chance: 20
-    branch-length: 3
-    main-rotation-chance: 25
-    branch-rotation-chance: 15 # 50
-    main-width: 1
-    branch-width: 1
-    generator-type: SNAKE
-
-  mob-spawn-chance: 6 # 3
-  boss: BeeQueen
-
-  wall-pattern: PERLIN_NOISE
-  wall-blocks:
-    - NETHERRACK
-    - SOUL_SOIL
-    - SMOOTH_BASALT
-
-  floors:
-    1:
-      mob-spawn-chance: 6 # 3
-      mobs:
-        Hoglin: 20
-        HoglinJockey: 10
-        BatEnemy: 10
-    2:
-      mob-spawn-chance: 15 # 3
-      mobs:
-        MagmaCube: 40
-        BurningSkeletonWeak: 4
-  rooms:
-    - hell
-
 debuglevel:
   world: coalmine
   world-level-name: "debug"
@@ -483,7 +516,7 @@ debuglevel:
   mob-spawn-chance: 100
   end-kill-percentage: 0
   boss:
-    - Dummy
+    - Test
 
   wall-pattern: PERLIN_NOISE
   wall-blocks:
@@ -497,3 +530,38 @@ debuglevel:
   rooms:
     - coalmine
     - coalmine_boss_1
+
+
+debug_aquifer_1:
+  world: aquifer
+  world-level-name: "3-1"
+
+  generation:
+    dungeon-rooms: 2
+    room-size: 10
+    room-height: 11
+    branch-spawn-chance: 33
+    branch-length: 3
+    main-rotation-chance: 33
+    branch-rotation-chance: 15 # 50
+    boss-room-size: 3
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
+
+  mob-spawn-chance: 4 # 3
+  boss: SpongeBoss
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - BLACK_CONCRETE
+    - SCULK
+    - WARPED_WART_BLOCK
+
+  mob-spawn-protection: 1 # rooms around the entrance
+  mobs:
+    Dummy: 10
+
+  rooms:
+    - aquifer
+    - aquifer_boss_1

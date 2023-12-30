@@ -1,4 +1,4 @@
-package fr.theobosse.shotcave.chemistry.consequences;
+package fr.theobosse.shotcave.game.chemistry.consequences;
 
 import fr.theobosse.shotcave.api.chemistry.ReactionConsequence;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;

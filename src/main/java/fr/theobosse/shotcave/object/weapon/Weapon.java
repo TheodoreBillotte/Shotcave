@@ -228,7 +228,7 @@ public abstract class Weapon implements IWeapon {
         double durationBonus = damager instanceof IGameLivingEntity living ? ArmorManager.getEffectDurationBonus(living) : 1;
         for (GameEffectParameters effectParam: this.effects) {
             double duration = effectParam.durationTicks() * durationBonus;
-            victim.applyEffect(effectParam.effect(), (int) duration);
+            victim.applyEffect(effectParam, (int) duration);
         }
     }
 

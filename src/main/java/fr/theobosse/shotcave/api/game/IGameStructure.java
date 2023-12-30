@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.api.game;
 
 import fr.theobosse.shotcave.game.Lobby;
+import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,4 +21,6 @@ public interface IGameStructure {
     int getMinPlayers();
     int getMaxWeapons();
     boolean hasPlayerGlowing();
+
+    GameMode getGameMode();
 }

@@ -15,7 +15,11 @@ public class LootEntryCollectibleItem extends LootEntryCollectible {
     private final ItemBuilder itemBuilder;
 
     public LootEntryCollectibleItem(ConfigurationSection config) {
-        super(config, "item");
+        this(config, "item");
+    }
+
+    public LootEntryCollectibleItem(ConfigurationSection config, String collectibleId) {
+        super(config, collectibleId);
 
         this.itemBuilder = new ItemBuilder(config);
     }

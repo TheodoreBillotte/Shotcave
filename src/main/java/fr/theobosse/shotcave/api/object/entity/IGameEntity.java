@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.api.object.entity;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.variables.ContextVariables;
+import fr.theobosse.shotcave.api.object.IGameObject;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 

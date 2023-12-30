@@ -9,6 +9,7 @@ import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.tool.ActionUtil;
 import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -18,8 +19,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+
+import java.util.Objects;
+import java.util.logging.Logger;
 
 public class WeaponEvent implements Listener {
 
@@ -28,6 +33,10 @@ public class WeaponEvent implements Listener {
         if (event.useInteractedBlock() == Event.Result.DENY && event.useItemInHand() == Event.Result.DENY) {
             return;
         }
+        if (Objects.equals(event.getHand(), EquipmentSlot.OFF_HAND))
+            return;
+//        if (event.isCancelled())
+//            return;
 
         Action action = event.getAction();
         if (!action.equals(Action.RIGHT_CLICK_AIR) && !action.equals(Action.RIGHT_CLICK_BLOCK))

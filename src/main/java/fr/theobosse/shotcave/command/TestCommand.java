@@ -15,12 +15,13 @@ import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.weapon.Gun;
 import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.Waterlogged;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -35,6 +36,7 @@ import org.bukkit.inventory.meta.trim.TrimPattern;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3i;
 
 import java.util.*;
 
@@ -48,6 +50,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "waterlevel" -> cmdWaterLevel(player, args);
             case "crates" -> cmdCrates(player, args);
             case "hashlocation" -> cmdHashLocation(player, args);
             case "show" -> cmdShow(player, args);
@@ -80,6 +83,43 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdWaterLevel(Player player, String[] args) {
+        IGame game = ShotcaveGameManager.getGameStatic(player);
+        if (game == null) {
+            player.sendMessage(Text.get("command.game.not-in-game"));
+            return;
+        }
+
+        Cuboidi bossBounds = game.getBossRoomBounds();
+        Vector3i a = bossBounds.getA();
+        Vector3i b = bossBounds.getB();
+
+        int waterLevel = b.y - a.y;
+        boolean waterlog = true;
+        if (args.length >= 2)
+            waterLevel = Integer.parseInt(args[1]);
+        if (args.length >= 3)
+            waterlog = (args[2].equals("true"));
+        player.sendMessage("Waterlogging the boss room... (waterlog = " + waterlog + ", water level = " + waterLevel + ")");
+        for (int ix = a.x + 1; ix < b.x - 1; ix++) {
+            for (int iy = a.y + 1; iy < Math.min(a.y + waterLevel, b.y - 1); iy++) {
+                for (int iz = a.z + 1; iz < b.z - 1; iz++) {
+                    Block block = player.getWorld().getBlockAt(ix, iy, iz);
+                    if (waterlog && block.getType() == Material.AIR) {
+                        block.setType(Material.WATER);
+                    } else if (!waterlog && block.getType() == Material.WATER) {
+                        block.setType(Material.AIR);
+                    }
+                    if (block.getBlockData() instanceof Waterlogged waterlogged) {
+                        waterlogged.setWaterlogged(waterlog);
+                        block.setBlockData(waterlogged);
+                    }
+                }
+            }
+        }
+        player.sendMessage("Waterlogged the boss room.");
     }
 
     private void cmdCrates(Player player, String[] args) {
@@ -310,7 +350,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdDisplayText(Player player, String[] args) {
-        DisplayText.spawnFloatingText(player.getLocation(), "Hello armor stand!");
+        FloatingDisplay.spawnFloatingText(player.getLocation(), "Hello armor stand!");
     }
 
     private void cmdDisplay(Player player, String[] args) {
@@ -434,6 +474,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("waterlevel");
             possibilities.add("crates");
             possibilities.add("hashlocation");
             possibilities.add("hide");

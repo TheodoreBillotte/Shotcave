@@ -50,7 +50,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     private final IRoomBlockManager roomBlockManager = new RoomBlockManager();
     private final IWeaponConfigManager weaponConfigManager = new WeaponConfigManager();
     private final IGameEntityModuleManager gameEntityModuleManager = new GameEntityModuleManager();
-    private final ScriptEngineManager manager = new ScriptEngineManager(null);
 
     @Override
     public void onEnable() {
@@ -192,6 +191,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("explosion", ExplosionEntityModule.class);
         GameEntityModuleManager.addModuleStatic("sound", SoundEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-ground", OnGroundEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("following-block-display", FollowingBlockDisplayEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("spawn-offset", SpawnOffsetEntityModule.class);
 
         // SKILLS
         GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);
@@ -212,6 +213,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("equipment", EquipmentEntityModule.class);
         GameEntityModuleManager.addModuleStatic("adaptive", AdaptiveEntityModule.class);
         GameEntityModuleManager.addModuleStatic("broadcast", BroadcastEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("boss-room-water-level", BossRoomWaterLevelEntityModule.class);
+        GameEntityModuleManager.addModuleStatic("remove-entites", RemoveEntityModule.class);
 
         // LOAD
         GameEntityModuleManager.load();
@@ -287,10 +290,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     @Override
     public IWeaponConfigManager getWeaponConfigManager() {
         return weaponConfigManager;
-    }
-
-    public ScriptEngineManager getManager() {
-        return manager;
     }
 
     public void load() {

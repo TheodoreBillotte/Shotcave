@@ -7,7 +7,6 @@ import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.entity.module.actions.EquipmentEntityModule;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.GameMath;
-import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.SkullCreator;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.menu.*;
@@ -119,10 +118,9 @@ public class ManualCommand implements CommandExecutor {
                         context.getPlayer().getInventory().addItem(icon);
                 }));
             }
-            page.addItem(listItem, true);
+            page.addItem(listItem);
         }
 
-        LoggerUtil.broadcast("vertical " + vertical + " w = " + page.getWidth() + " h = " + page.getHeight());
         UIScrollable scrollViewer = new UIScrollable(context, 0, 0, 9, 4, page, !vertical);
 
         navigator.addChild(scrollViewer);

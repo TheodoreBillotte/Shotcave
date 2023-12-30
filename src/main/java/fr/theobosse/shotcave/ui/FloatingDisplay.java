@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
 
-public class DisplayText {
+public class FloatingDisplay {
 
     public static ArmorStand spawnFloatingText(Location loc, String text) {
         return spawnFloatingText(loc, text, 0.0);
@@ -52,16 +52,16 @@ public class DisplayText {
         return armorStand;
     }
 
-    public static ArmorStand spawnFollowingText(IGameEntity follow, Vector3d offset, String text, Consumer<Entity> consumer) {
-        ArmorStand as = spawnFloatingText(follow.getEntity().getLocation(), text, 0.0);
+    public static ArmorStand spawnFollowingText(IGameEntity followed, Vector3d offset, String text, Consumer<Entity> updateFunc) {
+        ArmorStand as = spawnFloatingText(followed.getEntity().getLocation(), text, 0.0);
         if (as == null)
             return null;
-        new FollowRunnable(as, follow, offset, consumer);
+        new FollowRunnable(as, followed, offset, updateFunc);
         return as;
     }
 
-    public static ArmorStand spawnFollowingText(IGameEntity follow, Vector3d offset, String text) {
-        return spawnFollowingText(follow, offset, text, as -> {
+    public static ArmorStand spawnFollowingText(IGameEntity followed, Vector3d offset, String text) {
+        return spawnFollowingText(followed, offset, text, as -> {
         });
     }
 
@@ -80,22 +80,24 @@ public class DisplayText {
 
         return blockDisplay;
     }
+
     public static BlockDisplay spawnFloatingBlockDisplay(Location loc, Material block, int delay) {
         return spawnFloatingBlockDisplay(loc, Bukkit.createBlockData(block), delay);
     }
-    public static BlockDisplay spawnFollowingBlockDisplay(IGameEntity follow, Vector3d offset, Material block, Consumer<Entity> consumer) {
-        return spawnFollowingBlockDisplay(follow, offset, Bukkit.createBlockData(block), consumer);
+
+    public static BlockDisplay spawnFollowingBlockDisplay(IGameEntity followed, Vector3d offset, Material material, Consumer<Entity> updateFunc) {
+        return spawnFollowingBlockDisplay(followed, offset, Bukkit.createBlockData(material), updateFunc);
     }
-    public static BlockDisplay spawnFollowingBlockDisplay(IGameEntity follow, Vector3d offset, BlockData blockData, Consumer<Entity> consumer) {
-        BlockDisplay blockDisplay = spawnFloatingBlockDisplay(follow.getEntity().getLocation(), blockData, -1);
+
+    public static BlockDisplay spawnFollowingBlockDisplay(IGameEntity followed, Vector3d offset, BlockData blockData, Consumer<Entity> updateFunc) {
+        BlockDisplay blockDisplay = spawnFloatingBlockDisplay(followed.getEntity().getLocation(), blockData, -1);
         if (blockDisplay == null)
             return null;
-        new FollowRunnable(blockDisplay, follow, offset, consumer);
+        new FollowRunnable(blockDisplay, followed, offset, updateFunc);
         return blockDisplay;
     }
 
     private static class FollowRunnable extends BukkitRunnable {
-
         private static final List<FollowValues> followingTexts = new ArrayList<>();
 
         public FollowRunnable(Entity entity, IGameEntity follow, Vector3d offset, Consumer<Entity> consumer) {
@@ -116,8 +118,8 @@ public class DisplayText {
         public void run() {
             for (int i = 0; i < followingTexts.size(); i++) {
                 FollowValues followValues = followingTexts.get(i);
-                Entity entity = followValues.entity;
-                IGameEntity follow = followValues.follow;
+                Entity entity = followValues.follower;
+                IGameEntity follow = followValues.followed;
                 Vector3d offset = followValues.offset;
                 Consumer<Entity> consumer = followValues.consumer;
 
@@ -149,7 +151,7 @@ public class DisplayText {
                 this.cancel();
         }
 
-        private record FollowValues(Entity entity, IGameEntity follow, Vector3d offset, Consumer<Entity> consumer) {
+        private record FollowValues(Entity follower, IGameEntity followed, Vector3d offset, Consumer<Entity> consumer) {
         }
     }
 }

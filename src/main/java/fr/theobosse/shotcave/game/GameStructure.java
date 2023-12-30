@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.generation.Level;
 import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -32,6 +33,7 @@ public class GameStructure implements IGameStructure {
     private final Lobby lobby;
     private final int minPlayers;
     private final int maxPlayers;
+    private final GameMode gameMode;
 
     public GameStructure(ConfigurationSection section) {
         this.name = section.getName();
@@ -44,6 +46,7 @@ public class GameStructure implements IGameStructure {
         this.hasPlayerGlowing = section.getBoolean("glowing", true);
         this.minPlayers = section.getInt("min-players", 1);
         this.maxPlayers = section.getInt("max-players", 4);
+        this.gameMode = GameMode.valueOf(section.getString("gamemode", "ADVENTURE").toUpperCase());
 
         this.equipments = new GameEquipment(this, section.getConfigurationSection("equipment"));
         this.lobby = new Lobby(section.getConfigurationSection("lobby"));
@@ -138,5 +141,10 @@ public class GameStructure implements IGameStructure {
 
     public boolean hasPlayerGlowing() {
         return hasPlayerGlowing;
+    }
+
+    @Override
+    public GameMode getGameMode() {
+        return gameMode;
     }
 }

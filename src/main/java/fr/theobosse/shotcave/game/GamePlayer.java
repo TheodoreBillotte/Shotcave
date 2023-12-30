@@ -360,8 +360,10 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (equipment == null)
             throw new CannotWearArmorException("Equipment is null");
 
-        ItemStack oldArmor = getArmor(armor.getSlot(), equipment);
-        setArmor(armor.getSlot(), equipment, itemStack);
+        ItemStack oldArmor = this.getArmor(armor.getSlot(), equipment);
+        if (oldArmor != null)
+            oldArmor = oldArmor.clone();
+        this.setArmor(armor.getSlot(), equipment, itemStack);
 
         return oldArmor;
     }

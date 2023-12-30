@@ -737,8 +737,7 @@ SuperSilverfish:
 
 DynamiteEntity:
   is-invulnerable: true
-  name: "§4Dynamite Stick"
-  damage: 20
+  damage: 2
   range: 5
   time-phases:
     phase-delay: 5
@@ -752,6 +751,7 @@ DynamiteEntity:
           x: 0.6
           y: 0.6
           z: 0.6
+        billboard: VERTICAL
     WHITE:
       item-display:
         item:
@@ -762,6 +762,7 @@ DynamiteEntity:
           x: 0.6
           y: 0.6
           z: 0.6
+        billboard: VERTICAL
   on-spawn:
     delay:
       duration: {rng_10,30}
@@ -1147,7 +1148,6 @@ Broodmother:
 
 CorruptedMiner:
   hp: 175
-  name: "§4Corrupted Miner"
   damage: 5
   speed: 1.5
   knockback: 0.1
@@ -1755,3 +1755,152 @@ LaserDolphin:
     spherical-shoot:
       weapon: LaserDolphinGun
       rays: 24
+
+
+#  MinionDrowned
+MinionGuardian:
+  hp: 75
+  name: "§4Guardian"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: GUARDIAN
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+  lifespan: 600
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: 221025434045bda7025b3e514b316a4b770c6faa4ba9adb4be3809526db77f9d
+
+
+MinionDrowned:
+  hp: 75
+  name: "§4Guardian"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: DROWNED
+  is-enemy: true
+  is-headshottable: true
+  loot-id: loot-generic
+  lifespan: 600
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: c3f7ccf61dbc3f9fe9a6333cde0c0e14399eb2eea71d34cf223b3ace22051
+MinionDrownedShort:
+  hp: 75
+  name: "§4Guardian"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: DROWNED
+  is-enemy: true
+  is-headshottable: true
+  loot-id: loot-generic
+  lifespan: 300
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: c3f7ccf61dbc3f9fe9a6333cde0c0e14399eb2eea71d34cf223b3ace22051
+
+SpongeBoss:
+  hp: 500
+  entity-type: SLIME
+  has-ai: false
+  show-hp: true
+  damage: 0
+  speed: 0
+  knockback: 0
+  is-enemy: true
+  loot-id: loot-generic
+  size: 5
+  is-headshottable: false
+  can-drown: false
+  spawn-offset:
+    offset:
+      x: 0
+      y: 3
+      z: 0
+  following-block-display:
+    material: SPONGE
+    offset:
+      x: 0
+      y: 0
+      z: 0
+  time-phases:
+    phase-delay: 60
+    Rise:
+      boss-room-water-level:
+        level: 11
+        duration: 60
+    SpawnGuardians:
+      size: 4
+      spawn:
+        mob-id: MinionGuardian
+        amount: 6~8
+    6secs:
+      on-damaged:
+        damage: 0
+    9secs:
+      on-damaged:
+        damage: 0
+    12secs:
+      on-damaged:
+        damage: 0
+    15secs:
+      on-damaged:
+        damage: 0
+    18secs:
+      on-damaged:
+        damage: 0
+    21secs:
+      on-damaged:
+        damage: 0
+    24secs:
+      on-damaged:
+        damage: 0
+    27secs:
+      on-damaged:
+        damage: 0
+    30secs:
+      on-damaged:
+        damage: 0
+
+    Fall:
+      size: 6
+      boss-room-water-level:
+        level: 0
+        duration: 60
+
+    SpawnDrowned:
+      spawn:
+        mob-id: MinionDrowned
+        amount: 4~6
+    6secs_nowater:
+      donothing: true
+    9secs_nowater:
+      donothing: true
+    12secs_nowater:
+      donothing: true
+    15secs_nowater:
+      donothing: true
+    SpawnDrowned2:
+      spawn:
+        mob-id: MinionDrownedShort
+        amount: 4~6
+    21secs_nowater:
+      donothing: true
+    24secs_nowater:
+      donothing: true
+    27secs_nowater:
+      donothing: true
+    30secs_nowater:
+      donothing: true
+
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: ZombieMinerHead

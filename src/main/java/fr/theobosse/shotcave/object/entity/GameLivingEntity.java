@@ -261,6 +261,9 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             return;
         }
 
+        if (this.hasEffect(effectParams.effect())) {
+            this.removeEffect(effectParams.effect());
+        }
         this.effects.add(new GameEffectInstance(effectParams));
         effectParams.effect().onStart(this, effectParams.durationTicks());
 //        this.updateEffects();
@@ -279,7 +282,8 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public void updateEffects() {
-        for (GameEffectInstance effectInst: effects) {
+        for (int i = getEffects().size()-1; i >= 0; i--) {
+            GameEffectInstance effectInst = getEffects().get(i);
             GameEffect effect = effectInst.getEffect();
 
             long timeElapsed = System.currentTimeMillis() - effectInst.getStartTime();

@@ -119,12 +119,12 @@ public class ChemistryManager implements IChemistryManager {
         ArrayList<ReactionConsequence> consequences = getConsequencesStatic(baseReactant, outsideReactant);
         if (consequences == null)
             return;
-        consequences.forEach((conseq) -> conseq.onReact(victim));
+        consequences.forEach(conseq -> conseq.reactRandomly(victim));
     }
 
-    ///////////////////////////////
-    // CONSEQUENCES
-    ///////////////////////////////
+    ////////////////////
+    /// CONSEQUENCES ///
+    ////////////////////
 
 
     public static ArrayList<ReactionConsequence> getConsequencesStatic(String baseReactantName, String outsideReactantName) {

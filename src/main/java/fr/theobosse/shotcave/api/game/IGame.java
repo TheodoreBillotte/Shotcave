@@ -6,6 +6,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.lootcrate.ILootCrate;
 import fr.theobosse.shotcave.tool.Cuboidi;
+import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.Recti;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -46,6 +47,7 @@ public interface IGame {
     boolean isQueueStart();
 
     Random getRandom();
+    GameMath getMath();
 
 
     MazeInfo getCurrentGenerationInfo();

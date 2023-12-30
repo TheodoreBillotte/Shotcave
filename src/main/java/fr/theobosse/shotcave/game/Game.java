@@ -54,6 +54,7 @@ public class Game implements IGame {
     private final Location dungeonSpawn;
     protected final BossBar progressBossBar;
     private final Random random;
+    private final GameMath math;
     protected boolean generationDone = false;
     protected int currentLevel;
     protected GameState state;
@@ -102,6 +103,7 @@ public class Game implements IGame {
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getGenerator().getRoomHeight(), 1);
         this.random = new Random();
+        this.math = new GameMath(this.random);
         spawnLobby();
 
         // Call the creation event
@@ -1214,5 +1216,9 @@ public class Game implements IGame {
     @Override
     public int getBossRoomWaterLevel() {
         return bossRoomWaterLevel;
+    }
+
+    public GameMath getMath() {
+        return math;
     }
 }

@@ -52,27 +52,6 @@ public class LootCrateManager {
         return null;
     }
 
-//    @Nullable
-//    public static LootCrate getLootCrate(TileState tileState) {
-//        DataContainer dataContainer = new DataContainer(tileState);
-//        if (!dataContainer.containsString("type"))
-//            return null;
-//        if (!dataContainer.getString("type").equals("loot-crate"))
-//            return null;
-//        if (!dataContainer.containsString("loot-crate-id"))
-//            return null;
-//        return getLootCrate(dataContainer.getString("loot-crate-id"));
-//    }
-
-//    @Nullable
-//    public static LootCrate getLootCrate(Block block) {
-//        if (!(block.getState() instanceof TileState)) {
-//            //DebugUtil.warning("LootCrateManager.getLootCrate: block state is not instance of TileState. Returning null.");
-//            return null;
-//        }
-//        return getLootCrate((TileState) block.getState());
-//    }
-
     public static ArrayList<ILootCrateConfig> getLootCrateConfigs() {
         return lootCrateConfigs;
     }

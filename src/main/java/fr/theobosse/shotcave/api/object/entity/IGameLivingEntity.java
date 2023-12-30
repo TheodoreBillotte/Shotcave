@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.api.object.ExtraDamageInfo;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
+import fr.theobosse.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.object.armor.Armor;
 import org.bukkit.Location;
@@ -25,32 +26,20 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     double getSpeed();
     double getMaxHealth();
 
-    // TODO use GameEffectParameters's probability property
+    // Effects
+    void applyEffect(GameEffectParameters effectParameters, int durationTicks);
     void applyEffect(GameEffectParameters effectParameters);
-    void applyEffect(GameEffect effect, int durationTicks);
     void updateEffects();
-    boolean hasEffect(String effectID);
+    boolean hasEffect(GameEffect effect);
 
-    long getEffectStartTime(String effectId);
+    GameEffectInstance getEffect(GameEffect effect);
 
-    int getEffectIterations(String effectId);
+    GameEffectInstance getEffect(String effectId);
 
-    long getEffectDurationMillis(String effectId);
-
-    int getEffectDurationTicks(String effectId);
-
-    long getEffectElapsedMillis(String effectId);
-
-    int getEffectElapsedTicks(String effectId);
-
-    long getEffectRemainingMillis(String effectId);
-
-    int getEffectRemainingTicks(String effectId);
-
-    void removeEffect(String effectId);
-    void removeEffect(GameEffect effect);
+    boolean removeEffect(String effectId);
+    boolean removeEffect(GameEffect effect);
     List<String> getEffectIds();
-    List<GameEffect> getEffects();
+    ArrayList<GameEffectInstance> getEffects();
 
     void initHPBar();
 

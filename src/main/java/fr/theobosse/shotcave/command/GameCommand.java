@@ -132,9 +132,17 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(Text.get("command.generic.no-player-specified"));
             return;
         }
+        if (game.getState() != GameState.WAITING) {
+            Text.sendMessage(player, "command.game.cannot-kick-while-running");
+            return;
+        }
         Player targetPlayer = Bukkit.getPlayer(args[1]);
         if (targetPlayer == null) {
             player.sendMessage(Text.format("command.generic.invalid-player", args[1]));
+            return;
+        }
+        if (targetPlayer.getUniqueId().equals(player.getUniqueId())) {
+            player.sendMessage(Text.format("command.game.cannot-kick-yourself"));
             return;
         }
         IGamePlayer targetGamePlayer = game.getGamePlayer(targetPlayer);
@@ -142,7 +150,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(Text.format("command.game.not-in-your-game-other"));
             return;
         }
-        game.leave(targetPlayer);
+        game.kick(targetPlayer);
     }
 
 

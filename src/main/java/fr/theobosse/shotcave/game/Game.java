@@ -433,15 +433,29 @@ public class Game implements IGame {
         return progressBossBar;
     }
 
-    public void removePlayer(IGamePlayer player) {
-        Optional<IGamePlayer> optionalGamePlayer = players.stream().filter(
-                gp -> gp.getOfflinePlayer().getUniqueId().equals(player.getOfflinePlayer().getUniqueId())
-        ).findFirst();
-        if (optionalGamePlayer.isEmpty())
-            return;
-        IGamePlayer gamePlayer = optionalGamePlayer.get();
+    @Override
+    public boolean hasPlayer(IGamePlayer gamePlayer) {
+        return players.stream().anyMatch(gp -> gp.equals(gamePlayer));
+    }
+    @Override
+    public boolean hasPlayer(Player player) {
+        return players.stream().anyMatch(gp -> gp.getPlayer() != null && gp.getPlayer().getUniqueId().equals(player.getUniqueId()));
+    }
+
+    public void removePlayer(IGamePlayer gamePlayer) {
+        if (!hasPlayer(gamePlayer)) return;
+        Player player = gamePlayer.getPlayer();
+        if (player == null) return;
+
+        teleportToMainLobby(player);
+        player.setGlowing(false);
+        this.scoreboard.resetScoreboard(player);
+
         ShotcaveGameManager.removePlayerStatic(gamePlayer);
         players.remove(gamePlayer);
+
+        if (this.players.isEmpty())
+            ShotcaveGameManager.removeGameStatic(this);
     }
 
     public void removePlayer(Player player) {
@@ -550,43 +564,58 @@ public class Game implements IGame {
         player.setGameMode(GameMode.ADVENTURE);
     }
 
+    @Override
     public void leave(Player player) {
         IGamePlayer quittingGamePlayer = getGamePlayerFromAll(player);
         if (quittingGamePlayer.getState() == PlayerState.SPECTATOR) {
             this.removeSpectator(player);
+            return;
 
-        } else {
-            if (state != GameState.WAITING) {
-                Text.sendMessage(player, "game.cannot-leave");
-                return;
-            }
-
-            if (player == host.getPlayer()) {
-                Text.sendMessage(player, "game.cannot-leave-host");
-                return;
-            }
-
-            this.removePlayer(player);
-
-            Player hostPlayer = getHost().getPlayer();
-            players.forEach(gPlayer -> {
-                if (gPlayer.getPlayer() == null) return;
-                Player receiver = gPlayer.getPlayer().getPlayer();
-                if (receiver == null) return;
-                if (hostPlayer != null)
-                    if (gPlayer.getPlayer().getUniqueId().equals(player.getUniqueId()))
-                        Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
-                    else
-                        Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
-            });
         }
 
-        teleportToMainLobby(player);
-        player.setGlowing(false);
-        this.scoreboard.resetScoreboard(player);
+        if (state != GameState.WAITING) {
+            Text.sendMessage(player, "game.cannot-leave");
+            return;
+        }
 
-        if (this.players.isEmpty())
-            ShotcaveGameManager.removeGameStatic(this);
+        if (player == host.getPlayer()) {
+            Text.sendMessage(player, "game.cannot-leave-host");
+            return;
+        }
+
+        this.removePlayer(player);
+
+        Player hostPlayer = getHost().getPlayer();
+        if (hostPlayer == null)
+            return;
+        players.forEach(gPlayer -> {
+            Player receiver = gPlayer.getPlayer();
+            if (receiver == null) return;
+            if (receiver.getUniqueId().equals(player.getUniqueId()))
+                Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
+            else
+                Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
+        });
+    }
+
+    @Override
+    public void kick(Player player) {
+        IGamePlayer kickedGamePlayer = getGamePlayerFromAll(player);
+        if (kickedGamePlayer.getState() == PlayerState.SPECTATOR) return;
+
+        this.removePlayer(player);
+
+        Player hostPlayer = getHost().getPlayer();
+        if (hostPlayer == null)
+            return;
+        players.forEach(gPlayer -> {
+            Player receiver = gPlayer.getPlayer();
+            if (receiver == null) return;
+            if (receiver.getUniqueId().equals(player.getUniqueId()))
+                Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
+            else
+                Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
+        });
     }
 
     public void disband(Player player) {

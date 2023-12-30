@@ -98,6 +98,11 @@ public interface IGame {
     void subRemainingMobs(int amount);
     void addPlayer(Player player);
     void addSpectator(Player player);
+
+    boolean hasPlayer(IGamePlayer gamePlayer);
+
+    boolean hasPlayer(Player player);
+
     void removePlayer(Player player);
     void removeSpectator(Player player);
     void addEntity(IGameEntity entity);
@@ -119,6 +124,9 @@ public interface IGame {
     boolean join(Player player);
     void spectate(Player player);
     void leave(Player player);
+
+    void kick(Player player);
+
     void disband(Player player);
     boolean start();
     void restart();

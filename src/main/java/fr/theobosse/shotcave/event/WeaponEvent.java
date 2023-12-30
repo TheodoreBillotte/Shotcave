@@ -23,6 +23,7 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.util.Objects;
 import java.util.logging.Logger;
 
 public class WeaponEvent implements Listener {
@@ -32,7 +33,7 @@ public class WeaponEvent implements Listener {
         if (event.useInteractedBlock() == Event.Result.DENY && event.useItemInHand() == Event.Result.DENY) {
             return;
         }
-        if (event.getHand().equals(EquipmentSlot.OFF_HAND))
+        if (Objects.equals(event.getHand(), EquipmentSlot.OFF_HAND))
             return;
 //        if (event.isCancelled())
 //            return;

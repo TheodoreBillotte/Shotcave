@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.object.weapon;
 
 import fr.theobosse.shotcave.Shotcave;
+import fr.theobosse.shotcave.api.chemistry.ChemistryReaction;
 import fr.theobosse.shotcave.api.chemistry.Element;
 import fr.theobosse.shotcave.api.chemistry.GameEffect;
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
@@ -25,6 +26,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Objects;
 import java.util.function.Predicate;
 
@@ -78,6 +80,9 @@ public abstract class Weapon implements IWeapon {
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
 
         this.elements = ChemistryManager.getElementsStatic(section.getStringList("elements"));
+        if (Objects.equals(this.id, "PetrolTest")) {
+            LoggerUtil.broadcast("elts = " + this.elements);
+        }
         this.effects = ChemistryManager.buildEffectParameterList(section.getConfigurationSection("effects"));
 
         this.itemLore = new ItemLore();
@@ -235,6 +240,19 @@ public abstract class Weapon implements IWeapon {
     protected double getArmorDamageBoost(IGameLivingEntity shooter) {
         // Should be overridden in child classes
         return 1;
+    }
+
+    protected void applyElementInteractions(IGameEntity attacker, IGameLivingEntity victim) {
+        LoggerUtil.broadcast("apply v");
+        if (victim == null) return;
+
+        victim.forAllTotalElements((victimElement) -> {
+            for (Element myElement : this.getElements()) {
+                LoggerUtil.broadcast("- my " + myElement + ", their " + victimElement);
+                ChemistryManager.applyReactionStatic(victim, victimElement, myElement);
+            }
+        });
+        LoggerUtil.broadcast("apply ^");
     }
 
     public String getName() {

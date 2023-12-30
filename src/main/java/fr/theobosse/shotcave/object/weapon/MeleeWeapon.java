@@ -56,6 +56,7 @@ public class MeleeWeapon extends Weapon {
     public void onMeleeAttack(@NotNull IGameEntity attacker, @Nullable IGameLivingEntity victim, double damage) {
         super.onMeleeAttack(attacker, victim, damage);
         this.applyEffectsToVictim(attacker, victim);
+        this.applyElementInteractions(attacker, victim);
     }
 
     @Override

@@ -241,6 +241,7 @@ public abstract class Gun extends Weapon implements IGun {
     @Override
     public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
         this.applyEffectsToVictim(damager, victim);
+        this.applyElementInteractions(damager, victim);
     }
 
     @Override

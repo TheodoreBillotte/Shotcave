@@ -112,11 +112,11 @@ public class ChemistryManager implements IChemistryManager {
         }
     }
 
-    public static void applyReactionStatic(IGameConfigurableEntity gameEntity, Element baseReactant, Element outsideReactant) {
+    public static void applyReactionStatic(IGameConfigurableEntity victim, Element baseReactant, Element outsideReactant) {
         ArrayList<ReactionConsequence> consequences = getConsequencesStatic(baseReactant, outsideReactant);
         if (consequences == null)
             return;
-        consequences.forEach((conseq) -> conseq.onReact(gameEntity));
+        consequences.forEach((conseq) -> conseq.onReact(victim));
     }
 
     ///////////////////////////////

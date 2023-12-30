@@ -10,7 +10,7 @@ import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.object.entity.module.tools.CooldownTask;
 import fr.theobosse.shotcave.tool.EntityUtil;
 import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.DisplayText;
+import fr.theobosse.shotcave.ui.FloatingDisplay;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
 import fr.theobosse.shotcave.variables.VariablesPackage;
 import fr.theobosse.shotcave.variables.types.IntResult;
@@ -46,7 +46,7 @@ public class LifespanEntityModule extends GameEntityUpdateModule {
             lifespan += (int) (ArmorManager.getSummonLifeDuration(ally.getSummoner()) * lifespan / 100D);
         setLifespan(gameEntity, lifespan);
 
-        DisplayText.spawnFollowingText(gameEntity, new Vector3d(0, height, 0), getFormattedTimeLeft(gameEntity, 0), as ->
+        FloatingDisplay.spawnFollowingText(gameEntity, new Vector3d(0, height, 0), getFormattedTimeLeft(gameEntity, 0), as ->
                 as.setCustomName(getFormattedTimeLeft(gameEntity, entity.getTicksLived())));
         new CooldownTask(gameEntity::remove, lifespan);
     }

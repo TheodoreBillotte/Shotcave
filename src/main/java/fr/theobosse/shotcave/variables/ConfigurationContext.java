@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
 import fr.theobosse.shotcave.variables.types.*;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Display;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 import org.joml.Vector3i;
@@ -213,6 +214,14 @@ public class ConfigurationContext {
 
     public DyeColorResult getDyeColor(String key, DyeColor defaultValue) {
         return new DyeColorResult(section, key, defaultValue);
+    }
+
+    public BillboardResult getBillboard(String billboard) {
+        return new BillboardResult(section, billboard, Display.Billboard.CENTER);
+    }
+
+    public BillboardResult getBillboard(String billboard, Display.Billboard defaultValue) {
+        return new BillboardResult(section, billboard, defaultValue);
     }
 
     public ConfigurationSection getConfigurationSection() {

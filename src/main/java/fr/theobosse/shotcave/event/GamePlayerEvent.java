@@ -84,7 +84,7 @@ public class GamePlayerEvent implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableOffhandEvents(PlayerInteractEvent event) {
-        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(event.getPlayer());
+        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
         if (gamePlayer == null)
             return;
 

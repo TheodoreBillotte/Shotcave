@@ -243,7 +243,7 @@ ShulkerEnemyStrong:
   on-damage:
     color: RED
     delay:
-      duration: 20
+      cooldown: 20
       color: MAGENTA
 
 RainbowShulker:
@@ -765,7 +765,7 @@ DynamiteEntity:
         billboard: VERTICAL
   on-spawn:
     delay:
-      duration: {rng_10,30}
+      cooldown: {rng_10,30}
       explosion:
         player-friendly: true
         damage: 20
@@ -1819,11 +1819,10 @@ SpongeBoss:
   size: 5
   is-headshottable: false
   can-drown: false
-  spawn-offset:
-    offset:
-      x: 0
-      y: 3
-      z: 0
+  on-ground:
+    x: 0
+    y: 3
+    z: 0
   following-block-display:
     material: SPONGE
     offset:

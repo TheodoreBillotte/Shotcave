@@ -35,7 +35,6 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import javax.script.ScriptEngineManager;
 import java.util.Objects;
 
 public final class Shotcave extends JavaPlugin implements IShotcave {
@@ -192,7 +191,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("sound", SoundEntityModule.class);
         GameEntityModuleManager.addModuleStatic("on-ground", OnGroundEntityModule.class);
         GameEntityModuleManager.addModuleStatic("following-block-display", FollowingBlockDisplayEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("spawn-offset", SpawnOffsetEntityModule.class);
 
         // SKILLS
         GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);

@@ -1,19 +1,23 @@
 package fr.theobosse.shotcave.object.entity.module;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.IntResult;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class BossRoomWaterLevelEntityModule extends GameEntityUpdateModule {
-    private int newLevel;
-    private int durationTicks;
+    private IntResult newLevel;
+    private IntResult durationTicks;
     private int oldLevel = -1;
     private double currentLevel = -1;
     private double speed = 0;
 
-    public BossRoomWaterLevelEntityModule(ConfigurationSection section) {
+    public BossRoomWaterLevelEntityModule(ConfigurationContext section) {
         super(section);
     }
 
@@ -24,21 +28,23 @@ public class BossRoomWaterLevelEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         IGame game = event.getGame();
 
         this.oldLevel = game.getBossRoomWaterLevel();
         this.currentLevel = this.oldLevel;
-        if (this.durationTicks == 0) {
-            this.speed = (double) (this.newLevel - this.oldLevel);
+        int newLevel = this.newLevel.get(variablesPackage);
+        int durationTicks = this.durationTicks.get(variablesPackage);
+        if (durationTicks == 0) {
+            this.speed = newLevel - oldLevel;
         } else {
-            this.speed = ((double) (this.newLevel - this.oldLevel)) / ((double) this.durationTicks);
+            this.speed = ((double) (newLevel - oldLevel)) / ((double) durationTicks);
         }
     }
 
     @Override
-    public void onUpdate(IGameConfigurableEntity gameEntity) {
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
         this.currentLevel += this.speed;
-        gameEntity.getGame().setBossRoomWaterLevel((int) Math.floor(this.currentLevel));
+        event.getGame().setBossRoomWaterLevel((int) Math.floor(this.currentLevel));
     }
 }

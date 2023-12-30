@@ -1,10 +1,15 @@
-package fr.theobosse.shotcave.object.entity.module;
+package fr.theobosse.shotcave.object.entity.module.actions;
 
+import fr.theobosse.shotcave.api.event.entities.GameEntityEvent;
 import fr.theobosse.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.theobosse.shotcave.tool.ConfigUtils;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.ui.FloatingDisplay;
+import fr.theobosse.shotcave.variables.ConfigurationContext;
+import fr.theobosse.shotcave.variables.VariablesPackage;
+import fr.theobosse.shotcave.variables.types.MaterialResult;
+import fr.theobosse.shotcave.variables.types.Vector3dResult;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.BlockDisplay;
@@ -14,27 +19,28 @@ import org.joml.Vector3d;
 import org.joml.Vector3f;
 
 public class FollowingBlockDisplayEntityModule extends GameEntityUpdateModule {
-    private Vector3d offset;
-    private Material material;
+    private Vector3dResult offset;
+    private MaterialResult material;
 
-    public FollowingBlockDisplayEntityModule(ConfigurationSection section) {
+    public FollowingBlockDisplayEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
-        this.material = Material.getMaterial(getSection().getString("material", "").toUpperCase());
-        this.offset = ConfigUtils.getVector3d(getSection().getConfigurationSection("offset"));
+        ConfigurationContext section = getSection();
+        this.material = section.getMaterial("material", Material.STONE);
+        this.offset = section.getVector3d("offset");
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event) {
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
         Entity entity = event.getGameEntity().getEntity();
 
         FloatingDisplay.spawnFollowingBlockDisplay(
                 event.getGameEntity(),
-                new Vector3d(0, entity.getHeight()/2, 0),
-                material,
+                offset.get(variablesPackage),
+                material.get(variablesPackage),
                 (e -> {
                     float width = (float) entity.getWidth() + 0.05f;
                     float height = (float) entity.getHeight();
@@ -49,5 +55,10 @@ public class FollowingBlockDisplayEntityModule extends GameEntityUpdateModule {
                     ));
                 })
         );
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        action(event, variablesPackage);
     }
 }

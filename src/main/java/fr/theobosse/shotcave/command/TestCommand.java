@@ -86,7 +86,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdWaterLevel(Player player, String[] args) {
-        IGame game = ShotcaveGameManager.getGameStatic(player);
+        IGame game = GameManager.getGameStatic(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;

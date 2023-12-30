@@ -486,7 +486,7 @@ public class Game implements IGame {
         players.remove(gamePlayer);
 
         if (this.players.isEmpty())
-            ShotcaveGameManager.removeGameStatic(this);
+            GameManager.removeGameStatic(this);
     }
 
     public void removePlayer(Player player) {

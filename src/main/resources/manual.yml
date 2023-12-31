@@ -74,6 +74,10 @@ armors:
     - InfectChestplate
     - InfectLeggings
     - InfectBoots
+    - FaradayHelmet
+    - FaradayChestplate
+    - FaradayLeggings
+    - FaradayBoots
   #  - PrismarineHelmet
   #  - PrismarineChestplate
   #  - PrismarineLeggings

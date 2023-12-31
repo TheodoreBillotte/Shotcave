@@ -26,6 +26,7 @@ import fr.theobosse.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.object.Ricochet;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -559,9 +560,19 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     private void applyRevengeShock(IGameLivingEntity gameAttacker) {
+        double probability = 0.0D;
+        Ricochet shockToApply = null;
         for (IArmor armor: getArmors()) {
             if (armor.getRevengeShock() != null) {
-                armor.getRevengeShock().spawn(this, gameAttacker, null);
+                shockToApply = armor.getRevengeShock();
+                probability += armor.getRevengeShockProbability();
+                cock;
+            }
+        }
+
+        if (shockToApply != null) {
+            if (game.getMath().randDoubleUnit() < probability) {
+                shockToApply.spawn(this, gameAttacker, null);
             }
         }
     }

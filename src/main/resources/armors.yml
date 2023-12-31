@@ -890,6 +890,7 @@ FaradayHelmet:
       material: COPPER
 
   electric:
+    probability: 15
     number: 3
     range: 3
     exclude-source: false
@@ -909,6 +910,7 @@ FaradayChestplate:
       material: COPPER
 
   electric:
+    probability: 35
     number: 3
     range: 3
     exclude-source: false
@@ -928,6 +930,7 @@ FaradayLeggings:
       material: COPPER
 
   electric:
+    probability: 25
     number: 3
     range: 3
     exclude-source: false
@@ -946,6 +949,7 @@ FaradayBoots:
       pattern: EYE
       material: COPPER
   electric:
+    probability: 15
     number: 3
     range: 3
     exclude-source: false

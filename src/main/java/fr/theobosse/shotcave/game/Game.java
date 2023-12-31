@@ -642,9 +642,9 @@ public class Game implements IGame {
             Player receiver = gPlayer.getPlayer();
             if (receiver == null) return;
             if (receiver.getUniqueId().equals(player.getUniqueId()))
-                Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
+                Text.sendMessageFormat(receiver, "command.game.kicked-game-you", host.getName());
             else
-                Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
+                Text.sendMessageFormat(receiver, "command.game.kicked-game-other", player.getName());
         });
     }
 

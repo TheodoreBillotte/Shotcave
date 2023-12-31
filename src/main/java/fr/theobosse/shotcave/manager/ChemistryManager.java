@@ -71,11 +71,14 @@ public class ChemistryManager implements IChemistryManager {
             return;
         }
 
-        addReactionStatic(
-            getElementStatic(baseReactantName), getElementStatic(outsideReactantName),
-            newReactionConsequenceList(consequencesConfig)
-        );
+        Element baseElt = getElementStatic(baseReactantName);
+        Element outsideElt = getElementStatic(outsideReactantName);
+        ArrayList<ReactionConsequence> consequences = newReactionConsequenceList(consequencesConfig);
 
+        addReactionStatic(baseElt, outsideElt, consequences);
+        if (reactionConfig.getBoolean("reciprocal", false)) {
+            addReactionStatic(outsideElt, baseElt, consequences);
+        }
     }
 
     public static void addReactionStatic(ChemistryReaction reaction) {
@@ -112,11 +115,11 @@ public class ChemistryManager implements IChemistryManager {
         }
     }
 
-    public static void applyReactionStatic(IGameConfigurableEntity gameEntity, Element baseReactant, Element outsideReactant) {
+    public static void applyReactionStatic(IGameConfigurableEntity victim, Element baseReactant, Element outsideReactant) {
         ArrayList<ReactionConsequence> consequences = getConsequencesStatic(baseReactant, outsideReactant);
         if (consequences == null)
             return;
-        consequences.forEach((conseq) -> conseq.onReact(gameEntity));
+        consequences.forEach((conseq) -> conseq.onReact(victim));
     }
 
     ///////////////////////////////

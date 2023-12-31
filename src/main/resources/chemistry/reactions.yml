@@ -1,6 +1,7 @@
 explosive-petroleum:
   base: petroleum
   outside: fire
+  reciprocal: true
   consequences:
     explosion:
       range: 5

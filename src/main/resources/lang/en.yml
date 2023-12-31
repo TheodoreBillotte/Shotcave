@@ -401,6 +401,8 @@ command:
     join-game-other: "§a★ {0} joined the game."
     leave-game-you: "§a★ You left {0}'s game."
     leave-game-other: "§a★ {0} left the game."
+    kicked-game-you: "§a★ You were kicked from {0}'s game."
+    kicked-game-other: "§a★ {0} was kicked from the game."
 
   language:
     usage: "/shotcave language <language>"

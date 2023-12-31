@@ -395,6 +395,26 @@ Knife:
   item:
     material: "STONE_SWORD"
 
+PetrolTest:
+  category: melee
+  damage: 4
+  knockback: 1
+  elements: [petroleum]
+  #  attack-speed: 0.1
+  cooldown: 12
+  item:
+    material: "STONE_SWORD"
+
+FireTest:
+  category: melee
+  damage: 4
+  knockback: 1
+  elements: [fire]
+  #  attack-speed: 0.1
+  cooldown: 12
+  item:
+    material: "STONE_SWORD"
+
 CoralDagger:
   category: melee
   damage: 7

@@ -877,8 +877,9 @@ PrismarineBoots:
 
 ########################### Electric Armor ################################
 
-ElectricHelmet:
+FaradayHelmet:
   item:
+    name: "§6Faraday Helmet"
     material: NETHERITE_HELMET
     color:
       r: 225
@@ -895,9 +896,9 @@ ElectricHelmet:
   defense: 2
   speed: 5
 
-ElectricChestplate:
+FaradayChestplate:
   item:
-    name: "§6Spore Chestplate"
+    name: "§6Faraday Chestplate"
     material: NETHERITE_CHESTPLATE
     color:
       r: 225
@@ -914,10 +915,9 @@ ElectricChestplate:
   defense: 5
   speed: 5
 
-
-ElectricLeggings:
+FaradayLeggings:
   item:
-    name: "§6Spore Leggings"
+    name: "§6Faraday Leggings"
     material: NETHERITE_LEGGINGS
     color:
       r: 225
@@ -934,9 +934,9 @@ ElectricLeggings:
   defense: 4
   speed: 5
 
-ElectricBoots:
+FaradayBoots:
   item:
-    name: "§6Spore Boots"
+    name: "§6Faraday Boots"
     material: NETHERITE_BOOTS
     color:
       r: 225

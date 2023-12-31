@@ -522,6 +522,12 @@ random-tier2-armor:
       type: LOOT_TABLE
       loot-id: random-infect-armor
       weight: 50
+    6:
+      type: LOOT_TABLE
+      loot-id: random-faraday-armor
+      weight: 50
+#    7:
+#      type: LOOT_TABLE
 
 ########################### Armor loot ################################
 
@@ -730,4 +736,25 @@ random-infect-armor:
     4:
       type: ARMOR
       armor-type: InfectBoots
+      weight: 50
+
+
+random-faraday-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: FaradayHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: FaradayChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: FaradayLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: FaradayBoots
       weight: 50

@@ -879,7 +879,6 @@ PrismarineBoots:
 
 ElectricHelmet:
   item:
-    name: "§6Spore Helmet"
     material: LEATHER_HELMET
     color:
       r: 225
@@ -892,6 +891,7 @@ ElectricHelmet:
   electric:
     number: 3
     range: 3
+    include-victim: true
   defense: 2
   speed: 5
 

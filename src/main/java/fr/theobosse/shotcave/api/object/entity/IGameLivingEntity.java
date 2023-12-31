@@ -99,6 +99,4 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     boolean checkHeadshot(Location hitLocation);
 
     boolean isKillOnPassengerDeath();
-
-    void applyRandomArmorRevengeEffects(IGameLivingEntity victim);
 }

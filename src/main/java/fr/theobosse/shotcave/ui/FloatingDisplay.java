@@ -27,7 +27,7 @@ public class FloatingDisplay {
         return spawnFloatingText(loc, text, randomAmount, -1);
     }
 
-    public static ArmorStand spawnFloatingText(Location loc, String text, double randomAmount, int delay) {
+    public static ArmorStand spawnFloatingText(Location loc, String text, double randomAmount, int delayTicks) {
         if (loc.getWorld() == null)
             return null;
         Random rnd = new Random();
@@ -46,8 +46,8 @@ public class FloatingDisplay {
                     as.setMarker(true);
                 }
         );
-        if (delay > 0)
-            Bukkit.getScheduler().runTaskLater(Shotcave.instance, armorStand::remove, delay);
+        if (delayTicks > 0)
+            Bukkit.getScheduler().runTaskLater(Shotcave.instance, armorStand::remove, delayTicks);
 
         return armorStand;
     }

@@ -37,8 +37,8 @@ public class Armor extends ItemStack implements IArmor {
     private String name;
     private final List<String> lore;
     private final ArmorSlot slot;
-    private final Ricochet electricSpark;
     private final ArrayList<GameEffectParameters> revengeEffects;
+    private final Ricochet revengeShock;
 
 
     public Armor(ConfigurationSection config) {
@@ -74,7 +74,7 @@ public class Armor extends ItemStack implements IArmor {
         this.thornsPercentage = config.getDouble("thorns", 0.0) / 100.0;
 
         this.lore = config.getStringList("lore");
-        this.electricSpark = config.contains("electric") ? new Ricochet(config.getConfigurationSection("electric")) : null;
+        this.revengeShock = config.contains("electric") ? new Ricochet(config.getConfigurationSection("electric")) : null;
 
         this.revengeEffects = ChemistryManager.buildEffectParameterList(config.getConfigurationSection("revenge-effects"));
 
@@ -258,7 +258,7 @@ public class Armor extends ItemStack implements IArmor {
     }
 
     @Override
-    public Ricochet getElectricSpark() {
-        return electricSpark;
+    public Ricochet getRevengeShock() {
+        return revengeShock;
     }
 }

@@ -24,7 +24,6 @@ public class ArmorCollectible extends CollectibleItemStack {
     @Override
     public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         CollectInfo collectInfo = this.giveItem(item, player, method);
-        player.getPlayer().sendMessage("collect info : " + collectInfo.amount());
         if (collectInfo != null) {
             // Call the event
             GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(player, this, collectInfo.amount());

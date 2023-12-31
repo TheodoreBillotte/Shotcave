@@ -1,6 +1,6 @@
 Dummy:
   hp: 5000000000
-  show-hp: true
+  show-hp: false
   damage: 0
   speed: 0
   knockback: 0

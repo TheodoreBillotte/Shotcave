@@ -30,7 +30,7 @@ TeslaGun:
   ricochet:
     number: 6
     range: 3
-    include-victim: false
+    exclude-source: true
   range: 10.0
   particle:
     type: ELECTRIC_SPARK

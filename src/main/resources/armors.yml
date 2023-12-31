@@ -891,7 +891,7 @@ ElectricHelmet:
   electric:
     number: 3
     range: 3
-    include-victim: true
+    exclude-source: false
   defense: 2
   speed: 5
 
@@ -910,6 +910,7 @@ ElectricChestplate:
   electric:
     number: 3
     range: 3
+    exclude-source: false
   defense: 5
   speed: 5
 
@@ -929,6 +930,7 @@ ElectricLeggings:
   electric:
     number: 3
     range: 3
+    exclude-source: false
   defense: 4
   speed: 5
 
@@ -946,5 +948,6 @@ ElectricBoots:
   electric:
     number: 3
     range: 3
+    exclude-source: false
   defense: 2
   speed: 5

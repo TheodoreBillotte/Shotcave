@@ -8,7 +8,6 @@ import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.tool.Tuple;
-import fr.theobosse.shotcave.ui.FloatingDisplay;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.World;
@@ -26,7 +25,7 @@ public class Ricochet {
     private final double particleSpacing;
 //    private final Particle particle; // TODO
     private final IWeapon weapon;
-    private final boolean includeVictim;
+    private final boolean excludeSource;
 //    private record NearbyEntity(double distSq) {};
 
     public Ricochet(ConfigurationSection config) {
@@ -44,7 +43,7 @@ public class Ricochet {
         else
             this.damage = config.getDouble("damage", 6);
 
-        this.includeVictim = config.getBoolean("include-victim", true);
+        this.excludeSource = config.getBoolean("exclude-source", false);
     }
 
     public void spawn(@Nullable IGameEntity damager, @NotNull IGameLivingEntity victim, Location hitLocation) {
@@ -56,10 +55,8 @@ public class Ricochet {
         Tuple<Double, IGameEnemy>[] nearList = new Tuple[ricochetNumber];
         double range = ricochetRange;
 
-        if (this.includeVictim) {
-            nearList[0] = new Tuple<>(0.0, (IGameEnemy) victim);
-            numberOfElementsInList += 1;
-        }
+        nearList[0] = new Tuple<>(0.0, (IGameEnemy) victim);
+        numberOfElementsInList += 1;
 
         for (Entity nearbyEnt: victim.getEntity().getNearbyEntities(range, range, range)) {
             IGameLivingEntity nearbyGameEnt = ShotcaveGameManager.getGameLivingEntityStatic(nearbyEnt);
@@ -96,18 +93,18 @@ public class Ricochet {
         for (int i = 0 ; i < numberOfElementsInList; i++){
             LivingEntity hitVictim = nearList[i].getB().getLivingEntity();
             Location hitVictimLocation = hitVictim.getLocation();
-            FloatingDisplay.spawnFloatingText(hitVictimLocation, "i = " + i, 0, 30);
-            nearList[i].getB().damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
+            if (!(this.excludeSource && i == 0))
+                nearList[i].getB().damage(damager, damageVal, DamageReason.RAYCAST, hitLocation);
 
             if (i < numberOfElementsInList-1) {
                 LivingEntity nextVictim = nearList[i+1].getB().getLivingEntity();
                 Vector vector = nextVictim.getLocation().add(
-                        0,nextVictim.getHeight()/3,0
+                        0, nextVictim.getHeight()/3, 0
                 ).subtract(hitVictimLocation.add(0,hitVictim.getHeight()/3,0)).toVector();
                 double length = vector.length();
                 Vector normalized = vector.normalize();
 
-                spawnParticlesLine(hitVictimLocation.add(0,hitVictim.getHeight()/3,0), normalized ,length);
+                spawnParticlesLine(hitVictimLocation.add(0,hitVictim.getHeight()/3,0), normalized, length);
             }
         }
 

@@ -47,8 +47,8 @@ public interface ICollectible {
      //     IMPLEMENTATIONS     //
     /////////////////////////////
 
-    boolean collect(Item item, IGamePlayer player);
-    CollectInfo giveItem(Item item, IGamePlayer player);
+    boolean collect(Item item, IGamePlayer player, CollectMethod method);
+    CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method);
 
     IGameEntity dropItem(IGame game, Location location, int amount);
     IGameEntity dropItem(IGame game, Location location, int amount, boolean showNametags);

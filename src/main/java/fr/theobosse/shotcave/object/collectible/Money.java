@@ -28,7 +28,7 @@ public class Money extends CollectibleStack {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, IGamePlayer gamePlayer) {
+    public CollectInfo giveItem(Item item, IGamePlayer gamePlayer, CollectMethod method) {
         Player player = gamePlayer.getPlayer();
         if (!CollectibleManager.isValidCollectible(item, "money") || player == null)
             return null;

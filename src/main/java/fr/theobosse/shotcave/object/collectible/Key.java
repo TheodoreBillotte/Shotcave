@@ -32,7 +32,7 @@ public class Key extends CollectibleStack {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, IGamePlayer gamePlayer) {
+    public CollectInfo giveItem(Item item, IGamePlayer gamePlayer, CollectMethod method) {
         IGame game = gamePlayer.getGame();
         Player player = gamePlayer.getPlayer();
         if (player == null)

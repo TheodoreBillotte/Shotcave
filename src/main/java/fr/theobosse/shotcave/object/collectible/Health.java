@@ -26,7 +26,7 @@ public class Health extends CollectibleStack {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, IGamePlayer player) {
+    public CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method) {
         if (!CollectibleManager.isValidCollectible(item, "health"))
             return null;
 

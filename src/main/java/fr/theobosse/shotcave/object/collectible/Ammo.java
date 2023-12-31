@@ -31,7 +31,7 @@ public class Ammo extends Collectible {
     }
 
     @Override
-    public boolean collect(Item item, IGamePlayer player) {
+    public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         ItemStack itemStack = item.getItemStack();
         IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
 
@@ -45,7 +45,7 @@ public class Ammo extends Collectible {
             return false;
         }
 
-        CollectInfo collectInfo = giveItem(item, player);
+        CollectInfo collectInfo = giveItem(item, player, method);
 
         if (collectInfo != null) {
             // Call the event
@@ -64,7 +64,7 @@ public class Ammo extends Collectible {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, IGamePlayer gamePlayer) {
+    public CollectInfo giveItem(Item item, IGamePlayer gamePlayer, CollectMethod method) {
         Player player = gamePlayer.getPlayer();
         if (player == null)
             return null;

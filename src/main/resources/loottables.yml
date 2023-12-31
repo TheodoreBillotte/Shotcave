@@ -194,6 +194,15 @@ random-weapon-tier-2:
       amount: 1~1
 
 
+30barrels:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: barrel
+      amount: 30
+      weight: 100
+
 ########################### Loot crates ################################
 
 pot:

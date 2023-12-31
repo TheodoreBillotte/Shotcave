@@ -16,6 +16,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.config.GameConfig;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
@@ -189,7 +190,13 @@ public class GamePlayerEvent implements Listener {
         }
 
         IGameEntity gameItem = EntityManager.getGameEntityStatic(item, gamePlayer.getGame());
-        Collectible collectible = CollectibleManager.getCollectible("item");
+
+        // SCOTCH
+        String collectibleId = "item";
+        if (ArmorManager.isArmor(item.getItemStack())) {
+            collectibleId = "armor";
+        }
+        Collectible collectible = CollectibleManager.getCollectible(collectibleId);
         assert collectible instanceof CollectibleItem;
         CollectibleItem collectibleItem = (CollectibleItem) collectible;
         collectibleItem.markItemAsCollectible(gameItem, 1);

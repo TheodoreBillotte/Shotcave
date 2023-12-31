@@ -379,7 +379,11 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
     @Nullable
-    public ItemStack getArmor(ArmorSlot slot, EntityEquipment equipment) {
+    public ItemStack getArmor(ArmorSlot slot) {
+        Player player = getPlayer();
+        if (player == null) return null;
+        EntityEquipment equipment = player.getEquipment();
+        if (equipment == null) return null;
         return switch (slot) {
             case HELMET -> equipment.getHelmet();
             case CHESTPLATE -> equipment.getChestplate();

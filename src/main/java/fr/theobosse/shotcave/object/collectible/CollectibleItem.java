@@ -22,7 +22,7 @@ public class CollectibleItem extends Collectible {
     }
 
     @Override
-    public boolean collect(Item item, IGamePlayer player) {
+    public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         if (player == null)
             return false;
 
@@ -33,7 +33,7 @@ public class CollectibleItem extends Collectible {
         if (event.isCancelled())
             return false;
 
-        CollectInfo collectInfo = this.giveItem(item, player);
+        CollectInfo collectInfo = this.giveItem(item, player, method);
         if (collectInfo == null)
             return false;
 
@@ -43,7 +43,7 @@ public class CollectibleItem extends Collectible {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, IGamePlayer player) {
+    public CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method) {
         boolean success = player.giveItem(item.getItemStack());
         if (!success)
             return null;

@@ -142,8 +142,8 @@ public abstract class Collectible implements ICollectible {
      * @return The string that should be displayed above the item.
      */
     public abstract String getDroppedName(int amount);
-    public abstract boolean collect(Item item, IGamePlayer player);
-    public abstract CollectInfo giveItem(Item item, IGamePlayer player);
+    public abstract boolean collect(Item item, IGamePlayer player, CollectMethod method);
+    public abstract CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method);
 
 
     /**

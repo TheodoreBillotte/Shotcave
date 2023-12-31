@@ -26,8 +26,8 @@ public class ArmorCollectible extends CollectibleItem {
     }
 
     @Override
-    public boolean collect(Item item, IGamePlayer player) {
-        CollectInfo collectInfo = this.giveItem(item, player);
+    public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
+        CollectInfo collectInfo = this.giveItem(item, player, method);
         player.getPlayer().sendMessage("collect info : " + collectInfo.amount());
         if (collectInfo != null) {
             // Call the event
@@ -42,15 +42,20 @@ public class ArmorCollectible extends CollectibleItem {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, IGamePlayer player) {
+    public CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method) {
         Armor armor = ArmorManager.getArmor(item.getItemStack());
         if (armor == null) {
             LoggerUtil.warning("ArmorCollectible.giveItem: item is not Armor");
             return null;
         }
+        if (player.getPlayer() == null)
+            return null;
 
         ItemStack oldCollectibleArmor = item.getItemStack().clone();
-        ItemStack oldPlayerArmor;
+        ItemStack oldPlayerArmor = player.getArmor(armor.getSlot(), player.getPlayer().getEquipment());
+        LoggerUtil.broadcast("old armor " + oldPlayerArmor);
+        if (!(oldPlayerArmor == null || oldPlayerArmor.getType().equals(Material.AIR)) && method.isSneak())
+            return null;
         try {
             oldPlayerArmor = player.swapArmor(item.getItemStack(), armor);
         } catch (CannotWearArmorException e) {

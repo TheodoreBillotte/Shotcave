@@ -25,7 +25,7 @@ public class Recti {
         return new Recti(new Vector2i(ax, ay), new Vector2i(bx, by));
     }
 
-    // TODO remove this and only use isPointIn (this is SCOTCH!!!)
+    // TODO remove this and only use contains (this is SCOTCH!!!)
     public boolean containsInclusive(int x, int y) {
         return (a.x <= x && x <= b.x) && (a.y <= y && y <= b.y);
     }

@@ -16,12 +16,12 @@ public abstract class CollectibleStack extends Collectible {
     }
 
     @Override
-    public boolean collect(Item item, IGamePlayer player) {
+    public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         DataContainer itemData = new DataContainer(item);
         if (!CollectibleManager.isValidCollectible(item))
             return false;
 
-        CollectInfo collectInfo = this.giveItem(item, player);
+        CollectInfo collectInfo = this.giveItem(item, player, method);
 
         if (collectInfo != null) {
             // Call the event

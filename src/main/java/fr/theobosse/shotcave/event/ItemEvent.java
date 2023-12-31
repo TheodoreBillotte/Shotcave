@@ -110,7 +110,7 @@ public class ItemEvent implements Listener {
         if (System.currentTimeMillis() - data.getLong("drop-time-millis") <= collectible.getCollectDelayMillis())
             return false;
 
-        return collectible.collect(item, player);
+        return collectible.collect(item, player, CollectMethod.RIGHT_CLICK);
     }
 
 
@@ -154,7 +154,7 @@ public class ItemEvent implements Listener {
         if (System.currentTimeMillis() - data.getLong("drop-time-millis") <= collectible.getCollectDelayMillis())
             return;
 
-        collectible.collect(event.getItem(), gamePlayer);
+        collectible.collect(event.getItem(), gamePlayer, collectMethod.isSneak() ? CollectMethod.SNEAK : CollectMethod.INSTANT);
     }
 
 

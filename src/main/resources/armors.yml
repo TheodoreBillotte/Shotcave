@@ -879,14 +879,14 @@ PrismarineBoots:
 
 ElectricHelmet:
   item:
-    material: LEATHER_HELMET
+    material: NETHERITE_HELMET
     color:
       r: 225
       g: 85
       b: 237
     trim:
-      pattern: TIDE
-      material: REDSTONE
+      pattern: RIB
+      material: COPPER
 
   electric:
     number: 3
@@ -898,14 +898,14 @@ ElectricHelmet:
 ElectricChestplate:
   item:
     name: "§6Spore Chestplate"
-    material: LEATHER_CHESTPLATE
+    material: NETHERITE_CHESTPLATE
     color:
       r: 225
       g: 85
       b: 237
     trim:
-      pattern: TIDE
-      material: REDSTONE
+      pattern: WARD
+      material: COPPER
 
   electric:
     number: 3
@@ -918,14 +918,14 @@ ElectricChestplate:
 ElectricLeggings:
   item:
     name: "§6Spore Leggings"
-    material: LEATHER_LEGGINGS
+    material: NETHERITE_LEGGINGS
     color:
       r: 225
       g: 85
       b: 237
     trim:
-      pattern: TIDE
-      material: REDSTONE
+      pattern: SNOUT
+      material: COPPER
 
   electric:
     number: 3
@@ -937,14 +937,14 @@ ElectricLeggings:
 ElectricBoots:
   item:
     name: "§6Spore Boots"
-    material: LEATHER_BOOTS
+    material: NETHERITE_BOOTS
     color:
       r: 225
       g: 85
       b: 237
     trim:
-      pattern: TIDE
-      material: REDSTONE
+      pattern: EYE
+      material: COPPER
   electric:
     number: 3
     range: 3

@@ -38,7 +38,7 @@ public class Ricochet {
         this.ricochetRange = config.getDouble("range", 3);
 
         this.particleSpacing = config.getDouble("particle-spacing", 0.1);
-        if (weapon != null && !config.contains("damage"))
+        if (weapon != null)
             this.damage = weapon.getDamage();
         else
             this.damage = config.getDouble("damage", 6);

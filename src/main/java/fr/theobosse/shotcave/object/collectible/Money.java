@@ -10,6 +10,7 @@ import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 
@@ -17,9 +18,8 @@ import org.bukkit.entity.Player;
  * Class that manages abstract Ammo (rather than individual items).
  */
 public class Money extends CollectibleStack {
-
-    public Money() {
-        super("money", Material.EMERALD, CollectMethod.INSTANT);
+    public Money(ConfigurationSection config) {
+        super(config);
     }
 
     @Override

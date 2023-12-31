@@ -5,15 +5,12 @@ import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 
-public class CollectibleItem extends Collectible {
-    public CollectibleItem(String collectibleId, Material material, CollectMethod collectMethod) {
-        super(collectibleId, material, collectMethod);
-    }
-    public CollectibleItem() {
-        super("item", Material.BARRIER, CollectMethod.SNEAK_OR_CLICK);
+public class CollectibleItemStack extends Collectible {
+    public CollectibleItemStack(ConfigurationSection config) {
+        super(config);
     }
 
     @Override

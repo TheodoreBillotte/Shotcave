@@ -61,7 +61,6 @@ public class InventoryEvent implements Listener {
             return;
         int slot = event.getSlot();
         int hotbarSlot = event.getHotbarButton();
-        LoggerUtil.broadcast("" + slot);
         IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
 
         if (gamePlayer == null || gamePlayer.isGhost())

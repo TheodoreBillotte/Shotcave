@@ -13,6 +13,7 @@ import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.*;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -21,8 +22,8 @@ import org.bukkit.inventory.ItemStack;
  * Class that manages abstract Ammo (rather than individual items).
  */
 public class Ammo extends Collectible {
-    public Ammo() {
-        super("ammo", Material.IRON_INGOT, CollectMethod.SNEAK_OR_CLICK);
+    public Ammo(ConfigurationSection config) {
+        super(config);
     }
 
     @Override

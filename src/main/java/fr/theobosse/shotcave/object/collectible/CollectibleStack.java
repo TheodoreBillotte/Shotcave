@@ -8,11 +8,12 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 
 public abstract class CollectibleStack extends Collectible {
-    protected CollectibleStack(String collectibleId, Material material, CollectMethod collectMethod) {
-        super(collectibleId, material, collectMethod);
+    public CollectibleStack(ConfigurationSection config) {
+        super(config);
     }
 
     @Override

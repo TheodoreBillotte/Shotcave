@@ -70,6 +70,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Configs.register("chemistry/reactions");
         Configs.register("chemistry/effects");
         Configs.register("feedback");
+        Configs.register("collectibles");
         Configs.register("manual");
         Text.registerTranslations();
         Configs.load();

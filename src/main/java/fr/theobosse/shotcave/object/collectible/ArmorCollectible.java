@@ -9,20 +9,16 @@ import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
-import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
-public class ArmorCollectible extends CollectibleItem {
-    public ArmorCollectible(String collectibleId, Material material, CollectMethod collectMethod) {
-        super(collectibleId, material, collectMethod);
-    }
-    public ArmorCollectible() {
-        super("armor", Material.BARRIER, CollectMethod.SNEAK_OR_CLICK);
+public class ArmorCollectible extends CollectibleItemStack {
+    public ArmorCollectible(ConfigurationSection config) {
+        super(config);
     }
 
     @Override
@@ -52,8 +48,7 @@ public class ArmorCollectible extends CollectibleItem {
             return null;
 
         ItemStack oldCollectibleArmor = item.getItemStack().clone();
-        ItemStack oldPlayerArmor = player.getArmor(armor.getSlot(), player.getPlayer().getEquipment());
-        LoggerUtil.broadcast("old armor " + oldPlayerArmor);
+        ItemStack oldPlayerArmor = player.getArmor(armor.getSlot());
         if (!(oldPlayerArmor == null || oldPlayerArmor.getType().equals(Material.AIR)) && method.isSneak())
             return null;
         try {

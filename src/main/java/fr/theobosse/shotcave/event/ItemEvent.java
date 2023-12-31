@@ -3,6 +3,7 @@ package fr.theobosse.shotcave.event;
 import com.sk89q.jchronic.tags.Scalar;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.object.collectible.CollectibleStack;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.object.ShopDisplay;
@@ -45,6 +46,9 @@ public class ItemEvent implements Listener {
         if (collectibleMain != collectibleTarget) {
             event.setCancelled(true);
             LoggerUtil.warning("Collectibles of different types (" + collectibleMain.getCollectibleId() + " and " + collectibleTarget + ") attempted to merge");
+            return;
+        }
+        if (!(collectibleMain instanceof CollectibleStack)) {
             return;
         }
 

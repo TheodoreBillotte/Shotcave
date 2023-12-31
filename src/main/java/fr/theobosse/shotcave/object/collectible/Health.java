@@ -12,12 +12,12 @@ import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 
 public class Health extends CollectibleStack {
-
-    public Health() {
-        super("health", Material.APPLE, CollectMethod.SNEAK_OR_CLICK);
+    public Health(ConfigurationSection config) {
+        super(config);
     }
 
     @Override

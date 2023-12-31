@@ -21,7 +21,7 @@ import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.ShotcaveGameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
-import fr.theobosse.shotcave.object.collectible.CollectibleItem;
+import fr.theobosse.shotcave.object.collectible.CollectibleItemStack;
 import fr.theobosse.shotcave.object.weapon.WeaponSlot;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -197,8 +197,8 @@ public class GamePlayerEvent implements Listener {
             collectibleId = "armor";
         }
         Collectible collectible = CollectibleManager.getCollectible(collectibleId);
-        assert collectible instanceof CollectibleItem;
-        CollectibleItem collectibleItem = (CollectibleItem) collectible;
+        assert collectible instanceof CollectibleItemStack;
+        CollectibleItemStack collectibleItem = (CollectibleItemStack) collectible;
         collectibleItem.markItemAsCollectible(gameItem, 1);
         gamePlayer.getGame().addEntity(gameItem);
 

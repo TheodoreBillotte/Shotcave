@@ -15,10 +15,12 @@ import fr.theobosse.shotcave.tool.LoggerUtil;
 import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.ui.FloatingDisplay;
 import org.bukkit.*;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
+import org.eclipse.aether.util.ConfigUtils;
 import org.joml.Vector3d;
 
 public abstract class Collectible implements ICollectible {
@@ -28,14 +30,11 @@ public abstract class Collectible implements ICollectible {
     private final CollectMethod collectMethod;
     private final long collectDelayMillis = 500;
 
-    protected Collectible(String collectibleId, Material material, CollectMethod collectMethod) {
-        this.collectibleId = collectibleId;
-        this.material = material;
-        this.collectMethod = collectMethod;
-    }
-
-    protected Collectible(String collectibleId, Material material) {
-        this(collectibleId, material, CollectMethod.INSTANT);
+//                          String collectibleId, Material material, CollectMethod collectMethod) {
+    protected Collectible(ConfigurationSection config) {
+        this.collectibleId = config.getName();
+        this.material = Material.valueOf(config.getString("material", "BARRIER").toUpperCase());
+        this.collectMethod = CollectMethod.valueOf(config.getString("collect-method", "INSTANT").toUpperCase());
     }
 
     protected ItemStack getRawItemStack() {

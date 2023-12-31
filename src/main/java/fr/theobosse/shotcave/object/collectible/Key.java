@@ -12,15 +12,15 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 public class Key extends CollectibleStack {
-
-    public Key() {
-        super("key", Material.LEVER, CollectMethod.SNEAK_OR_CLICK);
+    public Key(ConfigurationSection config) {
+        super(config);
     }
 
     @Override

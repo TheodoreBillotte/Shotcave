@@ -1839,7 +1839,7 @@ SpongeBoss:
       size: 4
       spawn:
         mob-id: MinionGuardian
-        amount: 6~8
+        amount: {rng_6,8}
     6secs:
       on-damaged:
         damage: 0
@@ -1877,7 +1877,7 @@ SpongeBoss:
     SpawnDrowned:
       spawn:
         mob-id: MinionDrowned
-        amount: 4~6
+        amount: {rng_4,6}
     6secs_nowater:
       donothing: true
     9secs_nowater:
@@ -1889,7 +1889,7 @@ SpongeBoss:
     SpawnDrowned2:
       spawn:
         mob-id: MinionDrownedShort
-        amount: 4~6
+        amount: {rng_4,6}
     21secs_nowater:
       donothing: true
     24secs_nowater:

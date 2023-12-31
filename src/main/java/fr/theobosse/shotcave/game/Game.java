@@ -951,11 +951,12 @@ public class Game implements IGame {
         double roomSize = generator.getRoomSize() * generator.getBossRoomSize();
         int bossRoomOffset = generator.getBossEntryOffset();
 
+        System.out.println(bossRoomInfo.rotation());
         Vector2d offset = switch (bossRoomInfo.rotation()) {
             case 0 -> new Vector2d(roomSize / 2D, roomSize - bossRoomOffset);
-            case 1 -> new Vector2d(roomSize - bossRoomOffset, roomSize / 2D);
+            case 1 -> new Vector2d(-roomSize + bossRoomOffset, roomSize / 2D);
             case 2 -> new Vector2d(roomSize / 2D, bossRoomOffset);
-            case 3 -> new Vector2d(-bossRoomOffset, roomSize / 2D);
+            case 3 -> new Vector2d(roomSize - bossRoomOffset, roomSize / 2D);
             default -> throw new IllegalStateException("Unexpected value: " + bossRoomInfo.rotation());
         };
         return offset;

@@ -142,4 +142,24 @@ public class Ricochet {
             iterations++;
         }
     }
+
+    public double getDamage() {
+        return damage;
+    }
+
+    public double getParticleSpacing() {
+        return particleSpacing;
+    }
+
+    public double getRicochetRange() {
+        return ricochetRange;
+    }
+
+    public int getRicochetNumber() {
+        return ricochetNumber;
+    }
+
+    public IWeapon getWeapon() {
+        return weapon;
+    }
 }

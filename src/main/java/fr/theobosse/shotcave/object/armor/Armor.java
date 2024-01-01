@@ -11,6 +11,7 @@ import fr.theobosse.shotcave.tool.*;
 import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Egg;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
@@ -74,11 +75,11 @@ public class Armor extends ItemStack implements IArmor {
         this.effectDurationBonus = config.getDouble("effect-duration-bonus", 0.0) / 100.0;
         this.thornsPercentage = config.getDouble("thorns", 0.0) / 100.0;
 
-        this.lore = config.getStringList("lore");
-        this.revengeShock = config.contains("electric") ? new Ricochet(config.getConfigurationSection("electric")) : null;
-        this.revengeShockProbability = config.contains("electric") ? config.getDouble("electric.probability") : 0.0;
-
         this.revengeEffects = ChemistryManager.buildEffectParameterList(config.getConfigurationSection("revenge-effects"));
+        this.revengeShock = config.contains("electric") ? new Ricochet(config.getConfigurationSection("electric")) : null;
+        this.revengeShockProbability = config.contains("electric") ? config.getDouble("electric.probability")/100.0 : 0.0;
+
+        this.lore = config.getStringList("lore");
 
         ConfigurationSection itemSection = config.getConfigurationSection("item");
 
@@ -148,10 +149,20 @@ public class Armor extends ItemStack implements IArmor {
         if (reviveReduction != 0) {
             itemLore.add(Text.format("armor.lore.faint-time-bonus", faintBonusMillis/1000.0), 6);
         }
-        for (GameEffectParameters effectParams: this.revengeEffects) {
-            GameEffect effect = effectParams.effect();
-            String probText = (effectParams.probability() < 1.0) ? Text.format("weapon.lore.effect.probability", effectParams.probability()*100) : "";
-            itemLore.add(effect.getLoreText(effectParams) + probText, 7);
+        if (this.revengeEffects.size() > 0) {
+            for (GameEffectParameters effectParams: this.revengeEffects) {
+                itemLore.add(Text.format("armor.lore.revenge-effect", effectParams.probability()*100), 7);
+                if (effectParams.probability() < 1.0) {
+                    GameEffect effect = effectParams.effect();
+                    itemLore.add("  " + effect.getLoreText(effectParams), 7);
+                }
+            }
+        }
+        if (this.revengeShock != null) {
+            itemLore.add(Text.get("weapon.lore.revenge-shock.title"), 8);
+            itemLore.add(Text.format("weapon.lore.revenge-shock.damage", this.revengeShock.getDamage()), 8);
+            itemLore.add(Text.format("weapon.lore.revenge-shock.number", this.revengeShock.getRicochetNumber()), 8);
+            itemLore.add(Text.format("weapon.lore.revenge-shock.range", this.revengeShock.getRicochetRange()), 8);
         }
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);

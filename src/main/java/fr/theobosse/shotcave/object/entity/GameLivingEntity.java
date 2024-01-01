@@ -566,7 +566,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             if (armor.getRevengeShock() != null) {
                 shockToApply = armor.getRevengeShock();
                 probability += armor.getRevengeShockProbability();
-                cock;
             }
         }
 

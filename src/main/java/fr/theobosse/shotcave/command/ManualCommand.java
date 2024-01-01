@@ -34,6 +34,8 @@ public class ManualCommand implements CommandExecutor {
             return false;
         }
 
+        boolean isDebug = player.isOp();
+
         UIContext context = new UIContext(player, 6, Text.get("ui.manual.title"));
 
         // Header
@@ -51,6 +53,7 @@ public class ManualCommand implements CommandExecutor {
         tabber.connectButton(buttonWeapon, weapons);
         tabber.connectButton(buttonArmor, armors);
         tabber.connectButton(buttonEnemies, enemies);
+
         tabber.setCurrentTab(0);
 
         context.draw();

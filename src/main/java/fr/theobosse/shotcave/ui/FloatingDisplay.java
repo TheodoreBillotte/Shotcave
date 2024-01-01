@@ -2,9 +2,7 @@ package fr.theobosse.shotcave.ui;
 
 import fr.theobosse.shotcave.Shotcave;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.BlockDisplay;

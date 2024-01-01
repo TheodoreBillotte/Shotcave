@@ -208,13 +208,28 @@ random-weapon-tier-2:
 
 pot:
   random-type: DROP
-  adaptive:
-    reroll-chance: 50
+#  adaptive:
+#    reroll-chance: 50
   entries:
     2:
       type: LOOT_TABLE
       loot-id: random-collectible
       probability: 10
+
+pot-enriched:
+  random-type: DROP
+  adaptive:
+    reroll-chance: 50
+  entries:
+    1:
+      type: HEALTH
+      amount: 2~4
+      probability: 40
+    2:
+      type: AMMO
+      amount: 100
+      probability: 40
+
 
 barrel:
   random-type: DROP

@@ -996,7 +996,6 @@ Squid:
 
 Guardian:
   hp: 75
-  name: "§4Guardian"
   damage: 12
   speed: 3
   knockback: 0.3

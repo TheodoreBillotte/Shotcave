@@ -151,7 +151,7 @@ public class ManualCommand implements CommandExecutor {
                 prevButton.setItemStack(scrollViewer.canFlipToPrevPage() ? prevIcon : null);
             });
             nextButton.setPreDraw(() -> {
-                prevButton.setItemStack(scrollViewer.canFlipToNextPage() ? nextIcon : null);
+                nextButton.setItemStack(scrollViewer.canFlipToNextPage() ? nextIcon : null);
             });
             prevButton.setOnClick(scrollViewer::prevPage);
             nextButton.setOnClick(scrollViewer::nextPage);

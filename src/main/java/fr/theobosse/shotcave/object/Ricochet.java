@@ -89,7 +89,6 @@ public class Ricochet {
             damageVal = weapon.computeExtraDamage(damager);
         }
 
-        LoggerUtil.broadcast("nb = " + numberOfElementsInList);
         for (int i = 0 ; i < numberOfElementsInList; i++){
             LivingEntity hitVictim = nearList[i].getB().getLivingEntity();
             Location hitVictimLocation = hitVictim.getLocation();

@@ -166,7 +166,7 @@ MinerSkeleton:
       armor-type: HighVisBoots
 
 ShulkerHead:
-  hp: 10
+  hp: 20
   damage: 6
   speed: 1
   knockback: 0.3
@@ -197,7 +197,7 @@ ShulkerHead:
       head-url: http://textures.minecraft.net/texture/f8c9657d237773c3596e2c743c94a5be3849ebc28e1d4667b7accd93a48b04ab
 
 ShulkerEnemy:
-  hp: 35
+  hp: 70
   color: YELLOW
   damage: 5
   speed: 1
@@ -222,7 +222,7 @@ ShulkerEnemy:
       color: RED
 
 ShulkerEnemyStrong:
-  hp: 50
+  hp: 100
   color: MAGENTA
   damage: 7
   speed: 1
@@ -283,7 +283,7 @@ RainbowShulker:
     drop: single-money
 
 SlimeSmall:
-  hp: 5
+  hp: 10
   damage: 3
   speed: 1
   knockback: 0.3
@@ -298,7 +298,7 @@ SlimeSmall:
     head-url: 7f58355989d1eaad98f839fdf791be8fa8d892bdef9d308555fb7aff0dc9efb7
 
 Slime:
-  hp: 30
+  hp: 60
   name: "Slime"
   damage: 5
   speed: 1
@@ -318,7 +318,7 @@ Slime:
       amount: 2~4
 
 SlimeBig:
-  hp: 60
+  hp: 120
   name: "Slime"
   damage: 7
   speed: 1
@@ -338,7 +338,7 @@ SlimeBig:
       amount: 2~4
 
 MushroomGuy:
-  hp: 35
+  hp: 70
   damage: 6
   speed: 1
   knockback: 0.3
@@ -377,7 +377,7 @@ MushroomGuy:
       armor-type: RedMushroomBoots
 
 MushroomDad:
-  hp: 200
+  hp: 300
   damage: 11
   speed: 1
   knockback: 0.3
@@ -389,7 +389,7 @@ MushroomDad:
     armor-type: MushroomHood
   on-damaged:
     random:
-      probability: 10
+      probability: 20
       spawn:
         mob-id: MushroomGuySbire
         is-important: false
@@ -452,7 +452,7 @@ MushroomGuySbire:
       armor-type: RedMushroomBoots
 
 MushroomSpore:
-  hp: 1
+  hp: 4
   damage: 4
   speed: 0.6
   knockback: 0.3
@@ -483,7 +483,7 @@ MushroomSpore:
 
 
 ManEatingPlant:
-  hp: 20
+  hp: 40
   damage: 7
   speed: 0
   knockback: 0
@@ -511,14 +511,14 @@ ManEatingPlant:
       armor-type: PlantHead
 
 PlantFang:
-  hp: 3 #3
+  hp: 3
   entity-type: EVOKER_FANGS
   damage: 1
   is-enemy: true
   loot-id: empty
 
 BeeSmall:
-  hp: 6
+  hp: 10
   entity-type: BEE
   knockback: 0.3
   icon:

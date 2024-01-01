@@ -227,4 +227,10 @@ public class ConfigurationContext {
     public ConfigurationSection getConfigurationSection() {
         return section;
     }
+
+    public ConfigurationContext getConfigurationSection(String key) {
+        if (!(section.contains(key) && section.isConfigurationSection(key)))
+            return null;
+        return new ConfigurationContext(section.getConfigurationSection(key));
+    }
 }

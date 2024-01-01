@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.object.entity.module.events;
 
 import fr.theobosse.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
+import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.module.GameEntityModule;
 import fr.theobosse.shotcave.object.entity.module.tools.ModuleContainer;
 import fr.theobosse.shotcave.variables.ConfigurationContext;
@@ -42,9 +43,16 @@ public class OnDamagedEntityModule extends GameEntityModule {
         contextVariables.setValue("event_damage", () -> String.valueOf(event.getDamage()));
         contextVariables.setValue("event_cancel", () -> String.valueOf(event.isCancelled()));
         contextVariables.setValue("event_reason", () -> event.getReason().name());
+        IGameEntity damager = null;
+        if (event.getLivingEntityDamager() != null)
+            damager = event.getLivingEntityDamager();
+        if (event.getGamePlayerDamager() != null)
+            damager = event.getGamePlayerDamager();
+        if (damager != null)
+            damager.setEntityVariables(contextVariables, "damager");
 
         variablesPackage.addLocalVariable(contextVariables);
-        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
+        moduleContainer.action(event, variablesPackage);
         variablesPackage.popLocalVariable();
     }
 }

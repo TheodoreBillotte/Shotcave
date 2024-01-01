@@ -22,6 +22,6 @@ public class OnDeathEntityModule extends GameEntityModule {
 
     @Override
     public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
-        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
+        moduleContainer.action(event, variablesPackage);
     }
 }

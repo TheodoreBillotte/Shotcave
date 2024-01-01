@@ -17,6 +17,12 @@ public class VariablesPackage {
         this.localVariables = new Stack<>();
     }
 
+    public VariablesPackage(VariablesPackage variablesPackage) {
+        this.globalVariables = new ArrayList<>(variablesPackage.globalVariables);
+        this.localVariables = new Stack<>();
+        localVariables.addAll(variablesPackage.localVariables.stream().map(ContextVariables::clone).toList());
+    }
+
     public VariablesPackage(IGameEntity entity) {
         this.globalVariables = new ArrayList<>();
         this.localVariables = new Stack<>();
@@ -36,6 +42,10 @@ public class VariablesPackage {
 
     public void addLocalVariable(ContextVariables variable) {
         this.localVariables.add(variable);
+    }
+
+    public void addLocalVariables(VariablesPackage variablesPackage) {
+        this.localVariables.addAll(variablesPackage.localVariables);
     }
 
     public ContextVariables popLocalVariable() {

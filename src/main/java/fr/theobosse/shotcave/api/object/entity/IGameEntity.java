@@ -23,5 +23,6 @@ public interface IGameEntity {
 
     void setBoss(boolean boss);
     void setImportant(boolean important);
+    void setEntityVariables(ContextVariables contextVariables, String id);
 
 }

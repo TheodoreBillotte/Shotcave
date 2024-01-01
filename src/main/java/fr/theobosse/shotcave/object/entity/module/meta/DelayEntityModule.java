@@ -29,6 +29,7 @@ public class DelayEntityModule extends GameEntityModule {
 
     @Override
     public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        new CooldownTask(() -> moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage)), duration.get(variablesPackage));
+        VariablesPackage newVariablesPackage = new VariablesPackage(variablesPackage);
+        new CooldownTask(() -> moduleContainer.action(event, newVariablesPackage), duration.get(variablesPackage));
     }
 }

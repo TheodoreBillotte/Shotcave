@@ -40,6 +40,6 @@ public class OnNearbyAllyEntityModule extends GameEntityUpdateModule {
         if (ally == null)
             return;
 
-        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
+        moduleContainer.action(event, variablesPackage);
     }
 }

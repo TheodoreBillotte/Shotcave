@@ -281,8 +281,9 @@ RainbowShulker:
     lime:
       color: LIME
   on-damaged:
-    damage: 1
-    drop: single-money
+    for:
+      range: "(int) Math.floor({event_damage})"
+      drop: single-money
 
 SlimeSmall:
   hp: 5
@@ -317,7 +318,7 @@ Slime:
   on-death:
     spawn:
       mob-id: SlimeSmall
-      amount: {rng_2,4}
+      amount: "{rng_2,4}"
 
 SlimeBig:
   hp: 60
@@ -337,7 +338,7 @@ SlimeBig:
   on-death:
     spawn:
       mob-id: Slime
-      amount: {rng_2,4}
+      amount: "{rng_2,4}"
 
 MushroomGuy:
   hp: 35
@@ -509,14 +510,28 @@ ManEatingPlant:
     spawn:
       mob-id: PlantFang
       amount: 1
-    test: "{entity_name} has {entity_health}/{entity_max_health} hp"
-    broadcast: "{rng_0,100} {rng_random} new Random().nextInt(100)"
+  on-spawn:
+    var:
+      name: test
+      value: 0
   on-damaged:
-    test: "{math_{event_damage}*10} damage // {event_reason} {string_equals_{event_reason}_RAYCAST}"
-    broadcast: "{event_damage} >= 4 && (\"{event_reason}\" == \"RAYCAST\")"
-  if:
-    condition: xxx
-    test: "OK"
+    if:
+      condition: '"{event_reason}" == "MELEE" || "{event_reason}" == "MELEE_WEAK" || "{event_reason}" == "ENTITY_MELEE"'
+      then:
+        var:
+          name: test
+          value: "{test} + 1"
+        broadcast: "§c§lOUCH ! {test}"
+        spawn:
+          mob-id: PlantFang
+          amount: 1
+        external-call:
+          id: "{damager_uuid}"
+          damage: 5
+    for:
+      type: "NEARBY_PLAYERS"
+      range: 100
+      broadcast: '{target_name}'
   equipment:
     helmet:
       type: ARMOR
@@ -655,7 +670,7 @@ MotherSpider:
   on-death:
     spawn:
       mob-id: BabySpider
-      amount: {rng_3,5}
+      amount: "{rng_3,5}"
 
   icon:
     type: ITEM
@@ -765,7 +780,7 @@ DynamiteEntity:
         billboard: VERTICAL
   on-spawn:
     delay:
-      cooldown: {rng_10,30}
+      cooldown: "{rng_10,30}"
       explosion:
         player-friendly: true
         damage: 20
@@ -854,7 +869,7 @@ MagmaCube:
   on-death:
     spawn:
       mob-id: MagmaCubeSmall
-      amount: {rng_2,3}
+      amount: "{rng_2,3}"
 
 Hoglin:
   hp: 50
@@ -1074,10 +1089,10 @@ BurningSkeleton:
     SHOOT:
       on-update:
         cooldown: 15
-        shoot:
+        circular-shoot:
           weapon: EnemyFireballLauncher
           range: 30
-          rays: 6
+          rays: "3 * {game_players}"
   adaptive:
     hp: 25
   entity-type: WITHER_SKELETON
@@ -1144,7 +1159,7 @@ Broodmother:
   on-death:
     spawn:
       mob-id: BabySpider
-      amount: {rng_15,20}
+      amount: "{rng_15,20}"
 
 CorruptedMiner:
   hp: 175
@@ -1179,7 +1194,7 @@ CorruptedMiner:
     SpawnMiners:
       spawn:
         mob-id: CorruptedSbir
-        amount: {rng_3,5}
+        amount: "{rng_3,5}"
         cooldown: 0
         instant-spawn: true
       on-update:
@@ -1497,7 +1512,7 @@ BeeQueen:
     SpawnSwarms:
       spawn:
         mob-id: BeeSwarm
-        amount: {rng_2,4}
+        amount: "{rng_2,4}"
         cooldown: 80
     SpawnHoneyOnPlayer:
       player-spawn:
@@ -1839,7 +1854,7 @@ SpongeBoss:
       size: 4
       spawn:
         mob-id: MinionGuardian
-        amount: {rng_6,8}
+        amount: "{rng_6,8}"
     6secs:
       on-damaged:
         damage: 0
@@ -1877,7 +1892,7 @@ SpongeBoss:
     SpawnDrowned:
       spawn:
         mob-id: MinionDrowned
-        amount: {rng_4,6}
+        amount: "{rng_4,6}"
     6secs_nowater:
       donothing: true
     9secs_nowater:
@@ -1889,7 +1904,7 @@ SpongeBoss:
     SpawnDrowned2:
       spawn:
         mob-id: MinionDrownedShort
-        amount: {rng_4,6}
+        amount: "{rng_4,6}"
     21secs_nowater:
       donothing: true
     24secs_nowater:

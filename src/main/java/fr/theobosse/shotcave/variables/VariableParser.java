@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.variables;
 
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import me.clip.placeholderapi.PlaceholderAPI;
 import me.clip.placeholderapi.PlaceholderAPIPlugin;
 import me.clip.placeholderapi.expansion.manager.LocalExpansionManager;
 import me.clip.placeholderapi.replacer.CharsReplacer;
@@ -15,6 +16,7 @@ import java.util.regex.Pattern;
 
 public class VariableParser {
     private static final PlaceholderAPIPlugin PLACEHOLDER_API_PLUGIN = (PlaceholderAPIPlugin) Bukkit.getPluginManager().getPlugin("PlaceholderAPI");
+    private static final Pattern PATTERN = Pattern.compile("\\{([^{}]+)}");
 
     public static String parse(String value, VariablesPackage variablesPackage) {
         if (value == null)
@@ -24,9 +26,8 @@ public class VariableParser {
 
         String unmodifiedValue = value;
 
-        Pattern pattern = Pattern.compile("\\{[a-zA-Z0-9_-]+}");
-        if (pattern.matcher(value).find()) {
-            value = pattern.matcher(value).replaceAll(matchResult -> {
+        if (PATTERN.matcher(value).find()) {
+            value = PATTERN.matcher(value).replaceAll(matchResult -> {
                 String variable = matchResult.group();
                 variable = variable.substring(1, variable.length() - 1);
                 VariableValue variableValue = variablesPackage.getValue(variable);
@@ -39,7 +40,7 @@ public class VariableParser {
             });
 
             if (PLACEHOLDER_API_PLUGIN != null)
-                value = new CharsReplacer(Replacer.Closure.BRACKET).apply(value, null, PLACEHOLDER_API_PLUGIN.getLocalExpansionManager()::getExpansion);
+                value = PlaceholderAPI.setBracketPlaceholders(null, value);
             if (!value.equals(unmodifiedValue))
                 value = parse(value, variablesPackage);
         }
@@ -49,7 +50,7 @@ public class VariableParser {
             ee.cook("String.valueOf(" + value + ")");
             return (String) ee.evaluate(new Object[]{});
         } catch (Exception e) {
-            LoggerUtil.warning(e.getMessage());
+            LoggerUtil.warning("Invalid expression: " + value + ", reason: " + e.getMessage());
             return value;
         }
     }
@@ -59,7 +60,6 @@ public class VariableParser {
             return true;
         if (value.isEmpty())
             return true;
-        Pattern pattern = Pattern.compile("\\{[a-zA-Z0-9_-]+}");
-        return !pattern.matcher(value).find();
+        return !PATTERN.matcher(value).find();
     }
 }

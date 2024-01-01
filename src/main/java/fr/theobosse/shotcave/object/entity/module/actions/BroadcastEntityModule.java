@@ -20,6 +20,7 @@ public class BroadcastEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        event.getGame().broadcast(message.get(variablesPackage));
+        String message = this.message.get(variablesPackage);
+        event.getGame().broadcast(message);
     }
 }

@@ -322,6 +322,10 @@ public class Game implements IGame {
         return entities.get(entity.getUniqueId());
     }
 
+    public IGameEntity getEntity(UUID uuid) {
+        return entities.get(uuid);
+    }
+
     public HashMap<UUID, IGameEntity> getEntitiesMap() {
         return entities;
     }
@@ -551,12 +555,17 @@ public class Game implements IGame {
     }
 
     public IGamePlayer getGamePlayer(Player player) {
+        return getGamePlayer(player.getUniqueId());
+    }
+
+    public IGamePlayer getGamePlayer(UUID uuid) {
         for (IGamePlayer gamePlayer : players) {
-            if (gamePlayer.getOfflinePlayer().getUniqueId().equals(player.getUniqueId()))
+            if (gamePlayer.getOfflinePlayer().getUniqueId().equals(uuid))
                 return gamePlayer;
         }
         return null;
     }
+
     public IGamePlayer getGamePlayerFromAll(Player player) {
         IGamePlayer gamePlayer = getGamePlayer(player);
         if (gamePlayer != null)

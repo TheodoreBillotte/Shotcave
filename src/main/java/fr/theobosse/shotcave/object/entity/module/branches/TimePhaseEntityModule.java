@@ -53,7 +53,7 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
         event.getGameEntity().getEntity().setTicksLived(1);
         setPhase(data, 0);
 
-        moduleContainers.get(0).getA().getModules().forEach(module -> module.action(event, variablesPackage));
+        moduleContainers.get(0).getA().action(event, variablesPackage);
     }
 
     @Override
@@ -66,40 +66,40 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
         if (gameEntity.getEntity().getTicksLived() % phase.getB() == 0) {
             currentPhase = (currentPhase + 1) % moduleContainers.size();
             setPhase(data, currentPhase);
-            moduleContainers.get(currentPhase).getA().getModules().forEach(module -> module.action(event, variablesPackage));
+            moduleContainers.get(currentPhase).getA().action(event, variablesPackage);
         }
 
-        moduleContainers.get(currentPhase).getA().getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage));
+        moduleContainers.get(currentPhase).getA().onUpdate(event, variablesPackage);
     }
 
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA().getModules().forEach(module -> module.onDamaged(event, variablesPackage));
+        moduleContainers.get(getPhase(data)).getA().onDamaged(event, variablesPackage);
     }
 
     @Override
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA().getModules().forEach(module -> module.onTargetChanged(event, variablesPackage));
+        moduleContainers.get(getPhase(data)).getA().onTargetChanged(event, variablesPackage);
     }
 
     @Override
     public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA().getModules().forEach(module -> module.onDeath(event, variablesPackage));
+        moduleContainers.get(getPhase(data)).getA().onDeath(event, variablesPackage);
     }
 
     @Override
     public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA().getModules().forEach(module -> module.onDamagingGameLivingEntity(event, variablesPackage));
+        moduleContainers.get(getPhase(data)).getA().onDamagingGameLivingEntity(event, variablesPackage);
     }
 
     @Override
     public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event, VariablesPackage variablesPackage) {
         IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA().getModules().forEach(module -> module.onDamagingGamePlayer(event, variablesPackage));
+        moduleContainers.get(getPhase(data)).getA().onDamagingGamePlayer(event, variablesPackage);
     }
 
     public int getPhase(IDataContainer data) {

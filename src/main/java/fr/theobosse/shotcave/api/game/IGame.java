@@ -59,6 +59,7 @@ public interface IGame {
     ArmorStand getBeginningStartTutorial();
 
     IGamePlayer getGamePlayer(Player player);
+    IGamePlayer getGamePlayer(UUID uuid);
     IGameScoreboard getScoreboard();
     GameState getState();
     IGameStructure getStructure();
@@ -66,6 +67,7 @@ public interface IGame {
     ILevel getLevel();
 
     IGameEntity getEntity(Entity entity);
+    IGameEntity getEntity(UUID entityId);
     Collection<IGameEntity> getEntities();
     HashMap<UUID, IGameEntity> getEntitiesMap();
     List<IGamePlayer> getPlayers();

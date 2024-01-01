@@ -27,7 +27,7 @@ public class CooldownTask extends BukkitRunnable {
     @Override
     public void run() {
         currentTime++;
-        while (!TASKS.isEmpty() && TASKS.first().getDelay() == currentTime) {
+        while (!TASKS.isEmpty() && TASKS.first().getDelay() <= currentTime) {
             TASKS.first().getRunnable().run();
             TASKS.remove(TASKS.first());
         }

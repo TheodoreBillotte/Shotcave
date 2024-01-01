@@ -25,6 +25,6 @@ public class OnSpawnEntityModule extends GameEntityModule {
 
     @Override
     public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
+        moduleContainer.action(event, variablesPackage);
     }
 }

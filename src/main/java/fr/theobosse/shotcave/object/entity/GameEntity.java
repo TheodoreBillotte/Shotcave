@@ -7,6 +7,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.exception.NotAGameEntityException;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.translation.Text;
 import fr.theobosse.shotcave.variables.ContextVariables;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -35,7 +36,7 @@ public class GameEntity implements IGameEntity {
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
 
         contextVariables = new ContextVariables();
-        initVariables();
+        setEntityVariables(contextVariables, "entity");
     }
 
     public GameEntity(Entity entity, IGame game) throws NotAGameEntityException {
@@ -50,19 +51,19 @@ public class GameEntity implements IGameEntity {
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
 
         contextVariables = new ContextVariables();
-        initVariables();
+        setEntityVariables(contextVariables, "entity");
     }
 
-    private void initVariables() {
-        contextVariables.setValue("entity_type", entity.getType().name());
-        contextVariables.setValue("entity_uuid", entity.getUniqueId().toString());
-        contextVariables.setValue("entity_id", data.getString("id"));
-        contextVariables.setValue("entity_game", data.getString("game"));
+    public void setEntityVariables(ContextVariables contextVariables, String id) {
+        contextVariables.setValue(id + "_type", entity.getType().name());
+        contextVariables.setValue(id + "_uuid", entity.getUniqueId().toString());
+        contextVariables.setValue(id + "_id", data.getString("id"));
+        contextVariables.setValue(id + "_game", data.getString("game"));
 
-        contextVariables.setValue("entity_boss", () -> String.valueOf(isBoss()));
-        contextVariables.setValue("entity_important", () -> String.valueOf(isImportant()));
-        contextVariables.setValue("entity_name", entity::getName);
-        contextVariables.setValue("entity_alive", () -> String.valueOf(isAlive()));
+        contextVariables.setValue(id + "_boss", () -> String.valueOf(isBoss()));
+        contextVariables.setValue(id + "_important", () -> String.valueOf(isImportant()));
+        contextVariables.setValue(id + "_name", entity::getName);
+        contextVariables.setValue(id + "_alive", () -> String.valueOf(isAlive()));
     }
 
     @Override

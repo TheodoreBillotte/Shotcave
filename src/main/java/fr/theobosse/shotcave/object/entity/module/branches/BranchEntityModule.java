@@ -29,41 +29,41 @@ public class BranchEntityModule extends GameEntityUpdateModule {
 
     @Override
     public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getModules().forEach(module -> module.onSpawn(event, variablesPackage)));
+        branches.forEach(branch -> branch.onSpawn(event, variablesPackage));
     }
 
     @Override
     public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getModules().forEach(module -> module.onDamaged(event, variablesPackage)));
+        branches.forEach(branch -> branch.onDamaged(event, variablesPackage));
     }
 
     @Override
     public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getModules().forEach(module -> module.onDeath(event, variablesPackage)));
+        branches.forEach(branch -> branch.onDeath(event, variablesPackage));
     }
 
     @Override
     public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getModules().forEach(module -> module.onDamagingGamePlayer(event, variablesPackage)));
+        branches.forEach(branch -> branch.onDamagingGamePlayer(event, variablesPackage));
     }
 
     @Override
     public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getModules().forEach(module -> module.onDamagingGameLivingEntity(event, variablesPackage)));
+        branches.forEach(branch -> branch.onDamagingGameLivingEntity(event, variablesPackage));
     }
 
     @Override
     public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getModules().forEach(module -> module.onTargetChanged(event, variablesPackage)));
+        branches.forEach(branch -> branch.onTargetChanged(event, variablesPackage));
     }
 
     @Override
     public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage)));
+        branches.forEach(branch -> branch.onUpdate(event, variablesPackage));
     }
 
     @Override
     public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        branches.forEach(branch -> branch.getModules().forEach(module -> module.action(event, variablesPackage)));
+        branches.forEach(branch -> branch.action(event, variablesPackage));
     }
 }

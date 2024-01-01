@@ -164,6 +164,28 @@ public class GameUtil {
         return nearest;
     }
 
+    public static List<IGameAlly> getNearbyAllies(Entity entity, double range) {
+        List<IGameAlly> nearby = new ArrayList<>();
+
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            IGameLivingEntity nearbyGameEnt = GameManager.getGameLivingEntityStatic(nearbyEnt);
+            if (!(nearbyGameEnt instanceof IGameAlly ally) || !ally.isAlive())
+                continue;
+            if (nearbyGameEnt instanceof IGamePlayer gamePlayer) {
+                if (!gamePlayer.isAlive())
+                    continue;
+                if (gamePlayer.getPlayer() != null && (
+                        gamePlayer.getPlayer().getGameMode().equals(GameMode.SPECTATOR) ||
+                        gamePlayer.getPlayer().getGameMode().equals(GameMode.CREATIVE)
+                ))
+                    continue;
+            }
+
+            nearby.add(ally);
+        }
+        return nearby;
+    }
+
     public static IGamePlayer getNearestGamePlayer(Entity entity, double range) {
         IGamePlayer nearest = null;
         double nearestDist = Double.POSITIVE_INFINITY;
@@ -188,6 +210,37 @@ public class GameUtil {
         return nearest;
     }
 
+    public static List<IGamePlayer> getNearbyGamePlayers(Entity entity, double range) {
+        List<IGamePlayer> nearby = new ArrayList<>();
+
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            IGameLivingEntity nearbyGameEnt = GameManager.getGameLivingEntityStatic(nearbyEnt);
+            if (!(nearbyGameEnt instanceof IGamePlayer player) || !player.isAlive())
+                continue;
+            if (player.getPlayer() != null && (
+                    player.getPlayer().getGameMode().equals(GameMode.SPECTATOR) ||
+                    player.getPlayer().getGameMode().equals(GameMode.CREATIVE)
+            ))
+                continue;
+
+            nearby.add(player);
+        }
+        return nearby;
+    }
+
+    public static List<IGameEntity> getNearbyEntities(Entity entity, double range) {
+        List<IGameEntity> nearby = new ArrayList<>();
+
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            IGameEntity nearbyGameEnt = GameManager.getGameEntityStatic(nearbyEnt);
+            if (nearbyGameEnt == null)
+                continue;
+
+            nearby.add(nearbyGameEnt);
+        }
+        return nearby;
+    }
+
     public static IGameEnemy getNearestAttackableEnemy(Entity entity, double range)
     {
         IGameEnemy nearest = null;
@@ -206,6 +259,19 @@ public class GameUtil {
             }
         }
         return nearest;
+    }
+
+    public static List<IGameEnemy> getNearbyEnemies(Entity entity, double range) {
+        List<IGameEnemy> nearby = new ArrayList<>();
+
+        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+            IGameLivingEntity nearbyGameEnt = GameManager.getGameLivingEntityStatic(nearbyEnt);
+            if (!(nearbyGameEnt instanceof IGameEnemy enemy) || !nearbyGameEnt.isAlive())
+                continue;
+
+            nearby.add(enemy);
+        }
+        return nearby;
     }
 
     public static int millisToTicks(long millis) {

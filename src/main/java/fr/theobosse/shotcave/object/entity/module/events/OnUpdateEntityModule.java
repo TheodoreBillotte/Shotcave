@@ -39,6 +39,6 @@ public class OnUpdateEntityModule extends GameEntityUpdateModule {
         if (cooldown > 0 && gameEntity.getEntity().getTicksLived() % cooldown != 0)
             return;
 
-        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
+        moduleContainer.action(event, variablesPackage);
     }
 }

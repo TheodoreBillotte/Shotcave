@@ -33,6 +33,6 @@ public class RandomEntityModule extends GameEntityModule {
         if (gameMath.randInt(0, 100) > probability.get(variablesPackage))
             return;
 
-        moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
+        moduleContainer.action(event, variablesPackage);
     }
 }

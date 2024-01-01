@@ -39,7 +39,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
             return;
         }
 
-        moduleContainer.getModules().forEach(module -> module.onTargetChanged(event, variablesPackage));
+        moduleContainer.onTargetChanged(event, variablesPackage);
     }
 
     @Override
@@ -48,13 +48,13 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data) && event.getDamage() > 0) {
             setAngry(data, true);
             event.getGameLivingEntity().setShowHealth(true);
-            moduleContainer.getModules().forEach(module -> module.action(event, variablesPackage));
+            moduleContainer.action(event, variablesPackage);
         }
 
         if (!isAngry(data))
             return;
 
-        moduleContainer.getModules().forEach(module -> module.onDamaged(event, variablesPackage));
+        moduleContainer.onDamaged(event, variablesPackage);
     }
 
     @Override
@@ -63,7 +63,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.getUpdateModules().forEach(module -> module.onUpdate(event, variablesPackage));
+        moduleContainer.onUpdate(event, variablesPackage);
     }
 
     @Override
@@ -72,7 +72,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.getModules().forEach(module -> module.onDamagingGameLivingEntity(event, variablesPackage));
+        moduleContainer.onDamagingGameLivingEntity(event, variablesPackage);
     }
 
     @Override
@@ -81,7 +81,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.getModules().forEach(module -> module.onDamagingGamePlayer(event, variablesPackage));
+        moduleContainer.onDamagingGamePlayer(event, variablesPackage);
     }
 
     @Override
@@ -90,7 +90,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.getModules().forEach(module -> module.onDeath(event, variablesPackage));
+        moduleContainer.onDeath(event, variablesPackage);
     }
 
     private void setAngry(IDataContainer data, boolean isAngry) {

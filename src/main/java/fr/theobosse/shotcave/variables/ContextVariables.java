@@ -27,5 +27,12 @@ public class ContextVariables {
     public boolean contains(String variable) {
         return this.variables.containsKey(variable);
     }
+
+    @Override
+    public ContextVariables clone() {
+        ContextVariables contextVariables = new ContextVariables();
+        contextVariables.variables.putAll(this.variables);
+        return contextVariables;
+    }
 }
 

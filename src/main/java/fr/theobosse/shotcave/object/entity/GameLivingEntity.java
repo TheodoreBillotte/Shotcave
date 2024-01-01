@@ -560,18 +560,9 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     private void applyRevengeShock(IGameLivingEntity gameAttacker) {
-        double probability = 0.0D;
-        Ricochet shockToApply = null;
-        for (IArmor armor: getArmors()) {
+        for (IArmor armor : getArmors()) {
             if (armor.getRevengeShock() != null) {
-                shockToApply = armor.getRevengeShock();
-                probability += armor.getRevengeShockProbability();
-            }
-        }
-
-        if (shockToApply != null) {
-            if (game.getMath().randDoubleUnit() < probability) {
-                shockToApply.spawn(this, gameAttacker, null);
+                armor.getRevengeShock().spawn(this, gameAttacker, null);
             }
         }
     }

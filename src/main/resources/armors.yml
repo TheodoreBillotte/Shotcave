@@ -877,74 +877,77 @@ PrismarineBoots:
 
 ########################### Electric Armor ################################
 
-ElectricHelmet:
+FaradayHelmet:
   item:
-    name: "§6Spore Helmet"
-    material: LEATHER_HELMET
+    name: "§6Faraday Helmet"
+    material: NETHERITE_HELMET
     color:
       r: 225
       g: 85
       b: 237
     trim:
-      pattern: TIDE
-      material: REDSTONE
+      pattern: RIB
+      material: COPPER
 
   electric:
     number: 3
     range: 3
+    exclude-source: false
   defense: 2
   speed: 5
 
-ElectricChestplate:
+FaradayChestplate:
   item:
-    name: "§6Spore Chestplate"
-    material: LEATHER_CHESTPLATE
+    name: "§6Faraday Chestplate"
+    material: NETHERITE_CHESTPLATE
     color:
       r: 225
       g: 85
       b: 237
     trim:
-      pattern: TIDE
-      material: REDSTONE
+      pattern: WARD
+      material: COPPER
 
   electric:
     number: 3
     range: 3
+    exclude-source: false
   defense: 5
   speed: 5
 
-
-ElectricLeggings:
+FaradayLeggings:
   item:
-    name: "§6Spore Leggings"
-    material: LEATHER_LEGGINGS
+    name: "§6Faraday Leggings"
+    material: NETHERITE_LEGGINGS
     color:
       r: 225
       g: 85
       b: 237
     trim:
-      pattern: TIDE
-      material: REDSTONE
+      pattern: SNOUT
+      material: COPPER
 
   electric:
     number: 3
     range: 3
+    exclude-source: false
   defense: 4
   speed: 5
 
-ElectricBoots:
+FaradayBoots:
   item:
-    name: "§6Spore Boots"
-    material: LEATHER_BOOTS
+    name: "§6Faraday Boots"
+    material: NETHERITE_BOOTS
     color:
       r: 225
       g: 85
       b: 237
     trim:
-      pattern: TIDE
-      material: REDSTONE
+      pattern: EYE
+      material: COPPER
   electric:
     number: 3
     range: 3
+    exclude-source: false
   defense: 2
   speed: 5

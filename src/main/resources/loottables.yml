@@ -73,7 +73,8 @@ big-heal:
       amount: 5~15
 
 generic-boss-loot:
-  adaptive: true
+  adaptive:
+    reroll-chance: 50
   entries: 
     1:
       type: AMMO
@@ -194,20 +195,46 @@ random-weapon-tier-2:
       amount: 1~1
 
 
+30barrels:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: LOOT_TABLE
+      loot-id: barrel
+      amount: 30
+      weight: 100
+
 ########################### Loot crates ################################
 
 pot:
   random-type: DROP
-  adaptive: true
+#  adaptive:
+#    reroll-chance: 50
   entries:
     2:
       type: LOOT_TABLE
       loot-id: random-collectible
       probability: 10
 
+pot-enriched:
+  random-type: DROP
+  adaptive:
+    reroll-chance: 50
+  entries:
+    1:
+      type: HEALTH
+      amount: 2~4
+      probability: 40
+    2:
+      type: AMMO
+      amount: 100
+      probability: 40
+
+
 barrel:
   random-type: DROP
-  adaptive: true
+  adaptive:
+    reroll-chance: 50
   entries:
     1:
       type: LOOT_TABLE
@@ -224,7 +251,8 @@ barrel:
 
 snifegg:
   random-type: DROP
-  adaptive: true
+  adaptive:
+    reroll-chance: 50
   entries:
     1:
       type: LOOT_TABLE
@@ -281,7 +309,8 @@ single-money:
       probability: 100
 
 loot-boss:
-  adaptive: true
+  adaptive:
+    reroll-chance: 50
   random-type: DROP
   entries:
     1:
@@ -314,7 +343,8 @@ weapon-or-fireball-launcher:
       weight: 30
 
 loot-boss-burning-skeleton:
-  adaptive: true
+  adaptive:
+    reroll-chance: 50
   random-type: DROP
   entries:
     1:
@@ -347,7 +377,8 @@ weapon-or-corrupted-pickaxe:
       weight: 60
 
 loot-boss-corrupted-miner:
-  adaptive: false
+  adaptive:
+    reroll-chance: 50
   random-type: DROP
   entries:
     1:
@@ -372,7 +403,8 @@ weapon-or-broodmother-wand:
       weight: 60
 
 loot-boss-broodmother:
-  adaptive: false
+  adaptive:
+    reroll-chance: 50
   random-type: DROP
   entries:
     1:
@@ -396,8 +428,20 @@ weapon-or-toxic-saber:
       weapon-type: ToxicSaber
       weight: 60
 
+
+test-table:
+  adaptive:
+    reroll-chance: 50
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: HEALTH
+      amount: 1~1
+      weight: 100
+
 Loot-Boss-mushroom-boss:
-  adaptive: false
+  adaptive:
+    reroll-chance: 50
   random-type: DROP
   entries:
     1:
@@ -513,6 +557,12 @@ random-tier2-armor:
       type: LOOT_TABLE
       loot-id: random-infect-armor
       weight: 50
+    6:
+      type: LOOT_TABLE
+      loot-id: random-faraday-armor
+      weight: 50
+#    7:
+#      type: LOOT_TABLE
 
 ########################### Armor loot ################################
 
@@ -721,4 +771,25 @@ random-infect-armor:
     4:
       type: ARMOR
       armor-type: InfectBoots
+      weight: 50
+
+
+random-faraday-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: FaradayHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: FaradayChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: FaradayLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: FaradayBoots
       weight: 50

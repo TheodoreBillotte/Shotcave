@@ -327,7 +327,14 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     }
 
+    @Override
+    public EntityEquipment getEquipment() {
+        Player player = getPlayer();
+        if (player == null) return null;
+        return player.getEquipment();
+    }
 
+    @Override
     public boolean giveItem(ItemStack itemStack) {
         if (WeaponConfigManager.isWeaponStatic(itemStack))
             return this.giveWeapon(itemStack);
@@ -360,15 +367,17 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (equipment == null)
             throw new CannotWearArmorException("Equipment is null");
 
-        ItemStack oldArmor = this.getArmor(armor.getSlot(), equipment);
+        ItemStack oldArmor = this.getArmor(armor.getSlot());
         if (oldArmor != null)
             oldArmor = oldArmor.clone();
-        this.setArmor(armor.getSlot(), equipment, itemStack);
+        this.setArmor(armor.getSlot(), itemStack);
 
         return oldArmor;
     }
 
-    public void setArmor(ArmorSlot slot, EntityEquipment equipment, ItemStack itemStack) throws CannotWearArmorException {
+    public void setArmor(ArmorSlot slot, ItemStack itemStack) throws CannotWearArmorException {
+        EntityEquipment equipment = getEquipment();
+        if (equipment == null) return;
         switch (slot) {
             case HELMET -> equipment.setHelmet(itemStack);
             case CHESTPLATE -> equipment.setChestplate(itemStack);
@@ -379,7 +388,9 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
     @Nullable
-    public ItemStack getArmor(ArmorSlot slot, EntityEquipment equipment) {
+    public ItemStack getArmor(ArmorSlot slot) {
+        EntityEquipment equipment = getEquipment();
+        if (equipment == null) return null;
         return switch (slot) {
             case HELMET -> equipment.getHelmet();
             case CHESTPLATE -> equipment.getChestplate();

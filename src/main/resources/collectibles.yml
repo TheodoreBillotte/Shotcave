@@ -1,0 +1,25 @@
+item:
+  collect-method: SNEAK_OR_CLICK
+  material: BARRIER
+  merge-amount: false
+
+ammo:
+  collect-method: SNEAK_OR_CLICK
+  material: IRON_INGOT
+  merge-amount: false
+
+health:
+  collect-method: SNEAK_OR_CLICK
+  material: APPLE
+
+money:
+  collect-method: INSTANT
+  material: EMERALD
+
+key:
+  collect-method: SNEAK_OR_CLICK
+  material: LEVER
+
+armor:
+  collect-method: SNEAK_OR_CLICK
+  material: BARRIER

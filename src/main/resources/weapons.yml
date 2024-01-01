@@ -28,8 +28,9 @@ TeslaGun:
   spread: 1
   cooldown: 8
   ricochet:
-    number: 3
+    number: 6
     range: 3
+    exclude-source: true
   range: 10.0
   particle:
     type: ELECTRIC_SPARK

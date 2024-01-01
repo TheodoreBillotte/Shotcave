@@ -4,9 +4,11 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.object.IDataContainer;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.object.collectible.*;
+import fr.theobosse.shotcave.tool.Configs;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
@@ -17,13 +19,18 @@ public class CollectibleManager {
 
     public static void load() {
         LoggerUtil.info("loading collectibles...");
+        YamlConfiguration config = Configs.getConfig("collectibles");
+        if (config == null) {
+            throw new NullPointerException("collectibles.yml file doesn't exist");
+        }
+
         collectibles.clear();
-        collectibles.put("item", new CollectibleItem());
-        collectibles.put("ammo", new Ammo());
-        collectibles.put("health", new Health());
-        collectibles.put("money", new Money());
-        collectibles.put("key", new Key());
-        collectibles.put("armor", new ArmorCollectible());
+        collectibles.put("item",   new CollectibleItemStack(config.getConfigurationSection("item")));
+        collectibles.put("ammo",   new Ammo(config.getConfigurationSection("ammo")));
+        collectibles.put("health", new Health(config.getConfigurationSection("health")));
+        collectibles.put("money",  new Money(config.getConfigurationSection("money")));
+        collectibles.put("key",    new Key(config.getConfigurationSection("key")));
+        collectibles.put("armor",  new ArmorCollectible(config.getConfigurationSection("armor")));
         LoggerUtil.info("loaded " + collectibles.size() + " collectibles");
     }
 

@@ -70,16 +70,14 @@ public class InventoryEvent implements Listener {
 
         // Actions to cancel
         InventoryAction action = event.getAction();
-//        boolean isDroppingEmptySlot = UIUtil.isDropAction(action) && event.getCurrentItem().getType().equals(Material.GRAY_DYE);
-//        boolean isHotbarAction = UIUtil.isHotbarAction(action) && (hotbarSlot >= maxWeapons || slot >= maxWeapons);
-//        boolean isNonDropAction = (slot < maxWeapons) && (!UIUtil.isDropAction(action)) && !isHotbarAction;
         Material itemMaterial = event.getCurrentItem() == null ? null : event.getCurrentItem().getType();
         boolean isDroppingWeapon = UIUtil.isDropAction(action) && (slot < maxWeapons) && itemMaterial != Material.GRAY_DYE;
+        boolean isDroppingArmor = UIUtil.isDropAction(action) && (36 <= slot && slot <= 39);
         boolean isWeaponSwap = UIUtil.isHotbarAction(action) && (0 <= hotbarSlot && hotbarSlot < maxWeapons && 0 <= slot && slot < maxWeapons);
 //        boolean isPickupWeapon = UIUtil.isPickupAction(action) && (0 <= slot && slot < maxWeapons);
 //        boolean isDropWeapon = UIUtil.isPlaceAction(action) && (0 <= slot && slot < maxWeapons);
 
-        if (!(isDroppingWeapon || isWeaponSwap)) {
+        if (!(isDroppingWeapon || isDroppingArmor || isWeaponSwap)) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);
         }

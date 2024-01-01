@@ -4,6 +4,7 @@ import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGameLivingEntity;
 import fr.theobosse.shotcave.object.Ricochet;
 import fr.theobosse.shotcave.tool.LoggerUtil;
+import fr.theobosse.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -30,4 +31,15 @@ public class RicochetGun extends RaycastGun  {
         this.ricochet.spawn(damager, victim, hitLocation);
     }
 
+    @Override
+    public void initLore() {
+        super.initLore();
+
+        if (this.ricochet != null) {
+            itemLore.add(Text.get("weapon.lore.revenge-shock.title"), 6);
+            itemLore.add(Text.format("weapon.lore.revenge-shock.damage", this.ricochet.getDamage()), 6);
+            itemLore.add(Text.format("weapon.lore.revenge-shock.number", this.ricochet.getRicochetNumber()), 6);
+            itemLore.add(Text.format("weapon.lore.revenge-shock.range", this.ricochet.getRicochetRange()), 6);
+        }
+    }
 }

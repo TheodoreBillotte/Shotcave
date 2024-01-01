@@ -3,6 +3,9 @@ package fr.theobosse.shotcave.event;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import com.sk89q.jchronic.tags.Scalar;
 import fr.theobosse.shotcave.api.object.IDataContainer;
+import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
+import fr.theobosse.shotcave.object.collectible.CollectibleStack;
+import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.GameManager;
@@ -45,6 +48,9 @@ public class ItemEvent implements Listener {
         if (collectibleMain != collectibleTarget) {
             event.setCancelled(true);
             LoggerUtil.warning("Collectibles of different types (" + collectibleMain.getCollectibleId() + " and " + collectibleTarget + ") attempted to merge");
+            return;
+        }
+        if (!(collectibleMain instanceof CollectibleStack)) {
             return;
         }
 
@@ -110,7 +116,7 @@ public class ItemEvent implements Listener {
         if (System.currentTimeMillis() - data.getLong("drop-time-millis") <= collectible.getCollectDelayMillis())
             return false;
 
-        return collectible.collect(item, player);
+        return collectible.collect(item, player, CollectMethod.RIGHT_CLICK);
     }
 
 
@@ -154,7 +160,7 @@ public class ItemEvent implements Listener {
         if (System.currentTimeMillis() - data.getLong("drop-time-millis") <= collectible.getCollectDelayMillis())
             return;
 
-        collectible.collect(event.getItem(), gamePlayer);
+        collectible.collect(event.getItem(), gamePlayer, collectMethod.isSneak() ? CollectMethod.SNEAK : CollectMethod.INSTANT);
     }
 
 

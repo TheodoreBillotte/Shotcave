@@ -25,6 +25,7 @@ public class LootTableContainer implements ILootTableContainer {
     private final ArrayList<ILootEntry> lootEntries;
     private final IRandomLaw randomLaw;
     private final boolean isAdaptive;
+    private final double adaptiveRerollProbability;
 
     public LootTableContainer(String lootId) {
         this(LootTableManager.getLootTableConfigById(lootId));
@@ -39,7 +40,8 @@ public class LootTableContainer implements ILootTableContainer {
         assert entriesConfig != null;
 
         this.name = configSection.getName();
-        this.isAdaptive = configSection.getBoolean("adaptive", false);
+        this.isAdaptive = configSection.contains("adaptive");
+        this.adaptiveRerollProbability = configSection.getDouble("adaptive.reroll-chance", 1.0) / 100.0;
 
         // Load loot entries
         this.lootEntries = new ArrayList<>();
@@ -86,6 +88,7 @@ public class LootTableContainer implements ILootTableContainer {
         this.lootEntries = new ArrayList<>();
         this.randomLaw = new RandomLawDrop();
         this.isAdaptive = false;
+        this.adaptiveRerollProbability = 0.0;
     }
 
     @Override
@@ -95,9 +98,13 @@ public class LootTableContainer implements ILootTableContainer {
             return null;
         }
         ArrayList<ItemStack> items = new ArrayList<>();
-        int n = this.isAdaptive ? game.getPlayers().size() : 1;
+        items.addAll(this.randomLaw.getRandomItems(game, this.lootEntries));
+
+        int n = this.isAdaptive ? game.getPlayers().size()-1 : 0;
         for (int i = 0; i < n; i++) {
-            items.addAll(this.randomLaw.getRandomItems(game, this.lootEntries));
+            if (game.getMath().randDoubleUnit() < this.adaptiveRerollProbability) {
+                items.addAll(this.randomLaw.getRandomItems(game, this.lootEntries));
+            }
         }
         return items;
     }
@@ -110,9 +117,13 @@ public class LootTableContainer implements ILootTableContainer {
     @Override
     public ArrayList<IGameEntity> dropRandomItems(IGame game, Location location, boolean showNametags) {
         ArrayList<IGameEntity> items = new ArrayList<>();
-        int n = this.isAdaptive ? game.getPlayers().size() : 1;
+        items.addAll(this.randomLaw.dropRandomItems(game, this.lootEntries, location, showNametags));
+
+        int n = this.isAdaptive ? game.getPlayers().size()-1 : 0;
         for (int i = 0; i < n; i++) {
-            items.addAll(this.randomLaw.dropRandomItems(game, this.lootEntries, location, showNametags));
+            if (game.getMath().randDoubleUnit() < this.adaptiveRerollProbability) {
+                items.addAll(this.randomLaw.dropRandomItems(game, this.lootEntries, location, showNametags));
+            }
         }
         return items;
     }
@@ -127,5 +138,9 @@ public class LootTableContainer implements ILootTableContainer {
 
     public String getName() {
         return name;
+    }
+
+    public double getAdaptiveRerollProbability() {
+        return adaptiveRerollProbability;
     }
 }

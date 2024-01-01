@@ -9,26 +9,21 @@ import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.DataContainer;
 import fr.theobosse.shotcave.tool.LoggerUtil;
-import fr.theobosse.shotcave.translation.Text;
-import fr.theobosse.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
-public class ArmorCollectible extends CollectibleItem {
-    public ArmorCollectible(String collectibleId, Material material, CollectMethod collectMethod) {
-        super(collectibleId, material, collectMethod);
-    }
-    public ArmorCollectible() {
-        super("armor", Material.BARRIER, CollectMethod.SNEAK_OR_CLICK);
+public class ArmorCollectible extends CollectibleItemStack {
+    public ArmorCollectible(ConfigurationSection config) {
+        super(config);
     }
 
     @Override
-    public boolean collect(Item item, IGamePlayer player) {
-        CollectInfo collectInfo = this.giveItem(item, player);
-        player.getPlayer().sendMessage("collect info : " + collectInfo.amount());
+    public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
+        CollectInfo collectInfo = this.giveItem(item, player, method);
         if (collectInfo != null) {
             // Call the event
             GamePlayerPickUpCollectibleEvent event = new GamePlayerPickUpCollectibleEvent(player, this, collectInfo.amount());
@@ -42,15 +37,19 @@ public class ArmorCollectible extends CollectibleItem {
     }
 
     @Override
-    public CollectInfo giveItem(Item item, IGamePlayer player) {
+    public CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method) {
         Armor armor = ArmorManager.getArmor(item.getItemStack());
         if (armor == null) {
             LoggerUtil.warning("ArmorCollectible.giveItem: item is not Armor");
             return null;
         }
+        if (player.getPlayer() == null)
+            return null;
 
         ItemStack oldCollectibleArmor = item.getItemStack().clone();
-        ItemStack oldPlayerArmor;
+        ItemStack oldPlayerArmor = player.getArmor(armor.getSlot());
+        if (!(oldPlayerArmor == null || oldPlayerArmor.getType().equals(Material.AIR)) && method.isSneak())
+            return null;
         try {
             oldPlayerArmor = player.swapArmor(item.getItemStack(), armor);
         } catch (CannotWearArmorException e) {

@@ -34,6 +34,8 @@ public class ManualCommand implements CommandExecutor {
             return false;
         }
 
+        boolean isDebug = player.isOp();
+
         UIContext context = new UIContext(player, 6, Text.get("ui.manual.title"));
 
         // Header
@@ -51,6 +53,7 @@ public class ManualCommand implements CommandExecutor {
         tabber.connectButton(buttonWeapon, weapons);
         tabber.connectButton(buttonArmor, armors);
         tabber.connectButton(buttonEnemies, enemies);
+
         tabber.setCurrentTab(0);
 
         context.draw();
@@ -148,7 +151,7 @@ public class ManualCommand implements CommandExecutor {
                 prevButton.setItemStack(scrollViewer.canFlipToPrevPage() ? prevIcon : null);
             });
             nextButton.setPreDraw(() -> {
-                prevButton.setItemStack(scrollViewer.canFlipToNextPage() ? nextIcon : null);
+                nextButton.setItemStack(scrollViewer.canFlipToNextPage() ? nextIcon : null);
             });
             prevButton.setOnClick(scrollViewer::prevPage);
             nextButton.setOnClick(scrollViewer::nextPage);

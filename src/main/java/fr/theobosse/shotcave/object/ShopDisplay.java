@@ -5,6 +5,7 @@ import fr.theobosse.shotcave.api.game.IGame;
 import fr.theobosse.shotcave.api.loots.ILootTableContainer;
 import fr.theobosse.shotcave.api.manager.CollectibleManager;
 import fr.theobosse.shotcave.api.object.collectible.CollectInfo;
+import fr.theobosse.shotcave.api.object.collectible.CollectMethod;
 import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.manager.EntityManager;
@@ -142,7 +143,7 @@ public class ShopDisplay {
             Collectible collectible = CollectibleManager.getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
 
-            CollectInfo collectInfo = collectible.giveItem(item, gameBuyer);
+            CollectInfo collectInfo = collectible.giveItem(item, gameBuyer, CollectMethod.SHOP);
             return collectInfo != null;
 
         } else {

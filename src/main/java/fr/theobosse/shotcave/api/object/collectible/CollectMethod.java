@@ -23,7 +23,7 @@ public enum CollectMethod {
         public boolean isSneak() {
             return true;
         }
-    };
+    }, SHOP;
 
     public boolean isRightClick() {
         return false;

@@ -72,6 +72,6 @@ public interface IGamePlayer extends IGameAlly {
     ItemStack swapArmor(ItemStack itemStack) throws CannotWearArmorException;
     // TODO: move these to igamelivingentity
     ItemStack swapArmor(ItemStack itemStack, Armor armor) throws CannotWearArmorException;
-    void setArmor(ArmorSlot slot, EntityEquipment equipment, ItemStack itemStack) throws CannotWearArmorException;
-    ItemStack getArmor(ArmorSlot slot, EntityEquipment equipment);
+    void setArmor(ArmorSlot slot, ItemStack itemStack) throws CannotWearArmorException;
+    ItemStack getArmor(ArmorSlot slot);
 }

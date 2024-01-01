@@ -26,6 +26,7 @@ import fr.theobosse.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.theobosse.shotcave.game.loot.LootTableContainer;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.ChemistryManager;
+import fr.theobosse.shotcave.object.Ricochet;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.GameMath;
 import fr.theobosse.shotcave.tool.LoggerUtil;
@@ -546,7 +547,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
                 // Revenge armor effects
                 this.applyRandomArmorRevengeEffects(living);
                 // Electric spark
-                this.applyElectricRevenge(living);
+                this.applyRevengeShock(living);
 
                 // Armor thorns
                 double thornsPercentage = ArmorManager.getThornsPercentage(this);
@@ -571,10 +572,10 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         }
     }
 
-    private void applyElectricRevenge(IGameLivingEntity gameAttacker) {
-        for (IArmor armor: getArmors()) {
-            if (armor.getElectricSpark() != null) {
-                armor.getElectricSpark().spawn(this, gameAttacker, null);
+    private void applyRevengeShock(IGameLivingEntity gameAttacker) {
+        for (IArmor armor : getArmors()) {
+            if (armor.getRevengeShock() != null) {
+                armor.getRevengeShock().spawn(this, gameAttacker, null);
             }
         }
     }
@@ -629,8 +630,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         }
     }
 
-    @Override
-    public void applyRandomArmorRevengeEffects(IGameLivingEntity victim) {
+    private void applyRandomArmorRevengeEffects(IGameLivingEntity victim) {
         GameMath math = new GameMath(game.getRandom());
         for (Armor armor: this.getArmors()) {
             // TODO use probability directly in applyEffect

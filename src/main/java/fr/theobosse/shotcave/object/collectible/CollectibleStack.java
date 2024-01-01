@@ -8,20 +8,21 @@ import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.tool.DataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 
 public abstract class CollectibleStack extends Collectible {
-    protected CollectibleStack(String collectibleId, Material material, CollectMethod collectMethod) {
-        super(collectibleId, material, collectMethod);
+    public CollectibleStack(ConfigurationSection config) {
+        super(config);
     }
 
     @Override
-    public boolean collect(Item item, IGamePlayer player) {
+    public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         DataContainer itemData = new DataContainer(item);
         if (!CollectibleManager.isValidCollectible(item))
             return false;
 
-        CollectInfo collectInfo = this.giveItem(item, player);
+        CollectInfo collectInfo = this.giveItem(item, player, method);
 
         if (collectInfo != null) {
             // Call the event

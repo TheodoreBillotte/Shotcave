@@ -3,7 +3,7 @@ coalmine_1:
   world-level-name: "1-1"
 
   generation:
-    dungeon-rooms: 80
+    dungeon-rooms: 60
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
@@ -16,7 +16,6 @@ coalmine_1:
     boss-room-size: 5
     generator-type: SNAKE
   boss:
-    - CorruptedMiner
     - CorruptedMiner
   mob-spawn-chance: 2 # 3
   end-kill-percentage: 85
@@ -41,7 +40,7 @@ coalmine_2:
   world-level-name: "1-2"
 
   generation:
-    dungeon-rooms: 90
+    dungeon-rooms: 80
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10
@@ -83,7 +82,7 @@ coalmine_3:
   world-level-name: "1-3"
 
   generation:
-    dungeon-rooms: 90
+    dungeon-rooms: 80
     room-size: 4
     room-height: 8
     branch-spawn-chance: 10

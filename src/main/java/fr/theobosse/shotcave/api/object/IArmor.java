@@ -46,5 +46,5 @@ public interface IArmor {
 
     double getThornsPercentage();
 
-    Ricochet getElectricSpark();
+    Ricochet getRevengeShock();
 }

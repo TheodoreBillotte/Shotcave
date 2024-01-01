@@ -16,11 +16,12 @@ import fr.theobosse.shotcave.api.object.entity.IGameEntity;
 import fr.theobosse.shotcave.api.object.entity.IGamePlayer;
 import fr.theobosse.shotcave.api.object.weapons.IWeapon;
 import fr.theobosse.shotcave.config.GameConfig;
+import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.manager.EntityManager;
 import fr.theobosse.shotcave.manager.GameManager;
 import fr.theobosse.shotcave.manager.WeaponConfigManager;
 import fr.theobosse.shotcave.object.collectible.Collectible;
-import fr.theobosse.shotcave.object.collectible.CollectibleItem;
+import fr.theobosse.shotcave.object.collectible.CollectibleItemStack;
 import fr.theobosse.shotcave.object.weapon.WeaponSlot;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -189,9 +190,15 @@ public class GamePlayerEvent implements Listener {
         }
 
         IGameEntity gameItem = EntityManager.getGameEntityStatic(item, gamePlayer.getGame());
-        Collectible collectible = CollectibleManager.getCollectible("item");
-        assert collectible instanceof CollectibleItem;
-        CollectibleItem collectibleItem = (CollectibleItem) collectible;
+
+        // SCOTCH
+        String collectibleId = "item";
+        if (ArmorManager.isArmor(item.getItemStack())) {
+            collectibleId = "armor";
+        }
+        Collectible collectible = CollectibleManager.getCollectible(collectibleId);
+        assert collectible instanceof CollectibleItemStack;
+        CollectibleItemStack collectibleItem = (CollectibleItemStack) collectible;
         collectibleItem.markItemAsCollectible(gameItem, 1);
         gamePlayer.getGame().addEntity(gameItem);
 

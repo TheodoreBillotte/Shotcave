@@ -18,6 +18,16 @@ pot:
       pitch: 0.8
       random-offset: 0.2
 
+pot-enriched:
+  block: DECORATED_POT
+  loot-id: pot-enriched
+  sound:
+    break:
+      name: BLOCK_GLASS_BREAK
+      volume: 0.8
+      pitch: 0.8
+      random-offset: 0.2
+
 barrel:
   block: BARREL
   loot-id: barrel

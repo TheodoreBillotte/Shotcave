@@ -12,6 +12,7 @@ import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.StringUtil;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
@@ -367,5 +368,19 @@ public class GameUtil {
     }
     public static double easeOutQuartic(double a, double b, double t) {
         return a + (1 - (t-1)*(t-1)*(t-1)*(t-1)) * (b - a);
+    }
+
+    @NotNull
+    public static Sound getArmorEquipSound(ItemStack armor) {
+        return switch (armor.getType()) {
+            case CHAINMAIL_HELMET, CHAINMAIL_CHESTPLATE, CHAINMAIL_LEGGINGS, CHAINMAIL_BOOTS ->
+                    Sound.ITEM_ARMOR_EQUIP_CHAIN;
+            case IRON_HELMET, IRON_CHESTPLATE, IRON_LEGGINGS, IRON_BOOTS -> Sound.ITEM_ARMOR_EQUIP_IRON;
+            case GOLDEN_HELMET, GOLDEN_CHESTPLATE, GOLDEN_LEGGINGS, GOLDEN_BOOTS -> Sound.ITEM_ARMOR_EQUIP_GOLD;
+            case DIAMOND_HELMET, DIAMOND_CHESTPLATE, DIAMOND_LEGGINGS, DIAMOND_BOOTS -> Sound.ITEM_ARMOR_EQUIP_DIAMOND;
+            case NETHERITE_HELMET, NETHERITE_CHESTPLATE, NETHERITE_LEGGINGS, NETHERITE_BOOTS ->
+                    Sound.ITEM_ARMOR_EQUIP_NETHERITE;
+            default -> Sound.ITEM_ARMOR_EQUIP_LEATHER;
+        };
     }
 }

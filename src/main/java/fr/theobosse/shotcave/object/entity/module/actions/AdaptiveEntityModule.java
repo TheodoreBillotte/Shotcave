@@ -39,7 +39,7 @@ public class AdaptiveEntityModule extends GameEntityModule {
         double speed = this.speed.get(variablesPackage);
 
         living.setMaxHealth(living.getMaxHealth() + (living.getMaxHealth() * hp / 100 * playerMultiplicator));
-        living.setHealth(living.getMaxHealth());
+        living.setHealth(living.getHealth() + (living.getHealth() * hp / 100 * playerMultiplicator));
 
         living.setDamage(living.getDamage() + (living.getDamage() * damage / 100 * playerMultiplicator));
         living.setSpeed(living.getSpeed() + (living.getSpeed() * speed / 100 * playerMultiplicator));

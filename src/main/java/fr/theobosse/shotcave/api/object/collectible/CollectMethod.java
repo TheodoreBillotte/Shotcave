@@ -23,12 +23,21 @@ public enum CollectMethod {
         public boolean isSneak() {
             return true;
         }
-    }, SHOP;
+    },
+    SHOP {
+        @Override
+        public boolean isShop() {
+            return true;
+        }
+    };
 
     public boolean isRightClick() {
         return false;
     }
     public boolean isSneak() {
+        return false;
+    }
+    public boolean isShop() {
         return false;
     }
 }

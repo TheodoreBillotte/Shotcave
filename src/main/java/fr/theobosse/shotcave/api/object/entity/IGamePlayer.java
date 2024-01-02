@@ -63,7 +63,7 @@ public interface IGamePlayer extends IGameAlly {
     boolean giveItem(ItemStack itemStack);
 
     /**
-     * Swaps with armor given as parameter and returns the previously worn armor, or null if there was none. Calls
+     * Swaps with armor given as parameter and returns the previously worn armor, or {@code null} if there was none. Calls
      * to this function should decide what happens to the returned value and what happens if the armor cannot be worn.
      * @param itemStack The armor to swap with.
      * @return The previously worn armor, an ItemStack with air if there was no armor previously worn, or null if there was a problem when swapping.

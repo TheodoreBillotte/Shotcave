@@ -8,6 +8,7 @@ import fr.theobosse.shotcave.exception.CannotWearArmorException;
 import fr.theobosse.shotcave.manager.ArmorManager;
 import fr.theobosse.shotcave.object.armor.Armor;
 import fr.theobosse.shotcave.tool.DataContainer;
+import fr.theobosse.shotcave.tool.GameUtil;
 import fr.theobosse.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -15,6 +16,7 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 public class ArmorCollectible extends CollectibleItemStack {
     public ArmorCollectible(ConfigurationSection config) {
@@ -48,8 +50,10 @@ public class ArmorCollectible extends CollectibleItemStack {
 
         ItemStack oldCollectibleArmor = item.getItemStack().clone();
         ItemStack oldPlayerArmor = player.getArmor(armor.getSlot());
-        if (!(oldPlayerArmor == null || oldPlayerArmor.getType().equals(Material.AIR)) && method.isSneak())
+        boolean isOldArmorVoid = (oldPlayerArmor == null || oldPlayerArmor.getType().equals(Material.AIR));
+        if (method.isSneak() && !isOldArmorVoid)
             return null;
+
         try {
             oldPlayerArmor = player.swapArmor(item.getItemStack(), armor);
         } catch (CannotWearArmorException e) {
@@ -66,14 +70,12 @@ public class ArmorCollectible extends CollectibleItemStack {
         DataContainer data = new DataContainer(item);
         data.setLong("drop-time-millis", System.currentTimeMillis());
 //        UIManager.newNotification(player, Text.format("armor.collected-notif", collectedAmount));
-        playEffects(player.getPlayer(), null, 0, switch (oldCollectibleArmor.getType()) {
-            case CHAINMAIL_HELMET, CHAINMAIL_CHESTPLATE, CHAINMAIL_LEGGINGS, CHAINMAIL_BOOTS -> Sound.ITEM_ARMOR_EQUIP_CHAIN;
-            case IRON_HELMET, IRON_CHESTPLATE, IRON_LEGGINGS, IRON_BOOTS -> Sound.ITEM_ARMOR_EQUIP_IRON;
-            case GOLDEN_HELMET, GOLDEN_CHESTPLATE, GOLDEN_LEGGINGS, GOLDEN_BOOTS -> Sound.ITEM_ARMOR_EQUIP_GOLD;
-            case DIAMOND_HELMET, DIAMOND_CHESTPLATE, DIAMOND_LEGGINGS, DIAMOND_BOOTS -> Sound.ITEM_ARMOR_EQUIP_DIAMOND;
-            case NETHERITE_HELMET, NETHERITE_CHESTPLATE, NETHERITE_LEGGINGS, NETHERITE_BOOTS -> Sound.ITEM_ARMOR_EQUIP_NETHERITE;
-            default -> Sound.ITEM_ARMOR_EQUIP_LEATHER;
-        });
+        playEffects(player.getPlayer(), null, 0, GameUtil.getArmorEquipSound(oldCollectibleArmor));
+        if (method.isShop() && !isOldArmorVoid) {
+            // Drop item on the floor if shopping while wearing armor
+            this.dropItem(player.getGame(), item.getLocation(), amount, oldPlayerArmor);
+        }
+
         return new CollectInfo(amount);
     }
 }

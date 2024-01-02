@@ -29,41 +29,33 @@ public class Explosion {
     @Nullable private final IGameEntity sourceEntity;
     private final double range;
     private final double damage;
-    private final Predicate<Entity> filter;
     private final List<GameEffectParameters> effects;
+    private final boolean friendlyFire;
 
-    public Explosion(IGame game, Location explosionLoc, double range, double damage, Predicate<Entity> filter) {
-        this(game, explosionLoc, null, range, damage, filter);
-    }
-
-    public Explosion(IGame game, Location explosionLoc, double range, double damage, boolean playerFriendly) {
-        this(game, explosionLoc, null, range, damage, playerFriendly ? (e) -> (!(e instanceof Player)) : (e) -> true);
+    public Explosion(IGame game, Location explosionLoc, double range, double damage, boolean friendlyFire) {
+        this(game, explosionLoc, null, range, damage, friendlyFire);
     }
 
     public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean playerFriendly) {
         this(game, entity, range, damage, playerFriendly, new ArrayList<>());
     }
 
-    public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean playerFriendly, List<GameEffectParameters> effects) {
-        this(game, entity.getEntity().getLocation(), entity, range, damage,
-                playerFriendly ?
-                (e) -> !(e instanceof Player || e == entity || e.isDead()) :
-                (e) -> !(e == entity || e.isDead()),
-        effects);
+    public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean friendlyFire, List<GameEffectParameters> effects) {
+        this(game, entity.getEntity().getLocation(), entity, range, damage, friendlyFire, effects);
     }
 
-    public Explosion(IGame game, @NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage, Predicate<Entity> filter) {
-        this(game, explosionLoc, sourceEntity, range, damage, filter, new ArrayList<>());
+    public Explosion(IGame game, @NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage, boolean friendlyFire) {
+        this(game, explosionLoc, sourceEntity, range, damage, friendlyFire, new ArrayList<>());
     }
 
     public Explosion(IGame game, @NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage,
-                     Predicate<Entity> filter, List<GameEffectParameters> effects) {
+                     boolean friendlyFire, List<GameEffectParameters> effects) {
         this.game = game;
         this.explosionLoc = explosionLoc;
         this.sourceEntity = sourceEntity;
         this.range = range;
         this.damage = damage;
-        this.filter = filter;
+        this.friendlyFire = friendlyFire;
         this.effects = effects;
     }
 
@@ -74,15 +66,12 @@ public class Explosion {
         world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
-            if (filter.test(ent) && !GamePlayer.isPlayerGhost(ent)) {
+            IGameLivingEntity livingEnt = GameManager.getGameLivingEntityStatic(ent);
+            if (canDamage(livingEnt)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
-                IGameLivingEntity livingEnt = GameManager.getGameLivingEntityStatic(ent);
-
-                if (livingEnt != null) {
-                    livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);
-                    for (GameEffectParameters effectParam: this.effects) {
-                        livingEnt.applyEffect(effectParam);
-                    }
+                livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);
+                for (GameEffectParameters effectParam: this.effects) {
+                    livingEnt.applyEffect(effectParam);
                 }
             }
         }
@@ -105,6 +94,14 @@ public class Explosion {
         }
     }
 
+    private boolean canDamage(IGameLivingEntity livingEnt) {
+        if (livingEnt == null || livingEnt == sourceEntity)
+            return false;
+
+        if (sourceEntity == null || friendlyFire)
+            return true;
+        return livingEnt.isDamageInteractionLegal(sourceEntity);
+    }
 
     /**
      * Returns the damage an entity should take when hit by the explosion. Full damage is applied if victim is within
@@ -146,7 +143,7 @@ public class Explosion {
         return explosionLoc;
     }
 
-    public Predicate<Entity> getFilter() {
-        return filter;
+    public boolean isFriendlyFire() {
+        return friendlyFire;
     }
 }

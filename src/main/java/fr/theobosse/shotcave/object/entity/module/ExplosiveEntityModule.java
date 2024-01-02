@@ -75,7 +75,7 @@ public class ExplosiveEntityModule extends GameEntityUpdateModule {
             return;
 
         container.setBoolean("has-exploded", true);
-        Explosion explosion = new Explosion(event.getGame(), event.getGameEntity(), explosionRange, explosionDamage, false, this.effects);
+        Explosion explosion = new Explosion(event.getGame(), event.getGameEntity(), explosionRange, explosionDamage, true, this.effects);
         explosion.spawn();
     }
 

@@ -458,7 +458,9 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon) {
-        if (!isDamageInteractionLegal(attacker, damageLocation) || livingEntity.getNoDamageTicks() > 0)
+        if (livingEntity.getNoDamageTicks() > 0)
+            return;
+        if (!reason.equals(DamageReason.EXPLOSION) && !isDamageInteractionLegal(attacker, damageLocation))
             return;
 
         Damageable damageable = (Damageable) entity;

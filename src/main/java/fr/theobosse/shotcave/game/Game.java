@@ -962,7 +962,6 @@ public class Game implements IGame {
         double roomSize = generator.getRoomSize() * generator.getBossRoomSize();
         int bossRoomOffset = generator.getBossEntryOffset();
 
-        System.out.println(bossRoomInfo.rotation());
         Vector2d offset = switch (bossRoomInfo.rotation()) {
             case 0 -> new Vector2d(roomSize / 2D, roomSize - bossRoomOffset);
             case 1 -> new Vector2d(-roomSize + bossRoomOffset, roomSize / 2D);

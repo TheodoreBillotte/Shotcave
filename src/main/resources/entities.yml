@@ -782,7 +782,7 @@ DynamiteEntity:
     delay:
       cooldown: "{rng_10,30}"
       explosion:
-        player-friendly: true
+        friendly-fire: false
         damage: 20
         range: 5
       remove: true

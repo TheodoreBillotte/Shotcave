@@ -1,6 +1,6 @@
 name: Shotcave
 version: '${project.version}'
-main: fr.theobosse.shotcave.Shotcave
+main: fr.bytebroth.shotcave.Shotcave
 api-version: 1.20
 prefix: Shotcave
 authors: [ Theobosse, Yolwoocle, Gouspourd ]

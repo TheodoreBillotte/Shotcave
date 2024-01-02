@@ -1,0 +1,44 @@
+package fr.bytebroth.shotcave.generation.roomblock;
+
+import fr.bytebroth.shotcave.api.game.IGame;
+import fr.bytebroth.shotcave.api.game.ILevel;
+import fr.bytebroth.shotcave.api.generation.rooms.IRoomBlock;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
+import org.joml.Vector3i;
+
+public class MinecraftBlock implements IRoomBlock {
+
+    @Override
+    public String getNamespace() {
+        return "minecraft";
+    }
+
+    @Override
+    public void spawnBlock(IGame game, ILevel level, Location loc, String data, Vector3i pos) {
+        try {
+            BlockData blockData = Bukkit.createBlockData("minecraft:" + data);
+            if (isPatternBlock(blockData)) {
+                loc.getBlock().setType(level.getWallDungeonBlock(loc, pos, game.getRandom()), false);
+            } else {
+                loc.getBlock().setBlockData(blockData, false);
+            }
+        } catch (Exception e) {
+            e.fillInStackTrace();
+        }
+    }
+
+    private boolean isPatternBlock(BlockData blockData) {
+        return switch (blockData.getMaterial()) {
+            case SPONGE, WET_SPONGE, MYCELIUM, CYAN_STAINED_GLASS -> true;
+            default -> false;
+        };
+    }
+
+    @Override
+    public String getData(Block block) {
+        return block.getBlockData().getAsString(true).replace("minecraft:", "");
+    }
+}

@@ -1,0 +1,1275 @@
+package fr.bytebroth.shotcave.game;
+
+import fr.bytebroth.shotcave.Shotcave;
+import fr.bytebroth.shotcave.api.event.game.*;
+import fr.bytebroth.shotcave.api.game.*;
+import fr.bytebroth.shotcave.api.generation.BossRoomInfo;
+import fr.bytebroth.shotcave.api.generation.MazeInfo;
+import fr.bytebroth.shotcave.api.generation.generator.IDungeonGenerator;
+import fr.bytebroth.shotcave.api.generation.rooms.GenerationRoomType;
+import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
+import fr.bytebroth.shotcave.api.object.entity.IGameLivingEntity;
+import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
+import fr.bytebroth.shotcave.api.object.lootcrate.ILootCrate;
+import fr.bytebroth.shotcave.config.GameConfig;
+import fr.bytebroth.shotcave.exception.NotAGameEntityException;
+import fr.bytebroth.shotcave.manager.GameManager;
+import fr.bytebroth.shotcave.object.ShopDisplay;
+import fr.bytebroth.shotcave.tool.*;
+import fr.bytebroth.shotcave.translation.Text;
+import fr.bytebroth.shotcave.ui.FloatingDisplay;
+import fr.bytebroth.shotcave.ui.GameScoreboard;
+import fr.bytebroth.shotcave.variables.ContextVariables;
+import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.block.data.Waterlogged;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector2d;
+import org.joml.Vector3f;
+import org.joml.Vector3i;
+
+import java.util.*;
+import java.util.function.Consumer;
+import java.util.logging.Level;
+
+public class Game implements IGame {
+
+    protected final List<MazeInfo> generationInfos = new ArrayList<>();
+    protected final HashMap<UUID, IGameEntity> entities = new HashMap<>();
+    private final List<IGameLivingEntity> boss = new ArrayList<>();
+    protected final GameStructure structure;
+    protected final List<IGamePlayer> players;
+    protected final List<IGamePlayer> spectators;
+    private ContextVariables contextVariables;
+    private Location dungeonStart;
+    private final Location dungeonLoc;
+    protected final GameRunnable runnable;
+    protected final GamePlayer host;
+    private final Location dungeonSpawn;
+    protected final BossBar progressBossBar;
+    private final Random random;
+    private final GameMath math;
+    protected boolean generationDone = false;
+    protected int currentLevel;
+    protected GameState state;
+    protected int levelSpawnedMobs = 0;
+    protected int remainingMobs = 0;
+    protected int money;
+    protected long startTimeMillis;
+    private long lastCollectedMoneyTimeMillis;
+    private int lastCollectedMoneyAmount;
+    protected ArmorStand beginningStartTutorial;
+    protected final GameScoreboard scoreboard;
+    protected boolean queueStart;
+    protected int bossRoomWaterLevel = -1;
+
+    private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
+    private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
+    private HashMap<Block, ILootCrate> lootCrates;
+
+    public Game(GameStructure structure, Player host) {
+        this(structure, host, false);
+    }
+
+    public Game(GameStructure structure, Player host, boolean queueStart) {
+        this.queueStart = queueStart;
+        this.lootCrates = new HashMap<>();
+
+        this.structure = structure;
+        this.scoreboard = new GameScoreboard(this);
+        this.players = new ArrayList<>();
+        this.spectators = new ArrayList<>();
+        GamePlayer h;
+        try {
+            h = new GamePlayer(host, this);
+        } catch (NotAGameEntityException e) {
+            h = null;
+            LoggerUtil.log(Level.SEVERE, "Failed to create game: " + e.getMessage());
+        }
+        this.host = h;
+        this.state = GameState.WAITING;
+        this.currentLevel = 0;
+        this.runnable = new GameRunnable(this);
+        this.progressBossBar = Bukkit.createBossBar("Remaining enemies", BarColor.RED, BarStyle.SEGMENTED_20);
+        this.money = 0;
+
+        ILevel startLevel = structure.getLevels().get(0);
+        this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
+        this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getGenerator().getRoomHeight(), 1);
+        this.random = new Random();
+        this.math = new GameMath(this.random);
+        spawnLobby();
+
+        // Call the creation event
+        GameCreateEvent event = new GameCreateEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return;
+
+        // Register the game
+        GameManager.addGameStatic(this);
+        this.contextVariables = loadVariables();
+    }
+
+    public void generateLevel() {
+        // Start the generation
+        this.generate();
+
+        // Game rules & options
+        World world = dungeonSpawn.getWorld();
+        assert world != null;
+        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.MOB_GRIEFING, false);
+        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+        world.setGameRule(GameRule.DO_MOB_LOOT, false);
+        world.setGameRule(GameRule.DO_FIRE_TICK, false);
+        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+    }
+
+    private void generate() {
+        Bukkit.getScheduler().runTaskAsynchronously(Shotcave.instance, () -> {
+            ILevel startLevel = structure.getLevels().get(0);
+            IDungeonGenerator startGenerator = startLevel.getGenerator();
+            Location dungeonSpawn = this.dungeonSpawn.clone().add(0, startGenerator.getRoomHeight(), 0);
+
+            int i = 0;
+            int startPos = 0;
+            Vector3i previous = null;
+            Vector offset = new Vector(0, 0, 0);
+            ILevel previousLevel = null;
+
+            for (ILevel level : structure.getLevels()) {
+                IDungeonGenerator generator = level.getGenerator();
+                int size = structure.getDungeonSize() / generator.getRoomSize();
+                dungeonSpawn.subtract(0, generator.getRoomHeight(), 0);
+
+                int xStartPos;
+                int zStartPos;
+
+                if (previous == null) {
+                    xStartPos = (structure.getDungeonSize() / 2) / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2);
+                    zStartPos = (structure.getDungeonSize() / 2) / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2);
+                    previous = new Vector3i(xStartPos, dungeonSpawn.getBlockY(), zStartPos);
+                } else {
+                    assert previousLevel != null;
+                    IDungeonGenerator previousGenerator = previousLevel.getGenerator();
+
+                    // Calculate offset to reach the previous level exit
+                    int xPosToReach = previous.x + (previousGenerator.getRoomSize() / 2) + (int) offset.getX();
+                    int zPosToReach = previous.z + (previousGenerator.getRoomSize() / 2) + (int) offset.getZ();
+
+                    xStartPos = xPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2);
+                    zStartPos = zPosToReach / generator.getRoomSize() * generator.getRoomSize() + (generator.getRoomSize() / 2);
+
+                    int xOffset = xPosToReach - xStartPos;
+                    int zOffset = zPosToReach - zStartPos;
+
+                    offset.setX(xOffset);
+                    offset.setZ(zOffset);
+                }
+
+                previous.y = dungeonSpawn.getBlockY();
+                MazeInfo info = level.getGenerator().generate(this, i, dungeonSpawn, size, new Vector3i(xStartPos, previous.y, zStartPos), offset.clone());
+                if (info == null)
+                    continue;
+
+                if (i == 0) {
+                    startPos = size / 2 * generator.getRoomSize() + 1;
+                    Location barrierPos = dungeonSpawn.clone();
+                    GenerationRoomType[][] maze = info.maze();
+                    Vector3i entrance = info.entrance();
+                    Bukkit.getScheduler().runTaskLater(Shotcave.instance, () ->
+                            level.getGenerator().spawnBarriers(maze, barrierPos, entrance.x / generator.getRoomSize(),
+                                    entrance.z / generator.getRoomSize(), Material.AIR, Material.GREEN_STAINED_GLASS), 1);
+                }
+
+                generationInfos.add(info);
+                previous.x = info.exit().x;
+                previous.y = info.exit().y;
+                previous.z = info.exit().z;
+                previousLevel = level;
+                i++;
+            }
+
+            dungeonStart = dungeonLoc.clone().add(startPos, 1 - startGenerator.getRoomHeight(), startPos);
+            Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
+                Vector3f lobbyOffset = structure.getLobby().getSpawnOffset();
+                beginningStartTutorial = FloatingDisplay.spawnFloatingText(
+                        dungeonLoc.clone().add(lobbyOffset.x + 2, lobbyOffset.y - 1, lobbyOffset.z + 2),
+                        Text.get("game.nametag-start-tutorial")
+                );
+                addGamePlayer(this.host);
+                Player player = host.getPlayer();
+                if (player == null) return;
+                teleportToGameLobby(player);
+                player.setGameMode(this.getStructure().getGameMode());
+            });
+        });
+    }
+
+    private double calculateOffset() {
+        IGame farthestGame = null;
+        for (IGame game : GameManager.getGamesStatic().values()) {
+            if (game == this) continue;
+            if (farthestGame == null || game.getDungeonLoc().getX() > farthestGame.getDungeonLoc().getX())
+                farthestGame = game;
+        }
+        return farthestGame == null ? 0 : farthestGame.getDungeonLoc().getX() + structure.getDungeonSize() + 100;
+    }
+
+    private ContextVariables loadVariables() {
+        ContextVariables variables = new ContextVariables();
+        // STATIC VARIABLES
+        variables.setValue("game", this.getName());
+        variables.setValue("game_host", this.getHost().getName());
+        variables.setValue("game_max_players", String.valueOf(this.getStructure().getMaxPlayers()));
+        variables.setValue("game_min_players", String.valueOf(this.getStructure().getMinPlayers()));
+        variables.setValue("game_levels", String.valueOf(this.getStructure().getLevels().size()));
+
+        // DYNAMIC VARIABLES
+        variables.setValue("game_players", () -> String.valueOf(this.getPlayers().size()));
+        variables.setValue("game_level", () -> String.valueOf(this.getCurrentLevel() + 1));
+        variables.setValue("game_level_name", () -> this.getLevel().getName());
+        variables.setValue("game_state", () -> this.getState().name());
+        variables.setValue("game_money", () -> String.valueOf(this.getMoney()));
+        variables.setValue("game_remaining_mobs", () -> String.valueOf(this.getRemainingMobs()));
+        variables.setValue("game_level_spawned_mobs", () -> String.valueOf(this.getLevelSpawnedMobs()));
+        variables.setValue("game_bosses", () -> String.valueOf(this.getBosses().size()));
+        variables.setValue("game_bosses_health", () -> String.valueOf(this.getBossHealthSum()));
+        variables.setValue("game_bosses_max_health", () -> String.valueOf(this.getBossMaxHealthSum()));
+        variables.setValue("game_bosses_health_percent", () -> String.valueOf(this.getBossHealthSum() / this.getBossMaxHealthSum() * 100));
+        variables.setValue("game_duration_ms", () -> String.valueOf(System.currentTimeMillis() - this.getStartTimeMillis()));
+        variables.setValue("game_duration_s", () -> String.valueOf((System.currentTimeMillis() - this.getStartTimeMillis()) / 1000));
+
+        return variables;
+    }
+
+    public List<String> getPlayerNames() {
+        ArrayList<String> playerNames = new ArrayList<>(players.size());
+        for (IGamePlayer gamePlayer: players) {
+            playerNames.add(gamePlayer.getName());
+        }
+        return playerNames;
+    }
+
+    public GameState getState() {
+        return state;
+    }
+
+    public void setState(GameState state) {
+        this.state = state;
+    }
+
+    public GameStructure getStructure() {
+        return structure;
+    }
+
+    public List<IGamePlayer> getPlayers() {
+        return players;
+    }
+
+    public IGamePlayer getHost() {
+        return host;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public boolean isGenerationDone() {
+        return generationDone;
+    }
+
+    public void setGenerationDone(boolean generationDone) {
+        this.generationDone = generationDone;
+    }
+
+    public void setCurrentLevel(int currentLevel) {
+        this.currentLevel = currentLevel;
+    }
+
+    public List<MazeInfo> getGenerationInfos() {
+        return generationInfos;
+    }
+
+    @Override
+    public MazeInfo getCurrentGenerationInfo() {
+        return generationInfos.get(currentLevel);
+    }
+
+    public Location getDungeonLoc() {
+        return dungeonLoc;
+    }
+
+    public Location getDungeonStart() {
+        return dungeonStart;
+    }
+
+    public List<IGameEntity> getEntities() {
+        return entities.values().stream().toList();
+    }
+
+    public IGameEntity getEntity(Entity entity) {
+        return entities.get(entity.getUniqueId());
+    }
+
+    public IGameEntity getEntity(UUID uuid) {
+        return entities.get(uuid);
+    }
+
+    public HashMap<UUID, IGameEntity> getEntitiesMap() {
+        return entities;
+    }
+
+    public void removeEntity(IGameEntity entity) {
+        entities.remove(entity.getEntity().getUniqueId());
+    }
+
+    public Random getRandom() {
+        return random;
+    }
+
+    public List<IGameLivingEntity> getBosses() {
+        return boss;
+    }
+
+    public double getBossHealthSum() {
+        double sum = 0.0;
+        for (int i = 0; i < getBosses().size(); i++) {
+            sum += getBosses().get(i).getHealth();
+        }
+        return sum;
+    }
+    public double getBossMaxHealthSum() {
+        double sum = 0.0;
+        for (int i = 0; i < getBosses().size(); i++) {
+            sum += getBosses().get(i).getMaxHealth();
+        }
+        return sum;
+    }
+
+    public void addBoss(IGameLivingEntity boss) {
+        this.boss.add(boss);
+    }
+
+    public void removeBoss(IGameLivingEntity boss) {
+        if (boss == null || boss.getEntity() == null)
+            return;
+        this.boss.removeIf(b -> b != null && b.getEntity() != null && b.getEntity().getUniqueId().equals(boss.getEntity().getUniqueId()));
+    }
+
+    public int getLevelSpawnedMobs() {
+        return levelSpawnedMobs;
+    }
+
+    public int getRemainingMobs() {
+        return remainingMobs;
+    }
+
+    @Override
+    public ILevel getLevel() {
+        return structure.getLevels().get(currentLevel);
+    }
+
+    public void setLevelSpawnedMobs(int levelSpawnedMobs) {
+        this.levelSpawnedMobs = levelSpawnedMobs;
+    }
+
+    public void addLevelSpawnedMobs(int amount) {
+        this.levelSpawnedMobs += amount;
+    }
+
+    public void addPendingEnemy(ILevel level, PendingEnemy pendingEnemy) {
+        List<PendingEnemy> pendingEnemies = this.pendingEnemies.computeIfAbsent(level.getName(), k -> new ArrayList<>());
+        pendingEnemies.add(pendingEnemy);
+    }
+
+    public void addPendingShopDisplay(ILevel level, PendingShopDisplay pendingShopDisplay) {
+        List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.computeIfAbsent(level.getName(), k -> new ArrayList<>());
+        pendingShopDisplays.add(pendingShopDisplay);
+    }
+
+    public void subLevelSpawnedMobs(int amount) {
+        this.levelSpawnedMobs -= amount;
+    }
+
+    public void setRemainingMobs(int remainingMobs) {
+        this.remainingMobs = remainingMobs;
+    }
+
+    public void addRemainingMobs(int amount) {
+        this.remainingMobs += amount;
+    }
+
+    public void subRemainingMobs(int amount) {
+        this.remainingMobs -= amount;
+    }
+
+    public void addPlayer(Player player) {
+        IGamePlayer gamePlayer;
+        try {
+            gamePlayer = new GamePlayer(player, this);
+        } catch (NotAGameEntityException e) {
+            LoggerUtil.log(Level.SEVERE, "Failed to add player to game: " + e.getMessage());
+            return;
+        }
+        GameManager.addPlayerStatic(gamePlayer);
+        gamePlayer.init();
+        player.getInventory().clear();
+
+        players.add(gamePlayer);
+    }
+
+    public void addSpectator(Player player) {
+        GamePlayer gamePlayer;
+        try {
+            gamePlayer = new GamePlayer(player, this);
+        } catch (NotAGameEntityException e) {
+            LoggerUtil.log(Level.SEVERE, "Failed to add spectator to game: " + e.getMessage());
+            return;
+        }
+        GameManager.addPlayerStatic(gamePlayer);
+        gamePlayer.enableGhostMode();
+        player.getInventory().clear();
+        gamePlayer.setState(PlayerState.SPECTATOR);
+        spectators.add(gamePlayer);
+    }
+
+    protected void addGamePlayer(GamePlayer gamePlayer) {
+        GameManager.addPlayerStatic(gamePlayer);
+        gamePlayer.init();
+        players.add(gamePlayer);
+        if (gamePlayer.getPlayer() != null)
+            gamePlayer.getPlayer().getInventory().clear();
+    }
+
+    public void addEntity(IGameEntity entity) {
+        if (entity == null || entity.getEntity() == null)
+            return;
+        if (!(entity.getDataContainer().containsString("game") && entity.getDataContainer().getString("game").equals(getName())))
+            entity.getDataContainer().setString("game", getName());
+        entities.put(entity.getEntity().getUniqueId(), entity);
+    }
+
+    public void addAllEntities(List<? extends IGameEntity> entitiesList) {
+        entitiesList.forEach(this::addEntity);
+    }
+
+    public BossBar getProgressBossBar() {
+        return progressBossBar;
+    }
+
+    @Override
+    public boolean hasPlayer(IGamePlayer gamePlayer) {
+        return players.stream().anyMatch(gp -> gp.equals(gamePlayer));
+    }
+    @Override
+    public boolean hasPlayer(Player player) {
+        return players.stream().anyMatch(gp -> gp.getPlayer() != null && gp.getPlayer().getUniqueId().equals(player.getUniqueId()));
+    }
+
+    public void removePlayer(IGamePlayer gamePlayer) {
+        if (!hasPlayer(gamePlayer)) return;
+        Player player = gamePlayer.getPlayer();
+        if (player == null) return;
+
+        teleportToMainLobby(player);
+        player.setGlowing(false);
+        this.scoreboard.resetScoreboard(player);
+
+        GameManager.removePlayerStatic(gamePlayer);
+        players.remove(gamePlayer);
+
+        if (this.players.isEmpty())
+            GameManager.removeGameStatic(this);
+    }
+
+    public void removePlayer(Player player) {
+        removePlayer(getGamePlayer(player));
+    }
+
+    @Override
+    public void removeSpectator(Player player) {
+        Optional<IGamePlayer> optionalGamePlayer = spectators.stream().filter(
+                filter -> filter.getOfflinePlayer().getUniqueId().equals(player.getUniqueId())
+        ).findFirst();
+        if (optionalGamePlayer.isEmpty()) return;
+        IGamePlayer gamePlayer = optionalGamePlayer.get();
+        GameManager.removePlayerStatic(gamePlayer);
+        spectators.remove(gamePlayer);
+    }
+
+    public String getName() {
+        return this.getHost().getName();
+    }
+
+    public void forAllTotalPlayers(Consumer<Player> consumer) {
+        Consumer<IGamePlayer> finalConsumer = gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            if (player == null)
+                return;
+            consumer.accept(player);
+        };
+        this.players.forEach(finalConsumer);
+        this.spectators.forEach(finalConsumer);
+    }
+
+    public void forAllTotalGamePlayers(Consumer<IGamePlayer> consumer) {
+        this.players.forEach(consumer);
+        this.spectators.forEach(consumer);
+    }
+
+    public void teleportToLevel(Player player) {
+        ILevel level = structure.getLevels().get(currentLevel);
+        IDungeonGenerator generator = level.getGenerator();
+        MazeInfo info = generationInfos.get(currentLevel);
+
+        Location startPos = dungeonSpawn.clone().add(
+                info.entrance().x,
+                0,
+                info.entrance().z
+        );
+        Vector offset = new Vector(info.offset().getX(), 0, info.offset().getZ());
+
+        int highestFloorHeight = generator.getRoomHeight() - generator.getRoomHeight() / level.getFloors().size();
+        startPos.add(offset).setY(info.entrance().y + highestFloorHeight);
+
+        for (int i = highestFloorHeight; i < generator.getRoomHeight(); i++) {
+            if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
+                player.teleport(startPos);
+                return;
+            }
+            startPos.add(0, 1, 0);
+        }
+
+        player.teleport(startPos);
+    }
+
+    public IGamePlayer getGamePlayer(Player player) {
+        return getGamePlayer(player.getUniqueId());
+    }
+
+    public IGamePlayer getGamePlayer(UUID uuid) {
+        for (IGamePlayer gamePlayer : players) {
+            if (gamePlayer.getOfflinePlayer().getUniqueId().equals(uuid))
+                return gamePlayer;
+        }
+        return null;
+    }
+
+    public IGamePlayer getGamePlayerFromAll(Player player) {
+        IGamePlayer gamePlayer = getGamePlayer(player);
+        if (gamePlayer != null)
+            return gamePlayer;
+        for (IGamePlayer spec : spectators) {
+            if (spec.getOfflinePlayer().getUniqueId().equals(player.getUniqueId()))
+                return spec;
+        }
+        return null;
+    }
+
+    public boolean join(Player player) {
+        if (state != GameState.WAITING) {
+            Text.sendMessage(player, "game.cannot-join");
+            return false;
+        }
+
+        if (players.size() >= structure.getMaxPlayers()) {
+            Text.sendMessage(player, "game.cannot-join-full");
+            return false;
+        }
+
+        addPlayer(player);
+        teleportToGameLobby(player);
+        this.getScoreboard().addPlayer(player);
+        this.getProgressBossBar().addPlayer(player);
+        player.setGameMode(this.getStructure().getGameMode());
+        return false;
+    }
+
+    public void spectate(Player player) {
+        addSpectator(player);
+        teleportToLevel(player);
+        this.getScoreboard().addPlayer(player);
+        this.getProgressBossBar().addPlayer(player);
+        player.setGameMode(GameMode.ADVENTURE);
+    }
+
+    @Override
+    public void leave(Player player) {
+        IGamePlayer quittingGamePlayer = getGamePlayerFromAll(player);
+        if (quittingGamePlayer.getState() == PlayerState.SPECTATOR) {
+            this.removeSpectator(player);
+            return;
+        }
+
+        if (state != GameState.WAITING) {
+            Text.sendMessage(player, "game.cannot-leave");
+            return;
+        }
+
+        if (player == host.getPlayer()) {
+            Text.sendMessage(player, "game.cannot-leave-host");
+            return;
+        }
+
+        this.removePlayer(player);
+
+        Player hostPlayer = getHost().getPlayer();
+        if (hostPlayer == null)
+            return;
+        players.forEach(gPlayer -> {
+            Player receiver = gPlayer.getPlayer();
+            if (receiver == null) return;
+            if (receiver.getUniqueId().equals(player.getUniqueId()))
+                Text.sendMessageFormat(receiver, "command.game.leave-game-you", host.getName());
+            else
+                Text.sendMessageFormat(receiver, "command.game.leave-game-other", player.getName());
+        });
+    }
+
+    @Override
+    public void kick(Player player) {
+        IGamePlayer kickedGamePlayer = getGamePlayerFromAll(player);
+        if (kickedGamePlayer.getState() == PlayerState.SPECTATOR) return;
+
+        this.removePlayer(player);
+
+        Player hostPlayer = getHost().getPlayer();
+        if (hostPlayer == null)
+            return;
+        players.forEach(gPlayer -> {
+            Player receiver = gPlayer.getPlayer();
+            if (receiver == null) return;
+            if (receiver.getUniqueId().equals(player.getUniqueId()))
+                Text.sendMessageFormat(receiver, "command.game.kicked-game-you", host.getName());
+            else
+                Text.sendMessageFormat(receiver, "command.game.kicked-game-other", player.getName());
+        });
+    }
+
+    public void disband(Player player) {
+        if (state != GameState.WAITING) {
+            Text.sendMessage(player, "game.cannot-disband");
+            return;
+        }
+
+        if (player != host.getPlayer()) {
+            Text.sendMessage(player, "game.cannot-disband-host");
+            return;
+        }
+
+        players.forEach(gamePlayer -> {
+            Player receiver = gamePlayer.getPlayer();
+            if (receiver == null) return;
+            Text.sendMessage(receiver, "game.disband");
+            teleportToMainLobby(receiver);
+        });
+        GameManager.removeGameStatic(this);
+    }
+
+    public boolean start() {
+        // Kick offline players
+        for (int i = getPlayers().size() - 1; i >= 0; i--) {
+            IGamePlayer gamePlayer = getPlayers().get(i);
+            if (!gamePlayer.getOfflinePlayer().isOnline()) {
+                this.removePlayer(gamePlayer);
+            }
+        }
+
+        // Call the start event
+        GameStartEvent event = new GameStartEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) return false;
+
+        Player host = this.host.getPlayer();
+        if (host == null) return false;
+        if (!generationDone) {
+            queueStart = true;
+            host.sendMessage(Text.get("game.generation-not-done"));
+            return false;
+        }
+
+        if (state != GameState.WAITING) {
+            host.sendMessage(Text.get("game.already-started"));
+            return false;
+        }
+
+        if (players.size() < structure.getMinPlayers()) {
+            host.sendMessage(Text.get("game.not-enough-players"));
+            return false;
+        }
+
+        this.startTimeMillis = System.currentTimeMillis();
+        this.beginningStartTutorial.remove();
+
+        setState(GameState.IN_GAME);
+        ILevel level = structure.getLevels().get(0);
+        IDungeonGenerator generator = level.getGenerator();
+        MazeInfo info = generationInfos.get(0);
+        level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x / generator.getRoomSize(),
+                info.entrance().z / generator.getRoomSize(), Material.GREEN_STAINED_GLASS, Material.AIR);
+        level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, generator.getRoomHeight(), 0));
+        spawnPending();
+        levelSpawnedMobs = entities.size();
+
+        // Setup players
+        setupPlayers();
+        runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
+        return true;
+    }
+
+    protected void setupPlayers() {
+        sendLevelTitle();
+        this.players.forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            if (player == null) return;
+
+            player.getInventory().clear();
+            gamePlayer.reset();
+            gamePlayer.refillHealth();
+
+            this.structure.getEquipments().giveItems(player);
+        });
+
+        this.forAllTotalPlayers(p -> {
+            teleportToLevel(p);
+            this.scoreboard.addPlayer(p);
+            this.progressBossBar.addPlayer(p);
+        });
+    }
+
+    public void restart() {
+        end(true, EndCause.RESTART);
+        generate();
+
+        this.levelSpawnedMobs = 0;
+        this.remainingMobs = 0;
+        this.queueStart = false;
+        this.generationDone = false;
+        this.money = 0;
+        this.currentLevel = 0;
+        this.state = GameState.WAITING;
+    }
+
+    public void end(boolean instant, EndCause cause) {
+        clearMobs();
+        players.forEach(gamePlayer -> {
+            gamePlayer.reset();
+            gamePlayer.refillHealth();
+            gamePlayer.reset();
+            if (gamePlayer.getCorpse() != null)
+                gamePlayer.getCorpse().getRunnable().stop();
+        });
+
+        try {
+            if (runnable != null && state == GameState.IN_GAME)
+                runnable.cancel();
+        } catch (IllegalStateException ignored) {}
+        state = GameState.ENDING;
+
+        // Call the end event
+        GameEndEvent event = new GameEndEvent(this, cause);
+        Bukkit.getPluginManager().callEvent(event);
+
+        if (instant)
+            exit();
+        else
+            Bukkit.getScheduler().runTaskLater(Shotcave.instance, this::exit, 20 * 10);
+    }
+
+    protected void exit() {
+        // this is kinda messy, refactor it?
+
+        this.players.forEach(gamePlayer -> {
+            gamePlayer.reset();
+            if (gamePlayer.getCorpse() != null)
+                gamePlayer.getCorpse().getRunnable().stop();
+            Player player = gamePlayer.getPlayer();
+            if (player == null) return;
+            player.getActivePotionEffects().clear();
+            player.getInventory().clear();
+            player.setGlowing(false);
+        });
+        this.spectators.forEach(spectator -> {
+            Player player = spectator.getPlayer();
+            if (player == null) return;
+
+            spectator.disableGhostMode();
+            GameManager.removePlayerStatic(spectator);
+        });
+
+        this.forAllTotalPlayers(player -> {
+            teleportToMainLobby(player);
+            this.scoreboard.resetScoreboard(player);
+        });
+
+        this.progressBossBar.removeAll();
+        GameManager.removeGameStatic(this);
+    }
+
+    public void victory() {
+        progressBossBar.setTitle(Text.get("game.bossbar.won"));
+        progressBossBar.setColor(BarColor.GREEN);
+        progressBossBar.setProgress(1);
+
+        sendTitle(Text.get("game.victory.title"), Text.get("game.victory.subtitle"), 10, 70, 20);
+        end(false, EndCause.WIN);
+    }
+
+    public void fail() {
+        sendTitle(Text.get("game.failure.title"), Text.get("game.failure.subtitle"), 10, 70, 20);
+        broadcast(Text.get("game.failure.broadcast"));
+        end(false, EndCause.DEFEAT);
+    }
+
+    public void stop() {
+        this.stop(false);
+    }
+    public void stop(boolean instant) {
+        sendTitle(Text.get("game.stop.title"), Text.get("game.stop.subtitle"), 10, 70, 20);
+        broadcast(Text.get("game.stop.broadcast"));
+        end(instant, EndCause.STOP);
+    }
+
+    public void levelCleared() {
+        ILevel level = structure.getLevels().get(currentLevel);
+        IDungeonGenerator generator = level.getGenerator();
+        MazeInfo info = generationInfos.get(currentLevel);
+        Location endPos = dungeonSpawn.clone().add(info.exit().x, 0, info.exit().z);
+        endPos.setY(info.exit().y + 1);
+
+        progressBossBar.setTitle(Text.get("game.bossbar.boss-killed"));
+        progressBossBar.setProgress(1);
+
+        changeBossRoom(true);
+        this.broadcast(Text.get("game.broadcast.dungeon-cleared"));
+
+        players.forEach(p -> {
+            Player player = p.getPlayer();
+            if (player == null) return;
+            player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 10f, 1.7f);
+        });
+
+        // remove the 4 center room blocks
+        endPos.add(generator.getRoomSize() / 2D, -1, generator.getRoomSize() / 2D);
+        endPos.add(info.offset());
+        for (int x = 0; x < 2; x++) {
+            for (int z = 0; z < 2; z++) {
+                endPos.clone().subtract(x, 0, z).getBlock().setType(Material.AIR);
+                endPos.clone().subtract(x, 1, z).getBlock().setType(Material.AIR);
+            }
+        }
+
+        // Call the level cleared event
+        GameLevelClearedEvent event = new GameLevelClearedEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
+    }
+
+    public boolean isPlayerInsideBossRoom() {
+        Recti bossRoom = this.getBossActivationBounds();
+
+        for (IGamePlayer gamePlayer : getAlivePlayers()) {
+            Player player = gamePlayer.getPlayer();
+            if (player == null) continue;
+            if (bossRoom.containsInclusive(player.getLocation().getBlockX(), player.getLocation().getBlockZ()))
+                return true;
+        }
+        return false;
+    }
+
+    @Override
+    public Recti getBossActivationBounds() {
+        IDungeonGenerator generator = getLevel().getGenerator();
+        MazeInfo info = getCurrentGenerationInfo();
+        BossRoomInfo bossRoomInfo = info.bossRoomInfo();
+
+        Location levelPosition = dungeonSpawn.clone();
+        levelPosition.setY(info.entrance().y);
+        return new Recti(
+                levelPosition.getBlockX() + bossRoomInfo.pos().x * generator.getRoomSize() + generator.getBossEntryOffset(),
+                levelPosition.getBlockZ() + bossRoomInfo.pos().y * generator.getRoomSize() + generator.getBossEntryOffset(),
+                generator.getBossRoomSize() * generator.getRoomSize() - generator.getBossEntryOffset() * 2,
+                generator.getBossRoomSize() * generator.getRoomSize() - generator.getBossEntryOffset() * 2
+        );
+    }
+
+    @Override
+    public Cuboidi getBossRoomBounds() {
+        IDungeonGenerator generator = getLevel().getGenerator();
+        MazeInfo info = getCurrentGenerationInfo();
+        BossRoomInfo bossRoomInfo = info.bossRoomInfo();
+
+        Location levelPosition = dungeonSpawn.clone();
+        levelPosition.setY(info.entrance().y);
+
+        Vector3i a = new Vector3i(
+                levelPosition.getBlockX() + bossRoomInfo.pos().x * generator.getRoomSize(),
+                info.entrance().y,
+                levelPosition.getBlockZ() + bossRoomInfo.pos().y * generator.getRoomSize()
+        );
+
+        Vector3i b = new Vector3i(
+                a.x + generator.getBossRoomSize() * generator.getRoomSize(),
+                a.y + this.getLevel().getGenerator().getRoomHeight(),
+                a.z + generator.getBossRoomSize() * generator.getRoomSize()
+        );
+
+        return new Cuboidi(a, b);
+    }
+
+    public void changeBossRoom(boolean open) {
+        MazeInfo info = generationInfos.get(currentLevel);
+        Location levelPosition = dungeonSpawn.clone().add(info.offset());
+        levelPosition.setY(info.entrance().y);
+
+        getLevel().getGenerator().spawnBossRoom(this, info.bossRoomInfo(), levelPosition, open);
+    }
+
+    public Location getBossRoomEntryLocation() {
+        IDungeonGenerator generator = getLevel().getGenerator();
+        MazeInfo info = generationInfos.get(currentLevel);
+        BossRoomInfo bossRoomInfo = info.bossRoomInfo();
+
+        Location levelPosition = dungeonSpawn.clone();
+        levelPosition.setY(info.entrance().y + 2);
+
+        Vector2d offset = getPlayerOffsetInBossRoom(generator, bossRoomInfo);
+
+        Location loc = levelPosition.clone().add(
+                bossRoomInfo.pos().x * generator.getRoomSize() + offset.x,
+                0,
+                bossRoomInfo.pos().y * generator.getRoomSize() + offset.y
+        );
+
+        loc.setYaw(((bossRoomInfo.rotation() + 2) % 4) * 90F);
+        return loc;
+    }
+
+    @NotNull
+    private static Vector2d getPlayerOffsetInBossRoom(IDungeonGenerator generator, BossRoomInfo bossRoomInfo) {
+        double roomSize = generator.getRoomSize() * generator.getBossRoomSize();
+        int bossRoomOffset = generator.getBossEntryOffset();
+
+        Vector2d offset = switch (bossRoomInfo.rotation()) {
+            case 0 -> new Vector2d(roomSize / 2D, roomSize - bossRoomOffset);
+            case 1 -> new Vector2d(-roomSize + bossRoomOffset, roomSize / 2D);
+            case 2 -> new Vector2d(roomSize / 2D, bossRoomOffset);
+            case 3 -> new Vector2d(roomSize - bossRoomOffset, roomSize / 2D);
+            default -> throw new IllegalStateException("Unexpected value: " + bossRoomInfo.rotation());
+        };
+        return offset;
+    }
+
+    public void spawnBoss() {
+        ILevel level = structure.getLevels().get(currentLevel);
+        IDungeonGenerator generator = level.getGenerator();
+        MazeInfo info = generationInfos.get(currentLevel);
+
+        changeBossRoom(false);
+
+        Location endPos = dungeonLoc.clone().add(
+                info.exit().x - 1 + generator.getRoomSize() / 2D,
+                0,
+                info.exit().z - 1 + generator.getRoomSize() / 2D);
+        endPos.setY(info.exit().y);
+//        broadcast(Text.format("game.boss.spawn", level.getBosses().get(0).getName()));
+        players.forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            if (player == null) return;
+            player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0f, 1.0f);
+            player.teleport(getBossRoomEntryLocation());
+        });
+
+        Location bossSpawnLoc = endPos.clone().add(0, 1, 0);
+
+        level.getBosses().forEach(mobConfig -> mobConfig.spawn(bossSpawnLoc, this, true, null));
+    }
+
+    public void addAllPassengersAsBosses(IGameEntity gameEntity) {
+        if (!(gameEntity instanceof IGameLivingEntity livingEntity))
+            return;
+
+        addBoss(livingEntity);
+        for (Entity passenger: gameEntity.getEntity().getPassengers()) {
+            IGameEntity gamePassenger = GameManager.getGameEntityStatic(passenger);
+            addAllPassengersAsBosses(gamePassenger);
+        }
+    }
+
+    public void nextLevel() {
+        this.remainingMobs = 0;
+        this.levelSpawnedMobs = 0;
+        if (currentLevel + 1 >= structure.getLevels().size()) {
+            victory();
+            return;
+        }
+
+        ILevel level = structure.getLevels().get(currentLevel + 1);
+
+        // Clear mobs from the previous level
+        clearMobs();
+
+        // Spawn mobs for the next level
+        MazeInfo info = generationInfos.get(currentLevel + 1);
+        Location dungeonLoc = this.dungeonLoc.clone();
+        dungeonLoc.setY(info.entrance().y);
+        dungeonLoc.add(info.offset());
+        level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc);
+        currentLevel++;
+        spawnPending();
+
+        // Teleport players to the next level
+        players.forEach(gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            if (player == null) return;
+            if (gamePlayer.getState() == PlayerState.DEAD) {
+                gamePlayer.revive(null, dungeonLoc);
+                gamePlayer.refillHealth();
+                structure.getEquipments().giveItems(player);
+            } else if (gamePlayer.getState() == PlayerState.FAINTED) {
+                gamePlayer.revive(null, dungeonLoc);
+            }
+        });
+        sendLevelTitle();
+
+        this.forAllTotalPlayers(this::teleportToLevel);
+
+        // Call the next level event
+        GameNextLevelEvent event = new GameNextLevelEvent(this);
+        Bukkit.getPluginManager().callEvent(event);
+    }
+
+    @Override
+    public void registerLootCrate(ILootCrate lootCrate, Block block) {
+        this.lootCrates.put(block, lootCrate);
+    }
+
+    @Nullable
+    @Override
+    public ILootCrate getLootCrate(Block block) {
+        return this.lootCrates.get(block);
+    }
+
+    @Override
+    public void removeLootCrate(Block block) {
+        this.lootCrates.remove(block);
+    }
+
+    private void spawnPending() {
+        ILevel level = structure.getLevels().get(currentLevel);
+        List<PendingEnemy> pendingEnemies = this.pendingEnemies.get(level.getName());
+        List<PendingShopDisplay> pendingShopDisplays = this.pendingShopDisplays.get(level.getName());
+
+        if (pendingEnemies != null) {
+            pendingEnemies.forEach(pendingEnemy -> addEntity(pendingEnemy.enemy().spawn(pendingEnemy.location(), this)));
+            pendingEnemies.clear();
+        }
+
+        if (pendingShopDisplays != null) {
+            pendingShopDisplays.forEach(pendingShopDisplay ->
+                    addEntity(ShopDisplay.spawn(this, pendingShopDisplay.location(), pendingShopDisplay.lootTable(), pendingShopDisplay.price())));
+            pendingShopDisplays.clear();
+        }
+    }
+
+    public boolean isInBounds(Location location) {
+        ILevel level = structure.getLevels().get(currentLevel);
+        IDungeonGenerator generator = level.getGenerator();
+        MazeInfo info = generationInfos.get(currentLevel);
+        Location levelPosition = dungeonSpawn.clone().add(info.offset());
+        levelPosition.setY(info.entrance().y);
+
+        int roomSize = generator.getRoomSize();
+        GenerationRoomType[][] maze = info.maze();
+
+        int x = (location.getBlockX() - dungeonLoc.getBlockX()) / roomSize;
+        int z = (location.getBlockZ() - dungeonLoc.getBlockZ()) / roomSize;
+
+        return x >= 0 && x < maze.length && z >= 0 && z < maze.length && maze[z][x] != GenerationRoomType.VOID;
+    }
+
+    public void clearMobs() {
+        getEntities().forEach(e -> {
+            if (e != null)
+                e.remove();
+        });
+        entities.clear();
+
+        boss.forEach(b -> {
+            if (b.getEntity() != null)
+                b.getEntity().remove();
+        });
+        boss.clear();
+        remainingMobs = 0;
+    }
+
+    protected void spawnLobby() {
+        Lobby lobby = structure.getLobby();
+        getLevel().getGenerator().spawnRoom(this, lobby.getRandomRoom(), 0, dungeonLoc, 0, 0);
+    }
+
+    @Override
+    public void teleportToMainLobby(Player player) {
+        player.teleport(GameConfig.getConfig().getLobby());
+    }
+
+    @Override
+    public void teleportToGameLobby(Player player) {
+        Vector3f offset = structure.getLobby().getSpawnOffset();
+        player.teleport(dungeonLoc.clone().add(offset.x, offset.y, offset.z));
+    }
+
+    @Override
+    public void broadcast(String message) {
+        Consumer<IGamePlayer> consumer = gamePlayer -> {
+            Player player = gamePlayer.getPlayer();
+            if (player == null) return;
+            player.sendMessage(message);
+        };
+        players.forEach(consumer);
+        spectators.forEach(consumer);
+    }
+
+    @Override
+    public void sendTitle(String title, String subtitle) {
+        sendTitle(title, subtitle, 10, 20 * 5, 20);
+    }
+
+    @Override
+    public void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
+        this.forAllTotalPlayers(player -> player.sendTitle(title, subtitle, fadeIn, stay, fadeOut));
+    }
+
+    protected void sendLevelTitle() {
+        ILevel level = structure.getLevels().get(currentLevel);
+        sendTitle("§l§6" + Text.format("game.level-title", level.getWorldLevelName()), "§7" + level.getWorldName());
+    }
+
+    @Override
+    public List<IGamePlayer> getAlivePlayers() {
+        return players.stream().filter(gamePlayer -> gamePlayer.getState() == PlayerState.ALIVE).toList();
+    }
+
+    @Override
+    public void addMoney(int amount) {
+        this.money += amount;
+        this.lastCollectedMoneyAmount = amount;
+        this.lastCollectedMoneyTimeMillis = System.currentTimeMillis();
+    }
+
+    @Override
+    public void setBossRoomWaterLevel(int newLevel) {
+        Cuboidi bossBounds = this.getBossRoomBounds();
+        Vector3i a = bossBounds.getA();
+        Vector3i b = bossBounds.getB();
+
+        int newY = Math.min(a.y + newLevel, b.y - 1);
+        for (int ix = a.x + 1; ix < b.x - 1; ix++) {
+            for (int iz = a.z + 1; iz < b.z - 1; iz++) {
+                for (int iy = a.y; iy < newY; iy++) {
+                    Block block = this.getStructure().getWorld().getBlockAt(ix, iy, iz);
+                    if (block.getType() == Material.AIR) {
+                        block.setType(Material.WATER);
+                    }
+                    if (block.getBlockData() instanceof Waterlogged waterlogged) {
+                        waterlogged.setWaterlogged(true);
+                        block.setBlockData(waterlogged);
+                    }
+                }
+                for (int iy = newY; iy < b.y; iy++) {
+                    Block block = this.getStructure().getWorld().getBlockAt(ix, iy, iz);
+                    if (block.getType() == Material.WATER) {
+                        block.setType(Material.AIR);
+                    }
+                    if (block.getBlockData() instanceof Waterlogged waterlogged) {
+                        waterlogged.setWaterlogged(false);
+                        block.setBlockData(waterlogged);
+                    }
+                }
+            }
+        }
+
+        this.bossRoomWaterLevel = newLevel;
+    }
+
+    public void subMoney(int amount) {
+        this.money -= amount;
+    }
+    public void setMoney(int amount) {
+        this.money = amount;
+    }
+    public int getMoney() {
+        return this.money;
+    }
+
+    public int getLastCollectedMoneyAmount() {
+        return lastCollectedMoneyAmount;
+    }
+
+    public long getLastCollectedMoneyTimeMillis() {
+        return lastCollectedMoneyTimeMillis;
+    }
+
+    public ArmorStand getBeginningStartTutorial() {
+        return beginningStartTutorial;
+    }
+
+    public GameScoreboard getScoreboard() {
+        return scoreboard;
+    }
+
+    public Location getDungeonSpawn() {
+        return dungeonSpawn;
+    }
+
+    @Override
+    public long getStartTimeMillis() {
+        return startTimeMillis;
+    }
+
+    @Override
+    public boolean isQueueStart() {
+        return queueStart;
+    }
+
+    @Override
+    public List<IGamePlayer> getSpectators() {
+        return spectators;
+    }
+
+    @Override
+    public HashMap<Block, ILootCrate> getLootCrates() {
+        return lootCrates;
+    }
+
+    @Override
+    public boolean isLootCrate(Block clickedBlock) {
+        return this.getLootCrates().containsKey(clickedBlock);
+    }
+
+    @Override
+    public ContextVariables getContextVariables() {
+        return contextVariables;
+    }
+
+    @Override
+    public int getBossRoomWaterLevel() {
+        return bossRoomWaterLevel;
+    }
+
+    public GameMath getMath() {
+        return math;
+    }
+}

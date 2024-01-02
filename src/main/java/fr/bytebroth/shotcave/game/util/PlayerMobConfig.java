@@ -1,0 +1,205 @@
+package fr.bytebroth.shotcave.game.util;
+
+import fr.bytebroth.shotcave.api.chemistry.Element;
+import fr.bytebroth.shotcave.api.game.IGame;
+import fr.bytebroth.shotcave.api.loots.ILootTableContainer;
+import fr.bytebroth.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
+import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
+import fr.bytebroth.shotcave.api.object.entity.IMobConfig;
+import fr.bytebroth.shotcave.api.object.entity.module.GameEntityModule;
+import fr.bytebroth.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.bytebroth.shotcave.tool.EntityUtil;
+import org.bukkit.Location;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+
+public class PlayerMobConfig implements IMobConfig {
+    private final Player player;
+    private final IGamePlayer gamePlayer;
+
+    public PlayerMobConfig(Player player, IGamePlayer gamePlayer) {
+        this.player = player;
+        this.gamePlayer = gamePlayer;
+    }
+
+    @Override
+    public String getId() {
+        return "player";
+    }
+
+    @Override
+    public String getName() {
+        return player.getName();
+    }
+
+    @Override
+    public String getPassengerId() {
+        return null;
+    }
+
+    @Override
+    public double getSpeed() {
+        return player.getWalkSpeed();
+    }
+
+    @Override
+    public double getMaxHealth() {
+        return EntityUtil.getMaxHeath(player);
+    }
+
+    @Override
+    public double getKnockback() {
+        return 0;
+    }
+
+    @Override
+    public double getRange() {
+        return 0;
+    }
+
+    @Override
+    public double getHeadSize() {
+        return .5;
+    }
+
+    @Override
+    public int getDamage() {
+        return 1;
+    }
+
+    @Override
+    public boolean isEnemy() {
+        return false;
+    }
+
+    @Override
+    public boolean isBaby() {
+        return false;
+    }
+
+    @Override
+    public boolean isHeadshottable() {
+        return false;
+    }
+
+    @Override
+    public boolean isInvisible() {
+        return player.isInvisible();
+    }
+
+    @Override
+    public boolean requiresHeadshot() {
+        return false;
+    }
+
+    @Override
+    public boolean isShowHP() {
+        return false;
+    }
+
+    @Override
+    public boolean isInvulnerable() {
+        return player.isInvulnerable();
+    }
+
+    @Override
+    public boolean isSilent() {
+        return false;
+    }
+
+    @Override
+    public boolean isShowHPAfterDamage() {
+        return false;
+    }
+
+    @Override
+    public boolean canDrown() {
+        return true;
+    }
+
+    @Override
+    public ArrayList<Element> getElements() {
+        return null;
+    }
+
+    @Override
+    public ArrayList<GameEntityModule> getModules() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public ArrayList<GameEntityUpdateModule> getUpdateModules() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public boolean hasModule(Class<? extends GameEntityModule> moduleClass) {
+        return false;
+    }
+
+    @Override
+    public void addModule(GameEntityModule module) {  }
+
+    @Override
+    public void addUpdateModule(GameEntityModule module) {  }
+
+    @Override
+    public void loadModule(Class<? extends GameEntityModule> moduleClass) {
+
+    }
+
+    @Override
+    public EntityType getEntityType() {
+        return EntityType.PLAYER;
+    }
+
+    @Override
+    public ILootTableContainer getLootTable() {
+        return null;
+    }
+
+    @Override
+    public IGameConfigurableEntity spawn(Location loc, IGame game) {
+        return null;
+    }
+
+    @Override
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isImportant) {
+        return null;
+    }
+
+    @Override
+    public IGameConfigurableEntity spawn(Location loc, IGame game, IGameEntity summoner) {
+        return null;
+    }
+
+    @Override
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner) {
+        return null;
+    }
+
+    @Override
+    public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner, boolean isImportant) {
+        return null;
+    }
+
+    @Override
+    public ConfigurationSection getSection() {
+        return null;
+    }
+
+    @Override
+    public boolean isKillOnPassengerDeath() {
+        return false;
+    }
+
+    @Override
+    public ItemStack getIcon() {
+        return null;
+    }
+}

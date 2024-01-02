@@ -1,0 +1,37 @@
+package fr.bytebroth.shotcave.game.loot.loot_entry;
+
+import fr.bytebroth.shotcave.api.game.IGame;
+import fr.bytebroth.shotcave.api.manager.CollectibleManager;
+import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
+import fr.bytebroth.shotcave.object.collectible.Collectible;
+import org.bukkit.Location;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+
+abstract class LootEntryCollectible extends LootEntry {
+    private final Collectible collectible;
+
+    public LootEntryCollectible(ConfigurationSection config, String collectibleId) {
+        super(config);
+
+        assert CollectibleManager.collectibles.containsKey(collectibleId);
+        this.collectible = CollectibleManager.collectibles.get(collectibleId);
+    }
+
+    @Override
+    public ItemStack getItemStack(IGame game) {
+        int amount = this.getRandomAmount(game);
+        return this.collectible.getItemStack(amount);
+    }
+
+    @Override
+    public ArrayList<IGameEntity> dropItems(IGame game, Location location, boolean showNametags) {
+        ArrayList<IGameEntity> drops = new ArrayList<>();
+        drops.add(
+            this.collectible.dropItem(game, location, this.getRandomAmount(game), showNametags)
+        );
+        return drops;
+    }
+}

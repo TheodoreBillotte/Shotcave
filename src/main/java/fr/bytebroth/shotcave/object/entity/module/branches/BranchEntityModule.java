@@ -1,0 +1,69 @@
+package fr.bytebroth.shotcave.object.entity.module.branches;
+
+import fr.bytebroth.shotcave.api.event.entities.GameEntityEvent;
+import fr.bytebroth.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.bytebroth.shotcave.api.event.entities.living_entity.*;
+import fr.bytebroth.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.bytebroth.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.bytebroth.shotcave.variables.ConfigurationContext;
+import fr.bytebroth.shotcave.variables.VariablesPackage;
+import org.bukkit.configuration.ConfigurationSection;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class BranchEntityModule extends GameEntityUpdateModule {
+
+    List<ModuleContainer> branches = new ArrayList<>();
+
+    public BranchEntityModule(ConfigurationContext section) {
+        super(section);
+    }
+
+    @Override
+    public void onLoad() {
+        ConfigurationSection section = getSection().getConfigurationSection();
+
+        section.getKeys(false).forEach(key -> branches.add(new ModuleContainer(section.getConfigurationSection(key))));
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.onSpawn(event, variablesPackage));
+    }
+
+    @Override
+    public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.onDamaged(event, variablesPackage));
+    }
+
+    @Override
+    public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.onDeath(event, variablesPackage));
+    }
+
+    @Override
+    public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.onDamagingGamePlayer(event, variablesPackage));
+    }
+
+    @Override
+    public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.onDamagingGameLivingEntity(event, variablesPackage));
+    }
+
+    @Override
+    public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.onTargetChanged(event, variablesPackage));
+    }
+
+    @Override
+    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.onUpdate(event, variablesPackage));
+    }
+
+    @Override
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+        branches.forEach(branch -> branch.action(event, variablesPackage));
+    }
+}

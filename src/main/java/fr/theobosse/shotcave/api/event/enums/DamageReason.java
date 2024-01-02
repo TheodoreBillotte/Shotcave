@@ -23,7 +23,7 @@ public enum DamageReason {
     PASSENGER_DEATH,
     MODULE,
     THORNS,
-    UNKNOWN
+    CUSTOM, UNKNOWN
 }
 
 

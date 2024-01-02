@@ -1,6 +1,7 @@
 package fr.theobosse.shotcave.variables;
 
 import fr.theobosse.shotcave.api.chemistry.GameEffectParameters;
+import fr.theobosse.shotcave.api.event.enums.DamageReason;
 import fr.theobosse.shotcave.variables.types.*;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
@@ -166,6 +167,14 @@ public class ConfigurationContext {
 
     public ArmorResult getArmor(String key, String defaultArmorId) {
         return new ArmorResult(section, key, defaultArmorId);
+    }
+
+    public DamageReasonResult getDamageReason(String key) {
+        return new DamageReasonResult(section, key, DamageReason.UNKNOWN);
+    }
+
+    public DamageReasonResult getDamageReason(String key, DamageReason defaultValue) {
+        return new DamageReasonResult(section, key, defaultValue);
     }
 
     public LootTableContainerResult getLootTableContainer(String key) {

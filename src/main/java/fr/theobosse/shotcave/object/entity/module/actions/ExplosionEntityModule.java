@@ -25,7 +25,7 @@ public class ExplosionEntityModule extends GameEntityModule {
 
         this.range = section.getDouble("range", 5.0);
         this.damage = section.getDouble("damage", 15.0);
-        this.friendlyFire = section.getBoolean("friendly-fire", false);
+        this.friendlyFire = section.getBoolean("friendly-fire", true);
         this.effects = section.getGameEffectParameterList("effects");
     }
 

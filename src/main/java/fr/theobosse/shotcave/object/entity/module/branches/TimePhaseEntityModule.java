@@ -38,8 +38,8 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
                 continue;
 
             int delay;
-            if (phaseSection.contains("delay") && phaseSection.isInt("delay"))
-                delay = phaseSection.getInt("delay");
+            if (phaseSection.contains("cooldown") && phaseSection.isInt("cooldown"))
+                delay = phaseSection.getInt("cooldown");
             else
                 delay = defaultDelay;
 

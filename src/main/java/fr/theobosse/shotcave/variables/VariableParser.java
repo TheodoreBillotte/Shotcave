@@ -50,7 +50,7 @@ public class VariableParser {
             ee.cook("String.valueOf(" + value + ")");
             return (String) ee.evaluate(new Object[]{});
         } catch (Exception e) {
-            LoggerUtil.warning("Invalid expression: " + value + ", reason: " + e.getMessage());
+            LoggerUtil.warning("Invalid expression: String.valueOf(" + value + "), reason: " + e.getMessage());
             return value;
         }
     }

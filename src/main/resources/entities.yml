@@ -80,10 +80,28 @@ TNTZombie:
   knockback: 0.3
   is-headshottable: true
   elements: [tnt]
-  explosive:
-    range: 4
-    damage: 15
-    chain-reaction: true
+  on-spawn:
+    var:
+      name: "exploded"
+      value: "false"
+  on-death:
+    if:
+      condition: '"{exploded}" == "false"'
+      then:
+        var:
+          name: "exploded"
+          value: "true"
+        explosion:
+          friendly-fire: true
+          damage: 15
+          range: 4
+  on-damaged:
+    if:
+      condition: '"{event_reason}" == "EXPLOSION"'
+      then:
+        kill:
+          killer: '"{damager_uuid}"'
+          reason: "EXPLOSION"
   entity-type: ZOMBIE
   loot-id: empty
   equipment:
@@ -510,28 +528,20 @@ ManEatingPlant:
     spawn:
       mob-id: PlantFang
       amount: 1
-  on-spawn:
-    var:
-      name: test
-      value: 0
   on-damaged:
     if:
       condition: '"{event_reason}" == "MELEE" || "{event_reason}" == "MELEE_WEAK" || "{event_reason}" == "ENTITY_MELEE"'
       then:
-        var:
-          name: test
-          value: "{test} + 1"
-        broadcast: "§c§lOUCH ! {test}"
         spawn:
           mob-id: PlantFang
           amount: 1
         external-call:
-          id: "{damager_uuid}"
+          id: '"{damager_uuid}"'
           damage: 5
     for:
       type: "NEARBY_PLAYERS"
       range: 100
-      broadcast: '{target_name}'
+      broadcast: '"{target_name}"'
   equipment:
     helmet:
       type: ARMOR
@@ -1188,9 +1198,11 @@ CorruptedMiner:
     speed: 5
   time-phases:
     phase-delay: 200
-    Nothing_1:
-      do_nothing: true
+    WAITING:
+      cooldown: 200
     SpawnMiners:
+      cooldown: 100
+      broadcast: "§4[CORRUPTED MINER] §cCome to me my minions !"
       spawn:
         mob-id: CorruptedSbir
         amount: "{rng_3,5}"
@@ -1217,11 +1229,10 @@ CorruptedMiner:
           pitch: 1.0
           volume: 1.0
     Reset:
+      cooldown: 5
       speed: 1.5
       adaptive:
         speed: 5
-    Nothing_2:
-      do_nothing: true
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-boss-corrupted-miner
@@ -1247,7 +1258,7 @@ CorruptedMiner:
       armor-type: RookieBoots
 
 CorruptedSbir:
-  hp: 25
+  hp: 15
   name: "§4Corrupted Miner"
   damage: 5
   speed: 1.2
@@ -1270,7 +1281,7 @@ CorruptedSbir:
         z: 0
       count: 1
   adaptive:
-    hp: 25
+    hp: 50
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-generic-ammo

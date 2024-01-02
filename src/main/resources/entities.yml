@@ -97,7 +97,7 @@ TNTZombie:
           range: 4
   on-damaged:
     if:
-      condition: '"{event_reason}" == "EXPLOSION"'
+      condition: '"{event_reason}" == "EXPLOSION" || "{event_reason}" == "FIRE"'
       then:
         kill:
           killer: '"{damager_uuid}"'
@@ -298,9 +298,22 @@ RainbowShulker:
       color: GREEN
     lime:
       color: LIME
+  on-spawn:
+    var:
+      name: "remaining"
+      value: "0"
   on-damaged:
+    branches:
+      FLOOR_CALC:
+        var:
+          name: "floor"
+          value: "(int) Math.floor({remaining} + {event_damage})"
+      REMAINING_CALC:
+        var:
+          name: "remaining"
+          value: "{remaining} + {event_damage} - {floor}"
     for:
-      range: "(int) Math.floor({event_damage})"
+      range: "{floor}"
       drop: single-money
 
 SlimeSmall:

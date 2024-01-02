@@ -1199,7 +1199,7 @@ CorruptedMiner:
   time-phases:
     phase-delay: 200
     WAITING:
-      cooldown: 200
+      cooldown: 300
     SpawnMiners:
       cooldown: 100
       broadcast: "§4[CORRUPTED MINER] §cCome to me my minions !"

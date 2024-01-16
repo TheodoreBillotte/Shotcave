@@ -1,4 +1,4 @@
-package fr.bytebroth.shotcave.object.entity.module.meta;
+package fr.bytebroth.shotcave.object.entity.module.events;
 
 import fr.bytebroth.shotcave.api.event.entities.GameEntityEvent;
 import fr.bytebroth.shotcave.api.event.entities.GameEntitySpawnEvent;

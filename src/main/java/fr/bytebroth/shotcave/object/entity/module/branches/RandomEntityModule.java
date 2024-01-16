@@ -1,4 +1,4 @@
-package fr.bytebroth.shotcave.object.entity.module.meta;
+package fr.bytebroth.shotcave.object.entity.module.branches;
 
 import fr.bytebroth.shotcave.api.event.entities.GameEntityEvent;
 import fr.bytebroth.shotcave.api.object.entity.module.GameEntityModule;
@@ -7,8 +7,6 @@ import fr.bytebroth.shotcave.tool.GameMath;
 import fr.bytebroth.shotcave.variables.ConfigurationContext;
 import fr.bytebroth.shotcave.variables.VariablesPackage;
 import fr.bytebroth.shotcave.variables.types.IntResult;
-
-import java.util.List;
 
 public class RandomEntityModule extends GameEntityModule {
     private ModuleContainer moduleContainer;
@@ -21,10 +19,8 @@ public class RandomEntityModule extends GameEntityModule {
     @Override
     public void onLoad() {
         ConfigurationContext section = getSection();
-        List<String> blacklist = List.of("probability");
-
         this.probability = section.getInt("probability", 0);
-        this.moduleContainer = new ModuleContainer(section.getConfigurationSection(), blacklist);
+        this.moduleContainer = new ModuleContainer(section.getConfigurationSection(), "probability");
     }
 
     @Override

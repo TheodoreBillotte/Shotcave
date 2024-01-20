@@ -1,23 +1,28 @@
 package fr.bytebroth.shotcave.config;
 
+import fr.bytebroth.shotcave.game.GameStructure;
 import fr.bytebroth.shotcave.tool.ConfigUtils;
 import fr.bytebroth.shotcave.tool.Configs;
 import fr.bytebroth.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-public class GameConfig {
+import java.util.HashMap;
 
-    private static GameConfig instance = null;
+public class PluginConfig {
+
+    private static PluginConfig instance = null;
     private String language;
     private Location lobby;
     private boolean resourcePackEnabled;
     private String resourcePackURL;
+    private String defaultGameStructureName;
+    private GameStructure defaultGameStructure = null;
 
-    public GameConfig() {
+    public PluginConfig() {
         YamlConfiguration config = Configs.getConfig("config");
         if (config == null) {
-            LoggerUtil.warning("GeneralConfig: config file doesn't exist.");
+            LoggerUtil.warning("PluginConfig.<init>: config file doesn't exist.");
             return;
         }
 
@@ -25,6 +30,17 @@ public class GameConfig {
         this.lobby = ConfigUtils.getLocation(config.getConfigurationSection("lobby"));
         this.resourcePackEnabled = config.getBoolean("resource-pack-enabled", true);
         this.resourcePackURL = config.getString("resource-pack-url", "https://github.com/Bytebroth/ShotcaveResourcePack/raw/main/roguelike_pack.zip");
+
+        this.defaultGameStructureName = config.getString("default-game-structure", "normal");
+    }
+
+    public static void load() {
+        instance = new PluginConfig();
+    }
+    public static PluginConfig getConfig() {
+        if (instance == null)
+            instance = new PluginConfig();
+        return instance;
     }
 
     public String getLanguage() {
@@ -42,10 +58,16 @@ public class GameConfig {
         return resourcePackURL;
     }
 
-    public static GameConfig getConfig() {
-        if (instance == null)
-            instance = new GameConfig();
-        return instance;
+    public String getDefaultGameStructureName() {
+        return defaultGameStructureName;
     }
 
+    public GameStructure getDefaultGameStructure() {
+        if (defaultGameStructure != null)
+            return defaultGameStructure;
+
+        GameStructure structure = GameStructure.getStructure(defaultGameStructureName);
+        this.defaultGameStructure = structure;
+        return structure;
+    }
 }

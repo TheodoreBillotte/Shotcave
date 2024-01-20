@@ -122,9 +122,22 @@ public class GameScoreboard implements IGameScoreboard {
     public void updateScoreboard() {
         ArrayList<String> newLines = this.getNewSidebarLines();
 
+        if (newLines.size() < this.sidebarLines.size()) {
+            for (int i = 0; i < 16; i++) {
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = board.getTeam("roguelike-sidebar-" + i);
+                if (lineTeam == null) {
+                    continue;
+                }
+
+                this.board.resetScores(entryName);
+            }
+        }
+
         for (int i = 0; i < Math.min(16, newLines.size()); i++) {
             String line = newLines.get(i);
-            if (i >= this.sidebarLines.size()  ||  !line.equals(this.sidebarLines.get(i))) {
+//            if (i >= this.sidebarLines.size()  ||  !line.equals(this.sidebarLines.get(i))) {
                 String entryName = String.valueOf(TextUtil.getColorPrefix(i));
 
                 Team lineTeam = board.getTeam("roguelike-sidebar-" + i);
@@ -135,22 +148,39 @@ public class GameScoreboard implements IGameScoreboard {
                 lineTeam.setPrefix(line);
 
                 objSidebar.getScore(entryName).setScore(newLines.size() - i);
-            }
+//            }
         }
 
-//        if (System.currentTimeMillis()%2000 < 1000) {
-//            for (int i = 2/*newLines.size()*/; i < 16; i++) {
-//                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
-//
-//                Team lineTeam = board.getTeam("roguelike-sidebar-" + i);
-//                if (lineTeam == null)
-//                    continue;
-//
-//                lineTeam.removeEntry(teamName);
-//                this.board.resetScores(entryName);
-//            }
-//        }
-
         this.sidebarLines = newLines;
+    }
+
+    @Override
+    public Scoreboard getBoard() {
+        return board;
+    }
+
+    @Override
+    public ArrayList<String> getSidebarLines() {
+        return sidebarLines;
+    }
+
+    public void setSidebarLines(ArrayList<String> sidebarLines) {
+        // TODO FIXME REMOVEME
+        this.sidebarLines = sidebarLines;
+    }
+
+    @Override
+    public Game getGame() {
+        return game;
+    }
+
+    @Override
+    public Objective getObjSidebar() {
+        return objSidebar;
+    }
+
+    @Override
+    public Scoreboard getServerMainBoard() {
+        return serverMainBoard;
     }
 }

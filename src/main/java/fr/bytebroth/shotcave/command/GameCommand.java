@@ -261,9 +261,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
         Game newGame = new Game(structure, player, quickStart);
         newGame.generateLevel();
-        player.sendMessage(Text.get("command.game.created-confirm"));
-        player.sendMessage(Text.format("command.game.created-join", player.getName()));
-        player.sendMessage(Text.get("command.game.generating"));
+        newGame.sendCreationMessages(player);
     }
 
     private void addPlayer(Player player, String[] args) {
@@ -305,46 +303,17 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         });
     }
 
-
-    @Nullable
-    private IGame attemptToGetGameToJoin(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
-        if (game != null) {
-            Text.sendMessage(player, "command.game.already-in-game");
-            return null;
-        }
-
-        Player target = player.getServer().getPlayer(args[1]);
-        if (target == null) {
-            Text.sendMessageFormat(player, "command.generic.invalid-player", args[1]);
-            return null;
-        }
-
-        game = GameManager.getGameStatic(target);
-        if (game == null) {
-            Text.sendMessage(player, "command.game.not-in-game-other");
-            return null;
-        }
-
-        return game;
-    }
-
     private void joinGame(Player player, String[] args) {
         if (args.length < 2) {
             Text.sendMessageFormat(player, "command.generic.usage", "/game join <player>");
             return;
         }
 
-        IGame game = attemptToGetGameToJoin(player, args);
-        if (game == null || !game.join(player))
+        IGame game = GameUtil.attemptToGetGameToJoin(player, args[1]);
+        if (game == null)
             return;
 
-        game.getPlayers().forEach(gamePlayer -> {
-            if (gamePlayer.getOfflinePlayer().getUniqueId().equals(player.getUniqueId()))
-                Text.sendMessageFormat(player, "command.game.join-game-you", game.getHost().getName());
-            else if (gamePlayer.getOfflinePlayer().isOnline())
-                Text.sendMessageFormat(Objects.requireNonNull(gamePlayer.getPlayer()), "command.game.join-game-other", player.getName());
-        });
+        game.join(player);
     }
 
 
@@ -354,7 +323,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        IGame game = attemptToGetGameToJoin(player, args);
+        IGame game = GameUtil.attemptToGetGameToJoin(player, args[1]);
         if (game == null)
             return;
 

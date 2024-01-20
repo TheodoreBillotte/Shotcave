@@ -2,7 +2,10 @@ package fr.bytebroth.shotcave.command;
 
 import fr.bytebroth.shotcave.api.game.IGame;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
+import fr.bytebroth.shotcave.config.PluginConfig;
+import fr.bytebroth.shotcave.game.Game;
 import fr.bytebroth.shotcave.manager.GameManager;
+import fr.bytebroth.shotcave.tool.GameUtil;
 import fr.bytebroth.shotcave.tool.ItemLore;
 import fr.bytebroth.shotcave.tool.ItemUtil;
 import fr.bytebroth.shotcave.tool.LoggerUtil;
@@ -16,6 +19,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
+
+import java.security.KeyStore;
+import java.util.Map;
 
 public class BrowseCommand implements CommandExecutor {
 
@@ -41,7 +47,7 @@ public class BrowseCommand implements CommandExecutor {
         return true;
     }
 
-    private static void createNavbar(UIContext context, UITabber gamesTabber) {
+    private void createNavbar(UIContext context, UITabber gamesTabber) {
         UIArea navbar = context.getBody().addChild(new UIArea(context, 0, 5, 9, 1, ItemUtil.ICON_BG_PRIMARY));
 
         UIButton prevButton = navbar.addChild(new UIButton(context, 5, 0, ItemUtil.ICON_PREV));
@@ -63,44 +69,79 @@ public class BrowseCommand implements CommandExecutor {
             ));
         });
 
-        UIButton addButton = navbar.addChild(new UIButton(context, 1, 0, ItemUtil.ICON_PLUS));
-        addButton.setOnClick(() -> {
-            LoggerUtil.broadcast("CREATE");
+        UIButton createButton = navbar.addChild(new UIButton(context, 1, 0, ItemUtil.ICON_PLUS));
+        createButton.setPreDraw(() -> {
+            ItemStack newItemStack = null;
+
+            IGame game = GameManager.getGameStatic(context.getPlayer());
+            if (game != null) {
+                newItemStack = new ItemStack(Material.BARRIER);
+                ItemUtil.setItemLore(newItemStack, Text.get("command.game.already-in-game"));
+            } else {
+                newItemStack = ItemUtil.ICON_PLUS.clone();
+            }
+            ItemUtil.renameItem(newItemStack, Text.get("ui.browse.new.create"));
+            createButton.setItemStack(newItemStack);
+        });
+        createButton.setOnClick(() -> {
+            IGame game = GameManager.getGameStatic(context.getPlayer());
+            if (game != null) {
+                context.draw();
+                return;
+            }
+            Game newGame = new Game(PluginConfig.getConfig().getDefaultGameStructure(), context.getPlayer());
+            newGame.generateLevel();
+            newGame.sendCreationMessages(context.getPlayer());
+
+            context.closeInventory(context.getPlayer());
         });
     }
 
     private void addGamesPages(UIContext context, UITabber gamesTabber) {
         UIList currentPage = null;
-//        int i = 0;
-//        for (IGame game: GameManager.getGamesStatic().values()) {
-        for (int i = 0; i <= 201; i++) {
+        int i = 0;
+        for (Map.Entry<String, IGame> entry: GameManager.getGamesStatic().entrySet()) {
             if (i % (gamesTabber.getArea()) == 0) {
                 currentPage = new UIList(context, 0, 0, gamesTabber.getWidth(), gamesTabber.getHeight());
                 gamesTabber.addTab(currentPage);
             }
-            if (GameManager.getGamesStatic().values().size() > 0) {
-                ItemStack is = getStatusHead(GameManager.getGamesStatic().values().stream().toList().get(0));
-                ItemUtil.renameItem(is, is.getItemMeta().getDisplayName() + " " + i);
-                currentPage.addItem(new UIArea(context, is));
-            }
-//            i++;
+            String hostName = entry.getKey();
+            IGame game = entry.getValue();
+
+            ItemStack is = getStatusHead(game);
+            UIButton gameButton = currentPage.addItem(new UIButton(context, is));
+            gameButton.setOnClick(() -> {
+                IGame g = GameUtil.attemptToGetGameToJoin(context.getPlayer(), hostName);
+                if (g == null) {
+                    context.closeInventory(context.getPlayer());
+                    return;
+                }
+
+                switch (g.getJoinStatus()) {
+                    case AVAILABLE -> game.join(context.getPlayer());
+                    case FULL      -> Text.sendMessage(context.getPlayer(), "game.cannot-join-full");
+                    case IN_GAME   -> game.spectate(context.getPlayer());
+                }
+                context.closeInventory(context.getPlayer());
+            });
+
+            i++;
         }
     }
 
     private ItemStack getStatusHead(IGame game) {
         ItemLore lore = new ItemLore();
 
-        ItemStack head = switch (game.getState()) {
-            case WAITING -> {
-                if (game.getPlayers().size() < game.getStructure().getMaxPlayers()) {
-                    lore.add(Text.format("ui.browse.game.status.waiting"), 1);
-                    yield ItemUtil.ICON_STATUS_WAITING;
-                } else {
-                    lore.add(Text.format("ui.browse.game.status.full"), 1);
-                    yield ItemUtil.ICON_STATUS_FULL;
-                }
+        ItemStack head = switch (game.getJoinStatus()) {
+            case AVAILABLE -> {
+                lore.add(Text.format("ui.browse.game.status.available"), 1);
+                yield ItemUtil.ICON_STATUS_AVAILABLE;
             }
-            case IN_GAME, ENDING -> {
+            case FULL -> {
+                lore.add(Text.format("ui.browse.game.status.full"), 1);
+                yield ItemUtil.ICON_STATUS_FULL;
+            }
+            case IN_GAME -> {
                 lore.add(Text.format("ui.browse.game.status.in-game"), 1);
                 yield ItemUtil.ICON_STATUS_IN_GAME;
             }

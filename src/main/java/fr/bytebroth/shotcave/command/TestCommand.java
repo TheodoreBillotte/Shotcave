@@ -3,6 +3,7 @@ package fr.bytebroth.shotcave.command;
 import fr.bytebroth.shotcave.Shotcave;
 import fr.bytebroth.shotcave.api.event.enums.DamageReason;
 import fr.bytebroth.shotcave.api.game.IGame;
+import fr.bytebroth.shotcave.api.game.IGameScoreboard;
 import fr.bytebroth.shotcave.api.manager.CollectibleManager;
 import fr.bytebroth.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
@@ -16,6 +17,7 @@ import fr.bytebroth.shotcave.object.weapon.Gun;
 import fr.bytebroth.shotcave.tool.*;
 import fr.bytebroth.shotcave.translation.Text;
 import fr.bytebroth.shotcave.ui.FloatingDisplay;
+import fr.bytebroth.shotcave.ui.GameScoreboard;
 import fr.bytebroth.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -34,6 +36,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
+import org.bukkit.scoreboard.Scoreboard;
+import org.bukkit.scoreboard.Team;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -51,6 +55,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "clearscoreboard" -> cmdClearScoreboard(player, args);
+            case "updatescoreboard" -> cmdUpdateScoreboard(player, args);
             case "players" -> cmdPlayers(player, args);
             case "modeldata" -> cmdModelData(player, args);
             case "waterlevel" -> cmdWaterLevel(player, args);
@@ -86,6 +92,82 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdUpdateScoreboard(Player player, String[] args) {
+        IGame game = GameManager.getGameStatic(player);
+        if (game == null) {
+            player.sendMessage("not in a game");
+            return;
+        }
+
+        GameScoreboard scoreboard = (GameScoreboard) game.getScoreboard();
+
+        ArrayList<String> newLines = new ArrayList<>(Arrays.stream(args).toList());
+
+        for (int i = 0; i < Math.min(16, newLines.size()); i++) {
+            String line = newLines.get(i);
+            if (i >= scoreboard.getSidebarLines().size()  ||  !line.equals(scoreboard.getSidebarLines().get(i))) {
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = scoreboard.getBoard().getTeam("roguelike-sidebar-" + i);
+                if (lineTeam == null)
+                    continue;
+
+                lineTeam.addEntry(entryName);
+                lineTeam.setPrefix(line);
+
+                scoreboard.getObjSidebar().getScore(entryName).setScore(newLines.size() - i);
+            }
+        }
+
+        scoreboard.setSidebarLines(newLines);
+    }
+
+    private void cmdClearScoreboard(Player player, String[] args) {
+        IGame game = GameManager.getGameStatic(player);
+        if (game == null) {
+            player.sendMessage("not in a game");
+            return;
+        }
+
+        IGameScoreboard scoreboard = game.getScoreboard();
+
+        if (args[1].equals("0")) {
+            for (int i = 0; i < 16; i++) {
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = scoreboard.getBoard().getTeam("roguelike-sidebar-" + i);
+                if (lineTeam == null) {
+                    continue;
+                }
+
+                lineTeam.removeEntry(entryName);
+                scoreboard.getBoard().resetScores(entryName);
+            }
+        } else if (args[1].equals("1")) {
+            for (int i = 0; i < 16; i++) {
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = scoreboard.getBoard().getTeam("roguelike-sidebar-" + i);
+                if (lineTeam == null) {
+                    continue;
+                }
+
+                lineTeam.removeEntry(entryName);
+            }
+        } else if (args[1].equals("2")) {
+            for (int i = 0; i < 16; i++) {
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = scoreboard.getBoard().getTeam("roguelike-sidebar-" + i);
+                if (lineTeam == null) {
+                    continue;
+                }
+
+                scoreboard.getBoard().resetScores(entryName);
+            }
+        }
     }
 
     private void cmdPlayers(Player player, String[] args) {
@@ -526,6 +608,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("gameplayers");
             possibilities.add("countboss");
             possibilities.add("players");
+            possibilities.add("clearscoreboard");
+            possibilities.add("updatescoreboard");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

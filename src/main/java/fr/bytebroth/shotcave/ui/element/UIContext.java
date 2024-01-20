@@ -37,6 +37,9 @@ public class UIContext {
     public void openInventory(Player player) {
         player.openInventory(this.getInventory());
     }
+    public void closeInventory(Player player) {
+        player.closeInventory();
+    }
 
 
     public void newElement(UIElement element) {

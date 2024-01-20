@@ -367,8 +367,9 @@ command:
   game:
     usage: "/shotcave game <command>"
     description: "Manage a game, use '/shotcave game help' for more info."
+
     not-in-game: "§cYou are not in a game."
-    not-in-game-other: "§cThis player is not in a game."
+    not-in-game-other: "§cThis player is not in a game, or is no longer in a game."
     not-in-your-game-other: "§cThis player is not in your game."
     already-in-game: "§cYou are already in a game."
     already-in-game-other: "§cThis player is already in a game."
@@ -543,9 +544,11 @@ ui:
     sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
 
   browse:
+    new:
+      create: "§aCreate a lobby"
     game:
       status:
-        waiting: "§aWaiting to start"
+        available: "§aWaiting to start"
         full: "§6Full"
         in-game: "§7In game"
       title: "§e{0}'s game"

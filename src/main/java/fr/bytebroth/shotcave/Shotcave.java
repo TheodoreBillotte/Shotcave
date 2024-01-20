@@ -8,6 +8,7 @@ import fr.bytebroth.shotcave.api.manager.*;
 import fr.bytebroth.shotcave.command.*;
 import fr.bytebroth.shotcave.command.shotcave.CommandBuilder;
 import fr.bytebroth.shotcave.command.shotcave.ShotCaveCommand;
+import fr.bytebroth.shotcave.config.PluginConfig;
 import fr.bytebroth.shotcave.event.*;
 import fr.bytebroth.shotcave.game.GameStructure;
 import fr.bytebroth.shotcave.generation.Level;
@@ -81,7 +82,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.registerTranslations();
         Configs.load();
 
-        ChemistryManager.load();
 
         // LOAD CLASSES
         Text.load();
@@ -93,6 +93,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         LootCrateManager.load();
         Level.load();
         GameStructure.load();
+
+        PluginConfig.load();
 
         // Setup commands
         setupShotCaveCommand();
@@ -310,5 +312,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Level.load();
         GameStructure.load();
         GameEntityModuleManager.load();
+
+        PluginConfig.load();
     }
 }

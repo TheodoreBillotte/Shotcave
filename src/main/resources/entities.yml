@@ -346,6 +346,7 @@ Slime:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 7f58355989d1eaad98f839fdf791be8fa8d892bdef9d308555fb7aff0dc9efb7
+    amount: 2
   on-death:
     spawn:
       mob-id: SlimeSmall
@@ -366,6 +367,7 @@ SlimeBig:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 7f58355989d1eaad98f839fdf791be8fa8d892bdef9d308555fb7aff0dc9efb7
+    amount: 3
   on-death:
     spawn:
       mob-id: Slime

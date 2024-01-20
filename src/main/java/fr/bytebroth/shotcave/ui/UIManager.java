@@ -1,7 +1,7 @@
 package fr.bytebroth.shotcave.ui;
 
 import fr.bytebroth.shotcave.Shotcave;
-import fr.bytebroth.shotcave.ui.menu.UIContext;
+import fr.bytebroth.shotcave.ui.element.UIContext;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 

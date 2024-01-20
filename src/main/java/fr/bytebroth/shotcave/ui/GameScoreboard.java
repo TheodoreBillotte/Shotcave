@@ -1,5 +1,6 @@
 package fr.bytebroth.shotcave.ui;
 
+import fr.bytebroth.shotcave.api.game.GameState;
 import fr.bytebroth.shotcave.api.game.IGameScoreboard;
 import fr.bytebroth.shotcave.api.game.ILevel;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
@@ -10,6 +11,7 @@ import fr.bytebroth.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.*;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 
@@ -46,40 +48,54 @@ public class GameScoreboard implements IGameScoreboard {
     }
 
     public void addPlayer(Player player) {
+        if (player == null)
+            return;
         player.setScoreboard(this.board);
     }
     public void resetScoreboard(Player player) {
         player.setScoreboard(this.serverMainBoard);
     }
 
-
+    @NotNull
     private ArrayList<String> getNewSidebarLines() {
+        GameState state = game.getState();
+        if (state == null) return new ArrayList<>();
+
         ArrayList<String> newLines = new ArrayList<>();
-        newLines.add("   ");
 
-        ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
-        newLines.add("§l§6" + Text.format("game.level-title", level.getWorldLevelName()));
-        newLines.add("§7" + level.getWorldName());
+        newLines.add("    ");
+        if (state.equals(GameState.WAITING)) {
+            newLines.add(Text.format("game.sidebar.game-mode", game.getStructure().getName()));
+//            newLines.add(Text.format("game.sidebar.start-tuto"));
+            newLines.add(Text.format(" ", game.getPlayers().size(), game.getStructure().getMaxPlayers()));
+            newLines.add(Text.format("game.sidebar.players", game.getPlayers().size(), game.getStructure().getMaxPlayers()));
 
-        TextBar bar = new TextBar();
-        bar.setBarSize(game.getStructure().getLevels().size());
-        bar.setColorFilled("§7");
-        bar.setColorEmpty("§8");
-        bar.setSegmentFilled("■");
-        bar.setSegmentEmpty("□");
-        bar.setHighlightColor("§f");
+        } else if (state.equals(GameState.IN_GAME) || state.equals(GameState.ENDING)) {
 
-        newLines.add("§7" + bar.getString(game.getCurrentLevel()+1, game.getStructure().getLevels().size()));
+            ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
+            newLines.add("§6" + Text.format("game.level-title", level.getWorldLevelName()));
+            newLines.add("§7" + level.getWorldName());
 
-        newLines.add("  ");
-        newLines.add(Text.format("game.sidebar.money", game.getMoney()));
-        newLines.add(Text.format("game.sidebar.time",
-                GameUtil.formatTimeMillis(System.currentTimeMillis() - game.getStartTimeMillis())
-        ));
+            TextBar bar = new TextBar();
+            bar.setBarSize(game.getStructure().getLevels().size());
+            bar.setColorFilled("§7");
+            bar.setColorEmpty("§8");
+            bar.setSegmentFilled("■");
+            bar.setSegmentEmpty("□");
+            bar.setHighlightColor("§f");
 
-        newLines.add(" ");
+            newLines.add("§7" + bar.getString(game.getCurrentLevel() + 1, game.getStructure().getLevels().size()));
 
-        for (IGamePlayer gamePlayer: game.getPlayers()) {
+            newLines.add("  ");
+            newLines.add(Text.format("game.sidebar.money", game.getMoney()));
+            newLines.add(Text.format("game.sidebar.time",
+                    GameUtil.formatTimeMillis(System.currentTimeMillis() - game.getStartTimeMillis())
+            ));
+            newLines.add(" ");
+
+        }
+
+        for (IGamePlayer gamePlayer : game.getPlayers()) {
             Player player = gamePlayer.getPlayer();
             String name = gamePlayer.getName();
 
@@ -89,7 +105,7 @@ public class GameScoreboard implements IGameScoreboard {
                 }
                 case REVIVING -> newLines.add(name + "§r " + Text.get("game.sidebar.reviving"));
                 case FAINTED -> newLines.add(name + "§r " + Text.format("game.sidebar.fainted",
-                        gamePlayer.getCorpse() == null ? "?" : (int) (gamePlayer.getCorpse().getTimeLeftMillis()/1000) )
+                        gamePlayer.getCorpse() == null ? "?" : (int) (gamePlayer.getCorpse().getTimeLeftMillis() / 1000))
                 );
                 case DEAD -> newLines.add(name + "§r " + Text.get("game.sidebar.dead"));
                 case OFFLINE -> newLines.add(name + "§r " + Text.get("game.sidebar.offline"));
@@ -109,7 +125,6 @@ public class GameScoreboard implements IGameScoreboard {
         for (int i = 0; i < Math.min(16, newLines.size()); i++) {
             String line = newLines.get(i);
             if (i >= this.sidebarLines.size()  ||  !line.equals(this.sidebarLines.get(i))) {
-//                this.board.resetScores(line);
                 String entryName = String.valueOf(TextUtil.getColorPrefix(i));
 
                 Team lineTeam = board.getTeam("roguelike-sidebar-" + i);

@@ -11,7 +11,8 @@ public class GameConfig {
     private static GameConfig instance = null;
     private String language;
     private Location lobby;
-    private String resourcePack;
+    private boolean resourcePackEnabled;
+    private String resourcePackURL;
 
     public GameConfig() {
         YamlConfiguration config = Configs.getConfig("config");
@@ -22,7 +23,8 @@ public class GameConfig {
 
         this.language = config.getString("language", "en");
         this.lobby = ConfigUtils.getLocation(config.getConfigurationSection("lobby"));
-        this.resourcePack = config.getString("resource-pack", "https://download.mc-packs.net/pack/0a27336fa12784ffd6fe00aea63fddc6903b7c7c.zip");
+        this.resourcePackEnabled = config.getBoolean("resource-pack-enabled", true);
+        this.resourcePackURL = config.getString("resource-pack-url", "https://github.com/Bytebroth/ShotcaveResourcePack/raw/main/roguelike_pack.zip");
     }
 
     public String getLanguage() {
@@ -33,8 +35,11 @@ public class GameConfig {
         return lobby;
     }
 
-    public String getResourcePack() {
-        return resourcePack;
+    public boolean isResourcePackEnabled() {
+        return resourcePackEnabled;
+    }
+    public String getResourcePackURL() {
+        return resourcePackURL;
     }
 
     public static GameConfig getConfig() {
@@ -42,4 +47,5 @@ public class GameConfig {
             instance = new GameConfig();
         return instance;
     }
+
 }

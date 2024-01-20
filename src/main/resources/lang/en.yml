@@ -245,7 +245,7 @@ enemy:
   ShulkerHead: "Shulker Head"
   ShulkerEnemy: "Fungus Shulker"
   SlimeSmall: "Small Honey Slime"
-  Slime: "Slime Honey"
+  Slime: "Medium Slime Honey"
   SlimeBig: "Big Honey Slime"
   BeeSmall: "Bee"
   IronGolem: "Iron Golem"
@@ -458,6 +458,10 @@ game:
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/shotcave game start"
 
   sidebar:
+    game-mode: "§a★ Game mode: §2{0}"
+    start-tuto: "§a★ Start using §2/shotcave game start"
+    players: "§9★ Players: §f({0}/{1})"
+
     money: "§a♦ Team gems §f{0}"
     time: "§9⌚ Time §f{0}"
 
@@ -537,6 +541,16 @@ ui:
       right-click: "§7Right click to collect"
       sneak-or-click: "§7Sneak or right click"
     sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
+
+  browse:
+    game:
+      status:
+        waiting: "§aWaiting to start"
+        full: "§6Full"
+        in-game: "§7In game"
+      title: "§e{0}'s game"
+      players: "§9Players:"
+
   manual:
     title: "Shotcave Manual"
     next: "Next page"

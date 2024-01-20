@@ -259,10 +259,6 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-//        boolean isDebug = args.length >= 2 && args[1].equals("debug");
-//        Game newGame = isDebug ? new GameDebug(structure, player, quickStart) : new Game(structure, player, quickStart);
-//        if (!isDebug)
-//            newGame.generateLevel();
         Game newGame = new Game(structure, player, quickStart);
         newGame.generateLevel();
         player.sendMessage(Text.get("command.game.created-confirm"));

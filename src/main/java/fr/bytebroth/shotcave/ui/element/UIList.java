@@ -1,4 +1,4 @@
-package fr.bytebroth.shotcave.ui.menu;
+package fr.bytebroth.shotcave.ui.element;
 
 import org.joml.Vector2i;
 

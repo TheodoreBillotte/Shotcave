@@ -53,8 +53,9 @@ beehive:
       random-offset: 0.2
 
 snifferegg:
-  block: SNIFFER_EGG
-  loot-id: snifegg  
+#  block: SNIFFER_EGG
+  block: BARREL
+  loot-id: snifferegg
   sound:
     break:
       name: ENTITY_ZOMBIE_BREAK_WOODEN_DOOR

@@ -124,7 +124,7 @@ public class PlayerMobConfig implements IMobConfig {
 
     @Override
     public ArrayList<Element> getElements() {
-        return null;
+        return new ArrayList<>();
     }
 
     @Override

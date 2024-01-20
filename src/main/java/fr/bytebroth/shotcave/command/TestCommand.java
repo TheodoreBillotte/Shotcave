@@ -30,6 +30,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ArmorMeta;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
@@ -50,6 +51,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "players" -> cmdPlayers(player, args);
+            case "modeldata" -> cmdModelData(player, args);
             case "waterlevel" -> cmdWaterLevel(player, args);
             case "crates" -> cmdCrates(player, args);
             case "hashlocation" -> cmdHashLocation(player, args);
@@ -83,6 +86,27 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdPlayers(Player player, String[] args) {
+        IGame game = GameManager.getGameStatic(player);
+        if (game == null) {
+            player.sendMessage("you're not in a game");
+            return;
+        }
+        player.sendMessage("players (" + game.getPlayers().size() + "):");
+        for (IGamePlayer gamePlayer: game.getPlayers()) {
+            player.sendMessage("- " + gamePlayer.getName());
+        }
+    }
+
+    private void cmdModelData(Player player, String[] args) {
+        ItemStack itemStack = new ItemStack(Material.ALLIUM);
+        ItemMeta meta = itemStack.getItemMeta();
+        meta.setCustomModelData(1234567);
+        itemStack.setItemMeta(meta);
+
+        player.getInventory().addItem(itemStack);
     }
 
     private void cmdWaterLevel(Player player, String[] args) {
@@ -474,6 +498,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("modeldata");
             possibilities.add("waterlevel");
             possibilities.add("crates");
             possibilities.add("hashlocation");
@@ -500,6 +525,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("laser");
             possibilities.add("gameplayers");
             possibilities.add("countboss");
+            possibilities.add("players");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

@@ -97,11 +97,11 @@ entities:
     - Rookie
   # W1 bosses
   w1_bosses:
-    - BurningSkeleton
-    - Broodmother
-    - BabySpiderBroodmother
     - CorruptedMiner
     - CorruptedSbir
+    - Broodmother
+    - BabySpiderBroodmother
+    - BurningSkeleton
 
   # World 2
   w2:

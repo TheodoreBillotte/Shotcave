@@ -137,8 +137,10 @@ public class GamePlayerEvent implements Listener {
         Player player = event.getPlayer();
 
         // Load resource pack
-        String resourcePackUrl = GameConfig.getConfig().getResourcePack();
-        player.setResourcePack(resourcePackUrl);
+        if (GameConfig.getConfig().isResourcePackEnabled()) {
+            String resourcePackUrl = GameConfig.getConfig().getResourcePackURL();
+            player.setResourcePack(resourcePackUrl);
+        }
 
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)

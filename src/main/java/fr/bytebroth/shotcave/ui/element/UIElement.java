@@ -1,4 +1,4 @@
-package fr.bytebroth.shotcave.ui.menu;
+package fr.bytebroth.shotcave.ui.element;
 
 import fr.bytebroth.shotcave.tool.Recti;
 import fr.bytebroth.shotcave.tool.UIUtil;
@@ -93,6 +93,11 @@ public abstract class UIElement {
         return children;
     }
 
+    /**
+     * Adds a child to this element then returns it.
+     * @param child The {@link UIElement} to add as a child
+     * @return The added element
+     */
     public <T extends UIElement> T addChild(T child) {
         this.context.addElement(child);
 

@@ -207,7 +207,7 @@ public class Snake extends Generator {
     }
 
     private boolean isNotInMaze(GenerationRoomType[][] maze, int x, int z) {
-        return !(x >= 0 && x < maze.length && z >= 0 && z < maze.length);
+        return !(0 <= x && x < maze.length && 0 <= z && z < maze.length);
     }
 
     private List<Vector2i> generateBranch(boolean[][] traveledMap, GenerationRoomType[][] maze, int x, int y, boolean isTreasure) {

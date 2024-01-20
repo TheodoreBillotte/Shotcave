@@ -153,6 +153,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         registerNewCommand("credits", new CreditsCommand());
         registerNewCommand("feedback", new FeedbackCommand());
         registerNewCommand("manual", new ManualCommand());
+        registerNewCommand("browse", new BrowseCommand());
     }
 
     private void loadGameEntityModules() {

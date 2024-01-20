@@ -1,4 +1,4 @@
-package fr.bytebroth.shotcave.ui.menu;
+package fr.bytebroth.shotcave.ui.element;
 
 public class UIDiv extends UIElement {
     public UIDiv(UIContext context, int x, int y, int w, int h) {

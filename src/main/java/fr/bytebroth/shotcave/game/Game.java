@@ -117,6 +117,9 @@ public class Game implements IGame {
         // Register the game
         GameManager.addGameStatic(this);
         this.contextVariables = loadVariables();
+
+        // Begin the scoreboard
+        runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
     }
 
     public void generateLevel() {
@@ -450,6 +453,7 @@ public class Game implements IGame {
         GameManager.addPlayerStatic(gamePlayer);
         gamePlayer.init();
         players.add(gamePlayer);
+        getScoreboard().addPlayer(gamePlayer.getPlayer());
         if (gamePlayer.getPlayer() != null)
             gamePlayer.getPlayer().getInventory().clear();
     }
@@ -726,7 +730,6 @@ public class Game implements IGame {
 
         // Setup players
         setupPlayers();
-        runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
         return true;
     }
 
@@ -745,7 +748,6 @@ public class Game implements IGame {
 
         this.forAllTotalPlayers(p -> {
             teleportToLevel(p);
-            this.scoreboard.addPlayer(p);
             this.progressBossBar.addPlayer(p);
         });
     }

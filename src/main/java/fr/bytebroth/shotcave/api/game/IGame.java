@@ -75,6 +75,7 @@ public interface IGame {
     HashMap<UUID, IGameEntity> getEntitiesMap();
     List<IGamePlayer> getPlayers();
     List<IGamePlayer> getSpectators();
+
     List<String> getPlayerNames();
     List<MazeInfo> getGenerationInfos();
     List<IGamePlayer> getAlivePlayers();

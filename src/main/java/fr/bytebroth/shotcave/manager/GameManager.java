@@ -7,6 +7,7 @@ import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGameLivingEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.tool.DataContainer;
+import fr.bytebroth.shotcave.tool.LoggerUtil;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -14,6 +15,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 public class GameManager implements IGameManager {
 
@@ -59,8 +61,9 @@ public class GameManager implements IGameManager {
         } else {
             DataContainer data = new DataContainer(entity);
             String gameName = data.getString("game");
-            if (gameName == null)
+            if (gameName == null) {
                 return null;
+            }
             return getGameStatic(gameName);
         }
     }
@@ -91,8 +94,9 @@ public class GameManager implements IGameManager {
         if (entity instanceof Player player)
             return getGamePlayerStatic(player);
         IGame game = getGameStatic(entity);
-        if (game == null)
+        if (game == null) {
             return null;
+        }
         return game.getEntity(entity);
     }
 

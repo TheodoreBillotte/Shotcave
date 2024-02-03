@@ -17,7 +17,6 @@ import fr.bytebroth.shotcave.object.weapon.Gun;
 import fr.bytebroth.shotcave.tool.*;
 import fr.bytebroth.shotcave.translation.Text;
 import fr.bytebroth.shotcave.ui.FloatingDisplay;
-import fr.bytebroth.shotcave.ui.GameScoreboard;
 import fr.bytebroth.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -36,7 +35,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
-import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
@@ -55,7 +53,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
-            case "clearscoreboard" -> cmdClearScoreboard(player, args);
+            case "datagameent" -> cmdDataGameEnt(player, args);
+            case "entitygames" -> cmdEntityGames(player, args);
             case "updatescoreboard" -> cmdUpdateScoreboard(player, args);
             case "players" -> cmdPlayers(player, args);
             case "modeldata" -> cmdModelData(player, args);
@@ -94,35 +93,42 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    private void cmdUpdateScoreboard(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
-        if (game == null) {
-            player.sendMessage("not in a game");
+    private void cmdDataGameEnt(Player player, String[] args) {
+        List<Entity> ents = player.getNearbyEntities(10, 10, 10);
+        if (ents.isEmpty()) {
+            player.sendMessage("no entities");
             return;
         }
 
-        GameScoreboard scoreboard = (GameScoreboard) game.getScoreboard();
-
-        ArrayList<String> newLines = new ArrayList<>(Arrays.stream(args).toList());
-
-        for (int i = 0; i < Math.min(16, newLines.size()); i++) {
-            String line = newLines.get(i);
-            if (i >= scoreboard.getSidebarLines().size()  ||  !line.equals(scoreboard.getSidebarLines().get(i))) {
-                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
-
-                Team lineTeam = scoreboard.getBoard().getTeam("roguelike-sidebar-" + i);
-                if (lineTeam == null)
-                    continue;
-
-                lineTeam.addEntry(entryName);
-                lineTeam.setPrefix(line);
-
-                scoreboard.getObjSidebar().getScore(entryName).setScore(newLines.size() - i);
+        double minDist = 1000;
+        Entity nearestEnt = ents.get(0);
+        for (Entity e: ents) {
+            double d = e.getLocation().distance(player.getLocation());
+            if (d < minDist && !e.getUniqueId().equals(player.getUniqueId())) {
+                minDist = d;
+                nearestEnt = e;
             }
         }
 
-        scoreboard.setSidebarLines(newLines);
+        DataContainer data = new DataContainer(nearestEnt);
+
+        player.sendMessage("Game data about " + nearestEnt.getType() + " (" + nearestEnt.getUniqueId() + ")");
+        player.sendMessage("game exists : " + data.containsString("game") + " game = " + (data.containsString("game") ? data.getString("game") : "no game"));
+
     }
+
+    private void cmdEntityGames(Player player, String[] args) {
+        int nulls = 0;
+        for (Entity ent: player.getWorld().getEntities()) {
+            IGameEntity gameEnt = GameManager.getGameEntityStatic(ent);
+            if (gameEnt == null)
+                nulls++;
+            LoggerUtil.broadcast("- " + gameEnt);
+        }
+        LoggerUtil.broadcast("nulls = " + nulls);
+    }
+
+    private void cmdUpdateScoreboard(Player player, String[] args) {    }
 
     private void cmdClearScoreboard(Player player, String[] args) {
         IGame game = GameManager.getGameStatic(player);
@@ -610,6 +616,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("players");
             possibilities.add("clearscoreboard");
             possibilities.add("updatescoreboard");
+            possibilities.add("entitygames");
+            possibilities.add("datagameent");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

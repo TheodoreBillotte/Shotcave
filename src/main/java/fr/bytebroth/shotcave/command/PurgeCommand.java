@@ -43,8 +43,13 @@ public class PurgeCommand implements CommandExecutor, TabCompleter {
                 }
             }
         }
-        for (Player worldPlayer : player.getWorld().getPlayers())
+        if (countFlag) {
+            player.sendMessage("§6There are " + numEntities + " purgable entities in the world.");
+            return true;
+        }
+        for (Player worldPlayer : player.getWorld().getPlayers()) {
             worldPlayer.sendMessage("§6Removed " + numEntities + " entities.");
+        }
         return true;
     }
 

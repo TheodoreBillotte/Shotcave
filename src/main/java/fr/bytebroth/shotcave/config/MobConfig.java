@@ -128,7 +128,7 @@ public class MobConfig implements IMobConfig {
     }
 
     public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner, boolean isImportant) {
-        if (loc.getWorld() == null)
+         if (loc.getWorld() == null)
             return null;
 
         Entity spawnedEntity = null;
@@ -152,14 +152,14 @@ public class MobConfig implements IMobConfig {
                 game.addAllPassengersAsBosses(propertiesAssigned);
             return propertiesAssigned;
         } catch (NotAGameEntityException e) {
-            LoggerUtil.warning("Enemy.spawn: " + e.getMessage());
+            LoggerUtil.warning("MobConfig.spawn: " + e.getMessage());
             return null;
         }
     }
 
     protected IGameConfigurableEntity assignProperties(Entity entity, IGame game, boolean isBoss, @Nullable IGameEntity summoner, boolean isImportant) throws NotAGameEntityException {
         if (game == null) {
-            LoggerUtil.warning("Enemy.spawn: game is null");
+            LoggerUtil.warning("MobConfig.spawn: game is null");
             return null;
         }
 
@@ -269,7 +269,7 @@ public class MobConfig implements IMobConfig {
                 IGameConfigurableEntity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
                 entity.addPassenger(passenger.getEntity());
             } else {
-                LoggerUtil.warning("Enemy.spawn: passenger for enemy '" + this.name + "' cannot be found ('" + this.passengerId + "')");
+                LoggerUtil.warning("MobConfig.spawn: passenger for enemy '" + this.name + "' cannot be found ('" + this.passengerId + "')");
             }
         }
 

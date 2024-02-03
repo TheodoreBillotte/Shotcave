@@ -245,7 +245,7 @@ enemy:
   ShulkerHead: "Shulker Head"
   ShulkerEnemy: "Fungus Shulker"
   SlimeSmall: "Small Honey Slime"
-  Slime: "Medium Slime Honey"
+  Slime: "Slime Honey"
   SlimeBig: "Big Honey Slime"
   BeeSmall: "Bee"
   IronGolem: "Iron Golem"
@@ -367,9 +367,8 @@ command:
   game:
     usage: "/shotcave game <command>"
     description: "Manage a game, use '/shotcave game help' for more info."
-
     not-in-game: "§cYou are not in a game."
-    not-in-game-other: "§cThis player is not in a game, or is no longer in a game."
+    not-in-game-other: "§cThis player is not in a game."
     not-in-your-game-other: "§cThis player is not in your game."
     already-in-game: "§cYou are already in a game."
     already-in-game-other: "§cThis player is already in a game."
@@ -459,10 +458,6 @@ game:
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/shotcave game start"
 
   sidebar:
-    game-mode: "§a★ Game mode: §2{0}"
-    start-tuto: "§a★ Start using §2/shotcave game start"
-    players: "§9★ Players: §f({0}/{1})"
-
     money: "§a♦ Team gems §f{0}"
     time: "§9⌚ Time §f{0}"
 
@@ -542,18 +537,6 @@ ui:
       right-click: "§7Right click to collect"
       sneak-or-click: "§7Sneak or right click"
     sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
-
-  browse:
-    new:
-      create: "§aCreate a lobby"
-    game:
-      status:
-        available: "§aWaiting to start"
-        full: "§6Full"
-        in-game: "§7In game"
-      title: "§e{0}'s game"
-      players: "§9Players:"
-
   manual:
     title: "Shotcave Manual"
     next: "Next page"

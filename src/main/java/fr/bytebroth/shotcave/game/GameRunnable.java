@@ -171,8 +171,6 @@ public class GameRunnable extends BukkitRunnable {
 
     private void updateEntities() {
         for (IGameEntity entity : game.getEntities()) {
-            if (entity.isDead())
-                game.removeEntity(entity);
             if (!(entity instanceof IGameConfigurableEntity gameEntity))
                 continue;
 

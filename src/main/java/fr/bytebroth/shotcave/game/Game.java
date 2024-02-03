@@ -38,6 +38,7 @@ import org.joml.Vector3f;
 import org.joml.Vector3i;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 
@@ -351,6 +352,7 @@ public class Game implements IGame {
     }
 
     public void removeEntity(IGameEntity entity) {
+        LoggerUtil.broadcast("removed");
         entities.remove(entity.getEntity().getUniqueId());
     }
 
@@ -816,7 +818,6 @@ public class Game implements IGame {
 
     protected void exit() {
         // this is kinda messy, refactor it?
-
         this.players.forEach(gamePlayer -> {
             gamePlayer.reset();
             if (gamePlayer.getCorpse() != null)
@@ -827,6 +828,7 @@ public class Game implements IGame {
             player.getInventory().clear();
             player.setGlowing(false);
         });
+
         this.spectators.forEach(spectator -> {
             Player player = spectator.getPlayer();
             if (player == null) return;
@@ -1126,10 +1128,16 @@ public class Game implements IGame {
     }
 
     public void clearMobs() {
+        LoggerUtil.broadcast("CLEAR MOBS");
+        AtomicInteger n = new AtomicInteger();
+        LoggerUtil.broadcast("num mobs " + getEntities().size());
         getEntities().forEach(e -> {
-            if (e != null)
+            if (e != null) {
                 e.remove();
+                n.getAndIncrement();
+            }
         });
+        LoggerUtil.broadcast("CLEARED: " + n);
         entities.clear();
 
         boss.forEach(b -> {

@@ -102,7 +102,7 @@ debug:
     rooms: lobby
   dungeon-size: 400
   levels:
-    - debug_aquifer_1
+    - debuglevel
   max-weapons: 3
   regeneration: false
   friendly-fire: false

@@ -164,11 +164,6 @@ public class GameScoreboard implements IGameScoreboard {
         return sidebarLines;
     }
 
-    public void setSidebarLines(ArrayList<String> sidebarLines) {
-        // TODO FIXME REMOVEME
-        this.sidebarLines = sidebarLines;
-    }
-
     @Override
     public Game getGame() {
         return game;

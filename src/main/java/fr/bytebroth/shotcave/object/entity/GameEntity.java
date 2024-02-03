@@ -12,7 +12,6 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
 public class GameEntity implements IGameEntity {
-
     protected final Entity entity;
     protected final DataContainer data;
     protected final IGame game;
@@ -89,7 +88,7 @@ public class GameEntity implements IGameEntity {
     public void remove() {
         entity.remove();
         game.getEntities().forEach(e -> {
-            if (e == null || e.getEntity().isDead() || e.getEntity().getUniqueId().equals(entity.getUniqueId()))
+            if (e != null && e.getEntity().getUniqueId().equals(entity.getUniqueId()))
                 game.removeEntity(e);
         });
 

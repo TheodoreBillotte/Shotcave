@@ -123,9 +123,9 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             IGameEntity gameEnt = GameManager.getGameEntityStatic(ent);
             if (gameEnt == null)
                 nulls++;
-            LoggerUtil.broadcast("- " + gameEnt);
+            //LoggerUtiroadcast("- " + gameEnt);
         }
-        LoggerUtil.broadcast("nulls = " + nulls);
+//        LoggerUtiroadcast("nulls = " + nulls);
     }
 
     private void cmdUpdateScoreboard(Player player, String[] args) {    }

@@ -352,7 +352,6 @@ public class Game implements IGame {
     }
 
     public void removeEntity(IGameEntity entity) {
-        LoggerUtil.broadcast("removed");
         entities.remove(entity.getEntity().getUniqueId());
     }
 
@@ -1128,16 +1127,13 @@ public class Game implements IGame {
     }
 
     public void clearMobs() {
-        LoggerUtil.broadcast("CLEAR MOBS");
         AtomicInteger n = new AtomicInteger();
-        LoggerUtil.broadcast("num mobs " + getEntities().size());
         getEntities().forEach(e -> {
             if (e != null) {
                 e.remove();
                 n.getAndIncrement();
             }
         });
-        LoggerUtil.broadcast("CLEARED: " + n);
         entities.clear();
 
         boss.forEach(b -> {

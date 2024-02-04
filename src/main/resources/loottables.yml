@@ -349,7 +349,7 @@ loot-boss-burning-skeleton:
   entries:
     1:
       type: LOOT_TABLE
-      loot-id: random-collectible
+      loot-id: generic-boss-loot
       probability: 100
     2:
       type: LOOT_TABLE

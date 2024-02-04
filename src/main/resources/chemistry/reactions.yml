@@ -9,3 +9,11 @@ explosive-petroleum:
       player-friendly: true
     remove-effects:
       effects: [petroleum-soak, burn]
+
+ice-break:
+  base: ice
+  outside: heavy
+  consequences:
+    damage: 15
+    remove-effects: 
+      effects: [frost]

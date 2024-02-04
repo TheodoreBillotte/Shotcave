@@ -1525,7 +1525,7 @@ BeeQueen:
     sting: false
     nectar: false
   on-update:
-    cooldown: 20
+    cooldown: 2
     shoot:
       weapon: BeeBossDartGun
   time-phases:

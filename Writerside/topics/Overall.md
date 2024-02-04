@@ -156,19 +156,24 @@ If a player loses all their health, they will faint. Other players will then hav
 
 ### General details
 
-**Compatibility**
+Compatibility
 : Shotcave is made using the Java Spigot Library for Minecraft version 1.20.1. It might be possible to adapt it for other versions if needed.
 
-**Resource pack**
+Resource pack
 : While it is recommended to play with the included resource pack, Shotcave is designed to work without a resource pack. All enemies and items are based on default Minecraft objects.
 
-**Commands**
-: The plugin uses a few commands to manage the game. They are designed to be easy to use and understand.
-> We also have a help menu that display only the commands that the player can use at the moment.
-{style="note"}
+<deflist>
+    <def title="Commands">
+        The plugin uses a few commands to manage the game. They are designed to be easy to use and understand.
+        <note>
+            We also have a help menu that display only the commands that the player can use at the moment.<br>
+            Just type <code>/shotcave help</code> to display the help menu.
+        </note>
+    </def>
+</deflist>
 
-[**Configuration**](Configurations.md)
+[Configuration](Configurations.md)
 : The plugin uses a lot of YAML configuration files, which makes it easy to customize the game as needed, even without prior knowledge of the codebase.
 
-[**API**](API.md)
+[API](API.md)
 : An API has been developed to allow server owners to customize the plugin as they wish. It allows developers to modify the dungeon generation, the mobs and the game itself using events.

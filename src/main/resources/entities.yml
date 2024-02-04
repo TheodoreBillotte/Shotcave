@@ -154,9 +154,9 @@ ExplosivePufferfish:
       armor-type: TNTBoots
 
 MinerSkeleton:
-  hp: 35
+  hp: 25
   name: "Miner Skeleton"
-  damage: 5
+  damage: 3
   speed: 1
   knockback: 0.3
   entity-type: SKELETON
@@ -587,9 +587,9 @@ BeeSmall:
   loot-id: loot-generic
 
 AngryMinerSkeleton:
-  hp: 55
+  hp: 35
   name: "Angry Miner Skeleton"
-  damage: 7
+  damage: 4
   speed: 1
   knockback: 0.3
   entity-type: STRAY

@@ -369,7 +369,7 @@ RookieBoots:
   defense: 1
   bullet-damage: 7.5
 
-########################### Gunner Armor ################################
+########################### damaged Gunner Armor ################################
 
 GunnerHelmet:
   item:
@@ -379,7 +379,7 @@ GunnerHelmet:
       pattern: RIB
       material: REDSTONE
   defense: 2
-  bullet-damage: 10
+  bullet-damage: 5
 
 GunnerChestplate:
   item:
@@ -389,7 +389,7 @@ GunnerChestplate:
       pattern: EYE
       material: REDSTONE
   defense: 4
-  bullet-damage: 30
+  bullet-damage: 18
 
 GunnerLeggings:
   item:
@@ -399,7 +399,7 @@ GunnerLeggings:
       pattern: RIB
       material: REDSTONE
   defense: 3
-  bullet-damage: 20
+  bullet-damage: 12
 
 GunnerBoots:
   item:
@@ -409,9 +409,9 @@ GunnerBoots:
       pattern: RIB
       material: REDSTONE
   defense: 1
-  bullet-damage: 10
+  bullet-damage: 5
 
-########################### Tactician Armor ################################
+########################### damaged Tactician Armor ################################
 
 TacticianHelmet:
   item:

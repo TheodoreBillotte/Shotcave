@@ -293,9 +293,9 @@ MinerBoots:
     material: LEATHER_BOOTS
     name: "§6Miner boots"
     color:
-      r: 33
-      g: 25
-      b: 20
+      r: 79
+      g: 67
+      b: 54
 
 ########################### Adventurer Armor ################################
 

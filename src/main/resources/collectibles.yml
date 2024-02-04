@@ -17,7 +17,7 @@ money:
   material: EMERALD
 
 key:
-  collect-method: SNEAK_OR_CLICK
+  collect-method: INSTANT
   material: LEVER
 
 armor:

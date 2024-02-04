@@ -16,6 +16,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
@@ -73,13 +74,15 @@ public class InventoryEvent implements Listener {
         // Actions to cancel
         InventoryAction action = event.getAction();
         Material itemMaterial = event.getCurrentItem() == null ? null : event.getCurrentItem().getType();
+        boolean isSlotTypeHotbar = event.getSlotType().equals(InventoryType.SlotType.QUICKBAR);
+
         boolean isDroppingWeapon = UIUtil.isDropAction(action) && (slot < maxWeapons) && itemMaterial != Material.GRAY_DYE;
         boolean isDroppingArmor = UIUtil.isDropAction(action) && (36 <= slot && slot <= 39);
-        boolean isWeaponSwap = UIUtil.isHotbarAction(action) && (0 <= hotbarSlot && hotbarSlot < maxWeapons && 0 <= slot && slot < maxWeapons);
+        boolean isWeaponSwap = UIUtil.isHotbarAction(action) && (0 <= hotbarSlot && hotbarSlot < maxWeapons) && (0 <= slot && slot < maxWeapons);
 //        boolean isPickupWeapon = UIUtil.isPickupAction(action) && (0 <= slot && slot < maxWeapons);
 //        boolean isDropWeapon = UIUtil.isPlaceAction(action) && (0 <= slot && slot < maxWeapons);
 
-        if (!(isDroppingWeapon || isDroppingArmor || isWeaponSwap)) {
+        if (!(isSlotTypeHotbar && (isDroppingWeapon || isDroppingArmor || isWeaponSwap))) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);
         }

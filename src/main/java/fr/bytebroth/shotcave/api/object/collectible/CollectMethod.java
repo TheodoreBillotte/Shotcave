@@ -1,7 +1,12 @@
 package fr.bytebroth.shotcave.api.object.collectible;
 
 public enum CollectMethod {
-    INSTANT,
+    INSTANT {
+        @Override
+        public boolean isInstant() {
+            return true;
+        }
+    },
     RIGHT_CLICK {
         @Override
         public boolean isRightClick() {
@@ -31,6 +36,9 @@ public enum CollectMethod {
         }
     };
 
+    public boolean isInstant() {
+        return false;
+    }
     public boolean isRightClick() {
         return false;
     }

@@ -218,17 +218,17 @@ pot:
 
 pot-enriched:
   random-type: DROP
-  adaptive:
-    reroll-chance: 50
+#  adaptive:
+#    reroll-chance: 50
   entries:
     1:
       type: HEALTH
       amount: 2~4
-      probability: 40
+      probability: 15
     2:
       type: AMMO
       amount: 100
-      probability: 40
+      probability: 15
 
 
 barrel:

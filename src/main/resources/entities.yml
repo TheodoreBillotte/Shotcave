@@ -553,10 +553,6 @@ ManEatingPlant:
         external-call:
           id: '"{damager_uuid}"'
           damage: 5
-    for:
-      type: "NEARBY_PLAYERS"
-      range: 100
-      broadcast: '"{target_name}"'
   equipment:
     helmet:
       type: ARMOR

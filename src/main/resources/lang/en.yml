@@ -113,13 +113,13 @@ weapon:
     description: look at you, hacker, you're so good at video games
   TeslaGun:
     name: "§eTesla Gun"
-    description: "bzzzztt"
+    description: "Bzzzztt"
   CorruptedPickaxe:
     name: "§eCorrupted Pickaxe"
     description: "Pick Pick"
   BroodmotherWand:
     name: "§eBroodmother Wand"
-    description: "arachnophobic"
+    description: "Ksshhh psshh"
   ToxicSaber:
     name: "§eToxic Saber"
     description: "Hem"
@@ -458,6 +458,9 @@ game:
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/shotcave game start"
 
   sidebar:
+    game-mode: "§6★ Game mode §f{0}"
+    players: "§9★ Players ({0}/{1})"
+
     money: "§a♦ Team gems §f{0}"
     time: "§9⌚ Time §f{0}"
 

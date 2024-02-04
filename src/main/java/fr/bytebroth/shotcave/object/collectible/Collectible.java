@@ -110,7 +110,7 @@ public abstract class Collectible implements ICollectible {
             );
         }
 
-        if (getCollectMethod() != CollectMethod.INSTANT) {
+        if (!getCollectMethod().isInstant()) {
             FloatingDisplay.spawnFollowingText(item, new Vector3d(0, .2, 0),
                 Text.get(
                     switch (getCollectMethod()) {

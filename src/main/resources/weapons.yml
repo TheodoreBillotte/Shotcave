@@ -141,6 +141,7 @@ LaserBlaster:
   cooldown: 30
   range: 30.0
   range-randomness: 5.0
+  elements: [heavy]
   spread: 0
   knockback: 0.5
   particle:
@@ -367,6 +368,7 @@ HeavyBlaster:
   range-randomness: 3.0
   spread: 0
   knockback: 0.5
+  elements: [heavy]
   particle:
     size: 0.6
     color:
@@ -465,6 +467,7 @@ CorruptedPickaxe:
   damage: 9
   cooldown: 16
   knockback: 1
+  elements: [heavy]
   item:
     material: "DIAMOND_PICKAXE"
 

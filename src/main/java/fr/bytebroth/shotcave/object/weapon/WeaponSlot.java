@@ -14,7 +14,7 @@ public class WeaponSlot {
         if (im == null)
             return is;
 
-        im.setDisplayName(Text.format("game.weapon-slot", weaponSlot + 1));
+        im.setDisplayName(Text.format("game.weapon-slot"));
 //        im.addEnchant(Enchantment.DURABILITY, 1, true);
         im.addItemFlags(ItemFlag.HIDE_ENCHANTS);
 

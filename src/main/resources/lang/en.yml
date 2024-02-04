@@ -483,7 +483,7 @@ game:
   ammo-none: "§cNO AMMO"
   ammo-low: "§cLOW AMMO"
   ammo-full: "§cWeapon full!"
-  weapon-slot: "§c§lWeapon slot {0}"
+  weapon-slot: "§c§lEmpty weapon slot"
 
   victory:
     title: "§aVictory!"

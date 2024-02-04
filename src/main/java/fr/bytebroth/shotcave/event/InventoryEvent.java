@@ -76,13 +76,15 @@ public class InventoryEvent implements Listener {
         Material itemMaterial = event.getCurrentItem() == null ? null : event.getCurrentItem().getType();
         boolean isSlotTypeHotbar = event.getSlotType().equals(InventoryType.SlotType.QUICKBAR);
 
-        boolean isDroppingWeapon = UIUtil.isDropAction(action) && (slot < maxWeapons) && itemMaterial != Material.GRAY_DYE;
+        boolean isDroppingWeapon = UIUtil.isDropAction(action) && (slot < maxWeapons);
         boolean isDroppingArmor = UIUtil.isDropAction(action) && (36 <= slot && slot <= 39);
         boolean isWeaponSwap = UIUtil.isHotbarAction(action) && (0 <= hotbarSlot && hotbarSlot < maxWeapons) && (0 <= slot && slot < maxWeapons);
+
 //        boolean isPickupWeapon = UIUtil.isPickupAction(action) && (0 <= slot && slot < maxWeapons);
 //        boolean isDropWeapon = UIUtil.isPlaceAction(action) && (0 <= slot && slot < maxWeapons);
 
-        if (!(isSlotTypeHotbar && (isDroppingWeapon || isDroppingArmor || isWeaponSwap))) {
+        boolean allowed = isSlotTypeHotbar && (isDroppingWeapon || isDroppingArmor || isWeaponSwap);
+        if (!allowed) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);
         }

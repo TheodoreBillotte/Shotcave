@@ -92,7 +92,7 @@ public class GameEntity implements IGameEntity {
                 game.removeEntity(e);
         });
 
-        if (isBoss())
+        if (isBoss() && this instanceof IGameLivingEntity)
             game.removeBoss((IGameLivingEntity) this);
 
         if (isImportant())

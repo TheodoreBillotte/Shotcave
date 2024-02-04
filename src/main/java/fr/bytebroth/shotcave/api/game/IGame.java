@@ -64,6 +64,7 @@ public interface IGame {
     IGamePlayer getGamePlayer(UUID uuid);
     IGameScoreboard getScoreboard();
     GameState getState();
+    JoinStatus getJoinStatus();
     IGameStructure getStructure();
     IGamePlayer getHost();
     ILevel getLevel();
@@ -74,6 +75,7 @@ public interface IGame {
     HashMap<UUID, IGameEntity> getEntitiesMap();
     List<IGamePlayer> getPlayers();
     List<IGamePlayer> getSpectators();
+
     List<String> getPlayerNames();
     List<MazeInfo> getGenerationInfos();
     List<IGamePlayer> getAlivePlayers();
@@ -163,4 +165,6 @@ public interface IGame {
     void registerLootCrate(ILootCrate lootCrate, Block block);
     HashMap<Block, ILootCrate> getLootCrates();
     boolean isLootCrate(Block clickedBlock);
+
+    void sendCreationMessages(Player player);
 }

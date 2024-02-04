@@ -3,6 +3,7 @@ package fr.bytebroth.shotcave.command;
 import fr.bytebroth.shotcave.Shotcave;
 import fr.bytebroth.shotcave.api.event.enums.DamageReason;
 import fr.bytebroth.shotcave.api.game.IGame;
+import fr.bytebroth.shotcave.api.game.IGameScoreboard;
 import fr.bytebroth.shotcave.api.manager.CollectibleManager;
 import fr.bytebroth.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
@@ -30,9 +31,11 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ArmorMeta;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
+import org.bukkit.scoreboard.Team;
 import org.bukkit.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -50,6 +53,11 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[0]) {
+            case "datagameent" -> cmdDataGameEnt(player, args);
+            case "entitygames" -> cmdEntityGames(player, args);
+            case "updatescoreboard" -> cmdUpdateScoreboard(player, args);
+            case "players" -> cmdPlayers(player, args);
+            case "modeldata" -> cmdModelData(player, args);
             case "waterlevel" -> cmdWaterLevel(player, args);
             case "crates" -> cmdCrates(player, args);
             case "hashlocation" -> cmdHashLocation(player, args);
@@ -83,6 +91,110 @@ public class TestCommand implements CommandExecutor, TabCompleter {
         }
 
         return true;
+    }
+
+    private void cmdDataGameEnt(Player player, String[] args) {
+        List<Entity> ents = player.getNearbyEntities(10, 10, 10);
+        if (ents.isEmpty()) {
+            player.sendMessage("no entities");
+            return;
+        }
+
+        double minDist = 1000;
+        Entity nearestEnt = ents.get(0);
+        for (Entity e: ents) {
+            double d = e.getLocation().distance(player.getLocation());
+            if (d < minDist && !e.getUniqueId().equals(player.getUniqueId())) {
+                minDist = d;
+                nearestEnt = e;
+            }
+        }
+
+        DataContainer data = new DataContainer(nearestEnt);
+
+        player.sendMessage("Game data about " + nearestEnt.getType() + " (" + nearestEnt.getUniqueId() + ")");
+        player.sendMessage("game exists : " + data.containsString("game") + " game = " + (data.containsString("game") ? data.getString("game") : "no game"));
+
+    }
+
+    private void cmdEntityGames(Player player, String[] args) {
+        int nulls = 0;
+        for (Entity ent: player.getWorld().getEntities()) {
+            IGameEntity gameEnt = GameManager.getGameEntityStatic(ent);
+            if (gameEnt == null)
+                nulls++;
+            //LoggerUtiroadcast("- " + gameEnt);
+        }
+//        LoggerUtiroadcast("nulls = " + nulls);
+    }
+
+    private void cmdUpdateScoreboard(Player player, String[] args) {    }
+
+    private void cmdClearScoreboard(Player player, String[] args) {
+        IGame game = GameManager.getGameStatic(player);
+        if (game == null) {
+            player.sendMessage("not in a game");
+            return;
+        }
+
+        IGameScoreboard scoreboard = game.getScoreboard();
+
+        if (args[1].equals("0")) {
+            for (int i = 0; i < 16; i++) {
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = scoreboard.getBoard().getTeam("roguelike-sidebar-" + i);
+                if (lineTeam == null) {
+                    continue;
+                }
+
+                lineTeam.removeEntry(entryName);
+                scoreboard.getBoard().resetScores(entryName);
+            }
+        } else if (args[1].equals("1")) {
+            for (int i = 0; i < 16; i++) {
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = scoreboard.getBoard().getTeam("roguelike-sidebar-" + i);
+                if (lineTeam == null) {
+                    continue;
+                }
+
+                lineTeam.removeEntry(entryName);
+            }
+        } else if (args[1].equals("2")) {
+            for (int i = 0; i < 16; i++) {
+                String entryName = String.valueOf(TextUtil.getColorPrefix(i));
+
+                Team lineTeam = scoreboard.getBoard().getTeam("roguelike-sidebar-" + i);
+                if (lineTeam == null) {
+                    continue;
+                }
+
+                scoreboard.getBoard().resetScores(entryName);
+            }
+        }
+    }
+
+    private void cmdPlayers(Player player, String[] args) {
+        IGame game = GameManager.getGameStatic(player);
+        if (game == null) {
+            player.sendMessage("you're not in a game");
+            return;
+        }
+        player.sendMessage("players (" + game.getPlayers().size() + "):");
+        for (IGamePlayer gamePlayer: game.getPlayers()) {
+            player.sendMessage("- " + gamePlayer.getName());
+        }
+    }
+
+    private void cmdModelData(Player player, String[] args) {
+        ItemStack itemStack = new ItemStack(Material.ALLIUM);
+        ItemMeta meta = itemStack.getItemMeta();
+        meta.setCustomModelData(1234567);
+        itemStack.setItemMeta(meta);
+
+        player.getInventory().addItem(itemStack);
     }
 
     private void cmdWaterLevel(Player player, String[] args) {
@@ -474,6 +586,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) {
             ArrayList<String> possibilities = new ArrayList<>();
+            possibilities.add("modeldata");
             possibilities.add("waterlevel");
             possibilities.add("crates");
             possibilities.add("hashlocation");
@@ -500,6 +613,11 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             possibilities.add("laser");
             possibilities.add("gameplayers");
             possibilities.add("countboss");
+            possibilities.add("players");
+            possibilities.add("clearscoreboard");
+            possibilities.add("updatescoreboard");
+            possibilities.add("entitygames");
+            possibilities.add("datagameent");
             ArrayList<String> completions = new ArrayList<>();
 
             StringUtil.copyPartialMatches(args[0], possibilities, completions);

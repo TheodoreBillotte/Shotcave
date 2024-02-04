@@ -71,6 +71,8 @@ public class ItemEvent implements Listener {
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
+        if (gamePlayer.isGhost())
+            return;
 
         RayTraceResult result = player.getWorld().rayTraceEntities(
                 player.getEyeLocation(), player.getEyeLocation().getDirection(),

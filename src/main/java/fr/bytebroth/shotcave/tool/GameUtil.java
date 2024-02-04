@@ -1,12 +1,15 @@
 package fr.bytebroth.shotcave.tool;
 
 import fr.bytebroth.shotcave.Shotcave;
+import fr.bytebroth.shotcave.api.game.IGame;
 import fr.bytebroth.shotcave.api.object.entity.*;
 import fr.bytebroth.shotcave.manager.GameManager;
+import fr.bytebroth.shotcave.translation.Text;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.RayTraceResult;
@@ -20,6 +23,29 @@ import java.util.*;
 
 public class GameUtil {
     static final double maxRaytraceDistance = 32;
+
+    @Nullable
+    public static IGame attemptToGetGameToJoin(Player player, String gameName) {
+        IGame game = GameManager.getGameStatic(player);
+        if (game != null) {
+            Text.sendMessage(player, "command.game.already-in-game");
+            return null;
+        }
+
+        Player target = player.getServer().getPlayer(gameName);
+        if (target == null) {
+            Text.sendMessageFormat(player, "command.generic.invalid-player", gameName);
+            return null;
+        }
+
+        game = GameManager.getGameStatic(target);
+        if (game == null) {
+            Text.sendMessage(player, "command.game.not-in-game-other");
+            return null;
+        }
+
+        return game;
+    }
 
     public static int getEPF(PlayerInventory inv) {
         // Thanks to https://www.spigotmc.org/threads/tutorial-calculating-damage-taken-by-a-player-manually.424680/

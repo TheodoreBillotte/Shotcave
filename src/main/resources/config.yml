@@ -1,5 +1,8 @@
 language: en
-resource-pack: https://github.com/Shotcave/ShotcaveResourcePack/raw/main/roguelike_pack.zip
+resource-pack-enabled: false
+resource-pack-url: https://github.com/Bytebroth/ShotcaveResourcePack/raw/main/roguelike_pack.zip
+
+default-game-structure: normal
 lobby:
   world: world
   x: 0

@@ -2,6 +2,7 @@ package fr.bytebroth.shotcave.game;
 
 import fr.bytebroth.shotcave.api.event.entities.GameEntityEvent;
 import fr.bytebroth.shotcave.api.game.EndCause;
+import fr.bytebroth.shotcave.api.game.GameState;
 import fr.bytebroth.shotcave.api.game.ILevel;
 import fr.bytebroth.shotcave.api.generation.MazeInfo;
 import fr.bytebroth.shotcave.api.object.entity.*;
@@ -19,7 +20,6 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class GameRunnable extends BukkitRunnable {
-
     private final Game game;
     private final GameMath math;
     private boolean justCleared;
@@ -38,16 +38,20 @@ public class GameRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
+        // Update UI
+        game.getScoreboard().updateScoreboard();
+
+        if (game.getState().equals(GameState.IN_GAME)) {
+            stateInGame();
+        }
+    }
+
+    private void stateInGame() {
         int spawnedMobs = (int) (game.getLevelSpawnedMobs() * (game.getLevel().getEndKillPercentage() / 100));
         int remainingMobs = spawnedMobs - (game.getLevelSpawnedMobs() - game.getRemainingMobs());
 
-        // Update UI
-        {
-            game.getScoreboard().updateScoreboard();
-
-            double percentageLeft = ((double) remainingMobs) / ((double) spawnedMobs);
-            updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), remainingMobs);
-        }
+        double percentageLeft = ((double) remainingMobs) / ((double) spawnedMobs);
+        updateBossBar(math.clamp(percentageLeft, 0.0, 1.0), remainingMobs);
 
         if (game.getPlayers().isEmpty()) {
             game.end(false, EndCause.QUIT);
@@ -61,7 +65,7 @@ public class GameRunnable extends BukkitRunnable {
 
         this.updateEntities();
 
-        // State management
+        ///// STATE MANAGEMENT
         if (state == LevelState.CLEARING) {
             if (!onClearing(remainingMobs))
                 return;
@@ -167,8 +171,6 @@ public class GameRunnable extends BukkitRunnable {
 
     private void updateEntities() {
         for (IGameEntity entity : game.getEntities()) {
-            if (entity.isDead())
-                game.removeEntity(entity);
             if (!(entity instanceof IGameConfigurableEntity gameEntity))
                 continue;
 
@@ -223,10 +225,30 @@ public class GameRunnable extends BukkitRunnable {
     }
 
     private enum LevelState {
+        /**
+         * When players are still clearing mobs and the boss room isn't open yet
+         */
         CLEARING,
+
+        /**
+         * When the required threshold for defeated mobs had been reached and the game is waiting for players to
+         * enter the boss room
+         */
         WAITING_BOSS,
+
+        /**
+         * When players are fighting the boss
+         */
         BOSS,
+
+        /**
+         * When all enemies have been defeated, including the boss if there is one
+         */
         CLEARED,
+
+        /**
+         * When the game has ended
+         */
         ENDED
     }
 }

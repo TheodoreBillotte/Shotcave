@@ -11,7 +11,7 @@ import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGameLivingEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.api.object.lootcrate.ILootCrate;
-import fr.bytebroth.shotcave.config.GameConfig;
+import fr.bytebroth.shotcave.config.PluginConfig;
 import fr.bytebroth.shotcave.exception.NotAGameEntityException;
 import fr.bytebroth.shotcave.manager.GameManager;
 import fr.bytebroth.shotcave.object.ShopDisplay;
@@ -38,6 +38,7 @@ import org.joml.Vector3f;
 import org.joml.Vector3i;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 
@@ -117,6 +118,9 @@ public class Game implements IGame {
         // Register the game
         GameManager.addGameStatic(this);
         this.contextVariables = loadVariables();
+
+        // Begin the scoreboard
+        runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
     }
 
     public void generateLevel() {
@@ -265,6 +269,21 @@ public class Game implements IGame {
 
     public GameState getState() {
         return state;
+    }
+
+
+    @Override
+    public JoinStatus getJoinStatus() {
+        return switch (getState()) {
+            case WAITING -> {
+                if (getPlayers().size() < getStructure().getMaxPlayers()) {
+                    yield JoinStatus.AVAILABLE;
+                } else {
+                    yield JoinStatus.FULL;
+                }
+            }
+            case IN_GAME, ENDING -> JoinStatus.IN_GAME;
+        };
     }
 
     public void setState(GameState state) {
@@ -450,6 +469,7 @@ public class Game implements IGame {
         GameManager.addPlayerStatic(gamePlayer);
         gamePlayer.init();
         players.add(gamePlayer);
+        getScoreboard().addPlayer(gamePlayer.getPlayer());
         if (gamePlayer.getPlayer() != null)
             gamePlayer.getPlayer().getInventory().clear();
     }
@@ -579,23 +599,31 @@ public class Game implements IGame {
         return null;
     }
 
-    public boolean join(Player player) {
+    public boolean join(Player addedPlayer) {
         if (state != GameState.WAITING) {
-            Text.sendMessage(player, "game.cannot-join");
+            Text.sendMessage(addedPlayer, "game.cannot-join");
             return false;
         }
 
         if (players.size() >= structure.getMaxPlayers()) {
-            Text.sendMessage(player, "game.cannot-join-full");
+            Text.sendMessage(addedPlayer, "game.cannot-join-full");
             return false;
         }
 
-        addPlayer(player);
-        teleportToGameLobby(player);
-        this.getScoreboard().addPlayer(player);
-        this.getProgressBossBar().addPlayer(player);
-        player.setGameMode(this.getStructure().getGameMode());
-        return false;
+        Text.sendMessageFormat(addedPlayer, "command.game.join-game-you", getHost().getName());
+        getPlayers().forEach(gamePlayer -> {
+            Player p = gamePlayer.getPlayer();
+            if (p != null && p != addedPlayer)
+                Text.sendMessageFormat(p, "command.game.join-game-other", addedPlayer.getName());
+        });
+
+        addPlayer(addedPlayer);
+        teleportToGameLobby(addedPlayer);
+        this.getScoreboard().addPlayer(addedPlayer);
+        this.getProgressBossBar().addPlayer(addedPlayer);
+        addedPlayer.setGameMode(this.getStructure().getGameMode());
+
+        return true;
     }
 
     public void spectate(Player player) {
@@ -726,7 +754,6 @@ public class Game implements IGame {
 
         // Setup players
         setupPlayers();
-        runnable.runTaskTimer(Shotcave.instance, 20, runnable.getDeltaTimeTicks());
         return true;
     }
 
@@ -745,7 +772,6 @@ public class Game implements IGame {
 
         this.forAllTotalPlayers(p -> {
             teleportToLevel(p);
-            this.scoreboard.addPlayer(p);
             this.progressBossBar.addPlayer(p);
         });
     }
@@ -791,7 +817,6 @@ public class Game implements IGame {
 
     protected void exit() {
         // this is kinda messy, refactor it?
-
         this.players.forEach(gamePlayer -> {
             gamePlayer.reset();
             if (gamePlayer.getCorpse() != null)
@@ -802,6 +827,7 @@ public class Game implements IGame {
             player.getInventory().clear();
             player.setGlowing(false);
         });
+
         this.spectators.forEach(spectator -> {
             Player player = spectator.getPlayer();
             if (player == null) return;
@@ -1101,9 +1127,12 @@ public class Game implements IGame {
     }
 
     public void clearMobs() {
+        AtomicInteger n = new AtomicInteger();
         getEntities().forEach(e -> {
-            if (e != null)
+            if (e != null) {
                 e.remove();
+                n.getAndIncrement();
+            }
         });
         entities.clear();
 
@@ -1122,7 +1151,7 @@ public class Game implements IGame {
 
     @Override
     public void teleportToMainLobby(Player player) {
-        player.teleport(GameConfig.getConfig().getLobby());
+        player.teleport(PluginConfig.getConfig().getLobby());
     }
 
     @Override
@@ -1257,6 +1286,13 @@ public class Game implements IGame {
     @Override
     public boolean isLootCrate(Block clickedBlock) {
         return this.getLootCrates().containsKey(clickedBlock);
+    }
+
+    @Override
+    public void sendCreationMessages(Player player) {
+        player.sendMessage(Text.get("command.game.created-confirm"));
+        player.sendMessage(Text.format("command.game.created-join", player.getName()));
+        player.sendMessage(Text.get("command.game.generating"));
     }
 
     @Override

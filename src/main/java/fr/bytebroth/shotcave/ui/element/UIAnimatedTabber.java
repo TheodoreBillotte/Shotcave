@@ -1,4 +1,4 @@
-package fr.bytebroth.shotcave.ui.menu;
+package fr.bytebroth.shotcave.ui.element;
 
 import fr.bytebroth.shotcave.Shotcave;
 import fr.bytebroth.shotcave.tool.GameUtil;

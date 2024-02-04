@@ -1,4 +1,4 @@
-package fr.bytebroth.shotcave.ui.menu;
+package fr.bytebroth.shotcave.ui.element;
 
 import org.joml.Vector2i;
 
@@ -38,7 +38,7 @@ public class UIList extends UIElement {
         this.items = items;
     }
 
-    public void addItem(UIElement item) {
+    public <T extends UIElement> T addItem(T item) {
         this.preUpdateCursor(item);
 
         this.items.add(item);
@@ -46,6 +46,7 @@ public class UIList extends UIElement {
         item.setPosition(this.cursorPos);
 
         this.updateCursor(item);
+        return item;
     }
 
     private void newLine() {

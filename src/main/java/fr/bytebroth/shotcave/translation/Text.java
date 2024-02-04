@@ -1,7 +1,7 @@
 package fr.bytebroth.shotcave.translation;
 
 import fr.bytebroth.shotcave.Shotcave;
-import fr.bytebroth.shotcave.config.GameConfig;
+import fr.bytebroth.shotcave.config.PluginConfig;
 import fr.bytebroth.shotcave.tool.Configs;
 import fr.bytebroth.shotcave.tool.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -57,7 +57,7 @@ public class Text {
 
     public static void load() {
         LoggerUtil.info("loading translations...");
-        String defLanguageId = GameConfig.getConfig().getLanguage();
+        String defLanguageId = PluginConfig.getConfig().getLanguage();
         languages = new HashMap<>();
 
         for (String languageId: languageIds) {

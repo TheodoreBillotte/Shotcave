@@ -33,7 +33,7 @@ public class GhostEvent implements Listener {
         }
     }
 
-    // disableGhostPlayerPickup(EntityPickupItemEvent event) -> Moved to other even functions
+    // disableGhostPlayerPickup(EntityPickupItemEvent event) -> Moved to other event functions
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerDrop(PlayerDropItemEvent event) {

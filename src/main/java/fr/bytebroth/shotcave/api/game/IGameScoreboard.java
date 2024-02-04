@@ -1,6 +1,11 @@
 package fr.bytebroth.shotcave.api.game;
 
+import fr.bytebroth.shotcave.game.Game;
 import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.Objective;
+import org.bukkit.scoreboard.Scoreboard;
+
+import java.util.ArrayList;
 
 public interface IGameScoreboard {
 
@@ -8,4 +13,13 @@ public interface IGameScoreboard {
     void resetScoreboard(Player player);
     void updateScoreboard();
 
+    Scoreboard getBoard();
+
+    ArrayList<String> getSidebarLines();
+
+    Game getGame();
+
+    Objective getObjSidebar();
+
+    Scoreboard getServerMainBoard();
 }

@@ -2,9 +2,11 @@ package fr.bytebroth.shotcave.event;
 
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.manager.GameManager;
+import fr.bytebroth.shotcave.tool.DataContainer;
+import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.tool.UIUtil;
 import fr.bytebroth.shotcave.ui.UIManager;
-import fr.bytebroth.shotcave.ui.menu.UIContext;
+import fr.bytebroth.shotcave.ui.element.UIContext;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -32,7 +34,7 @@ public class InventoryEvent implements Listener {
         if (canvas == null)
             return;
 
-//        DataContainer data = new DataContainer(clickedItem);
+        DataContainer data = new DataContainer(clickedItem);
 //        if (!data.getBoolean("ui-element", false))
 //            return;
 

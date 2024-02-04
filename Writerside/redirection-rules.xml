@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rules SYSTEM "https://resources.jetbrains.com/writerside/1.0/redirection-rules.dtd">
+<rules>
+    <!-- format is as follows
+    <rule id="<unique id>">
+        <accepts>page.html</accepts>
+    </rule>
+    -->
+    <rule id="70dc3d6a">
+        <description>Created after removal of "Overall" from Shotcave Documentation</description>
+        <accepts>Overall.html</accepts>
+    </rule>
+    <rule id="1643abc6">
+        <description>Created after removal of "How to" from Shotcave Documentation</description>
+        <accepts>How-to.html</accepts>
+    </rule>
+    <rule id="308c9251">
+        <description>Created after removal of "Shotcave Presentation Document (en)" from Shotcave Documentation
+        </description>
+        <accepts>README.html</accepts>
+    </rule>
+    <rule id="12a8c5fb">
+        <description>Created after removal of "About Shotcave Documentation" from Shotcave Documentation</description>
+        <accepts>starter-topic.html</accepts>
+    </rule>
+    <rule id="2dc5d986">
+        <description>Created after removal of "Mobs" from Shotcave Documentation</description>
+        <accepts>Mobs.html</accepts>
+    </rule>
+</rules>

@@ -249,7 +249,7 @@ barrel:
       loot-id: random-low-tier-armor
       probability: 20
 
-snifegg:
+snifferegg:
   random-type: DROP
   adaptive:
     reroll-chance: 50

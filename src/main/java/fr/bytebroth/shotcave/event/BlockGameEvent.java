@@ -4,6 +4,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockFadeEvent;
+import org.bukkit.event.block.BlockGrowEvent;
 
 public class BlockGameEvent implements Listener {
     @EventHandler
@@ -12,7 +13,11 @@ public class BlockGameEvent implements Listener {
     }
 
     @EventHandler
-    public void onBlockHatch(BlockFadeEvent event) {
+    public void onBlockGrow(BlockGrowEvent event) {
+        event.setCancelled(true);
+    }
+
+    public void onBlockGrow(BlockFadeEvent event) {
         event.setCancelled(true);
     }
 }

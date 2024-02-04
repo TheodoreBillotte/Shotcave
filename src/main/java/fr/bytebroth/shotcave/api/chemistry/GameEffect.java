@@ -9,7 +9,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.util.ArrayList;
 
 /**
- * Represents an effect that can be applied to a GameLivingEntity.
+ * Represents an effect that can be applied to a {@link IGameLivingEntity}.
  */
 public abstract class GameEffect {
     private final String id;

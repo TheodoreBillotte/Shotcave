@@ -499,12 +499,13 @@ debuglevel:
   world: coalmine
   world-level-name: "debug"
 
+
   generation:
     dungeon-rooms: 5
     room-size: 4
     room-height: 8
     branch-spawn-chance: 100
-    branch-length: 1
+    branch-length: 2
     main-rotation-chance: 0
     branch-rotation-chance: 0
     treasure-spawn-chance: 0
@@ -512,8 +513,9 @@ debuglevel:
     branch-width: 1
     boss-room-size: 5
     generator-type: SNAKE
-  mob-spawn-chance: 100
-  end-kill-percentage: 0
+  branch-important: true
+  mob-spawn-chance: 30
+  end-kill-percentage: 100
   boss:
     - Test
 

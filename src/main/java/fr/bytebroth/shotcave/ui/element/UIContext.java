@@ -1,6 +1,7 @@
-package fr.bytebroth.shotcave.ui.menu;
+package fr.bytebroth.shotcave.ui.element;
 
 import fr.bytebroth.shotcave.tool.DataContainer;
+import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.tool.Recti;
 import fr.bytebroth.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;
@@ -36,6 +37,9 @@ public class UIContext {
     public void openInventory(Player player) {
         player.openInventory(this.getInventory());
     }
+    public void closeInventory(Player player) {
+        player.closeInventory();
+    }
 
 
     public void newElement(UIElement element) {
@@ -68,16 +72,19 @@ public class UIContext {
 
     public void onClick(ItemStack clickedItem, Vector2i position) {
         DataContainer data = new DataContainer(clickedItem);
-        if (!data.containsInt("ui-id"))
+        if (!data.containsInt("ui-id")) {
             return;
+        }
 
         int id = data.getInt("ui-id", -1);
-        if (id == -1)
+        if (id == -1) {
             return;
+        }
 
         UIElement element = getElement(id);
-        if (!(element instanceof UIButton button))
+        if (!(element instanceof UIButton button)) {
             return;
+        }
 
         button.onClick();
     }

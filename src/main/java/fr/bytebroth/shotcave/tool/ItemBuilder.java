@@ -184,13 +184,17 @@ public class ItemBuilder {
             }
         }
 
-        if (section.contains("trim")) {
-            ((ArmorMeta) meta).setTrim(
+        if (section.contains("trim") && meta instanceof ArmorMeta armorMeta) {
+            armorMeta.setTrim(
                     new ArmorTrim(
                             ConfigUtils.getTrimMaterial(Objects.requireNonNull(Objects.requireNonNull(section.getString("trim.material")))),
                             ConfigUtils.getTrimPattern(Objects.requireNonNull(Objects.requireNonNull(section.getString("trim.pattern"))))
                     )
             );
+        }
+
+        if (section.contains("custom-model-data")) {
+            meta.setCustomModelData(section.getInt("custom-model-data", 0));
         }
 
         item.setItemMeta(meta);

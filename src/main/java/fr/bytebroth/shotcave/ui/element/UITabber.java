@@ -1,5 +1,6 @@
-package fr.bytebroth.shotcave.ui.menu;
+package fr.bytebroth.shotcave.ui.element;
 
+import fr.bytebroth.shotcave.tool.LoggerUtil;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -69,8 +70,17 @@ public class UITabber extends UIElement {
         return curTabIndex;
     }
 
+    /**
+     * Checks whether an index is within the bounds of the possible tab numbers (0 <= index < numberOfTabs)
+     * @param index The index to check
+     * @return Whether the index is within (0 <= index < numberOfTabs)
+     */
+    public boolean isWithinBounds(int index) {
+        return 0 <= index && index < this.tabs.size();
+    }
+
     public void setCurrentTab(int index) {
-        if (!(0 <= index && index < this.tabs.size()))
+        if (!(isWithinBounds(index)))
             return;
         this.curTabIndex = index;
         this.getChildren().clear();
@@ -79,15 +89,19 @@ public class UITabber extends UIElement {
         this.getContext().draw();
     }
 
-    public void nextTab() {
-        int newIndex = this.curTabIndex + 1;
-        if (0 <= newIndex && newIndex < this.tabs.size())
-            this.setCurrentTab(newIndex);
-    }
+
     public void prevTab() {
-        int newIndex = this.curTabIndex - 1;
-        if (0 <= newIndex && newIndex < this.tabs.size())
-            this.setCurrentTab(newIndex);
+        this.setCurrentTab(this.curTabIndex - 1);
+    }
+    public void nextTab() {
+        this.setCurrentTab(this.curTabIndex + 1);
+    }
+
+    public boolean canFlipToPrevPage() {
+        return isWithinBounds(this.curTabIndex - 1);
+    }
+    public boolean canFlipToNextPage() {
+        return isWithinBounds(this.curTabIndex + 1);
     }
 
     public ArrayList<UIElement> getTabs() {

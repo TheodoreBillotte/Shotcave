@@ -7,9 +7,10 @@ import fr.bytebroth.shotcave.manager.WeaponConfigManager;
 import fr.bytebroth.shotcave.object.entity.module.actions.EquipmentEntityModule;
 import fr.bytebroth.shotcave.tool.Configs;
 import fr.bytebroth.shotcave.tool.GameMath;
-import fr.bytebroth.shotcave.tool.SkullCreator;
+import fr.bytebroth.shotcave.tool.ItemUtil;
+import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.translation.Text;
-import fr.bytebroth.shotcave.ui.menu.*;
+import fr.bytebroth.shotcave.ui.element.*;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -22,10 +23,14 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
+import javax.tools.JavaCompiler;
 import java.util.Random;
 import java.util.function.Function;
 
 public class ManualCommand implements CommandExecutor {
+    public static ItemStack ICON_WEAPONS = ItemUtil.renameItem(Material.WOODEN_HOE, "Weapons");
+    public static ItemStack ICON_ARMORS = ItemUtil.renameItem(Material.LEATHER_CHESTPLATE, "Armors");
+    public static ItemStack ICON_ENEMIES = ItemUtil.renameItem(Material.ZOMBIE_HEAD, "Enemies");
 
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String cmd, @NotNull String[] args) {
@@ -39,10 +44,10 @@ public class ManualCommand implements CommandExecutor {
         UIContext context = new UIContext(player, 6, Text.get("ui.manual.title"));
 
         // Header
-        UIArea header = context.getBody().addChild(new UIArea(context, 0, 0, 9, 1, Material.LIGHT_BLUE_STAINED_GLASS_PANE));
-        UIButton buttonWeapon  = header.addChild(new UIButton(context, 0, 0, getRenamedItem(Material.WOODEN_HOE, 1, "Weapons")));
-        UIButton buttonArmor   = header.addChild(new UIButton(context, 1, 0, getRenamedItem(Material.LEATHER_CHESTPLATE, 1, "Armors")));
-        UIButton buttonEnemies = header.addChild(new UIButton(context, 2, 0, getRenamedItem(Material.ZOMBIE_HEAD, 1, "Enemies")));
+        UIArea header = context.getBody().addChild(new UIArea(context, 0, 0, 9, 1, ItemUtil.ICON_BG_PRIMARY));
+        UIButton buttonWeapon  = header.addChild(new UIButton(context, 0, 0, ICON_WEAPONS));
+        UIButton buttonArmor   = header.addChild(new UIButton(context, 1, 0, ICON_ARMORS));
+        UIButton buttonEnemies = header.addChild(new UIButton(context, 2, 0, ICON_ENEMIES));
 
         // Viewer pages
         UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getWeaponStatic(str).build(), false, true);
@@ -66,7 +71,7 @@ public class ManualCommand implements CommandExecutor {
     private static ItemStack getEnemyIcon(String str) {
         IMobConfig config = MobConfigManager.getMobConfigStatic(str);
         if (config == null)
-            return getRenamedItem(Material.BARRIER, 1, str);
+            return ItemUtil.renameItem(Material.BARRIER, 1, str);
         ItemStack icon;
 
         EquipmentEntityModule equipmentModule = (EquipmentEntityModule) config.getModules()
@@ -95,7 +100,7 @@ public class ManualCommand implements CommandExecutor {
 
     private static UIArea getConfigNavigator(UIContext context, String configName, Function<String, ItemStack> builder, boolean vertical, boolean giveItemIfOp) {
         // Viewer tabber
-        UIArea navigator = context.addElement(new UIArea(context, 0, 0, 9, 5, Material.WHITE_STAINED_GLASS_PANE));
+        UIArea navigator = context.addElement(new UIArea(context, 0, 0, 9, 5, ItemUtil.ICON_BG_BLANK));
         int pageW = 9;
         int pageH = 4;
         int pageArea = pageW * pageH;
@@ -129,52 +134,33 @@ public class ManualCommand implements CommandExecutor {
         navigator.addChild(scrollViewer);
 
         // Bottom Navbar
-        UIArea navbar = new UIArea(context, 0, pageH, 9, 1, Material.LIGHT_BLUE_STAINED_GLASS_PANE);
+        UIArea navbar = new UIArea(context, 0, pageH, 9, 1, ItemUtil.ICON_BG_PRIMARY);
         navigator.addChild(navbar);
-        {
-            UIArea counter = new UIArea(context, 4, 0, Material.PAPER);
-            counter.setPreDraw(() -> {
-                counter.setItemStack(getRenamedItem(
-                        Material.PAPER, scrollViewer.getCurrentPage()+1,
-                        Text.format("ui.manual.count", scrollViewer.getCurrentPage()+1, scrollViewer.getNumberOfPages())
-                ));
-            });
 
-            ItemStack prevIcon = getRenamedItem(SkullCreator.itemFromBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdhZWU5YTc1YmYwZGY3ODk3MTgzMDE1Y2NhMGIyYTdkNzU1YzYzMzg4ZmYwMTc1MmQ1ZjQ0MTlmYzY0NSJ9fX0="), Text.get("ui.manual.prev"));
-            ItemStack nextIcon = getRenamedItem(SkullCreator.itemFromBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjgyYWQxYjljYjRkZDIxMjU5YzBkNzVhYTMxNWZmMzg5YzNjZWY3NTJiZTM5NDkzMzgxNjRiYWM4NGE5NmUifX19"), Text.get("ui.manual.next"));
+        // Navbar buttons
+        UIArea counter = new UIArea(context, 4, 0, Material.PAPER);
+        counter.setPreDraw(() -> {
+            counter.setItemStack(ItemUtil.renameItem(
+                    Material.PAPER, scrollViewer.getCurrentPage()+1,
+                    Text.format("ui.manual.count", scrollViewer.getCurrentPage()+1, scrollViewer.getNumberOfPages())
+            ));
+        });
 
-//            addDebugButtons(context, scrollViewer, navbar);
-
-            UIButton prevButton = new UIButton(context, 3, 0, prevIcon);
-            UIButton nextButton = new UIButton(context, 5, 0, nextIcon);
-            prevButton.setPreDraw(() -> {
-                prevButton.setItemStack(scrollViewer.canFlipToPrevPage() ? prevIcon : null);
-            });
-            nextButton.setPreDraw(() -> {
-                nextButton.setItemStack(scrollViewer.canFlipToNextPage() ? nextIcon : null);
-            });
-            prevButton.setOnClick(scrollViewer::prevPage);
-            nextButton.setOnClick(scrollViewer::nextPage);
-            navbar.addChild(prevButton);
-            navbar.addChild(nextButton);
-            navbar.addChild(counter);
-        }
+        UIButton prevButton = new UIButton(context, 3, 0, ItemUtil.ICON_PREV);
+        UIButton nextButton = new UIButton(context, 5, 0, ItemUtil.ICON_NEXT);
+        prevButton.setPreDraw(() -> {
+            prevButton.setItemStack(scrollViewer.canFlipToPrevPage() ? ItemUtil.ICON_PREV : null);
+        });
+        nextButton.setPreDraw(() -> {
+            nextButton.setItemStack(scrollViewer.canFlipToNextPage() ? ItemUtil.ICON_NEXT : null);
+        });
+        prevButton.setOnClick(scrollViewer::prevPage);
+        nextButton.setOnClick(scrollViewer::nextPage);
+        navbar.addChild(prevButton);
+        navbar.addChild(nextButton);
+        navbar.addChild(counter);
 
         return navigator;
-    }
-
-    private static ItemStack getRenamedItem(Material material, int amount, String name) {
-        return getRenamedItem(new ItemStack(material, amount), name);
-    }
-
-    private static ItemStack getRenamedItem(ItemStack itemStack, String name) {
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null)
-            return itemStack;
-
-        itemMeta.setDisplayName("§r" + name);
-        itemStack.setItemMeta(itemMeta);
-        return itemStack;
     }
 
     private static void addDebugButtons(UIContext context, UIScrollable scrollViewer, UIArea navbar) {

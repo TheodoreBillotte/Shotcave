@@ -15,7 +15,7 @@ import fr.bytebroth.shotcave.api.manager.CollectibleManager;
 import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.api.object.weapons.IWeapon;
-import fr.bytebroth.shotcave.config.GameConfig;
+import fr.bytebroth.shotcave.config.PluginConfig;
 import fr.bytebroth.shotcave.manager.ArmorManager;
 import fr.bytebroth.shotcave.manager.EntityManager;
 import fr.bytebroth.shotcave.manager.GameManager;
@@ -137,8 +137,10 @@ public class GamePlayerEvent implements Listener {
         Player player = event.getPlayer();
 
         // Load resource pack
-        String resourcePackUrl = GameConfig.getConfig().getResourcePack();
-        player.setResourcePack(resourcePackUrl);
+        if (PluginConfig.getConfig().isResourcePackEnabled()) {
+            String resourcePackUrl = PluginConfig.getConfig().getResourcePackURL();
+            player.setResourcePack(resourcePackUrl);
+        }
 
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)

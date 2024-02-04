@@ -88,57 +88,78 @@ public class GameStructure implements IGameStructure {
     }
 
     public static GameStructure getStructure(String name) {
-        return structures.get(name);
+        if (structures.isEmpty()) {
+            LoggerUtil.warning("PluginConfig.getDefaultGameStructure: no game structure was found. Please define one in games.yml (make sure that default-game-structure is defined in config.yml)");
+            return null;
+        } else if (!structures.containsKey(name)) {
+            LoggerUtil.warning("PluginConfig.getDefaultGameStructure: the game structure '" + name + "' was not found. Please make sure it is defined in games.yml");
+            return structures.values().stream().toList().get(0);
+        } else {
+            return structures.get(name);
+        }
     }
 
+    @Override
     public ArrayList<ILevel> getLevels() {
         return levels;
     }
 
+    @Override
     public IGameEquipment getEquipments() {
         return equipments;
     }
 
+    @Override
     public String getName() {
         return name;
     }
 
+    @Override
     public boolean canRegen() {
         return canRegen;
     }
 
+    @Override
     public @NotNull World getWorld() {
         return world;
     }
 
+    @Override
     public Lobby getLobby() {
         return lobby;
     }
 
+    @Override
     public int getDungeonSize() {
         return dungeonSize;
     }
 
+    @Override
     public boolean isFriendlyFire() {
         return friendlyFire;
     }
 
+    @Override
     public int getDungeonHeight() {
         return dungeonHeight;
     }
 
+    @Override
     public int getMaxWeapons() {
         return maxWeapons;
     }
 
+    @Override
     public int getMaxPlayers() {
         return maxPlayers;
     }
 
+    @Override
     public int getMinPlayers() {
         return minPlayers;
     }
 
+    @Override
     public boolean hasPlayerGlowing() {
         return hasPlayerGlowing;
     }
@@ -146,5 +167,9 @@ public class GameStructure implements IGameStructure {
     @Override
     public GameMode getGameMode() {
         return gameMode;
+    }
+
+    public static HashMap<String, GameStructure> getStructures() {
+        return structures;
     }
 }

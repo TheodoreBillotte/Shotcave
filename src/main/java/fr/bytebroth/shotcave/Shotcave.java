@@ -2,12 +2,15 @@ package fr.bytebroth.shotcave;
 
 import fr.bytebroth.shotcave.api.IShotcave;
 import fr.bytebroth.shotcave.api.game.EndCause;
+import fr.bytebroth.shotcave.api.game.IGame;
 import fr.bytebroth.shotcave.api.generation.generator.Generator;
 import fr.bytebroth.shotcave.api.generation.rooms.IRoomBlock;
 import fr.bytebroth.shotcave.api.manager.*;
+import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
 import fr.bytebroth.shotcave.command.*;
 import fr.bytebroth.shotcave.command.shotcave.CommandBuilder;
 import fr.bytebroth.shotcave.command.shotcave.ShotCaveCommand;
+import fr.bytebroth.shotcave.config.PluginConfig;
 import fr.bytebroth.shotcave.event.*;
 import fr.bytebroth.shotcave.game.GameStructure;
 import fr.bytebroth.shotcave.generation.Level;
@@ -27,14 +30,21 @@ import fr.bytebroth.shotcave.object.entity.module.branches.ExternalCallEntityMod
 import fr.bytebroth.shotcave.object.entity.module.branches.RandomEntityModule;
 import fr.bytebroth.shotcave.object.lootcrate.LootCrateManager;
 import fr.bytebroth.shotcave.tool.Configs;
+import fr.bytebroth.shotcave.tool.DataContainer;
+import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.translation.Text;
 import fr.bytebroth.shotcave.ui.UIManager;
+import org.bukkit.Bukkit;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.HashMap;
 import java.util.Objects;
+import java.util.UUID;
 
 public final class Shotcave extends JavaPlugin implements IShotcave {
 
@@ -81,7 +91,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.registerTranslations();
         Configs.load();
 
-        ChemistryManager.load();
 
         // LOAD CLASSES
         Text.load();
@@ -93,6 +102,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         LootCrateManager.load();
         Level.load();
         GameStructure.load();
+
+        PluginConfig.load();
 
         // Setup commands
         setupShotCaveCommand();
@@ -119,14 +130,43 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
         // ENTITY MODULES
         loadGameEntityModules();
+//
+//        // REMOVEME
+//        Bukkit.getScheduler().runTaskTimer(this, () -> {
+//            Bukkit.getOnlinePlayers().forEach(onlinePlayer -> {
+//                onlinePlayer.getWorld().getEntities().forEach(entity -> {
+//                    if (entity.getType().equals(EntityType.PLAYER)) {
+//                        return;
+//                    }
+//                    IGameEntity gameEntity = GameManager.getGameEntityStatic(entity);
+//                    DataContainer data = new DataContainer(entity);
+//                    String name = "";
+//                    if (gameEntity == null) {
+//                        name = "not a gameEntity";
+//                        IGameEntity testGameEntity = GameManager.getGameEntityStatic(entity);
+//                    } else {
+//                        name = "gameEnt@" + gameEntity.getGame().removemeGetCreationDate();
+//                    }
+//                    name += " / dataCont.game=" + (data.containsString("removemegame") ? data.getString("removemegame") : "none");
+//                    entity.setCustomName(name);
+//                });
+//
+//                IGame game = GameManager.getGameStatic(onlinePlayer);
+//                if (game == null) {
+//                    return;
+//                }
+//                HashMap<UUID, IGameEntity> map = game.getEntitiesMap();
+//                assert map == map;
+//            });
+//        }, 10, 10);
     }
 
     @Override
     public void onDisable() {
         gameManager.getGames().values().stream().toList()
-                .forEach(game ->
-                        game.end(true, EndCause.SERVER_SHUTDOWN)
-                );
+            .forEach(game ->
+                game.end(true, EndCause.SERVER_SHUTDOWN)
+            );
     }
 
     private void setupShotCaveCommand() {
@@ -153,6 +193,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         registerNewCommand("credits", new CreditsCommand());
         registerNewCommand("feedback", new FeedbackCommand());
         registerNewCommand("manual", new ManualCommand());
+        registerNewCommand("browse", new BrowseCommand());
     }
 
     private void loadGameEntityModules() {
@@ -309,5 +350,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Level.load();
         GameStructure.load();
         GameEntityModuleManager.load();
+
+        PluginConfig.load();
     }
 }

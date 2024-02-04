@@ -1464,7 +1464,7 @@ BabySpiderBroodmother:
   entity-type: CAVE_SPIDER
   is-enemy: true
   loot-id: loot-generic
-  lifespan: 250
+#  lifespan: 250
   is-headshottable: false
 
   icon:

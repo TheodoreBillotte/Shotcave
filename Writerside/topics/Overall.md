@@ -166,7 +166,7 @@ Resource pack
     <def title="Commands">
         The plugin uses a few commands to manage the game. They are designed to be easy to use and understand.
         <note>
-            We also have a help menu that display only the commands that the player can use at the moment.<br>
+            We also have a help menu that display only the commands that the player can use at the moment.<br></br>
             Just type <code>/shotcave help</code> to display the help menu.
         </note>
     </def>

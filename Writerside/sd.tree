@@ -13,6 +13,13 @@
         <toc-element topic="Entities.md"/>
         <toc-element topic="Weapons.md"/>
         <toc-element topic="Armors.md"/>
+        <toc-element topic="Loot-Tables.md"/>
+        <toc-element topic="Loot-Crates.md"/>
+    </toc-element>
+    <toc-element topic="Modules.md">
+        <toc-element topic="Entity-Module.md"/>
+        <toc-element topic="Weapon-Module.md"/>
+        <toc-element topic="Armor-Module.md"/>
     </toc-element>
     <toc-element topic="API.md"/>
 </instance-profile>

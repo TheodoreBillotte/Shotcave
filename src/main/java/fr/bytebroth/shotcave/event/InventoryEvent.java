@@ -58,7 +58,7 @@ public class InventoryEvent implements Listener {
     }
 
     @EventHandler
-    public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
+    public void inventoryClickEvent(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
         int slot = event.getSlot();
@@ -70,20 +70,22 @@ public class InventoryEvent implements Listener {
         if (player.getGameMode().equals(GameMode.CREATIVE))
             return;
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();
+        int keySlot = gamePlayer.getGame().getStructure().getKeySlot();
 
         // Actions to cancel
         InventoryAction action = event.getAction();
         Material itemMaterial = event.getCurrentItem() == null ? null : event.getCurrentItem().getType();
         boolean isSlotTypeHotbar = event.getSlotType().equals(InventoryType.SlotType.QUICKBAR);
 
-        boolean isDroppingWeapon = UIUtil.isDropAction(action) && (slot < maxWeapons);
+        boolean isDroppingWeapon = UIUtil.isDropAction(action) && isSlotTypeHotbar && (slot < maxWeapons);
+        boolean isDroppingKey = UIUtil.isDropAction(action) && isSlotTypeHotbar && (slot == keySlot);
         boolean isDroppingArmor = UIUtil.isDropAction(action) && (36 <= slot && slot <= 39);
-        boolean isWeaponSwap = UIUtil.isHotbarAction(action) && (0 <= hotbarSlot && hotbarSlot < maxWeapons) && (0 <= slot && slot < maxWeapons);
+        boolean isWeaponSwap = UIUtil.isHotbarAction(action) && isSlotTypeHotbar && (0 <= hotbarSlot && hotbarSlot < maxWeapons) && (0 <= slot && slot < maxWeapons);
 
 //        boolean isPickupWeapon = UIUtil.isPickupAction(action) && (0 <= slot && slot < maxWeapons);
 //        boolean isDropWeapon = UIUtil.isPlaceAction(action) && (0 <= slot && slot < maxWeapons);
 
-        boolean allowed = isSlotTypeHotbar && (isDroppingWeapon || isDroppingArmor || isWeaponSwap);
+        boolean allowed = (isDroppingWeapon || isDroppingKey || isDroppingArmor || isWeaponSwap);
         if (!allowed) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             event.setCancelled(true);

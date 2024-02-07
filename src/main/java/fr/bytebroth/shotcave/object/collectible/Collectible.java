@@ -41,7 +41,6 @@ public abstract class Collectible implements ICollectible {
 
         Set<CollectMethod> methods = new HashSet<>();
         config.getStringList("collect-methods").forEach(methodName -> {
-            LoggerUtil.broadcast("methodName " + methodName);
             methods.add(
                 CollectMethod.valueOf(methodName.toUpperCase())
             );

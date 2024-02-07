@@ -25,4 +25,6 @@ public interface IGameStructure {
     boolean hasPlayerGlowing();
 
     GameMode getGameMode();
+
+    int getKeySlot();
 }

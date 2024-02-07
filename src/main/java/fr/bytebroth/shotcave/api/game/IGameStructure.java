@@ -22,7 +22,6 @@ public interface IGameStructure {
     int getMaxPlayers();
     int getMinPlayers();
     int getMaxWeapons();
-    int getKeySlot();
     boolean hasPlayerGlowing();
 
     GameMode getGameMode();

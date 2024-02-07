@@ -1,5 +1,5 @@
 language: en
-resource-pack-enabled: true
+resource-pack-enabled: false
 resource-pack-url: https://github.com/Bytebroth/ShotcaveResourcePack/raw/main/roguelike_pack.zip
 
 default-game-structure: normal

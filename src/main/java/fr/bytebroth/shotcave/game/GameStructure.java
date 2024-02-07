@@ -150,11 +150,6 @@ public class GameStructure implements IGameStructure {
     }
 
     @Override
-    public int getKeySlot() {
-        return maxWeapons;
-    }
-
-    @Override
     public int getMaxPlayers() {
         return maxPlayers;
     }

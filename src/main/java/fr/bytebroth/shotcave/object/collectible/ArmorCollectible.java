@@ -49,7 +49,7 @@ public class ArmorCollectible extends CollectibleItemStack {
         ItemStack oldCollectibleArmor = item.getItemStack().clone();
         ItemStack oldPlayerArmor = player.getArmor(armor.getSlot());
         boolean isOldArmorVoid = (oldPlayerArmor == null || oldPlayerArmor.getType().equals(Material.AIR));
-        if (method == CollectMethod.SNEAK && !isOldArmorVoid)
+        if (method.isSneak() && !isOldArmorVoid)
             return null;
 
         try {
@@ -69,7 +69,7 @@ public class ArmorCollectible extends CollectibleItemStack {
         data.setLong("drop-time-millis", System.currentTimeMillis());
 //        UIManager.newNotification(player, Text.format("armor.collected-notif", collectedAmount));
         playEffects(player.getPlayer(), null, 0, GameUtil.getArmorEquipSound(oldCollectibleArmor));
-        if (method == CollectMethod.SHOP && !isOldArmorVoid) {
+        if (method.isShop() && !isOldArmorVoid) {
             // Drop item on the floor if shopping while wearing armor
             this.dropItem(player.getGame(), item.getLocation(), amount, oldPlayerArmor);
         }

@@ -286,7 +286,7 @@ PotatoCannon:
   max-ammo: 150
   damage: 5
   cooldown: 8
-  knockback: 0.2
+  knockback: 0.1 # 0.2
   item:
     material: "GOLDEN_AXE"
   sound:

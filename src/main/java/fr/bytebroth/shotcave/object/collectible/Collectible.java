@@ -22,18 +22,31 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.joml.Vector3d;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 public abstract class Collectible implements ICollectible {
     private static final int OUT_OF_BOUNDS_TELEPORT_DELAY_TICKS = 20;
     private final Material material;
     private final String collectibleId;
-    private final CollectMethod collectMethod;
+    private final Set<CollectMethod> collectMethods;
     private final long collectDelayMillis = 500;
 
 //                          String collectibleId, Material material, CollectMethod collectMethod) {
     protected Collectible(ConfigurationSection config) {
         this.collectibleId = config.getName();
         this.material = Material.valueOf(config.getString("material", "BARRIER").toUpperCase());
-        this.collectMethod = CollectMethod.valueOf(config.getString("collect-method", "INSTANT").toUpperCase());
+//        this.collectMethod = CollectMethod.valueOf(config.getString("collect-method", "INSTANT").toUpperCase());
+
+        Set<CollectMethod> methods = new HashSet<>();
+        config.getStringList("collect-methods").forEach(methodName -> {
+            LoggerUtil.broadcast("methodName " + methodName);
+            methods.add(
+                CollectMethod.valueOf(methodName.toUpperCase())
+            );
+        });
+        this.collectMethods = methods;
     }
 
     protected ItemStack getRawItemStack() {
@@ -110,18 +123,38 @@ public abstract class Collectible implements ICollectible {
             );
         }
 
-        if (!getCollectMethod().isInstant()) {
-            FloatingDisplay.spawnFollowingText(item, new Vector3d(0, .2, 0),
-                Text.get(
-                    switch (getCollectMethod()) {
-                        case SNEAK -> "ui.prompt.collect.sneak";
-                        case RIGHT_CLICK -> "ui.prompt.collect.right-click";
-//                        case SNEAK_OR_CLICK -> "ui.prompt.collect.sneak-or-click";
-                        default -> "";
-                    }
-                )
-            );
-        }
+//        if (!getCollectMethod().isInstant()) {
+//            FloatingDisplay.spawnFollowingText(item, new Vector3d(0, .2, 0),
+//                Text.get(
+//                    switch (getCollectMethod()) {
+//                        case SNEAK -> "ui.prompt.collect.sneak";
+//                        case RIGHT_CLICK -> "ui.prompt.collect.right-click";
+////                        case SNEAK_OR_CLICK -> "ui.prompt.collect.sneak-or-click";
+//                        default -> "";
+//                    }
+//                )
+//            );
+//        }
+    }
+
+    @Override
+    public boolean isCollectMethodSneak() {
+        return collectMethods.contains(CollectMethod.SNEAK);
+    }
+
+    @Override
+    public boolean isCollectMethodInstant() {
+        return collectMethods.contains(CollectMethod.INSTANT);
+    }
+
+    @Override
+    public boolean isCollectMethodRightClick() {
+        return collectMethods.contains(CollectMethod.RIGHT_CLICK);
+    }
+
+    @Override
+    public boolean isCollectMethodShop() {
+        return collectMethods.contains(CollectMethod.SHOP);
     }
 
     public int getAmount(Item item) {
@@ -187,8 +220,9 @@ public abstract class Collectible implements ICollectible {
         return collectibleId;
     }
 
-    public CollectMethod getCollectMethod() {
-        return collectMethod;
+    @Override
+    public Set<CollectMethod> getCollectMethods() {
+        return collectMethods;
     }
 
 

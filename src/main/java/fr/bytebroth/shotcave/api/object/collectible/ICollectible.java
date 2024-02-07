@@ -7,13 +7,15 @@ import org.bukkit.Location;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Set;
+
 public interface ICollectible {
 
       /////////////////////
      //     GETTERS     //
     /////////////////////
 
-    CollectMethod getCollectMethod();
+    Set<CollectMethod> getCollectMethods();
 
     ItemStack getItemStack(int amount);
     ItemStack getItemStack();
@@ -40,6 +42,15 @@ public interface ICollectible {
      */
     int getPickupAmount(Item item, int collectorAmount, int collectorMaxAmount);
     int getTotalItemAmount(Item item);
+
+    boolean isCollectMethodSneak();
+
+    boolean isCollectMethodInstant();
+
+    boolean isCollectMethodRightClick();
+
+    boolean isCollectMethodShop();
+
     int getAmount(Item item);
 
 

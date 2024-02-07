@@ -105,7 +105,7 @@ public class ItemEvent implements Listener {
         if (collectible == null)
             return false;
 
-        if (!collectible.getCollectMethod().isRightClick())
+        if (!collectible.isCollectMethodRightClick())
             return false;
 
         IDataContainer data = new DataContainer(item);
@@ -148,17 +148,18 @@ public class ItemEvent implements Listener {
 
         event.setCancelled(true);
 
-        CollectMethod collectMethod = collectible.getCollectMethod();
-        if (collectMethod.isSneak() && !player.isSneaking()) {
+        if (collectible.isCollectMethodSneak() && !player.isSneaking())
             return;
-        }
+        if (!(collectible.isCollectMethodSneak() || collectible.isCollectMethodInstant()))
+            return;
+
         DataContainer data = new DataContainer(item);
         if (!data.containsLong("drop-time-millis"))
             return;
         if (System.currentTimeMillis() - data.getLong("drop-time-millis") <= collectible.getCollectDelayMillis())
             return;
 
-        collectible.collect(event.getItem(), gamePlayer, collectMethod.isSneak() ? CollectMethod.SNEAK : CollectMethod.INSTANT);
+        collectible.collect(event.getItem(), gamePlayer, collectible.isCollectMethodSneak() ? CollectMethod.SNEAK : CollectMethod.INSTANT);
     }
 
 

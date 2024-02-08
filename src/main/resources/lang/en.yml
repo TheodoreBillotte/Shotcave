@@ -540,11 +540,23 @@ ui:
       right-click: "§7Right click to collect"
       sneak-or-click: "§7Sneak or right click"
     sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
+
   manual:
     title: "Shotcave Manual"
     next: "Next page"
     prev: "Previous page"
     count: "Page {0}/{1}"
+
+  browse:
+    new:
+      create: "§aCreate a lobby"
+    game:
+      status:
+        available: "§aWaiting to start"
+        full: "§6Full"
+        in-game: "§7In game"
+      title: "§e{0}'s game"
+      players: "§9Players:"
 
   shop:
     not-enough-money: "§cNot enough money!"

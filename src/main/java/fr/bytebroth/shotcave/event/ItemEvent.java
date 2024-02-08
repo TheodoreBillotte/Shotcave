@@ -146,17 +146,12 @@ public class ItemEvent implements Listener {
         }
         assert collectible != null;
 
-
         event.setCancelled(true);
 
-        if (collectible.isCollectMethodSneak()) {
-            if (!player.isSneaking()) {
-                return;
-            }
-        } else if (!collectible.isCollectMethodInstant()) {
-            // If it's neither sneak nor instant
+        if (collectible.isCollectMethodSneak() && !player.isSneaking())
             return;
-        }
+        if (!(collectible.isCollectMethodSneak() || collectible.isCollectMethodInstant()))
+            return;
 
         DataContainer data = new DataContainer(item);
         if (!data.containsLong("drop-time-millis"))

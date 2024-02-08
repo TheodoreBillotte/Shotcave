@@ -14,7 +14,6 @@ import fr.bytebroth.shotcave.tool.DataContainer;
 import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.translation.Text;
 import fr.bytebroth.shotcave.ui.FloatingDisplay;
-import org.apache.commons.lang.BitField;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Item;
@@ -23,8 +22,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.joml.Vector3d;
 
-import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public abstract class Collectible implements ICollectible {
@@ -38,13 +37,15 @@ public abstract class Collectible implements ICollectible {
     protected Collectible(ConfigurationSection config) {
         this.collectibleId = config.getName();
         this.material = Material.valueOf(config.getString("material", "BARRIER").toUpperCase());
+//        this.collectMethod = CollectMethod.valueOf(config.getString("collect-method", "INSTANT").toUpperCase());
 
-        this.collectMethods = new HashSet<>();
+        Set<CollectMethod> methods = new HashSet<>();
         config.getStringList("collect-methods").forEach(methodName -> {
-            this.collectMethods.add(
+            methods.add(
                 CollectMethod.valueOf(methodName.toUpperCase())
             );
         });
+        this.collectMethods = methods;
     }
 
     protected ItemStack getRawItemStack() {
@@ -121,10 +122,10 @@ public abstract class Collectible implements ICollectible {
             );
         }
 
-//        if (!isCollectMethodInstant()) {
+//        if (!getCollectMethod().isInstant()) {
 //            FloatingDisplay.spawnFollowingText(item, new Vector3d(0, .2, 0),
 //                Text.get(
-//                    switch (getCollectMethods()) {
+//                    switch (getCollectMethod()) {
 //                        case SNEAK -> "ui.prompt.collect.sneak";
 //                        case RIGHT_CLICK -> "ui.prompt.collect.right-click";
 ////                        case SNEAK_OR_CLICK -> "ui.prompt.collect.sneak-or-click";
@@ -218,6 +219,7 @@ public abstract class Collectible implements ICollectible {
         return collectibleId;
     }
 
+    @Override
     public Set<CollectMethod> getCollectMethods() {
         return collectMethods;
     }

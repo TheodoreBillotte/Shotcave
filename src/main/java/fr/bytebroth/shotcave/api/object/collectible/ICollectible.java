@@ -42,6 +42,15 @@ public interface ICollectible {
      */
     int getPickupAmount(Item item, int collectorAmount, int collectorMaxAmount);
     int getTotalItemAmount(Item item);
+
+    boolean isCollectMethodSneak();
+
+    boolean isCollectMethodInstant();
+
+    boolean isCollectMethodRightClick();
+
+    boolean isCollectMethodShop();
+
     int getAmount(Item item);
 
 
@@ -62,8 +71,4 @@ public interface ICollectible {
     void markItemAsCollectible(IGameEntity item, int amount);
     void markItemAsCollectible(IGameEntity item, int amount, boolean showNametags);
 
-    boolean isCollectMethodSneak();
-    boolean isCollectMethodInstant();
-    boolean isCollectMethodRightClick();
-    boolean isCollectMethodShop();
 }

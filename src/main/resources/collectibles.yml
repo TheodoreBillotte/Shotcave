@@ -1,25 +1,25 @@
 item:
-  collect-method: [RIGHT_CLICK, SNEAK]
+  collect-methods: [RIGHT_CLICK, SNEAK]
   material: BARRIER
   merge-amount: false
 
 ammo:
-  collect-method: [RIGHT_CLICK, SNEAK]
+  collect-methods: [RIGHT_CLICK, SNEAK]
   material: IRON_INGOT
   merge-amount: false
 
 health:
-  collect-method: [RIGHT_CLICK, SNEAK]
+  collect-methods: [RIGHT_CLICK, SNEAK]
   material: APPLE
 
 money:
-  collect-method: [RIGHT_CLICK, INSTANT]
+  collect-methods: [RIGHT_CLICK, INSTANT]
   material: EMERALD
 
 key:
-  collect-method: [RIGHT_CLICK, INSTANT]
+  collect-methods: [RIGHT_CLICK, INSTANT]
   material: LEVER
 
 armor:
-  collect-method: [RIGHT_CLICK, SNEAK]
+  collect-methods: [RIGHT_CLICK, SNEAK]
   material: BARRIER

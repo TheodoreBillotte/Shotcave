@@ -58,7 +58,7 @@ public class InventoryEvent implements Listener {
     }
 
     @EventHandler
-    public void inventoryWeaponMoveEvent(InventoryClickEvent event) {
+    public void inventoryClickEvent(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
         int slot = event.getSlot();

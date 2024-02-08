@@ -13,35 +13,35 @@ An event can call an action or a branch.
 : Actions are the actual behavior of the mob. They can be triggered by events or branches, and they define what the mob does in response to the event or condition.
 
 ## Events
-[**on-spawn**]()
-: This event is triggered when the mob spawns in the game.
+[**on-spawn**](On-Spawn-Event.md)
+: This event is **triggered** when the **mob spawns** in the game.
 
 [**on-damaged**]()
-: This event is triggered when the mob is damaged.
+: This event is **triggered** when the **mob is damaged**.
 
 [**on-damage**]()
-: This event is triggered when the mob takes damage.
+: This event is **triggered** when the mob takes damage.
 
 [**on-damage-player**]()
-: This event is triggered when the mob damages a player.
+: This event is **triggered** when the mob **damages a player**.
 
 [**on-death**]()
-: This event is triggered when the mob dies.
+: This event is **triggered** when the **mob dies**.
 
 [**on-retarget**]()
-: This event is triggered when the mob retargets to a new target.
+: This event is **triggered** when the **mob retargets** to a new target.
 
 [**on-update**]()
-: This event is triggered at regular intervals that you can define in the mob's configuration.
+: This event is **triggered** at **regular intervals** that you can **define** in the mob's configuration.
 
 [**on-nearby-player**]()
-: This event is triggered when a player comes within a certain distance of the mob.
+: This event is **triggered** when a **player** comes within a certain **distance** of the mob.
 
 [**on-nearby-ally**]()
-: This event is triggered when an ally comes within a certain distance of the mob.
+: This event is **triggered** when an **ally** comes within a certain **distance** of the mob.
 
 [**on-nearby-enemy**]()
-: This event is triggered when an enemy comes within a certain distance of the mob.
+: This event is **triggered** when an **enemy** comes within a certain **distance** of the mob.
 
 [**angry**]()
 : This event is triggered at **regular intervals** when the mob is **angry**.

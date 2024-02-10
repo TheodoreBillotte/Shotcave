@@ -43,6 +43,7 @@ public class OnNearbyPlayerEntityModule extends GameEntityUpdateModule {
 
         ContextVariables contextVariables = new ContextVariables();
         ally.setEntityVariables(contextVariables, "player");
+
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage);
         variablesPackage.popLocalVariable();

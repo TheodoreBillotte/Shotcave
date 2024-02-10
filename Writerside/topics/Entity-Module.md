@@ -45,7 +45,7 @@ An event can call an action or a branch.
 
 [**angry**]()
 : This event is triggered at **regular intervals** when the mob is **angry**.
-: The mob is **angry** when it **takes damage**.
+: The mob is set as **angry** when it **takes damage**.
 
 ## Branches
 

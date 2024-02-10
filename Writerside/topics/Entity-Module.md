@@ -34,14 +34,14 @@ An event can call an action or a branch.
 [**on-update**](On-Update-Event.md)
 : This event is **triggered** at **regular intervals** that you can **define** in the mob's configuration.
 
-[**on-nearby-player**]()
-: This event is **triggered** when a **player** comes within a certain **distance** of the mob.
+[**on-nearby-player**](On-Nearby-Player-Event.md)
+: This event is **triggered** when a **player** comes within a certain **range** of the mob.
 
 [**on-nearby-ally**]()
-: This event is **triggered** when an **ally** comes within a certain **distance** of the mob.
+: This event is **triggered** when an **ally** comes within a certain **range** of the mob.
 
 [**on-nearby-enemy**]()
-: This event is **triggered** when an **enemy** comes within a certain **distance** of the mob.
+: This event is **triggered** when an **enemy** comes within a certain **range** of the mob.
 
 [**angry**]()
 : This event is triggered at **regular intervals** when the mob is **angry**.

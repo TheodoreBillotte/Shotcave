@@ -43,7 +43,7 @@ public class OnDamageEntityModule extends GameEntityModule {
         if (event.getVictim() != null)
             event.getVictim().setEntityVariables(contextVariables, "victim");
 
-        variablesPackage.addLocalVariable(contextVariables);
+        variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage);
         variablesPackage.popLocalVariable();
     }

@@ -7,6 +7,7 @@ import fr.bytebroth.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.bytebroth.shotcave.object.entity.module.tools.ModuleContainer;
 import fr.bytebroth.shotcave.tool.GameUtil;
 import fr.bytebroth.shotcave.variables.ConfigurationContext;
+import fr.bytebroth.shotcave.variables.ContextVariables;
 import fr.bytebroth.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -40,6 +41,10 @@ public class OnNearbyPlayerEntityModule extends GameEntityUpdateModule {
         if (ally == null)
             return;
 
+        ContextVariables contextVariables = new ContextVariables();
+        ally.setEntityVariables(contextVariables, "player");
+        variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage);
+        variablesPackage.popLocalVariable();
     }
 }

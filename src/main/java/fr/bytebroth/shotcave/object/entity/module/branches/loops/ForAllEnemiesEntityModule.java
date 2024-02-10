@@ -27,7 +27,7 @@ public class ForAllEnemiesEntityModule extends GameEntityModule {
             ContextVariables playerVariables = new ContextVariables();
             enemy.setEntityVariables(playerVariables, "target");
 
-            variablesPackage.addLocalVariable(playerVariables);
+            variablesPackage.pushLocalVariable(playerVariables);
             container.action(event, variablesPackage);
             variablesPackage.popLocalVariable();
         });

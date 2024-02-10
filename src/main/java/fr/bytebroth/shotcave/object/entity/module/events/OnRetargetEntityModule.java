@@ -39,7 +39,7 @@ public class OnRetargetEntityModule extends GameEntityModule {
         if (target != null)
             target.setEntityVariables(contextVariables, "target");
 
-        variablesPackage.addLocalVariable(contextVariables);
+        variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage);
         variablesPackage.popLocalVariable();
     }

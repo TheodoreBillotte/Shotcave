@@ -36,11 +36,11 @@ public class VariablesPackage {
         this.globalVariables.add(game.getContextVariables());
     }
 
-    public void addGlobalVariable(ContextVariables variable) {
+    public void pushGlobalVariable(ContextVariables variable) {
         this.globalVariables.add(variable);
     }
 
-    public void addLocalVariable(ContextVariables variable) {
+    public void pushLocalVariable(ContextVariables variable) {
         this.localVariables.add(variable);
     }
 

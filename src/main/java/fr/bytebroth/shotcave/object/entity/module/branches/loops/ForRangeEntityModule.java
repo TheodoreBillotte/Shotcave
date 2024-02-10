@@ -52,7 +52,7 @@ public class ForRangeEntityModule extends GameEntityModule {
             step = this.step.get(variablesPackage);
 
         ContextVariables indexContext = new ContextVariables();
-        variablesPackage.addLocalVariable(indexContext);
+        variablesPackage.pushLocalVariable(indexContext);
 
         if (step > 0) {
             for (int i = start; i < end; i += step) {

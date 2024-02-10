@@ -27,7 +27,7 @@ public class ForAllAlliesEntityModule extends GameEntityModule {
             ContextVariables playerVariables = new ContextVariables();
             ally.setEntityVariables(playerVariables, "target");
 
-            variablesPackage.addLocalVariable(playerVariables);
+            variablesPackage.pushLocalVariable(playerVariables);
             container.action(event, variablesPackage);
             variablesPackage.popLocalVariable();
         });

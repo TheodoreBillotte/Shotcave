@@ -30,7 +30,7 @@ public class ForNearbyPlayersEntityModule extends GameEntityModule {
             ContextVariables playerVariables = new ContextVariables();
             player.setEntityVariables(playerVariables, "target");
 
-            variablesPackage.addLocalVariable(playerVariables);
+            variablesPackage.pushLocalVariable(playerVariables);
             container.action(event, variablesPackage);
             variablesPackage.popLocalVariable();
         });

@@ -31,7 +31,7 @@ An event can call an action or a branch.
 [**on-retarget**](On-Retarget-Event.md)
 : This event is **triggered** when the **mob retargets** to a new target.
 
-[**on-update**]()
+[**on-update**](On-Update-Event.md)
 : This event is **triggered** at **regular intervals** that you can **define** in the mob's configuration.
 
 [**on-nearby-player**]()

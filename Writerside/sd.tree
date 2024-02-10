@@ -18,6 +18,7 @@
     </toc-element>
     <toc-element topic="Modules.md">
         <toc-element topic="Entity-Module.md">
+            <toc-element topic="On-Damage-Player-Event.md"/>
             <toc-element topic="On-Spawn-Event.md"/>
             <toc-element topic="On-Damaged-Event.md"/>
             <toc-element topic="On-Damage-Event.md"/>

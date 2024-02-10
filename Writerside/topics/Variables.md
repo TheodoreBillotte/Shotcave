@@ -85,7 +85,7 @@ Event variables are used to store data that is specific to an event.
 They are only available inside an event context.
 
 #### Usage (Event)
-You can refer to the [Entity Module](Entity-Module.md#events) for more information about events and how to use them.
+You can refer to the [**Entity Module**](Entity-Module.md#events) for more information about events and how to use them.
 There is specific information about the variables used in each event.
 
 ### Local Variables
@@ -93,5 +93,5 @@ Local variables are used to store data inside an entity.
 It can be done using modules and actions.
 
 #### Usage (Module)
-You can refer to the [Entity Module](Entity-Module.md#actions) for more information about modules and how to use them.
-There is the module `var` that allows you to create and update local variables.
+You can refer to the [**Entity Module**](Entity-Module.md#actions) for more information about modules and how to use them.
+There is the module [**Variable**](Variable-Module.md) that allows you to create and update local variables.

@@ -16,7 +16,7 @@ An event can call an action or a branch.
 [**on-spawn**](On-Spawn-Event.md)
 : This event is **triggered** when the **mob spawns** in the game.
 
-[**on-damaged**]()
+[**on-damaged**](On-Damaged-Event.md)
 : This event is **triggered** when the **mob is damaged**.
 
 [**on-damage**]()

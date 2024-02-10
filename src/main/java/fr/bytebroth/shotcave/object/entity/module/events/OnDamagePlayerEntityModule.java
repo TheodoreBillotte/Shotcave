@@ -40,9 +40,8 @@ public class OnDamagePlayerEntityModule extends GameEntityModule {
         ContextVariables contextVariables = new ContextVariables();
         contextVariables.setValue("event_damage", () -> String.valueOf(event.getDamage()));
         contextVariables.setValue("event_cancel", () -> String.valueOf(event.isCancelled()));
-        contextVariables.setValue("event_victim_uuid", () -> event.getVictim().getEntity().getUniqueId().toString());
-        contextVariables.setValue("event_victim_id", () -> event.getVictim().getId());
-        contextVariables.setValue("event_victim_name", () -> event.getVictim().getPlayer().getName());
+        if (event.getVictim() != null)
+            event.getVictim().setEntityVariables(contextVariables, "victim");
 
         variablesPackage.addLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage);

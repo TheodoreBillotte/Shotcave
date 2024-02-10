@@ -25,7 +25,7 @@ An event can call an action or a branch.
 [**on-damage-player**](On-Damage-Player-Event.md)
 : This event is **triggered** when the mob **damages a player**.
 
-[**on-death**]()
+[**on-death**](On-Death-Event.md)
 : This event is **triggered** when the **mob dies**.
 
 [**on-retarget**]()

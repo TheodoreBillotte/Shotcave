@@ -31,4 +31,8 @@
         <description>Created after removal of "On Damage Player" from Shotcave Documentation</description>
         <accepts>On-Damage-Player.html</accepts>
     </rule>
+    <rule id="3cdbf370">
+        <description>Created after removal of "On-Nearby-Enemy" from Shotcave Documentation</description>
+        <accepts>On-Nearby-Enemy.html</accepts>
+    </rule>
 </rules>

@@ -40,7 +40,7 @@ An event can call an action or a branch.
 [**on-nearby-ally**](On-Nearby-Ally-Event.md)
 : This event is **triggered** when an **ally** comes within a certain **range** of the mob.
 
-[**on-nearby-enemy**]()
+[**on-nearby-enemy**](On-Nearby-Enemy-Event.md)
 : This event is **triggered** when an **enemy** comes within a certain **range** of the mob.
 
 [**angry**]()

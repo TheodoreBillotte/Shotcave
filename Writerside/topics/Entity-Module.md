@@ -28,7 +28,7 @@ An event can call an action or a branch.
 [**on-death**](On-Death-Event.md)
 : This event is **triggered** when the **mob dies**.
 
-[**on-retarget**]()
+[**on-retarget**](On-Retarget-Event.md)
 : This event is **triggered** when the **mob retargets** to a new target.
 
 [**on-update**]()

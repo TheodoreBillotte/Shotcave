@@ -18,11 +18,14 @@
     </toc-element>
     <toc-element topic="Modules.md">
         <toc-element topic="Entity-Module.md">
-            <toc-element topic="On-Spawn-Event.md"/>
-            <toc-element topic="On-Damaged-Event.md"/>
-            <toc-element topic="On-Damage-Event.md"/>
-            <toc-element topic="On-Damage-Player-Event.md"/>
-            <toc-element topic="On-Death-Event.md"/>
+            <toc-element topic="Events.md">
+                <toc-element topic="On-Retarget-Event.md"/>
+                <toc-element topic="On-Death-Event.md"/>
+                <toc-element topic="On-Damage-Player-Event.md"/>
+                <toc-element topic="On-Damage-Event.md"/>
+                <toc-element topic="On-Damaged-Event.md"/>
+                <toc-element topic="On-Spawn-Event.md"/>
+            </toc-element>
         </toc-element>
         <toc-element topic="Weapon-Module.md"/>
         <toc-element topic="Armor-Module.md"/>

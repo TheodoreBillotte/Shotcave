@@ -43,9 +43,9 @@ An event can call an action or a branch.
 [**on-nearby-enemy**](On-Nearby-Enemy-Event.md)
 : This event is **triggered** when an **enemy** comes within a certain **range** of the mob.
 
-[**angry**]()
-: This event is triggered at **regular intervals** when the mob is **angry**.
-: The mob is set as **angry** when it **takes damage**.
+[**angry**](Angry-Event.md)
+: This meta-event is **triggered** when the mob is **angry**.
+The mob is set as angry when it **takes damage**.
 
 ## Branches
 

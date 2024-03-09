@@ -94,4 +94,4 @@ It can be done using modules and actions.
 
 #### Usage (Module)
 You can refer to the [**Entity Module**](Entity-Module.md#actions) for more information about modules and how to use them.
-There is the module [**Variable**](Variable-Module.md) that allows you to create and update local variables.
+There is the module **Variable** that allows you to create and update local variables.

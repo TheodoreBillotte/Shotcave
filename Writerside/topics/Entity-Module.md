@@ -2,14 +2,14 @@
 
 ## There are three types of modules:
 
-[Events](#events)
+[**Events**](#events)
 : Events are actions that are triggered by a specific event, like when the mob is damaged, dies, or attacks.
 An event can call an action or a branch.
 
-[Branches](#branches)
+[**Branches**](#branches)
 : Branches are used to create a condition that triggers an action. For example, you can define a branch that triggers an action when the mob's health is below a certain threshold.
 
-[Actions](#actions)
+[**Actions**](#actions)
 : Actions are the actual behavior of the mob. They can be triggered by events or branches, and they define what the mob does in response to the event or condition.
 
 ## Events
@@ -48,5 +48,29 @@ An event can call an action or a branch.
 The mob is set as angry when it **takes damage**.
 
 ## Branches
+[**branch**](Branch-Module.md)
+: A branch is a **module** that allow you to **declare multiple times** a same **module**, because as we are using the **YAML format**, we can't declare multiple times the same module.
+
+[**random**](Random-Module.md)
+: This branch is used to execute the nester modules only if the **random** generated number is greater than a **probability**.
+
+[**delay**](Delay-Module.md)
+: This branch is used to **delay** the execution of the nested modules.
+
+[**if**](If-Module.md)
+: This branch is used to **execute** the nested modules **if** a **condition** is **true** or **false**.
+
+[**while**](While-Module.md)
+: This branch is used to **execute** the nested modules **while** a **condition** is **true**.
+
+[**for**](For-Module.md)
+: This branch is the **most complex** one because it **regroups** a set of subtypes like the **range**, **all-entities**, ...
+
+[**time-phase**](Time-Phase-Module.md)
+: This is a meta-branch that is used to execute the nested modules and events only if the game is in a specific time phase.
+
+[**health-phase**](Health-Phase-Module.md)
+: This is a meta-branch that is used to execute the nested modules and events only if the mob's health is in a specific phase.
+
 
 ## Actions

@@ -37,7 +37,10 @@
                 <toc-element topic="Delay-Module.md"/>
                 <toc-element topic="If-Module.md"/>
                 <toc-element topic="While-Module.md"/>
-                <toc-element topic="For-Module.md"/>
+                <toc-element topic="For-Module.md">
+                    <toc-element topic="For-Range-Module.md"/>
+                    <toc-element topic="For-Nearby-Players-Module.md"/>
+                </toc-element>
                 <toc-element topic="Time-Phase-Module.md"/>
                 <toc-element topic="Health-Phase-Module.md"/>
             </toc-element>

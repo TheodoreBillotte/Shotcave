@@ -6,7 +6,7 @@ The health phase module is a module that allow you to call submodules if the mob
 ## Parameters
 - `phases`: The phases of the health. (from 0 to 100)
 
-## Exemple
+## Example
 The following example will broadcast "I'M FINE" if the mob health is between 100 and 20%.
 But will broadcast "I GONNA DIIIIIE" if the mob health is between 20 and 0%.
 ```yaml

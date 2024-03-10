@@ -10,7 +10,7 @@ Else, you can call submodules if the `condition` is `false`.
 - `then`: The submodules to be called if the `condition` is `true`.
 - `else`: The submodules to be called if the `condition` is `false`.
 
-## Exemple
+## Example
 ```yaml
 mob:
   on-update:

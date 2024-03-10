@@ -8,7 +8,7 @@ The time phase module is a module that allow you to call submodules if the mob `
 - `phase-name`: The name of the phase. (it can be anything)
   - `cooldown`: The delay before the next phase. (in ticks)
 
-## Exemple
+## Example
 The following example will broadcast "Hello :)" if the mob lifetime is between 0 and 10 seconds.
 And will broadcast "Goodbye :)" if the mob lifetime is between 10 and 15 seconds.
 

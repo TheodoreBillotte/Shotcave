@@ -6,7 +6,7 @@ The while module is a module that allow you to call submodules while the `condit
 ## Parameters
 - `condition`: The condition to be checked. (it must return a boolean value)
 
-## Exemple
+## Example
 The following example will broadcast "Hello :)" and damage the entity while the entity is alive.
 
 > The most util use case for this module is to create a variable storing the loop status and use it in the condition.

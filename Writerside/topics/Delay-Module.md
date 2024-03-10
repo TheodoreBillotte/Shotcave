@@ -6,7 +6,7 @@ The delay module is a module that allow you to call submodules after a certain a
 ## Parameters
 - `delay`: The delay before the submodules are called. (in ticks)
 
-## Exemple
+## Example
 The following example will broadcast "Hello :)" after 5 seconds.
 ```yaml
 mob:

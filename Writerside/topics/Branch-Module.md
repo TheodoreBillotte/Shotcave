@@ -3,7 +3,7 @@
 ## Description
 The branch is a module that allow you to declare multiple times a same module, because as we are using the YAML format, we can't declare multiple times the same module.
 
-## Exemple
+## Example
 ```yaml
 mob:
   on-spawn:

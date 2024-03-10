@@ -6,7 +6,7 @@ The random module is a module that allow you to call submodules if the `probabil
 ## Parameters
 `probability`: The probability of the random module to be called. (from 0 to 1)
 
-## Exemple
+## Example
 The following example will broadcast "Hello :)" with a 50% chance.
 ```yaml
 mob:

@@ -1,12 +1,12 @@
 # For Module
 
 ## Description
-The for module is a module that allow you to call submodules multiple times.
+The for module is a module that allows you to call submodules multiple times.
 
 ## Parameters
 - `type`: The type of the for loop. (see [types](#types))
 
-> Check the [Types](#types) section for more informations about the types.
+> Check the [Types](#types) section for more information about the types.
 > {style="note"}
 
 ## Example
@@ -25,25 +25,25 @@ mob:
 :  The range for loop is a for loop that will call the submodules for each number in the range.
 
 [**Nearby Players**](For-Nearby-Players-Module.md)
-:  The nearby players for loop is a for loop that will call the submodules for each nearby players.
+:  The nearby players for loop is a for loop that will call the submodules for each nearby player.
 
 [**Nearby Entities**](For-Nearby-Entities-Module.md)
-:  The nearby entities for loop is a for loop that will call the submodules for each nearby entities.
+:  The nearby entities for loop is a for loop that will call the submodules for each nearby entity.
 
 [**Nearby Allies**](For-Nearby-Allies-Module.md)
-:  The nearby allies for loop is a for loop that will call the submodules for each nearby allies.
+:  The nearby allies for loop is a for loop that will call the submodules for each nearby ally.
 
 [**Nearby Enemies**](For-Nearby-Enemies-Module.md)
-:  The nearby enemies for loop is a for loop that will call the submodules for each nearby enemies.
+:  The nearby enemies for loop is a for loop that will call the submodules for each nearby enemy.
 
 [**All Players**](For-All-Players-Module.md)
-:  The all players for loop is a for loop that will call the submodules for each players.
+:  The all players for loop is a for loop that will call the submodules for each player.
 
 [**All Entities**](For-All-Entities-Module.md)
-:  The all entities for loop is a for loop that will call the submodules for each entities.
+:  The all entities for loop is a for loop that will call the submodules for each entity.
 
 [**All Allies**](For-All-Allies-Module.md)
-:  The all allies for loop is a for loop that will call the submodules for each allies.
+:  The all allies for loop is a for loop that will call the submodules for each ally.
 
 [**All Enemies**](For-All-Enemies-Module.md)
-:  The all enemies for loop is a for loop that will call the submodules for each enemies.
+:  The all enemies for loop is a for loop that will call the submodules for each enemy.

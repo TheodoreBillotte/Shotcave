@@ -81,14 +81,14 @@ Enemies will appear in levels. Some are designed to encourage a specific way of 
 <table>
 <tr><td><img src="enemy_w1_miner.png" alt="" /></td><td><img src="enemy_w1_skeleton.png" alt="" /></td><td><img src="enemy_w1_spider.png" alt="" /></td><td><img src="enemy_w1_tnt_zombie.png" alt="" /></td></tr>
 <tr><td><control>Miner Zombie</control></td><td><control>Bricklayer Skeleton</control></td><td><control>Mother Spider</control></td><td><control>TNT Zombie</control></td></tr>
-<tr><td>An old worker of the coal mine. Hasn’t been the same since the accident.</td><td>A worker that used to be in charge of building safe tunnels for the miners.</td><td>This mother of many will release its offspring if you try to kill it.</td><td>A pyrotechnician who has gotten out of control. Be careful of the explosions!</td></tr>
+<tr><td>An old worker of the coal mine. It Hasn't been the same since the accident.</td><td>A worker that used to be in charge of building safe tunnels for the miners.</td><td>This mother of many will release its offspring if you try to kill it.</td><td>A pyrotechnician who has gotten out of control. Be careful of the explosions!</td></tr>
 </table>
 </tab>
 <tab title="Fungus Grotto" group-key="fungus-grotto">
 <table>
 <tr><td><img src="enemy_w2_mushroomguy.png" alt="" /></td><td><img src="enemy_w2_shulker.png" alt="" /></td><td><img src="enemy_w2_bee.png" alt="" /></td><td><img src="enemy_w2_slime.png" alt="" /></td></tr>
 <tr><td><control>Mushroom Zombie</control></td><td><control>Cave Shulker</control></td><td><control>Worker Bee</control></td><td><control>Infected Honey Slime</control></td></tr>
-<tr><td>A cave native that multiplies itself when it takes damage.</td><td>While it is protected in its shell, it is more vulnerable when it is in the open.</td><td>Breaking a beehive might give you good loot, but you will have to face its residents.</td><td>Used to be the hard work of the worker bees that were left alone for too long.</td></tr>
+<tr><td>A cave native that multiplies itself when it takes damage.</td><td>While it is protected in its shell, it is more vulnerable when it is in the open.</td><td>Breaking a beehive might give you good loot, but you will have to face its residents.</td><td>It Used to be the hard work of the worker bees that were left alone for too long.</td></tr>
 </table>
 </tab>
 <tab title="Glittering Aquifer" group-key="glittering-aquifer">
@@ -101,7 +101,7 @@ At the end of every level, players will face off against a boss. Defeating the b
 <table>
 <tr><td><img src="boss_corrupted_miner.png" alt="" /></td><td><img src="boss_broodmother.png" alt="" /></td><td><img src="boss_coal_skeleton.png" alt="" /></td></tr>
 <tr><td><control>Corrupted Miner</control></td><td><control>Broodmother</control></td><td><control>Blazing Coal Skeleton</control></td></tr>
-<tr><td>A miner that has been hit harder by the accident than the others. Will run and chase players aggressively.</td><td>The mother of all spiders. Will leap at you if you’re close enough and propel its child when at a distance.</td><td>A creature that is eternally burning. Will run rapidly, shooting fireballs and leaving a trail of fire behind.</td></tr>
+<tr><td>A miner that has been hit harder by the accident than the others. Will run and chase players aggressively.</td><td>The mother of all spiders. It Will leap at you if you’re close enough and propel its child when at a distance.</td><td>A creature that is eternally burning. Will run rapidly, shooting fireballs and leaving a trail of fire behind.</td></tr>
 </table>
 </tab>
 </tabs>
@@ -166,7 +166,7 @@ Resource pack
     <def title="Commands">
         The plugin uses a few commands to manage the game. They are designed to be easy to use and understand.
         <note>
-            We also have a help menu that display only the commands that the player can use at the moment.<br></br>
+            We also have a help menu that displays only the commands that the player can use at the moment.<br></br>
             Just type <code>/shotcave help</code> to display the help menu.
         </note>
     </def>

@@ -12,7 +12,9 @@
 : With configurable generation parameters, like the blocks and rooms used during level generation and the enemies to spawn.
 
 [**Entities**](Entities.md)
-: With configurable properties for the entity, like entity type, max HP, damage dealt, loot table, armor and equipment, custom entity class (for example, Mother Spiders spawn baby spiders on death) and many others properties for entity customization.
+: With configurable properties for the entity, like entity type, max HP, damage dealt, loot table, armor and equipment,
+custom entity class (for example, Mother Spiders spawn baby spiders on death)
+and many other properties for entity customization.
 
 [**Weapons**](Weapons.md)
 : Projectile type, max ammo, damage, cooldown, range, weapon item and previously mentioned properties.
@@ -24,4 +26,4 @@
 : Configurable items and their probability. Every item can either have a probability of dropping or a weight, depending on the randomization type.
 
 [**Loot crates**](API.md)
-: The block, the loot table used for it, the crate type if it spawn entities and the sounds that are played on block break.
+: The block, the loot table used for it, the crate type if it spawns entities and the sounds that are played on block break.

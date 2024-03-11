@@ -58,7 +58,7 @@ The following attributes can be defined for each mob:
 
 ## Modules
 
-Modules are like blocks that you can nest inside each others to work as a programming language.
+Modules are like blocks that you can nest inside each other to work as a programming language.
 
 > For more information, see [Entity Modules](Entity-Module.md).
 {style="note"}

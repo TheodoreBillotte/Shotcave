@@ -47,4 +47,3 @@ mob:
 
 [**All Enemies**](For-All-Enemies-Module.md)
 :  The all enemies for loop is a for loop that will call the submodules for each enemies.
-

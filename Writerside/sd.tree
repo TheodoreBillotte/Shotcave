@@ -40,6 +40,14 @@
                 <toc-element topic="For-Module.md">
                     <toc-element topic="For-Range-Module.md"/>
                     <toc-element topic="For-Nearby-Players-Module.md"/>
+                    <toc-element topic="For-Nearby-Entities-Module.md"/>
+                    <toc-element topic="For-Nearby-Allies-Module.md"/>
+                    <toc-element topic="For-Nearby-Enemies-Module.md"/>
+                    <toc-element topic="For-All-Players-Module.md">
+                    </toc-element>
+                    <toc-element topic="For-All-Entities-Module.md"/>
+                    <toc-element topic="For-All-Allies-Module.md"/>
+                    <toc-element topic="For-All-Enemies-Module.md"/>
                 </toc-element>
                 <toc-element topic="Time-Phase-Module.md"/>
                 <toc-element topic="Health-Phase-Module.md"/>

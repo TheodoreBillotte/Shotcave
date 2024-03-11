@@ -15,3 +15,13 @@ You can access the nearby player variables to get information about the nearby p
 > But you must use the `target` prefix instead of the `entity` prefix to access the victim's variables.
 > {style="note"}
 
+## Example
+The following example will broadcast "Hello :)" to each nearby players.
+```yaml
+mob:
+  on-spawn:
+    for:
+      type: nearby_players
+      range: 5
+      broadcast: "Hello {target_name} :)"
+```

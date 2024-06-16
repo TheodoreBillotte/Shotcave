@@ -138,7 +138,7 @@ public class RaycastGun extends Gun {
     public void spawnParticle(Location loc) {
         World world = loc.getWorld();
         assert world != null;
-        if (rayParticle.equals(Particle.REDSTONE)) {
+        if (rayParticle.equals(Particle.DUST)) {
             world.spawnParticle(rayParticle, loc, 1, 0, 0, 0, 0.1,
                     getParticleDustOptions());
 //        } else if (rayParticle.equals(Particle.NOTE)) {
@@ -169,7 +169,7 @@ public class RaycastGun extends Gun {
                 lootCrate.open(shooter);
 
             // Particles & sounds
-            world.spawnParticle(Particle.BLOCK_DUST, hitLocation, 8, 0, 0, 0,
+            world.spawnParticle(Particle.FALLING_DUST, hitLocation, 8, 0, 0, 0,
                     hitBlock.getType().createBlockData());
             Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
             world.playSound(hitLocation, hitSound, 0.8f, 1f);

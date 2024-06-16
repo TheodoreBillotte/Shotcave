@@ -20,7 +20,7 @@ public class PetroleumSoakEffect extends GameEffect {
     @Override
     public void onStart(IGameLivingEntity gameLivingEntity, int durationTicks) {
         LivingEntity livingEntity = gameLivingEntity.getLivingEntity();
-        livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, durationTicks, 1, false, false));
+        livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, durationTicks, 1, false, false));
     }
 
     @Override

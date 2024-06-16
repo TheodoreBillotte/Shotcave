@@ -39,7 +39,7 @@ public class FrostEffect extends GameEffect {
 
         LivingEntity livingEntity = gameLivingEntity.getLivingEntity();
 
-        livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, durationTicks, slownessAmplifier, false, false));
+        livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, durationTicks, slownessAmplifier, false, false));
 
         float width = (float) livingEntity.getWidth() + 0.1f;
         FloatingDisplay.spawnFollowingBlockDisplay(

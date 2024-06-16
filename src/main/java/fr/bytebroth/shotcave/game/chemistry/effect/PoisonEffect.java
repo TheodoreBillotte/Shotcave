@@ -37,7 +37,7 @@ public class PoisonEffect extends GameEffect {
         gameLivingEntity.damage(null, getDamage(), DamageReason.POISON);
 
         LivingEntity livingEntity = gameLivingEntity.getLivingEntity();
-        GameUtil.spawnParticleAtBoundingBox(livingEntity, Particle.SPELL_MOB, 7);
+        GameUtil.spawnParticleAtBoundingBox(livingEntity, Particle.ENTITY_EFFECT, 7);
     }
 
     @Override

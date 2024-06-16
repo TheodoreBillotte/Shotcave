@@ -54,10 +54,10 @@ public class GameUtil {
         ItemStack legs = inv.getLeggings();
         ItemStack boot = inv.getBoots();
 
-        return (helm != null ? helm.getEnchantmentLevel(Enchantment.DAMAGE_ALL) : 0) +
-                (chest != null ? chest.getEnchantmentLevel(Enchantment.DAMAGE_ALL) : 0) +
-                (legs != null ? legs.getEnchantmentLevel(Enchantment.DAMAGE_ALL) : 0) +
-                (boot != null ? boot.getEnchantmentLevel(Enchantment.DAMAGE_ALL) : 0);
+        return (helm != null ? helm.getEnchantmentLevel(Enchantment.SHARPNESS) : 0) +
+                (chest != null ? chest.getEnchantmentLevel(Enchantment.SHARPNESS) : 0) +
+                (legs != null ? legs.getEnchantmentLevel(Enchantment.SHARPNESS) : 0) +
+                (boot != null ? boot.getEnchantmentLevel(Enchantment.SHARPNESS) : 0);
     }
 
     public static void spawnParticleAtBoundingBox(Entity entity, Particle particle) {

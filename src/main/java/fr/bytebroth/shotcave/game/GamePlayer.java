@@ -122,7 +122,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         // Thanks to https://www.spigotmc.org/threads/tutorial-calculating-damage-taken-by-a-player-manually.424680/
         double points = ArmorManager.getTotalDefense(this);
         double toughness = ArmorManager.getTotalDefenseToughness(this);
-        PotionEffect effect = player.getPotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
+        PotionEffect effect = player.getPotionEffect(PotionEffectType.RESISTANCE);
         int resistance = effect == null ? 0 : effect.getAmplifier();
         int epf = GameUtil.getEPF(player.getInventory());
 
@@ -164,7 +164,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (reviverPlayer != null) {
             game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
             player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 20 * 10, 4, false, false));
-            player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 20 * 3, 4, false, false));
+            player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 20 * 3, 4, false, false));
             reviverPlayer.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));
         }
 

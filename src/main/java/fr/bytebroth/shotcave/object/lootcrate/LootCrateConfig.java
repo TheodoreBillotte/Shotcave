@@ -54,7 +54,7 @@ public abstract class LootCrateConfig implements ILootCrateConfig {
         game.removeLootCrate(block);
 
         block.setType(Material.AIR);
-        block.getWorld().spawnParticle(Particle.BLOCK_DUST, block.getLocation().add(.5, .5, .5), 64, .5, .5, .5,
+        block.getWorld().spawnParticle(Particle.FALLING_DUST, block.getLocation().add(.5, .5, .5), 64, .5, .5, .5,
                 this.getBlockMaterial().createBlockData());
     }
 

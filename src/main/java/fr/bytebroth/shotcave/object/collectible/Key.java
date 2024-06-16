@@ -4,12 +4,8 @@ import fr.bytebroth.shotcave.api.game.IGame;
 import fr.bytebroth.shotcave.api.object.collectible.CollectInfo;
 import fr.bytebroth.shotcave.api.object.collectible.CollectMethod;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
-import fr.bytebroth.shotcave.tool.VersionMapper;
 import fr.bytebroth.shotcave.translation.Text;
 import fr.bytebroth.shotcave.ui.UIManager;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
@@ -61,27 +57,27 @@ public class Key extends CollectibleStack {
         ItemStack key = new ItemStack(Material.LEVER);
 
         // NMS begin
-        net.minecraft.world.item.ItemStack stack = VersionMapper.itemStackToNMS(key);
-        
-        CompoundTag canPlaceOnTag = stack.getOrCreateTag();
-        ListTag listTag = new ListTag();
-        listTag.add(StringTag.valueOf("minecraft:carved_pumpkin"));
-        canPlaceOnTag.put("CanPlaceOn", listTag);
-        stack.setTag(canPlaceOnTag);
-
-        CompoundTag hideFlagsTag = stack.getOrCreateTag();
-        hideFlagsTag.putInt("HideFlags", 16);
-
-        ItemStack taggedKey = VersionMapper.itemStackToBukkit(stack);
+//        net.minecraft.world.item.ItemStack stack = VersionMapper.itemStackToNMS(key);
+//
+//        CompoundTag canPlaceOnTag = stack.getOrCreateTag();
+//        ListTag listTag = new ListTag();
+//        listTag.add(StringTag.valueOf("minecraft:carved_pumpkin"));
+//        canPlaceOnTag.put("CanPlaceOn", listTag);
+//        stack.setTag(canPlaceOnTag);
+//
+//        CompoundTag hideFlagsTag = stack.getOrCreateTag();
+//        hideFlagsTag.putInt("HideFlags", 16);
+//
+//        ItemStack taggedKey = VersionMapper.itemStackToBukkit(stack);
         // NMS end
 
-        ItemMeta meta = taggedKey.getItemMeta();
+        ItemMeta meta = key.getItemMeta();
         if (meta == null)
-            return taggedKey;
+            return key;
 
         meta.setDisplayName("§6Key");
-        taggedKey.setItemMeta(meta);
+        key.setItemMeta(meta);
 
-        return taggedKey;
+        return key;
     }
 }

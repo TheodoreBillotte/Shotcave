@@ -59,7 +59,7 @@ public class Explosion {
     public void spawn() {
         World world = explosionLoc.getWorld();
         assert world != null;
-        world.spawnParticle(Particle.EXPLOSION_HUGE, explosionLoc, 1);
+        world.spawnParticle(Particle.EXPLOSION, explosionLoc, 1);
         world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {

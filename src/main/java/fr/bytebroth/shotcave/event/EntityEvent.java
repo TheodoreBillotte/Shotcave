@@ -48,7 +48,7 @@ public class EntityEvent implements Listener {
 
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void disableEntityDrowning(EntityDamageEvent event) {
+    public void disableEntityRandomDamages(EntityDamageEvent event) {
         Entity victim = event.getEntity();
         IGameLivingEntity victimGameEnt = GameManager.getGameLivingEntityStatic(victim);
         if (victimGameEnt == null)
@@ -59,15 +59,13 @@ public class EntityEvent implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void entityDamaged(EntityDamageEvent event) {
-        if (event.isCancelled()) return;
-
         Entity victim = event.getEntity();
         IGameLivingEntity victimGameEnt = GameManager.getGameLivingEntityStatic(victim);
         double damage = event.getFinalDamage();
 
-        if (!(victim instanceof Damageable damageableVictim) || victimGameEnt == null)
+        if (!(victim instanceof Damageable) || victimGameEnt == null)
             return;
 
         // MELEE ATTACKS
@@ -100,6 +98,9 @@ public class EntityEvent implements Listener {
             LoggerUtil.warning("EnemiesEvent.onEntityDamageByEntityEvent: event was called on a non damageable, this is NOT normal!");
             return false;
         }
+
+        if (event.getDamager() instanceof Projectile)
+            return true;
 
         if (victimGameLivEnt == null || damagerGameLivEnt == null)
             return false;

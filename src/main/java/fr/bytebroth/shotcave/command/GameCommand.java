@@ -375,6 +375,11 @@ public class GameCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        game.stop(args.length >= 2 && args[1].equals("instant"));
+        if (game.getState().equals(GameState.ENDING)) {
+            Text.sendMessage(player, "command.game.already-ending");
+            return;
+        }
+
+        game.stop(args.length >= 2 && args[1].equalsIgnoreCase("instant"));
     }
 }

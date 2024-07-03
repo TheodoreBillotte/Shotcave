@@ -52,7 +52,7 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
 
-        player.setBedSpawnLocation(player.getLocation(), true);
+        player.setRespawnLocation(player.getLocation(), true);
         event.setKeepInventory(true);
         event.setKeepLevel(true);
         event.getDrops().clear();
@@ -92,7 +92,9 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
 
-        if (event.getHand().equals(EquipmentSlot.OFF_HAND)) {
+        EquipmentSlot hand = event.getHand();
+
+        if (hand != null && hand.equals(EquipmentSlot.OFF_HAND)) {
             event.setCancelled(true);
         }
     }
@@ -165,8 +167,10 @@ public class GamePlayerEvent implements Listener {
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
         if (gamePlayer == null)
             return;
-        if (gamePlayer.getGame().getState() != GameState.IN_GAME)
+        if (gamePlayer.getGame().getState() != GameState.IN_GAME) {
+            gamePlayer.getGame().removePlayer(gamePlayer.getPlayer());
             return;
+        }
 
         if (gamePlayer.getState() == PlayerState.SPECTATOR) {
             gamePlayer.getGame().removeSpectator(player);

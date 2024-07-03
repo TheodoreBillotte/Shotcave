@@ -75,7 +75,7 @@ public class Game implements IGame {
 
     private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
-    private HashMap<Block, ILootCrate> lootCrates;
+    private final HashMap<Block, ILootCrate> lootCrates;
 
     public Game(GameStructure structure, Player host) {
         this(structure, host, false);
@@ -103,7 +103,7 @@ public class Game implements IGame {
         this.progressBossBar = Bukkit.createBossBar("Remaining enemies", BarColor.RED, BarStyle.SEGMENTED_20);
         this.money = 0;
 
-        ILevel startLevel = structure.getLevels().get(0);
+        ILevel startLevel = structure.getLevels().getFirst();
         this.dungeonLoc = new Location(structure.getWorld(), calculateOffset(), structure.getDungeonHeight(), 0);
         this.dungeonSpawn = dungeonLoc.clone().subtract(1, startLevel.getGenerator().getRoomHeight(), 1);
         this.random = new Random();
@@ -143,7 +143,7 @@ public class Game implements IGame {
 
     private void generate() {
         Bukkit.getScheduler().runTaskAsynchronously(Shotcave.instance, () -> {
-            ILevel startLevel = structure.getLevels().get(0);
+            ILevel startLevel = structure.getLevels().getFirst();
             IDungeonGenerator startGenerator = startLevel.getGenerator();
             Location dungeonSpawn = this.dungeonSpawn.clone().add(0, startGenerator.getRoomHeight(), 0);
 
@@ -647,14 +647,14 @@ public class Game implements IGame {
             return;
         }
 
-        if (player == host.getPlayer()) {
+        Player hostPlayer = host.getPlayer();
+        if (player == hostPlayer) {
             Text.sendMessage(player, "game.cannot-leave-host");
             return;
         }
 
         this.removePlayer(player);
 
-        Player hostPlayer = getHost().getPlayer();
         if (hostPlayer == null)
             return;
         players.forEach(gPlayer -> {
@@ -743,9 +743,9 @@ public class Game implements IGame {
         this.beginningStartTutorial.remove();
 
         setState(GameState.IN_GAME);
-        ILevel level = structure.getLevels().get(0);
+        ILevel level = structure.getLevels().getFirst();
         IDungeonGenerator generator = level.getGenerator();
-        MazeInfo info = generationInfos.get(0);
+        MazeInfo info = generationInfos.getFirst();
         level.getGenerator().spawnBarriers(info.maze(), dungeonSpawn, info.entrance().x / generator.getRoomSize(),
                 info.entrance().z / generator.getRoomSize(), Material.GREEN_STAINED_GLASS, Material.AIR);
         level.getNaturalSpawn().spawnMobs(this, info, dungeonLoc.clone().subtract(0, generator.getRoomHeight(), 0));
@@ -988,14 +988,13 @@ public class Game implements IGame {
         double roomSize = generator.getRoomSize() * generator.getBossRoomSize();
         int bossRoomOffset = generator.getBossEntryOffset();
 
-        Vector2d offset = switch (bossRoomInfo.rotation()) {
+        return switch (bossRoomInfo.rotation()) {
             case 0 -> new Vector2d(roomSize / 2D, roomSize - bossRoomOffset);
             case 1 -> new Vector2d(-roomSize + bossRoomOffset, roomSize / 2D);
             case 2 -> new Vector2d(roomSize / 2D, bossRoomOffset);
             case 3 -> new Vector2d(roomSize - bossRoomOffset, roomSize / 2D);
             default -> throw new IllegalStateException("Unexpected value: " + bossRoomInfo.rotation());
         };
-        return offset;
     }
 
     public void spawnBoss() {

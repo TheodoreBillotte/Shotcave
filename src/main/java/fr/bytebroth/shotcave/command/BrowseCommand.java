@@ -8,7 +8,6 @@ import fr.bytebroth.shotcave.manager.GameManager;
 import fr.bytebroth.shotcave.tool.GameUtil;
 import fr.bytebroth.shotcave.tool.ItemLore;
 import fr.bytebroth.shotcave.tool.ItemUtil;
-import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.translation.Text;
 import fr.bytebroth.shotcave.ui.element.*;
 import org.bukkit.Material;
@@ -20,7 +19,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
-import java.security.KeyStore;
 import java.util.Map;
 
 public class BrowseCommand implements CommandExecutor {

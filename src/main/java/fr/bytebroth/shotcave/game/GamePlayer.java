@@ -46,7 +46,6 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     private final Game game;
     private PlayerState state;
     private Corpse corpse;
-    private boolean isGhost;
 
     public GamePlayer(Player player, Game game) throws NotAGameEntityException {
         super(player, game);
@@ -83,11 +82,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (!(entity instanceof Player player))
             return false;
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
-        return gamePlayer != null && gamePlayer.isGhost();
-    }
-
-    public void setGhost(boolean ghost) {
-        isGhost = ghost;
+        return gamePlayer != null && gamePlayer.isDead();
     }
 
     public void setState(PlayerState state) {
@@ -233,7 +228,6 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
         for (PotionEffect effect : player.getActivePotionEffects())
             player.removePotionEffect(effect.getType());
-        isGhost = false;
     }
 
     public void enableGhostMode() {
@@ -248,7 +242,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
         hideToAllPlayers();
 
-        isGhost = true;
+        this.state = PlayerState.DEAD;
 
         Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> {
             for (Entity entity : player.getWorld().getEntities()) {
@@ -269,8 +263,9 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         player.setCollidable(true);
         player.setInvulnerable(false);
 
+        this.state = PlayerState.ALIVE;
+
         showToAllPlayers();
-        isGhost = false;
     }
 
     public void hideToAllPlayers() {
@@ -294,10 +289,6 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
                 return;
             onlinePlayer.showPlayer(Shotcave.instance, player);
         });
-    }
-
-    public boolean isGhost() {
-        return this.isGhost;
     }
 
     public PlayerState getState() {

@@ -7,7 +7,6 @@ import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGameLivingEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.tool.DataContainer;
-import fr.bytebroth.shotcave.tool.LoggerUtil;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -15,7 +14,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.UUID;
-import java.util.logging.Logger;
 
 public class GameManager implements IGameManager {
 

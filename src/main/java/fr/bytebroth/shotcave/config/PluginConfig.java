@@ -7,8 +7,6 @@ import fr.bytebroth.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-import java.util.HashMap;
-
 public class PluginConfig {
 
     private static PluginConfig instance = null;

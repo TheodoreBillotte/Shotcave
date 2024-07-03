@@ -59,9 +59,8 @@ public class UIRunnable extends BukkitRunnable {
             );
 
             // Message overwrite for important actions
-            if (gamePlayer != null && gamePlayer.isGhost()) {
+            if (gamePlayer.isDead())
                 player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.you-are-ghost")));
-            }
 
             int ammo = Gun.getAmmo(gamePlayer);
             if (ammo != -1) {

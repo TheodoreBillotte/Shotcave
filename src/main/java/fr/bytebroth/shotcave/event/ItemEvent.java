@@ -2,13 +2,13 @@ package fr.bytebroth.shotcave.event;
 
 import fr.bytebroth.shotcave.api.manager.CollectibleManager;
 import fr.bytebroth.shotcave.api.object.IDataContainer;
-import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
-import fr.bytebroth.shotcave.object.collectible.CollectibleStack;
-import fr.bytebroth.shotcave.tool.DataContainer;
 import fr.bytebroth.shotcave.api.object.collectible.CollectMethod;
+import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.manager.GameManager;
 import fr.bytebroth.shotcave.object.ShopDisplay;
 import fr.bytebroth.shotcave.object.collectible.Collectible;
+import fr.bytebroth.shotcave.object.collectible.CollectibleStack;
+import fr.bytebroth.shotcave.tool.DataContainer;
 import fr.bytebroth.shotcave.tool.LoggerUtil;
 import org.bukkit.Sound;
 import org.bukkit.entity.Item;
@@ -69,9 +69,7 @@ public class ItemEvent implements Listener {
     public void itemInteracted(PlayerInteractEvent event) {
         Player player = event.getPlayer();
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null)
-            return;
-        if (gamePlayer.isGhost())
+        if (gamePlayer == null || gamePlayer.isDead())
             return;
 
         RayTraceResult result = player.getWorld().rayTraceEntities(
@@ -125,7 +123,7 @@ public class ItemEvent implements Listener {
 
         // Check if player is not ghost
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
-        if (gamePlayer == null || gamePlayer.isGhost()) {
+        if (gamePlayer == null || gamePlayer.isDead()) {
             event.setCancelled(true);
             return;
         }

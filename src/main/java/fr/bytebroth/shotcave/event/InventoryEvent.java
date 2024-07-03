@@ -3,7 +3,6 @@ package fr.bytebroth.shotcave.event;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.manager.GameManager;
 import fr.bytebroth.shotcave.tool.DataContainer;
-import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.tool.UIUtil;
 import fr.bytebroth.shotcave.ui.UIManager;
 import fr.bytebroth.shotcave.ui.element.UIContext;
@@ -65,7 +64,7 @@ public class InventoryEvent implements Listener {
         int hotbarSlot = event.getHotbarButton();
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
 
-        if (gamePlayer == null || gamePlayer.isGhost())
+        if (gamePlayer == null || gamePlayer.isDead())
             return;
         if (player.getGameMode().equals(GameMode.CREATIVE))
             return;

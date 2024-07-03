@@ -4,8 +4,6 @@ import fr.bytebroth.shotcave.Shotcave;
 import fr.bytebroth.shotcave.api.chemistry.*;
 import fr.bytebroth.shotcave.api.manager.IChemistryManager;
 import fr.bytebroth.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.bytebroth.shotcave.api.chemistry.GameEffect;
-import fr.bytebroth.shotcave.api.chemistry.ReactionConsequence;
 import fr.bytebroth.shotcave.game.chemistry.consequences.ExplosionConsequence;
 import fr.bytebroth.shotcave.game.chemistry.consequences.RemoveEffectsConsequence;
 import fr.bytebroth.shotcave.game.chemistry.effect.BurnEffect;

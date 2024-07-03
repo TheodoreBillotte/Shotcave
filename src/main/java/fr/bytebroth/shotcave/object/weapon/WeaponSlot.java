@@ -7,8 +7,6 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import java.util.Random;
-
 public class WeaponSlot {
     private static int antiStackingValue = 0;
 

@@ -23,7 +23,6 @@ import org.bukkit.util.Vector;
 import org.joml.Vector3d;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public abstract class Collectible implements ICollectible {

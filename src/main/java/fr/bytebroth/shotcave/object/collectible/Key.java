@@ -1,16 +1,11 @@
 package fr.bytebroth.shotcave.object.collectible;
 
-import com.mojang.serialization.Codec;
 import fr.bytebroth.shotcave.api.game.IGame;
 import fr.bytebroth.shotcave.api.object.collectible.CollectInfo;
 import fr.bytebroth.shotcave.api.object.collectible.CollectMethod;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
-import fr.bytebroth.shotcave.tool.VersionMapper;
 import fr.bytebroth.shotcave.translation.Text;
 import fr.bytebroth.shotcave.ui.UIManager;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.tags.TagKey;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -22,7 +17,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
-import java.util.stream.Stream;
 
 public class Key extends CollectibleStack {
     public Key(ConfigurationSection config) {

@@ -35,9 +35,6 @@ public interface IGamePlayer extends IGameAlly {
     PlayerState getState();
     String getName();
 
-    boolean isGhost();
-
-    void setGhost(boolean ghost);
     void setState(PlayerState state);
 
     void faintPlayer();

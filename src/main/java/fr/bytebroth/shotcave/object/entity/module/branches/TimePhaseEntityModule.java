@@ -6,9 +6,9 @@ import fr.bytebroth.shotcave.api.object.IDataContainer;
 import fr.bytebroth.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.bytebroth.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.bytebroth.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.bytebroth.shotcave.tool.Tuple;
 import fr.bytebroth.shotcave.variables.ConfigurationContext;
 import fr.bytebroth.shotcave.variables.VariablesPackage;
-import fr.bytebroth.shotcave.tool.Tuple;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;

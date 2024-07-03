@@ -2,10 +2,10 @@ package fr.bytebroth.shotcave.object.entity.module.actions;
 
 import fr.bytebroth.shotcave.api.event.entities.GameEntityEvent;
 import fr.bytebroth.shotcave.api.object.entity.module.GameEntityModule;
+import fr.bytebroth.shotcave.tool.Tuple;
 import fr.bytebroth.shotcave.variables.ConfigurationContext;
 import fr.bytebroth.shotcave.variables.VariablesPackage;
 import fr.bytebroth.shotcave.variables.types.IntResult;
-import fr.bytebroth.shotcave.tool.Tuple;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;

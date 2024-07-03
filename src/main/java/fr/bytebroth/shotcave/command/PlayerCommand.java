@@ -1,5 +1,6 @@
 package fr.bytebroth.shotcave.command;
 
+import fr.bytebroth.shotcave.api.game.PlayerState;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.exception.NotAGameEntityException;
 import fr.bytebroth.shotcave.game.GamePlayer;
@@ -69,7 +70,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 player.sendMessage("game: " + gamePlayer.getGame().getHost().getName());
-                player.sendMessage("is ghost: " + gamePlayer.isGhost());
+                player.sendMessage("is ghost: " + gamePlayer.isDead());
                 player.sendMessage("state: " + gamePlayer.getState());
             }
             case "revive" -> {
@@ -103,6 +104,27 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                 else
                     player.sendMessage("§cInvalid target.");
             }
+            case "status" -> {
+                IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+                if (gamePlayer == null) {
+                    player.sendMessage("§cYou are not in a game!");
+                    return true;
+                }
+                if (args.length != 2) {
+                    player.sendMessage("§cInvalid number of arguments. Usage: /sc player status <STATUS>");
+                    return true;
+                }
+
+                PlayerState status;
+                try {
+                    status = PlayerState.valueOf(args[1].toUpperCase());
+                } catch (IllegalArgumentException e) {
+                    player.sendMessage("§cInvalid status. Usage: /sc player status <STATUS>");
+                    return true;
+                }
+                gamePlayer.setState(status);
+                player.sendMessage("§aSetting status to " + status);
+            }
         }
 
         return false;
@@ -110,19 +132,26 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        ArrayList<String> options = new ArrayList<>();
+        ArrayList<String> completions = new ArrayList<>();
         if (args.length == 1) {
-
-            ArrayList<String> completions = new ArrayList<>();
-            ArrayList<String> options = new ArrayList<>();
             options.add("reset");
             options.add("info");
             options.add("revive");
-
-            StringUtil.copyPartialMatches(args[0], options, completions);
-            Collections.sort(completions);
-            return completions;
+            options.add("status");
+        } else if (args.length == 2) {
+            if (args[0].equals("status")) {
+                for (PlayerState state : PlayerState.values())
+                    options.add(state.name());
+            }
         }
-        return null;
+
+        if (options.isEmpty())
+            return null;
+
+        StringUtil.copyPartialMatches(args[0], options, completions);
+        Collections.sort(completions);
+        return completions;
     }
 
     private void resetPlayer(Player player) {

@@ -23,7 +23,10 @@ import fr.bytebroth.shotcave.manager.WeaponConfigManager;
 import fr.bytebroth.shotcave.object.collectible.Collectible;
 import fr.bytebroth.shotcave.object.collectible.CollectibleItemStack;
 import fr.bytebroth.shotcave.object.weapon.WeaponSlot;
-import org.bukkit.*;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.type.Switch;
 import org.bukkit.entity.Item;
@@ -186,7 +189,7 @@ public class GamePlayerEvent implements Listener {
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
         if (gamePlayer == null)
             return;
-        if (gamePlayer.isGhost()) {
+        if (gamePlayer.isDead()) {
             event.setCancelled(true);
             return;
         }

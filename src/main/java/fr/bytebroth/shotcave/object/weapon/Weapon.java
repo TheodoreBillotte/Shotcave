@@ -190,7 +190,7 @@ public abstract class Weapon implements IWeapon {
                 IGamePlayer player = GameManager.getGamePlayerStatic(p);
                 if (player == null)
                     return false;
-                return !(attacker instanceof IGamePlayer) && !player.isGhost();
+                return !(attacker instanceof IGamePlayer) && player.isAlive();
             }
 
             if (victim instanceof Projectile)

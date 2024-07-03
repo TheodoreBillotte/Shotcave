@@ -108,7 +108,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
             double playerReviveBeginning = entry.getValue();
             IGamePlayer reviver = entry.getKey();
 
-            if (playerReviveBeginning != -1L && reviver != null && !reviver.isGhost()) {
+            if (playerReviveBeginning != -1L && reviver != null && !reviver.isDead()) {
                 hasPlayerReviving = true;
                 double reviveProgress = System.currentTimeMillis() - playerReviveBeginning;
                 String reviveProgressBar = UIManager.getBar(reviveProgress, getReviveTimeMillis(reviver), 30);

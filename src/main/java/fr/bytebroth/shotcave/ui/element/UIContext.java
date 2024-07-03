@@ -1,7 +1,6 @@
 package fr.bytebroth.shotcave.ui.element;
 
 import fr.bytebroth.shotcave.tool.DataContainer;
-import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.tool.Recti;
 import fr.bytebroth.shotcave.ui.UIManager;
 import org.bukkit.Bukkit;

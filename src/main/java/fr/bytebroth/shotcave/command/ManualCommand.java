@@ -8,7 +8,6 @@ import fr.bytebroth.shotcave.object.entity.module.actions.EquipmentEntityModule;
 import fr.bytebroth.shotcave.tool.Configs;
 import fr.bytebroth.shotcave.tool.GameMath;
 import fr.bytebroth.shotcave.tool.ItemUtil;
-import fr.bytebroth.shotcave.tool.LoggerUtil;
 import fr.bytebroth.shotcave.translation.Text;
 import fr.bytebroth.shotcave.ui.element.*;
 import org.bukkit.Material;
@@ -23,7 +22,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
-import javax.tools.JavaCompiler;
 import java.util.Random;
 import java.util.function.Function;
 

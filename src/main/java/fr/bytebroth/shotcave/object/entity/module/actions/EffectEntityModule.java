@@ -5,7 +5,7 @@ import fr.bytebroth.shotcave.api.object.entity.module.GameEntityModule;
 import fr.bytebroth.shotcave.variables.ConfigurationContext;
 import fr.bytebroth.shotcave.variables.VariablesPackage;
 import fr.bytebroth.shotcave.variables.types.IntResult;
-import net.minecraft.util.Tuple;
+import fr.bytebroth.shotcave.tool.Tuple;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;

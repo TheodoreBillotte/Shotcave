@@ -267,7 +267,7 @@ public class GamePlayerEvent implements Listener {
 
         ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
         MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
-        IRoom room = level.getRooms()[RoomType.DOOR_OPEN.ordinal()].get(0);
+        IRoom room = level.getRooms()[RoomType.DOOR_OPEN.ordinal()].getFirst();
 
         int rotation = getRotation(relativePos, mazeInfo);
         dungeonLoc.setY(info.entrance().y);

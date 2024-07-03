@@ -6,7 +6,7 @@ import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGameLivingEntity;
 import fr.bytebroth.shotcave.api.object.weapons.IWeapon;
 import fr.bytebroth.shotcave.manager.GameManager;
-import net.minecraft.util.Tuple;
+import fr.bytebroth.shotcave.tool.Tuple;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.World;

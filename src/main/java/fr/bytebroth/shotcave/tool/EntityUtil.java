@@ -5,9 +5,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.*;
 import org.joml.Vector2d;
 
 import javax.annotation.Nullable;
@@ -137,6 +135,12 @@ public class EntityUtil {
             net.minecraft.world.entity.EntityType.ITEM_DISPLAY,
             net.minecraft.world.entity.EntityType.SNIFFER,
             net.minecraft.world.entity.EntityType.TEXT_DISPLAY,
+            net.minecraft.world.entity.EntityType.BREEZE,
+            net.minecraft.world.entity.EntityType.WIND_CHARGE,
+            net.minecraft.world.entity.EntityType.BREEZE_WIND_CHARGE,
+            net.minecraft.world.entity.EntityType.ARMADILLO,
+            net.minecraft.world.entity.EntityType.BOGGED,
+            net.minecraft.world.entity.EntityType.OMINOUS_ITEM_SPAWNER,
             net.minecraft.world.entity.EntityType.FISHING_BOBBER,
             net.minecraft.world.entity.EntityType.LIGHTNING_BOLT,
             net.minecraft.world.entity.EntityType.PLAYER,

@@ -221,7 +221,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         GameEntityModuleManager.addModuleStatic("var", VariableEntityModule.class);
         GameEntityModuleManager.addModuleStatic("random", RandomEntityModule.class);
         GameEntityModuleManager.addModuleStatic("delay", DelayEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("climbless", ClimblessEntityModule.class);
         GameEntityModuleManager.addModuleStatic("size", SizeEntityModule.class);
         GameEntityModuleManager.addModuleStatic("color", ColorableEntityModule.class);
         GameEntityModuleManager.addModuleStatic("bee", BeeEntityModule.class);

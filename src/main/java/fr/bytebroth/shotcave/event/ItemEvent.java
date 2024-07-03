@@ -125,7 +125,7 @@ public class ItemEvent implements Listener {
 
         // Check if player is not ghost
         IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
-        if (gamePlayer != null && gamePlayer.isGhost()) {
+        if (gamePlayer == null || gamePlayer.isGhost()) {
             event.setCancelled(true);
             return;
         }

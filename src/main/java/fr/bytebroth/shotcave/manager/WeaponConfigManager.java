@@ -76,12 +76,11 @@ public class WeaponConfigManager implements IWeaponConfigManager {
         weapons.clear();
         for (String id : config.getKeys(false)) {
             ConfigurationSection configSection = config.getConfigurationSection(id);
-            Weapon weapon;
             if (configSection == null)
                 continue;
 
             String categoryString = configSection.getString("category", "");
-            weapon = switch (categoryString) {
+            Weapon weapon = switch (categoryString) {
                 case "raycast" -> new RaycastGun(configSection);
                 case "projectile" -> new ProjectileGun(configSection);
                 case "summoner" -> new SummonerGun(configSection);

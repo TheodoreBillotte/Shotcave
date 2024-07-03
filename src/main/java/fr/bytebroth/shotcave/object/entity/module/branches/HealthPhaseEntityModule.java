@@ -8,9 +8,9 @@ import fr.bytebroth.shotcave.api.object.entity.IGameLivingEntity;
 import fr.bytebroth.shotcave.api.object.entity.module.GameEntityUpdateModule;
 import fr.bytebroth.shotcave.object.entity.module.tools.ModuleContainer;
 import fr.bytebroth.shotcave.tool.LoggerUtil;
+import fr.bytebroth.shotcave.tool.Tuple;
 import fr.bytebroth.shotcave.variables.ConfigurationContext;
 import fr.bytebroth.shotcave.variables.VariablesPackage;
-import net.minecraft.util.Tuple;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;

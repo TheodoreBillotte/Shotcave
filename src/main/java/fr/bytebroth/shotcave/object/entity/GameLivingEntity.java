@@ -295,8 +295,10 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public void updateEffects() {
-        for (int i = getEffects().size()-1; i >= 0; i--) {
-            GameEffectInstance effectInst = getEffects().get(i);
+        List<GameEffectInstance> effects = List.copyOf(getEffects());
+
+        for (int i = effects.size()-1; i >= 0; i--) {
+            GameEffectInstance effectInst = effects.get(i);
             GameEffect effect = effectInst.getEffect();
 
             long timeElapsed = System.currentTimeMillis() - effectInst.getStartTime();
@@ -404,7 +406,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     @Override
     public void forAllTotalElements(Consumer<Element> consumer) {
         HashSet<Element> alreadySeen = new HashSet<>();
-        for (GameEffectInstance effect: getEffects()) {
+        for (GameEffectInstance effect: List.copyOf(getEffects())) {
             for (Element element: effect.getEffect().getElements()) {
                 if (!alreadySeen.contains(element)) {
                     consumer.accept(element);

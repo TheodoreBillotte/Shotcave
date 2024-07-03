@@ -42,15 +42,14 @@ public class ShopDisplay {
         World world = loc.getWorld();
         assert world != null;
 
-        Location bufferLoc = new Location(loc.getWorld(), 0, 30000, 0);
-        ArrayList<IGameEntity> items = lootTable.dropRandomItems(game, bufferLoc, false);
+        ArrayList<IGameEntity> items = lootTable.dropRandomItems(game, loc, false);
         Item item;
         if (items.isEmpty()) {
-            item = world.dropItem(bufferLoc, new ItemStack(Material.BARRIER));
+            item = world.dropItem(loc, new ItemStack(Material.BARRIER));
             LoggerUtil.warning("ShopDisplay.spawn: the loot table '" + lootTable.getName() + "' dropped nothing, defaulting to a barrier item");
         } else {
-            item = (Item) items.get(0).getEntity();
-            for (int i = 2; i < items.size(); i++) {
+            item = (Item) items.getFirst().getEntity();
+            for (int i = 1; i < items.size(); i++) {
                 items.get(i).remove();
             }
         }

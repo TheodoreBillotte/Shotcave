@@ -20,7 +20,7 @@ public class ExplosionConsequence extends ReactionConsequence {
 
     @Override
     public void onReact(IGameConfigurableEntity gameEntity) {
-        Explosion explosion = new Explosion(gameEntity.getGame(), gameEntity, range, damage, playerFriendly);
+        Explosion explosion = new Explosion(gameEntity.getGame(), gameEntity.getEntity().getLocation(), range, damage, playerFriendly);
         explosion.spawn();
     }
 }

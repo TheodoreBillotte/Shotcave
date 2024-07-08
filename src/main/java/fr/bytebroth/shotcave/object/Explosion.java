@@ -5,6 +5,7 @@ import fr.bytebroth.shotcave.api.event.enums.DamageReason;
 import fr.bytebroth.shotcave.api.game.IGame;
 import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGameLivingEntity;
+import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
 import fr.bytebroth.shotcave.api.object.lootcrate.ILootCrate;
 import fr.bytebroth.shotcave.manager.GameManager;
 import fr.bytebroth.shotcave.tool.GameMath;
@@ -92,10 +93,10 @@ public class Explosion {
     }
 
     private boolean canDamage(IGameLivingEntity livingEnt) {
-        if (livingEnt == null || livingEnt == sourceEntity)
+        if (livingEnt == null || livingEnt == sourceEntity || (livingEnt instanceof IGamePlayer && isPlayerFriendly()))
             return false;
 
-        if (sourceEntity == null || playerFriendly)
+        if (sourceEntity == null)
             return true;
         return livingEnt.isDamageInteractionLegal(sourceEntity);
     }

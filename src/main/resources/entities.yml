@@ -92,7 +92,7 @@ TNTZombie:
           name: "exploded"
           value: "true"
         explosion:
-          friendly-fire: true
+          player-friendly: false
           damage: 15
           range: 4
   on-damaged:
@@ -803,7 +803,7 @@ DynamiteEntity:
     delay:
       cooldown: "{rng_10,30}"
       explosion:
-        friendly-fire: false
+        player-friendly: true
         damage: 20
         range: 5
       remove: true

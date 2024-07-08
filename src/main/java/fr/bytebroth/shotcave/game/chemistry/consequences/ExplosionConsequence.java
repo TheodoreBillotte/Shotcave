@@ -8,19 +8,19 @@ import org.bukkit.configuration.ConfigurationSection;
 public class ExplosionConsequence extends ReactionConsequence {
     private final double range;
     private final double damage;
-    private final boolean isPlayerFriendly;
+    private final boolean playerFriendly;
 
     public ExplosionConsequence(ConfigurationSection config) {
         super(config);
 
         this.range = config.getDouble("range", 5);
         this.damage = config.getDouble("damage", 20);
-        this.isPlayerFriendly = config.getBoolean("player-friendly", false);
+        this.playerFriendly = config.getBoolean("player-friendly", false);
     }
 
     @Override
     public void onReact(IGameConfigurableEntity gameEntity) {
-        Explosion explosion = new Explosion(gameEntity.getGame(), gameEntity.getEntity().getLocation(), range, damage, !isPlayerFriendly);
+        Explosion explosion = new Explosion(gameEntity.getGame(), gameEntity, range, damage, playerFriendly);
         explosion.spawn();
-    };
+    }
 }

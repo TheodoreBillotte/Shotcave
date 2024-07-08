@@ -27,32 +27,32 @@ public class Explosion {
     private final double range;
     private final double damage;
     private final List<GameEffectParameters> effects;
-    private final boolean friendlyFire;
+    private final boolean playerFriendly;
 
-    public Explosion(IGame game, Location explosionLoc, double range, double damage, boolean friendlyFire) {
-        this(game, explosionLoc, null, range, damage, friendlyFire);
+    public Explosion(IGame game, Location explosionLoc, double range, double damage, boolean playerFriendly) {
+        this(game, explosionLoc, null, range, damage, playerFriendly);
     }
 
     public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean playerFriendly) {
         this(game, entity, range, damage, playerFriendly, new ArrayList<>());
     }
 
-    public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean friendlyFire, List<GameEffectParameters> effects) {
-        this(game, entity.getEntity().getLocation(), entity, range, damage, friendlyFire, effects);
+    public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean playerFriendly, List<GameEffectParameters> effects) {
+        this(game, entity.getEntity().getLocation(), entity, range, damage, playerFriendly, effects);
     }
 
-    public Explosion(IGame game, @NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage, boolean friendlyFire) {
-        this(game, explosionLoc, sourceEntity, range, damage, friendlyFire, new ArrayList<>());
+    public Explosion(IGame game, @NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage, boolean playerFriendly) {
+        this(game, explosionLoc, sourceEntity, range, damage, playerFriendly, new ArrayList<>());
     }
 
     public Explosion(IGame game, @NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage,
-                     boolean friendlyFire, List<GameEffectParameters> effects) {
+                     boolean playerFriendly, List<GameEffectParameters> effects) {
         this.game = game;
         this.explosionLoc = explosionLoc;
         this.sourceEntity = sourceEntity;
         this.range = range;
         this.damage = damage;
-        this.friendlyFire = friendlyFire;
+        this.playerFriendly = playerFriendly;
         this.effects = effects;
     }
 
@@ -95,7 +95,7 @@ public class Explosion {
         if (livingEnt == null || livingEnt == sourceEntity)
             return false;
 
-        if (sourceEntity == null || friendlyFire)
+        if (sourceEntity == null || playerFriendly)
             return true;
         return livingEnt.isDamageInteractionLegal(sourceEntity);
     }
@@ -140,7 +140,7 @@ public class Explosion {
         return explosionLoc;
     }
 
-    public boolean isFriendlyFire() {
-        return friendlyFire;
+    public boolean isPlayerFriendly() {
+        return playerFriendly;
     }
 }

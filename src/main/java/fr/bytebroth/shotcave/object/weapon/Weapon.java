@@ -37,11 +37,22 @@ public abstract class Weapon implements IWeapon {
     private String id;
     private String name; // This doesn't seem to be used, remove?
     private String description;
+
     private double damage;
     private double knockback;
     private int cooldown;
     private double speed;
     private double attackSpeed;
+    private double sneakSpeed;
+    private double kbResistance; // entity and explosion
+    private double scale;
+    private double stepHeight;
+    private double gravity;
+    private double jumpStrength;
+    private double burnTime;
+    private double reach;
+
+
     private ArrayList<String> lore;
     private ArrayList<Element> elements;
     private ArrayList<GameEffectParameters> effects;
@@ -76,6 +87,14 @@ public abstract class Weapon implements IWeapon {
         this.cooldown = section.getInt("cooldown", 1);
         this.speed = section.getDouble("speed", 0.0d);
         this.attackSpeed = section.getDouble("attack-speed", -1.0d);
+        this.sneakSpeed = section.getDouble("sneak-speed", 0.0d);
+        this.kbResistance = section.getDouble("knockback-resistance", 0.0d);
+        this.scale = section.getDouble("scale", 0.0d);
+        this.stepHeight = section.getDouble("step-height", 0.0d);
+        this.gravity = section.getDouble("gravity", 0.00d);
+        this.jumpStrength = section.getDouble("jump-strength", 0.0d);
+        this.burnTime = section.getDouble("burn-time", 0.0d);
+        this.reach = section.getDouble("reach", 0.0d);
 
         this.elements = ChemistryManager.getElementsStatic(section.getStringList("elements"));
         this.effects = ChemistryManager.buildEffectParameterList(section.getConfigurationSection("effects"));
@@ -99,6 +118,33 @@ public abstract class Weapon implements IWeapon {
         if (speed != 0)
             itemBuilder.setSpeed(speed * 0.2);
 
+        if (attackSpeed != 0)
+            itemBuilder.setAttackSpeed(attackSpeed);
+
+        if (sneakSpeed != 0)
+            itemBuilder.setSneakSpeed(sneakSpeed);
+
+        if (kbResistance != 0)
+            itemBuilder.setKnockbackResistance(kbResistance);
+
+        if (scale != 0)
+            itemBuilder.setScale(scale);
+
+        if (stepHeight != 0)
+            itemBuilder.setStepHeight(stepHeight);
+
+        if (gravity != 0)
+            itemBuilder.setGravity(gravity);
+
+        if (jumpStrength != 0)
+            itemBuilder.setJumpStrength(jumpStrength);
+
+        if (burnTime != 0)
+            itemBuilder.setBurnTime(burnTime);
+
+        if (reach != 0)
+            itemBuilder.setReach(reach);
+
         // FIXME: this is ugly but I can't find a better way to assign melee properties, change later if needed
         if (configSection.contains("category")) {
             String category = configSection.getString("category");
@@ -108,6 +154,9 @@ public abstract class Weapon implements IWeapon {
 
                 if (this.getAttackSpeed() != 0)
                     itemBuilder.setAttackSpeed(this.getAttackSpeed());
+
+                if (this.getKnockback() != 0)
+                    itemBuilder.setKnockback(this.getKnockback());
             }
         }
 

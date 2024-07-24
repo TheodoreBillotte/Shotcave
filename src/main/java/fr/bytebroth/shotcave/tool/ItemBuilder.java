@@ -1,8 +1,10 @@
 package fr.bytebroth.shotcave.tool;
 
+import fr.bytebroth.shotcave.Shotcave;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.ConfigurationSection;
@@ -33,6 +35,15 @@ public class ItemBuilder {
     private double damage;
     private double attackSpeed;
     private double speed;
+    private double sneakSpeed;
+    private double kbResistance; // entity and explosion
+    private double knockback;
+    private double scale;
+    private double stepHeight;
+    private double gravity;
+    private double jumpStrength;
+    private double burnTime;
+    private double reach;
 
     public ItemBuilder(ConfigurationSection section) {
         assert section != null;
@@ -45,6 +56,15 @@ public class ItemBuilder {
         speed = 0;
         amount = 1;
         dura = 0;
+        sneakSpeed = -1;
+        kbResistance = -1;
+        knockback = -1;
+        scale = -1;
+        stepHeight = -1;
+        gravity = -1;
+        jumpStrength = -1;
+        burnTime = -1;
+        reach = -1;
 
         if (section.contains("material"))
             material = Material.getMaterial(Objects.requireNonNull(section.getString("material")));
@@ -63,6 +83,33 @@ public class ItemBuilder {
 
         if (section.contains("max-health"))
             maxHealth = section.getDouble("max-health");
+
+        if (section.contains("sneak-speed"))
+            sneakSpeed = section.getDouble("sneak-speed");
+
+        if (section.contains("knockback-resistance"))
+            kbResistance = section.getDouble("knockback-resistance");
+
+        if (section.contains("knockback"))
+            knockback = section.getDouble("knockback");
+
+        if (section.contains("scale"))
+            scale = section.getDouble("scale");
+
+        if (section.contains("step-height"))
+            stepHeight = section.getDouble("step-height");
+
+        if (section.contains("gravity"))
+            gravity = section.getDouble("gravity");
+
+        if (section.contains("jump-strength"))
+            jumpStrength = section.getDouble("jump-strength");
+
+        if (section.contains("burn-time"))
+            burnTime = section.getDouble("burn-time");
+
+        if (section.contains("reach"))
+            reach = section.getDouble("reach");
 
         if (section.contains("lore"))
             lore.addAll(section.getStringList("lore"));
@@ -129,33 +176,78 @@ public class ItemBuilder {
         meta.setLore(lore);
 
         if (damage != -1) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Damage", damage, AttributeModifier.Operation.ADD_NUMBER);
+            AttributeModifier modifier = new AttributeModifier(getKey("damage"), damage, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
             meta.addAttributeModifier(Attribute.GENERIC_ATTACK_DAMAGE, modifier);
         }
 
         if (attackSpeed > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Attack Speed", attackSpeed, AttributeModifier.Operation.ADD_NUMBER);
+            AttributeModifier modifier = new AttributeModifier(getKey("attack-speed"), attackSpeed, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
             meta.addAttributeModifier(Attribute.GENERIC_ATTACK_SPEED, modifier);
         }
 
         if (speed > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Speed", speed, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot());
+            AttributeModifier modifier = new AttributeModifier(getKey("speed"), speed, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
             meta.addAttributeModifier(Attribute.GENERIC_MOVEMENT_SPEED, modifier);
         }
 
         if (defense > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defense", defense, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot());
+            AttributeModifier modifier = new AttributeModifier(getKey("defense"), defense, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
             meta.addAttributeModifier(Attribute.GENERIC_ARMOR, modifier);
         }
 
         if (defenseToughness > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Defense Toughness", defenseToughness, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot());
+            AttributeModifier modifier = new AttributeModifier(getKey("defense-toughness"), defenseToughness, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
             meta.addAttributeModifier(Attribute.GENERIC_ARMOR_TOUGHNESS, modifier);
         }
 
         if (maxHealth > 0) {
-            AttributeModifier modifier = new AttributeModifier(UUID.randomUUID(), "Max Health", maxHealth, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot());
+            AttributeModifier modifier = new AttributeModifier(getKey("max-health"), maxHealth, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
             meta.addAttributeModifier(Attribute.GENERIC_MAX_HEALTH, modifier);
+        }
+
+        if (sneakSpeed != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("sneak-speed"), sneakSpeed, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.GENERIC_MOVEMENT_SPEED, modifier);
+        }
+
+        if (kbResistance != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("knockback-resistance"), kbResistance, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.GENERIC_KNOCKBACK_RESISTANCE, modifier);
+        }
+
+        if (knockback != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("knockback"), knockback, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.GENERIC_ATTACK_KNOCKBACK, modifier);
+        }
+
+        if (scale != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("scale"), scale, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.GENERIC_SCALE, modifier);
+        }
+
+        if (stepHeight != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("step-height"), stepHeight, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.GENERIC_STEP_HEIGHT, modifier);
+        }
+
+        if (gravity != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("gravity"), gravity, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.GENERIC_GRAVITY, modifier);
+        }
+
+        if (jumpStrength != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("jump-strength"), jumpStrength, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.GENERIC_JUMP_STRENGTH, modifier);
+        }
+
+        if (burnTime != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("burn-time"), burnTime, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.GENERIC_BURNING_TIME, modifier);
+        }
+
+        if (reach != -1) {
+            AttributeModifier modifier = new AttributeModifier(getKey("reach"), reach, AttributeModifier.Operation.ADD_NUMBER, item.getType().getEquipmentSlot().getGroup());
+            meta.addAttributeModifier(Attribute.PLAYER_ENTITY_INTERACTION_RANGE, modifier);
         }
 
         for (Map.Entry<Enchantment, Integer> entry : enchants.entrySet()) {
@@ -199,6 +291,10 @@ public class ItemBuilder {
 
         item.setItemMeta(meta);
         return item;
+    }
+
+    private NamespacedKey getKey(String key) {
+        return new NamespacedKey(Shotcave.instance, key);
     }
 
     public String getName() {
@@ -312,6 +408,51 @@ public class ItemBuilder {
 
     public ItemBuilder setmaxHealth(double maxHealth) {
         this.maxHealth = maxHealth;
+        return this;
+    }
+
+    public ItemBuilder setSneakSpeed(double sneakSpeed) {
+        this.sneakSpeed = sneakSpeed;
+        return this;
+    }
+
+    public ItemBuilder setKnockbackResistance(double kbResistance) {
+        this.kbResistance = kbResistance;
+        return this;
+    }
+
+    public ItemBuilder setKnockback(double knockback) {
+        this.knockback = knockback;
+        return this;
+    }
+
+    public ItemBuilder setScale(double scale) {
+        this.scale = scale;
+        return this;
+    }
+
+    public ItemBuilder setStepHeight(double stepHeight) {
+        this.stepHeight = stepHeight;
+        return this;
+    }
+
+    public ItemBuilder setGravity(double gravity) {
+        this.gravity = gravity;
+        return this;
+    }
+
+    public ItemBuilder setJumpStrength(double jumpStrength) {
+        this.jumpStrength = jumpStrength;
+        return this;
+    }
+
+    public ItemBuilder setBurnTime(double burnTime) {
+        this.burnTime = burnTime;
+        return this;
+    }
+
+    public ItemBuilder setReach(double reach) {
+        this.reach = reach;
         return this;
     }
 }

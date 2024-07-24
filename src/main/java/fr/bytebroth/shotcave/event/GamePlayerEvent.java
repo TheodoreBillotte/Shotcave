@@ -108,7 +108,15 @@ public class GamePlayerEvent implements Listener {
         Material blockType = event.getClickedBlock().getType();
         if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && (
                 blockType.equals(Material.CAVE_VINES) || blockType.equals(Material.CAVE_VINES_PLANT) ||
-                blockType.equals(Material.BARREL)
+                blockType.equals(Material.BARREL) || blockType.equals(Material.CHEST) || blockType.equals(Material.ENDER_CHEST) ||
+                blockType.equals(Material.FURNACE) || blockType.equals(Material.BLAST_FURNACE) || blockType.equals(Material.SMOKER) ||
+                blockType.equals(Material.CRAFTING_TABLE) || blockType.equals(Material.ENCHANTING_TABLE) || blockType.equals(Material.ANVIL) ||
+                blockType.equals(Material.CHIPPED_ANVIL) || blockType.equals(Material.DAMAGED_ANVIL) || blockType.equals(Material.GRINDSTONE) ||
+                blockType.equals(Material.SMITHING_TABLE) || blockType.equals(Material.BREWING_STAND) || blockType.equals(Material.BEACON) ||
+                blockType.equals(Material.BELL) || blockType.equals(Material.CAMPFIRE) || blockType.equals(Material.SOUL_CAMPFIRE) ||
+                blockType.equals(Material.LOOM) || blockType.equals(Material.COMPOSTER) || blockType.equals(Material.CARTOGRAPHY_TABLE) ||
+                blockType.equals(Material.FLETCHING_TABLE) || blockType.equals(Material.STONECUTTER) || blockType.equals(Material.LECTERN) ||
+                blockType.equals(Material.JUKEBOX) || blockType.equals(Material.DECORATED_POT)
         )) {
             event.setCancelled(true);
         }

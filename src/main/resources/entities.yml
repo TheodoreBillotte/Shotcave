@@ -1515,6 +1515,7 @@ BeeQueen:
   hp: 400
   entity-type: BEE
   knockback: 0
+  scale: 2
   icon:
     type: ITEM
     material: PLAYER_HEAD
@@ -1552,7 +1553,7 @@ BeeSwarm:
   hp: 25
   speed: 2
   entity-type: BEE
-  is-baby: true
+  is-baby: false
   knockback: 0.3
 
   icon:

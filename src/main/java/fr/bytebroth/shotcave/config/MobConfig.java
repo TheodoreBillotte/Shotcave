@@ -40,6 +40,14 @@ public class MobConfig implements IMobConfig {
     private final double health;
     private final boolean isInvulnerable;
     private final double speed;
+    private final double kbResistance;
+    private final double knockback;
+    private final double scale;
+    private final double stepHeight;
+    private final double jumpStrength;
+    private final double gravity;
+    private final double burnTime;
+
     private final String name;
     private final String id;
     private final EntityType entityType;
@@ -49,7 +57,6 @@ public class MobConfig implements IMobConfig {
     private final boolean isInvisible;
     private final boolean hasAI;
     private final LootTableContainer lootTable;
-    private final double knockback;
     private final String passengerId;
     private final boolean showHP;
     private final boolean showHPAfterDamage;
@@ -78,6 +85,12 @@ public class MobConfig implements IMobConfig {
         this.speed = config.getDouble("speed", 1.0);
         this.knockback = config.getDouble("knockback", .4);
         this.range = config.getDouble("range", 30.0);
+        this.kbResistance = config.getDouble("knockback-resistance", 0.0);
+        this.scale = config.getDouble("scale", 1.0);
+        this.stepHeight = config.getDouble("step-height", 0.6);
+        this.jumpStrength = config.getDouble("jump-strength", 0.42);
+        this.gravity = config.getDouble("gravity", 0.08);
+        this.burnTime = config.getDouble("burn-time", 0.0);
 
         this.isInvulnerable = config.getBoolean("is-invulnerable", false);
         this.isBaby = config.getBoolean("is-baby", false);
@@ -243,6 +256,12 @@ public class MobConfig implements IMobConfig {
         gameLivingEntity.setKnockback(knockback);
         gameLivingEntity.setRange(range);
         gameLivingEntity.setShowHealth(showHP);
+        gameLivingEntity.setKnockbackResistance(kbResistance);
+        gameLivingEntity.setScale(scale);
+        gameLivingEntity.setStepHeight(stepHeight);
+        gameLivingEntity.setJumpStrength(jumpStrength);
+        gameLivingEntity.setGravity(gravity);
+        gameLivingEntity.setBurningTime(burnTime);
 
         // Attack damage
         AttributeInstance attribute = livingEnt.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE);

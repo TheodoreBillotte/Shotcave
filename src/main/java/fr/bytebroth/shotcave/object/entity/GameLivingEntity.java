@@ -36,6 +36,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.attribute.Attributable;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.*;
@@ -62,6 +63,12 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     protected double speed = 0;
     protected double knockback = 0;
     protected double range = 0;
+    protected double kbResistance = 0;
+    protected double scale = 0;
+    protected double stepHeight = 0;
+    protected double gravity = 0;
+    protected double jumpStrength = 0;
+    protected double burningTime = 0;
 
     protected ArrayList<Element> elements = new ArrayList<>();
     protected LootTableContainer lootTable = null;
@@ -118,6 +125,36 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     @Override
+    public double getKnockbackResistance() {
+        return kbResistance;
+    }
+
+    @Override
+    public double getScale() {
+        return scale;
+    }
+
+    @Override
+    public double getStepHeight() {
+        return stepHeight;
+    }
+
+    @Override
+    public double getGravity() {
+        return gravity;
+    }
+
+    @Override
+    public double getJumpStrength() {
+        return jumpStrength;
+    }
+
+    @Override
+    public double getBurningTime() {
+        return burningTime;
+    }
+
+    @Override
     public boolean isShowHealth() {
         return showHealth;
     }
@@ -155,7 +192,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public void setSpeed(double speed) {
-        if (!(entity instanceof LivingEntity mob))
+        if (!(entity instanceof Attributable mob))
             return;
 
         AttributeInstance attribute;
@@ -470,7 +507,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         amount = damageInfo.amount();
 
         damageable.damage(amount);
-        damageable.setLastDamageCause(new EntityDamageEvent(damageable, EntityDamageEvent.DamageCause.CUSTOM, amount));
 
         this.finalApplyDamage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
     }
@@ -687,7 +723,100 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     public void setKnockback(double knockback) {
+        if (!(entity instanceof Attributable mob))
+            return;
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_ATTACK_KNOCKBACK);
+        if (attribute != null)
+            attribute.setBaseValue(knockback);
+        else
+            LoggerUtil.warning("Enemy.setKnockback: no knockback attribute is present");
         this.knockback = knockback;
+    }
+
+    @Override
+    public void setKnockbackResistance(double knockbackResistance) {
+        if (!(entity instanceof Attributable mob))
+            return;
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_KNOCKBACK_RESISTANCE);
+        if (attribute != null)
+            attribute.setBaseValue(knockbackResistance);
+        else
+            LoggerUtil.warning("Enemy.setKnockbackResistance: no knockback resistance attribute is present");
+        this.kbResistance = knockbackResistance;
+    }
+
+    @Override
+    public void setScale(double scale) {
+        if (!(entity instanceof Attributable mob))
+            return;
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_SCALE);
+        if (attribute != null)
+            attribute.setBaseValue(scale);
+        else
+            LoggerUtil.warning("Enemy.setScale: no scale attribute is present");
+        this.scale = scale;
+    }
+
+    @Override
+    public void setStepHeight(double stepHeight) {
+        if (!(entity instanceof Attributable mob))
+            return;
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_STEP_HEIGHT);
+        if (attribute != null)
+            attribute.setBaseValue(stepHeight);
+        else
+            LoggerUtil.warning("Enemy.setStepHeight: no step height attribute is present");
+        this.stepHeight = stepHeight;
+    }
+
+    @Override
+    public void setGravity(double gravity) {
+        if (!(entity instanceof Attributable mob))
+            return;
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_GRAVITY);
+        if (attribute != null)
+            attribute.setBaseValue(gravity);
+        else
+            LoggerUtil.warning("Enemy.setGravity: no gravity attribute is present");
+        this.gravity = gravity;
+    }
+
+    @Override
+    public void setJumpStrength(double jumpStrength) {
+        if (!(entity instanceof Attributable mob))
+            return;
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_JUMP_STRENGTH);
+        if (attribute != null)
+            attribute.setBaseValue(jumpStrength);
+        else
+            LoggerUtil.warning("Enemy.setJumpStrength: no jump strength attribute is present");
+        this.jumpStrength = jumpStrength;
+    }
+
+    @Override
+    public void setBurningTime(double burnTime) {
+        if (!(entity instanceof Attributable mob))
+            return;
+
+        AttributeInstance attribute;
+        attribute = mob.getAttribute(Attribute.GENERIC_BURNING_TIME);
+        if (attribute != null)
+            attribute.setBaseValue(burnTime);
+        else
+            LoggerUtil.warning("Enemy.setBurningTime: no burning time attribute is present");
+        this.burningTime = burnTime;
     }
 
     public void setLootTable(LootTableContainer lootTable) {

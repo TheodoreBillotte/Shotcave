@@ -47,6 +47,12 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
 
     double getHealth();
     double getKnockback();
+    double getKnockbackResistance();
+    double getScale();
+    double getStepHeight();
+    double getGravity();
+    double getJumpStrength();
+    double getBurningTime();
 
     boolean isShowHealth();
 
@@ -62,6 +68,12 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     void setAlive(boolean alive);
     void setElements(ArrayList<Element> elements);
     void setKnockback(double knockback);
+    void setKnockbackResistance(double knockbackResistance);
+    void setScale(double scale);
+    void setStepHeight(double stepHeight);
+    void setGravity(double gravity);
+    void setJumpStrength(double jumpStrength);
+    void setBurningTime(double burnTime);
     void setLootTable(LootTableContainer lootTable);
     void setRange(double range);
 

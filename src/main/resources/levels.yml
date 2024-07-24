@@ -408,6 +408,52 @@ hell_1:
     - hell_boss_1
 
 
+
+hell_1_debug:
+  world: hell
+  world-level-name: "4-1"
+
+  generation:
+    dungeon-rooms: 2
+    room-size: 6
+    room-height: 16
+    branch-spawn-chance: 20
+    branch-length: 3
+    main-rotation-chance: 25
+    branch-rotation-chance: 15 # 50
+    boss-room-size: 3
+    main-width: 1
+    branch-width: 1
+    generator-type: SNAKE
+
+  mob-spawn-protection: 2 # rooms around the entrance
+  floors:
+    1:
+      mob-spawn-chance: 15 # 3
+      mobs:
+        MagmaCube: 40
+        BurningSkeletonWeak: 4
+    2:
+      mob-spawn-chance: 6 # 3
+      mobs:
+        Hoglin: 20
+        HoglinJockey: 10
+        BatEnemy: 10
+
+  mob-spawn-chance: 6 # 3
+  boss: BeeQueen
+
+  wall-pattern: PERLIN_NOISE
+  wall-blocks:
+    - NETHERRACK
+    - SOUL_SOIL
+    - SMOOTH_BASALT
+
+  rooms:
+    - hell
+    - hell_boss_1
+
+
 hell_2:
   world: hell
   world-level-name: "4-2"

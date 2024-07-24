@@ -1868,7 +1868,7 @@ SpongeBoss:
   time-phases:
     phase-delay: 60
     Rise:
-      boss-room-water-level:
+      boss-room-liquid-level:
         level: 11
         duration: 60
     SpawnGuardians:
@@ -1906,7 +1906,78 @@ SpongeBoss:
 
     Fall:
       size: 6
-      boss-room-water-level:
+      boss-room-liquid-level:
+        level: 0
+        duration: 60
+
+    SpawnDrowned:
+      spawn:
+        mob-id: MinionDrowned
+        amount: "{rng_4,6}"
+    6secs_nowater:
+      donothing: true
+    9secs_nowater:
+      donothing: true
+    12secs_nowater:
+      donothing: true
+    15secs_nowater:
+      donothing: true
+    SpawnDrowned2:
+      spawn:
+        mob-id: MinionDrownedShort
+        amount: "{rng_4,6}"
+    21secs_nowater:
+      donothing: true
+    24secs_nowater:
+      donothing: true
+    27secs_nowater:
+      donothing: true
+    30secs_nowater:
+      donothing: true
+
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: ZombieMinerHead
+
+
+MagmaCubeBoss:
+  hp: 500
+  entity-type: MAGMA_CUBE
+  has-ai: false
+  show-hp: true
+  damage: 0
+  speed: 0
+  knockback: 0
+  is-enemy: true
+  loot-id: loot-generic
+  size: 5
+  is-headshottable: false
+  can-drown: false
+  on-ground:
+    x: 0
+    y: 3
+    z: 0
+  following-block-display:
+    material: SPONGE
+    offset:
+      x: 0
+      y: 0
+      z: 0
+  time-phases:
+    phase-delay: 60
+    Rise:
+      boss-room-liquid-level:
+        level: 11
+        duration: 60
+    SpawnGuardians:
+      size: 4
+      spawn:
+        mob-id: MinionGuardian
+        amount: "{rng_6,8}"
+    Fall:
+      size: 6
+      boss-room-liquid-level:
         level: 0
         duration: 60
 

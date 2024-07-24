@@ -124,3 +124,36 @@ debug:
         type: WEAPON
         weapon-type: DebugGun
 
+debug_hell:
+  world: flat
+  dungeon-height: 120
+
+  min-players: 1
+  max-players: 4
+
+  lobby:
+    spawn-offset:
+      x: 35.5
+      y: 1.5
+      z: 24.5
+      yaw: 90
+    rooms: lobby
+  dungeon-size: 400
+  levels:
+    - hell_1_debug
+  max-weapons: 3
+  regeneration: false
+  friendly-fire: false
+  glowing: true
+  difficulty:
+    health-multiplier: 0
+    damage-multiplier: 0
+    speed-multiplier: 0
+  equipment:
+    inventory:
+      0:
+        type: WEAPON
+        weapon-type: Knife
+      1:
+        type: WEAPON
+        weapon-type: Darter

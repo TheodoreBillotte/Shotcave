@@ -1185,6 +1185,7 @@ CorruptedMiner:
   hp: 175
   damage: 5
   speed: 1.5
+  scale: 1.5
   knockback: 0.1
   icon:
     type: ITEM

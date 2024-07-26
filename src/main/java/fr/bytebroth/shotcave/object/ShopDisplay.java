@@ -113,8 +113,6 @@ public class ShopDisplay {
             return false;
         }
 
-        itemData.setBoolean("is-sold", true);
-
         GamePlayerBuyEvent event = new GamePlayerBuyEvent(gameBuyer, item, price);
         Bukkit.getPluginManager().callEvent(event);
         if (event.isCancelled()) return false;
@@ -126,6 +124,7 @@ public class ShopDisplay {
 
         game.subMoney(price);
 
+        itemData.setBoolean("is-sold", true);
         item.setItemStack(new ItemStack(Material.LIGHT_GRAY_DYE));
         ArmorStand nameStand = getArmorStand(itemData, "name-armor-stand-id");
         ArmorStand priceStand = getArmorStand(itemData, "price-armor-stand-id");

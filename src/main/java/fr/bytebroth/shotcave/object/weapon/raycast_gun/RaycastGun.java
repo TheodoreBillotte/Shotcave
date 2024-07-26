@@ -16,8 +16,9 @@ import org.bukkit.inventory.MainHand;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.Random;
+import java.util.*;
 import java.util.function.Predicate;
 
 public class RaycastGun extends Gun {
@@ -30,12 +31,17 @@ public class RaycastGun extends Gun {
     private final double particleSize;
     private final Color particleColor;
 
+    private final double piercing;
+    private final double size;
+
     public RaycastGun(ConfigurationSection section) {
         super(section);
 
         this.range = section.getDouble("range");
         this.rangeRandomness = section.getDouble("range-randomness");
         this.bulletSpeed = section.getDouble("bullet-speed", 0f);
+        this.piercing = section.getDouble("piercing", 1f);
+        this.size = section.getDouble("size", 0.2f);
 
         this.rayParticle = Particle.valueOf(section.getString("particle.type", "REDSTONE").toUpperCase());
         this.particleSpacing = section.getDouble("particle.spacing", 0.1f);
@@ -89,16 +95,36 @@ public class RaycastGun extends Gun {
         double localRange = getRandomRange();
 
         Predicate<Entity> hitCondition = getHitCondition(shooter);
-        RayTraceResult rayTraceResult = world.rayTrace(location, shootDirection, localRange,
-                FluidCollisionMode.NEVER, true, 0.2, hitCondition
-        );
+        List<RayTraceResult> entityResults = new ArrayList<>();
+        Set<UUID> entities = new HashSet<>();
 
-        if (rayTraceResult != null)
-            onRaytraceHit(rayTraceResult, location, shooter);
+        RayTraceResult blockResult = null;
+        RayTraceResult lastResult = null;
+
+        for (int i = 0; i < piercing; i++) {
+            RayTraceResult result = world.rayTrace(location, shootDirection, localRange,
+                    FluidCollisionMode.NEVER, true, size,
+                    (target) -> hitCondition.test(target) && !entities.contains(target.getUniqueId())
+            );
+
+            lastResult = result;
+            if (result == null)
+                break;
+
+            if (result.getHitEntity() != null) {
+                entityResults.add(result);
+                entities.add(result.getHitEntity().getUniqueId());
+            } else {
+                blockResult = result;
+                break;
+            }
+        }
+
+        onRaytraceHit(blockResult, location, shooter, entityResults);
 
         // Particles
-        Location endLocation = getBulletEndLocation(rayTraceResult, location, shootDirection, localRange);
-        double maxDist = (rayTraceResult == null) ? localRange : location.distance(endLocation);
+        Location endLocation = getBulletEndLocation(lastResult, location, shootDirection, localRange);
+        double maxDist = (lastResult == null) ? localRange : location.distance(endLocation);
 
         MainHand hand = (shooter instanceof Player player) ? player.getMainHand() : MainHand.RIGHT;
         Location startLocation = getBulletStartLocation(location, shootDirection, hand);
@@ -154,26 +180,36 @@ public class RaycastGun extends Gun {
         return new Particle.DustOptions(this.particleColor, (float) this.particleSize);
     }
 
-    public void onRaytraceHit(RayTraceResult rayTraceResult, Location startLoc, IGameEntity shooter) {
+    public void onRaytraceHit(@Nullable  RayTraceResult blockResult, Location startLoc, IGameEntity shooter, List<RayTraceResult> entityResults) {
         World world = startLoc.getWorld();
         if (world == null)
             return;
 
-        Block hitBlock = rayTraceResult.getHitBlock();
-        Entity entity = rayTraceResult.getHitEntity();
-        Location hitLocation = rayTraceResult.getHitPosition().toLocation(world);
-        if (hitBlock != null) {
-            // Hit block
-            ILootCrate lootCrate = shooter.getGame().getLootCrate(hitBlock);
-            if (lootCrate != null)
-                lootCrate.open(shooter);
+        if (blockResult != null) {
+            Block hitBlock = blockResult.getHitBlock();
+            Location hitLocation = blockResult.getHitPosition().toLocation(world);
 
-            // Particles & sounds
-            world.spawnParticle(Particle.FALLING_DUST, hitLocation, 8, 0, 0, 0,
-                    hitBlock.getType().createBlockData());
-            Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
-            world.playSound(hitLocation, hitSound, 0.8f, 1f);
-        } else if (entity != null) {
+            if (hitBlock != null) {
+                // Hit block
+                ILootCrate lootCrate = shooter.getGame().getLootCrate(hitBlock);
+                if (lootCrate != null)
+                    lootCrate.open(shooter);
+
+                // Particles & sounds
+                world.spawnParticle(Particle.FALLING_DUST, hitLocation, 8, 0, 0, 0,
+                        hitBlock.getType().createBlockData());
+                Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
+                world.playSound(hitLocation, hitSound, 0.8f, 1f);
+            }
+        }
+
+        for (RayTraceResult entityResult : entityResults) {
+            Entity entity = entityResult.getHitEntity();
+            Location hitLocation = entityResult.getHitPosition().toLocation(world);
+
+            if (entity == null)
+                continue;
+
             // Hit entity
             IGameLivingEntity livingTarget = GameManager.getGameLivingEntityStatic(entity);
 
@@ -214,6 +250,14 @@ public class RaycastGun extends Gun {
 
     public double getParticleSpacing() {
         return particleSpacing;
+    }
+
+    public double getPiercing() {
+        return piercing;
+    }
+
+    public double getSize() {
+        return size;
     }
 }
 

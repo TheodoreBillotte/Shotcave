@@ -6,12 +6,13 @@ import fr.bytebroth.shotcave.object.weapon.raycast_gun.RaycastGun;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.entity.Entity;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.function.Predicate;
 
 public class RaycastTravellingBullet extends BukkitRunnable {
 
@@ -41,6 +42,10 @@ public class RaycastTravellingBullet extends BukkitRunnable {
         private final double range;
         private final RaycastGun weapon;
         private final IGameEntity shooter;
+
+        private final Set<UUID> entities;
+        private final double piercing;
+
         private double distanceTravelled = 0.0;
         private double particleProgress = 0.0;
 
@@ -51,19 +56,42 @@ public class RaycastTravellingBullet extends BukkitRunnable {
             this.range = range;
             this.weapon = weapon;
             this.shooter = shooter;
+
+            this.entities = new HashSet<>();
+            this.piercing = weapon.getPiercing();
         }
 
         public boolean move() {
             double tickVelAmount = weapon.getBulletSpeed() / 20; // Amount to travel during this iteration
             Vector tickVelocity = bulletDir.clone().multiply(tickVelAmount); // Amount to travel during this iteration
 
-            RayTraceResult rayTraceResult = this.world.rayTrace(bulletLoc.clone(), bulletDir.clone(), tickVelAmount,
-                    FluidCollisionMode.NEVER, true, 0.2, weapon.getHitCondition(shooter));
+            Predicate<Entity> hitCondition = weapon.getHitCondition(shooter);
+            List<RayTraceResult> entityResults = new ArrayList<>();
+            RayTraceResult blockResult = null;
 
-            if (rayTraceResult != null) {
-                weapon.onRaytraceHit(rayTraceResult, bulletLoc, shooter);
-                return false;
+            for (int i = 0; i < piercing; i++) {
+                RayTraceResult result = world.rayTrace(bulletLoc.clone(), bulletDir.clone(), tickVelAmount,
+                        FluidCollisionMode.NEVER, true, weapon.getSize(), (target) -> {
+                            if (!hitCondition.test(target) || entities.contains(target.getUniqueId()))
+                                return false;
+                            entities.add(target.getUniqueId());
+                            return true;
+                        }
+                );
+
+                if (result == null)
+                    break;
+
+                if (result.getHitEntity() != null) {
+                    entityResults.add(result);
+                } else {
+                    blockResult = result;
+                    break;
+                }
             }
+
+            weapon.onRaytraceHit(blockResult, bulletLoc, shooter, entityResults);
+
             // Disable particles if they're too close to the eyes
             if (bulletLoc.distanceSquared(shooter.getEntity().getLocation()) >= 0.25 * 0.25)
                 weapon.spawnParticlesLine(bulletLoc, bulletDir.clone(), tickVelAmount, particleProgress);
@@ -71,7 +99,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
             bulletLoc.add(tickVelocity);
             particleProgress = (particleProgress + tickVelAmount) % weapon.getParticleSpacing();
             distanceTravelled += tickVelAmount;
-            return !(distanceTravelled > range);
+            return !(distanceTravelled > range) && piercing > 0 && blockResult == null;
         }
 
         public World getWorld() {

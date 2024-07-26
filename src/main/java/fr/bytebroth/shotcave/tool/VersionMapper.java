@@ -24,8 +24,8 @@ public class VersionMapper {
 
     public static String getNMSVersion()
     {
-        String v = Bukkit.getServer().getClass().getPackage().getName();
-        return v.substring(v.lastIndexOf('.') + 1);
+        String v = Bukkit.getBukkitVersion();
+        return "v" + v.substring(0, v.indexOf("-R")).replace(".", "_") + "_R" + v.substring(v.indexOf("-R0.") + 4, v.indexOf("-SNAPSHOT"));
     }
 
     public static void changeProjectile(Projectile projectile, ItemStack item)
@@ -39,7 +39,8 @@ public class VersionMapper {
 
     public static net.minecraft.world.item.ItemStack itemStackToNMS(ItemStack itemStack) {
         try {
-            return (net.minecraft.world.item.ItemStack) Class.forName("org.bukkit.craftbukkit." + getNMSVersion() + ".inventory.CraftItemStack").getMethod("asNMSCopy", ItemStack.class).invoke(null, itemStack);
+            String className = "org.bukkit.craftbukkit." + getNMSVersion() + ".inventory.CraftItemStack";
+            return (net.minecraft.world.item.ItemStack) Class.forName(className).getMethod("asNMSCopy", ItemStack.class).invoke(null, itemStack);
         } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

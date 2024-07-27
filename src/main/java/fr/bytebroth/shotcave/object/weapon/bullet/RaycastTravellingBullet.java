@@ -44,7 +44,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
         private final IGameEntity shooter;
 
         private final Set<UUID> entities;
-        private final double piercing;
+        private double piercing;
 
         private double distanceTravelled = 0.0;
         private double particleProgress = 0.0;
@@ -69,7 +69,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
             List<RayTraceResult> entityResults = new ArrayList<>();
             RayTraceResult blockResult = null;
 
-            for (int i = 0; i < piercing; i++) {
+            for (int i = 0; i < this.piercing; i++) {
                 RayTraceResult result = world.rayTrace(bulletLoc.clone(), bulletDir.clone(), tickVelAmount,
                         FluidCollisionMode.NEVER, true, weapon.getSize(), (target) -> {
                             if (!hitCondition.test(target) || entities.contains(target.getUniqueId()))
@@ -84,6 +84,7 @@ public class RaycastTravellingBullet extends BukkitRunnable {
 
                 if (result.getHitEntity() != null) {
                     entityResults.add(result);
+                    this.piercing--;
                 } else {
                     blockResult = result;
                     break;

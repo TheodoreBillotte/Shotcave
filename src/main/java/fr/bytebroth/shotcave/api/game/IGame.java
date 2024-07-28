@@ -146,6 +146,9 @@ public interface IGame {
     void stop(boolean instant);
     void levelCleared();
 
+    void levelGenerated();
+    void levelCleaned();
+
     Recti getBossActivationBounds();
     Cuboidi getBossRoomBounds();
     int getBossRoomWaterLevel();

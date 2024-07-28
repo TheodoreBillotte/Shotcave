@@ -3,6 +3,7 @@ package fr.bytebroth.shotcave.command;
 import fr.bytebroth.shotcave.api.game.GameState;
 import fr.bytebroth.shotcave.api.game.IGame;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
+import fr.bytebroth.shotcave.config.PluginConfig;
 import fr.bytebroth.shotcave.game.Game;
 import fr.bytebroth.shotcave.game.GameStructure;
 import fr.bytebroth.shotcave.manager.GameManager;
@@ -255,7 +256,7 @@ public class GameCommand implements CommandExecutor, TabCompleter {
         if (args.length >= 2)
             structure = GameStructure.getStructure(args[1]);
         else
-            structure = GameStructure.getStructure("normal");
+            structure = GameStructure.getStructure(PluginConfig.getConfig().getDefaultGameStructureName());
 
         if (structure == null) {
             player.sendMessage(Text.get("command.game.structure-does-not-exist"));

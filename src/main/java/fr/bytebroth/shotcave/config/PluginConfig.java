@@ -13,6 +13,7 @@ public class PluginConfig {
     private String language;
     private Location lobby;
     private boolean resourcePackEnabled;
+    private boolean clearDungeonOnEnd;
     private String resourcePackURL;
     private String defaultGameStructureName;
     private GameStructure defaultGameStructure = null;
@@ -30,11 +31,13 @@ public class PluginConfig {
         this.resourcePackURL = config.getString("resource-pack-url", "https://github.com/Bytebroth/ShotcaveResourcePack/raw/main/roguelike_pack.zip");
 
         this.defaultGameStructureName = config.getString("default-game-structure", "normal");
+        this.clearDungeonOnEnd = config.getBoolean("clear-dungeon", true);
     }
 
     public static void load() {
         instance = new PluginConfig();
     }
+
     public static PluginConfig getConfig() {
         if (instance == null)
             instance = new PluginConfig();
@@ -54,6 +57,10 @@ public class PluginConfig {
     }
     public String getResourcePackURL() {
         return resourcePackURL;
+    }
+
+    public boolean clearDungeonOnEnd() {
+        return clearDungeonOnEnd;
     }
 
     public String getDefaultGameStructureName() {

@@ -12,7 +12,6 @@ import fr.bytebroth.shotcave.api.generation.rooms.RoomBlockData;
 import fr.bytebroth.shotcave.api.generation.rooms.RoomType;
 import fr.bytebroth.shotcave.manager.GeneratorManager;
 import fr.bytebroth.shotcave.tool.LoggerUtil;
-import fr.bytebroth.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -139,18 +138,26 @@ public class DungeonGenerator implements IDungeonGenerator {
         if (world == null) return null;
 
         ArrayList<Vector2i> roomsToSpawn = new ArrayList<>();
-        for (int z = 0; z < maze.length; z++)
-            for (int x = 0; x < maze.length; x++)
-                if (maze[z][x] != GenerationRoomType.VOID && maze[z][x] != GenerationRoomType.END)
+        for (int z = 0; z < maze.length; z++) {
+            for (int x = 0; x < maze.length; x++) {
+                if (maze[z][x] != GenerationRoomType.VOID && maze[z][x] != GenerationRoomType.END) {
                     if (maze[z][x] == GenerationRoomType.START)
-                        roomsToSpawn.add(0, new Vector2i(x, z));
+                        roomsToSpawn.addFirst(new Vector2i(x, z));
                     else
                         roomsToSpawn.add(new Vector2i(x, z));
+                }
+            }
+        }
 
         Location roomsLoc = location.clone().add(offset);
-        new GenerationScheduler(game, floor, this, roomsToSpawn, maze, roomsLoc, info.bossRoomInfo())
+        new GenerationScheduler(game, this, roomsToSpawn, maze, roomsLoc, info.bossRoomInfo())
                 .runTaskTimer(Shotcave.instance, 0, 1);
         return info;
+    }
+
+    public void clean(IGame game, Location location, Vector offset) {
+        Location loc = location.clone().add(offset);
+        new CleanScheduler(game, this, loc).runTaskTimer(Shotcave.instance, 0, 1);
     }
 
     private int getRoomRotation(GenerationRoomType[][] maze, int i, int j, RoomType type) {
@@ -290,6 +297,47 @@ public class DungeonGenerator implements IDungeonGenerator {
 
         int rotation = (bossRoomInfo.rotation() + 2) % 4;
         spawnRoom(game, spawnedRoom, rotation, dungeonSpawnLoc, bossRoomInfo.pos().x, bossRoomInfo.pos().y);
+    }
+
+    public void cleanRoom(IRoom room, Location location, Vector2i pos) {
+        int x = location.getBlockX();
+        int y = location.getBlockY();
+        int z = location.getBlockZ();
+
+        int roomX = x + pos.x * getRoomSize();
+        int roomZ = z + pos.y * getRoomSize();
+
+        World world = location.getWorld();
+        assert world != null;
+
+
+        int xSize, zSize, ySize;
+        Vector3f size = room == null ? null : room.getSize();
+        if (size == null || size.x == 0 || size.y == 0 || size.z == 0) {
+            xSize = roomSize;
+            zSize = roomSize;
+            ySize = roomHeight;
+        } else {
+            xSize = (int) size.x;
+            zSize = (int) size.z;
+            ySize = (int) size.y;
+        }
+
+        for (int ix = -1; ix < xSize + 1; ix++) {
+            int blockX = roomX + ix;
+
+            for (int iz = -1; iz < zSize + 1; iz++) {
+                int blockZ = roomZ + iz;
+
+                for (int iy = 0; iy < ySize + 1; iy++) {
+                    int blockY = y + iy;
+
+                    Block block = world.getBlockAt(blockX, blockY, blockZ);
+                    if (block.getType() != Material.AIR)
+                        block.setType(Material.AIR, false);
+                }
+            }
+        }
     }
 
     public void spawnWalls(GenerationRoomType[][] maze, Location loc, int i, int j) {
@@ -519,16 +567,14 @@ public class DungeonGenerator implements IDungeonGenerator {
         private final DungeonGenerator generator;
         private final Location roomsLoc;
         private final IGame game;
-        private final int floor;
         private final BossRoomInfo bossRoomInfo;
 
-        public GenerationScheduler(IGame game, int floor, DungeonGenerator generator, ArrayList<Vector2i> roomsToSpawn, GenerationRoomType[][] maze, Location roomsLoc, BossRoomInfo bossRoomInfo) {
+        public GenerationScheduler(IGame game, DungeonGenerator generator, ArrayList<Vector2i> roomsToSpawn, GenerationRoomType[][] maze, Location roomsLoc, BossRoomInfo bossRoomInfo) {
             this.game = game;
             this.generator = generator;
             this.roomsToSpawn = roomsToSpawn;
             this.maze = maze;
             this.roomsLoc = roomsLoc;
-            this.floor = floor;
             this.bossRoomInfo = bossRoomInfo;
         }
 
@@ -536,20 +582,54 @@ public class DungeonGenerator implements IDungeonGenerator {
         public void run() {
             if (roomsToSpawn.isEmpty()) {
                 generator.spawnBossRoom(game, bossRoomInfo, roomsLoc, false);
-                if (floor == 0) {
-                    game.broadcast(Text.get("game.level-generated"));
-                    game.setGenerationDone(true);
-                    if (game.isQueueStart())
-                        game.start();
-                }
+                game.levelGenerated();
                 this.cancel();
                 return;
             }
 
-            Vector2i pos = roomsToSpawn.get(0);
-            roomsToSpawn.remove(0);
+            Vector2i pos = roomsToSpawn.getFirst();
+            roomsToSpawn.removeFirst();
             generator.spawnRoom(game, maze, roomsLoc, pos.x, pos.y);
             generator.spawnWalls(maze, roomsLoc, pos.x, pos.y);
+        }
+    }
+
+    private static class CleanScheduler extends BukkitRunnable {
+
+        private final DungeonGenerator generator;
+        private final Location location;
+        private final IGame game;
+        private final int size;
+        private final int maxPerTick;
+
+        private int x = 0;
+        private int z = 0;
+
+        public CleanScheduler(IGame game, DungeonGenerator generator, Location location) {
+            this.size = (game.getStructure().getDungeonSize() / generator.getRoomSize()) + 1;
+            this.maxPerTick = Math.max(1, 5000 / (generator.getRoomSize() * generator.getRoomSize() * generator.getRoomHeight()));
+            this.generator = generator;
+            this.location = location;
+            this.game = game;
+        }
+
+        @Override
+        public void run() {
+            for (int i = 0; i < maxPerTick; i++) {
+                if (x >= size) {
+                    if (z >= size) {
+                        this.game.levelCleaned();
+                        this.cancel();
+                        return;
+                    }
+                    x = 0;
+                    z++;
+                }
+
+                Vector2i pos = new Vector2i(x, z);
+                this.generator.cleanRoom(null, location, pos);
+                x++;
+            }
         }
     }
 }

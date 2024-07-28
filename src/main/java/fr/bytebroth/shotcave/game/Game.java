@@ -7,6 +7,7 @@ import fr.bytebroth.shotcave.api.generation.BossRoomInfo;
 import fr.bytebroth.shotcave.api.generation.MazeInfo;
 import fr.bytebroth.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.bytebroth.shotcave.api.generation.rooms.GenerationRoomType;
+import fr.bytebroth.shotcave.api.generation.rooms.IRoom;
 import fr.bytebroth.shotcave.api.object.entity.IGameEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGameLivingEntity;
 import fr.bytebroth.shotcave.api.object.entity.IGamePlayer;
@@ -33,11 +34,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector2d;
-import org.joml.Vector3f;
-import org.joml.Vector3i;
+import org.joml.*;
 
+import java.lang.Math;
 import java.util.*;
+import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.logging.Level;
@@ -72,6 +73,10 @@ public class Game implements IGame {
     protected final GameScoreboard scoreboard;
     protected boolean queueStart;
     protected int bossRoomWaterLevel = -1;
+
+    private IRoom lobbyRoom = null;
+
+    private int generatedLevels = 0;
 
     private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
@@ -530,6 +535,12 @@ public class Game implements IGame {
         spectators.remove(gamePlayer);
     }
 
+    public void removeSpectator(IGamePlayer gamePlayer) {
+        if (!spectators.contains(gamePlayer)) return;
+        GameManager.removePlayerStatic(gamePlayer);
+        spectators.remove(gamePlayer);
+    }
+
     public String getName() {
         return this.getHost().getName();
     }
@@ -777,16 +788,21 @@ public class Game implements IGame {
     }
 
     public void restart() {
-        end(true, EndCause.RESTART);
-        generate();
+        Player host = this.host.getPlayer();
+        if (host == null) return;
 
-        this.levelSpawnedMobs = 0;
-        this.remainingMobs = 0;
-        this.queueStart = false;
-        this.generationDone = false;
-        this.money = 0;
-        this.currentLevel = 0;
-        this.state = GameState.WAITING;
+        List<Player> playersToAdd = players.stream().map(IGamePlayer::getPlayer).filter(Objects::nonNull).toList();
+        List<Player> spectatorsToAdd = spectators.stream().map(IGamePlayer::getPlayer).filter(Objects::nonNull).toList();
+
+        Game newGame = new Game(structure, host, true);
+
+        end(true, EndCause.RESTART);
+
+        newGame.generateLevel();
+        newGame.sendCreationMessages(host);
+
+        playersToAdd.forEach(newGame::addPlayer);
+        spectatorsToAdd.forEach(newGame::addSpectator);
     }
 
     public void end(boolean instant, EndCause cause) {
@@ -842,7 +858,47 @@ public class Game implements IGame {
         });
 
         this.progressBossBar.removeAll();
-        GameManager.removeGameStatic(this);
+
+        if (PluginConfig.getConfig().clearDungeonOnEnd()) {
+            for (IGamePlayer gamePlayer : players)
+                GameManager.removePlayerStatic(gamePlayer);
+            for (IGamePlayer gamePlayer : spectators)
+                GameManager.removePlayerStatic(gamePlayer);
+            players.clear();
+            spectators.clear();
+            clearDungeon();
+        } else {
+            GameManager.removeGameStatic(this);
+        }
+    }
+
+    private void clearDungeon() {
+        getLevel().getGenerator().cleanRoom(lobbyRoom, dungeonSpawn, new Vector2i());
+        Location levelLoc = dungeonSpawn.clone();
+
+        for (int i = 0; i < structure.getLevels().size(); i++) {
+            ILevel level = structure.getLevels().get(i);
+            MazeInfo info = generationInfos.get(i);
+
+            levelLoc.setY(info.entrance().y);
+            level.getGenerator().clean(this, levelLoc, info.offset().clone());
+        }
+    }
+
+    public void levelGenerated() {
+        this.generatedLevels++;
+        if (generatedLevels == structure.getLevels().size()) {
+            this.broadcast(Text.get("game.level-generated"));
+            this.generationDone = true;
+            if (this.isQueueStart())
+                this.start();
+        }
+    }
+
+    public void levelCleaned() {
+        this.generatedLevels--;
+        if (this.generatedLevels == 0)
+            GameManager.removeGameStatic(this);
     }
 
     public void victory() {
@@ -1145,6 +1201,7 @@ public class Game implements IGame {
 
     protected void spawnLobby() {
         Lobby lobby = structure.getLobby();
+        this.lobbyRoom = structure.getLobby().getRandomRoom();
         getLevel().getGenerator().spawnRoom(this, lobby.getRandomRoom(), 0, dungeonLoc, 0, 0);
     }
 

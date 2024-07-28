@@ -1,6 +1,7 @@
 language: en
 resource-pack-enabled: true
 resource-pack-url: https://github.com/Bytebroth/ShotcaveResourcePack/raw/main/roguelike_pack.zip
+clear-dungeon: true
 
 default-game-structure: normal
 lobby:

@@ -53,6 +53,9 @@ public interface IDungeonGenerator {
     void spawnWalls(GenerationRoomType[][] maze, Location loc, int i, int j);
     void spawnBarriers(GenerationRoomType[][] maze, Location loc, int i, int j, Material toReplace, Material material);
 
+    void clean(IGame game, Location location, Vector offset);
+    void cleanRoom(IRoom room, Location location, Vector2i pos);
+
     void findNewDir(Vector2i mov);
     void findNewBranchDir(Vector2i mov);
     void rotateLeft(Vector2i mov);

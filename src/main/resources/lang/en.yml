@@ -372,6 +372,7 @@ command:
     not-in-your-game-other: "§cThis player is not in your game."
     already-in-game: "§cYou are already in a game."
     already-in-game-other: "§cThis player is already in a game."
+    wait-before-recreating: "§cPlease wait before creating a new game."
     not-host: "§cYou are not the host of this game."
     not-started: "§cThe game has not started yet."
     cannot-kick-while-running: "§cYou cannot kick a player while the game is running. Use '/shotcave game end' to end the game."

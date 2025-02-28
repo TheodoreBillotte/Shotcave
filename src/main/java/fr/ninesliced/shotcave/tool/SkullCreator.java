@@ -5,6 +5,7 @@ package fr.ninesliced.shotcave.tool;
 
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
+import net.minecraft.world.item.component.ResolvableProfile;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.SkullType;
@@ -262,7 +263,7 @@ public class SkullCreator {
         return Base64.getEncoder().encodeToString(toEncode.getBytes());
     }
 
-    private static GameProfile makeProfile(String b64) {
+    private static ResolvableProfile makeProfile(String b64) {
         // random uuid based on the b64 string
         UUID id = new UUID(
                 b64.substring(b64.length() - 20).hashCode(),
@@ -270,7 +271,7 @@ public class SkullCreator {
         );
         GameProfile profile = new GameProfile(id, "Player");
         profile.getProperties().put("textures", new Property("textures", b64));
-        return profile;
+        return new ResolvableProfile(profile);
     }
 
     private static void mutateBlockState(Skull block, String b64) {

@@ -178,6 +178,7 @@ command:
     not-in-game-other: "§cCe joueur n'est pas dans une partie."
     already-in-game: "§cVous êtes déjà dans une partie."
     already-in-game-other: "§cCe joueur est déjà dans une partie."
+    wait-before-recreating: "§cPlease wait before creating a new game."
     not-host: "§cVous n'êtes pas l'hôte de la partie."
     not-started: "§cLa partie n'a pas encore commencé."
 

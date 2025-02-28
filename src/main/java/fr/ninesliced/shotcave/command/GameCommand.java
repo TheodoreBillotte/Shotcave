@@ -242,13 +242,19 @@ public class GameCommand implements CommandExecutor, TabCompleter {
 
     private void createGame(Player player, String[] args, boolean quickStart) {
         if (args.length < 1) {
-            player.sendMessage(Text.format("command.generic.usage", "/game create <game>"));
+            player.sendMessage(Text.format("command.generic.usage", "/sc game create <game>"));
             return;
         }
 
         IGame game = GameManager.getGameStatic(player);
         if (game != null) {
             player.sendMessage(Text.get("command.game.already-in-game"));
+            return;
+        }
+
+        IGame existingGame = GameManager.getGameStatic(player.getName());
+        if (existingGame != null) {
+            player.sendMessage(Text.get("command.game.wait-before-recreating"));
             return;
         }
 

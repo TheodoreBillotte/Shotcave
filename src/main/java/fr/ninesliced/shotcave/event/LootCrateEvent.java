@@ -1,0 +1,52 @@
+package fr.ninesliced.shotcave.event;
+
+import fr.ninesliced.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
+import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
+import fr.ninesliced.shotcave.manager.GameManager;
+import org.bukkit.Bukkit;
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+
+public class LootCrateEvent implements Listener {
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void opened(PlayerInteractEvent event) {
+        if (!(event.getAction().equals(Action.LEFT_CLICK_BLOCK) || event.getAction().equals(Action.RIGHT_CLICK_BLOCK))) return;
+
+//        Block clickedBlock = event.getClickedBlock(); // For some reason this causes problems (figure out why?)
+        Block clickedBlock = event.getPlayer().getTargetBlockExact(5, FluidCollisionMode.NEVER);
+        if (clickedBlock == null)
+            return;
+
+        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
+        if (gamePlayer == null || gamePlayer.isDead())
+            return;
+
+        IGame game = gamePlayer.getGame();
+        Player player = gamePlayer.getPlayer();
+        if (player == null || !game.isLootCrate(clickedBlock))
+            return;
+
+//        TileState tileState = (TileState) clickedBlock.getState();
+        ILootCrate lootCrate = game.getLootCrate(clickedBlock);
+        if (lootCrate == null) {
+            return;
+        }
+
+        // Call the open lootcrate event
+        GamePlayerOpenLootCrateEvent openLootCrateEvent = new GamePlayerOpenLootCrateEvent(gamePlayer, lootCrate, clickedBlock);
+        Bukkit.getPluginManager().callEvent(openLootCrateEvent);
+        if (openLootCrateEvent.isCancelled()) return;
+
+        // Open the lootcrate
+        lootCrate.open(gamePlayer);
+    }
+}

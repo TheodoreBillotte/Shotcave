@@ -1,0 +1,67 @@
+package fr.ninesliced.shotcave.object.entity.module.actions;
+
+import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
+import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.object.weapon.Gun;
+import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
+import fr.ninesliced.shotcave.tool.GameMath;
+import fr.ninesliced.shotcave.tool.GameUtil;
+import fr.ninesliced.shotcave.variables.ConfigurationContext;
+import fr.ninesliced.shotcave.variables.VariablesPackage;
+import fr.ninesliced.shotcave.variables.types.DoubleResult;
+import fr.ninesliced.shotcave.variables.types.GunResult;
+import fr.ninesliced.shotcave.variables.types.IntResult;
+import fr.ninesliced.shotcave.variables.types.Vector3fResult;
+import org.bukkit.Location;
+import org.bukkit.entity.Mob;
+import org.joml.Vector3f;
+
+public class SphericalShootEntityModule extends GameEntityUpdateModule {
+    private GunResult weapon = null;
+    private DoubleResult range;
+    private IntResult rays;
+    private Vector3fResult offset;
+
+    public SphericalShootEntityModule(ConfigurationContext section) {
+        super(section);
+    }
+
+    @Override
+    public void onLoad() {
+        ConfigurationContext section = getSection();
+
+        this.weapon = section.getGun("weapon");
+        this.range = section.getDouble("range", 10.0d);
+        this.rays = section.getInt("rays", 8);
+        this.offset = section.getVector3f("offset");
+    }
+
+    @Override
+    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+        if (!(event.getGameEntity().getEntity() instanceof Mob mob)) return;
+
+        Gun gun = (Gun) weapon.get(variablesPackage);
+        if (gun == null)
+            return;
+        Vector3f offset = this.offset.get(variablesPackage);
+        double range;
+        if (gun instanceof RaycastGun raycastGun)
+            range = raycastGun.getRange();
+        else
+            range = this.range.get(variablesPackage);
+
+        Location mobLocation = mob.getLocation().clone();
+        IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
+        if (target == null) return;
+        mobLocation.add(offset.x, offset.y, offset.z);
+        double rays = this.rays.get(variablesPackage);
+
+        Location shootLocation = mob.getEyeLocation().clone().add(offset.x, offset.y, offset.z);
+        GameMath math = new GameMath(event.getGame());
+
+        for (int i = 0; i < rays; i++) {
+            gun.shoot(event.getGameEntity(), shootLocation, math.gaussianVector());
+        }
+    }
+}

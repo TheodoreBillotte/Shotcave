@@ -113,13 +113,13 @@ weapon:
     description: look at you, hacker, you're so good at video games
   TeslaGun:
     name: "§eTesla Gun"
-    description: "Bzzzztt"
+    description: "bzzzztt"
   CorruptedPickaxe:
     name: "§eCorrupted Pickaxe"
     description: "Pick Pick"
   BroodmotherWand:
     name: "§eBroodmother Wand"
-    description: "Ksshhh psshh"
+    description: "arachnophobic"
   ToxicSaber:
     name: "§eToxic Saber"
     description: "Hem"
@@ -458,9 +458,6 @@ game:
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/shotcave game start"
 
   sidebar:
-    game-mode: "§6★ Game mode §f{0}"
-    players: "§9★ Players ({0}/{1})"
-
     money: "§a♦ Team gems §f{0}"
     time: "§9⌚ Time §f{0}"
 
@@ -486,7 +483,7 @@ game:
   ammo-none: "§cNO AMMO"
   ammo-low: "§cLOW AMMO"
   ammo-full: "§cWeapon full!"
-  weapon-slot: "§c§lEmpty weapon slot"
+  weapon-slot: "§c§lWeapon slot {0}"
 
   victory:
     title: "§aVictory!"
@@ -540,23 +537,11 @@ ui:
       right-click: "§7Right click to collect"
       sneak-or-click: "§7Sneak or right click"
     sneak-revive: "§7Sneak to revive" # Button prompt above ammo items
-
   manual:
     title: "Shotcave Manual"
     next: "Next page"
     prev: "Previous page"
     count: "Page {0}/{1}"
-
-  browse:
-    new:
-      create: "§aCreate a lobby"
-    game:
-      status:
-        available: "§aWaiting to start"
-        full: "§6Full"
-        in-game: "§7In game"
-      title: "§e{0}'s game"
-      players: "§9Players:"
 
   shop:
     not-enough-money: "§cNot enough money!"

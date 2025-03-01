@@ -5,8 +5,13 @@ api-version: 1.20
 prefix: Shotcave
 authors: [ Theobosse, Yolwoocle, Gouspourd ]
 description: Shotcave is a Roguelike Minecraft plugin made by a bunch of dumb people :)
-#website: yolwoocle.github.io
-softdepend: [ Multiverse-Core, WorldEdit, spark, PlaceholderAPI ]
+website: ninesliced.com
+softdepend:
+  - Multiverse-Core
+  - WorldEdit
+  - PlaceholderAPI
+  - MythicMobs
+
 commands:
   shotcave:
     description: Main command

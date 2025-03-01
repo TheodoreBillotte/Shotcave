@@ -1,5 +1,6 @@
 package fr.ninesliced.shotcave.config;
 
+import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
@@ -18,6 +19,9 @@ import fr.ninesliced.shotcave.object.entity.GameLivingEntity;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.translation.Text;
+import io.lumine.mythic.api.mobs.MythicMob;
+import io.lumine.mythic.bukkit.BukkitAdapter;
+import io.lumine.mythic.bukkit.MythicBukkit;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
@@ -28,6 +32,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class MobConfig implements IMobConfig {
     public static final double HEADSHOT_MULTIPLIER = 1.5;
@@ -50,7 +55,7 @@ public class MobConfig implements IMobConfig {
 
     private final String name;
     private final String id;
-    private final EntityType entityType;
+    private final String entityType;
     private final ConfigurationSection section;
     private final boolean isEnemy;
     private final boolean isBaby;
@@ -76,7 +81,7 @@ public class MobConfig implements IMobConfig {
 
         this.id = config.getCurrentPath();
         this.name = Text.get("enemy." + this.id);
-        this.entityType = EntityType.valueOf(config.getString("entity-type", "PIG").toUpperCase());
+        this.entityType = config.getString("entity-type", "PIG");
 
         this.isEnemy = config.getBoolean("is-enemy", true);
 
@@ -151,8 +156,29 @@ public class MobConfig implements IMobConfig {
                 break;
         }
 
-        if (spawnedEntity == null)
-            spawnedEntity = loc.getWorld().spawnEntity(loc, entityType, false);
+        if (spawnedEntity == null) {
+            EntityType type = EntityType.UNKNOWN;
+            try {
+                type = EntityType.valueOf(entityType.toUpperCase(Locale.ROOT));
+            } catch (Exception ignored) {}
+
+            if (type == EntityType.UNKNOWN) {
+                if (Shotcave.instance.isPluginEnabled("MythicMobs")) {
+                    MythicMob mob = MythicBukkit.inst().getMobManager().getMythicMob(entityType).orElse(null);
+                    if (mob != null) {
+                        spawnedEntity = mob.spawn(BukkitAdapter.adapt(loc), 1).getEntity().getBukkitEntity();
+                    } else {
+                        LoggerUtil.warning("MobConfig.spawn: Entity type '" + entityType + "' is not valid");
+                        return null;
+                    }
+                } else {
+                    LoggerUtil.warning("MobConfig.spawn: Entity type '" + entityType + "' is not valid");
+                    return null;
+                }
+            } else {
+                spawnedEntity = loc.getWorld().spawnEntity(loc, type, false);
+            }
+        }
 
         try {
             IGameConfigurableEntity propertiesAssigned = assignProperties(spawnedEntity, game, isBoss, summoner, isImportant);
@@ -342,7 +368,7 @@ public class MobConfig implements IMobConfig {
     }
 
     public EntityType getEntityType() {
-        return entityType;
+        return EntityType.valueOf(entityType.toUpperCase(Locale.ROOT));
     }
 
     public LootTableContainer getLootTable() {

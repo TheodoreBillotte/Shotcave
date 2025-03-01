@@ -282,6 +282,10 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         RoomBlockManager.registerStatic(roomBlock);
     }
 
+    public boolean isPluginEnabled(String plugin) {
+        return getServer().getPluginManager().isPluginEnabled(plugin);
+    }
+
     @Override
     public IChemistryManager getChemistryManager() {
         return chemistryManager;

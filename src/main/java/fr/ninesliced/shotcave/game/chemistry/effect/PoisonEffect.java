@@ -7,6 +7,7 @@ import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.translation.Text;
+import org.bukkit.Color;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
@@ -37,7 +38,7 @@ public class PoisonEffect extends GameEffect {
         gameLivingEntity.damage(null, getDamage(), DamageReason.POISON);
 
         LivingEntity livingEntity = gameLivingEntity.getLivingEntity();
-        GameUtil.spawnParticleAtBoundingBox(livingEntity, Particle.ENTITY_EFFECT, 7);
+        GameUtil.spawnColoredParticleAtBoundingBox(livingEntity, Particle.ENTITY_EFFECT, Color.LIME);
     }
 
     @Override

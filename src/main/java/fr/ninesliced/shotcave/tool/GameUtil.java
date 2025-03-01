@@ -75,6 +75,23 @@ public class GameUtil {
         );
     }
 
+    public static void spawnColoredParticleAtBoundingBox(Entity entity, Particle particle, Color color) {
+        spawnColoredParticleAtBoundingBox(entity, particle, color, 7);
+    }
+
+    public static void spawnColoredParticleAtBoundingBox(Entity entity, Particle particle, Color color, int count) {
+        entity.getWorld().spawnParticle(
+                particle,
+                entity.getLocation().clone().add(0, entity.getHeight() / 2, 0),
+                count,
+                entity.getWidth() / 2,
+                entity.getHeight() / 2,
+                entity.getWidth() / 2,
+                0,
+                color
+        );
+    }
+
     /**
      * Returns an array of the child files for a given `path`.
      * @param path The folder to look for.

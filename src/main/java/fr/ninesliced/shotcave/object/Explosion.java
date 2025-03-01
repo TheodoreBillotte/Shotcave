@@ -3,6 +3,7 @@ package fr.ninesliced.shotcave.object;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
@@ -93,7 +94,7 @@ public class Explosion {
     }
 
     private boolean canDamage(IGameLivingEntity livingEnt) {
-        return livingEnt != null && livingEnt != sourceEntity && (!(livingEnt instanceof IGamePlayer) || !isPlayerFriendly());
+        return livingEnt != null && livingEnt != sourceEntity && (!(livingEnt instanceof IGameAlly) || !isPlayerFriendly());
     }
 
     /**

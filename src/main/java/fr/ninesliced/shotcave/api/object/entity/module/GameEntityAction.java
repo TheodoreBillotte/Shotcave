@@ -5,7 +5,6 @@ import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
 
 public abstract class GameEntityAction {
 
@@ -26,7 +25,7 @@ public abstract class GameEntityAction {
     //     GETTER/SETTER     //
     ///////////////////////////
 
-    public Entity getSpawnedEntity(EntityType type, Location location) { return null; }
+    public Entity getSpawnedEntity(String entityType, Location location) { return null; }
     public ConfigurationContext getSection() {
         return section;
     }

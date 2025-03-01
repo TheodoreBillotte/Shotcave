@@ -775,6 +775,7 @@ public class Game implements IGame {
             if (player == null) return;
 
             player.getInventory().clear();
+            player.setNoDamageTicks(20);
             gamePlayer.reset();
             gamePlayer.refillHealth();
 

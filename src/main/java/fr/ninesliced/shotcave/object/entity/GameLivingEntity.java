@@ -22,11 +22,13 @@ import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.exception.NotAGameLivingEntityException;
+import fr.ninesliced.shotcave.game.GamePlayer;
 import fr.ninesliced.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.armor.Armor;
+import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.translation.Text;
@@ -175,6 +177,10 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             if (mobConfig.requiresHeadshot() && !checkHeadshot(hitLocation))
                 return false;
         }
+
+        DataContainer dataContainer = new DataContainer(attacker.getEntity());
+        if (!dataContainer.getBoolean("can-damage", true))
+            return false;
 
         return gameAttacker.isAlly() != isAlly();
     }
@@ -560,7 +566,8 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
         // Subtract life
         subHealth(amount);
-        livingEntity.setNoDamageTicks(livingEntity.getMaximumNoDamageTicks());
+        if (!(livingEntity instanceof GamePlayer))
+            livingEntity.setNoDamageTicks(livingEntity.getMaximumNoDamageTicks());
 
         // Summon invisible Armor Stand with damage quantity
         String floatingTextPrefix = switch (reason) {

@@ -44,6 +44,7 @@ public class MobConfig implements IMobConfig {
     public final int damage;
     private final double health;
     private final boolean isInvulnerable;
+    private final boolean canDamage;
     private final double speed;
     private final double kbResistance;
     private final double knockback;
@@ -98,6 +99,7 @@ public class MobConfig implements IMobConfig {
         this.burnTime = config.getDouble("burn-time", 0.0);
 
         this.isInvulnerable = config.getBoolean("is-invulnerable", false);
+        this.canDamage = config.getBoolean("can-damage", true);
         this.isBaby = config.getBoolean("is-baby", false);
         this.isInvisible = config.getBoolean("is-invisible", false);
         this.isSilent = config.getBoolean("is-silent", false);
@@ -207,6 +209,7 @@ public class MobConfig implements IMobConfig {
         dataContainer.setString("type", "enemy");
         dataContainer.setString("id", id);
 
+        dataContainer.setBoolean("can-damage", canDamage);
         dataContainer.setStringArray("effects", new ArrayList<>());
 
         IGameEntity e = EntityManager.getGameEntityStatic(entity);

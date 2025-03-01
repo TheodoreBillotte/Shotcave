@@ -28,6 +28,11 @@ public class GameManager implements IGameManager {
         game.getPlayers().forEach(GameManager::removePlayerStatic);
         game.getPlayers().clear();
         games.remove(game.getHost().getName());
+
+        Player player = game.getHost().getPlayer();
+        if (player != null) {
+            player.sendMessage("§cThe game has been deleted, you can start a new one.");
+        }
     }
 
     public static IGamePlayer getGamePlayerStatic(Player player) {

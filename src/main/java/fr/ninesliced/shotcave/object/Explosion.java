@@ -60,7 +60,7 @@ public class Explosion {
     public void spawn() {
         World world = explosionLoc.getWorld();
         assert world != null;
-        world.spawnParticle(Particle.EXPLOSION, explosionLoc, 1);
+        world.spawnParticle(Particle.EXPLOSION, explosionLoc, (int) damage);
         world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
@@ -93,12 +93,7 @@ public class Explosion {
     }
 
     private boolean canDamage(IGameLivingEntity livingEnt) {
-        if (livingEnt == null || livingEnt == sourceEntity || (livingEnt instanceof IGamePlayer && isPlayerFriendly()))
-            return false;
-
-        if (sourceEntity == null)
-            return true;
-        return livingEnt.isDamageInteractionLegal(sourceEntity);
+        return livingEnt != null && livingEnt != sourceEntity && (!(livingEnt instanceof IGamePlayer) || !isPlayerFriendly());
     }
 
     /**

@@ -9,7 +9,9 @@ import org.bukkit.event.entity.EntityTeleportEvent;
 public class TeleportEvent implements Listener {
     @EventHandler
     public void cancelEnemyTeleportation(EntityTeleportEvent event) {
-        if (event.getEntity().getType().equals(EntityType.PLAYER) || GameManager.getGameEntityStatic(event.getEntity()) == null)
+        EntityType type = event.getEntity().getType();
+        if (!(type.equals(EntityType.SHULKER) || type.equals(EntityType.ENDERMAN) || type.equals(EntityType.ENDERMITE)) ||
+                GameManager.getGameEntityStatic(event.getEntity()) == null)
             return;
 
         event.setCancelled(true);

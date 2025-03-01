@@ -9,7 +9,10 @@ import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.Vector3dResult;
 import org.bukkit.Location;
+import org.bukkit.craftbukkit.v1_21_R3.entity.CraftDisplay;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.ItemDisplay;
 import org.joml.Vector3d;
 
 public class OnGroundEntityModule extends GameEntityModule {
@@ -30,9 +33,11 @@ public class OnGroundEntityModule extends GameEntityModule {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         Entity entity = gameEntity.getEntity();
 
-        Location sourceLoc = GameUtil.findLowestSolidBlock(entity.getLocation());
+        Location sourceLoc = GameUtil.findLowestSolidBlock(entity.getLocation().clone());
         Vector3d offset = this.offset.get(variablesPackage);
         sourceLoc.add(offset.x, offset.y, offset.z);
+        if (entity instanceof ItemDisplay display)
+            display.setTeleportDuration(10);
         entity.teleport(sourceLoc);
     }
 

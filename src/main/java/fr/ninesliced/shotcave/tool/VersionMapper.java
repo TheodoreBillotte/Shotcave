@@ -4,6 +4,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.level.Level;
 import org.bukkit.Bukkit;
+import org.bukkit.craftbukkit.v1_21_R3.inventory.CraftItemStack;
 import org.bukkit.entity.Projectile;
 import org.bukkit.inventory.ItemStack;
 
@@ -39,7 +40,7 @@ public class VersionMapper {
 
     public static net.minecraft.world.item.ItemStack itemStackToNMS(ItemStack itemStack) {
         try {
-            String className = "org.bukkit.craftbukkit." + getNMSVersion() + ".inventory.CraftItemStack";
+            String className = "org.bukkit.craftbukkit.inventory.CraftItemStack";
             return (net.minecraft.world.item.ItemStack) Class.forName(className).getMethod("asNMSCopy", ItemStack.class).invoke(null, itemStack);
         } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException | ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -48,7 +49,7 @@ public class VersionMapper {
 
     public static ItemStack itemStackToBukkit(net.minecraft.world.item.ItemStack itemStack) {
         try {
-            return (ItemStack) Class.forName("org.bukkit.craftbukkit." + getNMSVersion() + ".inventory.CraftItemStack").getMethod("asCraftMirror", net.minecraft.world.item.ItemStack.class).invoke(null, itemStack);
+            return (ItemStack) Class.forName("org.bukkit.craftbukkit.inventory.CraftItemStack").getMethod("asCraftMirror", net.minecraft.world.item.ItemStack.class).invoke(null, itemStack);
         } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

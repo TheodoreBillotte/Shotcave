@@ -58,7 +58,7 @@ public class Room implements IRoom {
             }
 
             String[] split = data.split(":");
-            blocks.put(new Vector3i(x, y, z), new RoomBlockData(RoomBlockManager.getStatic(split[0]), split[1]));
+            blocks.put(new Vector3i(x, y, z), new RoomBlockData(RoomBlockManager.getInstance().get(split[0]), split[1]));
         }
     }
 
@@ -105,7 +105,7 @@ public class Room implements IRoom {
                     BlockData blockData = block.getBlockData();
                     if (blockData.getMaterial().equals(Material.AIR)) continue;
 
-                    IRoomBlock roomBlock = RoomBlockManager.getStatic(block);
+                    IRoomBlock roomBlock = RoomBlockManager.getInstance().get(block);
                     RoomBlockData roomBlockData = new RoomBlockData(roomBlock, roomBlock.getData(block));
                     blocks.put(vector, roomBlockData);
                     section.set(vector.x + "," + vector.y + "," + vector.z, roomBlock.getNamespace() + ":" + roomBlockData.data());

@@ -67,7 +67,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             if (args[0].equals("*")) {
                 giveAllWeapons(player, args);
             }
-            weapon = WeaponConfigManager.getWeaponStatic(args[0]);
+            weapon = WeaponConfigManager.getInstance().getWeapon(args[0]);
         }
 
         if (args.length == 0)
@@ -94,7 +94,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             ConfigurationSection configSection = config.getConfigurationSection(id);
             if (configSection == null)
                 continue;
-            Weapon weapon = WeaponConfigManager.weapons.get(id);
+            Weapon weapon = WeaponConfigManager.getInstance().weapons.get(id);
             player.getInventory().addItem(weapon.build());
         }
     }

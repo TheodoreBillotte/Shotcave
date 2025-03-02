@@ -121,7 +121,7 @@ public class Game implements IGame {
         if (event.isCancelled()) return;
 
         // Register the game
-        GameManager.addGameStatic(this);
+        GameManager.getInstance().addGame(this);
         this.contextVariables = loadVariables();
 
         // Begin the scoreboard
@@ -229,7 +229,7 @@ public class Game implements IGame {
 
     private double calculateOffset() {
         IGame farthestGame = null;
-        for (IGame game : GameManager.getGamesStatic().values()) {
+        for (IGame game : GameManager.getInstance().getGames().values()) {
             if (game == this) continue;
             if (farthestGame == null || game.getDungeonLoc().getX() > farthestGame.getDungeonLoc().getX())
                 farthestGame = game;
@@ -448,7 +448,7 @@ public class Game implements IGame {
             LoggerUtil.log(Level.SEVERE, "Failed to add player to game: " + e.getMessage());
             return;
         }
-        GameManager.addPlayerStatic(gamePlayer);
+        GameManager.getInstance().addPlayer(gamePlayer);
         gamePlayer.init();
         player.getInventory().clear();
 
@@ -463,7 +463,7 @@ public class Game implements IGame {
             LoggerUtil.log(Level.SEVERE, "Failed to add spectator to game: " + e.getMessage());
             return;
         }
-        GameManager.addPlayerStatic(gamePlayer);
+        GameManager.getInstance().addPlayer(gamePlayer);
         gamePlayer.enableGhostMode();
         player.getInventory().clear();
         gamePlayer.setState(PlayerState.SPECTATOR);
@@ -471,7 +471,7 @@ public class Game implements IGame {
     }
 
     protected void addGamePlayer(GamePlayer gamePlayer) {
-        GameManager.addPlayerStatic(gamePlayer);
+        GameManager.getInstance().addPlayer(gamePlayer);
         gamePlayer.init();
         players.add(gamePlayer);
         getScoreboard().addPlayer(gamePlayer.getPlayer());
@@ -513,11 +513,11 @@ public class Game implements IGame {
         player.setGlowing(false);
         this.scoreboard.resetScoreboard(player);
 
-        GameManager.removePlayerStatic(gamePlayer);
+        GameManager.getInstance().getInstance().removePlayer(gamePlayer);
         players.remove(gamePlayer);
 
         if (this.players.isEmpty())
-            GameManager.removeGameStatic(this);
+            GameManager.getInstance().removeGame(this);
     }
 
     public void removePlayer(Player player) {
@@ -531,13 +531,13 @@ public class Game implements IGame {
         ).findFirst();
         if (optionalGamePlayer.isEmpty()) return;
         IGamePlayer gamePlayer = optionalGamePlayer.get();
-        GameManager.removePlayerStatic(gamePlayer);
+        GameManager.getInstance().removePlayer(gamePlayer);
         spectators.remove(gamePlayer);
     }
 
     public void removeSpectator(IGamePlayer gamePlayer) {
         if (!spectators.contains(gamePlayer)) return;
-        GameManager.removePlayerStatic(gamePlayer);
+        GameManager.getInstance().removePlayer(gamePlayer);
         spectators.remove(gamePlayer);
     }
 
@@ -715,7 +715,7 @@ public class Game implements IGame {
             Text.sendMessage(receiver, "game.disband");
             teleportToMainLobby(receiver);
         });
-        GameManager.removeGameStatic(this);
+        GameManager.getInstance().removeGame(this);
     }
 
     public boolean start() {
@@ -850,7 +850,7 @@ public class Game implements IGame {
             if (player == null) return;
 
             spectator.disableGhostMode();
-            GameManager.removePlayerStatic(spectator);
+            GameManager.getInstance().removePlayer(spectator);
         });
 
         this.forAllTotalPlayers(player -> {
@@ -862,14 +862,14 @@ public class Game implements IGame {
 
         if (PluginConfig.getConfig().clearDungeonOnEnd()) {
             for (IGamePlayer gamePlayer : players)
-                GameManager.removePlayerStatic(gamePlayer);
+                GameManager.getInstance().removePlayer(gamePlayer);
             for (IGamePlayer gamePlayer : spectators)
-                GameManager.removePlayerStatic(gamePlayer);
+                GameManager.getInstance().removePlayer(gamePlayer);
             players.clear();
             spectators.clear();
             clearDungeon();
         } else {
-            GameManager.removeGameStatic(this);
+            GameManager.getInstance().removeGame(this);
         }
     }
 
@@ -899,7 +899,7 @@ public class Game implements IGame {
     public void levelCleaned() {
         this.generatedLevels--;
         if (this.generatedLevels == 0)
-            GameManager.removeGameStatic(this);
+            GameManager.getInstance().removeGame(this);
     }
 
     public void victory() {
@@ -1085,7 +1085,7 @@ public class Game implements IGame {
 
         addBoss(livingEntity);
         for (Entity passenger: gameEntity.getEntity().getPassengers()) {
-            IGameEntity gamePassenger = GameManager.getGameEntityStatic(passenger);
+            IGameEntity gamePassenger = GameManager.getInstance().getGameEntity(passenger);
             addAllPassengersAsBosses(gamePassenger);
         }
     }

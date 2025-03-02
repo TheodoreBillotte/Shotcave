@@ -11,7 +11,7 @@ public class TeleportEvent implements Listener {
     public void cancelEnemyTeleportation(EntityTeleportEvent event) {
         EntityType type = event.getEntity().getType();
         if (!(type.equals(EntityType.SHULKER) || type.equals(EntityType.ENDERMAN) || type.equals(EntityType.ENDERMITE)) ||
-                GameManager.getGameEntityStatic(event.getEntity()) == null)
+                GameManager.getInstance().getGameEntity(event.getEntity()) == null)
             return;
 
         event.setCancelled(true);

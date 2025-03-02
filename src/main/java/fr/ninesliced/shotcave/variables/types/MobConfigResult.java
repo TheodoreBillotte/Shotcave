@@ -16,7 +16,7 @@ public class MobConfigResult {
     public IMobConfig get(VariablesPackage variablesPackage) {
         String result = rawValue.get(variablesPackage);
         if (result != null)
-            return MobConfigManager.getMobConfigStatic(result);
+            return MobConfigManager.getInstance().getMobConfig(result);
         return null;
     }
 

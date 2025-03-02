@@ -26,11 +26,18 @@ import javax.annotation.Nullable;
 import java.util.HashMap;
 
 public class WeaponConfigManager implements IWeaponConfigManager {
+    private static WeaponConfigManager instance;
 
-    public static final HashMap<String, Weapon> weapons = new HashMap<>();
+    public static WeaponConfigManager getInstance() {
+        if (instance == null)
+            instance = new WeaponConfigManager();
+        return instance;
+    }
+
+    public final HashMap<String, Weapon> weapons = new HashMap<>();
 
     @Nullable
-    public static IWeapon getWeaponStatic(String id) {
+    public IWeapon getWeapon(String id) {
         if (id == null) {
             LoggerUtil.warning("Weapon.getWeapon: attempt to get weapon with id null, returning null");
             return null;
@@ -44,29 +51,26 @@ public class WeaponConfigManager implements IWeaponConfigManager {
     }
 
     @Nullable
-    public static IWeapon getWeaponStatic(IGameLivingEntity entity) {
+    public IWeapon getWeapon(IGameLivingEntity entity) {
         if (entity.getLivingEntity().getEquipment() == null)
             return null;
-        return getWeaponStatic(entity.getLivingEntity().getEquipment().getItemInMainHand());
+        return getWeapon(entity.getLivingEntity().getEquipment().getItemInMainHand());
     }
 
     @Nullable
-    public static IWeapon getWeaponStatic(ItemStack itemStack) {
-        if (itemStack == null) {
+    public IWeapon getWeapon(ItemStack itemStack) {
+        if (itemStack == null || !isWeapon(itemStack))
             return null;
-        }
-        if (!WeaponConfigManager.isWeaponStatic(itemStack)) {
-            return null;
-        }
+
         DataContainer dataContainer = new DataContainer(itemStack);
         String id = dataContainer.getString("id");
         if (id == null) {
             return null;
         }
-        return getWeaponStatic(id);
+        return getWeapon(id);
     }
 
-    public static void load() {
+    public void load() {
         LoggerUtil.info("loading weapons...");
         YamlConfiguration config = Configs.getConfig("weapons");
         if (config == null) {
@@ -100,7 +104,7 @@ public class WeaponConfigManager implements IWeaponConfigManager {
         LoggerUtil.info("loaded " + weapons.size() + " weapons");
     }
 
-    public static boolean isWeaponStatic(ItemStack itemStack) {
+    public boolean isWeapon(ItemStack itemStack) {
         DataContainer dataContainer = new DataContainer(itemStack);
         if (!dataContainer.containsString("type"))
             return false;
@@ -108,55 +112,20 @@ public class WeaponConfigManager implements IWeaponConfigManager {
     }
 
     @Nullable
-    public static IDataContainer getWeaponDataStatic(IGameLivingEntity shooter) {
+    public IDataContainer getWeaponData(IGameLivingEntity shooter) {
         if (shooter.getLivingEntity().getEquipment() == null)
             return null;
 
         ItemStack itemStack = shooter.getLivingEntity().getEquipment().getItemInMainHand();
-        return getWeaponDataStatic(itemStack);
+        return getWeaponData(itemStack);
     }
 
     @Nullable
-    public static IDataContainer getWeaponDataStatic(ItemStack itemStack) {
+    public IDataContainer getWeaponData(ItemStack itemStack) {
         ItemMeta itemMeta = itemStack.getItemMeta();
-        if (itemMeta == null || !isWeaponStatic(itemStack))
+        if (itemMeta == null || !isWeapon(itemStack))
             return null;
 
         return new DataContainer(itemStack);
-    }
-
-    @Override
-    public boolean isWeapon(ItemStack itemStack) {
-        return isWeaponStatic(itemStack);
-    }
-
-    @Nullable
-    @Override
-    public IWeapon getWeapon(String id) {
-        return getWeaponStatic(id);
-    }
-
-    @Nullable
-    @Override
-    public IWeapon getWeapon(IGameLivingEntity entity) {
-        return getWeaponStatic(entity);
-    }
-
-    @Nullable
-    @Override
-    public IWeapon getWeapon(ItemStack itemStack) {
-        return getWeaponStatic(itemStack);
-    }
-
-    @Nullable
-    @Override
-    public IDataContainer getWeaponData(IGameLivingEntity shooter) {
-        return getWeaponDataStatic(shooter);
-    }
-
-    @Nullable
-    @Override
-    public IDataContainer getWeaponData(ItemStack itemStack) {
-        return getWeaponDataStatic(itemStack);
     }
 }

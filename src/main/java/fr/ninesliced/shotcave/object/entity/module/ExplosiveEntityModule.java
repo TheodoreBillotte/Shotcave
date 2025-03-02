@@ -41,7 +41,7 @@ public class ExplosiveEntityModule extends GameEntityUpdateModule {
         this.chainReaction = section.getBoolean("chain-reaction", false);
         this.activateRadius = section.getDouble("activate-radius", 0.0);
         if (section.contains("effects"))
-            this.effects = ChemistryManager.buildEffectParameterList(section.getConfigurationSection("effects"));
+            this.effects = ChemistryManager.getInstance().buildEffectParameterList(section.getConfigurationSection("effects"));
         else
             this.effects = new ArrayList<>();
     }

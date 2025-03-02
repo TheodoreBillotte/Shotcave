@@ -39,7 +39,7 @@ public class EntityEvent implements Listener {
             if (!(arrow.getShooter() instanceof Mob mob)) return;
             if (!(event.getEntity() instanceof Player)) return;
 
-            IMobConfig enemyConfig = MobConfigManager.getMobConfigStatic(mob);
+            IMobConfig enemyConfig = MobConfigManager.getInstance().getMobConfig(mob);
 
             if (enemyConfig == null) return;
             event.setDamage(enemyConfig.getDamage());
@@ -50,7 +50,7 @@ public class EntityEvent implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableEntityRandomDamages(EntityDamageEvent event) {
         Entity victim = event.getEntity();
-        IGameLivingEntity victimGameEnt = GameManager.getGameLivingEntityStatic(victim);
+        IGameLivingEntity victimGameEnt = GameManager.getInstance().getGameLivingEntity(victim);
         if (victimGameEnt == null)
             return;
 
@@ -62,7 +62,7 @@ public class EntityEvent implements Listener {
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void entityDamaged(EntityDamageEvent event) {
         Entity victim = event.getEntity();
-        IGameLivingEntity victimGameEnt = GameManager.getGameLivingEntityStatic(victim);
+        IGameLivingEntity victimGameEnt = GameManager.getInstance().getGameLivingEntity(victim);
         double damage = event.getFinalDamage();
 
         if (!(victim instanceof Damageable) || victimGameEnt == null)
@@ -91,8 +91,8 @@ public class EntityEvent implements Listener {
     }
 
     private boolean onEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Entity victim, double damage) {
-        IGameLivingEntity victimGameLivEnt = GameManager.getGameLivingEntityStatic(victim);
-        IGameLivingEntity damagerGameLivEnt = GameManager.getGameLivingEntityStatic(event.getDamager());
+        IGameLivingEntity victimGameLivEnt = GameManager.getInstance().getGameLivingEntity(victim);
+        IGameLivingEntity damagerGameLivEnt = GameManager.getInstance().getGameLivingEntity(event.getDamager());
 
         if (!(victim instanceof Damageable)) {
             LoggerUtil.warning("EnemiesEvent.onEntityDamageByEntityEvent: event was called on a non damageable, this is NOT normal!");
@@ -114,7 +114,7 @@ public class EntityEvent implements Listener {
         }
 
         // Check if damager has a weapon
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(damagerGameLivEnt);
+        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(damagerGameLivEnt);
         if (weapon == null) {
             victimGameLivEnt.damage(damagerGameLivEnt, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.ENTITY_MELEE, null, false);
             return true;
@@ -161,7 +161,7 @@ public class EntityEvent implements Listener {
 
     @EventHandler
     public void onEnemyDeath(EntityDeathEvent event) {
-        IGameEntity gameEntity = GameManager.getGameEntityStatic(event.getEntity());
+        IGameEntity gameEntity = GameManager.getInstance().getGameEntity(event.getEntity());
         if (gameEntity == null)
             return;
 
@@ -169,7 +169,7 @@ public class EntityEvent implements Listener {
 
         // Show vehicle HP if applicable
         if (gameEntity.getEntity().getVehicle() != null) {
-            IGameLivingEntity gameVehicle = GameManager.getGameLivingEntityStatic(gameEntity.getEntity().getVehicle());
+            IGameLivingEntity gameVehicle = GameManager.getInstance().getGameLivingEntity(gameEntity.getEntity().getVehicle());
             if (gameVehicle != null) {
                 if (gameVehicle.isKillOnPassengerDeath()) {
                     gameVehicle.kill(null, DamageReason.PASSENGER_DEATH);
@@ -202,7 +202,7 @@ public class EntityEvent implements Listener {
         if (!(projectileSource instanceof Witch witch))
             return;
 
-        IGameLivingEntity witchEnemy = GameManager.getGameLivingEntityStatic(witch);
+        IGameLivingEntity witchEnemy = GameManager.getInstance().getGameLivingEntity(witch);
         if (witchEnemy == null)
             return;
 
@@ -239,7 +239,7 @@ public class EntityEvent implements Listener {
                 !(bullet.getShooter() instanceof Shulker shulker))
             return;
 
-        IMobConfig enemy = MobConfigManager.getMobConfigStatic(shulker);
+        IMobConfig enemy = MobConfigManager.getInstance().getMobConfig(shulker);
         if (enemy == null) return;
 
         DataContainer bulletData = new DataContainer(bullet);

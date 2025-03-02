@@ -25,15 +25,15 @@ public class AmmoCommand implements CommandExecutor {
             return false;
         }
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         if (gamePlayer == null) {
             commandSender.sendMessage(Text.get("command.game.not-in-game"));
             return false;
         }
 
         if (args.length == 0) {
-            IWeapon weapon = WeaponConfigManager.getWeaponStatic(gamePlayer);
-            IDataContainer weaponData = WeaponConfigManager.getWeaponDataStatic(gamePlayer);
+            IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+            IDataContainer weaponData = WeaponConfigManager.getInstance().getWeaponData(gamePlayer);
             if (weaponData == null || !(weapon instanceof Gun gun)) {
                 commandSender.sendMessage(Text.get("command.ammo.invalid-weapon-held"));
                 return false;

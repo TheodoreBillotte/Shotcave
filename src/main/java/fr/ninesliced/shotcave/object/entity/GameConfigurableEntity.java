@@ -14,7 +14,7 @@ public class GameConfigurableEntity extends GameEntity implements IGameConfigura
 
     public GameConfigurableEntity(Entity entity) throws NotAGameConfigurableEntityException, NotAGameEntityException {
         super(entity);
-        this.mobConfig = MobConfigManager.getMobConfigStatic(entity);
+        this.mobConfig = MobConfigManager.getInstance().getMobConfig(entity);
 
         if (this.mobConfig == null)
             throw new NotAGameConfigurableEntityException("GameConfigurableEntity is null for entity " + entity.getName() + " (" + entity.getType() + ")");
@@ -22,7 +22,7 @@ public class GameConfigurableEntity extends GameEntity implements IGameConfigura
 
     public GameConfigurableEntity(Entity entity, IGame game) throws NotAGameConfigurableEntityException, NotAGameEntityException {
         super(entity, game);
-        this.mobConfig = MobConfigManager.getMobConfigStatic(entity);
+        this.mobConfig = MobConfigManager.getInstance().getMobConfig(entity);
 
         if (this.mobConfig == null)
             throw new NotAGameConfigurableEntityException("GameConfigurableEntity is null for entity " + entity.getName() + " (" + entity.getType() + ")");

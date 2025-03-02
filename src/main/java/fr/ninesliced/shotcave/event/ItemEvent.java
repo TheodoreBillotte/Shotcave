@@ -68,7 +68,7 @@ public class ItemEvent implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void itemInteracted(PlayerInteractEvent event) {
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         if (gamePlayer == null || gamePlayer.isDead())
             return;
 
@@ -122,7 +122,7 @@ public class ItemEvent implements Listener {
             return;
 
         // Check if player is not ghost
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         if (gamePlayer == null || gamePlayer.isDead()) {
             event.setCancelled(true);
             return;

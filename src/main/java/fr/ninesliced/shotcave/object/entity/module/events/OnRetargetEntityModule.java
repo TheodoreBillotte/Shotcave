@@ -35,7 +35,7 @@ public class OnRetargetEntityModule extends GameEntityModule {
 
         ContextVariables contextVariables = new ContextVariables();
         contextVariables.setValue("event_cancel", () -> String.valueOf(event.isCancelled()));
-        IGameLivingEntity target = EntityManager.getGameLivingEntityStatic(event.getTarget());
+        IGameLivingEntity target = EntityManager.getInstance().getGameLivingEntity(event.getTarget());
         if (target != null)
             target.setEntityVariables(contextVariables, "target");
 

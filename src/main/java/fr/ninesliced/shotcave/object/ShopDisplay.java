@@ -79,7 +79,7 @@ public class ShopDisplay {
         itemData.setBoolean("is-sold", false);
         itemData.setInt("price", price);
 
-        IGameEntity gameItem = EntityManager.getGameEntityStatic(item);
+        IGameEntity gameItem = EntityManager.getInstance().getGameEntity(item);
         ArmorStand nameText = FloatingDisplay.spawnFollowingText(gameItem, new Vector3d(0, 0.65, 0), itemName);
         ArmorStand priceText = FloatingDisplay.spawnFollowingText(gameItem, new Vector3d(0, 0.4, 0), Text.format("money.label", price));
         itemData.setString("name-armor-stand-id", nameText.getUniqueId().toString());
@@ -101,7 +101,7 @@ public class ShopDisplay {
             return false;
 
         int price = itemData.getInt("price");
-        IGamePlayer gameBuyer = GameManager.getGamePlayerStatic(buyer);
+        IGamePlayer gameBuyer = GameManager.getInstance().getGamePlayer(buyer);
         IGame game = gameBuyer.getGame();
         if (game == null) {
             UIManager.newNotification(buyer, Text.get("command.game.not-in-game"));

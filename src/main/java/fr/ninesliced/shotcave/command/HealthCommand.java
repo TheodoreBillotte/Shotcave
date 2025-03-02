@@ -31,7 +31,7 @@ public class HealthCommand implements CommandExecutor {
         if (args.length == 0) {
             // Set to max health
             Player player = ((Player) commandSender);
-            IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+            IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
             if (gamePlayer == null) {
                 commandSender.sendMessage(Text.get("command.game.not-in-game"));
                 return false;
@@ -50,7 +50,7 @@ public class HealthCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(((Player) commandSender));
+                IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(((Player) commandSender));
 
                 if (gamePlayer == null) {
                     commandSender.sendMessage(Text.get("command.game.not-in-game"));

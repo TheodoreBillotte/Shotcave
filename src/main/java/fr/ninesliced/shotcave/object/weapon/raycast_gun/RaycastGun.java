@@ -211,7 +211,7 @@ public class RaycastGun extends Gun {
                 continue;
 
             // Hit entity
-            IGameLivingEntity livingTarget = GameManager.getGameLivingEntityStatic(entity);
+            IGameLivingEntity livingTarget = GameManager.getInstance().getGameLivingEntity(entity);
 
             if (livingTarget != null)
                 this.hit(shooter, livingTarget, hitLocation);

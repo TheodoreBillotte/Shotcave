@@ -45,7 +45,7 @@ public class LeapEntityModule extends GameEntityUpdateModule {
 
         this.cooldown = section.getInt("cooldown", 100);
         this.range = section.getInt("range", 5);
-        this.mobToSpawn = MobConfigManager.getMobConfigStatic(section.getString("mob-id", "[mob-id]"));
+        this.mobToSpawn = MobConfigManager.getInstance().getMobConfig(section.getString("mob-id", "[mob-id]"));
         this.amount = ConfigUtils.getRangeInt(section, "amount");
 
         this.spawnedHeight = section.getDouble("power.spawned.height", 2);

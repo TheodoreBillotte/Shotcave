@@ -14,15 +14,22 @@ import java.util.List;
 import java.util.Map;
 
 public class GameEntityModuleManager implements IGameEntityModuleManager {
+    private static GameEntityModuleManager instance;
 
-    private static final HashMap<String, Class<? extends GameEntityModule>> modules = new HashMap<>();
+    public static GameEntityModuleManager getInstance() {
+        if (instance == null)
+            instance = new GameEntityModuleManager();
+        return instance;
+    }
 
-    public static void load() {
+    private final HashMap<String, Class<? extends GameEntityModule>> modules = new HashMap<>();
+
+    public void load() {
         LoggerUtil.info("loading entity modules...");
         for (Map.Entry<String, Class<? extends GameEntityModule>> entry : modules.entrySet()) {
             String moduleName = entry.getKey();
             Class<? extends GameEntityModule> moduleClass = entry.getValue();
-            for (IMobConfig mobConfig : MobConfigManager.getMobConfigsStatic()) {
+            for (IMobConfig mobConfig : MobConfigManager.getInstance().getMobConfigs()) {
                 if (!mobConfig.getSection().contains(moduleName))
                     continue;
 
@@ -32,7 +39,7 @@ public class GameEntityModuleManager implements IGameEntityModuleManager {
                 }
 
                 ConfigurationSection section = mobConfig.getSection().getConfigurationSection(moduleName);
-                GameEntityModule moduleInstance = getModuleStatic(moduleName, section != null ? section : mobConfig.getSection());
+                GameEntityModule moduleInstance = getModule(moduleName, section != null ? section : mobConfig.getSection());
                 if (moduleInstance == null)
                     continue;
                 mobConfig.addModule(moduleInstance);
@@ -45,15 +52,15 @@ public class GameEntityModuleManager implements IGameEntityModuleManager {
         LoggerUtil.info("loaded " + modules.size() + " entity modules");
     }
 
-    public static void addModuleStatic(String name, Class<? extends GameEntityModule> module) {
+    public void addModule(String name, Class<? extends GameEntityModule> module) {
         modules.put(name, module);
     }
 
-    public static void removeModuleStatic(String name) {
+    public void removeModule(String name) {
         modules.remove(name);
     }
 
-    public static GameEntityModule getModuleStatic(String name, ConfigurationSection config) {
+    public GameEntityModule getModule(String name, ConfigurationSection config) {
         Class<? extends GameEntityModule> module = modules.get(name);
         if (module == null)
             return null;
@@ -66,36 +73,11 @@ public class GameEntityModuleManager implements IGameEntityModuleManager {
         }
     }
 
-    public static boolean hasModuleStatic(String name) {
+    public boolean hasModule(String name) {
         return modules.containsKey(name);
     }
 
-    public static List<String> getModuleNamesStatic() {
-        return modules.keySet().stream().toList();
-    }
-
-    @Override
     public List<String> getModuleNames() {
-        return getModuleNamesStatic();
-    }
-
-    @Override
-    public GameEntityModule getModule(String name, ConfigurationSection config) {
-        return getModuleStatic(name, config);
-    }
-
-    @Override
-    public boolean hasModule(String name) {
-        return hasModuleStatic(name);
-    }
-
-    @Override
-    public void addModule(String name, Class<? extends GameEntityModule> module) {
-        addModuleStatic(name, module);
-    }
-
-    @Override
-    public void removeModule(String name) {
-        removeModuleStatic(name);
+        return modules.keySet().stream().toList();
     }
 }

@@ -32,7 +32,7 @@ public class PotatoCannon extends ProjectileGun {
         if (!(shooter instanceof IGameLivingEntity livingShooter))
             return super.shootProjectile(shooter, location, direction, projectileDamage);
 
-        IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(livingShooter);
+        IDataContainer weaponDataContainer = WeaponConfigManager.getInstance().getWeaponData(livingShooter);
         if (weaponDataContainer == null){
             LoggerUtil.warning("PotatoCannon.shootProjectile: weaponDataManager is null");
             return super.shootProjectile(shooter, location, direction, projectileDamage);

@@ -178,7 +178,7 @@ public class GameRunnable extends BukkitRunnable {
             gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(new GameEntityEvent(gameEntity), new VariablesPackage(gameEntity)));
 
             if (gameEntity instanceof IGameAlly ally && entity.getEntity() instanceof Mob mob) {
-                IGameLivingEntity target = GameManager.getGameLivingEntityStatic(mob.getTarget());
+                IGameLivingEntity target = GameManager.getInstance().getGameLivingEntity(mob.getTarget());
                 if (target == null || target.isAlly() || target.isDead()) {
                     IGameLivingEntity newTarget = GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange());
                     if (newTarget != null)

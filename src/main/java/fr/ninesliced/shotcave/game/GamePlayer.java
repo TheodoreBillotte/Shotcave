@@ -81,7 +81,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public static boolean isPlayerGhost(Entity entity) {
         if (!(entity instanceof Player player))
             return false;
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         return gamePlayer != null && gamePlayer.isDead();
     }
 
@@ -193,7 +193,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
 //    public static boolean isAttackable(Player player) {
-//        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayerStatic(player);
+//        IGamePlayer gamePlayer = ShotcaveGameManager.getGamePlayer(player);
 //        if (gamePlayer == null)
 //            return player.getGameMode().equals(GameMode.ADVENTURE) || player.getGameMode().equals(GameMode.SURVIVAL);
 //
@@ -327,7 +327,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     @Override
     public boolean giveItem(ItemStack itemStack) {
-        if (WeaponConfigManager.isWeaponStatic(itemStack))
+        if (WeaponConfigManager.getInstance().isWeapon(itemStack))
             return this.giveWeapon(itemStack);
 
         Player player = this.getPlayer();

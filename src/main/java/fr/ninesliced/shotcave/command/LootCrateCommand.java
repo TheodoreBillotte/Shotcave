@@ -52,7 +52,7 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
 
         String subcommand = args[0];
         if (subcommand.equals("block")) {
-            IGame game = GameManager.getGameStatic(player);
+            IGame game = GameManager.getInstance().getGame(player);
             if (game == null) {
                 player.sendMessage(Text.get("command.game.not-in-game"));
                 return false;

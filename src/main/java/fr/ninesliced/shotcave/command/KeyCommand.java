@@ -33,7 +33,7 @@ public class KeyCommand implements CommandExecutor, TabCompleter {
         }
 
         if (dropFlag) {
-            IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+            IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
 
             if (gamePlayer == null) {
                 player.sendMessage(Text.get("command.game.not-in-game"));

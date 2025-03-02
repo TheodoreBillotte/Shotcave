@@ -77,8 +77,8 @@ public abstract class Gun extends Weapon implements IGun {
      * @return The ammo of the gun, or -1 if no gun is held
      */
     public static int getAmmo(IGamePlayer player) {
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
-        IDataContainer dataContainer = WeaponConfigManager.getWeaponDataStatic(player);
+        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(player);
+        IDataContainer dataContainer = WeaponConfigManager.getInstance().getWeaponData(player);
         if (weapon instanceof Gun && dataContainer != null && dataContainer.containsInt("ammo")) {
             return dataContainer.getInt("ammo");
         }
@@ -109,7 +109,7 @@ public abstract class Gun extends Weapon implements IGun {
 
         // check for Cooldown and Ammo
         if (shooter instanceof IGamePlayer gamePlayer) {
-            IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(gamePlayer);
+            IDataContainer weaponDataContainer = WeaponConfigManager.getInstance().getWeaponData(gamePlayer);
             Player player = gamePlayer.getPlayer();
             if (weaponDataContainer == null || player == null)
                 return false;

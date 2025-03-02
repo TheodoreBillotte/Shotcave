@@ -36,7 +36,7 @@ public class PurgeCommand implements CommandExecutor, TabCompleter {
                 if (killFlag && entity instanceof Damageable damageable) {
                     damageable.setHealth(0.0);
                 } else {
-                    IGameEntity gameEntity = GameManager.getGameEntityStatic(entity);
+                    IGameEntity gameEntity = GameManager.getInstance().getGameEntity(entity);
                     if (gameEntity != null)
                         gameEntity.remove();
                     entity.remove();

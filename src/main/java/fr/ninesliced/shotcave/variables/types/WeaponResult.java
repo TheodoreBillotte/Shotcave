@@ -13,6 +13,6 @@ public class WeaponResult {
     }
 
     public IWeapon get(VariablesPackage variablesPackage) {
-        return WeaponConfigManager.getWeaponStatic(this.rawValue.get(variablesPackage));
+        return WeaponConfigManager.getInstance().getWeapon(this.rawValue.get(variablesPackage));
     }
 }

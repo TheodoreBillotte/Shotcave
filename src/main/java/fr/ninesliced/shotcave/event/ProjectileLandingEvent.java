@@ -33,7 +33,7 @@ public class ProjectileLandingEvent implements Listener {
         LivingEntity shooter = null;
         if (projectileEntity.getShooter() instanceof LivingEntity entity)
             shooter = entity;
-        IGameEntity shooterGameEnt = GameManager.getGameEntityStatic(shooter);
+        IGameEntity shooterGameEnt = GameManager.getInstance().getGameEntity(shooter);
         if (shooterGameEnt == null)
             return;
 
@@ -57,13 +57,13 @@ public class ProjectileLandingEvent implements Listener {
         if (projData.containsDouble("damage")) {
             double damage = projData.getDouble("damage");
             Entity hitEntity = event.getHitEntity();
-            IGameEntity hitGameEnt = GameManager.getGameEntityStatic(hitEntity);
+            IGameEntity hitGameEnt = GameManager.getInstance().getGameEntity(hitEntity);
             if (hitGameEnt instanceof IGameLivingEntity hitLivingGameEnt) {
                 if (hitLivingGameEnt.isDamageInteractionLegal(shooterGameEnt, location)) {
                     hitLivingGameEnt.damage(shooterGameEnt, damage, DamageReason.PROJECTILE, location);
 
                     if (projData.containsString("weapon-id")) {
-                        IWeapon sourceWeapon = WeaponConfigManager.getWeaponStatic(projData.getString("weapon-id"));
+                        IWeapon sourceWeapon = WeaponConfigManager.getInstance().getWeapon(projData.getString("weapon-id"));
                         if (sourceWeapon != null)
                             sourceWeapon.onHit(shooterGameEnt, hitLivingGameEnt, location);
                     }
@@ -74,7 +74,7 @@ public class ProjectileLandingEvent implements Listener {
         if (!projData.containsString("summon-mob"))
             return;
 
-        IMobConfig enemy = MobConfigManager.getMobConfigStatic(projData.getString("summon-mob"));
+        IMobConfig enemy = MobConfigManager.getInstance().getMobConfig(projData.getString("summon-mob"));
         Player player = shooter instanceof Player ? (Player) shooter : null;
 
         if (player == null || enemy == null)

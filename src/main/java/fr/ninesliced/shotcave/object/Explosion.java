@@ -65,7 +65,7 @@ public class Explosion {
         world.playSound(explosionLoc, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
 
         for (Entity ent : explosionLoc.getWorld().getNearbyEntities(explosionLoc, range, range, range)) {
-            IGameLivingEntity livingEnt = GameManager.getGameLivingEntityStatic(ent);
+            IGameLivingEntity livingEnt = GameManager.getInstance().getGameLivingEntity(ent);
             if (canDamage(livingEnt)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
                 livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);

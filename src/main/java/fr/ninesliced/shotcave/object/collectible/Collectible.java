@@ -80,7 +80,7 @@ public abstract class Collectible implements ICollectible {
     public IGameEntity dropItem(IGame game, Location location, int amount, ItemStack itemStack, boolean showNametags) {
         assert location.getWorld() != null;
         Item item = location.getWorld().dropItem(location, itemStack);
-        IGameEntity gameItem = EntityManager.getGameEntityStatic(item, game);
+        IGameEntity gameItem = EntityManager.getInstance().getGameEntity(item, game);
 
         markItemAsCollectible(gameItem, amount, showNametags);
 

@@ -49,7 +49,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                     target = p;
                 }
 
-                IGamePlayer gp = GameManager.getGamePlayerStatic(target);
+                IGamePlayer gp = GameManager.getInstance().getGamePlayer(target);
                 if (gp != null) {
                     gp.reset();
                 } else {
@@ -64,7 +64,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             case "info" -> {
-                IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+                IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
                 if (gamePlayer == null) {
                     player.sendMessage("§cYou are not in a game!");
                     return false;
@@ -76,7 +76,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
             case "revive" -> {
                 IGamePlayer target = null;
                 if (args.length == 1) {
-                    target = GameManager.getGamePlayerStatic(player);
+                    target = GameManager.getInstance().getGamePlayer(player);
                     if (target == null) {
                         try {
                             target = (new GamePlayer(player, null)); // this is ugly
@@ -105,7 +105,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                     player.sendMessage("§cInvalid target.");
             }
             case "status" -> {
-                IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+                IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
                 if (gamePlayer == null) {
                     player.sendMessage("§cYou are not in a game!");
                     return true;

@@ -73,7 +73,7 @@ public class Armor extends ItemStack implements IArmor {
         this.effectDurationBonus = config.getDouble("effect-duration-bonus", 0.0) / 100.0;
         this.thornsPercentage = config.getDouble("thorns", 0.0) / 100.0;
 
-        this.revengeEffects = ChemistryManager.buildEffectParameterList(config.getConfigurationSection("revenge-effects"));
+        this.revengeEffects = ChemistryManager.getInstance().buildEffectParameterList(config.getConfigurationSection("revenge-effects"));
         this.revengeShock = config.contains("electric") ? new Ricochet(config.getConfigurationSection("electric")) : null;
 
         this.lore = config.getStringList("lore");

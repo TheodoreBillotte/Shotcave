@@ -57,7 +57,7 @@ public class ShopDisplayCommand implements CommandExecutor, TabCompleter {
 
     private void spawnDisplay(Player player, String[] args) {
         LootTableContainer lootTable = new LootTableContainer(args[1]);
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         if (game == null) {
             player.sendMessage("§cYou are not in a game!");
             return;

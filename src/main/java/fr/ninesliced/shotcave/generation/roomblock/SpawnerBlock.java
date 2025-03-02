@@ -23,7 +23,7 @@ public class SpawnerBlock implements IRoomBlock {
     @Override
     public void spawnBlock(IGame game, ILevel level, Location loc, String data, Vector3i pos) {
         loc.getBlock().setType(Material.AIR);
-        IMobConfig enemy = MobConfigManager.getMobConfigStatic(data);
+        IMobConfig enemy = MobConfigManager.getInstance().getMobConfig(data);
         if (enemy == null) return;
         game.addPendingEnemy(level, new PendingEnemy(enemy, loc.clone().add(.5, 0, .5)));
     }

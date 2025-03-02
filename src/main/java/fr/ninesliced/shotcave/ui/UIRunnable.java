@@ -37,7 +37,7 @@ public class UIRunnable extends BukkitRunnable {
     public void run() {
         Collection<? extends Player> playerList = Bukkit.getServer().getOnlinePlayers();
         for (Player player : playerList) {
-            IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+            IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
             if (gamePlayer == null)
                 continue;
 
@@ -109,8 +109,8 @@ public class UIRunnable extends BukkitRunnable {
 
     private void showAmmoInXpBar(Player player, StringBuilder message) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(itemStack);
-        IDataContainer weaponData = WeaponConfigManager.getWeaponDataStatic(itemStack);
+        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(itemStack);
+        IDataContainer weaponData = WeaponConfigManager.getInstance().getWeaponData(itemStack);
         if (weaponData != null && weapon instanceof Gun gun) {
             int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
             int maxAmmo = gun.getMaxAmmo();

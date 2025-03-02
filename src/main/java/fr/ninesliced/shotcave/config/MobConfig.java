@@ -114,7 +114,7 @@ public class MobConfig implements IMobConfig {
         this.requiresHeadshot = config.getBoolean("requires-headshot", false);
         this.headSize = config.getDouble("head-size", 0.5);
 
-        this.elements = ChemistryManager.getElementsStatic(config.getStringList("elements"));
+        this.elements = ChemistryManager.getInstance().getElements(config.getStringList("elements"));
 
         this.showHP = config.getBoolean("show-hp", true);
         this.showHPAfterDamage = config.getBoolean("show-hp-after-damage", false);
@@ -212,7 +212,7 @@ public class MobConfig implements IMobConfig {
         dataContainer.setBoolean("can-damage", canDamage);
         dataContainer.setStringArray("effects", new ArrayList<>());
 
-        IGameEntity e = EntityManager.getGameEntityStatic(entity);
+        IGameEntity e = EntityManager.getInstance().getGameEntity(entity);
         if (!(e instanceof IGameConfigurableEntity gameEntity))
             throw new NotAGameConfigurableEntityException("Entity '" + entity.getType() + "' is not a GameEntity");
         gameEntity.getGame().addEntity(gameEntity);
@@ -226,7 +226,7 @@ public class MobConfig implements IMobConfig {
         }
 
         if (entity instanceof Player)
-            return (IGameConfigurableEntity) GameManager.getGameEntityStatic(entity);
+            return (IGameConfigurableEntity) GameManager.getInstance().getGameEntity(entity);
 
 
         ///////////////////////////////////////////////////
@@ -312,7 +312,7 @@ public class MobConfig implements IMobConfig {
 
         // Passengers
         if (this.passengerId != null) {
-            IMobConfig passengerEnemy = MobConfigManager.getMobConfigStatic(this.passengerId);
+            IMobConfig passengerEnemy = MobConfigManager.getInstance().getMobConfig(this.passengerId);
             if (passengerEnemy != null) {
                 IGameConfigurableEntity passenger = passengerEnemy.spawn(entity.getLocation(), game, isBoss, summoner, isImportant);
                 entity.addPassenger(passenger.getEntity());

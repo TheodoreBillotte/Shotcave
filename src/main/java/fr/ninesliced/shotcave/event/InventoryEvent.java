@@ -62,7 +62,7 @@ public class InventoryEvent implements Listener {
             return;
         int slot = event.getSlot();
         int hotbarSlot = event.getHotbarButton();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
 
         if (gamePlayer == null || gamePlayer.isDead())
             return;

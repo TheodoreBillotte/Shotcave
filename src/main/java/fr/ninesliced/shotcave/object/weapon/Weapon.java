@@ -96,8 +96,8 @@ public abstract class Weapon implements IWeapon {
         this.burnTime = section.getDouble("burn-time", 0.0d);
         this.reach = section.getDouble("reach", 0.0d);
 
-        this.elements = ChemistryManager.getElementsStatic(section.getStringList("elements"));
-        this.effects = ChemistryManager.buildEffectParameterList(section.getConfigurationSection("effects"));
+        this.elements = ChemistryManager.getInstance().getElements(section.getStringList("elements"));
+        this.effects = ChemistryManager.getInstance().buildEffectParameterList(section.getConfigurationSection("effects"));
 
         this.itemLore = new ItemLore();
     }
@@ -236,7 +236,7 @@ public abstract class Weapon implements IWeapon {
                 return false;
 
             if (victim instanceof Player p) {
-                IGamePlayer player = GameManager.getGamePlayerStatic(p);
+                IGamePlayer player = GameManager.getInstance().getGamePlayer(p);
                 if (player == null)
                     return false;
                 return !(attacker instanceof IGamePlayer) && player.isAlive();
@@ -245,7 +245,7 @@ public abstract class Weapon implements IWeapon {
             if (victim instanceof Projectile)
                 return true;
 
-            IGameLivingEntity livingVictim = GameManager.getGameLivingEntityStatic(victim);
+            IGameLivingEntity livingVictim = GameManager.getInstance().getGameLivingEntity(victim);
             if (livingVictim == null)
                 return false;
 
@@ -295,7 +295,7 @@ public abstract class Weapon implements IWeapon {
 
         victim.forAllTotalElements((victimElement) -> {
             for (Element myElement : this.getElements()) {
-                ChemistryManager.applyReactionStatic(victim, victimElement, myElement);
+                ChemistryManager.getInstance().applyReaction(victim, victimElement, myElement);
             }
         });
     }

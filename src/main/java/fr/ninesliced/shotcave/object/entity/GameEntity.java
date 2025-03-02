@@ -28,7 +28,7 @@ public class GameEntity implements IGameEntity {
 
         this.entity = entity;
         this.data = new DataContainer(entity);
-        this.game = GameManager.getGameStatic(data.getString("game"));
+        this.game = GameManager.getInstance().getGame(data.getString("game"));
 
         if (game == null)
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");

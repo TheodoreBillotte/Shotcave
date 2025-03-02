@@ -35,7 +35,7 @@ public class Ammo extends Collectible {
     @Override
     public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         ItemStack itemStack = item.getItemStack();
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(player);
+        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(player);
 
         if (!CollectibleManager.isValidCollectible(item)) {
             return false;
@@ -72,8 +72,8 @@ public class Ammo extends Collectible {
             return null;
 
         // Check if player item is a valid weapon
-        IDataContainer weaponDataContainer = WeaponConfigManager.getWeaponDataStatic(gamePlayer);
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(gamePlayer);
+        IDataContainer weaponDataContainer = WeaponConfigManager.getInstance().getWeaponData(gamePlayer);
+        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
         if (weaponDataContainer == null || weapon == null)
             return null;
         if (!(weapon instanceof Gun gun))

@@ -21,17 +21,25 @@ import java.util.*;
 import java.util.function.Consumer;
 
 public class ChemistryManager implements IChemistryManager {
-    // potential improvement for reactions: https://stackoverflow.com/questions/14677993/how-to-create-a-hashmap-with-two-keys-key-pair-value
-    private static HashMap<Element, HashMap<Element, ChemistryReaction>> reactions;
-    private static HashMap<String, Class<? extends ReactionConsequence>> reactionConsequenceClasses;
-    private static HashMap<String, Element> elements;
-    private static HashMap<String, GameEffect> effects;
+    private static ChemistryManager instance;
 
-    public static void load() {
+    // potential improvement for reactions: https://stackoverflow.com/questions/14677993/how-to-create-a-hashmap-with-two-keys-key-pair-value
+    private HashMap<Element, HashMap<Element, ChemistryReaction>> reactions;
+    private HashMap<String, Class<? extends ReactionConsequence>> reactionConsequenceClasses;
+    private HashMap<String, Element> elements;
+    private HashMap<String, GameEffect> effects;
+
+    public static ChemistryManager getInstance() {
+        if (instance == null)
+            instance = new ChemistryManager();
+        return instance;
+    }
+
+    public void load() {
         if (!loadElements()) return;
         loadReactionConsequences();
         if (!loadReactions()) return;
-        if (!loadEffects()) return;
+        loadEffects();
     }
 
 
@@ -39,7 +47,7 @@ public class ChemistryManager implements IChemistryManager {
     // REACTIONS
     /////////////////////////////
 
-    private static boolean loadReactions() {
+    private boolean loadReactions() {
         YamlConfiguration reactionsFile = Configs.getConfig("chemistry/reactions");
         if (reactionsFile == null) {
             LoggerUtil.warning("ChemistryManager.loadReactions: no chemistry/reactions.yml file found.");
@@ -54,12 +62,12 @@ public class ChemistryManager implements IChemistryManager {
         for (String reactionId : reactionsFile.getKeys(false)) {
             ConfigurationSection reactionConfig = reactionsFile.getConfigurationSection(reactionId);
             assert reactionConfig != null;
-            addReactionStatic(reactionConfig);
+            addReaction(reactionConfig);
         }
         return true;
     }
 
-    private static void addReactionStatic(ConfigurationSection reactionConfig) {
+    private void addReaction(ConfigurationSection reactionConfig) {
         String baseReactantName = reactionConfig.getString("base");
         String outsideReactantName = reactionConfig.getString("outside");
 
@@ -69,43 +77,43 @@ public class ChemistryManager implements IChemistryManager {
             return;
         }
 
-        Element baseElt = getElementStatic(baseReactantName);
-        Element outsideElt = getElementStatic(outsideReactantName);
+        Element baseElt = getElement(baseReactantName);
+        Element outsideElt = getElement(outsideReactantName);
         ArrayList<ReactionConsequence> consequences = newReactionConsequenceList(consequencesConfig);
 
-        addReactionStatic(baseElt, outsideElt, consequences);
+        addReaction(baseElt, outsideElt, consequences);
         if (reactionConfig.getBoolean("reciprocal", false)) {
-            addReactionStatic(outsideElt, baseElt, consequences);
+            addReaction(outsideElt, baseElt, consequences);
         }
     }
 
-    public static void addReactionStatic(ChemistryReaction reaction) {
-        addReactionStatic(reaction.baseReactant(), reaction.outsideReactant(), reaction.consequences());
+    public void addReaction(ChemistryReaction reaction) {
+        addReaction(reaction.baseReactant(), reaction.outsideReactant(), reaction.consequences());
     }
 
-    public static void addReactionStatic(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences) {
+    public void addReaction(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences) {
         if (baseReactant == null || outsideReactant == null)
             return;
         ChemistryReaction reaction = new ChemistryReaction(baseReactant, outsideReactant, consequences);
         reactions.get(baseReactant).put(outsideReactant, reaction);
     }
 
-    public static ChemistryReaction getReactionStatic(Element baseReactant, Element outsideReactant) {
+    public ChemistryReaction getReaction(Element baseReactant, Element outsideReactant) {
         HashMap<Element, ChemistryReaction> reactionMap = reactions.get(baseReactant);
         if (reactionMap == null) return null;
         return reactionMap.get(outsideReactant);
     }
 
-    public static ChemistryReaction getReactionStatic(String baseReactantName, String outsideReactantName) {
-        Element baseReactant = getElementStatic(baseReactantName);
-        Element outsideReactant = getElementStatic(outsideReactantName);
+    public ChemistryReaction getReaction(String baseReactantName, String outsideReactantName) {
+        Element baseReactant = getElement(baseReactantName);
+        Element outsideReactant = getElement(outsideReactantName);
         if (baseReactant == null || outsideReactant == null)
             return null;
 
-        return getReactionStatic(baseReactant, outsideReactant);
+        return getReaction(baseReactant, outsideReactant);
     }
 
-    public static void forAllReactionsStatic(Consumer<ChemistryReaction> function) {
+    public void forAllReactions(Consumer<ChemistryReaction> function) {
         for (HashMap<Element, ChemistryReaction> reactionMap : reactions.values()) {
             for (ChemistryReaction reaction : reactionMap.values()) {
                 function.accept(reaction);
@@ -113,8 +121,8 @@ public class ChemistryManager implements IChemistryManager {
         }
     }
 
-    public static void applyReactionStatic(IGameConfigurableEntity victim, Element baseReactant, Element outsideReactant) {
-        ArrayList<ReactionConsequence> consequences = getConsequencesStatic(baseReactant, outsideReactant);
+    public void applyReaction(IGameConfigurableEntity victim, Element baseReactant, Element outsideReactant) {
+        ArrayList<ReactionConsequence> consequences = getConsequences(baseReactant, outsideReactant);
         if (consequences == null)
             return;
         consequences.forEach(conseq -> conseq.reactRandomly(victim));
@@ -125,23 +133,23 @@ public class ChemistryManager implements IChemistryManager {
     ////////////////////
 
 
-    public static ArrayList<ReactionConsequence> getConsequencesStatic(String baseReactantName, String outsideReactantName) {
-        Element baseReactant = getElementStatic(baseReactantName);
-        Element outsideReactant = getElementStatic(outsideReactantName);
+    public ArrayList<ReactionConsequence> getConsequences(String baseReactantName, String outsideReactantName) {
+        Element baseReactant = getElement(baseReactantName);
+        Element outsideReactant = getElement(outsideReactantName);
         if (baseReactant == null || outsideReactant == null)
             return null;
-        return getConsequencesStatic(baseReactant, outsideReactant);
+        return getConsequences(baseReactant, outsideReactant);
     }
 
-    public static ArrayList<ReactionConsequence> getConsequencesStatic(Element baseReactant, Element outsideReactant) {
-        ChemistryReaction reaction = getReactionStatic(baseReactant, outsideReactant);
+    public ArrayList<ReactionConsequence> getConsequences(Element baseReactant, Element outsideReactant) {
+        ChemistryReaction reaction = getReaction(baseReactant, outsideReactant);
         if (reaction == null)
             return null;
 
         return reaction.consequences();
     }
 
-    public static ReactionConsequence newReactionConsequence(String consequenceId, ConfigurationSection config) {
+    public ReactionConsequence newReactionConsequence(String consequenceId, ConfigurationSection config) {
         // TODO: this is almost copy-pasted from GameEntityModuleManager, find a way to abstract it?
         Class<? extends ReactionConsequence> consequence = reactionConsequenceClasses.get(consequenceId);
         if (consequence == null)
@@ -155,7 +163,7 @@ public class ChemistryManager implements IChemistryManager {
         }
     }
 
-    public static ArrayList<ReactionConsequence> newReactionConsequenceList(ConfigurationSection allConsequencesConfig) {
+    public ArrayList<ReactionConsequence> newReactionConsequenceList(ConfigurationSection allConsequencesConfig) {
         ArrayList<ReactionConsequence> consequences = new ArrayList<>();
         for (String consequenceId: allConsequencesConfig.getKeys(false)) {
             ConfigurationSection consequenceConfig = allConsequencesConfig.getConfigurationSection(consequenceId);
@@ -164,7 +172,7 @@ public class ChemistryManager implements IChemistryManager {
         return consequences;
     }
 
-    private static void loadReactionConsequences() {
+    private void loadReactionConsequences() {
         reactionConsequenceClasses = new HashMap<>();
 
         reactionConsequenceClasses.put("explosion", ExplosionConsequence.class);
@@ -175,7 +183,7 @@ public class ChemistryManager implements IChemistryManager {
     // EFFECTS
     ///////////////////////////////////////
 
-    private static boolean loadEffects() {
+    private boolean loadEffects() {
         YamlConfiguration effectsFile = Configs.getConfig("chemistry/effects");
         if (effectsFile == null) {
             LoggerUtil.warning("ChemistryManager.loadEffects: no chemistry/effects.yml file found.");
@@ -191,11 +199,11 @@ public class ChemistryManager implements IChemistryManager {
         return true;
     }
 
-    public static GameEffect getEffectStatic(String name) {
+    public GameEffect getEffect(String name) {
         return effects.get(name);
     }
 
-    public static ArrayList<GameEffectParameters> buildEffectParameterList(@Nullable ConfigurationSection effectsConfig) {
+    public ArrayList<GameEffectParameters> buildEffectParameterList(@Nullable ConfigurationSection effectsConfig) {
         if (effectsConfig == null)
             return new ArrayList<>();
 
@@ -204,7 +212,7 @@ public class ChemistryManager implements IChemistryManager {
             ConfigurationSection effectConfig = effectsConfig.getConfigurationSection(effectName);
             assert effectConfig != null;
             effectsList.add(new GameEffectParameters(
-                    getEffectStatic(effectName),
+                    getEffect(effectName),
                     effectConfig.getInt("duration", 20),
                     effectConfig.getDouble("probability", 100.0) / 100.0
             ));
@@ -216,7 +224,7 @@ public class ChemistryManager implements IChemistryManager {
     // ELEMENTS
     ///////////////////////////////////////
 
-    private static boolean loadElements() {
+    private boolean loadElements() {
         YamlConfiguration elementsFile = Configs.getConfig("chemistry/elements");
 
         if (elementsFile == null) {
@@ -235,79 +243,19 @@ public class ChemistryManager implements IChemistryManager {
         return true;
     }
 
-    public static Element getElementStatic(String elementId) {
+    public Element getElement(String elementId) {
         return elements.get(elementId);
     }
 
-    public static ArrayList<Element> getElementsStatic(Collection<String> elementsList) {
+    public ArrayList<Element> getElements(Collection<String> elementsList) {
         ArrayList<Element> list = new ArrayList<>();
         for (String elementName: elementsList) {
-            list.add(getElementStatic(elementName));
+            list.add(getElement(elementName));
         }
         return list;
     }
 
-    public static ArrayList<Element> getElementsStatic(String... elementsList) {
-        return getElementsStatic(Arrays.stream(elementsList).toList());
-    }
-
-    @Override
-    public ChemistryReaction getReaction(Element baseReactant, Element outsideReactant) {
-        return ChemistryManager.getReactionStatic(baseReactant, outsideReactant);
-    }
-
-    @Override
-    public ChemistryReaction getReaction(String baseReactantName, String outsideReactantName) {
-        return ChemistryManager.getReactionStatic(baseReactantName, outsideReactantName);
-    }
-
-    @Override
-    public ArrayList<ReactionConsequence> getConsequences(String baseReactantName, String outsideReactantName) {
-        return ChemistryManager.getConsequencesStatic(baseReactantName, outsideReactantName);
-    }
-
-    @Override
-    public ArrayList<ReactionConsequence> getConsequences(Element baseReactant, Element outsideReactant) {
-        return ChemistryManager.getConsequencesStatic(baseReactant, outsideReactant);
-    }
-
-    @Override
-    public GameEffect getEffect(String name) {
-        return ChemistryManager.getEffectStatic(name);
-    }
-
-    @Override
-    public Element getElement(String elementId) {
-        return ChemistryManager.getElementStatic(elementId);
-    }
-
-    @Override
-    public ArrayList<Element> getElements(Collection<String> elementsList) {
-        return ChemistryManager.getElementsStatic(elementsList);
-    }
-
-    @Override
     public ArrayList<Element> getElements(String... elementsList) {
-        return ChemistryManager.getElementsStatic(elementsList);
-    }
-
-    @Override
-    public void addReaction(ChemistryReaction reaction) {
-        ChemistryManager.addReactionStatic(reaction);
-    }
-
-    @Override
-    public void addReaction(Element baseReactant, Element outsideReactant, ArrayList<ReactionConsequence> consequences) {
-        ChemistryManager.addReactionStatic(baseReactant, outsideReactant, consequences);
-    }
-
-    @Override
-    public void forAllReactions(Consumer<ChemistryReaction> function) {
-        ChemistryManager.forAllReactionsStatic(function);
-    }
-
-    @Override
-    public void applyReaction(IGameConfigurableEntity gameEntity, Element baseReactant, Element outsideReactant) {
-        ChemistryManager.applyReactionStatic(gameEntity, baseReactant, outsideReactant);
+        return getElements(Arrays.stream(elementsList).toList());
     }
 }

@@ -47,7 +47,7 @@ abstract class LootEntry implements ILootEntry {
         Item item = location.getWorld().dropItem(location, itemStack);
         item.setGlowing(true);
         item.teleport(location.clone().add(0.5, 0.5, 0.5));
-        IGameEntity gameItem = EntityManager.getGameEntityStatic(item, game);
+        IGameEntity gameItem = EntityManager.getInstance().getGameEntity(item, game);
 
         drops.add(gameItem);
         return drops;

@@ -23,7 +23,7 @@ public class SummonerGun extends ProjectileGun {
     public SummonerGun(ConfigurationSection section) {
         super(section);
         this.mobName = section.getString("summon-mob", "Zombie");
-        this.mob = MobConfigManager.getMobConfigStatic(mobName);
+        this.mob = MobConfigManager.getInstance().getMobConfig(mobName);
         String subCategory = section.getString("sub-category");
         if (subCategory == null) return;
 

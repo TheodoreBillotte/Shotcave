@@ -90,7 +90,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
                     nearbyPlayer.isSneaking() &&
                     !nearbyPlayer.getUniqueId().equals(playerUUID))
             ) continue;
-            IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(nearbyPlayer);
+            IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(nearbyPlayer);
             if (gamePlayer == null || gamePlayer.isDead())
                 continue;
 

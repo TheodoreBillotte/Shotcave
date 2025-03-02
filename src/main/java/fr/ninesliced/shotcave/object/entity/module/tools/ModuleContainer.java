@@ -48,7 +48,7 @@ public class ModuleContainer {
             if (moduleSection == null)
                 moduleSection = section;
 
-            GameEntityModule module = GameEntityModuleManager.getModuleStatic(key, moduleSection);
+            GameEntityModule module = GameEntityModuleManager.getInstance().getModule(key, moduleSection);
             if (module == null)
                 continue;
             addModule(module);

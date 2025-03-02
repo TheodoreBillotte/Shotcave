@@ -48,7 +48,7 @@ public class ManualCommand implements CommandExecutor {
         UIButton buttonEnemies = header.addChild(new UIButton(context, 2, 0, ICON_ENEMIES));
 
         // Viewer pages
-        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getWeaponStatic(str).build(), false, true);
+        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getInstance().getWeapon(str).build(), false, true);
         UIArea armors = getConfigNavigator(context, "armors", (str) -> ArmorManager.getArmor(str).build(), true, true);
         UIArea enemies = getConfigNavigator(context, "entities", ManualCommand::getEnemyIcon, false, false);
 
@@ -67,7 +67,7 @@ public class ManualCommand implements CommandExecutor {
 
     @NotNull
     private static ItemStack getEnemyIcon(String str) {
-        IMobConfig config = MobConfigManager.getMobConfigStatic(str);
+        IMobConfig config = MobConfigManager.getInstance().getMobConfig(str);
         if (config == null)
             return ItemUtil.renameItem(Material.BARRIER, 1, str);
         ItemStack icon;
@@ -91,7 +91,7 @@ public class ManualCommand implements CommandExecutor {
 
         ItemMeta itemMeta = icon.getItemMeta();
         assert itemMeta != null;
-        itemMeta.setDisplayName("§f" + MobConfigManager.getMobConfigStatic(str).getName());
+        itemMeta.setDisplayName("§f" + MobConfigManager.getInstance().getMobConfig(str).getName());
         icon.setItemMeta(itemMeta);
         return icon;
     }

@@ -20,7 +20,7 @@ public class LootEntryWeapon extends LootEntryCollectibleItem {
     @Nullable
     @Override
     public ItemStack getItemStack(IGame game) {
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(this.weaponType);
+        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(this.weaponType);
         if (weapon == null) {
             LoggerUtil.warning("LootEntryWeapon.getItemStack: weapon of type '" + this.weaponType + "' is null. Returning null.");
             return null;

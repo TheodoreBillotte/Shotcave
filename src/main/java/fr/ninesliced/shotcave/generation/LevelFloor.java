@@ -22,7 +22,7 @@ public class LevelFloor implements ILevelFloor {
         if (mobsSection == null) return;
 
         for (String mobName : mobsSection.getKeys(false)) {
-            IMobConfig enemy = MobConfigManager.getMobConfigStatic(mobName);
+            IMobConfig enemy = MobConfigManager.getInstance().getMobConfig(mobName);
             if (enemy == null) continue;
             int chance = mobsSection.getInt(mobName, 1);
             mobs.add(new MobSpawn(enemy, chance));

@@ -15,7 +15,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 
 public class GhostEvent implements Listener {
     private static boolean isGhost(Player player) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         return gamePlayer != null && gamePlayer.isDead();
     }
 

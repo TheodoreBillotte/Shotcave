@@ -20,6 +20,6 @@ public class GameEffectResult {
         String result = rawValue.get(variablesPackage);
         if (result == null)
             return null;
-        return ChemistryManager.getEffectStatic(result);
+        return ChemistryManager.getInstance().getEffect(result);
     }
 }

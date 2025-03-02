@@ -38,7 +38,7 @@ public class MoneyCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(((Player) commandSender));
+                IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(((Player) commandSender));
 
                 if (gamePlayer == null) {
                     commandSender.sendMessage(Text.get("command.game.not-in-game"));
@@ -60,7 +60,7 @@ public class MoneyCommand implements CommandExecutor {
         ItemStack item = CollectibleManager.getMoneyItem(amount);
         target.getInventory().setItem(8, item);
 
-        IGame game = GameManager.getGameStatic(target);
+        IGame game = GameManager.getInstance().getGame(target);
         if (game == null) {
             commandSender.sendMessage("§cTarget is not in a game.");
         }

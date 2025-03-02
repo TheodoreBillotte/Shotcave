@@ -27,7 +27,7 @@ public class ChemCommand implements CommandExecutor, TabCompleter {
         for (Entity nearbyEnt: player.getNearbyEntities(10, 10, 10)) {
             if (!(nearbyEnt instanceof LivingEntity livingEntity))
                 continue;
-            IGameLivingEntity gameLivingEntity = GameManager.getGameLivingEntityStatic(livingEntity);
+            IGameLivingEntity gameLivingEntity = GameManager.getInstance().getGameLivingEntity(livingEntity);
             if (gameLivingEntity == null)
                 continue;
 

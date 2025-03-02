@@ -120,7 +120,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     private void cmdEntityGames(Player player, String[] args) {
         int nulls = 0;
         for (Entity ent: player.getWorld().getEntities()) {
-            IGameEntity gameEnt = GameManager.getGameEntityStatic(ent);
+            IGameEntity gameEnt = GameManager.getInstance().getGameEntity(ent);
             if (gameEnt == null)
                 nulls++;
             //LoggerUtiroadcast("- " + gameEnt);
@@ -131,7 +131,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     private void cmdUpdateScoreboard(Player player, String[] args) {    }
 
     private void cmdClearScoreboard(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         if (game == null) {
             player.sendMessage("not in a game");
             return;
@@ -177,7 +177,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdPlayers(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         if (game == null) {
             player.sendMessage("you're not in a game");
             return;
@@ -198,7 +198,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdWaterLevel(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
             return;
@@ -235,7 +235,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdCrates(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
 
         if (game == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
@@ -310,7 +310,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdCountBoss(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         if (game == null) {
             player.sendMessage("§cYou are not in a game");
             return;
@@ -364,7 +364,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdSpecs(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         if (game == null) {
             player.sendMessage("you are not in a game");
             return;
@@ -376,7 +376,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdState(Player player, String[] args) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         if (gamePlayer == null) {
             player.sendMessage("you are not a game player");
             return;
@@ -385,8 +385,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdGameplayers(Player player, String[] args) {
-        for (UUID uuid: GameManager.getPlayersStatic().keySet()) {
-            IGamePlayer gp = GameManager.getPlayersStatic().get(uuid);
+        for (UUID uuid: GameManager.getInstance().getPlayers().keySet()) {
+            IGamePlayer gp = GameManager.getInstance().getPlayers().get(uuid);
             player.sendMessage(" - " + gp + ", game = " + gp.getGame());
         }
     }
@@ -407,7 +407,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
                 continue;
             if (nearbyEnt == player)
                 continue;
-            IGameLivingEntity gameLivingEntity = GameManager.getGameLivingEntityStatic(livingEntity);
+            IGameLivingEntity gameLivingEntity = GameManager.getInstance().getGameLivingEntity(livingEntity);
             player.sendMessage("Effects : " + new ArrayList<>(gameLivingEntity.getEffectIds().stream().map(s -> "'" + s + "'").toList()));
         }
     }
@@ -478,7 +478,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdKey(Player player, String[] args) {
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
 
         if (gamePlayer == null) {
             player.sendMessage(Text.get("command.game.not-in-game"));
@@ -489,7 +489,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdKillBoss(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         if (game == null)
             return;
 
@@ -550,7 +550,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdTpBoss(Player player, String[] args) {
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         if (game == null)
             return;
 
@@ -566,10 +566,10 @@ public class TestCommand implements CommandExecutor, TabCompleter {
 
     private void cmdShoot(Player player, String[] args) {
         for (Entity entity: player.getWorld().getEntities()) {
-            IGameLivingEntity living = GameManager.getGameLivingEntityStatic(entity);
+            IGameLivingEntity living = GameManager.getInstance().getGameLivingEntity(entity);
             if (living == null)
                 continue;
-            IWeapon weapon = WeaponConfigManager.getWeaponStatic(living);
+            IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(living);
             if (weapon instanceof Gun gun)
                 gun.shoot(living);
         }

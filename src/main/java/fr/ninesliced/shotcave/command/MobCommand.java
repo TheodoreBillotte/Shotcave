@@ -61,7 +61,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
 
             String id = args[0];
-            IMobConfig enemy = MobConfigManager.getMobConfigStatic(id);
+            IMobConfig enemy = MobConfigManager.getInstance().getMobConfig(id);
             IGameConfigurableEntity entity;
 
             if (enemy == null) {
@@ -70,7 +70,7 @@ public class MobCommand implements CommandExecutor, TabCompleter {
             }
 
             for (int i = 1; i <= nbMobSpawned; i++) {
-                IGame game = GameManager.getGameStatic(player);
+                IGame game = GameManager.getInstance().getGame(player);
                 entity = enemy.spawn(player.getLocation(), game);
             }
             return true;

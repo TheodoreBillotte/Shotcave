@@ -19,33 +19,56 @@ import java.util.HashMap;
 import java.util.Objects;
 
 public class MobConfigManager implements IMobConfigManager {
-    private static final HashMap<String, MobConfig> mobConfigs = new HashMap<>();
+    private static MobConfigManager instance;
 
-    public static IMobConfig getMobConfigStatic(String id) {
+    public static MobConfigManager getInstance() {
+        if (instance == null)
+            instance = new MobConfigManager();
+        return instance;
+    }
+
+    private final HashMap<String, MobConfig> mobConfigs = new HashMap<>();
+
+    public IMobConfig getMobConfig(String id) {
         if (!mobConfigs.containsKey(id))
             return null;
         return mobConfigs.get(id);
     }
 
     @Nullable
-    public static IMobConfig getMobConfigStatic(Entity entity) {
+    public IMobConfig getMobConfig(Entity entity) {
         if (entity == null)
             return null;
         DataContainer dataContainer = new DataContainer(entity);
         if (entity instanceof Player player)
-            return new PlayerMobConfig(player, GameManager.getGamePlayerStatic(player));
+            return new PlayerMobConfig(player, GameManager.getInstance().getGamePlayer(player));
 
         if (!(dataContainer.containsString("type") && dataContainer.getString("type").equals("enemy"))) {
             return null;
         }
-        return getMobConfigStatic(dataContainer.getString("id"));
+        return getMobConfig(dataContainer.getString("id"));
     }
 
-    public static ArrayList<IMobConfig> getMobConfigsStatic() {
+    @Override
+    public @Nullable IMobConfig getConfigEntity(Entity entity) {
+        return getMobConfig(entity);
+    }
+
+    @Override
+    public @Nullable IMobConfig getConfigEntity(String id) {
+        return getMobConfig(id);
+    }
+
+    public ArrayList<IMobConfig> getMobConfigs() {
         return new ArrayList<>(mobConfigs.values());
     }
 
-    public static void load() {
+    @Override
+    public IDataContainer getData(Entity entity) {
+        return new DataContainer(entity);
+    }
+
+    public void load() {
         LoggerUtil.info("loading entities...");
         YamlConfiguration config = Configs.getConfig("entities");
         if (config == null) {
@@ -64,31 +87,5 @@ public class MobConfigManager implements IMobConfigManager {
             }
         }
         LoggerUtil.info("loaded " + mobConfigs.size() + " entities");
-    }
-
-    public static IDataContainer getDataStatic(Entity entity) {
-        return new DataContainer(entity);
-    }
-
-    @Nullable
-    @Override
-    public IMobConfig getConfigEntity(Entity entity) {
-        return getMobConfigStatic(entity);
-    }
-
-    @Nullable
-    @Override
-    public IMobConfig getConfigEntity(String id) {
-        return getMobConfigStatic(id);
-    }
-
-    @Override
-    public ArrayList<IMobConfig> getMobConfigs() {
-        return getMobConfigsStatic();
-    }
-
-    @Override
-    public IDataContainer getData(Entity entity) {
-        return getDataStatic(entity);
     }
 }

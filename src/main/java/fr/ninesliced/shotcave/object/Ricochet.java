@@ -58,7 +58,7 @@ public class Ricochet {
         numberOfElementsInList += 1;
 
         for (Entity nearbyEnt: victim.getEntity().getNearbyEntities(range, range, range)) {
-            IGameLivingEntity nearbyGameEnt = GameManager.getGameLivingEntityStatic(nearbyEnt);
+            IGameLivingEntity nearbyGameEnt = GameManager.getInstance().getGameLivingEntity(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameEnemy) || !nearbyGameEnt.isAlive())
                 continue;
 

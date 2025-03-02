@@ -41,11 +41,11 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         if (gamePlayer == null)
             return;
 
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(gamePlayer);
+        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
 
         if (weapon instanceof Gun gun) {
             // Call the shoot event
@@ -64,11 +64,11 @@ public class WeaponEvent implements Listener {
             return;
 
         Player player = event.getPlayer();
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(player);
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         if (gamePlayer == null)
             return;
 
-        IWeapon weapon = WeaponConfigManager.getWeaponStatic(gamePlayer);
+        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
         if (weapon == null || weapon instanceof Gun)
             return;
 

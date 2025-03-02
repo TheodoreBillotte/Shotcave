@@ -16,16 +16,23 @@ import java.util.HashMap;
 import java.util.UUID;
 
 public class GameManager implements IGameManager {
+    private static GameManager instance;
 
-    private static final HashMap<String, IGame> games = new HashMap<>();
-    private static final HashMap<UUID, IGamePlayer> players = new HashMap<>();
+    public static GameManager getInstance() {
+        if (instance == null)
+            instance = new GameManager();
+        return instance;
+    }
 
-    public static void addGameStatic(IGame game) {
+    private final HashMap<String, IGame> games = new HashMap<>();
+    private final HashMap<UUID, IGamePlayer> players = new HashMap<>();
+
+    public void addGame(IGame game) {
         games.put(game.getHost().getName(), game);
     }
 
-    public static void removeGameStatic(IGame game) {
-        game.getPlayers().forEach(GameManager::removePlayerStatic);
+    public void removeGame(IGame game) {
+        game.getPlayers().forEach(p -> GameManager.getInstance().removePlayer(p));
         game.getPlayers().clear();
         games.remove(game.getHost().getName());
 
@@ -35,144 +42,84 @@ public class GameManager implements IGameManager {
         }
     }
 
-    public static IGamePlayer getGamePlayerStatic(Player player) {
+    public IGamePlayer getGamePlayer(Player player) {
         if (player == null)
             return null;
         return players.get(player.getUniqueId());
     }
 
-    public static boolean isGamePlayerStatic(Player player) {
-        return getGamePlayerStatic(player) != null;
+    public boolean isGamePlayer(Player player) {
+        return getGamePlayer(player) != null;
     }
 
     @Nullable
-    public static IGame getGameStatic(Player player) {
-        IGamePlayer gamePlayer = getGamePlayerStatic(player);
+    public IGame getGame(Player player) {
+        IGamePlayer gamePlayer = getGamePlayer(player);
         return (gamePlayer == null) ? null : gamePlayer.getGame();
     }
 
-    public static IGame getGameStatic(String name) {
+    public IGame getGame(String name) {
         return games.get(name);
     }
 
     @Nullable
-    public static IGame getGameStatic(Entity entity) {
+    public IGame getGame(Entity entity) {
         if (entity == null)
             return null;
         if (entity instanceof Player player) {
-            return getGameStatic(player);
+            return getGame(player);
         } else {
             DataContainer data = new DataContainer(entity);
             String gameName = data.getString("game");
             if (gameName == null) {
                 return null;
             }
-            return getGameStatic(gameName);
+            return getGame(gameName);
         }
     }
 
-    public static HashMap<String, IGame> getGamesStatic() {
+    public HashMap<String, IGame> getGames() {
         return games;
     }
 
-    public static HashMap<UUID, IGamePlayer> getPlayersStatic() {
+    public HashMap<UUID, IGamePlayer> getPlayers() {
         return players;
     }
 
-    public static void addPlayerStatic(IGamePlayer player) {
+    public void addPlayer(IGamePlayer player) {
         players.put(player.getOfflinePlayer().getUniqueId(), player);
     }
 
-    public static void removePlayerStatic(IGamePlayer player) {
+    public void removePlayer(IGamePlayer player) {
         players.remove(player.getOfflinePlayer().getUniqueId());
     }
 
-    public static void removePlayerStatic(OfflinePlayer player) {
+    public void removePlayer(OfflinePlayer player) {
         players.remove(player.getUniqueId());
     }
 
-    public static IGameEntity getGameEntityStatic(Entity entity) {
+    public IGameEntity getGameEntity(Entity entity) {
         if (entity == null)
             return null;
         if (entity instanceof Player player)
-            return getGamePlayerStatic(player);
-        IGame game = getGameStatic(entity);
+            return getGamePlayer(player);
+        IGame game = getGame(entity);
         if (game == null) {
             return null;
         }
         return game.getEntity(entity);
     }
 
-    public static IGameLivingEntity getGameLivingEntityStatic(Entity entity) {
-        IGameEntity gameEntity = getGameEntityStatic(entity);
+    public IGameLivingEntity getGameLivingEntity(Entity entity) {
+        IGameEntity gameEntity = getGameEntity(entity);
         if (gameEntity instanceof IGameLivingEntity livingEntity)
             return livingEntity;
         return null;
     }
 
-    public static IGameConfigurableEntity getGameConfigurableEntityStatic(Entity entity) {
-        if (getGameEntityStatic(entity) instanceof IGameConfigurableEntity configurableEntity)
+    public IGameConfigurableEntity getGameConfigurableEntity(Entity entity) {
+        if (getGameEntity(entity) instanceof IGameConfigurableEntity configurableEntity)
             return configurableEntity;
         return null;
-    }
-
-    @Override
-    public IGame getGame(String name) {
-        return getGameStatic(name);
-    }
-
-    @Override
-    public IGame getGame(Player player) {
-        return getGameStatic(player);
-    }
-
-    @Override
-    public IGame getGame(Entity entity) {
-        return getGameStatic(entity);
-    }
-
-    @Override
-    public IGamePlayer getGamePlayer(Player player) {
-        return getGamePlayerStatic(player);
-    }
-
-    @Override
-    public boolean isGamePlayer(Player player) {
-        return isGamePlayerStatic(player);
-    }
-
-    @Override
-    public HashMap<String, IGame> getGames() {
-        return getGamesStatic();
-    }
-
-    @Override
-    public HashMap<UUID, IGamePlayer> getPlayers() {
-        return getPlayersStatic();
-    }
-
-    @Override
-    public void addGame(IGame game) {
-        addGameStatic(game);
-    }
-
-    @Override
-    public void removeGame(IGame game) {
-        removeGameStatic(game);
-    }
-
-    @Override
-    public void addPlayer(IGamePlayer player) {
-        addPlayerStatic(player);
-    }
-
-    @Override
-    public void removePlayer(IGamePlayer player) {
-        removePlayerStatic(player);
-    }
-
-    @Override
-    public IGameEntity getGameEntity(Entity entity) {
-        return getGameEntityStatic(entity);
     }
 }

@@ -29,7 +29,7 @@ public class LootTableCommand implements CommandExecutor, TabCompleter {
         if (args.length == 0)
             return false;
 
-        IGame game = GameManager.getGameStatic(player);
+        IGame game = GameManager.getInstance().getGame(player);
         LootTableContainer lootTable = new LootTableContainer(args[0]);
         lootTable.dropRandomItems(game, player.getLocation(), true);
         return true;

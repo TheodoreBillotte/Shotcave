@@ -26,7 +26,7 @@ public class LootCrateEvent implements Listener {
         if (clickedBlock == null)
             return;
 
-        IGamePlayer gamePlayer = GameManager.getGamePlayerStatic(event.getPlayer());
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(event.getPlayer());
         if (gamePlayer == null || gamePlayer.isDead())
             return;
 

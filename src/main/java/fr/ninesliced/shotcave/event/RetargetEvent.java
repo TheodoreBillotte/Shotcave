@@ -17,11 +17,11 @@ public class RetargetEvent implements Listener {
     public void onRetarget(EntityTargetLivingEntityEvent event) {
         Entity entity = event.getEntity();
         Entity target = event.getTarget();
-        IGameLivingEntity gameEntity = GameManager.getGameLivingEntityStatic(entity);
+        IGameLivingEntity gameEntity = GameManager.getInstance().getGameLivingEntity(entity);
 
         if (target == null || gameEntity == null || !gameEntity.isEnemy())
             return;
-        IGameConfigurableEntity gameEntityTarget = GameManager.getGameConfigurableEntityStatic(target);
+        IGameConfigurableEntity gameEntityTarget = GameManager.getInstance().getGameConfigurableEntity(target);
 
         if (!gameEntity.isDamageInteractionLegal(gameEntityTarget)) {
             event.setCancelled(true);

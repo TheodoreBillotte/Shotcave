@@ -81,11 +81,11 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
         // LOAD CLASSES
         Text.load();
-        ChemistryManager.load();
+        ChemistryManager.getInstance().load();
         CollectibleManager.load();
         ArmorManager.load();
-        MobConfigManager.load();
-        WeaponConfigManager.load();
+        MobConfigManager.getInstance().load();
+        WeaponConfigManager.getInstance().load();
         LootCrateManager.load();
         Level.load();
         GameStructure.load();
@@ -184,70 +184,72 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     }
 
     private void loadGameEntityModules() {
+        GameEntityModuleManager manager = GameEntityModuleManager.getInstance();
+
         // BRANCHES
-        GameEntityModuleManager.addModuleStatic("time-phases", TimePhaseEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("health-phases", HealthPhaseEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("branch", BranchEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("if", IfEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("for", ForEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("while", WhileEntityModule.class);
+        manager.addModule("time-phases", TimePhaseEntityModule.class);
+        manager.addModule("health-phases", HealthPhaseEntityModule.class);
+        manager.addModule("branch", BranchEntityModule.class);
+        manager.addModule("if", IfEntityModule.class);
+        manager.addModule("for", ForEntityModule.class);
+        manager.addModule("while", WhileEntityModule.class);
 
         // EVENTS
-        GameEntityModuleManager.addModuleStatic("on-death", OnDeathEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-damage", OnDamageEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-spawn", OnSpawnEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-damage-player", OnDamagePlayerEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-damaged", OnDamagedEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-retarget", OnRetargetEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-update", OnUpdateEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-nearby-ally", OnNearbyAllyEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-nearby-enemy", OnNearbyEnemyEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-nearby-player", OnNearbyPlayerEntityModule.class);
+        manager.addModule("on-death", OnDeathEntityModule.class);
+        manager.addModule("on-damage", OnDamageEntityModule.class);
+        manager.addModule("on-spawn", OnSpawnEntityModule.class);
+        manager.addModule("on-damage-player", OnDamagePlayerEntityModule.class);
+        manager.addModule("on-damaged", OnDamagedEntityModule.class);
+        manager.addModule("on-retarget", OnRetargetEntityModule.class);
+        manager.addModule("on-update", OnUpdateEntityModule.class);
+        manager.addModule("on-nearby-ally", OnNearbyAllyEntityModule.class);
+        manager.addModule("on-nearby-enemy", OnNearbyEnemyEntityModule.class);
+        manager.addModule("on-nearby-player", OnNearbyPlayerEntityModule.class);
 
         // UTILS
-        GameEntityModuleManager.addModuleStatic("var", VariableEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("random", RandomEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("delay", DelayEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("size", SizeEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("color", ColorableEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("bee", BeeEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("dolphin", DolphinEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("block-display", BlockDisplayEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("item-display", ItemDisplayEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("drop", DropEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("remove", RemoveEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("kill", KillEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("heal", HealEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("damage", DamageEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("explosion", ExplosionEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("sound", SoundEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("on-ground", OnGroundEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("following-block-display", FollowingBlockDisplayEntityModule.class);
+        manager.addModule("var", VariableEntityModule.class);
+        manager.addModule("random", RandomEntityModule.class);
+        manager.addModule("delay", DelayEntityModule.class);
+        manager.addModule("size", SizeEntityModule.class);
+        manager.addModule("color", ColorableEntityModule.class);
+        manager.addModule("bee", BeeEntityModule.class);
+        manager.addModule("dolphin", DolphinEntityModule.class);
+        manager.addModule("block-display", BlockDisplayEntityModule.class);
+        manager.addModule("item-display", ItemDisplayEntityModule.class);
+        manager.addModule("drop", DropEntityModule.class);
+        manager.addModule("remove", RemoveEntityModule.class);
+        manager.addModule("kill", KillEntityModule.class);
+        manager.addModule("heal", HealEntityModule.class);
+        manager.addModule("damage", DamageEntityModule.class);
+        manager.addModule("explosion", ExplosionEntityModule.class);
+        manager.addModule("sound", SoundEntityModule.class);
+        manager.addModule("on-ground", OnGroundEntityModule.class);
+        manager.addModule("following-block-display", FollowingBlockDisplayEntityModule.class);
 
         // SKILLS
-        GameEntityModuleManager.addModuleStatic("explosive", ExplosiveEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("angry", AngryEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("metamorphosis", MetamorphosisEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("fire-trail", FireTrailEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("leap", LeapEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("shoot", ShootEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("circular-shoot", CircularShootEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("spherical-shoot", SphericalShootEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("spawn", SpawnEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("player-spawn", SpawnAtPlayerEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("cloud", CloudEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("particle", ParticleEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("effect", EffectEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("lifespan", LifespanEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("speed", SpeedEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("equipment", EquipmentEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("adaptive", AdaptiveEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("broadcast", BroadcastEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("boss-room-water-level", BossRoomWaterLevelEntityModule.class);
-        GameEntityModuleManager.addModuleStatic("external-call", ExternalCallEntityModule.class);
+        manager.addModule("explosive", ExplosiveEntityModule.class);
+        manager.addModule("angry", AngryEntityModule.class);
+        manager.addModule("metamorphosis", MetamorphosisEntityModule.class);
+        manager.addModule("fire-trail", FireTrailEntityModule.class);
+        manager.addModule("leap", LeapEntityModule.class);
+        manager.addModule("shoot", ShootEntityModule.class);
+        manager.addModule("circular-shoot", CircularShootEntityModule.class);
+        manager.addModule("spherical-shoot", SphericalShootEntityModule.class);
+        manager.addModule("spawn", SpawnEntityModule.class);
+        manager.addModule("player-spawn", SpawnAtPlayerEntityModule.class);
+        manager.addModule("cloud", CloudEntityModule.class);
+        manager.addModule("particle", ParticleEntityModule.class);
+        manager.addModule("effect", EffectEntityModule.class);
+        manager.addModule("lifespan", LifespanEntityModule.class);
+        manager.addModule("speed", SpeedEntityModule.class);
+        manager.addModule("equipment", EquipmentEntityModule.class);
+        manager.addModule("adaptive", AdaptiveEntityModule.class);
+        manager.addModule("broadcast", BroadcastEntityModule.class);
+        manager.addModule("boss-room-water-level", BossRoomWaterLevelEntityModule.class);
+        manager.addModule("external-call", ExternalCallEntityModule.class);
 
         // LOAD
-        GameEntityModuleManager.load();
+        manager.load();
     }
 
     public void registerNewCommand(String name, CommandExecutor executor) {
@@ -275,11 +277,11 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     }
 
     public void addGenerator(String name, Class<? extends Generator> generator) {
-        GeneratorManager.addGeneratorStatic(name, generator);
+        GeneratorManager.getInstance().addGenerator(name, generator);
     }
 
     public void registerRoomBlock(IRoomBlock roomBlock) {
-        RoomBlockManager.registerStatic(roomBlock);
+        RoomBlockManager.getInstance().register(roomBlock);
     }
 
     public boolean isPluginEnabled(String plugin) {
@@ -334,12 +336,12 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.load();
         CollectibleManager.load();
         ArmorManager.load();
-        MobConfigManager.load();
-        WeaponConfigManager.load();
+        MobConfigManager.getInstance().load();
+        WeaponConfigManager.getInstance().load();
         LootCrateManager.load();
         Level.load();
         GameStructure.load();
-        GameEntityModuleManager.load();
+        GameEntityModuleManager.getInstance().load();
 
         PluginConfig.load();
     }

@@ -350,7 +350,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
                 this.forAllTotalElements((myElement) -> {
                     for (Element effectElement : effect.getElements()) {
-                        ChemistryManager.applyReactionStatic(this, myElement, effectElement);
+                        ChemistryManager.getInstance().applyReaction(this, myElement, effectElement);
                     }
                 });
 
@@ -377,7 +377,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public boolean removeEffect(String effectId) {
-        return this.removeEffect(ChemistryManager.getEffectStatic(effectId));
+        return this.removeEffect(ChemistryManager.getInstance().getEffect(effectId));
     }
     @Override
     public boolean removeEffect(GameEffect effect) {
@@ -436,7 +436,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
     @Override
     public boolean hasElement(String elementName) {
-        return this.mobConfig.getElements().contains(ChemistryManager.getElementStatic(elementName));
+        return this.mobConfig.getElements().contains(ChemistryManager.getInstance().getElement(elementName));
     }
 
 

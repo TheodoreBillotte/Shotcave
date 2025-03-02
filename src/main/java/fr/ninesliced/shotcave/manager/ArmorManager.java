@@ -95,7 +95,7 @@ public class ArmorManager {
 
     private static double getArmorPropertySum(IGameLivingEntity entity, Function<Armor, Double> damageFunction) {
         double propertySum = 0;
-//        IGameLivingEntity gameLivEnt = EntityManager.getGameLivingEntityStatic(entity);
+//        IGameLivingEntity gameLivEnt = EntityManager.getGameLivingEntity(entity);
 //        if (gameLivEnt == null)
 //            return 0.0;
 //        for (Armor armor: gameLivEnt.getArmors()) {

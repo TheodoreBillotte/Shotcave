@@ -71,7 +71,7 @@ public class BrowseCommand implements CommandExecutor {
         createButton.setPreDraw(() -> {
             ItemStack newItemStack = null;
 
-            IGame game = GameManager.getGameStatic(context.getPlayer());
+            IGame game = GameManager.getInstance().getGame(context.getPlayer());
             if (game != null) {
                 newItemStack = new ItemStack(Material.BARRIER);
                 ItemUtil.setItemLore(newItemStack, Text.get("command.game.already-in-game"));
@@ -82,7 +82,7 @@ public class BrowseCommand implements CommandExecutor {
             createButton.setItemStack(newItemStack);
         });
         createButton.setOnClick(() -> {
-            IGame game = GameManager.getGameStatic(context.getPlayer());
+            IGame game = GameManager.getInstance().getGame(context.getPlayer());
             if (game != null) {
                 context.draw();
                 return;
@@ -98,7 +98,7 @@ public class BrowseCommand implements CommandExecutor {
     private void addGamesPages(UIContext context, UITabber gamesTabber) {
         UIList currentPage = null;
         int i = 0;
-        for (Map.Entry<String, IGame> entry: GameManager.getGamesStatic().entrySet()) {
+        for (Map.Entry<String, IGame> entry: GameManager.getInstance().getGames().entrySet()) {
             if (i % (gamesTabber.getArea()) == 0) {
                 currentPage = new UIList(context, 0, 0, gamesTabber.getWidth(), gamesTabber.getHeight());
                 gamesTabber.addTab(currentPage);

@@ -126,7 +126,7 @@ public class DungeonGenerator implements IDungeonGenerator {
         shopToSpawn = 1;
 
         try {
-            generator = GeneratorManager.getGeneratorStatic(generatorType).getConstructor(IDungeonGenerator.class).newInstance(this);
+            generator = GeneratorManager.getInstance().getGenerator(generatorType).getConstructor(IDungeonGenerator.class).newInstance(this);
         } catch (Exception ignored) {
             LoggerUtil.warning("§cDungeonGenerator.generate: An error occurred loading the Generator of type: " + generatorType + "!");
             return null;

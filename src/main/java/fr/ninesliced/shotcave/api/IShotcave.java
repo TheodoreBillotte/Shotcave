@@ -13,7 +13,7 @@ public interface IShotcave extends Plugin {
 
     IChemistryManager getChemistryManager();
     IEntityManager getEntityManager();
-    IGameEntityModuleManager getGameEntityModuleManager();
+    IGameModuleManager getGameEntityModuleManager();
     IGameManager getGameManager();
     IGeneratorManager getGeneratorManager();
     IMobConfigManager getMobConfigManager();

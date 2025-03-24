@@ -37,15 +37,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     public static Shotcave instance;
 
-    private final IGameManager gameManager = new GameManager();
-    private final IEntityManager entityManager = new EntityManager();
-    private final IChemistryManager chemistryManager = new ChemistryManager();
-    private final IGeneratorManager generatorManager = new GeneratorManager();
-    private final IMobConfigManager mobConfigManager = new MobConfigManager();
-    private final IRoomBlockManager roomBlockManager = new RoomBlockManager();
-    private final IWeaponConfigManager weaponConfigManager = new WeaponConfigManager();
-    private final IGameEntityModuleManager gameEntityModuleManager = new GameEntityModuleManager();
-
     @Override
     public void onEnable() {
         instance = this;
@@ -150,7 +141,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public void onDisable() {
-        gameManager.getGames().values().stream().toList()
+        GameManager.getInstance().getGames().values().stream().toList()
             .forEach(game ->
                 game.end(true, EndCause.SERVER_SHUTDOWN)
             );
@@ -184,7 +175,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     }
 
     private void loadGameEntityModules() {
-        GameEntityModuleManager manager = GameEntityModuleManager.getInstance();
+        GameModuleManager manager = GameModuleManager.getInstance();
 
         // BRANCHES
         manager.addModule("time-phases", TimePhaseEntityModule.class);
@@ -290,42 +281,42 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public IChemistryManager getChemistryManager() {
-        return chemistryManager;
+        return ChemistryManager.getInstance();
     }
 
     @Override
     public IEntityManager getEntityManager() {
-        return entityManager;
+        return EntityManager.getInstance();
     }
 
     @Override
-    public IGameEntityModuleManager getGameEntityModuleManager() {
-        return gameEntityModuleManager;
+    public IGameModuleManager getGameEntityModuleManager() {
+        return GameModuleManager.getInstance();
     }
 
     @Override
     public IGameManager getGameManager() {
-        return gameManager;
+        return GameManager.getInstance();
     }
 
     @Override
     public IGeneratorManager getGeneratorManager() {
-        return generatorManager;
+        return GeneratorManager.getInstance();
     }
 
     @Override
     public IMobConfigManager getMobConfigManager() {
-        return mobConfigManager;
+        return MobConfigManager.getInstance();
     }
 
     @Override
     public IRoomBlockManager getRoomBlockManager() {
-        return roomBlockManager;
+        return RoomBlockManager.getInstance();
     }
 
     @Override
     public IWeaponConfigManager getWeaponConfigManager() {
-        return weaponConfigManager;
+        return WeaponConfigManager.getInstance();
     }
 
     public void load() {
@@ -341,7 +332,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         LootCrateManager.load();
         Level.load();
         GameStructure.load();
-        GameEntityModuleManager.getInstance().load();
+        GameModuleManager.getInstance().load();
 
         PluginConfig.load();
     }

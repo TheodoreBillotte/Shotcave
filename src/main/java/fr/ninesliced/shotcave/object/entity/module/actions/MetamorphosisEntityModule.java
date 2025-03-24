@@ -4,7 +4,7 @@ import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.tool.EntityUtil;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
@@ -14,7 +14,7 @@ import fr.ninesliced.shotcave.variables.types.MobConfigResult;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 
-public class MetamorphosisEntityModule extends GameEntityUpdateModule {
+public class MetamorphosisEntityModule extends GameEntityModule {
 
     private MobConfigResult mob;
     private BooleanResult spawnOnGround;

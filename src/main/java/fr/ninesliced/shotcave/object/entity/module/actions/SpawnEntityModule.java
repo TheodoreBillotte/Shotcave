@@ -3,14 +3,14 @@ package fr.ninesliced.shotcave.object.entity.module.actions;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
 import fr.ninesliced.shotcave.variables.types.IntResult;
 import fr.ninesliced.shotcave.variables.types.MobConfigResult;
 
-public class SpawnEntityModule extends GameEntityUpdateModule {
+public class SpawnEntityModule extends GameEntityModule {
 
     private MobConfigResult mobToSpawn;
     private IntResult amount;

@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.object.entity.module.actions;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.ui.FloatingDisplay;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -14,7 +14,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
 
-public class FollowingBlockDisplayEntityModule extends GameEntityUpdateModule {
+public class FollowingBlockDisplayEntityModule extends GameEntityModule {
     private Vector3dResult offset;
     private MaterialResult material;
 

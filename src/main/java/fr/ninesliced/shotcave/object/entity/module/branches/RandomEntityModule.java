@@ -1,15 +1,15 @@
 package fr.ninesliced.shotcave.object.entity.module.branches;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.IntResult;
 
 public class RandomEntityModule extends GameEntityModule {
-    private ModuleContainer moduleContainer;
+    private ConfigModuleContainer moduleContainer;
     private IntResult probability;
 
     public RandomEntityModule(ConfigurationContext section) {
@@ -20,7 +20,7 @@ public class RandomEntityModule extends GameEntityModule {
     public void onLoad() {
         ConfigurationContext section = getSection();
         this.probability = section.getInt("probability", 0);
-        this.moduleContainer = new ModuleContainer(section.getConfigurationSection(), "probability");
+        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), "probability");
     }
 
     @Override

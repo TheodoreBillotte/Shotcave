@@ -3,8 +3,8 @@ package fr.ninesliced.shotcave.object.entity.module.events;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
@@ -14,7 +14,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.util.List;
 
 public class OnNearbyPlayerEntityModule extends GameEntityUpdateModule {
-    private ModuleContainer moduleContainer;
+    private ConfigModuleContainer moduleContainer;
     private int cooldown;
     private double range;
 
@@ -29,7 +29,7 @@ public class OnNearbyPlayerEntityModule extends GameEntityUpdateModule {
 
         this.cooldown = section.getInt("cooldown", 0);
         this.range = section.getDouble("range", 0);
-        this.moduleContainer = new ModuleContainer(section, blacklist);
+        this.moduleContainer = new ConfigModuleContainer(section, blacklist);
     }
 
     @Override

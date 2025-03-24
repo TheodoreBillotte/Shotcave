@@ -5,7 +5,7 @@ import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
 import fr.ninesliced.shotcave.tool.ConfigUtils;
 import fr.ninesliced.shotcave.tool.GameMath;

@@ -1,14 +1,14 @@
 package fr.ninesliced.shotcave.object.entity.module.branches.loops;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 
 public class ForAllPlayersEntityModule extends GameEntityModule {
-    private ModuleContainer container;
+    private ConfigModuleContainer container;
 
     public ForAllPlayersEntityModule(ConfigurationContext section) {
         super(section);
@@ -16,7 +16,7 @@ public class ForAllPlayersEntityModule extends GameEntityModule {
 
     @Override
     public void onLoad() {
-        this.container = new ModuleContainer(getSection());
+        this.container = new ConfigModuleContainer(getSection());
     }
 
     @Override

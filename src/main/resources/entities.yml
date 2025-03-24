@@ -13,6 +13,8 @@ Dummy:
       type: ARMOR
       armor-type: ZombieMinerHead
 
+################ Coal Mine ################
+
 MinerZombie:
   hp: 10
   name: "Miner Zombie"
@@ -93,8 +95,8 @@ TNTZombie:
           value: "true"
         explosion:
           player-friendly: false
-          damage: 15
-          range: 4
+          damage: 10
+          range: 5
   on-damaged:
     if:
       condition: '"{event_reason}" == "EXPLOSION" || "{event_reason}" == "FIRE"'
@@ -118,40 +120,40 @@ TNTZombie:
       type: ARMOR
       armor-type: TNTBoots
 
-ExplosivePufferfish:
-  hp: 20
-  name: "TNT Zombie"
-  damage: 4
-  knockback: 0.3
-  is-headshottable: true
-  elements: [tnt]
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: 6df8c316962949ba3be445c94ebf714108252d46459b66110f4bc14e0e1b59dc
-  explosive:
-    range: 4
-    damage: 15
-    activate-radius: 4
-    chain-reaction: true
-    effects:
-      poison:
-        duration: 200
-  entity-type: PUFFERFISH
-  loot-id: empty
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: TNTHead
-    chestplate:
-      type: ARMOR
-      armor-type: TNTChestplate
-    leggings:
-      type: ARMOR
-      armor-type: TNTLeggings
-    boots:
-      type: ARMOR
-      armor-type: TNTBoots
+# ExplosivePufferfish:
+#   hp: 20
+#   name: "TNT Zombie"
+#   damage: 4
+#   knockback: 0.3
+#   is-headshottable: true
+#   elements: [tnt]
+#   icon:
+#     type: ITEM
+#     material: PLAYER_HEAD
+#     head-url: 6df8c316962949ba3be445c94ebf714108252d46459b66110f4bc14e0e1b59dc
+#   explosive:
+#     range: 4
+#     damage: 15
+#     activate-radius: 4
+#     chain-reaction: true
+#     effects:
+#       poison:
+#         duration: 200
+#   entity-type: PUFFERFISH
+#   loot-id: empty
+#   equipment:
+#     helmet:
+#       type: ARMOR
+#       armor-type: TNTHead
+#     chestplate:
+#       type: ARMOR
+#       armor-type: TNTChestplate
+#     leggings:
+#       type: ARMOR
+#       armor-type: TNTLeggings
+#     boots:
+#       type: ARMOR
+#       armor-type: TNTBoots
 
 MinerSkeleton:
   hp: 25
@@ -182,6 +184,101 @@ MinerSkeleton:
     boots:
       type: ARMOR
       armor-type: HighVisBoots
+
+AngryMinerSkeleton:
+  hp: 35
+  name: "Angry Miner Skeleton"
+  damage: 4
+  speed: 1
+  knockback: 0.3
+  entity-type: STRAY
+  is-enemy: true
+  is-headshottable: true
+  loot-id: loot-generic
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: 78ddf76e555dd5c4aa8a0a5fc584520cd63d489c253de969f7f22f85a9a2d56
+  equipment:
+    main:
+      type: ITEM
+      material: IRON_SHOVEL
+    offhand:
+      type: ITEM
+      material: NETHER_BRICK
+    chestplate:
+      type: ARMOR
+      armor-type: HighVisChestplate
+    leggings:
+      type: ARMOR
+      armor-type: HighVisLeggings
+    boots:
+      type: ARMOR
+      armor-type: HighVisBoots
+
+Rookie:
+  hp: 200
+  name: "§4Rookie"
+  damage: 10
+  speed: 1.5
+  knockback: 0.3
+  entity-type: ZOMBIE
+  is-enemy: true
+  is-headshottable: true
+  loot-id: random-rookie-armor
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: RookieHelmet
+    chestplate:
+      type: ARMOR
+      armor-type: RookieChestplate
+    leggings:
+      type: ARMOR
+      armor-type: RookieLeggings
+    boots:
+      type: ARMOR
+      armor-type: RookieBoots
+
+BabySpider:
+  hp: 4
+  climbless: true
+  name: "§4Baby Spider"
+  damage: 1
+  speed: 1
+  knockback: 0.3
+  entity-type: CAVE_SPIDER
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: eccc4a32d45d74e8b14ef1ffd55cd5f381a06d4999081d52eaea12e13293e209
+
+MotherSpider:
+  hp: 30
+  name: "§4Mother Spider"
+  damage: 4
+  speed: 1
+  knockback: 0.3
+  entity-type: SPIDER
+  climbless: true
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+  on-death:
+    spawn:
+      mob-id: BabySpider
+      amount: "{rng_3,5}"
+
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: 35e248da2e108f09813a6b848a0fcef111300978180eda41d3d1a7a8e4dba3c3
+
+
+################ Mushroom cave ################
 
 ShulkerHead:
   hp: 20
@@ -427,7 +524,7 @@ MushroomDad:
     random:
       probability: 20
       spawn:
-        mob-id: MushroomGuySbire
+        mob-id: MushroomDadSbire
         is-important: false
         amount: 1
   loot-id: random-spore-armor
@@ -451,7 +548,7 @@ MushroomDad:
       type: ARMOR
       armor-type: MushroomDadBoots
       
-MushroomGuySbire:
+MushroomDadSbire:
   hp: 35
   damage: 6
   speed: 1
@@ -584,277 +681,78 @@ BeeSmall:
   is-headshottable: false
   loot-id: loot-generic
 
-AngryMinerSkeleton:
-  hp: 35
-  name: "Angry Miner Skeleton"
-  damage: 4
-  speed: 1
-  knockback: 0.3
-  entity-type: STRAY
-  is-enemy: true
-  is-headshottable: true
-  loot-id: loot-generic
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: 78ddf76e555dd5c4aa8a0a5fc584520cd63d489c253de969f7f22f85a9a2d56
-  equipment:
-    main:
-      type: ITEM
-      material: IRON_SHOVEL
-    offhand:
-      type: ITEM
-      material: NETHER_BRICK
-    chestplate:
-      type: ARMOR
-      armor-type: HighVisChestplate
-    leggings:
-      type: ARMOR
-      armor-type: HighVisLeggings
-    boots:
-      type: ARMOR
-      armor-type: HighVisBoots
+################ Aquifer ################
 
-Rookie:
-  hp: 200
-  name: "§4Rookie"
-  damage: 10
-  speed: 1.5
-  knockback: 0.3
-  entity-type: ZOMBIE
-  is-enemy: true
-  is-headshottable: true
-  loot-id: random-rookie-armor
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: RookieHelmet
-    chestplate:
-      type: ARMOR
-      armor-type: RookieChestplate
-    leggings:
-      type: ARMOR
-      armor-type: RookieLeggings
-    boots:
-      type: ARMOR
-      armor-type: RookieBoots
-
-BabySpider:
-  hp: 4
-  climbless: true
-  name: "§4Baby Spider"
-  damage: 1
-  speed: 1
-  knockback: 0.3
-  entity-type: CAVE_SPIDER
-  is-enemy: true
-  is-headshottable: false
-  loot-id: loot-generic
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: eccc4a32d45d74e8b14ef1ffd55cd5f381a06d4999081d52eaea12e13293e209
-
-SpiderMate:
-  hp: 4
-  climbless: true
+GlowSquid:
+  hp: 40
+  name: "§4Laser Squid"
   damage: 2
-  speed: 1.3
+  speed: 3
   knockback: 0.3
-  entity-type: CAVE_SPIDER
-  loot-id: empty
-  is-enemy: false
+  entity-type: GLOW_SQUID
+  is-enemy: true
   is-headshottable: false
-  lifespan: 250
+  loot-id: loot-generic
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: d31bbecda582013144aab8c09abe29a21a1243b918327a4c5cd402c2a954180f
   on-update:
-    cooldown: 5
-    particle:
-      type: HEART
-    count: 1
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: eccc4a32d45d74e8b14ef1ffd55cd5f381a06d4999081d52eaea12e13293e209
+    cooldown: 20
+    shoot:
+      weapon: GlowSquidGun
 
-
-MotherSpider:
-  hp: 30
-  name: "§4Mother Spider"
-  damage: 4
-  speed: 1
-  knockback: 0.3
-  entity-type: SPIDER
-  climbless: true
-  is-enemy: true
-  is-headshottable: false
-  loot-id: loot-generic
-  on-death:
-    spawn:
-      mob-id: BabySpider
-      amount: "{rng_3,5}"
-
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: 35e248da2e108f09813a6b848a0fcef111300978180eda41d3d1a7a8e4dba3c3
-
-SuperWolf:
-  hp: 5
-  name: "§dSuper Wolf"
-  damage: 5
-  speed: 2.25
-  knockback: 0.3
-  loot-id: empty
-  entity-type: WOLF
-  is-enemy: false
-  is-headshottable: false
-  lifespan: 400
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: 82d16e0f17cb1ca2ebefa4d3126b04b0312444f30b77b2366d7e544e573e334a
-
-
-SuperPufferfish:
-  hp: 4
-  climbless: true
-  knockback: 0.3
-  name: "§4Baby Spider Broodmother"
-  damage: 2
-  speed: 1.5
-  entity-type: PUFFERFISH
-  is-enemy: false
-  loot-id: loot-generic
-  mob-life-duration: 250
-  is-headshottable: false
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: 6df8c316962949ba3be445c94ebf714108252d46459b66110f4bc14e0e1b59dc
-
-SuperHusk:
-  hp: 30
-  name: "§dSuper Husk"
-  damage: 3
-  speed: 2
-  knockback: 0.3
-  loot-id: empty
-  entity-type: HUSK
-  is-enemy: false
-  lifespan: 700
-  is-headshottable: true
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: 9b9da6b8d06cd28d441398b96766c3b4f370de85c7898205e5c429f178a24597
-  main:
-    type: WEAPON
-    weapon-type: Knife
-  equipment:
-    helmet:
-      type: ITEM
-      material: IRON_HELMET
-
-SuperSilverfish:
-  hp: 1
-  name: "§dSuper Silverfish"
-  damage: 6
-  speed: 2
-  knockback: 0.3
-  loot-id: empty
-  entity-type: SILVERFISH
-  is-enemy: false
-  lifespan: 200
-  is-headshottable: false
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540
-
-DynamiteEntity:
-  is-invulnerable: true
-  damage: 2
-  range: 5
-  time-phases:
-    phase-delay: 5
-    RED:
-      item-display:
-        item:
-          material: RED_CANDLE
-        translation:
-          y: 0.3
-        scale:
-          x: 0.6
-          y: 0.6
-          z: 0.6
-        billboard: VERTICAL
-    WHITE:
-      item-display:
-        item:
-          material: WHITE_CANDLE
-        translation:
-          y: 0.3
-        scale:
-          x: 0.6
-          y: 0.6
-          z: 0.6
-        billboard: VERTICAL
-  on-spawn:
-    delay:
-      cooldown: "{rng_10,30}"
-      explosion:
-        player-friendly: true
-        damage: 20
-        range: 5
-      remove: true
-    sound:
-      sound: ENTITY_CREEPER_PRIMED
-      volume: 1
-      pitch: 1
-  on-ground:
-    y: 0.1
-  on-update:
-    cooldown: 5
-    branch:
-      LAVA_PARTICLE:
-        particle:
-          type: LAVA
-          location:
-            y: 0.8
-          count: 1
-      FLAME_PARTICLE:
-        particle:
-          type: FLAME
-          location:
-            y: 0.8
-          count: 1
-      SMOKE_PARTICLE:
-        particle:
-          type: SMOKE_NORMAL
-          location:
-            y: 0.8
-          count: 2
-      CRIT_PARTICLE:
-        particle:
-          type: CRIT
-          location:
-            y: 0.8
-          count: 2
-  speed: 0
-  entity-type: ITEM_DISPLAY
-  loot-id: empty
-  is-headshottable: false
-  is-enemy: false
-
-IronGolem:
+Squid:
   hp: 50
-  damage: 6
+  name: "§4Squid"
+  damage: 2
+  speed: 3
   knockback: 0.3
-  is-headshottable: true
-  head-size: 0.625
-  entity-type: IRON_GOLEM
+  entity-type: SQUID
   is-enemy: true
+  is-headshottable: false
   loot-id: loot-generic
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: 01433be242366af126da434b8735df1eb5b3cb2cede39145974e9c483607bac
+  on-update:
+    cooldown: 20
+    shoot:
+      weapon: SquidGun
+
+Guardian:
+  hp: 75
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: GUARDIAN
+  is-enemy: true
+  is-headshottable: false
+  loot-id: loot-generic
+
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: 221025434045bda7025b3e514b316a4b770c6faa4ba9adb4be3809526db77f9d
+
+Drowned:
+  hp: 75
+  name: "§4Guardian"
+  damage: 12
+  speed: 3
+  knockback: 0.3
+  entity-type: DROWNED
+  is-enemy: true
+  is-headshottable: true
+  loot-id: loot-generic
+
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: c3f7ccf61dbc3f9fe9a6333cde0c0e14399eb2eea71d34cf223b3ace22051
+
+################ Hell ################
 
 MagmaCubeSmall:
   hp: 10
@@ -1011,74 +909,235 @@ HoglinJockey:
     material: PLAYER_HEAD
     head-url: 9bb9bc0f01dbd762a08d9e77c08069ed7c95364aa30ca1072208561b730e8d75
 
-GlowSquid:
-  hp: 40
-  name: "§4Laser Squid"
+################ mate ################
+
+RedDad:
+  hp: 25
+  damage: 1
+  speed: 1.2
+  entity-type: ZOMBIE
+  loot-id: empty
+  is-enemy: false
+  is-headshottable: false
+  lifespan: 500
+  equipment:
+    helmet:
+      type: ARMOR
+      armor-type: MinerHelmet
+    chestplate:
+      type: ARMOR
+      armor-type: MinerChestplate
+    leggings:
+      type: ARMOR
+      armor-type: MinerLeggings
+    boots:
+      type: ARMOR
+      armor-type: MinerBoots
+  on-death:
+    spawn: 
+      mob-id: RedButton
+      amount: 1
+
+RedButton :
+  hp: 1
+  damage: 0
+  speed: 3
+
+  entity-type: ZOMBIE
+  is-baby: true
+  is-invulnerable: true
+  loot-id: empty
+  is-enemy: false
+  is-headshottable: false
+  can-damage: false
+  on-spawn:
+    delay: 
+      cooldown: 60    
+      explosion:
+        player-friendly: true
+        damage: 25
+        range: 3
+      remove: true
+
+
+SpiderMate:
+  hp: 4
+  climbless: true
   damage: 2
-  speed: 3
+  speed: 1.3
   knockback: 0.3
-  entity-type: GLOW_SQUID
-  is-enemy: true
+  entity-type: CAVE_SPIDER
+  loot-id: empty
+  is-enemy: false
   is-headshottable: false
-  loot-id: loot-generic
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: d31bbecda582013144aab8c09abe29a21a1243b918327a4c5cd402c2a954180f
+  lifespan: 250
   on-update:
-    cooldown: 20
-    shoot:
-      weapon: GlowSquidGun
-
-Squid:
-  hp: 50
-  name: "§4Squid"
-  damage: 2
-  speed: 3
-  knockback: 0.3
-  entity-type: SQUID
-  is-enemy: true
-  is-headshottable: false
-  loot-id: loot-generic
+    cooldown: 5
+    particle:
+      type: HEART
+    count: 1
   icon:
     type: ITEM
     material: PLAYER_HEAD
-    head-url: 01433be242366af126da434b8735df1eb5b3cb2cede39145974e9c483607bac
-  on-update:
-    cooldown: 20
-    shoot:
-      weapon: SquidGun
+    head-url: eccc4a32d45d74e8b14ef1ffd55cd5f381a06d4999081d52eaea12e13293e209
 
-Guardian:
-  hp: 75
-  damage: 12
-  speed: 3
+SuperWolf:
+  hp: 5
+  name: "§dSuper Wolf"
+  damage: 5
+  speed: 2.25
   knockback: 0.3
-  entity-type: GUARDIAN
-  is-enemy: true
+  loot-id: empty
+  entity-type: WOLF
+  is-enemy: false
   is-headshottable: false
-  loot-id: loot-generic
-
+  lifespan: 400
   icon:
     type: ITEM
     material: PLAYER_HEAD
-    head-url: 221025434045bda7025b3e514b316a4b770c6faa4ba9adb4be3809526db77f9d
+    head-url: 82d16e0f17cb1ca2ebefa4d3126b04b0312444f30b77b2366d7e544e573e334a
 
-Drowned:
-  hp: 75
-  name: "§4Guardian"
-  damage: 12
-  speed: 3
+
+# SuperPufferfish:
+#   hp: 4
+#   climbless: true
+#   knockback: 0.3
+#   name: "§4Baby Spider Broodmother"
+#   damage: 2
+#   speed: 1.5
+#   entity-type: PUFFERFISH
+#   is-enemy: false
+#   loot-id: loot-generic
+#   mob-life-duration: 250
+#   is-headshottable: false
+#   icon:
+#     type: ITEM
+#     material: PLAYER_HEAD
+#     head-url: 6df8c316962949ba3be445c94ebf714108252d46459b66110f4bc14e0e1b59dc
+
+SuperHusk:
+  hp: 30
+  name: "§dSuper Husk"
+  damage: 3
+  speed: 2
   knockback: 0.3
-  entity-type: DROWNED
-  is-enemy: true
+  loot-id: empty
+  entity-type: HUSK
+  is-enemy: false
+  lifespan: 700
   is-headshottable: true
-  loot-id: loot-generic
-
   icon:
     type: ITEM
     material: PLAYER_HEAD
-    head-url: c3f7ccf61dbc3f9fe9a6333cde0c0e14399eb2eea71d34cf223b3ace22051
+    head-url: 9b9da6b8d06cd28d441398b96766c3b4f370de85c7898205e5c429f178a24597
+  main:
+    type: WEAPON
+    weapon-type: Knife
+  equipment:
+    helmet:
+      type: ITEM
+      material: IRON_HELMET
+
+# SuperSilverfish:
+#   hp: 1
+#   name: "§dSuper Silverfish"
+#   damage: 6
+#   speed: 2
+#   knockback: 0.3
+#   loot-id: empty
+#   entity-type: SILVERFISH
+#   is-enemy: false
+#   lifespan: 200
+#   is-headshottable: false
+#   icon:
+#     type: ITEM
+#     material: PLAYER_HEAD
+#     head-url: da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540
+
+DynamiteEntity:
+  is-invulnerable: true
+  damage: 2
+  range: 5
+  time-phases:
+    phase-delay: 5
+    RED:
+      item-display:
+        item:
+          material: RED_CANDLE
+        translation:
+          y: 0.3
+        scale:
+          x: 0.6
+          y: 0.6
+          z: 0.6
+        billboard: VERTICAL
+    WHITE:
+      item-display:
+        item:
+          material: WHITE_CANDLE
+        translation:
+          y: 0.3
+        scale:
+          x: 0.6
+          y: 0.6
+          z: 0.6
+        billboard: VERTICAL
+  on-spawn:
+    delay:
+      cooldown: "{rng_10,30}"
+      explosion:
+        player-friendly: true
+        damage: 20
+        range: 5
+      remove: true
+    sound:
+      sound: ENTITY_CREEPER_PRIMED
+      volume: 1
+      pitch: 1
+  on-ground:
+    y: 0.1
+  on-update:
+    cooldown: 5
+    branch:
+      LAVA_PARTICLE:
+        particle:
+          type: LAVA
+          location:
+            y: 0.8
+          count: 1
+      FLAME_PARTICLE:
+        particle:
+          type: FLAME
+          location:
+            y: 0.8
+          count: 1
+      SMOKE_PARTICLE:
+        particle:
+          type: SMOKE_NORMAL
+          location:
+            y: 0.8
+          count: 2
+      CRIT_PARTICLE:
+        particle:
+          type: CRIT
+          location:
+            y: 0.8
+          count: 2
+  speed: 0
+  entity-type: ITEM_DISPLAY
+  loot-id: empty
+  is-headshottable: false
+  is-enemy: false
+
+# IronGolem:
+#   hp: 50
+#   damage: 6
+#   knockback: 0.3
+#   is-headshottable: true
+#   head-size: 0.625
+#   entity-type: IRON_GOLEM
+#   is-enemy: false
+#   loot-id: loot-generic
 
 ##############################################################################################
 ########################################## BOSSES ############################################

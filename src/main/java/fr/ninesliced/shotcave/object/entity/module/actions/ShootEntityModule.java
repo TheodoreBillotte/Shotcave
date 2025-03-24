@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.object.entity.module.actions;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.ninesliced.shotcave.tool.GameUtil;
@@ -16,7 +16,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Mob;
 import org.joml.Vector3f;
 
-public class ShootEntityModule extends GameEntityUpdateModule {
+public class ShootEntityModule extends GameEntityModule {
     protected GunResult weapon = null;
     private DoubleResult range;
     private Vector3fResult offset;

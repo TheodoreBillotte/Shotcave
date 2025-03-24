@@ -1,16 +1,16 @@
 package fr.ninesliced.shotcave.object.entity.module.branches;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.object.entity.module.tools.CooldownTask;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.IntResult;
 
 public class DelayEntityModule extends GameEntityModule {
     private IntResult duration;
-    private ModuleContainer moduleContainer;
+    private ConfigModuleContainer moduleContainer;
 
     public DelayEntityModule(ConfigurationContext section) {
         super(section);
@@ -20,7 +20,7 @@ public class DelayEntityModule extends GameEntityModule {
     public void onLoad() {
         ConfigurationContext section = getSection();
         this.duration = section.getInt("cooldown");
-        this.moduleContainer = new ModuleContainer(section.getConfigurationSection(), "cooldown");
+        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), "cooldown");
     }
 
     @Override

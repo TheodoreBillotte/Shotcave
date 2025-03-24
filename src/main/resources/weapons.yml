@@ -167,8 +167,8 @@ FlameThrower:
   max-ammo: 150
   damage: 0.5
   spread: 1
-  cooldown: 5
-  burst-count: 6
+  cooldown: 10
+  burst-count: 3
   burst-delay: 1
   range: 10.0
   knockback: 0.05
@@ -520,7 +520,32 @@ BroodmotherWand:
       pitch: 1.2
       random-offset: 0.2
 
-
+WandOfTheLethalCreep:
+  category: summoner
+  projectile:
+    type: SNOWBALL
+    item:
+      material: "ROTTEN_FLESH"
+    speed: 0.6
+  max-ammo: 20
+  ammo-per-shot: 1
+  damage: 2
+  cooldown: 40
+  knockback: 1
+  durability: 100
+  summon-mob: RedDad
+  item: 
+    material: "NETHERITE_AXE"
+  sound:
+    shoot:
+      name: "ENTITY_FIREWORK_ROCKET_BLAST"
+      volume: 1.0
+      pitch: 1.2
+      random-offset: 0.2
+    no-ammo:
+      name: "BLOCK_IRON_DOOR_OPEN"
+      pitch: 2.0
+      random-offset: 0.2
 
 ShamanWand:
   category: summoner

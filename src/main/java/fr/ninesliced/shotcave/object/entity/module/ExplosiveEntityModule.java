@@ -10,7 +10,7 @@ import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.Explosion;
 import fr.ninesliced.shotcave.tool.GameUtil;

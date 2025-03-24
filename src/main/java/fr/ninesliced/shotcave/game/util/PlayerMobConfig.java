@@ -7,8 +7,8 @@ import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.GameAction;
+import fr.ninesliced.shotcave.api.object.entity.module.UpdateModule;
 import fr.ninesliced.shotcave.tool.EntityUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -17,6 +17,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class PlayerMobConfig implements IMobConfig {
     private final Player player;
@@ -128,32 +129,6 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public ArrayList<GameEntityModule> getModules() {
-        return new ArrayList<>();
-    }
-
-    @Override
-    public ArrayList<GameEntityUpdateModule> getUpdateModules() {
-        return new ArrayList<>();
-    }
-
-    @Override
-    public boolean hasModule(Class<? extends GameEntityModule> moduleClass) {
-        return false;
-    }
-
-    @Override
-    public void addModule(GameEntityModule module) {  }
-
-    @Override
-    public void addUpdateModule(GameEntityModule module) {  }
-
-    @Override
-    public void loadModule(Class<? extends GameEntityModule> moduleClass) {
-
-    }
-
-    @Override
     public EntityType getEntityType() {
         return EntityType.PLAYER;
     }
@@ -201,5 +176,45 @@ public class PlayerMobConfig implements IMobConfig {
     @Override
     public ItemStack getIcon() {
         return null;
+    }
+
+    @Override
+    public void addModule(GameAction module) {
+
+    }
+
+    @Override
+    public void loadModules() {
+
+    }
+
+    @Override
+    public void loadModule(Class<? extends GameAction> clazz) {
+
+    }
+
+    @Override
+    public boolean hasModule(Class<? extends GameAction> clazz) {
+        return false;
+    }
+
+    @Override
+    public <T extends GameAction> List<T> getModules(Class<T> clazz) {
+        return List.of();
+    }
+
+    @Override
+    public <T extends UpdateModule> List<T> getUpdateModules(Class<T> clazz) {
+        return List.of();
+    }
+
+    @Override
+    public List<GameAction> getModules() {
+        return List.of();
+    }
+
+    @Override
+    public List<UpdateModule> getUpdateModules() {
+        return List.of();
     }
 }

@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.object.entity.module.actions;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.object.weapon.Gun;
 import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.ninesliced.shotcave.tool.GameUtil;

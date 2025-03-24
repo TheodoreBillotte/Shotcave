@@ -4,8 +4,9 @@ import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
@@ -13,7 +14,7 @@ import org.bukkit.configuration.ConfigurationSection;
 public class AngryEntityModule extends GameEntityUpdateModule {
 
     public static final String ANGRY_PROPERTY = "angry";
-    public ModuleContainer moduleContainer = new ModuleContainer();
+    public ConfigModuleContainer moduleContainer = new ConfigModuleContainer();
 
     public AngryEntityModule(ConfigurationContext section) {
         super(section);
@@ -22,7 +23,7 @@ public class AngryEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection().getConfigurationSection();
-        moduleContainer = new ModuleContainer(section);
+        moduleContainer = new ConfigModuleContainer(section);
     }
 
     @Override
@@ -39,7 +40,8 @@ public class AngryEntityModule extends GameEntityUpdateModule {
             return;
         }
 
-        moduleContainer.onTargetChanged(event, variablesPackage);
+        moduleContainer.getModules(GameEntityModule.class)
+                .forEach(m -> m.onTargetChanged(event, variablesPackage));
     }
 
     @Override
@@ -54,7 +56,8 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.onDamaged(event, variablesPackage);
+        moduleContainer.getModules(GameEntityModule.class)
+                .forEach(m -> m.onDamaged(event, variablesPackage));
     }
 
     @Override
@@ -63,7 +66,8 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.onUpdate(event, variablesPackage);
+        moduleContainer.getUpdateModules(GameEntityUpdateModule.class)
+                .forEach(m -> m.onUpdate(event, variablesPackage));
     }
 
     @Override
@@ -72,7 +76,8 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.onDamagingGameLivingEntity(event, variablesPackage);
+        moduleContainer.getModules(GameEntityModule.class)
+                .forEach(m -> m.onDamagingGameLivingEntity(event, variablesPackage));
     }
 
     @Override
@@ -81,7 +86,8 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.onDamagingGamePlayer(event, variablesPackage);
+        moduleContainer.getModules(GameEntityModule.class)
+                .forEach(m -> m.onDamagingGamePlayer(event, variablesPackage));
     }
 
     @Override
@@ -90,7 +96,8 @@ public class AngryEntityModule extends GameEntityUpdateModule {
         if (!isAngry(data))
             return;
 
-        moduleContainer.onDeath(event, variablesPackage);
+        moduleContainer.getModules(GameEntityModule.class)
+                .forEach(m -> m.onDeath(event, variablesPackage));
     }
 
     private void setAngry(IDataContainer data, boolean isAngry) {

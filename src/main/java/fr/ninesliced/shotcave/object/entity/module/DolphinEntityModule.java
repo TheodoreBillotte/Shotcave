@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.object.entity.module;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.tool.VersionMapper;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;

@@ -3,8 +3,8 @@ package fr.ninesliced.shotcave.object.entity.module.branches;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -14,7 +14,7 @@ import java.util.UUID;
 
 public class ExternalCallEntityModule extends GameEntityModule {
     private StringResult entityId;
-    private ModuleContainer container;
+    private ConfigModuleContainer container;
 
     public ExternalCallEntityModule(ConfigurationContext section) {
         super(section);
@@ -25,7 +25,7 @@ public class ExternalCallEntityModule extends GameEntityModule {
         ConfigurationContext section = getSection();
 
         this.entityId = section.getString("id", null);
-        this.container = new ModuleContainer(section.getConfigurationSection());
+        this.container = new ConfigModuleContainer(section.getConfigurationSection());
     }
 
     @Override

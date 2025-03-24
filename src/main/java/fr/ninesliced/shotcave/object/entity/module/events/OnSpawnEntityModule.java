@@ -1,15 +1,15 @@
 package fr.ninesliced.shotcave.object.entity.module.events;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
 
 public class OnSpawnEntityModule extends GameEntityModule {
-    private ModuleContainer moduleContainer;
+    private ConfigModuleContainer moduleContainer;
     private BooleanResult cancel;
     private DoubleResult damage;
 
@@ -20,7 +20,7 @@ public class OnSpawnEntityModule extends GameEntityModule {
     @Override
     public void onLoad() {
         ConfigurationContext section = getSection();
-        this.moduleContainer = new ModuleContainer(section.getConfigurationSection());
+        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection());
     }
 
     @Override

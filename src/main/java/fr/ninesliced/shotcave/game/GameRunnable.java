@@ -6,6 +6,7 @@ import fr.ninesliced.shotcave.api.game.GameState;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.object.entity.*;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.GameUtil;
@@ -175,7 +176,8 @@ public class GameRunnable extends BukkitRunnable {
                 continue;
 
             // Update entity modules
-            gameEntity.getMobConfig().getUpdateModules().forEach(module -> module.onUpdate(new GameEntityEvent(gameEntity), new VariablesPackage(gameEntity)));
+            gameEntity.getMobConfig().getUpdateModules(GameEntityUpdateModule.class)
+                    .forEach(module -> module.onUpdate(new GameEntityEvent(gameEntity), new VariablesPackage(gameEntity)));
 
             if (gameEntity instanceof IGameAlly ally && entity.getEntity() instanceof Mob mob) {
                 IGameLivingEntity target = GameManager.getInstance().getGameLivingEntity(mob.getTarget());

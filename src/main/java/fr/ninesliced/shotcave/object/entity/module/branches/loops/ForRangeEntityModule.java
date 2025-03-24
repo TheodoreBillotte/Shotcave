@@ -1,8 +1,8 @@
 package fr.ninesliced.shotcave.object.entity.module.branches.loops;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -12,7 +12,7 @@ import fr.ninesliced.shotcave.variables.types.StringResult;
 import java.util.List;
 
 public class ForRangeEntityModule extends GameEntityModule {
-    private ModuleContainer container;
+    private ConfigModuleContainer container;
     private IntResult start;
     private IntResult end;
     private IntResult step;
@@ -27,7 +27,7 @@ public class ForRangeEntityModule extends GameEntityModule {
         ConfigurationContext section = getSection();
 
         ConfigurationContext rangeSection = section.getConfigurationSection("range");
-        this.container = new ModuleContainer(section.getConfigurationSection(), List.of("range"));
+        this.container = new ConfigModuleContainer(section.getConfigurationSection(), List.of("range"));
 
         if (rangeSection == null) {
             this.varname = section.getString("varname", "index");

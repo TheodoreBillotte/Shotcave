@@ -2,9 +2,9 @@ package fr.ninesliced.shotcave.object.entity.module.events;
 
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.manager.EntityManager;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -13,7 +13,7 @@ import fr.ninesliced.shotcave.variables.types.BooleanResult;
 import java.util.List;
 
 public class OnRetargetEntityModule extends GameEntityModule {
-    private ModuleContainer moduleContainer;
+    private ConfigModuleContainer moduleContainer;
     private BooleanResult cancel;
 
     public OnRetargetEntityModule(ConfigurationContext section) {
@@ -26,7 +26,7 @@ public class OnRetargetEntityModule extends GameEntityModule {
         List<String> blacklist = List.of("cancel");
 
         this.cancel = section.getBoolean("cancel", false);
-        this.moduleContainer = new ModuleContainer(section.getConfigurationSection(), blacklist);
+        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), blacklist);
     }
 
     @Override

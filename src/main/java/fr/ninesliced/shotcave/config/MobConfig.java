@@ -5,8 +5,11 @@ import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.*;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.GameAction;
+import fr.ninesliced.shotcave.api.object.entity.module.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.UpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.exception.NotAGameConfigurableEntityException;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
@@ -34,12 +37,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Locale;
 
-public class MobConfig implements IMobConfig {
+public class MobConfig extends ModuleContainer implements IMobConfig {
     public static final double HEADSHOT_MULTIPLIER = 1.5;
-
-
-    public final ArrayList<GameEntityModule> modules = new ArrayList<>();
-    public final ArrayList<GameEntityUpdateModule> updateModules = new ArrayList<>();
 
     public final int damage;
     private final double health;
@@ -152,7 +151,7 @@ public class MobConfig implements IMobConfig {
             return null;
 
         Entity spawnedEntity = null;
-        for (GameEntityModule module : this.modules) {
+        for (GameEntityModule module : this.getModules(GameEntityModule.class)) {
             spawnedEntity = module.getSpawnedEntity(entityType, loc);
             if (spawnedEntity != null)
                 break;
@@ -434,44 +433,5 @@ public class MobConfig implements IMobConfig {
     @Override
     public boolean canDrown() {
         return canDrown;
-    }
-
-    @Override
-    public ArrayList<GameEntityModule> getModules() {
-        return modules;
-    }
-
-    @Override
-    public ArrayList<GameEntityUpdateModule> getUpdateModules() {
-        return updateModules;
-    }
-
-    @Override
-    public void addModule(GameEntityModule module) {
-        this.modules.add(module);
-    }
-
-    @Override
-    public void addUpdateModule(GameEntityModule module) {
-        this.updateModules.add((GameEntityUpdateModule) module);
-    }
-
-    @Override
-    public void loadModule(Class<? extends GameEntityModule> moduleClass) {
-        for (GameEntityModule module : this.modules) {
-            if (module.getClass().equals(moduleClass)) {
-                module.onLoad();
-                return;
-            }
-        }
-    }
-
-    @Override
-    public boolean hasModule(Class<? extends GameEntityModule> moduleClass) {
-        for (GameEntityModule module : this.modules) {
-            if (module.getClass().equals(moduleClass))
-                return true;
-        }
-        return false;
     }
 }

@@ -1,16 +1,16 @@
 package fr.ninesliced.shotcave.object.entity.module.branches;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
 
 public class IfEntityModule extends GameEntityModule {
 
-    private ModuleContainer thenContainer;
-    private ModuleContainer elseContainer;
+    private ConfigModuleContainer thenContainer;
+    private ConfigModuleContainer elseContainer;
     private BooleanResult condition;
 
     public IfEntityModule(ConfigurationContext section) {
@@ -20,8 +20,8 @@ public class IfEntityModule extends GameEntityModule {
     @Override
     public void onLoad() {
         ConfigurationContext section = getSection();
-        this.thenContainer = new ModuleContainer(section.getConfigurationSection().getConfigurationSection("then"));
-        this.elseContainer = new ModuleContainer(section.getConfigurationSection().getConfigurationSection("else"));
+        this.thenContainer = new ConfigModuleContainer(section.getConfigurationSection().getConfigurationSection("then"));
+        this.elseContainer = new ConfigModuleContainer(section.getConfigurationSection().getConfigurationSection("else"));
         this.condition = section.getBoolean("condition");
     }
 

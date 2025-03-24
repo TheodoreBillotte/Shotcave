@@ -5,7 +5,7 @@ import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.object.entity.module.tools.CooldownTask;
 import fr.ninesliced.shotcave.tool.EntityUtil;
@@ -18,7 +18,7 @@ import org.bukkit.entity.Entity;
 import org.joml.Vector2d;
 import org.joml.Vector3d;
 
-public class LifespanEntityModule extends GameEntityUpdateModule {
+public class LifespanEntityModule extends GameEntityModule {
     private IntResult lifespan;
 
     public LifespanEntityModule(ConfigurationContext section) {

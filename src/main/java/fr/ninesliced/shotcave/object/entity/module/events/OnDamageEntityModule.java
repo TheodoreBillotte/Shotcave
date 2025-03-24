@@ -1,8 +1,8 @@
 package fr.ninesliced.shotcave.object.entity.module.events;
 
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGameLivingEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -12,7 +12,7 @@ import fr.ninesliced.shotcave.variables.types.DoubleResult;
 import java.util.List;
 
 public class OnDamageEntityModule extends GameEntityModule {
-    private ModuleContainer moduleContainer;
+    private ConfigModuleContainer moduleContainer;
     private BooleanResult cancel;
     private DoubleResult damage;
 
@@ -27,7 +27,7 @@ public class OnDamageEntityModule extends GameEntityModule {
 
         this.cancel = section.getBoolean("cancel", false);
         this.damage = section.getDouble("damage", -1);
-        moduleContainer = new ModuleContainer(section.getConfigurationSection(), blacklist);
+        moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), blacklist);
     }
 
     @Override

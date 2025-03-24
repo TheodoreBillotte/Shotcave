@@ -5,8 +5,9 @@ import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.entity.module.GameEntityUpdateModule;
-import fr.ninesliced.shotcave.object.entity.module.tools.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.object.entity.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.tool.Tuple;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
@@ -20,7 +21,7 @@ import java.util.List;
 public class HealthPhaseEntityModule extends GameEntityUpdateModule {
     private final String PHASE_PROPERTY = "health-phase";
 
-    private final List<ModuleContainer> moduleContainers = new ArrayList<>();
+    private final List<ConfigModuleContainer> moduleContainers = new ArrayList<>();
     private int[] healthCaps;
 
     public HealthPhaseEntityModule(ConfigurationContext section) {
@@ -30,7 +31,7 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection().getConfigurationSection();
-        List<Tuple<Integer, ModuleContainer>> healthCapsList = new ArrayList<>();
+        List<Tuple<Integer, ConfigModuleContainer>> healthCapsList = new ArrayList<>();
 
         moduleContainers.clear();
         for (String key : section.getKeys(false)) {
@@ -49,13 +50,13 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
                 continue;
             }
 
-            ModuleContainer moduleContainer = new ModuleContainer(phaseSection);
+            ConfigModuleContainer moduleContainer = new ConfigModuleContainer(phaseSection);
             healthCapsList.add(new Tuple<>(healthCap, moduleContainer));
         }
 
         if (healthCapsList.stream().noneMatch(e -> e.getA() == 100)) {
             LoggerUtil.warning("No phase with 100% health cap found, adding one");
-            healthCapsList.add(new Tuple<>(0, new ModuleContainer()));
+            healthCapsList.add(new Tuple<>(0, new ConfigModuleContainer()));
         }
 
         healthCapsList = healthCapsList.stream().sorted(Comparator.comparingInt(e -> -e.getA())).toList();
@@ -88,7 +89,9 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
             }
         }
 
-        moduleContainers.get(currentPhase).onDamaged(event, variablesPackage);
+        moduleContainers.get(currentPhase)
+                .getModules(GameEntityModule.class)
+                .forEach(m -> m.onDamaged(event, variablesPackage));
     }
 
     @Override
@@ -96,7 +99,9 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
         IGameLivingEntity gameEntity = event.getGameLivingEntity();
         int currentPhase = getPhase(gameEntity);
 
-        moduleContainers.get(currentPhase).onDeath(event, variablesPackage);
+        moduleContainers.get(currentPhase)
+                .getModules(GameEntityModule.class)
+                .forEach(m -> m.onDeath(event, variablesPackage));
     }
 
     @Override
@@ -104,7 +109,9 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
         IGameLivingEntity gameEntity = event.getGameLivingEntity();
         int currentPhase = getPhase(gameEntity);
 
-        moduleContainers.get(currentPhase).onDamagingGamePlayer(event, variablesPackage);
+        moduleContainers.get(currentPhase)
+                .getModules(GameEntityModule.class)
+                .forEach(m -> m.onDamagingGamePlayer(event, variablesPackage));
     }
 
     @Override
@@ -112,7 +119,9 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
         IGameLivingEntity gameEntity = event.getGameLivingEntity();
         int currentPhase = getPhase(gameEntity);
 
-        moduleContainers.get(currentPhase).onDamagingGameLivingEntity(event, variablesPackage);
+        moduleContainers.get(currentPhase)
+                .getModules(GameEntityModule.class)
+                .forEach(m -> m.onDamagingGameLivingEntity(event, variablesPackage));
     }
 
     @Override
@@ -120,7 +129,9 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
         IGameLivingEntity gameEntity = event.getGameLivingEntity();
         int currentPhase = getPhase(gameEntity);
 
-        moduleContainers.get(currentPhase).onTargetChanged(event, variablesPackage);
+        moduleContainers.get(currentPhase)
+                .getModules(GameEntityModule.class)
+                .forEach(m -> m.onTargetChanged(event, variablesPackage));
     }
 
     @Override
@@ -128,7 +139,9 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         int currentPhase = getPhase(gameEntity);
 
-        moduleContainers.get(currentPhase).onUpdate(event, variablesPackage);
+        moduleContainers.get(currentPhase)
+                .getModules(GameEntityUpdateModule.class)
+                .forEach(m -> m.onUpdate(event, variablesPackage));
     }
 
     public int getPhase(IGameConfigurableEntity gameEntity) {

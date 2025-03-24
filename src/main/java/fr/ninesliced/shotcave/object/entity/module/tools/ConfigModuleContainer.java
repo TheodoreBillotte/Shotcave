@@ -1,13 +1,8 @@
 package fr.ninesliced.shotcave.object.entity.module.tools;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
 import fr.ninesliced.shotcave.api.object.entity.module.GameAction;
 import fr.ninesliced.shotcave.api.object.entity.module.ModuleContainer;
-import fr.ninesliced.shotcave.api.object.entity.module.UpdateModule;
-import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
-import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.manager.GameModuleManager;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;

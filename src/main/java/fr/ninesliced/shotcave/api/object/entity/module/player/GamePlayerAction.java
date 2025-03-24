@@ -1,8 +1,8 @@
 package fr.ninesliced.shotcave.api.object.entity.module.player;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityAction;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerEvent;
+import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityAction;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;

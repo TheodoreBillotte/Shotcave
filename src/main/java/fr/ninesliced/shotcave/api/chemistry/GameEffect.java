@@ -3,7 +3,6 @@ package fr.ninesliced.shotcave.api.chemistry;
 import fr.ninesliced.shotcave.api.IShotcave;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.game.GameRunnable;
-import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import org.bukkit.configuration.ConfigurationSection;
 

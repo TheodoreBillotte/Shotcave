@@ -6,7 +6,6 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.GameMath;

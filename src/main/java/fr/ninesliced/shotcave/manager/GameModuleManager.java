@@ -5,7 +5,6 @@ import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.entity.module.GameAction;
 import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityAction;
 import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
-import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import org.bukkit.configuration.ConfigurationSection;

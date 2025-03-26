@@ -103,13 +103,14 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         pm.registerEvents(new RetargetEvent(), this);
         pm.registerEvents(new ItemEvent(), this);
         pm.registerEvents(new GameEntityModuleEvent(), this);
+        pm.registerEvents(new GamePlayerModuleEvent(), this);
 
         UIManager.load();
 
         // ENTITY MODULES
         loadGameEntityModules();
-//
-//        // REMOVEME
+
+        // REMOVEME
 //        Bukkit.getScheduler().runTaskTimer(this, () -> {
 //            Bukkit.getOnlinePlayers().forEach(onlinePlayer -> {
 //                onlinePlayer.getWorld().getEntities().forEach(entity -> {

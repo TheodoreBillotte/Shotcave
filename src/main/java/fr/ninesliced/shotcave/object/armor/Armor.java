@@ -4,6 +4,7 @@ import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.chemistry.GameEffect;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.object.IArmor;
+import fr.ninesliced.shotcave.api.object.entity.module.ModuleContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.Ricochet;
@@ -18,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Armor extends ItemStack implements IArmor {
+public class Armor extends ModuleContainer implements IArmor {
     private final ConfigurationSection configSection;
     private final double speed;
     private final double defense;
@@ -146,7 +147,7 @@ public class Armor extends ItemStack implements IArmor {
         if (reviveReduction != 0) {
             itemLore.add(Text.format("armor.lore.faint-time-bonus", faintBonusMillis/1000.0), 6);
         }
-        if (this.revengeEffects.size() > 0) {
+        if (!this.revengeEffects.isEmpty()) {
             for (GameEffectParameters effectParams: this.revengeEffects) {
                 itemLore.add(Text.format("armor.lore.revenge-effect", effectParams.probability()*100), 7);
                 if (effectParams.probability() < 1.0) {
@@ -176,6 +177,11 @@ public class Armor extends ItemStack implements IArmor {
         dataContainer.setBoolean("picked-up", false);
 
         return itemStack;
+    }
+
+    @Override
+    public ConfigurationSection getSection() {
+        return configSection;
     }
 
     @Override

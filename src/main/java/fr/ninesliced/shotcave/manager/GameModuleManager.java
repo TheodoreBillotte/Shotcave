@@ -3,14 +3,12 @@ package fr.ninesliced.shotcave.manager;
 import fr.ninesliced.shotcave.api.manager.IGameModuleManager;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.entity.module.GameAction;
-import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityAction;
-import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,18 +34,12 @@ public class GameModuleManager implements IGameModuleManager {
         LoggerUtil.info("loaded " + modules.size() + " modules");
     }
 
-    private List<GameAction> loadModule(String name, Class<? extends GameAction> moduleClass) {
-        List<GameAction> modules = new ArrayList<>();
-
-        modules.add(loadEntityModule(name, moduleClass));
-        modules.forEach(GameAction::onLoad);
-
-        return modules;
+    private void loadModule(String name, Class<? extends GameAction> moduleClass) {
+        loadEntityModules(name, moduleClass);
+        loadArmorModules(name, moduleClass);
     }
 
-    private GameEntityAction loadEntityModule(String name, Class<? extends GameAction> moduleClass) {
-        GameEntityModule moduleInstance = null;
-
+    private void loadEntityModules(String name, Class<? extends GameAction> moduleClass) {
         for (IMobConfig mobConfig : MobConfigManager.getInstance().getMobConfigs()) {
             if (!mobConfig.getSection().contains(name))
                 continue;
@@ -58,8 +50,7 @@ public class GameModuleManager implements IGameModuleManager {
             }
 
             ConfigurationSection section = mobConfig.getSection().getConfigurationSection(name);
-            moduleInstance = getModule(name, section != null ? section :
-                    mobConfig.getSection()) instanceof GameEntityModule entityModule ? entityModule : null;
+            GameAction moduleInstance = getModule(name, section != null ? section : mobConfig.getSection());
 
             if (moduleInstance == null)
                 continue;
@@ -67,8 +58,27 @@ public class GameModuleManager implements IGameModuleManager {
             mobConfig.addModule(moduleInstance);
             moduleInstance.onLoad();
         }
+    }
 
-        return moduleInstance;
+    private void loadArmorModules(String name, Class<? extends GameAction> moduleClass) {
+        for (Armor armor : ArmorManager.getArmors()) {
+            if (!armor.getSection().contains(name))
+                continue;
+
+            if (armor.hasModule(moduleClass)) {
+                armor.loadModule(moduleClass);
+                continue;
+            }
+
+            ConfigurationSection section = armor.getSection().getConfigurationSection(name);
+            GameAction moduleInstance = getModule(name, section != null ? section : armor.getSection());
+
+            if (moduleInstance == null)
+                continue;
+
+            armor.addModule(moduleInstance);
+            moduleInstance.onLoad();
+        }
     }
 
     public void addModule(String name, Class<? extends GameAction> module) {

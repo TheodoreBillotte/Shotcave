@@ -2,6 +2,7 @@ package fr.ninesliced.shotcave.manager;
 
 import fr.ninesliced.shotcave.api.object.IArmor;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
@@ -14,7 +15,9 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.function.Function;
 
 public class ArmorManager {
@@ -46,6 +49,10 @@ public class ArmorManager {
             return null;
         }
         return armors.get(id);
+    }
+
+    public static List<Armor> getArmors() {
+        return new ArrayList<>(armors.values());
     }
 
     public static boolean isArmor(ItemStack itemStack) {
@@ -91,6 +98,33 @@ public class ArmorManager {
             return null;
 
         return getArmor(id);
+    }
+
+    public static List<Armor> getFullArmor(IGameLivingEntity entity) {
+        List<Armor> armors = new ArrayList<>();
+        Armor helmet = getHelmet(entity);
+        if (helmet != null) {
+            armors.add(helmet);
+        }
+        Armor chestplate = getChestplate(entity);
+        if (chestplate != null) {
+            armors.add(chestplate);
+        }
+        Armor leggings = getLeggings(entity);
+        if (leggings != null) {
+            armors.add(leggings);
+        }
+        Armor boots = getBoots(entity);
+        if (boots != null) {
+            armors.add(boots);
+        }
+        return armors;
+    }
+
+    public static List<Armor> getFullArmor(IGameEntity entity) {
+        if (!(entity instanceof IGameLivingEntity))
+            return new ArrayList<>();
+        return getFullArmor((IGameLivingEntity) entity);
     }
 
     private static double getArmorPropertySum(IGameLivingEntity entity, Function<Armor, Double> damageFunction) {

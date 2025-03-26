@@ -3,6 +3,11 @@ EmeraldCowHead:
   item:
     material: PLAYER_HEAD
     head-url: http://textures.minecraft.net/texture/bf42874d35099ace91fcc408ca31739db23ff00da17c6ae7a58283f6f283944c
+  on-damage:
+    broadcast: "§aThis is your lucky day!"
+    external-call:
+      id: '"{victim_uuid}"'
+      drop: single-money
 
 ZombieMinerHead:
   item:

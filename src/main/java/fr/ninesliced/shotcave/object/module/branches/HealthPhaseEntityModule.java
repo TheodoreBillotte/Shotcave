@@ -140,7 +140,7 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
         int currentPhase = getPhase(gameEntity);
 
         moduleContainers.get(currentPhase)
-                .getModules(GameEntityUpdateModule.class)
+                .getUpdateModules(GameEntityUpdateModule.class)
                 .forEach(m -> m.onUpdate(event, variablesPackage));
     }
 

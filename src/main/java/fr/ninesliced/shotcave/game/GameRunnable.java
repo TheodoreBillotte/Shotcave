@@ -6,10 +6,12 @@ import fr.ninesliced.shotcave.api.game.GameState;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.object.entity.*;
+import fr.ninesliced.shotcave.api.object.module.UpdateModuleEvent;
 import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.GameUtil;
+import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.translation.Text;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.boss.BarColor;
@@ -176,8 +178,7 @@ public class GameRunnable extends BukkitRunnable {
                 continue;
 
             // Update entity modules
-            gameEntity.getMobConfig().getUpdateModules(GameEntityUpdateModule.class)
-                    .forEach(module -> module.onUpdate(new GameEntityEvent(gameEntity), new VariablesPackage(gameEntity)));
+            ModuleUtil.callUpdateModuleEvent(new GameEntityEvent(gameEntity), GameEntityUpdateModule.class, UpdateModuleEvent::onUpdate);
 
             if (gameEntity instanceof IGameAlly ally && entity.getEntity() instanceof Mob mob) {
                 IGameLivingEntity target = GameManager.getInstance().getGameLivingEntity(mob.getTarget());

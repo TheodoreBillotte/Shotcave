@@ -54,7 +54,7 @@ public class Armor extends ModuleContainer implements IArmor {
         } catch (Exception e) {
             LoggerUtil.warning("Armor.<init>: armor '" + config.getName() + "' has invalid material.");
         }
-        this.slot = ArmorManager.getArmorSlot(material);
+        this.slot = ArmorManager.getInstance().getArmorSlot(material);
         if (this.slot == ArmorSlot.INVALID) {
             LoggerUtil.warning("Armor.<init>: armor with material '"+ material + "' is not wearable");
         }

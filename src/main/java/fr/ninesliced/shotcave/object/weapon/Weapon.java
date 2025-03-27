@@ -207,7 +207,7 @@ public abstract class Weapon implements IWeapon {
             if (player.getCooldown(itemStack.getType()) > 0)
                 return;
 
-            double attackSpeed = ArmorManager.getAttackSpeedIncrease(playerDamager);
+            double attackSpeed = ArmorManager.getInstance().getAttackSpeedIncrease(playerDamager);
             player.setCooldown(itemStack.getType(), (int) Math.max(getMeleeCooldown() * (1 - attackSpeed / 100), 0));
         }
 
@@ -278,7 +278,7 @@ public abstract class Weapon implements IWeapon {
         if (victim == null)
             return;
 
-        double durationBonus = damager instanceof IGameLivingEntity living ? ArmorManager.getEffectDurationBonus(living) : 1;
+        double durationBonus = damager instanceof IGameLivingEntity living ? ArmorManager.getInstance().getEffectDurationBonus(living) : 1;
         for (GameEffectParameters effectParam: this.effects) {
             double duration = effectParam.durationTicks() * durationBonus;
             victim.applyEffect(effectParam, (int) duration);

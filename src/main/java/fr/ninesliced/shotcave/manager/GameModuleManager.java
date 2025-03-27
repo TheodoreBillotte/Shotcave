@@ -61,7 +61,7 @@ public class GameModuleManager implements IGameModuleManager {
     }
 
     private void loadArmorModules(String name, Class<? extends GameAction> moduleClass) {
-        for (Armor armor : ArmorManager.getArmors()) {
+        for (Armor armor : ArmorManager.getInstance().getArmors()) {
             if (!armor.getSection().contains(name))
                 continue;
 

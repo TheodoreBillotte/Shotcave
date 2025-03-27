@@ -41,7 +41,7 @@ public class CorpseSummoner {
         dataContainer.setString("type", "corpse");
         dataContainer.setString("player", player.getUniqueId().toString());
         dataContainer.setDouble("death-time", System.currentTimeMillis());
-        long faintDuration = (long) (DEF_FAINT_TIME_MILLIS + ArmorManager.getFaintBonusMillis(gamePlayer));
+        long faintDuration = (long) (DEF_FAINT_TIME_MILLIS + ArmorManager.getInstance().getFaintBonusMillis(gamePlayer));
         dataContainer.setLong("faint-duration", faintDuration);
 
         return new Corpse(gamePlayer, corpse, deathTime, faintDuration, deathLocation);

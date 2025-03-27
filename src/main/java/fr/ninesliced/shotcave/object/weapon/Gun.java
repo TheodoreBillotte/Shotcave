@@ -129,7 +129,7 @@ public abstract class Gun extends Weapon implements IGun {
 
             // Update lore
             this.update(itemStack);
-            player.setCooldown(itemStack.getType(), (int) Math.max((getCooldown() * (1 - ArmorManager.getCooldownReduction(gamePlayer) / 100)), 0));
+            player.setCooldown(itemStack.getType(), (int) Math.max((getCooldown() * (1 - ArmorManager.getInstance().getCooldownReduction(gamePlayer) / 100)), 0));
         } else {
             ammo = -1;
             itemStack = null;
@@ -246,7 +246,7 @@ public abstract class Gun extends Weapon implements IGun {
 
     @Override
     protected double getArmorDamageBoost(IGameLivingEntity shooter) {
-        return ArmorManager.getBulletDamage(shooter);
+        return ArmorManager.getInstance().getBulletDamage(shooter);
     }
 
     public int getMaxAmmo() {

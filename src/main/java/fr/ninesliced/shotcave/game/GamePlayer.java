@@ -115,8 +115,8 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (player == null) return;
 
         // Thanks to https://www.spigotmc.org/threads/tutorial-calculating-damage-taken-by-a-player-manually.424680/
-        double points = ArmorManager.getTotalDefense(this);
-        double toughness = ArmorManager.getTotalDefenseToughness(this);
+        double points = ArmorManager.getInstance().getTotalDefense(this);
+        double toughness = ArmorManager.getInstance().getTotalDefenseToughness(this);
         PotionEffect effect = player.getPotionEffect(PotionEffectType.RESISTANCE);
         int resistance = effect == null ? 0 : effect.getAmplifier();
         int epf = GameUtil.getEPF(player.getInventory());
@@ -340,7 +340,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     @Override
     public ItemStack swapArmor(ItemStack itemStack) throws CannotWearArmorException {
-        Armor armor = ArmorManager.getArmor(itemStack);
+        Armor armor = ArmorManager.getInstance().getArmor(itemStack);
         if (armor == null) {
             throw new CannotWearArmorException("Invalid armor");
         }

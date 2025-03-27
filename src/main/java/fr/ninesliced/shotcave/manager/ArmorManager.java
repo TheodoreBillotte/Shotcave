@@ -18,12 +18,22 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Function;
 
 public class ArmorManager {
-    public static final HashMap<String, Armor> armors = new HashMap<>();
+    private static ArmorManager instance = null;
 
-    public static void load() {
+    public static ArmorManager getInstance() {
+        if (instance == null) {
+            instance = new ArmorManager();
+        }
+        return instance;
+    }
+
+    private final HashMap<String, Armor> armors = new HashMap<>();
+
+    public void load() {
         LoggerUtil.info("loading armors...");
         YamlConfiguration config = Configs.getConfig("armors");
         if (config == null) {
@@ -42,7 +52,7 @@ public class ArmorManager {
         LoggerUtil.info("loaded " + armors.size() + " armors");
     }
 
-    public static Armor getArmor(String id) {
+    public Armor getArmor(String id) {
         if (id == null) return null;
         if (!armors.containsKey(id)) {
             LoggerUtil.warning("ArmorManager.getArmor: cannot find armor with id '" + id + "', returning null");
@@ -51,11 +61,15 @@ public class ArmorManager {
         return armors.get(id);
     }
 
-    public static List<Armor> getArmors() {
+    public List<Armor> getArmors() {
         return new ArrayList<>(armors.values());
     }
 
-    public static boolean isArmor(ItemStack itemStack) {
+    public Set<String> getArmorIds() {
+        return armors.keySet();
+    }
+
+    public boolean isArmor(ItemStack itemStack) {
         IDataContainer dataContainer = new DataContainer(itemStack);
         if (!dataContainer.containsString("type"))
             return false;
@@ -63,32 +77,32 @@ public class ArmorManager {
     }
 
     @Nullable
-    public static Armor getHelmet(IGameLivingEntity entity) {
+    public Armor getHelmet(IGameLivingEntity entity) {
         if (entity.getLivingEntity().getEquipment() == null) return null;
         return getArmor(entity.getLivingEntity().getEquipment().getHelmet());
     }
 
     @Nullable
-    public static Armor getChestplate(IGameLivingEntity entity) {
+    public Armor getChestplate(IGameLivingEntity entity) {
         if (entity.getLivingEntity().getEquipment() == null) return null;
         return getArmor(entity.getLivingEntity().getEquipment().getChestplate());
     }
 
     @Nullable
-    public static Armor getLeggings(IGameLivingEntity entity) {
+    public Armor getLeggings(IGameLivingEntity entity) {
         if (entity.getLivingEntity().getEquipment() == null) return null;
         return getArmor(entity.getLivingEntity().getEquipment().getLeggings());
     }
 
     @Nullable
-    public static Armor getBoots(IGameLivingEntity entity) {
+    public Armor getBoots(IGameLivingEntity entity) {
         if (entity.getLivingEntity().getEquipment() == null) return null;
         return getArmor(entity.getLivingEntity().getEquipment().getBoots());
     }
 
     @Nullable
-    public static Armor getArmor(ItemStack itemStack) {
-        if (itemStack == null || !ArmorManager.isArmor(itemStack))
+    public Armor getArmor(ItemStack itemStack) {
+        if (itemStack == null || !this.isArmor(itemStack))
             return null;
 
         DataContainer dataContainer = new DataContainer(itemStack);
@@ -100,7 +114,7 @@ public class ArmorManager {
         return getArmor(id);
     }
 
-    public static List<Armor> getFullArmor(IGameLivingEntity entity) {
+    public List<Armor> getFullArmor(IGameLivingEntity entity) {
         List<Armor> armors = new ArrayList<>();
         Armor helmet = getHelmet(entity);
         if (helmet != null) {
@@ -121,13 +135,13 @@ public class ArmorManager {
         return armors;
     }
 
-    public static List<Armor> getFullArmor(IGameEntity entity) {
+    public List<Armor> getFullArmor(IGameEntity entity) {
         if (!(entity instanceof IGameLivingEntity))
             return new ArrayList<>();
         return getFullArmor((IGameLivingEntity) entity);
     }
 
-    private static double getArmorPropertySum(IGameLivingEntity entity, Function<Armor, Double> damageFunction) {
+    private double getArmorPropertySum(IGameLivingEntity entity, Function<Armor, Double> damageFunction) {
         double propertySum = 0;
 //        IGameLivingEntity gameLivEnt = EntityManager.getGameLivingEntity(entity);
 //        if (gameLivEnt == null)
@@ -155,49 +169,49 @@ public class ArmorManager {
         return propertySum;
     }
 
-    public static double getBulletDamage(IGameLivingEntity entity) {
+    public double getBulletDamage(IGameLivingEntity entity) {
         return 1 + getArmorPropertySum(entity, (Armor::getBulletDamage) );
     }
 
-    public static double getTotalDefense(IGameLivingEntity entity) {
+    public double getTotalDefense(IGameLivingEntity entity) {
         return getArmorPropertySum(entity, (Armor::getDefense) );
     }
-    public static double getTotalDefenseToughness(IGameLivingEntity entity) {
+    public double getTotalDefenseToughness(IGameLivingEntity entity) {
         return getArmorPropertySum(entity, (Armor::getDefenseToughness) );
     }
 
-    public static double getMeleeDamage(IGameLivingEntity entity) {
+    public double getMeleeDamage(IGameLivingEntity entity) {
         return 1 + getArmorPropertySum(entity, (Armor::getMeleeDamage) );
     }
 
-    public static double getCooldownReduction(IGameLivingEntity entity) {
+    public double getCooldownReduction(IGameLivingEntity entity) {
         return getArmorPropertySum(entity, (Armor::getCooldownReduction) );
     }
 
-    public static double getAttackSpeedIncrease(IGameLivingEntity entity) {
+    public double getAttackSpeedIncrease(IGameLivingEntity entity) {
         return getArmorPropertySum(entity, (Armor::getAttackSpeed) );
     }
 
-    public static double getSummonLifeDuration(IGameLivingEntity entity) {
+    public double getSummonLifeDuration(IGameLivingEntity entity) {
         return getArmorPropertySum(entity, (IArmor::getSummonLifeDuration) );
     }
 
-    public static double getReviveReduction(IGameLivingEntity entity) {
+    public double getReviveReduction(IGameLivingEntity entity) {
         return getArmorPropertySum(entity, (IArmor::getReviveReduction) );
     }
-    public static double getFaintBonusMillis(IGameLivingEntity entity) {
+    public double getFaintBonusMillis(IGameLivingEntity entity) {
         return getArmorPropertySum(entity, (IArmor::getFaintBonusMillis));
     }
 
-    public static double getEffectDurationBonus(IGameLivingEntity entity) {
+    public double getEffectDurationBonus(IGameLivingEntity entity) {
         return 1 + getArmorPropertySum(entity, (IArmor::getEffectDurationBonus));
     }
 
-    public static double getThornsPercentage(IGameLivingEntity entity) {
+    public double getThornsPercentage(IGameLivingEntity entity) {
         return getArmorPropertySum(entity, (IArmor::getThornsPercentage));
     }
 
-    public static ArmorSlot getArmorSlot(Material material) {
+    public ArmorSlot getArmorSlot(Material material) {
         return switch (material) {
             case LEATHER_HELMET,
                     IRON_HELMET,

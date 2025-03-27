@@ -38,7 +38,7 @@ public class ArmorCollectible extends CollectibleItemStack {
 
     @Override
     public CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method) {
-        Armor armor = ArmorManager.getArmor(item.getItemStack());
+        Armor armor = ArmorManager.getInstance().getArmor(item.getItemStack());
         if (armor == null) {
             LoggerUtil.warning("ArmorCollectible.giveItem: item is not Armor");
             return null;

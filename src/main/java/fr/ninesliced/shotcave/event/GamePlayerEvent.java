@@ -210,7 +210,7 @@ public class GamePlayerEvent implements Listener {
 
         // SCOTCH
         String collectibleId = "item";
-        if (ArmorManager.isArmor(item.getItemStack())) {
+        if (ArmorManager.getInstance().isArmor(item.getItemStack())) {
             collectibleId = "armor";
         }
         Collectible collectible = CollectibleManager.getCollectible(collectibleId);

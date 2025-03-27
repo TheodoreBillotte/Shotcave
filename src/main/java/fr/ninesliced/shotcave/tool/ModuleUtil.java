@@ -21,7 +21,7 @@ public class ModuleUtil {
                 module -> moduleMethod.accept(module, event, variables)
         );
 
-        ArmorManager.getFullArmor(gameEntity).forEach(
+        ArmorManager.getInstance().getFullArmor(gameEntity).forEach(
                 m -> m.getModules(moduleClass).forEach(
                         module -> moduleMethod.accept(module, event, variables)
                 )
@@ -40,7 +40,7 @@ public class ModuleUtil {
                 module -> moduleMethod.accept(module, event, variables)
         );
 
-        ArmorManager.getFullArmor(gameEntity).forEach(
+        ArmorManager.getInstance().getFullArmor(gameEntity).forEach(
                 m -> m.getUpdateModules(moduleClass).forEach(
                         module -> moduleMethod.accept(module, event, variables)
                 )

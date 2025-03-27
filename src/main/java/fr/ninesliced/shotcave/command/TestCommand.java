@@ -415,7 +415,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     private void cmdDropArmors(Player player, String[] args) {
         YamlConfiguration config = Configs.getConfig("armors");
         for (String id : Objects.requireNonNull(config).getKeys(false)) {
-            player.getWorld().dropItem(player.getLocation(), ArmorManager.armors.get(id).build());
+            player.getWorld().dropItem(player.getLocation(), ArmorManager.getInstance().getArmor(id).build());
         }
     }
 

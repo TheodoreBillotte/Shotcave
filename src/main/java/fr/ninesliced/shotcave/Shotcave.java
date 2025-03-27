@@ -74,7 +74,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.load();
         ChemistryManager.getInstance().load();
         CollectibleManager.load();
-        ArmorManager.load();
+        ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();
         WeaponConfigManager.getInstance().load();
         LootCrateManager.load();
@@ -327,7 +327,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         // Reload all util classes
         Text.load();
         CollectibleManager.load();
-        ArmorManager.load();
+        ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();
         WeaponConfigManager.getInstance().load();
         LootCrateManager.load();

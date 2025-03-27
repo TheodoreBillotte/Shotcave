@@ -171,7 +171,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
     }
 
     private double getReviveTimeMillis(IGamePlayer reviver) {
-        return CorpseSummoner.DEF_REVIVE_TIME_MILLIS * (1 - ArmorManager.getReviveReduction(reviver));
+        return CorpseSummoner.DEF_REVIVE_TIME_MILLIS * (1 - ArmorManager.getInstance().getReviveReduction(reviver));
     }
 
     public void revivePlayer(IGamePlayer reviver) {

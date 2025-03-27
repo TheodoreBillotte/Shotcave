@@ -43,7 +43,7 @@ public class LifespanEntityModule extends GameEntityModule {
         int lifespan = this.lifespan.get(variablesPackage);
 
         if (gameEntity instanceof IGameAlly ally && ally.getSummoner() != null)
-            lifespan += (int) (ArmorManager.getSummonLifeDuration(ally.getSummoner()) * lifespan / 100D);
+            lifespan += (int) (ArmorManager.getInstance().getSummonLifeDuration(ally.getSummoner()) * lifespan / 100D);
         setLifespan(gameEntity, lifespan);
 
         FloatingDisplay.spawnFollowingText(gameEntity, new Vector3d(0, height, 0), getFormattedTimeLeft(gameEntity, 0), as ->

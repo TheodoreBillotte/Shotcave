@@ -61,6 +61,6 @@ public class MeleeWeapon extends Weapon {
 
     @Override
     protected double getArmorDamageBoost(IGameLivingEntity shooter) {
-        return ArmorManager.getMeleeDamage(shooter);
+        return ArmorManager.getInstance().getMeleeDamage(shooter);
     }
 }

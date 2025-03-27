@@ -23,7 +23,7 @@ public class LootEntryArmor extends LootEntryCollectibleItem {
 
     @Override
     public ItemStack getItemStack(IGame game) {
-        Armor armor = ArmorManager.getArmor(armorType);
+        Armor armor = ArmorManager.getInstance().getArmor(armorType);
         if (armor == null) {
             LoggerUtil.warning("LootEntryArmor.getItemStack: armor of type '" + armorType + "' is null.");
             return null;

@@ -33,20 +33,20 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
         String armorName = args[0];
         Armor am;
         if (armorName.equals("*")) {
-            for (String amKey: ArmorManager.armors.keySet()) {
-                playerSender.getInventory().addItem(ArmorManager.armors.get(amKey).build());
+            for (String amKey: ArmorManager.getInstance().getArmorIds()) {
+                playerSender.getInventory().addItem(ArmorManager.getInstance().getArmor(amKey).build());
             }
             return true;
         } else if (armorName.charAt(0) == '/'){
             String re = armorName.substring(1);
             playerSender.sendMessage("Matching regex " + re);
-            for (String amKey: ArmorManager.armors.keySet()) {
+            for (String amKey: ArmorManager.getInstance().getArmorIds()) {
                 if (amKey.matches(re))
-                    playerSender.getInventory().addItem(ArmorManager.armors.get(amKey).build());
+                    playerSender.getInventory().addItem(ArmorManager.getInstance().getArmor(amKey).build());
             }
             return true;
         } else {
-            am = ArmorManager.getArmor(args[0]);
+            am = ArmorManager.getInstance().getArmor(args[0]);
         }
 
         Player target = playerSender;

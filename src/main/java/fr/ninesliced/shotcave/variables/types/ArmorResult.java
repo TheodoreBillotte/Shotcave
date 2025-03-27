@@ -16,6 +16,6 @@ public class ArmorResult {
         String result = rawValue.get(variablesPackage);
         if (result == null)
             return null;
-        return ArmorManager.getArmor(result);
+        return ArmorManager.getInstance().getArmor(result);
     }
 }

@@ -595,9 +595,9 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
                 this.applyRevengeShock(living);
 
                 // Armor thorns
-                double thornsPercentage = ArmorManager.getThornsPercentage(this);
+                double thornsPercentage = ArmorManager.getInstance().getThornsPercentage(this);
                 if (thornsPercentage > 0.0) {
-                    double damage = thornsPercentage * ArmorManager.getTotalDefense(this);
+                    double damage = thornsPercentage * ArmorManager.getInstance().getTotalDefense(this);
                     living.damage(this, damage, DamageReason.THORNS);
                 }
             }
@@ -681,7 +681,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             // TODO use probability directly in applyEffect
             for (GameEffectParameters effectParams: armor.getRevengeEffects()) {
                 if (math.randDoubleUnit() < effectParams.probability()) {
-                    double duration = effectParams.durationTicks() * ArmorManager.getEffectDurationBonus(this);
+                    double duration = effectParams.durationTicks() * ArmorManager.getInstance().getEffectDurationBonus(this);
                     victim.applyEffect(effectParams, (int) duration);
                 }
             }
@@ -696,7 +696,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             return armors;
 
         for (ItemStack itemStack: equipment.getArmorContents()) {
-            Armor armor = ArmorManager.getArmor(itemStack);
+            Armor armor = ArmorManager.getInstance().getArmor(itemStack);
             if (armor != null) {
                 armors.add(armor);
             }

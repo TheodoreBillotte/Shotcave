@@ -1,6 +1,6 @@
 package fr.ninesliced.shotcave.api.manager;
 
-import fr.ninesliced.shotcave.api.object.entity.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;

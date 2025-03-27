@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.event;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.event.EventHandler;

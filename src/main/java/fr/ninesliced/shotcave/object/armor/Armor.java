@@ -4,7 +4,7 @@ import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.chemistry.GameEffect;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.object.IArmor;
-import fr.ninesliced.shotcave.api.object.entity.module.ModuleContainer;
+import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.Ricochet;

@@ -6,7 +6,7 @@ import fr.ninesliced.shotcave.api.game.GameState;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.object.entity.*;
-import fr.ninesliced.shotcave.api.object.entity.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.GameUtil;

@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.event;
 
 import fr.ninesliced.shotcave.api.event.player.*;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import fr.ninesliced.shotcave.api.object.entity.module.player.GamePlayerModule;
+import fr.ninesliced.shotcave.api.object.module.player.GamePlayerModule;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.event.EventHandler;

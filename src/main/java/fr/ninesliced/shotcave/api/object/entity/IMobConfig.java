@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.api.object.entity;
 import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
-import fr.ninesliced.shotcave.api.object.entity.module.IModuleContainer;
+import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;

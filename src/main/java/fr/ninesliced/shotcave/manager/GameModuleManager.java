@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.manager;
 
 import fr.ninesliced.shotcave.api.manager.IGameModuleManager;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
-import fr.ninesliced.shotcave.api.object.entity.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;

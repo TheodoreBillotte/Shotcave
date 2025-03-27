@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.object.weapon.projectile_gun.summoner_gun;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
-import fr.ninesliced.shotcave.object.entity.module.actions.LifespanEntityModule;
+import fr.ninesliced.shotcave.object.module.actions.LifespanEntityModule;
 import fr.ninesliced.shotcave.object.weapon.projectile_gun.ProjectileGun;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.LoggerUtil;

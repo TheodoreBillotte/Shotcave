@@ -1,35 +1,36 @@
-package fr.ninesliced.shotcave.object.module.events;
+package fr.ninesliced.shotcave.object.module.events.entity;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
+import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
-import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
-import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
-public class OnNearbyAllyEntityModule extends GameEntityUpdateModule {
+public class OnUpdateEntityModule extends GameEntityUpdateModule {
     private ConfigModuleContainer moduleContainer;
     private int cooldown;
-    private double range;
 
-    public OnNearbyAllyEntityModule(ConfigurationContext section) {
+    public OnUpdateEntityModule(ConfigurationContext section) {
         super(section);
     }
 
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection().getConfigurationSection();
-        List<String> blacklist = List.of("cooldown", "range");
+        List<String> blacklist = List.of("cooldown");
 
         this.cooldown = section.getInt("cooldown", 0);
-        this.range = section.getDouble("range", 0);
         this.moduleContainer = new ConfigModuleContainer(section, blacklist);
+    }
+
+    @Override
+    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+        event.getGameEntity().getEntity().setTicksLived(1);
     }
 
     @Override
@@ -37,15 +38,7 @@ public class OnNearbyAllyEntityModule extends GameEntityUpdateModule {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         if (cooldown > 0 && gameEntity.getEntity().getTicksLived() % cooldown != 0)
             return;
-        IGameAlly ally = GameUtil.getNearestAttackableAlly(gameEntity.getEntity(), range);
-        if (ally == null)
-            return;
 
-        ContextVariables contextVariables = new ContextVariables();
-        ally.setEntityVariables(contextVariables, "ally");
-
-        variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage);
-        variablesPackage.popLocalVariable();
     }
 }

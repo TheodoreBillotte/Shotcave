@@ -1,8 +1,8 @@
-package fr.ninesliced.shotcave.object.module.events;
+package fr.ninesliced.shotcave.object.module.events.entity;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.ninesliced.shotcave.api.object.entity.IGameEnemy;
+import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.tool.GameUtil;
@@ -13,12 +13,12 @@ import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
-public class OnNearbyEnemyEntityModule extends GameEntityUpdateModule {
+public class OnNearbyPlayerEntityModule extends GameEntityUpdateModule {
     private ConfigModuleContainer moduleContainer;
     private int cooldown;
     private double range;
 
-    public OnNearbyEnemyEntityModule(ConfigurationContext section) {
+    public OnNearbyPlayerEntityModule(ConfigurationContext section) {
         super(section);
     }
 
@@ -37,12 +37,12 @@ public class OnNearbyEnemyEntityModule extends GameEntityUpdateModule {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         if (cooldown > 0 && gameEntity.getEntity().getTicksLived() % cooldown != 0)
             return;
-        IGameEnemy ally = GameUtil.getNearestAttackableEnemy(gameEntity.getEntity(), range);
+        IGamePlayer ally = GameUtil.getNearestGamePlayer(gameEntity.getEntity(), range);
         if (ally == null)
             return;
 
         ContextVariables contextVariables = new ContextVariables();
-        ally.setEntityVariables(contextVariables, "enemy");
+        ally.setEntityVariables(contextVariables, "player");
 
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage);

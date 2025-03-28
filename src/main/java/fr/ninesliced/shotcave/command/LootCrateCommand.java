@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.command;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrateConfig;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.object.lootcrate.LootCrateManager;
+import fr.ninesliced.shotcave.manager.LootCrateManager;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.GameUtil;
@@ -44,7 +44,7 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
         }
 
         String crateId = args[1];
-        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrateConfig(crateId);
+        ILootCrateConfig lootCrateConfig = LootCrateManager.getInstance().getLootCrateConfig(crateId);
         if (lootCrateConfig == null) {
             player.sendMessage("§cLoot crate '" + crateId + "' not found.");
             return false;

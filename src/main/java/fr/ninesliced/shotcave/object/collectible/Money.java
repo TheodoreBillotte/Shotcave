@@ -1,7 +1,7 @@
 package fr.ninesliced.shotcave.object.collectible;
 
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
@@ -29,7 +29,7 @@ public class Money extends CollectibleStack {
     @Override
     public CollectInfo giveItem(Item item, IGamePlayer gamePlayer, CollectMethod method) {
         Player player = gamePlayer.getPlayer();
-        if (!CollectibleManager.isValidCollectible(item, "money") || player == null)
+        if (!CollectibleManager.getInstance().isValidCollectible(item, "money") || player == null)
             return null;
 
         IGame game = gamePlayer.getGame();

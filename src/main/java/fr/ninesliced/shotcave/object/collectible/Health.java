@@ -1,7 +1,7 @@
 package fr.ninesliced.shotcave.object.collectible;
 
 import fr.ninesliced.shotcave.api.event.player.GamePlayerRegenerateEvent;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
@@ -26,7 +26,7 @@ public class Health extends CollectibleStack {
 
     @Override
     public CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method) {
-        if (!CollectibleManager.isValidCollectible(item, "health"))
+        if (!CollectibleManager.getInstance().isValidCollectible(item, "health"))
             return null;
 
         double maxHealth = EntityUtil.getMaxHeath(player.getLivingEntity());

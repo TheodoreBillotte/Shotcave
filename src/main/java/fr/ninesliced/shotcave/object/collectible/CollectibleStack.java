@@ -1,7 +1,7 @@
 package fr.ninesliced.shotcave.object.collectible;
 
 import fr.ninesliced.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
@@ -18,7 +18,7 @@ public abstract class CollectibleStack extends Collectible {
     @Override
     public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         DataContainer itemData = new DataContainer(item);
-        if (!CollectibleManager.isValidCollectible(item))
+        if (!CollectibleManager.getInstance().isValidCollectible(item))
             return false;
 
         CollectInfo collectInfo = this.giveItem(item, player, method);

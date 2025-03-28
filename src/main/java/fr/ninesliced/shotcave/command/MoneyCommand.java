@@ -1,7 +1,7 @@
 package fr.ninesliced.shotcave.command;
 
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.translation.Text;
@@ -45,7 +45,7 @@ public class MoneyCommand implements CommandExecutor {
                     return false;
                 }
 
-                CollectibleManager.dropMoneyItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
+                CollectibleManager.getInstance().dropMoneyItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);
@@ -57,7 +57,7 @@ public class MoneyCommand implements CommandExecutor {
             return false;
         }
 
-        ItemStack item = CollectibleManager.getMoneyItem(amount);
+        ItemStack item = CollectibleManager.getInstance().getMoneyItem(amount);
         target.getInventory().setItem(8, item);
 
         IGame game = GameManager.getInstance().getGame(target);

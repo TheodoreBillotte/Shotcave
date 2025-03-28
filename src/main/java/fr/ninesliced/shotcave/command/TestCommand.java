@@ -4,7 +4,7 @@ import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.IGameScoreboard;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -435,8 +435,8 @@ public class TestCommand implements CommandExecutor, TabCompleter {
     }
 
     private void cmdItem(Player player, String[] args) {
-        assert CollectibleManager.collectibles.containsKey("item");
-        CollectibleManager.collectibles.get("item").dropItem(null, player.getLocation(), 1);
+        assert CollectibleManager.getInstance().collectibleExists("item");
+        CollectibleManager.getInstance().getCollectible("item").dropItem(null, player.getLocation(), 1);
     }
 
     private void cmdLocation(Player player, String[] args) {
@@ -485,7 +485,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        CollectibleManager.dropKeyItem(gamePlayer.getGame(), player.getLocation(), 1);
+        CollectibleManager.getInstance().dropKeyItem(gamePlayer.getGame(), player.getLocation(), 1);
     }
 
     private void cmdKillBoss(Player player, String[] args) {

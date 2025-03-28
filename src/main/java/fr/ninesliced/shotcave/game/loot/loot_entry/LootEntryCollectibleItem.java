@@ -1,7 +1,7 @@
 package fr.ninesliced.shotcave.game.loot.loot_entry;
 
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.tool.ItemBuilder;
 import org.bukkit.Location;
@@ -34,7 +34,7 @@ public class LootEntryCollectibleItem extends LootEntryCollectible {
     public ArrayList<IGameEntity> dropItems(IGame game, Location location, boolean showNameTags) {
         ArrayList<IGameEntity> drops = new ArrayList<>();
         ItemStack itemStack = getItemStack(game);
-        drops.add(CollectibleManager.dropCollectibleItem(game, location, itemStack, showNameTags));
+        drops.add(CollectibleManager.getInstance().dropCollectibleItem(game, location, itemStack, showNameTags));
         return drops;
     }
 }

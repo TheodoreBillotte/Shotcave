@@ -1,6 +1,6 @@
 package fr.ninesliced.shotcave.event;
 
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
@@ -29,8 +29,8 @@ public class ItemEvent implements Listener {
         Item itemMain = event.getEntity();
         Item itemTarget = event.getTarget();
 
-        boolean isMainCollectible = CollectibleManager.isValidCollectible(itemMain);
-        boolean isTargetCollectible = CollectibleManager.isValidCollectible(itemTarget);
+        boolean isMainCollectible = CollectibleManager.getInstance().isValidCollectible(itemMain);
+        boolean isTargetCollectible = CollectibleManager.getInstance().isValidCollectible(itemTarget);
         if (!isMainCollectible && !isTargetCollectible) {
             return;
         }
@@ -39,8 +39,8 @@ public class ItemEvent implements Listener {
             event.setCancelled(true);
             return;
         }
-        Collectible collectibleMain = CollectibleManager.getCollectible(itemMain);
-        Collectible collectibleTarget = CollectibleManager.getCollectible(itemTarget);
+        Collectible collectibleMain = CollectibleManager.getInstance().getCollectible(itemMain);
+        Collectible collectibleTarget = CollectibleManager.getInstance().getCollectible(itemTarget);
         if (collectibleMain != collectibleTarget) {
             event.setCancelled(true);
             LoggerUtil.warning("Collectibles of different types (" + collectibleMain.getCollectibleId() + " and " + collectibleTarget + ") attempted to merge");
@@ -81,7 +81,7 @@ public class ItemEvent implements Listener {
             return;
 
         DataContainer data = new DataContainer(item);
-        if (!CollectibleManager.isValidCollectible(item))
+        if (!CollectibleManager.getInstance().isValidCollectible(item))
             return;
 
         boolean cancelEvent;
@@ -99,7 +99,7 @@ public class ItemEvent implements Listener {
     }
 
     private boolean onCollectibleInteract(Item item, IGamePlayer player) {
-        Collectible collectible = CollectibleManager.getCollectible(item);
+        Collectible collectible = CollectibleManager.getInstance().getCollectible(item);
         if (collectible == null)
             return false;
 
@@ -138,9 +138,9 @@ public class ItemEvent implements Listener {
         // SCOTCH
         Collectible collectible;
         if (itemEntData.getString("collectible-id") == null) {
-            collectible = CollectibleManager.getCollectible("item");
+            collectible = CollectibleManager.getInstance().getCollectible("item");
         } else {
-            collectible = CollectibleManager.getCollectible(itemEntData.getString("collectible-id"));
+            collectible = CollectibleManager.getInstance().getCollectible(itemEntData.getString("collectible-id"));
         }
         assert collectible != null;
 
@@ -170,7 +170,7 @@ public class ItemEvent implements Listener {
 
     @EventHandler
     public void disableCollectibleDespawn(ItemDespawnEvent event) {
-        if (CollectibleManager.isValidCollectible(event.getEntity())) {
+        if (CollectibleManager.getInstance().isValidCollectible(event.getEntity())) {
             event.setCancelled(true);
         }
     }

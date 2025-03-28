@@ -1,6 +1,7 @@
-package fr.ninesliced.shotcave.api.manager;
+package fr.ninesliced.shotcave.manager;
 
 import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.manager.ICollectibleManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.object.collectible.*;
@@ -14,10 +15,19 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
 
-public class CollectibleManager {
-    public static final HashMap<String, Collectible> collectibles = new HashMap<>();
+public class CollectibleManager implements ICollectibleManager {
+    public static CollectibleManager instance;
 
-    public static void load() {
+    public static CollectibleManager getInstance() {
+        if (instance == null) {
+            instance = new CollectibleManager();
+        }
+        return instance;
+    }
+
+    private final HashMap<String, Collectible> collectibles = new HashMap<>();
+
+    public void load() {
         LoggerUtil.info("loading collectibles...");
         YamlConfiguration config = Configs.getConfig("collectibles");
         if (config == null) {
@@ -34,20 +44,20 @@ public class CollectibleManager {
         LoggerUtil.info("loaded " + collectibles.size() + " collectibles");
     }
 
-    public static boolean collectibleExists(String collectibleId) {
+    public boolean collectibleExists(String collectibleId) {
         if (collectibleId == null)
             return false;
         return collectibles.containsKey(collectibleId);
     }
 
-    public static boolean isValidCollectible(Item item, String collectibleId) {
+    public boolean isValidCollectible(Item item, String collectibleId) {
         if (isValidCollectible(item))
             return true;
         IDataContainer itemDataContainer = new DataContainer(item);
         return itemDataContainer.getString("collectible-id").equals(collectibleId);
     }
 
-    public static boolean isValidCollectible(Item item) {
+    public boolean isValidCollectible(Item item) {
         if (item == null) return false;
 
         IDataContainer itemDataContainer = new DataContainer(item);
@@ -64,7 +74,7 @@ public class CollectibleManager {
         return true;
     }
 
-    public static Collectible getCollectible(Item item) {
+    public Collectible getCollectible(Item item) {
         IDataContainer data = new DataContainer(item);
         if (!data.containsString("type"))  return null;
         if (!data.getString("type").equals("collectible-entity"))  return null;
@@ -72,7 +82,7 @@ public class CollectibleManager {
         return getCollectible(data.getString("collectible-id"));
     }
 
-    public static Collectible getCollectible(String id) {
+    public Collectible getCollectible(String id) {
         if (id == null) {
             LoggerUtil.warning("CollectibleManager.getCollectible: Attempt to get collectible with null id");
             return null;
@@ -84,75 +94,75 @@ public class CollectibleManager {
         return collectibles.get(id);
     }
 
-    public static ItemStack getAmmoItem() {
+    public ItemStack getAmmoItem() {
         assert collectibles.containsKey("ammo");
         return collectibles.get("ammo").getItemStack();
     }
 
-    public static IGameEntity spawnAmmoItem(IGame game, Location location, int amount) {
+    public IGameEntity spawnAmmoItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("ammo");
         return collectibles.get("ammo").spawnItem(game, location, amount);
     }
 
-    public static IGameEntity dropAmmoItem(IGame game, Location location, int amount) {
+    public IGameEntity dropAmmoItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("ammo");
         return collectibles.get("ammo").dropItem(game, location, amount);
     }
 
-    public static ItemStack getHealthItem() {
+    public ItemStack getHealthItem() {
         assert collectibles.containsKey("health");
         return collectibles.get("health").getItemStack();
     }
 
-    public static IGameEntity spawnHealthItem(IGame game, Location location, int amount) {
+    public IGameEntity spawnHealthItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("health");
         return collectibles.get("health").spawnItem(game, location, amount);
     }
 
-    public static IGameEntity dropHealthItem(IGame game, Location location, int amount) {
+    public IGameEntity dropHealthItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("health");
         return collectibles.get("health").dropItem(game, location, amount);
     }
 
-    public static ItemStack getMoneyItem(int amount) {
+    public ItemStack getMoneyItem(int amount) {
         assert collectibles.containsKey("money");
         return collectibles.get("money").getItemStack(amount);
     }
 
-    public static IGameEntity spawnMoneyItem(IGame game, Location location, int amount) {
+    public IGameEntity spawnMoneyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("money");
         return collectibles.get("money").spawnItem(game, location, amount);
     }
 
-    public static IGameEntity dropMoneyItem(IGame game, Location location, int amount) {
+    public IGameEntity dropMoneyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("money");
         return collectibles.get("money").dropItem(game, location, amount);
     }
 
-    public static ItemStack getKeyItem(int amount) {
+    public ItemStack getKeyItem(int amount) {
         assert collectibles.containsKey("key");
         return collectibles.get("key").getItemStack(amount);
     }
-    public static IGameEntity dropKeyItem(IGame game, Location location, int amount) {
+    public IGameEntity dropKeyItem(IGame game, Location location, int amount) {
         assert collectibles.containsKey("key");
         return collectibles.get("key").dropItem(game, location, amount);
     }
 
-    public static ItemStack getCollectibleItem(ItemStack itemStack) {
+    public ItemStack getCollectibleItem(ItemStack itemStack) {
         assert collectibles.containsKey("item");
         return collectibles.get("item").getItemStack();
     }
-    public static IGameEntity dropCollectibleItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
+    public IGameEntity dropCollectibleItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("item");
         return collectibles.get("item").dropItem(game, location, 1, itemStack, showNameTags);
     }
 
 
-    public static ItemStack getArmorItem(int amount) {
+    public ItemStack getArmorItem(int amount) {
         assert collectibles.containsKey("armor");
         return collectibles.get("armor").getItemStack(amount);
     }
-    public static IGameEntity dropArmorItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
+    public IGameEntity dropArmorItem(IGame game, Location location, ItemStack itemStack, boolean showNameTags) {
         assert collectibles.containsKey("armor");
         return collectibles.get("armor").dropItem(game, location, 1, itemStack, showNameTags);
     }

@@ -1,6 +1,10 @@
-package fr.ninesliced.shotcave.object.lootcrate;
+package fr.ninesliced.shotcave.manager;
 
+import fr.ninesliced.shotcave.api.manager.ILootCrateManager;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrateConfig;
+import fr.ninesliced.shotcave.object.lootcrate.BeehiveLootCrateConfig;
+import fr.ninesliced.shotcave.object.lootcrate.BlockLootCrateConfig;
+import fr.ninesliced.shotcave.object.lootcrate.EnemyLootCrateConfig;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -10,10 +14,20 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class LootCrateManager {
+public class LootCrateManager implements ILootCrateManager {
 
-    public static final ArrayList<ILootCrateConfig> lootCrateConfigs = new ArrayList<>();
-    public static void load() {
+    private static LootCrateManager instance;
+
+    public static LootCrateManager getInstance() {
+        if (instance == null) {
+            instance = new LootCrateManager();
+        }
+        return instance;
+    }
+
+    public final ArrayList<ILootCrateConfig> lootCrateConfigs = new ArrayList<>();
+
+    public void load() {
         LoggerUtil.info("loading loot crates...");
         YamlConfiguration config = Configs.getConfig("lootcrates");
         if (config == null) {
@@ -40,7 +54,7 @@ public class LootCrateManager {
     }
 
     @Nullable
-    public static ILootCrateConfig getLootCrateConfig(String id) {
+    public ILootCrateConfig getLootCrateConfig(String id) {
         if (id == null) {
             LoggerUtil.warning("LootCrateManager.getLootCrate: id provided is null");
             return null;
@@ -52,7 +66,7 @@ public class LootCrateManager {
         return null;
     }
 
-    public static ArrayList<ILootCrateConfig> getLootCrateConfigs() {
+    public ArrayList<ILootCrateConfig> getLootCrateConfigs() {
         return lootCrateConfigs;
     }
 }

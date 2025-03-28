@@ -1,7 +1,7 @@
 package fr.ninesliced.shotcave.object.collectible;
 
 import fr.ninesliced.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
@@ -37,7 +37,7 @@ public class Ammo extends Collectible {
         ItemStack itemStack = item.getItemStack();
         IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(player);
 
-        if (!CollectibleManager.isValidCollectible(item)) {
+        if (!CollectibleManager.getInstance().isValidCollectible(item)) {
             return false;
         }
 
@@ -82,7 +82,7 @@ public class Ammo extends Collectible {
         // Add ammo
         DataContainer itemDataContainer = new DataContainer(item);
 
-        if (!CollectibleManager.isValidCollectible(item, "ammo")) return null;
+        if (!CollectibleManager.getInstance().isValidCollectible(item, "ammo")) return null;
         if (!weaponDataContainer.containsInt("ammo")) return null;
 
         int weaponAmmo = weaponDataContainer.getInt("ammo");

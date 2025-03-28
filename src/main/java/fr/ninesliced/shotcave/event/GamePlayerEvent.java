@@ -11,7 +11,7 @@ import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.ninesliced.shotcave.api.generation.rooms.IRoom;
 import fr.ninesliced.shotcave.api.generation.rooms.RoomType;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
@@ -213,7 +213,7 @@ public class GamePlayerEvent implements Listener {
         if (ArmorManager.getInstance().isArmor(item.getItemStack())) {
             collectibleId = "armor";
         }
-        Collectible collectible = CollectibleManager.getCollectible(collectibleId);
+        Collectible collectible = CollectibleManager.getInstance().getCollectible(collectibleId);
         assert collectible instanceof CollectibleItemStack;
         CollectibleItemStack collectibleItem = (CollectibleItemStack) collectible;
         collectibleItem.markItemAsCollectible(gameItem, 1);

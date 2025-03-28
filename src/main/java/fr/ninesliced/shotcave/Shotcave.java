@@ -8,7 +8,6 @@ import fr.ninesliced.shotcave.api.manager.*;
 import fr.ninesliced.shotcave.command.*;
 import fr.ninesliced.shotcave.command.shotcave.CommandBuilder;
 import fr.ninesliced.shotcave.command.shotcave.ShotCaveCommand;
-import fr.ninesliced.shotcave.config.PluginConfig;
 import fr.ninesliced.shotcave.event.*;
 import fr.ninesliced.shotcave.game.GameStructure;
 import fr.ninesliced.shotcave.generation.Level;
@@ -21,7 +20,7 @@ import fr.ninesliced.shotcave.manager.*;
 import fr.ninesliced.shotcave.object.module.*;
 import fr.ninesliced.shotcave.object.module.actions.*;
 import fr.ninesliced.shotcave.object.module.branches.*;
-import fr.ninesliced.shotcave.object.lootcrate.LootCrateManager;
+import fr.ninesliced.shotcave.manager.LootCrateManager;
 import fr.ninesliced.shotcave.object.module.events.entity.*;
 import fr.ninesliced.shotcave.object.module.events.player.*;
 import fr.ninesliced.shotcave.tool.Configs;
@@ -74,15 +73,14 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         // LOAD CLASSES
         Text.load();
         ChemistryManager.getInstance().load();
-        CollectibleManager.load();
+        CollectibleManager.getInstance().load();
         ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();
         WeaponConfigManager.getInstance().load();
-        LootCrateManager.load();
+        LootCrateManager.getInstance().load();
+
         Level.load();
         GameStructure.load();
-
-        PluginConfig.load();
 
         // Setup commands
         setupShotCaveCommand();
@@ -340,15 +338,15 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
         // Reload all util classes
         Text.load();
-        CollectibleManager.load();
+        CollectibleManager.getInstance().load();
         ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();
         WeaponConfigManager.getInstance().load();
-        LootCrateManager.load();
+        LootCrateManager.getInstance().load();
+
         Level.load();
         GameStructure.load();
-        GameModuleManager.getInstance().load();
 
-        PluginConfig.load();
+        GameModuleManager.getInstance().load();
     }
 }

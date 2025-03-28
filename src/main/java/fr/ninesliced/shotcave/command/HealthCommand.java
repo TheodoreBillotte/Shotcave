@@ -1,6 +1,6 @@
 package fr.ninesliced.shotcave.command;
 
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.EntityUtil;
@@ -57,7 +57,7 @@ public class HealthCommand implements CommandExecutor {
                     return false;
                 }
 
-                CollectibleManager.dropHealthItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
+                CollectibleManager.getInstance().dropHealthItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);
@@ -69,7 +69,7 @@ public class HealthCommand implements CommandExecutor {
             return false;
         }
 
-        ItemStack item = CollectibleManager.getHealthItem();
+        ItemStack item = CollectibleManager.getInstance().getHealthItem();
         target.getInventory().setItem(8, item);
 
         return true;

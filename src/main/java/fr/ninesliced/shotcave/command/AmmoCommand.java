@@ -1,6 +1,6 @@
 package fr.ninesliced.shotcave.command;
 
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
@@ -61,7 +61,7 @@ public class AmmoCommand implements CommandExecutor {
 
         if (args.length == 2) {
             if (args[1].equals("@drop")) {
-                CollectibleManager.dropAmmoItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
+                CollectibleManager.getInstance().dropAmmoItem(gamePlayer.getGame(), ((Player) commandSender).getLocation(), amount);
                 return true;
             }
             target = Bukkit.getPlayer(args[1]);
@@ -73,7 +73,7 @@ public class AmmoCommand implements CommandExecutor {
             return false;
         }
 
-        ItemStack item = CollectibleManager.getAmmoItem();
+        ItemStack item = CollectibleManager.getInstance().getAmmoItem();
         target.getInventory().addItem(item);
 
         return true;

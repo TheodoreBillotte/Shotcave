@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.object;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerBuyEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
@@ -67,8 +67,8 @@ public class ShopDisplay {
         ItemMeta itemMeta = item.getItemStack().getItemMeta();
         if (itemMeta != null)
             itemName = itemMeta.getDisplayName();
-        if (CollectibleManager.isValidCollectible(item)) {
-            Collectible collectible = CollectibleManager.getCollectible(itemData.getString("collectible-id"));
+        if (CollectibleManager.getInstance().isValidCollectible(item)) {
+            Collectible collectible = CollectibleManager.getInstance().getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
             String name = collectible.getDroppedName(itemData.getInt("amount"));
             if (name != null) itemName = name;
@@ -136,9 +136,9 @@ public class ShopDisplay {
     }
 
     private static boolean attemptToGiveItem(IGamePlayer gameBuyer, Item item) {
-        if (CollectibleManager.isValidCollectible(item)) {
+        if (CollectibleManager.getInstance().isValidCollectible(item)) {
             DataContainer itemData = new DataContainer(item);
-            Collectible collectible = CollectibleManager.getCollectible(itemData.getString("collectible-id"));
+            Collectible collectible = CollectibleManager.getInstance().getCollectible(itemData.getString("collectible-id"));
             assert collectible != null;
 
             CollectInfo collectInfo = collectible.giveItem(item, gameBuyer, CollectMethod.SHOP);

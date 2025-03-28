@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.object.collectible;
 
 import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
@@ -157,7 +157,7 @@ public abstract class Collectible implements ICollectible {
 
     public int getAmount(Item item) {
         DataContainer data = new DataContainer(item);
-        if (!CollectibleManager.isValidCollectible(item)) {
+        if (!CollectibleManager.getInstance().isValidCollectible(item)) {
             LoggerUtil.warning("Collectible.getAmount: attempt to get amount of non-collectible");
             return -1;
         }

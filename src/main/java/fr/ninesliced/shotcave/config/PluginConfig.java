@@ -18,7 +18,7 @@ public class PluginConfig {
     private String defaultGameStructureName;
     private GameStructure defaultGameStructure = null;
 
-    public PluginConfig() {
+    private PluginConfig() {
         YamlConfiguration config = Configs.getConfig("config");
         if (config == null) {
             LoggerUtil.warning("PluginConfig.<init>: config file doesn't exist.");
@@ -32,10 +32,6 @@ public class PluginConfig {
 
         this.defaultGameStructureName = config.getString("default-game-structure", "normal");
         this.clearDungeonOnEnd = config.getBoolean("clear-dungeon", true);
-    }
-
-    public static void load() {
-        instance = new PluginConfig();
     }
 
     public static PluginConfig getConfig() {

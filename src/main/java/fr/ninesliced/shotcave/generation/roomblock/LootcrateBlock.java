@@ -4,7 +4,7 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.generation.rooms.IRoomBlock;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrateConfig;
-import fr.ninesliced.shotcave.object.lootcrate.LootCrateManager;
+import fr.ninesliced.shotcave.manager.LootCrateManager;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -20,7 +20,7 @@ public class LootcrateBlock implements IRoomBlock {
 
     @Override
     public void spawnBlock(IGame game, ILevel level, Location loc, String data, Vector3i pos) {
-        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrateConfig(data);
+        ILootCrateConfig lootCrateConfig = LootCrateManager.getInstance().getLootCrateConfig(data);
         if (lootCrateConfig == null) return;
         lootCrateConfig.create(game, loc);
     }
@@ -38,7 +38,7 @@ public class LootcrateBlock implements IRoomBlock {
         if (!dataContainer.containsString("loot-crate-id"))
             return null;
 
-        ILootCrateConfig lootCrateConfig = LootCrateManager.getLootCrateConfig(dataContainer.getString("loot-crate-id"));
+        ILootCrateConfig lootCrateConfig = LootCrateManager.getInstance().getLootCrateConfig(dataContainer.getString("loot-crate-id"));
 
         if (lootCrateConfig == null) return null;
         return lootCrateConfig.getId();

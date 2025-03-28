@@ -1,7 +1,7 @@
 package fr.ninesliced.shotcave.game.loot.loot_entry;
 
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.object.collectible.Collectible;
 import org.bukkit.Location;
@@ -16,8 +16,8 @@ abstract class LootEntryCollectible extends LootEntry {
     public LootEntryCollectible(ConfigurationSection config, String collectibleId) {
         super(config);
 
-        assert CollectibleManager.collectibles.containsKey(collectibleId);
-        this.collectible = CollectibleManager.collectibles.get(collectibleId);
+        assert CollectibleManager.getInstance().collectibleExists(collectibleId);
+        this.collectible = CollectibleManager.getInstance().getCollectible(collectibleId);
     }
 
     @Override

@@ -1,6 +1,6 @@
 package fr.ninesliced.shotcave.command;
 
-import fr.ninesliced.shotcave.api.manager.CollectibleManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.GameUtil;
@@ -41,10 +41,10 @@ public class KeyCommand implements CommandExecutor, TabCompleter {
             }
 
             player.sendMessage("§aDropping key item (" + amount + ")");
-            CollectibleManager.dropKeyItem(gamePlayer.getGame(), player.getLocation(), amount);
+            CollectibleManager.getInstance().dropKeyItem(gamePlayer.getGame(), player.getLocation(), amount);
         } else {
             player.sendMessage("§aGiving key item (" + amount + ")");
-            ItemStack item = CollectibleManager.getKeyItem(amount);
+            ItemStack item = CollectibleManager.getInstance().getKeyItem(amount);
             player.getInventory().addItem(item);
         }
 

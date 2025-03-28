@@ -23,6 +23,7 @@ import fr.ninesliced.shotcave.object.module.actions.*;
 import fr.ninesliced.shotcave.object.module.branches.*;
 import fr.ninesliced.shotcave.object.lootcrate.LootCrateManager;
 import fr.ninesliced.shotcave.object.module.events.entity.*;
+import fr.ninesliced.shotcave.object.module.events.player.*;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.translation.Text;
 import fr.ninesliced.shotcave.ui.UIManager;
@@ -187,6 +188,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("while", WhileEntityModule.class);
 
         // EVENTS
+        // ENTITY EVENTS
         manager.addModule("on-death", OnDeathEntityModule.class);
         manager.addModule("on-damage", OnDamageEntityModule.class);
         manager.addModule("on-spawn", OnSpawnEntityModule.class);
@@ -197,6 +199,18 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("on-nearby-ally", OnNearbyAllyEntityModule.class);
         manager.addModule("on-nearby-enemy", OnNearbyEnemyEntityModule.class);
         manager.addModule("on-nearby-player", OnNearbyPlayerEntityModule.class);
+
+        // PLAYER EVENTS
+        manager.addModule("on-buy", OnBuyPlayerModule.class);
+        manager.addModule("on-drop", OnDropPlayerModule.class);
+        manager.addModule("on-pickup", OnPickupPlayerModule.class);
+        manager.addModule("on-faint", OnFaintPlayerModule.class);
+        manager.addModule("on-revive", OnRevivePlayerModule.class);
+        manager.addModule("on-reviving", OnRevivingPlayerModule.class);
+        manager.addModule("on-kill", OnKillPlayerModule.class);
+        manager.addModule("on-open-door", OnOpenDoorPlayerModule.class);
+        manager.addModule("on-open-crate", OnOpenCratePlayerModule.class);
+        manager.addModule("on-shoot", OnShootPlayerModule.class);
 
         // UTILS
         manager.addModule("var", VariableEntityModule.class);

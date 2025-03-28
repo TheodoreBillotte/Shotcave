@@ -14,7 +14,7 @@ public class GamePlayerKillGameLivingEntityEvent extends GamePlayerEvent {
         this.reason = reason;
     }
 
-    public IGameLivingEntity getGameLivingEntity() {
+    public IGameLivingEntity getVictim() {
         return gameLivingEntity;
     }
 

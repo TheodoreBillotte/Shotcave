@@ -24,6 +24,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.List;
 
 public class WeaponConfigManager implements IWeaponConfigManager {
     private static WeaponConfigManager instance;
@@ -55,6 +56,17 @@ public class WeaponConfigManager implements IWeaponConfigManager {
         if (entity.getLivingEntity().getEquipment() == null)
             return null;
         return getWeapon(entity.getLivingEntity().getEquipment().getItemInMainHand());
+    }
+
+    public List<IWeapon> getWeapons() {
+        return List.copyOf(weapons.values());
+    }
+
+    public <T extends IWeapon> List<T> getWeapons(Class<T> clazz) {
+        return weapons.values().stream()
+                .filter(clazz::isInstance)
+                .map(clazz::cast)
+                .toList();
     }
 
     @Nullable

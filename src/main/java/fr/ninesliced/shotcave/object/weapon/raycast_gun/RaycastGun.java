@@ -1,25 +1,29 @@
 package fr.ninesliced.shotcave.object.weapon.raycast_gun;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletShootEvent;
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletTravelEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
+import fr.ninesliced.shotcave.api.object.module.bullet.GameBulletModule;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.object.weapon.Gun;
-import fr.ninesliced.shotcave.object.weapon.bullet.RaycastTravellingBullet;
+import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
+import fr.ninesliced.shotcave.object.weapon.bullet.LaserBullet;
 import fr.ninesliced.shotcave.translation.Text;
+import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.MainHand;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
-import java.util.function.Predicate;
+import java.util.List;
+import java.util.Random;
 
 public class RaycastGun extends Gun {
     public final Particle rayParticle;
@@ -66,80 +70,9 @@ public class RaycastGun extends Gun {
     }
 
     public void shootBullet(IGameEntity shooter, Location location, Vector shootDirection) {
-        if (this.bulletSpeed == 0)
-            shootInstantBullet(shooter,  location, shootDirection);
-        else
-            shootTravellingBullet(shooter, location, shootDirection);
-    }
-
-    /**
-     * Emulates a bullet that travels gradually through time to its destination.
-     *
-     * @param shooter         The player that is shooting
-     * @param shootDirection The direction to shoot the bullet
-     */
-    public void shootTravellingBullet(IGameEntity shooter, Location location, Vector shootDirection) {
-        new RaycastTravellingBullet(location, shootDirection, getRandomRange(), this, shooter);
-    }
-
-    /**
-     * Emulates a bullet that travels instantly to its destination.
-     *
-     * @param shooter         The player that is shooting
-     * @param shootDirection The direction to shoot the bullet
-     */
-    public void shootInstantBullet(IGameEntity shooter, Location location, Vector shootDirection) {
-        World world = location.getWorld();
-        if (world == null)
-            return;
-        double localRange = getRandomRange();
-
-        Predicate<Entity> hitCondition = getHitCondition(shooter);
-        List<RayTraceResult> entityResults = new ArrayList<>();
-        Set<UUID> entities = new HashSet<>();
-
-        RayTraceResult blockResult = null;
-        RayTraceResult lastResult = null;
-
-        for (int i = 0; i < piercing; i++) {
-            RayTraceResult result = world.rayTrace(location, shootDirection, localRange,
-                    FluidCollisionMode.NEVER, true, size,
-                    (target) -> hitCondition.test(target) && !entities.contains(target.getUniqueId())
-            );
-
-            lastResult = result;
-            if (result == null)
-                break;
-
-            if (result.getHitEntity() != null) {
-                entityResults.add(result);
-                entities.add(result.getHitEntity().getUniqueId());
-            } else {
-                blockResult = result;
-                break;
-            }
-        }
-
-        onRaytraceHit(blockResult, location, shooter, entityResults);
-
-        // Particles
-        Location endLocation = getBulletEndLocation(lastResult, location, shootDirection, localRange);
-        double maxDist = (lastResult == null) ? localRange : location.distance(endLocation);
-
-        MainHand hand = (shooter instanceof Player player) ? player.getMainHand() : MainHand.RIGHT;
-        Location startLocation = getBulletStartLocation(location, shootDirection, hand);
-        Vector particleDirection = endLocation.toVector().subtract(startLocation.toVector()).normalize();
-
-        spawnParticlesLine(startLocation, particleDirection, maxDist);
-    }
-
-    public Location getBulletStartLocation(Location eyeLocation, Vector shootDirection, MainHand hand) {
-        Location upDirection = eyeLocation.clone();
-        upDirection.setPitch(eyeLocation.getPitch() - 90);
-        // Slightly offset the start position to the right so that it's not in the middle of the view
-        Vector rightVector = shootDirection.getCrossProduct(upDirection.getDirection());
-
-        return eyeLocation.clone().add(rightVector.multiply(0.25 * (hand == MainHand.RIGHT ? 1 : -1)));
+        LaserBullet bullet = new LaserBullet(shooter.getGame(), location, shootDirection, this, shooter, (int) getRange());
+        GameBulletShootEvent event = new GameBulletShootEvent(bullet);
+        Bukkit.getPluginManager().callEvent(event);
     }
 
     public Location getBulletEndLocation(RayTraceResult rayTraceResult, Location eyeLocation, Vector shootDirection, double localRange) {
@@ -148,16 +81,23 @@ public class RaycastGun extends Gun {
                 rayTraceResult.getHitPosition().toLocation(eyeLocation.getWorld());
     }
 
-    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist) {
-        spawnParticlesLine(startLoc, direction, maxDist, 0.0);
+    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist, Bullet bullet) {
+        spawnParticlesLine(startLoc, direction, maxDist, 0.0, bullet);
     }
 
-    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist, double startDist) {
+    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist, double startDist, Bullet bullet) {
         Location loc = startLoc.clone();
         Vector directionToAdd = direction.clone().multiply(particleSpacing);
         for (double m = startDist; m <= maxDist; m += particleSpacing) {
             loc.add(directionToAdd);
             spawnParticle(loc);
+
+
+            GameBulletTravelEvent event = new GameBulletTravelEvent(bullet);
+            Bukkit.getPluginManager().callEvent(event);
+
+            VariablesPackage variablesPackage = new VariablesPackage(bullet);
+            this.getBulletConfig().getModules(GameBulletModule.class).forEach(module -> module.onTravel(event, variablesPackage));
         }
     }
 
@@ -180,11 +120,12 @@ public class RaycastGun extends Gun {
         return new Particle.DustOptions(this.particleColor, (float) this.particleSize);
     }
 
-    public void onRaytraceHit(@Nullable  RayTraceResult blockResult, Location startLoc, IGameEntity shooter, List<RayTraceResult> entityResults) {
+    public void onRaytraceHit(@Nullable  RayTraceResult blockResult, Location startLoc, IGameEntity shooter, List<RayTraceResult> entityResults, Bullet bullet) {
         World world = startLoc.getWorld();
         if (world == null)
             return;
 
+        GameBulletHitEvent hitEvent;
         if (blockResult != null) {
             Block hitBlock = blockResult.getHitBlock();
             Location hitLocation = blockResult.getHitPosition().toLocation(world);
@@ -200,6 +141,9 @@ public class RaycastGun extends Gun {
                         hitBlock.getType().createBlockData());
                 Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
                 world.playSound(hitLocation, hitSound, 0.8f, 1f);
+
+                hitEvent = new GameBulletHitEvent(bullet, null, hitBlock);
+                Bukkit.getPluginManager().callEvent(hitEvent);
             }
         }
 
@@ -210,10 +154,12 @@ public class RaycastGun extends Gun {
             if (entity == null)
                 continue;
 
-            // Hit entity
-            IGameLivingEntity livingTarget = GameManager.getInstance().getGameLivingEntity(entity);
+            IGameEntity gameEntity = GameManager.getInstance().getGameEntity(entity);
+            hitEvent = new GameBulletHitEvent(bullet, gameEntity, null);
+            Bukkit.getPluginManager().callEvent(hitEvent);
 
-            if (livingTarget != null)
+            // Hit entity
+            if (gameEntity instanceof IGameLivingEntity livingTarget)
                 this.hit(shooter, livingTarget, hitLocation);
             else
                 entity.remove();

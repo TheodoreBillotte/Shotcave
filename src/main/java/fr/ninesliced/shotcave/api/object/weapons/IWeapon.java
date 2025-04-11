@@ -4,6 +4,7 @@ import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
+import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -14,7 +15,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.function.Predicate;
 
-public interface IWeapon {
+public interface IWeapon extends IModuleContainer {
 
       /////////////////////
      //     GETTERS     //

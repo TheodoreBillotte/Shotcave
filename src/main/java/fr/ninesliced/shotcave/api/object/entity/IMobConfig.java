@@ -5,7 +5,6 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import org.bukkit.Location;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 
@@ -46,8 +45,6 @@ public interface IMobConfig extends IModuleContainer {
     IGameConfigurableEntity spawn(Location loc, IGame game, IGameEntity summoner);
     IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner);
     IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner, boolean isImportant);
-
-    ConfigurationSection getSection();
 
     boolean isKillOnPassengerDeath();
     ItemStack getIcon();

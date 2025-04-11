@@ -1,5 +1,6 @@
 package fr.ninesliced.shotcave.event;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
@@ -8,10 +9,12 @@ import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
 import fr.ninesliced.shotcave.tool.DataContainer;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.*;
@@ -28,7 +31,12 @@ public class ProjectileLandingEvent implements Listener {
     @EventHandler
     public void onProjectileHit(ProjectileHitEvent event) {
         Projectile projectileEntity = event.getEntity();
+        Bullet bullet = BulletManager.getInstance().getBullet(projectileEntity.getUniqueId());
 
+        if (bullet == null)
+            return;
+
+        GameBulletHitEvent hitEvent;
         Location location = projectileEntity.getLocation();
         LivingEntity shooter = null;
         if (projectileEntity.getShooter() instanceof LivingEntity entity)
@@ -47,6 +55,9 @@ public class ProjectileLandingEvent implements Listener {
             if (lootCrate != null) {
                 lootCrate.open(shooterGameEnt);
             }
+
+            hitEvent = new GameBulletHitEvent(bullet, null, block);
+            Bukkit.getPluginManager().callEvent(hitEvent);
         }
 
         DataContainer projData = new DataContainer(projectileEntity);
@@ -58,15 +69,17 @@ public class ProjectileLandingEvent implements Listener {
             double damage = projData.getDouble("damage");
             Entity hitEntity = event.getHitEntity();
             IGameEntity hitGameEnt = GameManager.getInstance().getGameEntity(hitEntity);
+
+            hitEvent = new GameBulletHitEvent(bullet, hitGameEnt, null);
+            Bukkit.getPluginManager().callEvent(hitEvent);
+
             if (hitGameEnt instanceof IGameLivingEntity hitLivingGameEnt) {
                 if (hitLivingGameEnt.isDamageInteractionLegal(shooterGameEnt, location)) {
                     hitLivingGameEnt.damage(shooterGameEnt, damage, DamageReason.PROJECTILE, location);
 
-                    if (projData.containsString("weapon-id")) {
-                        IWeapon sourceWeapon = WeaponConfigManager.getInstance().getWeapon(projData.getString("weapon-id"));
-                        if (sourceWeapon != null)
-                            sourceWeapon.onHit(shooterGameEnt, hitLivingGameEnt, location);
-                    }
+                    IWeapon sourceWeapon = bullet.getWeapon();
+                    if (sourceWeapon != null)
+                        sourceWeapon.onHit(shooterGameEnt, hitLivingGameEnt, location);
                 }
             }
         }

@@ -28,7 +28,7 @@ public class PotatoCannon extends ProjectileGun {
     }
 
     @Override
-    protected Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
+    public Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
         if (!(shooter instanceof IGameLivingEntity livingShooter))
             return super.shootProjectile(shooter, location, direction, projectileDamage);
 

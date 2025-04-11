@@ -1,3 +1,29 @@
+test:
+  category: laser
+  bullet: "test"
+  properties:
+    mob: "test-test"
+  max-ammo: 100
+  damage: 4
+  cooldown: 10 #6
+  range: 20.0
+  attack-speed: 0.1
+  spread: 3
+  knockback: 1
+  particle:
+    color:
+      r: 40
+      g: 40
+      b: 40
+    size: 0.6
+  item:
+    material: WOODEN_HOE
+  sound:
+    shoot:
+      name: ITEM_CROSSBOW_SHOOT
+      pitch: 1.4
+      random-offset: 0.15
+
 Darter:
   category: raycast
   max-ammo: 100

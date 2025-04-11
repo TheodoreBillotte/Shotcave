@@ -1,5 +1,7 @@
 package fr.ninesliced.shotcave.api.object.module;
 
+import org.bukkit.configuration.ConfigurationSection;
+
 import java.util.List;
 
 public interface IModuleContainer {
@@ -15,4 +17,6 @@ public interface IModuleContainer {
 
     List<GameAction> getModules();
     List<UpdateModule> getUpdateModules();
+
+    ConfigurationSection getSection();
 }

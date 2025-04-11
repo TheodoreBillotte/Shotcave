@@ -8,6 +8,7 @@ import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
@@ -28,7 +29,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.function.Predicate;
 
-public abstract class Weapon implements IWeapon {
+public abstract class Weapon extends ModuleContainer implements IWeapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static final double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
     private final ConfigurationSection configSection;
@@ -358,5 +359,9 @@ public abstract class Weapon implements IWeapon {
 
     public double getKnockback() {
         return knockback;
+    }
+
+    public ConfigurationSection getSection() {
+        return this.configSection;
     }
 }

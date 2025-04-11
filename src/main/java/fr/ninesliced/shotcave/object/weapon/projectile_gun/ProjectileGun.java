@@ -1,10 +1,13 @@
 package fr.ninesliced.shotcave.object.weapon.projectile_gun;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletShootEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.object.weapon.Gun;
+import fr.ninesliced.shotcave.object.weapon.bullet.ProjectileBullet;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.ItemBuilder;
 import fr.ninesliced.shotcave.tool.VersionMapper;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
@@ -41,10 +44,19 @@ public class ProjectileGun extends Gun {
 
 
     public void shootBullet(IGameEntity shooter, Location location, Vector direction) {
-        shootProjectile(shooter, location, direction, projectileDamage);
+        ProjectileBullet bullet = new ProjectileBullet(
+                shooter.getGame(),
+                location,
+                direction,
+                this,
+                shooter,
+                this.getProjectileSpeed()
+        );
+        GameBulletShootEvent event = new GameBulletShootEvent(bullet);
+        Bukkit.getPluginManager().callEvent(event);
     }
 
-    protected Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
+    public Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
         World world = location.getWorld();
         if (world == null)
             return null;

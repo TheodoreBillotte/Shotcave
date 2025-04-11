@@ -11,6 +11,7 @@ import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.object.weapon.bullet.BulletConfig;
 import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.ninesliced.shotcave.sound.SoundPlayer;
 import fr.ninesliced.shotcave.tool.DataContainer;
@@ -46,6 +47,8 @@ public abstract class Gun extends Weapon implements IGun {
     private final int burstCount;
     private final int burstDelay;
 
+    private final BulletConfig bulletConfig;
+
     public Gun(ConfigurationSection section) {
         super(section);
 
@@ -56,6 +59,7 @@ public abstract class Gun extends Weapon implements IGun {
         this.spread = section.getDouble("spread", 0.0d);
         this.numberBullets = section.getInt("number-bullets", 1);
         this.displayDamagePerSec = section.getBoolean("display-damage-per-sec", false);
+        this.bulletConfig = new BulletConfig(section.getConfigurationSection("bullet"));
 
         // SFX
         if (section.getConfigurationSection("sound.shoot") == null)
@@ -275,5 +279,9 @@ public abstract class Gun extends Weapon implements IGun {
 
     public ISoundPlayer getNoAmmoSound() {
         return noAmmoSound;
+    }
+
+    public BulletConfig getBulletConfig() {
+        return bulletConfig;
     }
 }

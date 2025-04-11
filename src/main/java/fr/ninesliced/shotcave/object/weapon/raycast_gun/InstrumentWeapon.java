@@ -40,8 +40,7 @@ public class InstrumentWeapon extends RaycastGun {
         return itemStack;
     }
 
-    @Override
-    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist, double startDist) {
+    public void spawnSpinParticlesLine(Location startLoc, Vector direction, double maxDist, double startDist) {
         Location loc = startLoc.clone();
         Vector directionToAdd = direction.clone().multiply(getParticleSpacing());
         Vector perpendicularVector = getPerpendicularVector(direction).multiply(particleRotationRadius);

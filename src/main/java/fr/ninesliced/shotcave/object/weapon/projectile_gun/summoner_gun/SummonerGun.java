@@ -66,7 +66,7 @@ public class SummonerGun extends ProjectileGun {
     }
 
     @Override
-    protected Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
+    public Projectile shootProjectile(IGameEntity shooter, Location location, Vector direction, double projectileDamage) {
         Projectile projectileEntity = super.shootProjectile(shooter, location, direction, projectileDamage);
 
         DataContainer dataContainer = new DataContainer(projectileEntity);

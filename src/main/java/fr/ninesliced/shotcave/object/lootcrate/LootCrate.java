@@ -19,6 +19,7 @@ public class LootCrate extends GameObject implements ILootCrate {
 
     @Override
     public void open(IGameEntity opener) {
+        // TODO: CHECK IF THE CURRENT LEVEL IS THE SAME AS THE CRATE ONE
         this.getConfig().open(this.getBlock(), opener);
     }
 

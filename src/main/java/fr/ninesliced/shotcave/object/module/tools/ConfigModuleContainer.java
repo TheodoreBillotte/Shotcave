@@ -13,7 +13,10 @@ import java.util.List;
 
 public class ConfigModuleContainer extends ModuleContainer {
 
+    private final ConfigurationSection section;
+
     public ConfigModuleContainer() {
+        this.section = null;
     }
 
     public ConfigModuleContainer(ConfigurationSection section) {
@@ -33,8 +36,10 @@ public class ConfigModuleContainer extends ModuleContainer {
     }
 
     public ConfigModuleContainer(ConfigurationSection section, List<String> blacklist) {
+        this.section = section;
         if (section == null)
             return;
+
         for (String key : section.getKeys(false)) {
             if (blacklist.contains(key))
                 continue;
@@ -53,5 +58,10 @@ public class ConfigModuleContainer extends ModuleContainer {
 
     public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
         modules.forEach(module -> module.action(event, variablesPackage));
+    }
+
+    @Override
+    public ConfigurationSection getSection() {
+        return this.section;
     }
 }

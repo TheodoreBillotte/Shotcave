@@ -25,7 +25,6 @@ public class ProjectileBullet extends Bullet {
         this.projectile = projGun.shootProjectile(shooter, bulletLoc, bulletDir, projGun.getDamage());
         this.previousLocation = bulletLoc.clone();
 
-        move();
         BulletManager.getInstance().registerBullet(this);
     }
 

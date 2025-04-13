@@ -92,7 +92,6 @@ public class RaycastGun extends Gun {
             loc.add(directionToAdd);
             spawnParticle(loc);
 
-
             GameBulletTravelEvent event = new GameBulletTravelEvent(bullet);
             Bukkit.getPluginManager().callEvent(event);
 

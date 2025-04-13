@@ -7,6 +7,7 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.*;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.entity.IGameEntityModule;
 import fr.ninesliced.shotcave.exception.NotAGameConfigurableEntityException;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
@@ -148,7 +149,7 @@ public class MobConfig extends ModuleContainer implements IMobConfig {
             return null;
 
         Entity spawnedEntity = null;
-        for (GameEntityModule module : this.getModules(GameEntityModule.class)) {
+        for (IGameEntityModule module : this.getModules(IGameEntityModule.class)) {
             spawnedEntity = module.getSpawnedEntity(entityType, loc);
             if (spawnedEntity != null)
                 break;

@@ -1,3 +1,9 @@
+default:
+  properties:
+    debug: "this is a test"
+  on-travel:
+    broadcast: "test"
+
 test:
   properties:
     mob: "test"

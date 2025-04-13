@@ -8,7 +8,8 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
-import fr.ninesliced.shotcave.api.object.module.UpdateModule;
+import fr.ninesliced.shotcave.api.object.module.IGameAction;
+import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.tool.EntityUtil;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -179,7 +180,7 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public void addModule(GameAction module) {
+    public void addModule(IGameAction module) {
 
     }
 
@@ -189,32 +190,32 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public void loadModule(Class<? extends GameAction> clazz) {
+    public void loadModule(Class<? extends IGameAction> clazz) {
 
     }
 
     @Override
-    public boolean hasModule(Class<? extends GameAction> clazz) {
+    public boolean hasModule(Class<? extends IGameAction> clazz) {
         return false;
     }
 
     @Override
-    public <T extends GameAction> List<T> getModules(Class<T> clazz) {
+    public <T extends IGameAction> List<T> getModules(Class<T> clazz) {
         return List.of();
     }
 
     @Override
-    public <T extends UpdateModule> List<T> getUpdateModules(Class<T> clazz) {
+    public <T extends IUpdateModule> List<T> getUpdateModules(Class<T> clazz) {
         return List.of();
     }
 
     @Override
-    public List<GameAction> getModules() {
+    public List<IGameAction> getModules() {
         return List.of();
     }
 
     @Override
-    public List<UpdateModule> getUpdateModules() {
+    public List<IUpdateModule> getUpdateModules() {
         return List.of();
     }
 }

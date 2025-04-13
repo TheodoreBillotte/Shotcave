@@ -19,7 +19,7 @@ public abstract class Bullet extends GameObject {
     private final ContextVariables context;
 
     protected double distanceTravelled = 0.0;
-    protected double particleProgress = 0.0;
+    protected double particleProgress = 0.25; // minium distance for particle to spawn
 
     public Bullet(IGame game, Location bulletLoc, Vector bulletDir, IGun weapon, IGameEntity shooter) {
         super(game);

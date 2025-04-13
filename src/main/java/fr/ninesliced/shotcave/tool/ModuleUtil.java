@@ -4,7 +4,8 @@ import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
-import fr.ninesliced.shotcave.api.object.module.UpdateModule;
+import fr.ninesliced.shotcave.api.object.module.IGameAction;
+import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -12,7 +13,7 @@ import org.apache.logging.log4j.util.TriConsumer;
 import org.bukkit.block.Block;
 
 public class ModuleUtil {
-    public static <T extends GameEntityEvent, A extends GameAction> void callModuleEvent(
+    public static <T extends GameEntityEvent, A extends IGameAction> void callModuleEvent(
             T event,
             Class<A> moduleClass,
             TriConsumer<A, T, VariablesPackage> moduleMethod
@@ -31,7 +32,7 @@ public class ModuleUtil {
         );
     }
 
-    public static <T extends GameEntityEvent, A extends UpdateModule> void callUpdateModuleEvent(
+    public static <T extends GameEntityEvent, A extends IUpdateModule> void callUpdateModuleEvent(
             T event,
             Class<A> moduleClass,
             TriConsumer<A, T, VariablesPackage> moduleMethod

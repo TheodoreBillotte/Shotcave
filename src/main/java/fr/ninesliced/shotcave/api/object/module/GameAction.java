@@ -4,7 +4,7 @@ import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 
-public abstract class GameAction {
+public abstract class GameAction implements IGameAction {
     private final ConfigurationContext section;
 
     public GameAction(ConfigurationContext section) {

@@ -24,6 +24,6 @@ public abstract class GamePlayerAction extends GameEntityAction {
 
     @Override
     public Entity getSpawnedEntity(String entityType, Location location) {
-        throw new UnsupportedOperationException("getSpawnedEntity is not supported in GamePlayerAction");
+        return null;
     }
 }

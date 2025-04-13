@@ -5,18 +5,18 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.util.List;
 
 public interface IModuleContainer {
-    void addModule(GameAction module);
+    void addModule(IGameAction module);
 
     void loadModules();
-    void loadModule(Class<? extends GameAction> clazz);
+    void loadModule(Class<? extends IGameAction> clazz);
 
-    boolean hasModule(Class<? extends GameAction> clazz);
+    boolean hasModule(Class<? extends IGameAction> clazz);
 
-    <T extends GameAction> List<T> getModules(Class<T> clazz);
-    <T extends UpdateModule> List<T> getUpdateModules(Class<T> clazz);
+    <T extends IGameAction> List<T> getModules(Class<T> clazz);
+    <T extends IUpdateModule> List<T> getUpdateModules(Class<T> clazz);
 
-    List<GameAction> getModules();
-    List<UpdateModule> getUpdateModules();
+    List<IGameAction> getModules();
+    List<IUpdateModule> getUpdateModules();
 
     ConfigurationSection getSection();
 }

@@ -71,7 +71,7 @@ public class HealthPhaseEntityModule extends GameEntityUpdateModule {
     public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
         event.getGameEntity().getDataContainer().setInt(PHASE_PROPERTY, -1);
 
-        moduleContainers.get(0).action(event, variablesPackage);
+        moduleContainers.getFirst().action(event, variablesPackage);
     }
 
     @Override

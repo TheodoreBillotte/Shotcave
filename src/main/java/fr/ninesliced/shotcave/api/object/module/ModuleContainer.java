@@ -4,56 +4,57 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class ModuleContainer implements IModuleContainer {
-    protected final ArrayList<GameAction> modules = new ArrayList<>();
-    protected final ArrayList<UpdateModule> updateModules = new ArrayList<>();
+    protected final ArrayList<IGameAction> modules = new ArrayList<>();
+    protected final ArrayList<IUpdateModule> updateModules = new ArrayList<>();
 
-    public void addModule(GameAction module) {
+    public void addModule(IGameAction module) {
         modules.add(module);
 
-        if (module instanceof UpdateModule updateModule)
+        if (module instanceof IUpdateModule updateModule)
             updateModules.add(updateModule);
     }
 
-    public void removeModule(GameAction module) {
+    public void removeModule(IGameAction module) {
         modules.remove(module);
 
-        if (module instanceof UpdateModule updateModule)
+        if (module instanceof IUpdateModule updateModule)
             updateModules.remove(updateModule);
     }
 
     public void loadModules() {
-        modules.forEach(GameAction::onLoad);
+        modules.forEach(IGameAction::onLoad);
     }
 
-    public void loadModule(Class<? extends GameAction> clazz) {
+    public void loadModule(Class<? extends IGameAction> clazz) {
         modules.stream()
                 .filter(clazz::isInstance)
-                .forEach(GameAction::onLoad);
+                .forEach(IGameAction::onLoad);
     }
 
-    public boolean hasModule(Class<? extends GameAction> clazz) {
+    public boolean hasModule(Class<? extends IGameAction> clazz) {
         return modules.stream()
                 .anyMatch(clazz::isInstance);
     }
 
-    public <T extends GameAction> List<T> getModules(Class<T> clazz) {
+    public <T extends IGameAction> List<T> getModules(Class<T> clazz) {
         return modules.stream()
+                .filter(clazz::isInstance)
                 .map(clazz::cast)
                 .toList();
     }
 
-    public <T extends UpdateModule> List<T> getUpdateModules(Class<T> clazz) {
+    public <T extends IUpdateModule> List<T> getUpdateModules(Class<T> clazz) {
         return updateModules.stream()
                 .filter(clazz::isInstance)
                 .map(clazz::cast)
                 .toList();
     }
 
-    public List<GameAction> getModules() {
+    public List<IGameAction> getModules() {
         return modules;
     }
 
-    public List<UpdateModule> getUpdateModules() {
+    public List<IUpdateModule> getUpdateModules() {
         return updateModules;
     }
 }

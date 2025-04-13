@@ -5,7 +5,7 @@ import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 
-public abstract class GameEntityModule extends GameEntityAction {
+public abstract class GameEntityModule extends GameEntityAction implements IGameEntityModule {
 
     public GameEntityModule(ConfigurationContext section) {
         super(section);

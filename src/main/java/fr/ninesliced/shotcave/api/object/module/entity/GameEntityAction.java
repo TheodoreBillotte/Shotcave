@@ -8,7 +8,7 @@ import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 
-public abstract class GameEntityAction extends GameAction {
+public abstract class GameEntityAction extends GameAction implements IGameEntityAction {
     public GameEntityAction(ConfigurationContext section) {
         super(section);
     }

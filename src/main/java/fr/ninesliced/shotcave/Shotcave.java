@@ -21,6 +21,7 @@ import fr.ninesliced.shotcave.object.module.*;
 import fr.ninesliced.shotcave.object.module.actions.*;
 import fr.ninesliced.shotcave.object.module.branches.*;
 import fr.ninesliced.shotcave.manager.LootCrateManager;
+import fr.ninesliced.shotcave.object.module.events.bullet.OnTravelBulletModule;
 import fr.ninesliced.shotcave.object.module.events.entity.*;
 import fr.ninesliced.shotcave.object.module.events.player.*;
 import fr.ninesliced.shotcave.tool.Configs;
@@ -53,6 +54,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
         // CONFIGS
         Configs.register("config");
+        Configs.register("bullets");
         Configs.register("weapons");
         Configs.register("armors");
         Configs.register("entities");
@@ -76,6 +78,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         CollectibleManager.getInstance().load();
         ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();
+        BulletManager.getInstance().load();
         WeaponConfigManager.getInstance().load();
         LootCrateManager.getInstance().load();
 
@@ -210,6 +213,9 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("on-open-crate", OnOpenCratePlayerModule.class);
         manager.addModule("on-shoot", OnShootPlayerModule.class);
 
+        // BULLET EVENTS
+        manager.addModule("on-travel", OnTravelBulletModule.class);
+
         // UTILS
         manager.addModule("var", VariableEntityModule.class);
         manager.addModule("random", RandomEntityModule.class);
@@ -341,6 +347,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         CollectibleManager.getInstance().load();
         ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();
+        BulletManager.getInstance().load();
         WeaponConfigManager.getInstance().load();
         LootCrateManager.getInstance().load();
 

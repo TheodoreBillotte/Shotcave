@@ -3,11 +3,9 @@ package fr.ninesliced.shotcave.object.weapon.bullet;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletTravelEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
-import fr.ninesliced.shotcave.api.object.module.bullet.GameBulletModule;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.object.weapon.projectile_gun.ProjectileGun;
-import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Projectile;
@@ -38,11 +36,17 @@ public class ProjectileBullet extends Bullet {
 
         GameBulletTravelEvent event = new GameBulletTravelEvent(this);
         Bukkit.getPluginManager().callEvent(event);
-
-        VariablesPackage variablesPackage = new VariablesPackage(this);
-        this.getBulletConfig().getModules(GameBulletModule.class).forEach(m -> m.onTravel(event, variablesPackage));
-
         return true;
+    }
+
+    @Override
+    public Location getLocation() {
+        return projectile.getLocation();
+    }
+
+    @Override
+    public Vector getBulletDir() {
+        return projectile.getVelocity();
     }
 
     public Projectile getProjectile() {

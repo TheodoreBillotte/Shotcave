@@ -587,6 +587,7 @@ WandOfTheLethalCreep:
 
 ShamanWand:
   category: summoner
+  bullet: default
   projectile:
     type: SNOWBALL
     item:

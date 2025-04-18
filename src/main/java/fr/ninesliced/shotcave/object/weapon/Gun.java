@@ -9,6 +9,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.sounds.ISoundPlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
@@ -201,17 +202,17 @@ public abstract class Gun extends Weapon implements IGun {
     public abstract void shootBullet(IGameEntity shooter, Location location, Vector direction);
 
     @Override
-    public ItemStack build() {
-        ItemStack itemStack = super.build();
+    public IWeaponObject build(IGame game) {
+        IWeaponObject gameObject = super.build(game);
+        ItemStack itemStack = gameObject.getItem();
 
         DataContainer dataContainer = new DataContainer(itemStack);
         dataContainer.setInt("ammo", this.getMaxAmmo());
         dataContainer.setDouble("last-collected-ammo-time", 0.0);
         dataContainer.setInt("last-collected-ammo-amount", 0);
-
         update(itemStack);
 
-        return itemStack;
+        return gameObject;
     }
 
     @Override

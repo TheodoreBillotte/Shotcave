@@ -6,8 +6,6 @@ import fr.ninesliced.shotcave.api.game.GameState;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.object.entity.*;
-import fr.ninesliced.shotcave.api.object.module.IUpdateModuleEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.GameUtil;
@@ -177,12 +175,12 @@ public class GameRunnable extends BukkitRunnable {
                 continue;
 
             // Update entity modules
-            ModuleUtil.callUpdateModuleEvent(new GameEntityEvent(gameEntity), GameEntityUpdateModule.class, IUpdateModuleEvent::onUpdate);
+            ModuleUtil.callUpdateEntityModuleEvent(new GameEntityEvent(gameEntity));
 
             if (gameEntity instanceof IGameAlly ally && entity.getEntity() instanceof Mob mob) {
                 IGameLivingEntity target = GameManager.getInstance().getGameLivingEntity(mob.getTarget());
                 if (target == null || target.isAlly() || target.isDead()) {
-                    IGameLivingEntity newTarget = GameUtil.getNearestAttackableEnemy(mob, ally.getMobConfig().getRange());
+                    IGameLivingEntity newTarget = GameUtil.getNearestAttackableEnemy(mob.getLocation(), ally.getMobConfig().getRange());
                     if (newTarget != null)
                         mob.setTarget(newTarget.getLivingEntity());
                 }

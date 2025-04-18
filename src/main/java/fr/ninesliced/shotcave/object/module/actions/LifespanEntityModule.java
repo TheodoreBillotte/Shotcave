@@ -1,11 +1,11 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.object.module.tools.CooldownTask;
 import fr.ninesliced.shotcave.tool.EntityUtil;
@@ -18,7 +18,7 @@ import org.bukkit.entity.Entity;
 import org.joml.Vector2d;
 import org.joml.Vector3d;
 
-public class LifespanEntityModule extends GameEntityModule {
+public class LifespanEntityModule extends GameAction {
     private IntResult lifespan;
 
     public LifespanEntityModule(ConfigurationContext section) {
@@ -33,9 +33,11 @@ public class LifespanEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        Entity entity = event.getGameEntity().getEntity();
-        IGameConfigurableEntity gameEntity = event.getGameEntity();
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(object instanceof IGameConfigurableEntity gameEntity))
+            return;
+
+        Entity entity = gameEntity.getEntity();
         entity.setTicksLived(1);
         Vector2d size = EntityUtil.getEntitySize(entity.getType());
         double height = (size == null ? 0 : size.y) + 0.25;
@@ -49,11 +51,6 @@ public class LifespanEntityModule extends GameEntityModule {
         FloatingDisplay.spawnFollowingText(gameEntity, new Vector3d(0, height, 0), getFormattedTimeLeft(gameEntity, 0), as ->
                 as.setCustomName(getFormattedTimeLeft(gameEntity, entity.getTicksLived())));
         new CooldownTask(gameEntity::remove, lifespan);
-    }
-
-    @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        action(event, variablesPackage);
     }
 
     private String getFormattedTimeLeft(IGameConfigurableEntity entity, int ticks) {

@@ -1,11 +1,16 @@
 package fr.ninesliced.shotcave.object.module;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
+import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -13,7 +18,7 @@ import fr.ninesliced.shotcave.variables.types.BooleanResult;
 import org.bukkit.entity.Bee;
 import org.bukkit.entity.Player;
 
-public class BeeEntityModule extends GameEntityUpdateModule {
+public class BeeEntityModule extends GameAction implements IUpdateModule {
     private BooleanResult anger;
     private BooleanResult hive;
     private BooleanResult sting;
@@ -33,10 +38,17 @@ public class BeeEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        if (!(event.getGameEntity() instanceof IGameLivingEntity gameEntity)) return;
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(object instanceof IGameLivingEntity gameEntity)) return;
         if (!(gameEntity.getEntity() instanceof Bee bee)) return;
 
+        if (event instanceof GameEntitySpawnEvent)
+            onSpawn(variablesPackage, bee);
+        else if (event instanceof GameLivingEntityChangeTargetEvent entityEvent)
+            onTargetChanged(entityEvent, bee, gameEntity.getMobConfig().getRange());
+    }
+
+    public void onSpawn(VariablesPackage variablesPackage, Bee bee) {
         bee.setFlower(null);
         bee.setHive(null);
 
@@ -48,22 +60,33 @@ public class BeeEntityModule extends GameEntityUpdateModule {
         bee.setHasNectar(nectar.get(variablesPackage));
     }
 
-    @Override
-    public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {
-        if (event.getTarget() instanceof Player) return;
-        IGameLivingEntity entity = event.getGameLivingEntity();
+    private void onTargetChanged(GameLivingEntityChangeTargetEvent event, Bee bee, double range) {
+        IGameEntity entity = GameManager.getInstance().getGameEntity(event.getTarget());
+        if (entity instanceof IGameAlly)
+            return;
 
-        if (!(entity.getEntity() instanceof Bee bee)) return;
-        bee.setTarget(GameUtil.getNearestAttackableAlly(entity.getEntity(), entity.getMobConfig().getRange()).getLivingEntity());
+        IGameAlly nearestAlly = GameUtil.getNearestAttackableAlly(bee.getLocation(), range);
+
+        if (nearestAlly == null)
+            return;
+
+        bee.setTarget(nearestAlly.getLivingEntity());
     }
 
     @Override
-    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
-        IGameConfigurableEntity gameEntity = event.getGameEntity();
-        if (!(gameEntity.getEntity() instanceof Bee bee)) return;
-        if (bee.getTarget() instanceof Player) return;
-        IGameLivingEntity target = GameUtil.getNearestAttackableAlly(bee, gameEntity.getMobConfig().getRange());
-        if (target == null) return;
+    public void onUpdate(GameEvent event, VariablesPackage variables, IModularObject object) {
+        if (!(object instanceof IGameConfigurableEntity gameEntity))
+            return;
+
+        if (!(gameEntity.getEntity() instanceof Bee bee))
+            return;
+
+        if (bee.getTarget() instanceof Player)
+            return;
+
+        IGameLivingEntity target = GameUtil.getNearestAttackableAlly(bee.getLocation(), gameEntity.getMobConfig().getRange());
+        if (target == null)
+            return;
 
         bee.setTarget(target.getLivingEntity());
     }

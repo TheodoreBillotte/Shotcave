@@ -1,8 +1,8 @@
 package fr.ninesliced.shotcave.object.module.tools;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.manager.GameModuleManager;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
@@ -57,8 +57,8 @@ public class ConfigModuleContainer extends ModuleContainer {
         }
     }
 
-    public void action(GameEvent event, VariablesPackage variablesPackage) {
-        modules.forEach(module -> module.action(event, variablesPackage));
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        modules.forEach(module -> module.action(event, variablesPackage, object));
     }
 
     @Override

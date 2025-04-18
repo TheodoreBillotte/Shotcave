@@ -1,7 +1,8 @@
 package fr.ninesliced.shotcave.object.module.branches.loops;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
@@ -11,14 +12,14 @@ import fr.ninesliced.shotcave.variables.types.StringResult;
 
 import java.util.List;
 
-public class ForRangeEntityModule extends GameEntityModule {
+public class ForRangeModule extends GameAction {
     private ConfigModuleContainer container;
     private IntResult start;
     private IntResult end;
     private IntResult step;
     private StringResult varname;
 
-    public ForRangeEntityModule(ConfigurationContext section) {
+    public ForRangeModule(ConfigurationContext section) {
         super(section);
     }
 
@@ -41,7 +42,7 @@ public class ForRangeEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         String varname = this.varname.get(variablesPackage);
         int start = 0;
         int step = 1;
@@ -56,13 +57,13 @@ public class ForRangeEntityModule extends GameEntityModule {
 
         if (step > 0) {
             for (int i = start; i < end; i += step) {
-                indexContext.setValue(varname, String.valueOf(i));
-                container.action(event, variablesPackage);
+                indexContext.setString(varname, String.valueOf(i));
+                container.action(event, variablesPackage, object);
             }
         } else {
             for (int i = start; i > end; i += step) {
-                indexContext.setValue("index", String.valueOf(i));
-                container.action(event, variablesPackage);
+                indexContext.setString("index", String.valueOf(i));
+                container.action(event, variablesPackage, object);
             }
         }
 

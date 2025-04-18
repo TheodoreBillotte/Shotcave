@@ -16,10 +16,22 @@ public class VariableValue {
         this.supplier = supplier;
     }
 
-    public String getValue() {
+    public String getString() {
         if (this.supplier == null)
             return this.value;
         return this.supplier.get();
+    }
+
+    public Integer getInt() {
+        return Integer.parseInt(getString());
+    }
+
+    public Double getDouble() {
+        return Double.parseDouble(getString());
+    }
+
+    public Boolean getBoolean() {
+        return Boolean.parseBoolean(getString());
     }
 
     public boolean isDynamic() {

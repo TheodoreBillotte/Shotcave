@@ -6,10 +6,10 @@ import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.ExtraDamageInfo;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
-import fr.ninesliced.shotcave.object.armor.Armor;
 import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
@@ -43,7 +43,7 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
 
     void initHPBar();
 
-    ArrayList<Armor> getArmors();
+    List<IArmorObject> getArmors();
 
     double getHealth();
     double getKnockback();

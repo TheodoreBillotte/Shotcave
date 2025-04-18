@@ -1,8 +1,9 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.ui.FloatingDisplay;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -14,7 +15,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
 
-public class FollowingBlockDisplayEntityModule extends GameEntityModule {
+public class FollowingBlockDisplayEntityModule extends GameAction {
     private Vector3dResult offset;
     private MaterialResult material;
 
@@ -29,20 +30,22 @@ public class FollowingBlockDisplayEntityModule extends GameEntityModule {
         this.offset = section.getVector3d("offset");
     }
 
-    @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        Entity entity = event.getGameEntity().getEntity();
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(object instanceof IGameEntity gameEntity))
+            return;
+
+        Entity entity = gameEntity.getEntity();
 
         FloatingDisplay.spawnFollowingBlockDisplay(
-                event.getGameEntity(),
+                gameEntity,
                 offset.get(variablesPackage),
                 material.get(variablesPackage),
                 (e -> {
                     float width = (float) entity.getWidth() + 0.05f;
                     float height = (float) entity.getHeight();
-                    if (!(e instanceof BlockDisplay display)) {
+                    if (!(e instanceof BlockDisplay display))
                         return;
-                    }
+
                     display.setTransformation(new Transformation(
                             new Vector3f(-width/2, -width/2 + height/2, -width/2),
                             display.getTransformation().getLeftRotation(),
@@ -51,10 +54,5 @@ public class FollowingBlockDisplayEntityModule extends GameEntityModule {
                     ));
                 })
         );
-    }
-
-    @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        action(event, variablesPackage);
     }
 }

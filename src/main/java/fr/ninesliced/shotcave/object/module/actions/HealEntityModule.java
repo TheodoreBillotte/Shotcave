@@ -1,13 +1,15 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
 
-public class HealEntityModule extends GameEntityModule {
+public class HealEntityModule extends GameAction {
     private DoubleResult heal;
 
     public HealEntityModule(ConfigurationContext section) {
@@ -22,10 +24,15 @@ public class HealEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        if (!(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        IGameLivingEntity gameEntity;
+        if (object instanceof IGameLivingEntity livingEntity)
+            gameEntity = livingEntity;
+        else if (object instanceof IBullet bullet && bullet.getShooter() instanceof IGameLivingEntity livingEntity)
+            gameEntity = livingEntity;
+        else
             return;
 
-        livingEntity.addHealth(heal.get(variablesPackage));
+        gameEntity.addHealth(heal.get(variablesPackage));
     }
 }

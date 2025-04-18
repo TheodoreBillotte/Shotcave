@@ -1,13 +1,14 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
 
-public class GravityEntityModule extends GameEntityModule {
+public class GravityEntityModule extends GameAction {
     private DoubleResult gravity;
 
     public GravityEntityModule(ConfigurationContext section) {
@@ -22,8 +23,8 @@ public class GravityEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        if (!(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(object instanceof IGameLivingEntity livingEntity))
             return;
 
         livingEntity.setGravity(gravity.get(variablesPackage));

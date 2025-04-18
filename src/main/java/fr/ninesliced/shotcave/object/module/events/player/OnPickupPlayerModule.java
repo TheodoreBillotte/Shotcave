@@ -1,7 +1,9 @@
 package fr.ninesliced.shotcave.object.module.events.player;
 
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
-import fr.ninesliced.shotcave.api.object.module.player.GamePlayerModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
@@ -10,7 +12,7 @@ import fr.ninesliced.shotcave.variables.types.BooleanResult;
 
 import java.util.List;
 
-public class OnPickupPlayerModule extends GamePlayerModule {
+public class OnPickupPlayerModule extends GameAction {
      private ConfigModuleContainer moduleContainer;
     private BooleanResult cancel;
 
@@ -28,16 +30,19 @@ public class OnPickupPlayerModule extends GamePlayerModule {
     }
 
     @Override
-    public void onPickup(GamePlayerPickUpCollectibleEvent event, VariablesPackage variablesPackage) {
-        event.setCancelled(cancel.get(variablesPackage));
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(event instanceof GamePlayerPickUpCollectibleEvent playerEvent))
+            return;
+
+        playerEvent.setCancelled(cancel.get(variablesPackage));
 
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setValue("event_item", () -> event.getCollectible().getDroppedName(event.getAmount()));
-        contextVariables.setValue("event_amount", () -> String.valueOf(event.getAmount()));
-        contextVariables.setValue("event_cancel", () -> String.valueOf(event.isCancelled()));
+        contextVariables.setString("event_item", () -> playerEvent.getCollectible().getDroppedName(playerEvent.getAmount()));
+        contextVariables.setString("event_amount", () -> String.valueOf(playerEvent.getAmount()));
+        contextVariables.setString("event_cancel", () -> String.valueOf(playerEvent.isCancelled()));
 
         variablesPackage.pushLocalVariable(contextVariables);
-        moduleContainer.action(event, variablesPackage);
+        moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
     }
 }

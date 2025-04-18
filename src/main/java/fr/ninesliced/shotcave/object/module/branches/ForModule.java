@@ -1,18 +1,19 @@
 package fr.ninesliced.shotcave.object.module.branches;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.branches.loops.*;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
-public class ForEntityModule extends GameEntityModule {
+public class ForModule extends GameAction {
 
-    private GameEntityModule loopModule = null;
+    private GameAction loopModule = null;
 
-    public ForEntityModule(ConfigurationContext section) {
+    public ForModule(ConfigurationContext section) {
         super(section);
     }
 
@@ -24,31 +25,31 @@ public class ForEntityModule extends GameEntityModule {
 
         switch (type.toUpperCase()) {
             case "RANGE":
-                this.loopModule = new ForRangeEntityModule(getSection());
+                this.loopModule = new ForRangeModule(getSection());
                 break;
             case "NEARBY_PLAYERS":
-                this.loopModule = new ForNearbyPlayersEntityModule(getSection());
+                this.loopModule = new ForNearbyPlayersModule(getSection());
                 break;
             case "NEARBY_ENTITIES":
-                this.loopModule = new ForNearbyEntitiesEntityModule(getSection());
+                this.loopModule = new ForNearbyEntitiesModule(getSection());
                 break;
             case "NEARBY_ALLIES":
-                this.loopModule = new ForNearbyAlliesEntityModule(getSection());
+                this.loopModule = new ForNearbyAlliesModule(getSection());
                 break;
             case "NEARBY_ENEMIES":
-                this.loopModule = new ForNearbyEnemiesEntityModule(getSection());
+                this.loopModule = new ForNearbyEnemiesModule(getSection());
                 break;
             case "ALL_PLAYERS":
-                this.loopModule = new ForAllPlayersEntityModule(getSection());
+                this.loopModule = new ForAllPlayersModule(getSection());
                 break;
             case "ALL_ENTITIES":
-                this.loopModule = new ForAllEntitiesEntityModule(getSection());
+                this.loopModule = new ForAllEntitiesModule(getSection());
                 break;
             case "ALL_ALLIES":
-                this.loopModule = new ForAllAlliesEntityModule(getSection());
+                this.loopModule = new ForAllAlliesModule(getSection());
                 break;
             case "ALL_ENEMIES":
-                this.loopModule = new ForAllEnemiesEntityModule(getSection());
+                this.loopModule = new ForAllEnemiesModule(getSection());
                 break;
             default:
                 break;
@@ -63,9 +64,9 @@ public class ForEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (loopModule != null) {
-            loopModule.action(event, variablesPackage);
+            loopModule.action(event, variablesPackage, object);
         }
     }
 }

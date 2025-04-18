@@ -1,14 +1,16 @@
 package fr.ninesliced.shotcave.object.module;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.IntResult;
 
-public class BossRoomWaterLevelEntityModule extends GameEntityUpdateModule {
+public class BossRoomWaterLevelEntityModule extends GameAction implements IUpdateModule {
     private IntResult newLevel;
     private IntResult durationTicks;
     private int oldLevel = -1;
@@ -26,7 +28,10 @@ public class BossRoomWaterLevelEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(event instanceof GameEntitySpawnEvent))
+            return;
+
         IGame game = event.getGame();
 
         this.oldLevel = game.getBossRoomWaterLevel();
@@ -41,7 +46,7 @@ public class BossRoomWaterLevelEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
+    public void onUpdate(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         this.currentLevel += this.speed;
         event.getGame().setBossRoomWaterLevel((int) Math.floor(this.currentLevel));
     }

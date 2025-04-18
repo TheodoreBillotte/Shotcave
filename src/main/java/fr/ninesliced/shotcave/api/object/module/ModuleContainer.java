@@ -1,5 +1,8 @@
 package fr.ninesliced.shotcave.api.object.module;
 
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.variables.VariablesPackage;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +17,7 @@ public abstract class ModuleContainer implements IModuleContainer {
             updateModules.add(updateModule);
     }
 
-    public void removeModule(IGameAction module) {
+    public void removeModule(GameAction module) {
         modules.remove(module);
 
         if (module instanceof IUpdateModule updateModule)
@@ -48,6 +51,10 @@ public abstract class ModuleContainer implements IModuleContainer {
                 .filter(clazz::isInstance)
                 .map(clazz::cast)
                 .toList();
+    }
+
+    public void actions(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        modules.forEach(m -> m.action(event, variablesPackage, object));
     }
 
     public List<IGameAction> getModules() {

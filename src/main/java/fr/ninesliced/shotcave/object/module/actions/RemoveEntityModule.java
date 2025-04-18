@@ -1,12 +1,16 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.weapons.IBullet;
+import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
-public class RemoveEntityModule extends GameEntityModule {
+public class RemoveEntityModule extends GameAction {
     private boolean remove;
 
     public RemoveEntityModule(ConfigurationContext section) {
@@ -20,9 +24,12 @@ public class RemoveEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (!remove)
             return;
-        event.getGameEntity().remove();
+        if (object instanceof IGameEntity entity)
+            entity.remove();
+        else if (object instanceof IBullet bullet)
+            BulletManager.getInstance().removeBullet(bullet);
     }
 }

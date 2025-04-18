@@ -6,8 +6,6 @@ import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.*;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
-import fr.ninesliced.shotcave.api.object.module.entity.IGameEntityModule;
 import fr.ninesliced.shotcave.exception.NotAGameConfigurableEntityException;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
@@ -148,35 +146,27 @@ public class MobConfig extends ModuleContainer implements IMobConfig {
          if (loc.getWorld() == null)
             return null;
 
-        Entity spawnedEntity = null;
-        for (IGameEntityModule module : this.getModules(IGameEntityModule.class)) {
-            spawnedEntity = module.getSpawnedEntity(entityType, loc);
-            if (spawnedEntity != null)
-                break;
-        }
+        EntityType type = EntityType.UNKNOWN;
+        try {
+            type = EntityType.valueOf(entityType.toUpperCase(Locale.ROOT));
+        } catch (Exception ignored) {}
 
-        if (spawnedEntity == null) {
-            EntityType type = EntityType.UNKNOWN;
-            try {
-                type = EntityType.valueOf(entityType.toUpperCase(Locale.ROOT));
-            } catch (Exception ignored) {}
-
-            if (type == EntityType.UNKNOWN) {
-                if (Shotcave.instance.isPluginEnabled("MythicMobs")) {
-                    MythicMob mob = MythicBukkit.inst().getMobManager().getMythicMob(entityType).orElse(null);
-                    if (mob != null) {
-                        spawnedEntity = mob.spawn(BukkitAdapter.adapt(loc), 1).getEntity().getBukkitEntity();
-                    } else {
-                        LoggerUtil.warning("MobConfig.spawn: Entity type '" + entityType + "' is not valid");
-                        return null;
-                    }
+        Entity spawnedEntity;
+        if (type == EntityType.UNKNOWN) {
+            if (Shotcave.instance.isPluginEnabled("MythicMobs")) {
+                MythicMob mob = MythicBukkit.inst().getMobManager().getMythicMob(entityType).orElse(null);
+                if (mob != null) {
+                    spawnedEntity = mob.spawn(BukkitAdapter.adapt(loc), 1).getEntity().getBukkitEntity();
                 } else {
                     LoggerUtil.warning("MobConfig.spawn: Entity type '" + entityType + "' is not valid");
                     return null;
                 }
             } else {
-                spawnedEntity = loc.getWorld().spawnEntity(loc, type, false);
+                LoggerUtil.warning("MobConfig.spawn: Entity type '" + entityType + "' is not valid");
+                return null;
             }
+        } else {
+            spawnedEntity = loc.getWorld().spawnEntity(loc, type, false);
         }
 
         try {

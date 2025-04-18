@@ -3,7 +3,10 @@ package fr.ninesliced.shotcave.object.armor;
 import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.chemistry.GameEffect;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
-import fr.ninesliced.shotcave.api.object.IArmor;
+import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.IDataContainer;
+import fr.ninesliced.shotcave.api.object.armor.IArmor;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
@@ -15,6 +18,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -48,7 +52,7 @@ public class Armor extends ModuleContainer implements IArmor {
 
         Material material = Material.BARRIER;
         if (!config.contains("item.material"))
-            LoggerUtil.warning("Armor.<init>: armor '"+config.getName()+"' has no material provided");
+            LoggerUtil.warning("Armor.<init>: armor '" + config.getName() + "' has no material provided");
         try {
             material = Material.valueOf(config.getString("item.material", "BARRIER").toUpperCase());
         } catch (Exception e) {
@@ -91,7 +95,7 @@ public class Armor extends ModuleContainer implements IArmor {
         this.name = itemSection.getString("name");
     }
 
-    public ItemStack build() {
+    public IArmorObject build(@Nullable IGame game) {
         ConfigurationSection itemSection = configSection.getConfigurationSection("item");
 
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
@@ -171,12 +175,19 @@ public class Armor extends ModuleContainer implements IArmor {
 
         itemLore.applyLore(itemStack);
 
-        DataContainer dataContainer = new DataContainer(itemStack);
+        IArmorObject armorObject = new ArmorObject(game, this, itemStack);
+
+        IDataContainer dataContainer = new DataContainer(itemStack);
         dataContainer.setString("type", "armor");
-        dataContainer.setString("id", id);
+        dataContainer.setString("armor_id", armorObject.getObjectId().toString());
         dataContainer.setBoolean("picked-up", false);
 
-        return itemStack;
+        if (game != null) {
+            dataContainer.setString("game", game.getName());
+            game.addArmor(armorObject);
+        }
+
+        return armorObject;
     }
 
     @Override

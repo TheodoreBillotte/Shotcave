@@ -8,10 +8,13 @@ import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.ninesliced.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.ninesliced.shotcave.api.generation.rooms.IRoom;
+import fr.ninesliced.shotcave.api.object.IDataContainer;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.config.PluginConfig;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.manager.GameManager;
@@ -31,6 +34,7 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -45,9 +49,10 @@ import java.util.function.Consumer;
 import java.util.logging.Level;
 
 public class Game implements IGame {
-
     protected final List<MazeInfo> generationInfos = new ArrayList<>();
     protected final HashMap<UUID, IGameEntity> entities = new HashMap<>();
+    protected final HashMap<UUID, IWeaponObject> weapons = new HashMap<>();
+    protected final HashMap<UUID, IArmorObject> armors = new HashMap<>();
     private final List<IGameLivingEntity> boss = new ArrayList<>();
     protected final GameStructure structure;
     protected final List<IGamePlayer> players;
@@ -241,26 +246,26 @@ public class Game implements IGame {
     private ContextVariables loadVariables() {
         ContextVariables variables = new ContextVariables();
         // STATIC VARIABLES
-        variables.setValue("game", this.getName());
-        variables.setValue("game_host", this.getHost().getName());
-        variables.setValue("game_max_players", String.valueOf(this.getStructure().getMaxPlayers()));
-        variables.setValue("game_min_players", String.valueOf(this.getStructure().getMinPlayers()));
-        variables.setValue("game_levels", String.valueOf(this.getStructure().getLevels().size()));
+        variables.setString("game", this.getName());
+        variables.setString("game_host", this.getHost().getName());
+        variables.setString("game_max_players", String.valueOf(this.getStructure().getMaxPlayers()));
+        variables.setString("game_min_players", String.valueOf(this.getStructure().getMinPlayers()));
+        variables.setString("game_levels", String.valueOf(this.getStructure().getLevels().size()));
 
         // DYNAMIC VARIABLES
-        variables.setValue("game_players", () -> String.valueOf(this.getPlayers().size()));
-        variables.setValue("game_level", () -> String.valueOf(this.getCurrentLevel() + 1));
-        variables.setValue("game_level_name", () -> this.getLevel().getName());
-        variables.setValue("game_state", () -> this.getState().name());
-        variables.setValue("game_money", () -> String.valueOf(this.getMoney()));
-        variables.setValue("game_remaining_mobs", () -> String.valueOf(this.getRemainingMobs()));
-        variables.setValue("game_level_spawned_mobs", () -> String.valueOf(this.getLevelSpawnedMobs()));
-        variables.setValue("game_bosses", () -> String.valueOf(this.getBosses().size()));
-        variables.setValue("game_bosses_health", () -> String.valueOf(this.getBossHealthSum()));
-        variables.setValue("game_bosses_max_health", () -> String.valueOf(this.getBossMaxHealthSum()));
-        variables.setValue("game_bosses_health_percent", () -> String.valueOf(this.getBossHealthSum() / this.getBossMaxHealthSum() * 100));
-        variables.setValue("game_duration_ms", () -> String.valueOf(System.currentTimeMillis() - this.getStartTimeMillis()));
-        variables.setValue("game_duration_s", () -> String.valueOf((System.currentTimeMillis() - this.getStartTimeMillis()) / 1000));
+        variables.setString("game_players", () -> String.valueOf(this.getPlayers().size()));
+        variables.setString("game_level", () -> String.valueOf(this.getCurrentLevel() + 1));
+        variables.setString("game_level_name", () -> this.getLevel().getName());
+        variables.setString("game_state", () -> this.getState().name());
+        variables.setString("game_money", () -> String.valueOf(this.getMoney()));
+        variables.setString("game_remaining_mobs", () -> String.valueOf(this.getRemainingMobs()));
+        variables.setString("game_level_spawned_mobs", () -> String.valueOf(this.getLevelSpawnedMobs()));
+        variables.setString("game_bosses", () -> String.valueOf(this.getBosses().size()));
+        variables.setString("game_bosses_health", () -> String.valueOf(this.getBossHealthSum()));
+        variables.setString("game_bosses_max_health", () -> String.valueOf(this.getBossMaxHealthSum()));
+        variables.setString("game_bosses_health_percent", () -> String.valueOf(this.getBossHealthSum() / this.getBossMaxHealthSum() * 100));
+        variables.setString("game_duration_ms", () -> String.valueOf(System.currentTimeMillis() - this.getStartTimeMillis()));
+        variables.setString("game_duration_s", () -> String.valueOf((System.currentTimeMillis() - this.getStartTimeMillis()) / 1000));
 
         return variables;
     }
@@ -355,6 +360,64 @@ public class Game implements IGame {
 
     public HashMap<UUID, IGameEntity> getEntitiesMap() {
         return entities;
+    }
+
+    @Override
+    public IArmorObject getArmor(UUID armorId) {
+        return armors.get(armorId);
+    }
+
+    @Override
+    public IArmorObject getArmor(ItemStack itemStack) {
+        IDataContainer dataContainer = new DataContainer(itemStack);
+        UUID uuid;
+
+        try {
+            uuid = UUID.fromString(dataContainer.getString("armor_id"));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+
+        return getArmor(uuid);
+    }
+
+    @Override
+    public Collection<IArmorObject> getArmors() {
+        return armors.values();
+    }
+
+    @Override
+    public HashMap<UUID, IArmorObject> getArmorMap() {
+        return armors;
+    }
+
+    @Override
+    public IWeaponObject getWeapon(UUID weaponId) {
+        return weapons.get(weaponId);
+    }
+
+    @Override
+    public IWeaponObject getWeapon(ItemStack itemStack) {
+        IDataContainer dataContainer = new DataContainer(itemStack);
+        UUID uuid;
+
+        try {
+            uuid = UUID.fromString(dataContainer.getString("weapon_id"));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+
+        return getWeapon(uuid);
+    }
+
+    @Override
+    public Collection<IWeaponObject> getWeapons() {
+        return weapons.values();
+    }
+
+    @Override
+    public HashMap<UUID, IWeaponObject> getWeaponMap() {
+        return weapons;
     }
 
     public void removeEntity(IGameEntity entity) {
@@ -488,6 +551,16 @@ public class Game implements IGame {
         entities.put(entity.getEntity().getUniqueId(), entity);
     }
 
+    @Override
+    public void addArmor(IArmorObject armor) {
+        armors.put(armor.getObjectId(), armor);
+    }
+
+    @Override
+    public void addWeapon(IWeaponObject weapon) {
+        weapons.put(weapon.getObjectId(), weapon);
+    }
+
     public void addAllEntities(List<? extends IGameEntity> entitiesList) {
         entitiesList.forEach(this::addEntity);
     }
@@ -514,7 +587,7 @@ public class Game implements IGame {
         player.setGlowing(false);
         this.scoreboard.resetScoreboard(player);
 
-        GameManager.getInstance().getInstance().removePlayer(gamePlayer);
+        GameManager.getInstance().removePlayer(gamePlayer);
         players.remove(gamePlayer);
 
         if (this.players.isEmpty())

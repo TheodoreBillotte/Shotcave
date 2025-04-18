@@ -1,6 +1,8 @@
 package fr.ninesliced.shotcave.command;
 
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.manager.ArmorManager;
+import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.translation.Text;
@@ -30,11 +32,13 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
         if (args.length == 0)
             commandSender.sendMessage(Text.format("command.generic.usage", "/armor <armor> [player]"));
 
+        IGame game = GameManager.getInstance().getGame(playerSender);
+
         String armorName = args[0];
         Armor am;
         if (armorName.equals("*")) {
             for (String amKey: ArmorManager.getInstance().getArmorIds()) {
-                playerSender.getInventory().addItem(ArmorManager.getInstance().getArmor(amKey).build());
+                playerSender.getInventory().addItem(ArmorManager.getInstance().getArmor(amKey).build(game).getItem());
             }
             return true;
         } else if (armorName.charAt(0) == '/'){
@@ -42,7 +46,7 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
             playerSender.sendMessage("Matching regex " + re);
             for (String amKey: ArmorManager.getInstance().getArmorIds()) {
                 if (amKey.matches(re))
-                    playerSender.getInventory().addItem(ArmorManager.getInstance().getArmor(amKey).build());
+                    playerSender.getInventory().addItem(ArmorManager.getInstance().getArmor(amKey).build(game).getItem());
             }
             return true;
         } else {
@@ -63,7 +67,7 @@ public class ArmorCommand implements CommandExecutor, TabCompleter {
             commandSender.sendMessage(Text.format("command.generic.invalid-player", args[1]));
             return false;
         }
-        target.getInventory().addItem(am.build());
+        target.getInventory().addItem(am.build(game).getItem());
         return true;
     }
 

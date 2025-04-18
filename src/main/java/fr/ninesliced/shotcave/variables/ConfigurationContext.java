@@ -6,6 +6,8 @@ import fr.ninesliced.shotcave.variables.types.*;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Display;
+import org.bukkit.util.Vector;
+import org.joml.Vector2i;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 import org.joml.Vector3i;
@@ -129,6 +131,14 @@ public class ConfigurationContext {
         return new Vector3fResult(section, key, defaultValue);
     }
 
+    public VectorResult getVector(String key) {
+        return new VectorResult(section, key, new Vector());
+    }
+
+    public VectorResult getVector(String key, Vector defaultValue) {
+        return new VectorResult(section, key, defaultValue);
+    }
+
     public LocationResult getLocation(String key) {
         return new LocationResult(section, key, new Location(null, 0, 0, 0));
     }
@@ -231,6 +241,14 @@ public class ConfigurationContext {
 
     public BillboardResult getBillboard(String billboard, Display.Billboard defaultValue) {
         return new BillboardResult(section, billboard, defaultValue);
+    }
+
+    public RangeResult getRange(String amount) {
+        return new RangeResult(section, amount, new Vector2i(0, 0));
+    }
+
+    public RangeResult getRange(String amount, Vector2i defaultValue) {
+        return new RangeResult(section, amount, defaultValue);
     }
 
     public ConfigurationSection getConfigurationSection() {

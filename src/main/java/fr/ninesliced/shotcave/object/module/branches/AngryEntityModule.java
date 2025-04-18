@@ -1,17 +1,19 @@
 package fr.ninesliced.shotcave.object.module.branches;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
-import fr.ninesliced.shotcave.api.object.IDataContainer;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
+import fr.ninesliced.shotcave.variables.VariableValue;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.event.Cancellable;
 
-public class AngryEntityModule extends GameEntityUpdateModule {
+public class AngryEntityModule extends GameAction implements IUpdateModule {
 
     public static final String ANGRY_PROPERTY = "angry";
     public ConfigModuleContainer moduleContainer = new ConfigModuleContainer();
@@ -27,86 +29,45 @@ public class AngryEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        setAngry(data, false);
-    }
-
-    @Override
-    public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        if (!isAngry(data)) {
-            event.setCancelled(true);
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (isAngry(object)) {
+            moduleContainer.action(event, variablesPackage, object);
             return;
         }
 
-        moduleContainer.getModules(GameEntityModule.class)
-                .forEach(m -> m.onTargetChanged(event, variablesPackage));
-    }
-
-    @Override
-    public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        if (!isAngry(data) && event.getDamage() > 0) {
-            setAngry(data, true);
-            event.getGameLivingEntity().setShowHealth(true);
-            moduleContainer.action(event, variablesPackage);
+        if (event instanceof GameEntitySpawnEvent) {
+            setAngry(object, false);
+        } else if (event instanceof GameLivingEntityDamagedEvent damagedEvent) {
+            onDamaged(damagedEvent, variablesPackage, object);
         }
 
-        if (!isAngry(data))
+        if (event instanceof Cancellable cancellable)
+            cancellable.setCancelled(true);
+    }
+
+    public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (event.getDamage() <= 0)
             return;
 
-        moduleContainer.getModules(GameEntityModule.class)
-                .forEach(m -> m.onDamaged(event, variablesPackage));
+        setAngry(object, true);
+        event.getGameLivingEntity().setShowHealth(true);
+        moduleContainer.action(event, variablesPackage, object);
     }
 
     @Override
-    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        if (!isAngry(data))
-            return;
-
-        moduleContainer.getUpdateModules(GameEntityUpdateModule.class)
-                .forEach(m -> m.onUpdate(event, variablesPackage));
+    public void onUpdate(GameEvent event, VariablesPackage variables, IModularObject object) {
+        if (isAngry(object))
+            moduleContainer.getUpdateModules().forEach(m -> m.onUpdate(event, variables, object));
     }
 
-    @Override
-    public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        if (!isAngry(data))
-            return;
-
-        moduleContainer.getModules(GameEntityModule.class)
-                .forEach(m -> m.onDamagingGameLivingEntity(event, variablesPackage));
+    private void setAngry(IModularObject object, boolean isAngry) {
+        object.getContextVariables().setString("angry", isAngry ? "true" : "false");
     }
 
-    @Override
-    public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        if (!isAngry(data))
-            return;
-
-        moduleContainer.getModules(GameEntityModule.class)
-                .forEach(m -> m.onDamagingGamePlayer(event, variablesPackage));
-    }
-
-    @Override
-    public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        if (!isAngry(data))
-            return;
-
-        moduleContainer.getModules(GameEntityModule.class)
-                .forEach(m -> m.onDeath(event, variablesPackage));
-    }
-
-    private void setAngry(IDataContainer data, boolean isAngry) {
-        data.setBoolean(ANGRY_PROPERTY, isAngry);
-    }
-
-    public boolean isAngry(IDataContainer data) {
-        if (!data.containsBoolean(ANGRY_PROPERTY))
+    public boolean isAngry(IModularObject object) {
+        VariableValue value = object.getContextVariables().getValue(ANGRY_PROPERTY);
+        if (value == null)
             return false;
-        return data.getBoolean(ANGRY_PROPERTY);
+        return value.getString().equalsIgnoreCase("true");
     }
 }

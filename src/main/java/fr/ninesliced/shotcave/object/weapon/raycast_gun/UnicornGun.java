@@ -1,10 +1,11 @@
 package fr.ninesliced.shotcave.object.weapon.raycast_gun;
 
+import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public class UnicornGun extends RaycastGun {
@@ -17,10 +18,10 @@ public class UnicornGun extends RaycastGun {
     }
 
     @Override
-    public ItemStack build() {
-        ItemStack itemStack = super.build();
+    public IWeaponObject build(IGame game) {
+        IWeaponObject itemStack = super.build(game);
 
-        DataContainer dataContainer = new DataContainer(itemStack);
+        DataContainer dataContainer = new DataContainer(itemStack.getItem());
         dataContainer.setDouble("particle-color", 0);
 
         return itemStack;

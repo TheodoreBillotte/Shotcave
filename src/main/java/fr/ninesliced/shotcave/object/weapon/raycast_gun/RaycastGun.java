@@ -6,13 +6,11 @@ import fr.ninesliced.shotcave.api.event.bullet.GameBulletTravelEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
-import fr.ninesliced.shotcave.api.object.module.bullet.GameBulletModule;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.object.weapon.Gun;
 import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
 import fr.ninesliced.shotcave.object.weapon.bullet.LaserBullet;
 import fr.ninesliced.shotcave.translation.Text;
-import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -94,9 +92,6 @@ public class RaycastGun extends Gun {
 
             GameBulletTravelEvent event = new GameBulletTravelEvent(bullet);
             Bukkit.getPluginManager().callEvent(event);
-
-            VariablesPackage variablesPackage = new VariablesPackage(bullet);
-            this.getBulletConfig().getModules(GameBulletModule.class).forEach(module -> module.onTravel(event, variablesPackage));
         }
     }
 

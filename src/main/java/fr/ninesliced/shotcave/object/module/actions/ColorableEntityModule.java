@@ -1,15 +1,18 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.DyeColorResult;
 import org.bukkit.entity.Entity;
 import org.bukkit.material.Colorable;
 
-public class ColorableEntityModule extends GameEntityModule {
+public class ColorableEntityModule extends GameAction {
 
     private DyeColorResult color;
 
@@ -24,16 +27,19 @@ public class ColorableEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (color == null)
             return;
-        Entity entity = event.getGameEntity().getEntity();
+
+        IGameEntity gameEntity;
+        if (event instanceof GameEntityEvent entityEvent)
+            gameEntity = entityEvent.getGameEntity();
+        else if (event instanceof GameBulletEvent bulletEvent)
+            gameEntity = bulletEvent.getBullet().getShooter();
+        else return;
+
+        Entity entity = gameEntity.getEntity();
         if (entity instanceof Colorable colorable)
             colorable.setColor(color.get(variablesPackage));
-    }
-
-    @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        action(event, variablesPackage);
     }
 }

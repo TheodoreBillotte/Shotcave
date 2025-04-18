@@ -10,7 +10,7 @@ public interface IGameAction {
     /////////////////////////////
 
     void onLoad();
-    void action(GameEvent event, VariablesPackage variablesPackage);
+    void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object);
 
     ///////////////////////////
     //     GETTER/SETTER     //

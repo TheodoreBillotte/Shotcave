@@ -34,7 +34,7 @@ public class GameEntity implements IGameEntity {
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
 
         contextVariables = new ContextVariables();
-        setEntityVariables(contextVariables, "entity");
+        this.setVariables(contextVariables, "entity");
     }
 
     public GameEntity(Entity entity, IGame game) throws NotAGameEntityException {
@@ -49,19 +49,20 @@ public class GameEntity implements IGameEntity {
             throw new NotAGameEntityException("Game is not defined for entity " + entity.getName() + " (" + entity.getType() + ")");
 
         contextVariables = new ContextVariables();
-        setEntityVariables(contextVariables, "entity");
+        this.setVariables(contextVariables, "entity");
     }
 
-    public void setEntityVariables(ContextVariables contextVariables, String id) {
-        contextVariables.setValue(id + "_type", entity.getType().name());
-        contextVariables.setValue(id + "_uuid", entity.getUniqueId().toString());
-        contextVariables.setValue(id + "_id", data.getString("id"));
-        contextVariables.setValue(id + "_game", data.getString("game"));
+    @Override
+    public void setVariables(ContextVariables contextVariables, String id) {
+        contextVariables.setString(id + "_type", entity.getType().name());
+        contextVariables.setString(id + "_uuid", entity.getUniqueId().toString());
+        contextVariables.setString(id + "_id", data.getString("id"));
+        contextVariables.setString(id + "_game", data.getString("game"));
 
-        contextVariables.setValue(id + "_boss", () -> String.valueOf(isBoss()));
-        contextVariables.setValue(id + "_important", () -> String.valueOf(isImportant()));
-        contextVariables.setValue(id + "_name", entity::getName);
-        contextVariables.setValue(id + "_alive", () -> String.valueOf(isAlive()));
+        contextVariables.setString(id + "_boss", () -> String.valueOf(isBoss()));
+        contextVariables.setString(id + "_important", () -> String.valueOf(isImportant()));
+        contextVariables.setString(id + "_name", entity::getName);
+        contextVariables.setString(id + "_alive", () -> String.valueOf(isAlive()));
     }
 
     @Override

@@ -1,12 +1,14 @@
 package fr.ninesliced.shotcave.object.module.events.player;
 
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerFaintEvent;
-import fr.ninesliced.shotcave.api.object.module.player.GamePlayerModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 
-public class OnFaintPlayerModule extends GamePlayerModule {
+public class OnFaintPlayerModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
 
     public OnFaintPlayerModule(ConfigurationContext section) {
@@ -20,7 +22,10 @@ public class OnFaintPlayerModule extends GamePlayerModule {
     }
 
     @Override
-    public void onFaint(GamePlayerFaintEvent event, VariablesPackage variablesPackage) {
-        moduleContainer.action(event, variablesPackage);
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(event instanceof GamePlayerFaintEvent))
+            return;
+
+        moduleContainer.action(event, variablesPackage, object);
     }
 }

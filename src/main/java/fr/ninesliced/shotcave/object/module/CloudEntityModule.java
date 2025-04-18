@@ -1,13 +1,14 @@
 package fr.ninesliced.shotcave.object.module;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.object.IDataContainer;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.tool.ConfigUtils;
 import fr.ninesliced.shotcave.tool.EntityUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
+import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.Color;
 import org.bukkit.Particle;
@@ -18,7 +19,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
 
-public class CloudEntityModule extends GameEntityUpdateModule {
+public class CloudEntityModule extends GameAction implements IUpdateModule {
     private PotionEffect potionEffect;
     private int cloudMaxSpawnDelay;
     private Color cloudColor;
@@ -49,36 +50,41 @@ public class CloudEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        IDataContainer dataManager = event.getGameEntity().getDataContainer();
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        ContextVariables variables = object.getContextVariables();
 
-        dataManager.setInt("spawn-delay", this.cloudMaxSpawnDelay);
-        dataManager.setString("cloud-uuid", "[null]");
-        dataManager.setBoolean("is-spawned", false);
+        variables.setInt("spawn-delay", this.cloudMaxSpawnDelay);
+        variables.setString("cloud-uuid", "[null]");
+        variables.setBoolean("is-spawned", false);
     }
 
     @Override
-    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
-        IGameEntity gameEntity = event.getGameEntity();
-        IDataContainer dataManager = gameEntity.getDataContainer();
+    public void onUpdate(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        ContextVariables variables = object.getContextVariables();
+
+        if (!(object instanceof IGameEntity gameEntity))
+            return;
+
         Entity entity = gameEntity.getEntity();
 
         if (!(entity instanceof BlockDisplay display))
             return;
 
-        if (!dataManager.getBoolean("is-spawned")) {
-            dataManager.sub("spawn-delay", 1);
+        if (!variables.getValue("is-spawned").getBoolean()) {
+            int spawnDelay = variables.getValue("spawn-delay").getInt();
+            if (spawnDelay > 0)
+                variables.setInt("spawn-delay", spawnDelay - 1);
             entity.getWorld().spawnParticle(Particle.CRIT, entity.getLocation(), 30);
 
-            if (dataManager.getInt("spawn-delay") <= 0) {
+            if (variables.getValue("spawn-delay").getInt() <= 0) {
                 AreaEffectCloud cloud = spawnAreaEffectCloud(display);
-                dataManager.setBoolean("is-spawned", true);
-                dataManager.setString("cloud-uuid", cloud.getUniqueId().toString());
+                variables.setBoolean("is-spawned", true);
+                variables.setString("cloud-uuid", cloud.getUniqueId().toString());
             }
         }
 
-        if (!dataManager.getString("cloud-uuid").equals("[null]")) {
-            Entity cloudEnt = EntityUtil.getEntityFromDataManager(dataManager, "cloud-uuid");
+        if (!variables.getValue("cloud-uuid").getString().equals("[null]")) {
+            Entity cloudEnt = EntityUtil.getEntityFromVariables(variables, "cloud-uuid");
             if (cloudEnt == null || cloudEnt.isDead())
                 entity.remove();
         }

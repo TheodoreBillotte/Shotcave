@@ -16,7 +16,7 @@ public abstract class GameAction implements IGameAction {
     /////////////////////////////
 
     abstract public void onLoad();
-    public void action(GameEvent event, VariablesPackage variablesPackage) {}
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {}
 
     ///////////////////////////
     //     GETTER/SETTER     //

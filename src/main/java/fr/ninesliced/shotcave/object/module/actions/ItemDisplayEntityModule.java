@@ -1,7 +1,9 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.tool.ItemBuilder;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -13,7 +15,7 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Transformation;
 
-public class ItemDisplayEntityModule extends GameEntityModule {
+public class ItemDisplayEntityModule extends GameAction {
     private ItemStack item;
     private Vector3fResult translation;
     private Vector3fResult scale;
@@ -39,9 +41,8 @@ public class ItemDisplayEntityModule extends GameEntityModule {
         this.billboard = section.getBillboard("billboard");
     }
 
-    @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        if (!(event.getGameEntity().getEntity() instanceof ItemDisplay display))
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(object instanceof IGameEntity gameEntity) || !(gameEntity.getEntity() instanceof ItemDisplay display))
             return;
 
         display.setItemStack(item);

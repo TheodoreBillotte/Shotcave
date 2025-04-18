@@ -1,17 +1,17 @@
 package fr.ninesliced.shotcave.object.module.branches.loops;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.entity.IGameEnemy;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 
-public class ForAllEnemiesEntityModule extends GameEntityModule {
+public class ForAllEntitiesModule extends GameAction {
     private ConfigModuleContainer container;
 
-    public ForAllEnemiesEntityModule(ConfigurationContext section) {
+    public ForAllEntitiesModule(ConfigurationContext section) {
         super(section);
     }
 
@@ -21,14 +21,13 @@ public class ForAllEnemiesEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         event.getGame().getEntities().forEach(entity -> {
-            if (!(entity instanceof IGameEnemy enemy)) return;
             ContextVariables playerVariables = new ContextVariables();
-            enemy.setEntityVariables(playerVariables, "target");
+            entity.setVariables(playerVariables, "target");
 
             variablesPackage.pushLocalVariable(playerVariables);
-            container.action(event, variablesPackage);
+            container.action(event, variablesPackage, object);
             variablesPackage.popLocalVariable();
         });
     }

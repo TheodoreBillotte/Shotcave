@@ -7,7 +7,6 @@ import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
-import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IGameAction;
 import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.tool.EntityUtil;
@@ -180,19 +179,13 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public void addModule(IGameAction module) {
-
-    }
+    public void addModule(IGameAction module) {}
 
     @Override
-    public void loadModules() {
-
-    }
+    public void loadModules() {}
 
     @Override
-    public void loadModule(Class<? extends IGameAction> clazz) {
-
-    }
+    public void loadModule(Class<? extends IGameAction> clazz) {}
 
     @Override
     public boolean hasModule(Class<? extends IGameAction> clazz) {

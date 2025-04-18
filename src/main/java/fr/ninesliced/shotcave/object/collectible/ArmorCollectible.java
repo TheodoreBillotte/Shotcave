@@ -1,12 +1,12 @@
 package fr.ninesliced.shotcave.object.collectible;
 
 import fr.ninesliced.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.exception.CannotWearArmorException;
 import fr.ninesliced.shotcave.manager.ArmorManager;
-import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
@@ -38,7 +38,7 @@ public class ArmorCollectible extends CollectibleItemStack {
 
     @Override
     public CollectInfo giveItem(Item item, IGamePlayer player, CollectMethod method) {
-        Armor armor = ArmorManager.getInstance().getArmor(item.getItemStack());
+        IArmorObject armor = ArmorManager.getInstance().getArmor(item.getItemStack());
         if (armor == null) {
             LoggerUtil.warning("ArmorCollectible.giveItem: item is not Armor");
             return null;

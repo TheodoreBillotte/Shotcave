@@ -1,17 +1,20 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.IntResult;
 import fr.ninesliced.shotcave.variables.types.ParticleResult;
 import fr.ninesliced.shotcave.variables.types.Vector3fResult;
+import org.bukkit.Location;
 import org.bukkit.Particle;
-import org.bukkit.entity.Entity;
 import org.joml.Vector3f;
 
-public class ParticleEntityModule extends GameEntityModule {
+public class ParticleEntityModule extends GameAction {
     private ParticleResult particle;
     private Vector3fResult location;
     private Vector3fResult offset;
@@ -34,17 +37,27 @@ public class ParticleEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        Entity entity = event.getGameEntity().getEntity();
-        if (particle == null || entity == null || !entity.isValid())
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (particle == null)
+            return;
+
+        Location currLocation;
+        if (object instanceof IGameEntity entity)
+            currLocation = entity.getEntity().getLocation();
+        else if (object instanceof IBullet bullet)
+            currLocation = bullet.getLocation();
+        else
+            return;
+
+        if (currLocation.getWorld() == null)
             return;
 
         Vector3f location = this.location.get(variablesPackage);
         Vector3f offset = this.offset.get(variablesPackage);
 
-        entity.getWorld().spawnParticle(
+        currLocation.getWorld().spawnParticle(
                 particle.get(variablesPackage),
-                entity.getLocation().add(location.x, location.y, location.z),
+                currLocation.add(location.x, location.y, location.z),
                 count.get(variablesPackage),
                 offset.x, offset.y, offset.z,
                 extra.get(variablesPackage)

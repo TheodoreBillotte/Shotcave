@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.variables;
 
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
-import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
+import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,14 +37,14 @@ public class VariablesPackage {
         this.globalVariables.add(game.getContextVariables());
     }
 
-    public VariablesPackage(Bullet bullet) {
+    public VariablesPackage(IBullet bullet) {
         this.globalVariables = new ArrayList<>();
         this.localVariables = new Stack<>();
         this.globalVariables.add(bullet.getContextVariables());
         this.globalVariables.add(bullet.getGame().getContextVariables());
 
         ContextVariables contextVariables = new ContextVariables();
-        bullet.getShooter().setEntityVariables(contextVariables, "shooter");
+        bullet.getShooter().setVariables(contextVariables, "shooter");
         this.globalVariables.add(contextVariables);
     }
 

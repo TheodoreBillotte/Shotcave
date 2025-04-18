@@ -1,18 +1,21 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.FloatResult;
 import fr.ninesliced.shotcave.variables.types.SoundCategoryResult;
 import fr.ninesliced.shotcave.variables.types.SoundResult;
 import fr.ninesliced.shotcave.variables.types.StringResult;
+import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
-import org.bukkit.entity.Entity;
 
-public class SoundEntityModule extends GameEntityModule {
+public class SoundEntityModule extends GameAction {
     private SoundCategoryResult category;
     private SoundResult sound;
 
@@ -36,8 +39,18 @@ public class SoundEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        Entity entity = event.getGameEntity().getEntity();
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        Location location;
+        if (object instanceof IGameEntity entity)
+            location = entity.getEntity().getLocation();
+        else if (object instanceof Bullet bullet)
+            location = bullet.getLocation();
+        else
+            return;
+
+        if (location.getWorld() == null)
+            return;
+
         Sound sound = this.sound.get(variablesPackage);
         SoundCategory category = this.category.get(variablesPackage);
         float volume = this.volume.get(variablesPackage);
@@ -46,14 +59,14 @@ public class SoundEntityModule extends GameEntityModule {
         if (sound == null) {
             String soundName = this.soundName.get(variablesPackage);
             if (category == null)
-                entity.getWorld().playSound(entity.getLocation(), soundName, volume, pitch);
+                location.getWorld().playSound(location, soundName, volume, pitch);
             else
-                entity.getWorld().playSound(entity.getLocation(), soundName, category, volume, pitch);
+                location.getWorld().playSound(location, soundName, category, volume, pitch);
         } else {
             if (category == null)
-                entity.getWorld().playSound(entity.getLocation(), sound, volume, pitch);
+                location.getWorld().playSound(location, sound, volume, pitch);
             else
-                entity.getWorld().playSound(entity.getLocation(), sound, category, volume, pitch);
+                location.getWorld().playSound(location, sound, category, volume, pitch);
         }
     }
 }

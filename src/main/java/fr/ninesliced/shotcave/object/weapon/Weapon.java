@@ -5,11 +5,13 @@ import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.chemistry.GameEffect;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.manager.GameManager;
@@ -107,7 +109,8 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         return LOW_AMMO_PERCENTAGE;
     }
 
-    public ItemStack build() {
+    @Override
+    public IWeaponObject build(IGame game) {
         ConfigurationSection itemSection = configSection.getConfigurationSection("item");
 
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
@@ -168,11 +171,18 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         this.initLore();
         itemLore.applyLore(itemStack);
 
+        IWeaponObject weaponObject = new WeaponObject(game, this, itemStack);
+
         DataContainer dataContainer = new DataContainer(itemStack);
         dataContainer.setString("type", "weapon");
-        dataContainer.setString("id", id);
+        dataContainer.setString("weapon_id", weaponObject.getObjectId().toString());
 
-        return itemStack;
+        if (game != null) {
+            dataContainer.setString("game", game.getName());
+            game.addWeapon(weaponObject);
+        }
+
+        return weaponObject;
     }
 
     public void initLore() {

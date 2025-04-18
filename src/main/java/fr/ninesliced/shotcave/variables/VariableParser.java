@@ -27,7 +27,7 @@ public class VariableParser {
                 VariableValue variableValue = variablesPackage.getValue(variable);
                 if (variableValue == null)
                     return matchResult.group();
-                String result = variableValue.getValue();
+                String result = variableValue.getString();
                 if (result == null)
                     return matchResult.group();
                 return result;

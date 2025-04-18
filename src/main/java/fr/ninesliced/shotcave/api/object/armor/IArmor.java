@@ -1,11 +1,11 @@
-package fr.ninesliced.shotcave.api.object;
+package fr.ninesliced.shotcave.api.object.armor;
 
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import fr.ninesliced.shotcave.object.Ricochet;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +36,7 @@ public interface IArmor extends IModuleContainer {
      //     IMPLEMENTATIONS     //
     /////////////////////////////
 
-    ItemStack build();
+    IArmorObject build(IGame game);
     ConfigurationSection getSection();
 
     ArmorSlot getSlot();

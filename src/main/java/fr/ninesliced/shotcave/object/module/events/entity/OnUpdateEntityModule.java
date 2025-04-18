@@ -1,9 +1,9 @@
 package fr.ninesliced.shotcave.object.module.events.entity;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -11,7 +11,7 @@ import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
-public class OnUpdateEntityModule extends GameEntityUpdateModule {
+public class OnUpdateEntityModule extends GameAction implements IUpdateModule {
     private ConfigModuleContainer moduleContainer;
     private int cooldown;
 
@@ -29,16 +29,25 @@ public class OnUpdateEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        event.getGameEntity().getEntity().setTicksLived(1);
-    }
-
-    @Override
-    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
-        IGameConfigurableEntity gameEntity = event.getGameEntity();
-        if (cooldown > 0 && gameEntity.getEntity().getTicksLived() % cooldown != 0)
+    public void onUpdate(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        setLivingTime(object, getLivingTime(object) + 1);
+        if (cooldown > 0 && getLivingTime(object) == cooldown)
             return;
 
-        moduleContainer.action(event, variablesPackage);
+        setLivingTime(object, 0);
+        moduleContainer.action(event, variablesPackage, object);
+    }
+
+    private int getLivingTime(IModularObject object) {
+        if (!object.getContextVariables().contains("on-update-living-time")) {
+            object.getContextVariables().setInt("on-update-living-time", 0);
+            return 0;
+        }
+
+        return object.getContextVariables().getValue("on-update-living-time").getInt();
+    }
+
+    private void setLivingTime(IModularObject object, int time) {
+        object.getContextVariables().setInt("on-update-living-time", time);
     }
 }

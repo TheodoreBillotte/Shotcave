@@ -1,9 +1,9 @@
 package fr.ninesliced.shotcave.game.loot.loot_entry;
 
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.manager.ArmorManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
@@ -28,7 +28,7 @@ public class LootEntryArmor extends LootEntryCollectibleItem {
             LoggerUtil.warning("LootEntryArmor.getItemStack: armor of type '" + armorType + "' is null.");
             return null;
         }
-        return armor.build();
+        return armor.build(game).getItem();
     }
 
     @Override

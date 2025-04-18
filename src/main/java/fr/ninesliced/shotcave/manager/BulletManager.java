@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.manager;
 
 import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
-import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
+import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.object.weapon.bullet.BulletConfig;
 import fr.ninesliced.shotcave.object.weapon.bullet.ProjectileBullet;
 import fr.ninesliced.shotcave.tool.Configs;
@@ -17,8 +17,8 @@ public class BulletManager {
     private static BulletManager instance;
 
     private final HashMap<String, BulletConfig> bulletConfigs;
-    private final HashSet<Bullet> bulletInstances;
-    private final HashMap<UUID, Bullet> projectileBulletInstances;
+    private final HashSet<IBullet> bulletInstances;
+    private final HashMap<UUID, IBullet> projectileBulletInstances;
 
     public static BulletManager getInstance() {
         if (instance == null) {
@@ -68,7 +68,7 @@ public class BulletManager {
         return bulletConfigs.containsKey(name);
     }
 
-    public void registerBullet(Bullet bullet) {
+    public void registerBullet(IBullet bullet) {
         bulletInstances.add(bullet);
 
         if (bullet instanceof ProjectileBullet projectileBullet) {
@@ -76,15 +76,24 @@ public class BulletManager {
         }
     }
 
-    public Set<Bullet> getBulletInstances() {
+    public Set<IBullet> getBulletInstances() {
         return bulletInstances;
     }
 
-    public Bullet getBullet(UUID uuid) {
+    public IBullet getBullet(UUID uuid) {
         return projectileBulletInstances.get(uuid);
     }
 
     public void moveBullets() {
         bulletInstances.removeIf(bullet -> !bullet.move());
+    }
+
+    public void removeBullet(IBullet bullet) {
+        if (bullet instanceof ProjectileBullet projectileBullet) {
+            projectileBulletInstances.remove(projectileBullet.getProjectile().getUniqueId());
+            projectileBullet.getProjectile().remove();
+        }
+
+        bulletInstances.remove(bullet);
     }
 }

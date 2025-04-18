@@ -1,8 +1,10 @@
 package fr.ninesliced.shotcave.object.weapon.projectile_gun;
 
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
@@ -10,7 +12,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Projectile;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 public class PotatoCannon extends ProjectileGun {
@@ -54,10 +55,10 @@ public class PotatoCannon extends ProjectileGun {
     }
 
     @Override
-    public ItemStack build() {
-        ItemStack itemStack = super.build();
+    public IWeaponObject build(IGame game) {
+        IWeaponObject itemStack = super.build(game);
 
-        DataContainer dataContainer = new DataContainer(itemStack);
+        DataContainer dataContainer = new DataContainer(itemStack.getItem());
         dataContainer.setDouble("special-shot-count", 1);
 
         return itemStack;

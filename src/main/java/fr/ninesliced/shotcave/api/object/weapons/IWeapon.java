@@ -2,13 +2,13 @@ package fr.ninesliced.shotcave.api.object.weapons;
 
 import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -46,7 +46,7 @@ public interface IWeapon extends IModuleContainer {
      //     IMPLEMENTATIONS     //
     /////////////////////////////
 
-    ItemStack build();
+    IWeaponObject build(IGame game);
     void initLore();
     void onMeleeAttack(@NotNull IGameEntity attacker, @Nullable IGameLivingEntity victim, double damage);
     double computeExtraDamage(IGameEntity attacker);

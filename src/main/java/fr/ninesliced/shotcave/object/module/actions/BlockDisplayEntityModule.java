@@ -1,8 +1,9 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
@@ -13,7 +14,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.util.Transformation;
 
-public class BlockDisplayEntityModule extends GameEntityModule {
+public class BlockDisplayEntityModule extends GameAction {
     private MaterialResult material;
     private Vector3fResult translation;
     private Vector3fResult scale;
@@ -34,8 +35,8 @@ public class BlockDisplayEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        if (!(event.getGameEntity().getEntity() instanceof BlockDisplay display))
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(object instanceof IGameEntity entity) || !(entity.getEntity() instanceof BlockDisplay display))
             return;
 
         display.setBlock(Bukkit.createBlockData(material.get(variablesPackage)));
@@ -49,10 +50,5 @@ public class BlockDisplayEntityModule extends GameEntityModule {
                 )
         );
         display.setVisibleByDefault(visible.get(variablesPackage));
-    }
-
-    @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        action(event, variablesPackage);
     }
 }

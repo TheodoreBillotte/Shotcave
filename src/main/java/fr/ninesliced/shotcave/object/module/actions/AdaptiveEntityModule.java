@@ -1,14 +1,14 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
 
-public class AdaptiveEntityModule extends GameEntityModule {
+public class AdaptiveEntityModule extends GameAction {
 
     private DoubleResult hp;
     private DoubleResult damage;
@@ -28,8 +28,8 @@ public class AdaptiveEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        if (!(event.getGameEntity() instanceof IGameLivingEntity living))
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(object instanceof IGameLivingEntity living))
             return;
 
         int playerMultiplicator = living.getGame().getPlayers().size() - 1;
@@ -44,10 +44,5 @@ public class AdaptiveEntityModule extends GameEntityModule {
         living.setDamage(living.getDamage() + (living.getDamage() * damage / 100 * playerMultiplicator));
         living.setSpeed(living.getSpeed() + (living.getSpeed() * speed / 100 * playerMultiplicator));
         living.updateName();
-    }
-
-    @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        action(event, variablesPackage);
     }
 }

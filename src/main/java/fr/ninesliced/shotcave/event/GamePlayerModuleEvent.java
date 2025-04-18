@@ -1,7 +1,6 @@
 package fr.ninesliced.shotcave.event;
 
 import fr.ninesliced.shotcave.api.event.player.*;
-import fr.ninesliced.shotcave.api.object.module.player.GamePlayerModule;
 import fr.ninesliced.shotcave.tool.ModuleUtil;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -10,57 +9,57 @@ public class GamePlayerModuleEvent implements Listener {
 
     @EventHandler
     public void onGamePlayerBuy(GamePlayerBuyEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onBuy);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerDrop(GamePlayerDropEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onDrop);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerPickUpCollectible(GamePlayerPickUpCollectibleEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onPickup);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerDeath(GamePlayerDeathEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onDeath);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerFaint(GamePlayerFaintEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onFaint);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerRevive(GamePlayerReviveEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onRevive);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerReviving(GamePlayerRevivingEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onReviving);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerKillGameLivingEntity(GamePlayerKillGameLivingEntityEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onKill);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerOpenDoor(GamePlayerOpenDoorEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onOpenDoor);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerOpenLootCrate(GamePlayerOpenLootCrateEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onOpenCrate);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGamePlayerShoot(GamePlayerShootEvent event) {
-        ModuleUtil.callModuleEvent(event, GamePlayerModule.class, GamePlayerModule::onShoot);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
 }

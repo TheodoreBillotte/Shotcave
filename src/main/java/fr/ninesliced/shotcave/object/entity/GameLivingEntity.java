@@ -13,8 +13,8 @@ import fr.ninesliced.shotcave.api.event.player.GamePlayerKillGameLivingEntityEve
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.ExtraDamageInfo;
-import fr.ninesliced.shotcave.api.object.IArmor;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -27,7 +27,6 @@ import fr.ninesliced.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
-import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
@@ -100,14 +99,14 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     private void initVariables() {
-        contextVariables.setValue("entity_health", () -> String.valueOf(this.getHealth()));
-        contextVariables.setValue("entity_max_health", () -> String.valueOf(this.getMaxHealth()));
-        contextVariables.setValue("entity_damage", () -> String.valueOf(this.getDamage()));
-        contextVariables.setValue("entity_speed", () -> String.valueOf(this.getSpeed()));
-        contextVariables.setValue("entity_knockback", () -> String.valueOf(this.getKnockback()));
-        contextVariables.setValue("entity_range", () -> String.valueOf(range));
-        contextVariables.setValue("entity_show_health", () -> String.valueOf(this.isShowHealth()));
-        contextVariables.setValue("entity_elements", () -> String.join(",", this.getElements().stream().map(Element::getName).toList()));
+        contextVariables.setString("entity_health", () -> String.valueOf(this.getHealth()));
+        contextVariables.setString("entity_max_health", () -> String.valueOf(this.getMaxHealth()));
+        contextVariables.setString("entity_damage", () -> String.valueOf(this.getDamage()));
+        contextVariables.setString("entity_speed", () -> String.valueOf(this.getSpeed()));
+        contextVariables.setString("entity_knockback", () -> String.valueOf(this.getKnockback()));
+        contextVariables.setString("entity_range", () -> String.valueOf(range));
+        contextVariables.setString("entity_show_health", () -> String.valueOf(this.isShowHealth()));
+        contextVariables.setString("entity_elements", () -> String.join(",", this.getElements().stream().map(Element::getName).toList()));
     }
 
     @Override
@@ -591,8 +590,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             if (living != null) {
                 // Revenge armor effects
                 this.applyRandomArmorRevengeEffects(living);
-                // Electric spark
-                this.applyRevengeShock(living);
 
                 // Armor thorns
                 double thornsPercentage = ArmorManager.getInstance().getThornsPercentage(this);
@@ -614,14 +611,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             float hitSoundPitch = 1.0f;
             if (isBonusDamage) hitSoundPitch = 1.4f;
             player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, hitSoundPitch);
-        }
-    }
-
-    private void applyRevengeShock(IGameLivingEntity gameAttacker) {
-        for (IArmor armor : getArmors()) {
-            if (armor.getRevengeShock() != null) {
-                armor.getRevengeShock().spawn(this, gameAttacker, null);
-            }
         }
     }
 
@@ -677,7 +666,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     private void applyRandomArmorRevengeEffects(IGameLivingEntity victim) {
         GameMath math = new GameMath(game.getRandom());
-        for (Armor armor: this.getArmors()) {
+        for (IArmorObject armor: this.getArmors()) {
             // TODO use probability directly in applyEffect
             for (GameEffectParameters effectParams: armor.getRevengeEffects()) {
                 if (math.randDoubleUnit() < effectParams.probability()) {
@@ -689,14 +678,14 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     @Override
-    public ArrayList<Armor> getArmors() {
-        ArrayList<Armor> armors = new ArrayList<>();
+    public List<IArmorObject> getArmors() {
+        List<IArmorObject> armors = new ArrayList<>();
         EntityEquipment equipment = getLivingEntity().getEquipment();
         if (equipment == null)
             return armors;
 
         for (ItemStack itemStack: equipment.getArmorContents()) {
-            Armor armor = ArmorManager.getInstance().getArmor(itemStack);
+            IArmorObject armor = ArmorManager.getInstance().getArmor(itemStack);
             if (armor != null) {
                 armors.add(armor);
             }

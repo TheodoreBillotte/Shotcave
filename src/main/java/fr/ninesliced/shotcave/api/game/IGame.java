@@ -1,10 +1,12 @@
 package fr.ninesliced.shotcave.api.game;
 
 import fr.ninesliced.shotcave.api.generation.MazeInfo;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.tool.Cuboidi;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.Recti;
@@ -15,6 +17,7 @@ import org.bukkit.boss.BossBar;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -26,7 +29,6 @@ public interface IGame {
     /////////////////////
 
     String getName();
-
 
     int getCurrentLevel();
     int getLevelSpawnedMobs();
@@ -73,6 +75,17 @@ public interface IGame {
     IGameEntity getEntity(UUID entityId);
     Collection<IGameEntity> getEntities();
     HashMap<UUID, IGameEntity> getEntitiesMap();
+
+    IArmorObject getArmor(UUID armorId);
+    IArmorObject getArmor(ItemStack itemStack);
+    Collection<IArmorObject> getArmors();
+    HashMap<UUID, IArmorObject> getArmorMap();
+
+    IWeaponObject getWeapon(UUID weaponId);
+    IWeaponObject getWeapon(ItemStack itemStack);
+    Collection<IWeaponObject> getWeapons();
+    HashMap<UUID, IWeaponObject> getWeaponMap();
+
     List<IGamePlayer> getPlayers();
     List<IGamePlayer> getSpectators();
 
@@ -115,6 +128,8 @@ public interface IGame {
     void removePlayer(Player player);
     void removeSpectator(Player player);
     void addEntity(IGameEntity entity);
+    void addArmor(IArmorObject armor);
+    void addWeapon(IWeaponObject weapon);
     void addAllEntities(List<? extends IGameEntity> entitiesList);
     void removeEntity(IGameEntity entity);
     void addMoney(int amount);

@@ -4,13 +4,13 @@ import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.IGameScoreboard;
-import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.manager.ArmorManager;
+import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
 import fr.ninesliced.shotcave.object.weapon.Gun;
@@ -414,8 +414,11 @@ public class TestCommand implements CommandExecutor, TabCompleter {
 
     private void cmdDropArmors(Player player, String[] args) {
         YamlConfiguration config = Configs.getConfig("armors");
+
+        IGame game = GameManager.getInstance().getGame(player);
+
         for (String id : Objects.requireNonNull(config).getKeys(false)) {
-            player.getWorld().dropItem(player.getLocation(), ArmorManager.getInstance().getArmor(id).build());
+            player.getWorld().dropItem(player.getLocation(), ArmorManager.getInstance().getArmor(id).build(game).getItem());
         }
     }
 

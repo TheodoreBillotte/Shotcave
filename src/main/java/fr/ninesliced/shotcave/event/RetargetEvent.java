@@ -45,7 +45,9 @@ public class RetargetEvent implements Listener {
         IGameEntity gameEntityTarget = event.getGame().getEntity(target);
 
         if (!(gameEntityTarget instanceof IGameEnemy)) {
-            mob.setTarget(GameUtil.getNearestAttackableEnemy(mob, gameEntity.getMobConfig().getRange()).getLivingEntity());
+            IGameEnemy enemy = GameUtil.getNearestAttackableEnemy(mob.getLocation(), gameEntity.getMobConfig().getRange());
+            if (enemy != null)
+                mob.setTarget(enemy.getLivingEntity());
         }
         if (mob.getTarget() == null && ally.getSummoner() != null) {
             mob.setTarget(ally.getSummoner().getLivingEntity());

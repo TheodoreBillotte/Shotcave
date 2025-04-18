@@ -2,6 +2,7 @@ package fr.ninesliced.shotcave.object.weapon.bullet;
 
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.object.GameObject;
 import fr.ninesliced.shotcave.variables.ContextVariables;
@@ -9,7 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.util.Vector;
 
-public abstract class Bullet extends GameObject {
+public abstract class Bullet extends GameObject implements IBullet {
     protected final World world;
     protected final Location bulletLoc;
     protected final Vector bulletDir;
@@ -32,26 +33,26 @@ public abstract class Bullet extends GameObject {
         this.shooter = shooter;
 
         this.context = new ContextVariables();
-        setBulletVariables(this.context, "bullet");
+        setVariables(this.context, "bullet");
     }
 
     public ContextVariables getContextVariables() {
         return this.context;
     }
 
-    public void setBulletVariables(ContextVariables contextVariables, String id) {
-        contextVariables.setValue(id + "_type", weapon.getCategory());
-        contextVariables.setValue(id + "_id", bulletConfig.getId());
+    public void setVariables(ContextVariables contextVariables, String id) {
+        contextVariables.setString(id + "_type", weapon.getCategory());
+        contextVariables.setString(id + "_id", bulletConfig.getId());
 
-        contextVariables.setValue(id + "_loc_x", () -> String.valueOf(bulletLoc.getX()));
-        contextVariables.setValue(id + "_loc_y", () -> String.valueOf(bulletLoc.getY()));
-        contextVariables.setValue(id + "_loc_z", () -> String.valueOf(bulletLoc.getZ()));
+        contextVariables.setString(id + "_loc_x", () -> String.valueOf(bulletLoc.getX()));
+        contextVariables.setString(id + "_loc_y", () -> String.valueOf(bulletLoc.getY()));
+        contextVariables.setString(id + "_loc_z", () -> String.valueOf(bulletLoc.getZ()));
 
-        contextVariables.setValue(id + "_dir_x", () -> String.valueOf(bulletDir.getX()));
-        contextVariables.setValue(id + "_dir_y", () -> String.valueOf(bulletDir.getY()));
-        contextVariables.setValue(id + "_dir_z", () -> String.valueOf(bulletDir.getZ()));
+        contextVariables.setString(id + "_dir_x", () -> String.valueOf(bulletDir.getX()));
+        contextVariables.setString(id + "_dir_y", () -> String.valueOf(bulletDir.getY()));
+        contextVariables.setString(id + "_dir_z", () -> String.valueOf(bulletDir.getZ()));
 
-        contextVariables.setValue(id + "_distance", () -> String.valueOf(distanceTravelled));
+        contextVariables.setString(id + "_distance", () -> String.valueOf(distanceTravelled));
     }
 
     public abstract boolean move();
@@ -60,7 +61,7 @@ public abstract class Bullet extends GameObject {
         return world;
     }
 
-    public Location getBulletLoc() {
+    public Location getLocation() {
         return bulletLoc;
     }
 

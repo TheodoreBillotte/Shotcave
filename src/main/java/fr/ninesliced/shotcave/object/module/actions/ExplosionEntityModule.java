@@ -1,7 +1,11 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.Explosion;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -9,7 +13,7 @@ import fr.ninesliced.shotcave.variables.types.BooleanResult;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
 import fr.ninesliced.shotcave.variables.types.GameEffectParameterListResult;
 
-public class ExplosionEntityModule extends GameEntityModule {
+public class ExplosionEntityModule extends GameAction {
     private DoubleResult range;
     private DoubleResult damage;
     private GameEffectParameterListResult effects;
@@ -30,8 +34,22 @@ public class ExplosionEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        Explosion explosion = new Explosion(event.getGame(), event.getGameEntity(), range.get(variablesPackage), damage.get(variablesPackage), playerFriendly.get(variablesPackage), effects.get(variablesPackage));
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        IGameEntity entity;
+        if (event instanceof GameEntityEvent entityEvent)
+            entity = entityEvent.getGameEntity();
+        else if (event instanceof GameBulletEvent bulletEvent)
+            entity = bulletEvent.getBullet().getShooter();
+        else return;
+
+        Explosion explosion = new Explosion(
+                event.getGame(),
+                entity,
+                range.get(variablesPackage),
+                damage.get(variablesPackage),
+                playerFriendly.get(variablesPackage),
+                effects.get(variablesPackage)
+        );
         explosion.spawn();
     }
 }

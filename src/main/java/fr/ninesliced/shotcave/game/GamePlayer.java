@@ -8,6 +8,7 @@ import fr.ninesliced.shotcave.api.event.player.GamePlayerReviveEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.PlayerState;
 import fr.ninesliced.shotcave.api.game.death.ICorpse;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
@@ -18,7 +19,6 @@ import fr.ninesliced.shotcave.game.death.CorpseSummoner;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
-import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
 import fr.ninesliced.shotcave.object.entity.GameAlly;
 import fr.ninesliced.shotcave.tool.EntityUtil;
@@ -340,7 +340,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     @Override
     public ItemStack swapArmor(ItemStack itemStack) throws CannotWearArmorException {
-        Armor armor = ArmorManager.getInstance().getArmor(itemStack);
+        IArmorObject armor = ArmorManager.getInstance().getArmor(itemStack);
         if (armor == null) {
             throw new CannotWearArmorException("Invalid armor");
         }
@@ -349,7 +349,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
     @Override
-    public ItemStack swapArmor(ItemStack itemStack, @NotNull Armor armor) throws CannotWearArmorException {
+    public ItemStack swapArmor(ItemStack itemStack, @NotNull IArmorObject armor) throws CannotWearArmorException {
         Player player = getPlayer();
         if (player == null)
             throw new CannotWearArmorException("Invalid player");

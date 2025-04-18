@@ -1,7 +1,9 @@
 package fr.ninesliced.shotcave.object.module.events.entity;
 
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGamePlayerEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
@@ -11,7 +13,7 @@ import fr.ninesliced.shotcave.variables.types.DoubleResult;
 
 import java.util.List;
 
-public class OnDamagePlayerEntityModule extends GameEntityModule {
+public class OnDamagePlayerEntityModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
     private BooleanResult cancel;
     private DoubleResult damage;
@@ -31,20 +33,23 @@ public class OnDamagePlayerEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event, VariablesPackage variablesPackage) {
-        event.setCancelled(cancel.get(variablesPackage));
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(event instanceof GameLivingEntityDamageGamePlayerEvent damageEvent))
+            return;
+
+        damageEvent.setCancelled(cancel.get(variablesPackage));
         double damage = this.damage.get(variablesPackage);
         if (damage > 0)
-            event.setDamage(damage);
+            damageEvent.setDamage(damage);
 
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setValue("event_damage", () -> String.valueOf(event.getDamage()));
-        contextVariables.setValue("event_cancel", () -> String.valueOf(event.isCancelled()));
-        if (event.getVictim() != null)
-            event.getVictim().setEntityVariables(contextVariables, "victim");
+        contextVariables.setString("event_damage", () -> String.valueOf(damageEvent.getDamage()));
+        contextVariables.setString("event_cancel", () -> String.valueOf(damageEvent.isCancelled()));
+        if (damageEvent.getVictim() != null)
+            damageEvent.getVictim().setVariables(contextVariables, "victim");
 
         variablesPackage.pushLocalVariable(contextVariables);
-        moduleContainer.action(event, variablesPackage);
+        moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
     }
 }

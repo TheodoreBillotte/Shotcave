@@ -1,12 +1,13 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.StringResult;
 
-public class VariableEntityModule extends GameEntityModule {
+public class VariableEntityModule extends GameAction {
     private StringResult name;
     private StringResult value;
 
@@ -23,11 +24,13 @@ public class VariableEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         String name = this.name.get(variablesPackage);
         String value = this.value.get(variablesPackage);
-        if (name == null || value == null) return;
 
-        event.getGameEntity().getContextVariables().setValue(name, value);
+        if (name == null || value == null)
+            return;
+
+        object.getContextVariables().setString(name, value);
     }
 }

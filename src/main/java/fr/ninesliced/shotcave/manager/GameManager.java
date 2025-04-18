@@ -2,14 +2,17 @@ package fr.ninesliced.shotcave.manager;
 
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.manager.IGameManager;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -121,5 +124,39 @@ public class GameManager implements IGameManager {
         if (getGameEntity(entity) instanceof IGameConfigurableEntity configurableEntity)
             return configurableEntity;
         return null;
+    }
+
+    public IArmorObject getArmorObject(ItemStack itemStack) {
+        if (itemStack == null)
+            return null;
+
+        DataContainer data = new DataContainer(itemStack);
+        String gameName = data.getString("game");
+
+        if (gameName == null)
+            return null;
+
+        IGame game = getGame(gameName);
+        if (game == null)
+            return null;
+
+        return game.getArmor(itemStack);
+    }
+
+    public IWeaponObject getWeaponObject(ItemStack itemStack) {
+        if (itemStack == null)
+            return null;
+
+        DataContainer data = new DataContainer(itemStack);
+        String gameName = data.getString("game");
+
+        if (gameName == null)
+            return null;
+
+        IGame game = getGame(gameName);
+        if (game == null)
+            return null;
+
+        return game.getWeapon(itemStack);
     }
 }

@@ -1,9 +1,9 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -13,7 +13,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.joml.Vector3d;
 
-public class OnGroundEntityModule extends GameEntityModule {
+public class OnGroundEntityModule extends GameAction {
     private Vector3dResult offset;
 
     public OnGroundEntityModule(ConfigurationContext section) {
@@ -27,20 +27,16 @@ public class OnGroundEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        IGameConfigurableEntity gameEntity = event.getGameEntity();
-        Entity entity = gameEntity.getEntity();
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(object instanceof IGameConfigurableEntity gameEntity))
+            return;
 
+        Entity entity = gameEntity.getEntity();
         Location sourceLoc = GameUtil.findLowestSolidBlock(entity.getLocation().clone());
         Vector3d offset = this.offset.get(variablesPackage);
         sourceLoc.add(offset.x, offset.y, offset.z);
         if (entity instanceof ItemDisplay display)
             display.setTeleportDuration(10);
         entity.teleport(sourceLoc);
-    }
-
-    @Override
-    public void onSpawn(GameEntitySpawnEvent event, VariablesPackage variablesPackage) {
-        action(event, variablesPackage);
     }
 }

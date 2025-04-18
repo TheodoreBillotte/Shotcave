@@ -2,7 +2,7 @@ default:
   properties:
     debug: "this is a test"
   on-travel:
-    broadcast: "test"
+    broadcast: "{bullet_distance}"
 
 test:
   properties:

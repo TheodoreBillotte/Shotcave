@@ -180,11 +180,14 @@ public class GameUtil {
         return inputLoc.clone().setDirection(direction);
     }
 
-    public static IGameAlly getNearestAttackableAlly(Entity entity, double range) {
+    public static IGameAlly getNearestAttackableAlly(Location loc, double range) {
         IGameAlly nearest = null;
         double nearestDist = Double.POSITIVE_INFINITY;
 
-        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+        if (loc.getWorld() == null)
+            return null;
+
+        for (Entity nearbyEnt: loc.getWorld().getNearbyEntities(loc, range, range, range)) {
             IGameLivingEntity nearbyGameEnt = GameManager.getInstance().getGameLivingEntity(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameAlly ally) || !ally.isAlive())
                 continue;
@@ -198,7 +201,7 @@ public class GameUtil {
                     continue;
             }
 
-            double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
+            double distSqr = nearbyEnt.getLocation().distanceSquared(loc);
 
             if (distSqr < nearestDist) {
                 nearest = ally;
@@ -208,10 +211,13 @@ public class GameUtil {
         return nearest;
     }
 
-    public static List<IGameAlly> getNearbyAllies(Entity entity, double range) {
+    public static List<IGameAlly> getNearbyAllies(Location loc, double range) {
         List<IGameAlly> nearby = new ArrayList<>();
 
-        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+        if (loc.getWorld() == null)
+            return nearby;
+
+        for (Entity nearbyEnt: loc.getWorld().getNearbyEntities(loc, range, range, range)) {
             IGameLivingEntity nearbyGameEnt = GameManager.getInstance().getGameLivingEntity(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameAlly ally) || !ally.isAlive())
                 continue;
@@ -230,11 +236,14 @@ public class GameUtil {
         return nearby;
     }
 
-    public static IGamePlayer getNearestGamePlayer(Entity entity, double range) {
+    public static IGamePlayer getNearestGamePlayer(Location loc, double range) {
         IGamePlayer nearest = null;
         double nearestDist = Double.POSITIVE_INFINITY;
 
-        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+        if (loc.getWorld() == null)
+            return null;
+
+        for (Entity nearbyEnt: loc.getWorld().getNearbyEntities(loc, range, range, range)) {
             IGameLivingEntity nearbyGameEnt = GameManager.getInstance().getGameLivingEntity(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGamePlayer player) || !player.isAlive())
                 continue;
@@ -244,7 +253,7 @@ public class GameUtil {
             ))
                 continue;
 
-            double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
+            double distSqr = nearbyEnt.getLocation().distanceSquared(loc);
 
             if (distSqr < nearestDist) {
                 nearest = player;
@@ -254,10 +263,13 @@ public class GameUtil {
         return nearest;
     }
 
-    public static List<IGamePlayer> getNearbyGamePlayers(Entity entity, double range) {
+    public static List<IGamePlayer> getNearbyGamePlayers(Location loc, double range) {
         List<IGamePlayer> nearby = new ArrayList<>();
 
-        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+        if (loc.getWorld() == null)
+            return nearby;
+
+        for (Entity nearbyEnt: loc.getWorld().getNearbyEntities(loc, range, range, range)) {
             IGameLivingEntity nearbyGameEnt = GameManager.getInstance().getGameLivingEntity(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGamePlayer player) || !player.isAlive())
                 continue;
@@ -272,10 +284,13 @@ public class GameUtil {
         return nearby;
     }
 
-    public static List<IGameEntity> getNearbyEntities(Entity entity, double range) {
+    public static List<IGameEntity> getNearbyEntities(Location loc, double range) {
         List<IGameEntity> nearby = new ArrayList<>();
 
-        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+        if (loc.getWorld() == null)
+            return nearby;
+
+        for (Entity nearbyEnt: loc.getWorld().getNearbyEntities(loc, range, range, range)) {
             IGameEntity nearbyGameEnt = GameManager.getInstance().getGameEntity(nearbyEnt);
             if (nearbyGameEnt == null)
                 continue;
@@ -285,17 +300,20 @@ public class GameUtil {
         return nearby;
     }
 
-    public static IGameEnemy getNearestAttackableEnemy(Entity entity, double range)
+    public static IGameEnemy getNearestAttackableEnemy(Location loc, double range)
     {
         IGameEnemy nearest = null;
         double nearestDist = Double.POSITIVE_INFINITY;
 
-        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+        if (loc.getWorld() == null)
+            return null;
+
+        for (Entity nearbyEnt: loc.getWorld().getNearbyEntities(loc, range, range, range)) {
             IGameLivingEntity nearbyGameEnt = GameManager.getInstance().getGameLivingEntity(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameEnemy enemy) || !nearbyGameEnt.isAlive())
                 continue;
 
-            double distSqr = nearbyEnt.getLocation().distanceSquared(entity.getLocation());
+            double distSqr = nearbyEnt.getLocation().distanceSquared(loc);
 
             if (distSqr < nearestDist) {
                 nearest = enemy;
@@ -305,10 +323,13 @@ public class GameUtil {
         return nearest;
     }
 
-    public static List<IGameEnemy> getNearbyEnemies(Entity entity, double range) {
+    public static List<IGameEnemy> getNearbyEnemies(Location loc, double range) {
         List<IGameEnemy> nearby = new ArrayList<>();
 
-        for (Entity nearbyEnt: entity.getNearbyEntities(range, range, range)) {
+        if (loc.getWorld() == null)
+            return nearby;
+
+        for (Entity nearbyEnt: loc.getWorld().getNearbyEntities(loc, range, range, range)) {
             IGameLivingEntity nearbyGameEnt = GameManager.getInstance().getGameLivingEntity(nearbyEnt);
             if (!(nearbyGameEnt instanceof IGameEnemy enemy) || !nearbyGameEnt.isAlive())
                 continue;

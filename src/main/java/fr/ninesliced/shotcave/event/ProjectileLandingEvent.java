@@ -8,11 +8,11 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
+import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
-import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -31,7 +31,7 @@ public class ProjectileLandingEvent implements Listener {
     @EventHandler
     public void onProjectileHit(ProjectileHitEvent event) {
         Projectile projectileEntity = event.getEntity();
-        Bullet bullet = BulletManager.getInstance().getBullet(projectileEntity.getUniqueId());
+        IBullet bullet = BulletManager.getInstance().getBullet(projectileEntity.getUniqueId());
 
         if (bullet == null)
             return;

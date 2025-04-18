@@ -1,8 +1,12 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.weapon.Gun;
 import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
 import fr.ninesliced.shotcave.tool.GameUtil;
@@ -17,7 +21,7 @@ import org.bukkit.entity.Mob;
 import org.bukkit.util.Vector;
 import org.joml.Vector3f;
 
-public class CircularShootEntityModule extends GameEntityModule {
+public class CircularShootEntityModule extends GameAction {
     private GunResult weapon = null;
     private DoubleResult range;
     private IntResult rays;
@@ -38,8 +42,21 @@ public class CircularShootEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        if (!(event.getGameEntity().getEntity() instanceof Mob mob)) return;
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        Location location;
+        IGameEntity shooter;
+
+        if (event instanceof GameEntityEvent entityEvent) {
+            if (entityEvent.getGameEntity().getEntity() instanceof Mob mob)
+                location = mob.getEyeLocation();
+            else
+                location = entityEvent.getGameEntity().getEntity().getLocation();
+            shooter = entityEvent.getGameEntity();
+        } else if (event instanceof GameBulletEvent bulletEvent) {
+            location = bulletEvent.getBullet().getLocation();
+            shooter = bulletEvent.getBullet().getShooter();
+        } else
+            return;
 
         Gun gun = (Gun) weapon.get(variablesPackage);
         if (gun == null)
@@ -51,17 +68,15 @@ public class CircularShootEntityModule extends GameEntityModule {
         else
             range = this.range.get(variablesPackage);
 
-        Location mobLocation = mob.getLocation().clone();
-        IGameLivingEntity target = GameUtil.getNearestAttackableAlly(mob, range);
+        location = location.clone();
+        IGameLivingEntity target = GameUtil.getNearestAttackableAlly(location, range);
         if (target == null) return;
-        mobLocation.add(offset.x, offset.y, offset.z);
+        location.add(offset.x, offset.y, offset.z);
         double step = Math.PI * 2 / rays.get(variablesPackage);
-
-        Location shootLocation = mob.getEyeLocation().clone().add(offset.x, offset.y, offset.z);
 
         for (double angle = 0; angle < Math.PI * 2; angle += step) {
             Vector shootDirection = new Vector(Math.cos(angle), 0, Math.sin(angle));
-            gun.shoot(event.getGameEntity(), shootLocation, shootDirection);
+            gun.shoot(shooter, location, shootDirection);
         }
     }
 }

@@ -1,6 +1,8 @@
 package fr.ninesliced.shotcave.tool;
 
 import fr.ninesliced.shotcave.api.object.IDataContainer;
+import fr.ninesliced.shotcave.variables.ContextVariables;
+import fr.ninesliced.shotcave.variables.VariableValue;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
@@ -223,11 +225,23 @@ public class EntityUtil {
         return true;
     }
 
-
     @Nullable
     public static Entity getEntityFromDataManager(IDataContainer dataContainer, String fieldName) {
         try {
             return Bukkit.getEntity(UUID.fromString(dataContainer.getString(fieldName)));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    @Nullable
+    public static Entity getEntityFromVariables(ContextVariables variables, String fieldName) {
+        VariableValue value = variables.getValue(fieldName);
+        if (value == null)
+            return null;
+
+        try {
+            return Bukkit.getEntity(UUID.fromString(value.getString()));
         } catch (Exception e) {
             return null;
         }

@@ -1,8 +1,10 @@
 package fr.ninesliced.shotcave.object.module.events.entity;
 
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.manager.EntityManager;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
@@ -12,7 +14,7 @@ import fr.ninesliced.shotcave.variables.types.BooleanResult;
 
 import java.util.List;
 
-public class OnRetargetEntityModule extends GameEntityModule {
+public class OnRetargetEntityModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
     private BooleanResult cancel;
 
@@ -30,17 +32,20 @@ public class OnRetargetEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {
-        event.setCancelled(cancel.get(variablesPackage));
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(event instanceof GameLivingEntityChangeTargetEvent targetEvent))
+            return;
+
+        targetEvent.setCancelled(cancel.get(variablesPackage));
 
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setValue("event_cancel", () -> String.valueOf(event.isCancelled()));
-        IGameLivingEntity target = EntityManager.getInstance().getGameLivingEntity(event.getTarget());
+        contextVariables.setString("event_cancel", () -> String.valueOf(targetEvent.isCancelled()));
+        IGameLivingEntity target = EntityManager.getInstance().getGameLivingEntity(targetEvent.getTarget());
         if (target != null)
-            target.setEntityVariables(contextVariables, "target");
+            target.setVariables(contextVariables, "target");
 
         variablesPackage.pushLocalVariable(contextVariables);
-        moduleContainer.action(event, variablesPackage);
+        moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
     }
 }

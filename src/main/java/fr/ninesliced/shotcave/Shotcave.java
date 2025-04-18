@@ -20,7 +20,6 @@ import fr.ninesliced.shotcave.manager.*;
 import fr.ninesliced.shotcave.object.module.*;
 import fr.ninesliced.shotcave.object.module.actions.*;
 import fr.ninesliced.shotcave.object.module.branches.*;
-import fr.ninesliced.shotcave.manager.LootCrateManager;
 import fr.ninesliced.shotcave.object.module.events.bullet.OnTravelBulletModule;
 import fr.ninesliced.shotcave.object.module.events.entity.*;
 import fr.ninesliced.shotcave.object.module.events.player.*;
@@ -185,7 +184,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("health-phases", HealthPhaseEntityModule.class);
         manager.addModule("branch", BranchEntityModule.class);
         manager.addModule("if", IfEntityModule.class);
-        manager.addModule("for", ForEntityModule.class);
+        manager.addModule("for", ForModule.class);
         manager.addModule("while", WhileEntityModule.class);
 
         // EVENTS
@@ -223,7 +222,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("size", SizeEntityModule.class);
         manager.addModule("color", ColorableEntityModule.class);
         manager.addModule("bee", BeeEntityModule.class);
-        manager.addModule("dolphin", DolphinEntityModule.class);
         manager.addModule("block-display", BlockDisplayEntityModule.class);
         manager.addModule("item-display", ItemDisplayEntityModule.class);
         manager.addModule("drop", DropEntityModule.class);

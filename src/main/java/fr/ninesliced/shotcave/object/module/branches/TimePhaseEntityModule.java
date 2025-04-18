@@ -1,11 +1,10 @@
 package fr.ninesliced.shotcave.object.module.branches;
 
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
-import fr.ninesliced.shotcave.api.object.IDataContainer;
-import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityUpdateModule;
+import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.tool.Tuple;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
@@ -15,9 +14,10 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TimePhaseEntityModule extends GameEntityUpdateModule {
+public class TimePhaseEntityModule extends GameAction implements IUpdateModule {
 
     private final String PHASE_PROPERTY = "time-phase";
+    private final String TIME_PROPERTY = "living-time-phase";
 
     private final List<Tuple<ConfigModuleContainer, Integer>> moduleContainers = new ArrayList<>();
 
@@ -49,80 +49,51 @@ public class TimePhaseEntityModule extends GameEntityUpdateModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        event.getGameEntity().getEntity().setTicksLived(1);
-        setPhase(data, 0);
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        if (!(event instanceof GameEntitySpawnEvent))
+            return;
 
-        moduleContainers.get(0).getA().action(event, variablesPackage);
+        setPhase(object, 0);
+        setLivingTime(object, 0);
+        moduleContainers.getFirst().getA().action(event, variablesPackage, object);
     }
 
     @Override
-    public void onUpdate(GameEntityEvent event, VariablesPackage variablesPackage) {
-        IGameConfigurableEntity gameEntity = event.getGameEntity();
-        IDataContainer data = gameEntity.getDataContainer();
-        int currentPhase = getPhase(data);
+    public void onUpdate(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        int currentPhase = getPhase(object);
         Tuple<ConfigModuleContainer, Integer> phase = this.moduleContainers.get(currentPhase);
 
-        if (gameEntity.getEntity().getTicksLived() % phase.getB() == 0) {
+        if (getLivingTime(object) == phase.getB()) {
             currentPhase = (currentPhase + 1) % moduleContainers.size();
-            setPhase(data, currentPhase);
-            moduleContainers.get(currentPhase).getA().action(event, variablesPackage);
+            setPhase(object, currentPhase);
+            setLivingTime(object, 0);
+            moduleContainers.get(currentPhase).getA().action(event, variablesPackage, object);
+        }
+    }
+
+    public int getPhase(IModularObject object) {
+        if (!object.getContextVariables().contains(PHASE_PROPERTY)) {
+            setPhase(object, 0);
+            return 0;
         }
 
-        moduleContainers.get(currentPhase).getA()
-                .getUpdateModules(GameEntityUpdateModule.class)
-                .forEach(m -> m.onUpdate(event, variablesPackage));
+        return Integer.parseInt(object.getContextVariables().getValue(PHASE_PROPERTY).getString());
     }
 
-    @Override
-    public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA()
-                .getModules(GameEntityModule.class)
-                .forEach(m -> m.onDamaged(event, variablesPackage));
+    public void setPhase(IModularObject object, int phase) {
+        object.getContextVariables().setString(PHASE_PROPERTY, String.valueOf(phase));
     }
 
-    @Override
-    public void onTargetChanged(GameLivingEntityChangeTargetEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA()
-                .getModules(GameEntityModule.class)
-                .forEach(m -> m.onTargetChanged(event, variablesPackage));
-    }
-
-    @Override
-    public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA()
-                .getModules(GameEntityModule.class)
-                .forEach(m -> m.onDeath(event, variablesPackage));
-    }
-
-    @Override
-    public void onDamagingGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA()
-                .getModules(GameEntityModule.class)
-                .forEach(m -> m.onDamagingGameLivingEntity(event, variablesPackage));
-    }
-
-    @Override
-    public void onDamagingGamePlayer(GameLivingEntityDamageGamePlayerEvent event, VariablesPackage variablesPackage) {
-        IDataContainer data = event.getGameEntity().getDataContainer();
-        moduleContainers.get(getPhase(data)).getA()
-                .getModules(GameEntityModule.class)
-                .forEach(m -> m.onDamagingGamePlayer(event, variablesPackage));
-    }
-
-    public int getPhase(IDataContainer data) {
-        if (!data.containsInt(PHASE_PROPERTY)) {
-            data.setInt(PHASE_PROPERTY, 0);
+    public int getLivingTime(IModularObject object) {
+        if (!object.getContextVariables().contains(TIME_PROPERTY)) {
+            object.getContextVariables().setString(TIME_PROPERTY, "0");
+            return 0;
         }
-        return data.getInt(PHASE_PROPERTY);
+
+        return Integer.parseInt(object.getContextVariables().getValue(TIME_PROPERTY).getString());
     }
 
-    public void setPhase(IDataContainer data, int phase) {
-        data.setInt(PHASE_PROPERTY, phase);
+    public void setLivingTime(IModularObject object, int time) {
+        object.getContextVariables().setString(TIME_PROPERTY, String.valueOf(time));
     }
 }

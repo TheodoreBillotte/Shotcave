@@ -3,8 +3,8 @@ package fr.ninesliced.shotcave.api.object.entity;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.PlayerState;
 import fr.ninesliced.shotcave.api.game.death.ICorpse;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.exception.CannotWearArmorException;
-import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
@@ -67,7 +67,7 @@ public interface IGamePlayer extends IGameAlly {
      */
     ItemStack swapArmor(ItemStack itemStack) throws CannotWearArmorException;
     // TODO: move these to igamelivingentity
-    ItemStack swapArmor(ItemStack itemStack, Armor armor) throws CannotWearArmorException;
+    ItemStack swapArmor(ItemStack itemStack, IArmorObject armor) throws CannotWearArmorException;
     void setArmor(ArmorSlot slot, ItemStack itemStack) throws CannotWearArmorException;
     ItemStack getArmor(ArmorSlot slot);
 }

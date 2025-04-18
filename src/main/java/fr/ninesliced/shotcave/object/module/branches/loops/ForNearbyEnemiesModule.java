@@ -1,19 +1,23 @@
 package fr.ninesliced.shotcave.object.module.branches.loops;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
+import org.bukkit.Location;
 
-public class ForNearbyAlliesEntityModule extends GameEntityModule {
+public class ForNearbyEnemiesModule extends GameAction {
     private DoubleResult range;
     private ConfigModuleContainer container;
 
-    public ForNearbyAlliesEntityModule(ConfigurationContext section) {
+    public ForNearbyEnemiesModule(ConfigurationContext section) {
         super(section);
     }
 
@@ -24,14 +28,21 @@ public class ForNearbyAlliesEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        Location location;
+        if (event instanceof GameEntityEvent entityEvent)
+            location = entityEvent.getGameEntity().getEntity().getLocation();
+        else if (event instanceof GameBulletEvent bulletEvent)
+            location = bulletEvent.getBullet().getLocation();
+        else return;
+
         double range = this.range.get(variablesPackage);
-        GameUtil.getNearbyAllies(event.getGameEntity().getEntity(), range).forEach(entity -> {
+        GameUtil.getNearbyEnemies(location, range).forEach(entity -> {
             ContextVariables entityVariables = new ContextVariables();
-            entity.setEntityVariables(entityVariables, "target");
+            entity.setVariables(entityVariables, "target");
 
             variablesPackage.pushLocalVariable(entityVariables);
-            container.action(event, variablesPackage);
+            container.action(event, variablesPackage, object);
             variablesPackage.popLocalVariable();
         });
     }

@@ -1,14 +1,17 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
 
-public class DamageEntityModule extends GameEntityModule {
+public class DamageEntityModule extends GameAction {
 
     private DoubleResult damage;
 
@@ -23,9 +26,14 @@ public class DamageEntityModule extends GameEntityModule {
     }
 
     @Override
-    public void action(GameEntityEvent event, VariablesPackage variablesPackage) {
-        if (!(event.getGameEntity() instanceof IGameLivingEntity livingEntity))
-            return;
+    public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
+        IGameLivingEntity livingEntity;
+
+        if (event instanceof GameEntityEvent entityEvent && entityEvent.getGameEntity() instanceof IGameLivingEntity entity) {
+            livingEntity = entity;
+        } else if (event instanceof GameBulletEvent bulletEvent && bulletEvent.getBullet().getShooter() instanceof IGameLivingEntity entity) {
+            livingEntity = entity;
+        } else return;
 
         livingEntity.damage(null, damage.get(variablesPackage), DamageReason.UNKNOWN);
     }

@@ -2,8 +2,6 @@ package fr.ninesliced.shotcave.event;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
-import fr.ninesliced.shotcave.api.object.module.entity.GameEntityModule;
-import fr.ninesliced.shotcave.api.object.module.entity.IGameEntityModule;
 import fr.ninesliced.shotcave.tool.ModuleUtil;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -12,32 +10,32 @@ public class GameEntityModuleEvent implements Listener {
 
     @EventHandler
     public void onGameEntitySpawn(GameEntitySpawnEvent event) {
-        ModuleUtil.callModuleEvent(event, IGameEntityModule.class, IGameEntityModule::onSpawn);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGameEntityDeath(GameLivingEntityDeathEvent event) {
-        ModuleUtil.callModuleEvent(event, IGameEntityModule.class, IGameEntityModule::onDeath);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGameEntityChangeTarget(GameLivingEntityChangeTargetEvent event) {
-        ModuleUtil.callModuleEvent(event, IGameEntityModule.class, IGameEntityModule::onTargetChanged);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGameEntityDamaged(GameLivingEntityDamagedEvent event) {
-        ModuleUtil.callModuleEvent(event, IGameEntityModule.class, IGameEntityModule::onDamaged);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGameEntityDamageGameLivingEntity(GameLivingEntityDamageGameLivingEntityEvent event) {
-        ModuleUtil.callModuleEvent(event, IGameEntityModule.class, IGameEntityModule::onDamagingGameLivingEntity);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
     @EventHandler
     public void onGameEntityDamageGamePlayer(GameLivingEntityDamageGamePlayerEvent event) {
-        ModuleUtil.callModuleEvent(event, IGameEntityModule.class, IGameEntityModule::onDamagingGamePlayer);
+        ModuleUtil.callEntityModuleEvent(event);
     }
 
 }

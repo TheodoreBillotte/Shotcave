@@ -1,6 +1,8 @@
 package fr.ninesliced.shotcave.command;
 
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
 import fr.ninesliced.shotcave.object.weapon.Weapon;
 import fr.ninesliced.shotcave.tool.Configs;
@@ -78,11 +80,14 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             commandSender.sendMessage("§cWeapon not found.");
             return false;
         }
-        target.getInventory().addItem(weapon.build());
+        IGame game = GameManager.getInstance().getGame(player);
+        target.getInventory().addItem(weapon.build(game).getItem());
         return true;
     }
 
     private void giveAllWeapons(Player player, String[] args) {
+        IGame game = GameManager.getInstance().getGame(player);
+
         YamlConfiguration config = Configs.getConfig("weapons");
         if (config == null) {
             player.sendMessage("§cNo weapons.yml file found.");
@@ -95,7 +100,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             if (configSection == null)
                 continue;
             Weapon weapon = WeaponConfigManager.getInstance().weapons.get(id);
-            player.getInventory().addItem(weapon.build());
+            player.getInventory().addItem(weapon.build(game).getItem());
         }
     }
 

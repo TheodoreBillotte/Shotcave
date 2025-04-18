@@ -6,6 +6,7 @@ import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.tool.Tuple;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -36,7 +37,7 @@ public class EffectEntityModule extends GameAction {
                 break;
             }
 
-            PotionEffectType type = PotionEffectType.getByName(effectName);
+            PotionEffectType type = GameUtil.getPotionEffectType(effectName);
             if (type == null) continue;
 
             effects.add(new Tuple<>(type, section.getInt(effectName, 0)));

@@ -31,6 +31,7 @@ public class Level implements ILevel {
     private final List<IMobConfig> boss = new ArrayList<>();
     private final long worldTime;
     private final Material[] dungeonBlocks;
+    @SuppressWarnings("unchecked")
     private final List<IRoom>[] rooms = new List[RoomType.values().length];
     private final WallPattern wallPattern;
     private final PerlinNoiseGenerator noiseGenerator;

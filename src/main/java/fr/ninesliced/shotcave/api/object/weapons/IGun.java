@@ -37,5 +37,4 @@ public interface IGun extends IWeapon {
     void shootBullet(IGameEntity shooter, Location location, Vector direction);
     void playShootSound(Location location, ItemStack itemStack);
     void update(ItemStack itemStack);
-
 }

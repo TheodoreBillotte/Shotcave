@@ -51,6 +51,7 @@ public class Ricochet {
 
         int maxDistIndex = 0;
         int numberOfElementsInList = 0;
+        @SuppressWarnings("unchecked")
         Tuple<Double, IGameEnemy>[] nearList = new Tuple[ricochetNumber];
         double range = ricochetRange;
 

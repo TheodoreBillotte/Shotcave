@@ -1,6 +1,9 @@
 package fr.ninesliced.shotcave.variables.types;
 
+import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -18,7 +21,7 @@ public class SoundResult {
         if (result == null)
             return defaultValue;
         try {
-            return Sound.valueOf(result);
+            return GameUtil.getSound(result);
         } catch (Exception ignored) {
             return defaultValue;
         }

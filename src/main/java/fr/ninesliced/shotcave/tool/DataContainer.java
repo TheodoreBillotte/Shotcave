@@ -16,7 +16,6 @@ import java.util.Collection;
 import java.util.List;
 
 public class DataContainer implements IDataContainer {
-
     private TileState tile;
     private PersistentDataContainer container;
     private ItemStack is;
@@ -123,15 +122,8 @@ public class DataContainer implements IDataContainer {
         return string.split("\\$");
     }
 
-    public DataContainer getDataContainer(String data) {
+    public IDataContainer getDataContainer(String data) {
         return new DataContainer(get(data, PersistentDataType.TAG_CONTAINER));
-    }
-
-    public List<IDataContainer> getDataContainerArray(String data) {
-        PersistentDataContainer[] persistentDataContainers = get(data, PersistentDataType.TAG_CONTAINER_ARRAY);
-        return Arrays.stream(persistentDataContainers).map(
-                persistentDataContainer -> (IDataContainer) new DataContainer(persistentDataContainer)
-        ).toList();
     }
 
     @Override
@@ -175,16 +167,10 @@ public class DataContainer implements IDataContainer {
         return getStringArray(data);
     }
 
-    public DataContainer getDataContainer(String data, DataContainer defaultValue) {
+    public IDataContainer getDataContainer(String data, DataContainer defaultValue) {
         if (!containsDataContainer(data))
             return defaultValue;
         return getDataContainer(data);
-    }
-
-    public List<IDataContainer> getDataContainerArray(String data, List<IDataContainer> defaultValue) {
-        if (!containsDataContainerArray(data))
-            return defaultValue;
-        return getDataContainerArray(data);
     }
 
     public boolean getBoolean(String data, boolean defaultValue) {
@@ -237,12 +223,6 @@ public class DataContainer implements IDataContainer {
         set(data, PersistentDataType.TAG_CONTAINER, value.getContainer());
     }
 
-    public void setDataContainerArray(String data, Collection<IDataContainer> values) {
-        // "This is so much verbose that is hurts me inside." – Natix, from StackOverflow
-        PersistentDataContainer[] persistentDataContainers = (PersistentDataContainer[]) values.stream().map(IDataContainer::getContainer).toArray();
-        set(data, PersistentDataType.TAG_CONTAINER_ARRAY, persistentDataContainers);
-    }
-
     // CONTAINS
 
     public boolean containsInt(String name) {
@@ -275,10 +255,6 @@ public class DataContainer implements IDataContainer {
 
     public boolean containsDataContainer(String name) {
         return contains(name, PersistentDataType.TAG_CONTAINER);
-    }
-
-    public boolean containsDataContainerArray(String name) {
-        return contains(name, PersistentDataType.TAG_CONTAINER_ARRAY);
     }
 
     ////

@@ -22,7 +22,6 @@ public interface IDataContainer {
     String[] getStringArray(String data);
     boolean getBoolean(String data);
     IDataContainer getDataContainer(String data);
-    List<IDataContainer> getDataContainerArray(String data);
     PersistentDataContainer getContainer();
 
     boolean isInStringArray(String data, String value);
@@ -41,7 +40,6 @@ public interface IDataContainer {
     void setStringArray(String data, Collection<String> value);
     void setBoolean(String data, boolean value);
     void setDataContainer(String data, IDataContainer value);
-    void setDataContainerArray(String data, Collection<IDataContainer> values);
 
 
 
@@ -61,5 +59,4 @@ public interface IDataContainer {
     boolean containsString(String data);
     boolean containsStringArray(String data);
     boolean containsBoolean(String data);
-    boolean containsDataContainerArray(String name);
 }

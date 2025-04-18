@@ -12,9 +12,11 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.StringUtil;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.Nls;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -446,5 +448,28 @@ public class GameUtil {
                     Sound.ITEM_ARMOR_EQUIP_NETHERITE;
             default -> Sound.ITEM_ARMOR_EQUIP_LEATHER;
         };
+    }
+
+    @Nullable
+    public static Sound getSound(String sound) {
+        return Registry.SOUNDS.get(NamespacedKey.minecraft(sound));
+    }
+
+    @Nullable
+    public static Enchantment getEnchantment(String enchantment) {
+        NamespacedKey key = NamespacedKey.fromString(enchantment);
+        if (key == null)
+            return null;
+
+        return Registry.ENCHANTMENT.get(key);
+    }
+
+    @Nullable
+    public static PotionEffectType getPotionEffectType(String potionEffect) {
+        NamespacedKey key = NamespacedKey.fromString(potionEffect);
+        if (key == null)
+            return null;
+
+        return Registry.EFFECT.get(key);
     }
 }

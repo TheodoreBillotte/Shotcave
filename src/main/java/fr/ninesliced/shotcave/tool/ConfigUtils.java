@@ -126,7 +126,7 @@ public class ConfigUtils {
         boolean isEffectAmbient = config.getBoolean("ambient", false);
         boolean isEffectShowParticle = config.getBoolean("particles", false);
 
-        PotionEffectType effectType = PotionEffectType.getByName(effectName);
+        PotionEffectType effectType = GameUtil.getPotionEffectType(effectName);
         if (effectType == null) {
             LoggerUtil.warning("GameUtil.newPotionEffect: no PotionEffectType found with name '" + effectName + "'.");
             return null;

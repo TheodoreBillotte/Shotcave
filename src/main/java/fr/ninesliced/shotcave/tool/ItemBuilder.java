@@ -1,10 +1,7 @@
 package fr.ninesliced.shotcave.tool;
 
 import fr.ninesliced.shotcave.Shotcave;
-import org.bukkit.Bukkit;
-import org.bukkit.Color;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
+import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.ConfigurationSection;
@@ -12,12 +9,14 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ArmorMeta;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.inventory.meta.LeatherArmorMeta;
-import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.inventory.meta.*;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
+import org.bukkit.profile.PlayerProfile;
+import org.bukkit.profile.PlayerTextures;
 
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URL;
 import java.util.*;
 
 public class ItemBuilder {
@@ -123,7 +122,7 @@ public class ItemBuilder {
         if (section.contains("enchantments")) {
             for (String enchant : Objects.requireNonNull(section.getConfigurationSection("enchantments")).getKeys(false)) {
                 int level = section.getInt("enchantments." + enchant);
-                enchants.put(Enchantment.getByName(enchant), level);
+                enchants.put(GameUtil.getEnchantment(enchant), level);
             }
         }
 
@@ -134,21 +133,30 @@ public class ItemBuilder {
             durability = (short) section.getInt("durability");
     }
 
-    public static ItemStack getCustomHead(String skullOwnerData) {
-        return getCustomHead(skullOwnerData, "Player Head");
+    public static ItemStack getCustomHead(String textureUrl) {
+        return getCustomHead(textureUrl, "Player Head");
     }
 
-    public static ItemStack getCustomHead(String skullOwnerData, String name) {//}, List<String> lore) {
-        // https://www.spigotmc.org/threads/custom-player-heads.553341/
-//        if (lore == null)
-//            lore = new ArrayList<>();
+    public static ItemStack getCustomHead(String textureUrl, String displayName) {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-        head = Bukkit.getUnsafe().modifyItemStack(head, "{display:{Name:\"{\\\"text\\\":\\\"" + name + "\\\"}\"},SkullOwner:{" + skullOwnerData + "}");
-        ItemMeta meta = head.getItemMeta();
+        SkullMeta meta = (SkullMeta) head.getItemMeta();
         if (meta == null)
             return null;
-        meta.setDisplayName(name);
-//        meta.setLore(lore);
+
+        PlayerProfile profile = Bukkit.createPlayerProfile(UUID.randomUUID());
+
+        PlayerTextures textures = profile.getTextures();
+        try {
+            URL url = URI.create(textureUrl).toURL();
+            textures.setSkin(url);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException("Invalid texture URL: " + textureUrl, e);
+        }
+        profile.setTextures(textures);
+
+        meta.setDisplayName(displayName);
+        meta.setOwnerProfile(profile);
+
         head.setItemMeta(meta);
         return head;
     }
@@ -168,10 +176,12 @@ public class ItemBuilder {
             item = SkullCreator.itemFromBase64(section.getString("head-base64"));
         }
 
-        item.setDurability(durability);
         item.setAmount(amount);
         ItemMeta meta = item.getItemMeta();
         assert meta != null;
+        if (meta instanceof Damageable damageable)
+            damageable.setDamage(durability);
+
         meta.setUnbreakable(unbreakable);
         meta.setDisplayName(name);
         meta.setLore(lore);
@@ -262,9 +272,12 @@ public class ItemBuilder {
         for (ItemFlag flag : flags)
             meta.addItemFlags(flag);
 
-        if (material == Material.PLAYER_HEAD && meta instanceof SkullMeta) {
+        if (material == Material.PLAYER_HEAD && meta instanceof SkullMeta skullMeta) {
             if (section.contains("skull-owner")) {
-                ((SkullMeta) meta).setOwner(section.getString("skull-owner"));
+                String ownerName = section.getString("skull-owner", "");
+                @SuppressWarnings("deprecation")
+                OfflinePlayer owner = Bukkit.getOfflinePlayer(ownerName);
+                skullMeta.setOwningPlayer(owner);
             }
         }
 

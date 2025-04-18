@@ -46,11 +46,7 @@ public class SkullCreator {
     public static ItemStack createSkull() {
         checkLegacy();
 
-        try {
-            return new ItemStack(Material.valueOf("PLAYER_HEAD"));
-        } catch (IllegalArgumentException e) {
-            return new ItemStack(Material.valueOf("SKULL_ITEM"), 1, (byte) 3);
-        }
+        return new ItemStack(Material.PLAYER_HEAD);
     }
 
     /**
@@ -60,6 +56,7 @@ public class SkullCreator {
      * @return The head of the Player.
      * @deprecated names don't make for good identifiers.
      */
+    @Deprecated
     public static ItemStack itemFromName(String name) {
         return itemWithName(createSkull(), name);
     }
@@ -235,14 +232,7 @@ public class SkullCreator {
     private static void setToSkull(Block block) {
         checkLegacy();
 
-        try {
-            block.setType(Material.valueOf("PLAYER_HEAD"), false);
-        } catch (IllegalArgumentException e) {
-            block.setType(Material.valueOf("SKULL"), false);
-            Skull state = (Skull) block.getState();
-            state.setSkullType(SkullType.PLAYER);
-            state.update(false, false);
-        }
+        block.setType(Material.valueOf("PLAYER_HEAD"), false);
     }
 
     private static void notNull(Object o, String name) {
@@ -282,7 +272,7 @@ public class SkullCreator {
             }
             blockProfileField.set(block, makeProfile(b64));
         } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
+            Bukkit.getLogger().warning(e.getMessage());
         }
     }
 
@@ -304,7 +294,7 @@ public class SkullCreator {
                 metaProfileField.set(meta, makeProfile(b64));
 
             } catch (NoSuchFieldException | IllegalAccessException ex2) {
-                ex2.printStackTrace();
+                Bukkit.getLogger().warning(ex2.getMessage());
             }
         }
     }

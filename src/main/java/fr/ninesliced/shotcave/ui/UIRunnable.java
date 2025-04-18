@@ -55,19 +55,19 @@ public class UIRunnable extends BukkitRunnable {
             // Print hotbar text
             player.spigot().sendMessage(
                     ChatMessageType.ACTION_BAR,
-                    TextComponent.fromLegacyText(message.toString())
+                    TextComponent.fromLegacy(message.toString())
             );
 
             // Message overwrite for important actions
             if (gamePlayer.isDead())
-                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.you-are-ghost")));
+                player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(Text.get("game.you-are-ghost")));
 
             int ammo = Gun.getAmmo(gamePlayer);
             if (ammo != -1) {
                 if (ammo == 0) {
-                    player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.ammo-none")));
+                    player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(Text.get("game.ammo-none")));
                 } else if (ammo <= Gun.LOW_AMMO_PERCENTAGE) {
-                    player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.get("game.ammo-low")));
+                    player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(Text.get("game.ammo-low")));
                 }
             }
 

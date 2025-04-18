@@ -952,20 +952,12 @@ public abstract class Laser {
 
         public static Object createPacketTeamCreate(String teamName, UUID... entities) throws ReflectiveOperationException {
             Object packet;
-            if (version < 17) {
-                packet = packetTeam.newInstance();
-                setField(packet, "a", teamName);
-                setField(packet, "i", 0);
-                setField(packet, "f", "never");
-                Collection<String> players = (Collection<String>) getField(packetTeam, "h", packet);
-                for (UUID entity : entities) players.add(entity.toString());
-            }else {
-                Object team = createTeam.newInstance(createScoreboard.newInstance(), teamName);
-                setTeamPush.invoke(team, pushNever);
-                Collection<String> players = (Collection<String>) getTeamPlayers.invoke(team);
-                for (UUID entity : entities) players.add(entity.toString());
-                packet = createTeamPacket.invoke(null, team, true);
-            }
+            Object team = createTeam.newInstance(createScoreboard.newInstance(), teamName);
+            setTeamPush.invoke(team, pushNever);
+            @SuppressWarnings("unchecked")
+            Collection<String> players = (Collection<String>) getTeamPlayers.invoke(team);
+            for (UUID entity : entities) players.add(entity.toString());
+            packet = createTeamPacket.invoke(null, team, true);
             return packet;
         }
 

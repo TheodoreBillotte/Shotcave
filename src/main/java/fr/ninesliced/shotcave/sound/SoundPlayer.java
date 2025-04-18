@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.sound;
 
 import fr.ninesliced.shotcave.api.object.sounds.ISoundPlayer;
+import fr.ninesliced.shotcave.tool.GameUtil;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.World;
@@ -37,14 +38,14 @@ public class SoundPlayer implements ISoundPlayer {
     }
 
     public SoundPlayer(String soundName, double volume, double pitch, double randomOffset) {
-        this.sound = Sound.valueOf(soundName.toUpperCase());
+        this.sound = GameUtil.getSound(soundName.toUpperCase());
         this.volume = volume;
         this.pitch = pitch;
         this.randomOffset = randomOffset;
     }
 
     public SoundPlayer(String soundName) {
-        this.sound = Sound.valueOf(soundName.toUpperCase());
+        this.sound = GameUtil.getSound(soundName.toUpperCase());
         this.volume = 1.0;
         this.pitch = 1.0;
         this.randomOffset = 0.0;
@@ -57,7 +58,7 @@ public class SoundPlayer implements ISoundPlayer {
             this.pitch = 1.0f;
             this.randomOffset = 0.0f;
         } else {
-            this.sound = Sound.valueOf(configSection.getString("name", "ENTITY_CAT_AMBIENT").toUpperCase());
+            this.sound = GameUtil.getSound(configSection.getString("name", "ENTITY_CAT_AMBIENT").toUpperCase());
             this.volume = configSection.getDouble("volume", 1.0);
             this.pitch = configSection.getDouble("pitch", 1.0);
             this.randomOffset = configSection.getDouble("random-offset", 0.0);
@@ -66,7 +67,7 @@ public class SoundPlayer implements ISoundPlayer {
     }
 
     public SoundPlayer(ConfigurationSection configSection, String defName, double defVolume, double defPitch, double defRandomOffset) {
-        this.sound = Sound.valueOf(configSection.getString("name", defName).toUpperCase());
+        this.sound = GameUtil.getSound(configSection.getString("name", defName).toUpperCase());
         this.volume = configSection.getDouble("volume", defVolume);
         this.pitch = configSection.getDouble("pitch", defPitch);
         this.randomOffset = configSection.getDouble("random-offset", defRandomOffset);

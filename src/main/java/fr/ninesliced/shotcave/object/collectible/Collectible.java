@@ -161,7 +161,7 @@ public abstract class Collectible implements ICollectible {
             LoggerUtil.warning("Collectible.getAmount: attempt to get amount of non-collectible");
             return -1;
         }
-        return data.getInt("amount") * item.getItemStack().getAmount();
+        return data.getInt("amount", 1) * item.getItemStack().getAmount();
     }
 
     /**

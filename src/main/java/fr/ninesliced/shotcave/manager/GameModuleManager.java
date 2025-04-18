@@ -51,7 +51,7 @@ public class GameModuleManager implements IGameModuleManager {
                 continue;
             }
 
-            ConfigurationSection section = container.getSection().getConfigurationSection(name);
+            ConfigurationSection section = container.getSection().getConfigurationSection(name + ".module");
             GameAction moduleInstance = getModule(name, section != null ? section : container.getSection());
 
             if (moduleInstance == null)

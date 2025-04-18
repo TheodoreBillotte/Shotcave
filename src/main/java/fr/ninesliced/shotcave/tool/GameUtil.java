@@ -452,12 +452,12 @@ public class GameUtil {
 
     @Nullable
     public static Sound getSound(String sound) {
-        return Registry.SOUNDS.get(NamespacedKey.minecraft(sound));
+        return Registry.SOUNDS.get(NamespacedKey.minecraft(sound.toLowerCase(Locale.ROOT)));
     }
 
     @Nullable
     public static Enchantment getEnchantment(String enchantment) {
-        NamespacedKey key = NamespacedKey.fromString(enchantment);
+        NamespacedKey key = NamespacedKey.fromString(enchantment.toLowerCase(Locale.ROOT));
         if (key == null)
             return null;
 
@@ -466,7 +466,7 @@ public class GameUtil {
 
     @Nullable
     public static PotionEffectType getPotionEffectType(String potionEffect) {
-        NamespacedKey key = NamespacedKey.fromString(potionEffect);
+        NamespacedKey key = NamespacedKey.fromString(potionEffect.toLowerCase(Locale.ROOT));
         if (key == null)
             return null;
 

@@ -8,10 +8,12 @@ Dummy:
   is-enemy: true
   loot-id: loot-generic
   is-headshottable: true
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: ZombieMinerHead
+  modules:
+    on-spawn:
+      equipment:
+        helmet:
+          type: ARMOR
+          armor-type: ZombieMinerHead
 
 ################ Coal Mine ################
 
@@ -25,25 +27,27 @@ MinerZombie:
   is-enemy: true
   loot-id: loot-miner-zombie
   is-headshottable: true
-  equipment:
-    main:
-      type: ITEM
-      material: STONE_PICKAXE
-    offhand:
-      type: ITEM
-      material: TORCH
-    helmet:
-      type: ARMOR
-      armor-type: ZombieMinerHead
-    chestplate:
-      type: ARMOR
-      armor-type: MinerChestplate
-    leggings:
-      type: ARMOR
-      armor-type: MinerLeggings
-    boots:
-      type: ARMOR
-      armor-type: MinerBoots
+  modules:
+    on-spawn:
+      equipment:
+        main:
+          type: ITEM
+          material: STONE_PICKAXE
+        offhand:
+          type: ITEM
+          material: TORCH
+        helmet:
+          type: ARMOR
+          armor-type: ZombieMinerHead
+        chestplate:
+          type: ARMOR
+          armor-type: MinerChestplate
+        leggings:
+          type: ARMOR
+          armor-type: MinerLeggings
+        boots:
+          type: ARMOR
+          armor-type: MinerBoots
 
 AngryMinerZombie:
   hp: 15
@@ -55,25 +59,27 @@ AngryMinerZombie:
   is-enemy: true
   loot-id: loot-miner-zombie
   is-headshottable: true
-  equipment:
-    main:
-      type: ITEM
-      material: IRON_PICKAXE
-    offhand:
-      type: ITEM
-      material: REDSTONE_TORCH
-    helmet:
-      type: ARMOR
-      armor-type: AngryZombieMinerHead
-    chestplate:
-      type: ARMOR
-      armor-type: MinerChestplate
-    leggings:
-      type: ARMOR
-      armor-type: MinerLeggings
-    boots:
-      type: ARMOR
-      armor-type: MinerBoots
+  modules:
+    on-spawn:
+      equipment:
+        main:
+          type: ITEM
+          material: IRON_PICKAXE
+        offhand:
+          type: ITEM
+          material: REDSTONE_TORCH
+        helmet:
+          type: ARMOR
+          armor-type: AngryZombieMinerHead
+        chestplate:
+          type: ARMOR
+          armor-type: MinerChestplate
+        leggings:
+          type: ARMOR
+          armor-type: MinerLeggings
+        boots:
+          type: ARMOR
+          armor-type: MinerBoots
 
 TNTZombie:
   hp: 20
@@ -82,43 +88,44 @@ TNTZombie:
   knockback: 0.3
   is-headshottable: true
   elements: [tnt]
-  on-spawn:
-    var:
-      name: "exploded"
-      value: "false"
-  on-death:
-    if:
-      condition: '"{exploded}" == "false"'
-      then:
+  modules:
+    - on-spawn:
         var:
           name: "exploded"
-          value: "true"
-        explosion:
-          player-friendly: false
-          damage: 10
-          range: 5
-  on-damaged:
-    if:
-      condition: '"{event_reason}" == "EXPLOSION" || "{event_reason}" == "FIRE"'
-      then:
-        kill:
-          killer: '"{damager_uuid}"'
-          reason: "EXPLOSION"
+          value: "false"
+        equipment:
+          helmet:
+            type: ARMOR
+            armor-type: TNTHead
+          chestplate:
+            type: ARMOR
+            armor-type: TNTChestplate
+          leggings:
+            type: ARMOR
+            armor-type: TNTLeggings
+          boots:
+            type: ARMOR
+            armor-type: TNTBoots
+    - on-death:
+        if:
+          condition: '"{exploded}" == "false"'
+          then:
+            - var:
+                name: "exploded"
+                value: "true"
+            - explosion:
+                player-friendly: false
+                damage: 10
+                range: 5
+    - on-damaged:
+        if:
+          condition: '"{event_reason}" == "EXPLOSION" || "{event_reason}" == "FIRE"'
+          then:
+            - kill:
+                killer: '"{damager_uuid}"'
+                reason: "EXPLOSION"
   entity-type: ZOMBIE
   loot-id: empty
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: TNTHead
-    chestplate:
-      type: ARMOR
-      armor-type: TNTChestplate
-    leggings:
-      type: ARMOR
-      armor-type: TNTLeggings
-    boots:
-      type: ARMOR
-      armor-type: TNTBoots
 
 # ExplosivePufferfish:
 #   hp: 20
@@ -168,22 +175,24 @@ MinerSkeleton:
   icon:
     type: ITEM
     material: SKELETON_SKULL
-  equipment:
-    main:
-      type: ITEM
-      material: STONE_SHOVEL
-    offhand:
-      type: ITEM
-      material: BRICK
-    chestplate:
-      type: ARMOR
-      armor-type: HighVisChestplate
-    leggings:
-      type: ARMOR
-      armor-type: HighVisLeggings
-    boots:
-      type: ARMOR
-      armor-type: HighVisBoots
+  modules:
+    on-spawn:
+      equipment:
+        main:
+          type: ITEM
+          material: STONE_SHOVEL
+        offhand:
+          type: ITEM
+          material: BRICK
+        chestplate:
+          type: ARMOR
+          armor-type: HighVisChestplate
+        leggings:
+          type: ARMOR
+          armor-type: HighVisLeggings
+        boots:
+          type: ARMOR
+          armor-type: HighVisBoots
 
 AngryMinerSkeleton:
   hp: 35
@@ -199,22 +208,24 @@ AngryMinerSkeleton:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 78ddf76e555dd5c4aa8a0a5fc584520cd63d489c253de969f7f22f85a9a2d56
-  equipment:
-    main:
-      type: ITEM
-      material: IRON_SHOVEL
-    offhand:
-      type: ITEM
-      material: NETHER_BRICK
-    chestplate:
-      type: ARMOR
-      armor-type: HighVisChestplate
-    leggings:
-      type: ARMOR
-      armor-type: HighVisLeggings
-    boots:
-      type: ARMOR
-      armor-type: HighVisBoots
+  modules:
+    on-spawn:
+      equipment:
+        main:
+          type: ITEM
+          material: IRON_SHOVEL
+        offhand:
+          type: ITEM
+          material: NETHER_BRICK
+        chestplate:
+          type: ARMOR
+          armor-type: HighVisChestplate
+        leggings:
+          type: ARMOR
+          armor-type: HighVisLeggings
+        boots:
+          type: ARMOR
+          armor-type: HighVisBoots
 
 Rookie:
   hp: 200
@@ -226,19 +237,21 @@ Rookie:
   is-enemy: true
   is-headshottable: true
   loot-id: random-rookie-armor
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: RookieHelmet
-    chestplate:
-      type: ARMOR
-      armor-type: RookieChestplate
-    leggings:
-      type: ARMOR
-      armor-type: RookieLeggings
-    boots:
-      type: ARMOR
-      armor-type: RookieBoots
+  modules:
+    on-spawn:
+      equipment:
+        helmet:
+          type: ARMOR
+          armor-type: RookieHelmet
+        chestplate:
+          type: ARMOR
+          armor-type: RookieChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RookieLeggings
+        boots:
+          type: ARMOR
+          armor-type: RookieBoots
 
 BabySpider:
   hp: 4
@@ -267,10 +280,11 @@ MotherSpider:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  on-death:
-    spawn:
-      mob-id: BabySpider
-      amount: "{rng_3,5}"
+  modules:
+    on-death:
+      spawn:
+        mob-id: BabySpider
+        amount: "{rng_3,5}"
 
   icon:
     type: ITEM
@@ -294,24 +308,26 @@ ShulkerHead:
   is-headshottable: true
   requires-headshot: true
   head-size: 0.70 # 0.25
-  on-update:
-    cooldown: 5
-    particle:
-      type: END_ROD
-      offset:
-        x: 0
-        y: 0.5
-        z: 0
-      location:
-        x: 0
-        y: 0.5
-        z: 0
-      count: 7
-  equipment:
-    helmet:
-      type: ITEM
-      material: PLAYER_HEAD
-      head-url: http://textures.minecraft.net/texture/f8c9657d237773c3596e2c743c94a5be3849ebc28e1d4667b7accd93a48b04ab
+  modules:
+    on-update:
+      cooldown: 5
+      particle:
+        type: END_ROD
+        offset:
+          x: 0
+          y: 0.5
+          z: 0
+        location:
+          x: 0
+          y: 0.5
+          z: 0
+        count: 7
+    on-spawn:
+      equipment:
+        helmet:
+          type: ITEM
+          material: PLAYER_HEAD
+          head-url: http://textures.minecraft.net/texture/f8c9657d237773c3596e2c743c94a5be3849ebc28e1d4667b7accd93a48b04ab
 
 ShulkerEnemy:
   hp: 70
@@ -322,21 +338,22 @@ ShulkerEnemy:
   is-enemy: true
   loot-id: loot-generic
   is-headshottable: false
-  on-death:
-    spawn:
-      mob-id: ShulkerHead
-      amount: 1
   icon:
     type: ITEM
     material: PLAYER_HEAD
     head-url: https://textures.minecraft.net/texture/8cbf5586836b7b342932e1d23efc2490cf59c69accf1e05e9ed576caed8b7877
-  health-phases:
-    100:
-      color: GREEN
-    50:
-      color: YELLOW
-    20:
-      color: RED
+  modules:
+    on-death:
+      spawn:
+        mob-id: ShulkerHead
+        amount: 1
+    health-phases:
+      100:
+        color: GREEN
+      50:
+        color: YELLOW
+      20:
+        color: RED
 
 ShulkerEnemyStrong:
   hp: 100
@@ -351,15 +368,16 @@ ShulkerEnemyStrong:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 1e73832e272f8844c476846bc424a3432fb698c58e6ef2a9871c7d29aeea7
-  on-death:
-    spawn:
-      mob-id: ShulkerHead
-      amount: 1
-  on-damage:
-    color: RED
-    delay:
-      cooldown: 20
-      color: MAGENTA
+  modules:
+    on-death:
+      spawn:
+        mob-id: ShulkerHead
+        amount: 1
+    on-damage:
+      color: RED
+      delay:
+        cooldown: 20
+        color: MAGENTA
 
 RainbowShulker:
   hp: 15
@@ -375,43 +393,43 @@ RainbowShulker:
     type: ITEM
     material: PLAYER_HEAD
     head-base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFlNWJkMTI5ODJiMWJhMWI5ZTYwYzI0MjY4Zjg5MWM2YTcwYTY4Yjk1ZTAzZWZlYTU4ODEzYThkZjA4M2E5ZiJ9fX0=
-  time-phases:
-    phase-delay: 3
-    yellow:
-      color: YELLOW
-    orange:
-      color: ORANGE
-    red:
-      color: RED
-    purple:
-      color: PURPLE
-    magenta:
-      color: MAGENTA
-    light-blue:
-      color: LIGHT_BLUE
-    blue:
-      color: BLUE
-    green:
-      color: GREEN
-    lime:
-      color: LIME
-  on-spawn:
-    var:
-      name: "remaining"
-      value: "0"
-  on-damaged:
-    branches:
-      FLOOR_CALC:
-        var:
+
+  modules:
+    time-phases:
+      phase-delay: 3
+      yellow:
+        color: YELLOW
+      orange:
+        color: ORANGE
+      red:
+        color: RED
+      purple:
+        color: PURPLE
+      magenta:
+        color: MAGENTA
+      light-blue:
+        color: LIGHT_BLUE
+      blue:
+        color: BLUE
+      green:
+        color: GREEN
+      lime:
+        color: LIME
+    on-spawn:
+      var:
+        name: "remaining"
+        value: "0"
+    on-damaged:
+      - var:
           name: "floor"
           value: "(int) Math.floor({remaining} + {event_damage})"
-      REMAINING_CALC:
-        var:
+      - var:
           name: "remaining"
           value: "{remaining} + {event_damage} - {floor}"
-    for:
-      range: "{floor}"
-      drop: single-money
+      - for:
+          range: "{floor}"
+          modules:
+            drop: single-money
 
 SlimeSmall:
   hp: 10
@@ -444,10 +462,11 @@ Slime:
     material: PLAYER_HEAD
     head-url: 7f58355989d1eaad98f839fdf791be8fa8d892bdef9d308555fb7aff0dc9efb7
     amount: 2
-  on-death:
-    spawn:
-      mob-id: SlimeSmall
-      amount: "{rng_2,4}"
+  modules:
+    on-death:
+      spawn:
+        mob-id: SlimeSmall
+        amount: "{rng_2,4}"
 
 SlimeBig:
   hp: 120
@@ -465,10 +484,11 @@ SlimeBig:
     material: PLAYER_HEAD
     head-url: 7f58355989d1eaad98f839fdf791be8fa8d892bdef9d308555fb7aff0dc9efb7
     amount: 3
-  on-death:
-    spawn:
-      mob-id: Slime
-      amount: "{rng_2,4}"
+  modules:
+    on-death:
+      spawn:
+        mob-id: Slime
+        amount: "{rng_2,4}"
 
 MushroomGuy:
   hp: 70
@@ -478,36 +498,39 @@ MushroomGuy:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
-  on-damaged:
-    random:
-      probability: 50
-      spawn:
-        mob-id: MushroomSpore
-        is-important: false
-        amount: 1
+  modules:
+    on-damaged:
+      random:
+        probability: 50
+        modules:
+          spawn:
+            mob-id: MushroomSpore
+            is-important: false
+            amount: 1
+    on-spawn:
+      equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomHood
+        chestplate:
+          type: ARMOR
+          armor-type: RedMushroomChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RedMushroomLeggings
+        boots:
+          type: ARMOR
+          armor-type: RedMushroomBoots
   loot-id: loot-mushroomguy
   icon:
     type: ARMOR
     armor-type: MushroomHood
-  equipment:
-    main:
-      type: ITEM
-      material: WARPED_FUNGUS
-    offhand:
-      type: ITEM
-      material: WARPED_FUNGUS
-    helmet:
-      type: ARMOR
-      armor-type: MushroomHood
-    chestplate:
-      type: ARMOR
-      armor-type: RedMushroomChestplate
-    leggings:
-      type: ARMOR
-      armor-type: RedMushroomLeggings
-    boots:
-      type: ARMOR
-      armor-type: RedMushroomBoots
 
 MushroomDad:
   hp: 300
@@ -517,36 +540,38 @@ MushroomDad:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
+  loot-id: random-spore-armor
   icon:
     type: ARMOR
     armor-type: MushroomHood
-  on-damaged:
-    random:
-      probability: 20
-      spawn:
-        mob-id: MushroomDadSbire
-        is-important: false
-        amount: 1
-  loot-id: random-spore-armor
-  equipment:
-    main:
-      type: ITEM
-      material: WARPED_FUNGUS
-    offhand:
-      type: ITEM
-      material: WARPED_FUNGUS
-    helmet:
-      type: ARMOR
-      armor-type: MushroomDadHelmet
-    chestplate:
-      type: ARMOR
-      armor-type: MushroomDadChestplate
-    leggings:
-      type: ARMOR
-      armor-type: MushroomDadLeggings
-    boots:
-      type: ARMOR
-      armor-type: MushroomDadBoots
+  modules:
+    on-damaged:
+      random:
+        probability: 20
+        spawn:
+          mob-id: MushroomDadSbire
+          is-important: false
+          amount: 1
+    on-spawn:
+      equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomDadHelmet
+        chestplate:
+          type: ARMOR
+          armor-type: MushroomDadChestplate
+        leggings:
+          type: ARMOR
+          armor-type: MushroomDadLeggings
+        boots:
+          type: ARMOR
+          armor-type: MushroomDadBoots
       
 MushroomDadSbire:
   hp: 35
@@ -556,33 +581,35 @@ MushroomDadSbire:
   entity-type: HUSK
   is-enemy: true
   is-headshottable: true
-  on-damaged:
-    random:
-      probability: 50
-      spawn:
-        mob-id: MushroomSpore
-        is-important: false
-        amount: 1
   loot-id: empty
-  equipment:
-    main:
-      type: ITEM
-      material: WARPED_FUNGUS
-    offhand:
-      type: ITEM
-      material: WARPED_FUNGUS
-    helmet:
-      type: ARMOR
-      armor-type: MushroomHood
-    chestplate:
-      type: ARMOR
-      armor-type: RedMushroomChestplate
-    leggings:
-      type: ARMOR
-      armor-type: RedMushroomLeggings
-    boots:
-      type: ARMOR
-      armor-type: RedMushroomBoots
+  modules:
+    on-damaged:
+      random:
+        probability: 50
+        spawn:
+          mob-id: MushroomSpore
+          is-important: false
+          amount: 1
+    on-spawn:
+      equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomHood
+        chestplate:
+          type: ARMOR
+          armor-type: RedMushroomChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RedMushroomLeggings
+        boots:
+          type: ARMOR
+          armor-type: RedMushroomBoots
 
 MushroomSpore:
   hp: 4
@@ -594,25 +621,27 @@ MushroomSpore:
   is-baby: true
   is-headshottable: true
   loot-id: empty
-  equipment:
-    main:
-      type: ITEM
-      material: WARPED_FUNGUS
-    offhand:
-      type: ITEM
-      material: WARPED_FUNGUS
-    helmet:
-      type: ARMOR
-      armor-type: MushroomSporeHead
-    chestplate:
-      type: ARMOR
-      armor-type: RedMushroomChestplate
-    leggings:
-      type: ARMOR
-      armor-type: RedMushroomLeggings
-    boots:
-      type: ARMOR
-      armor-type: RedMushroomBoots
+  modules:
+    on-spawn:
+      equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomSporeHead
+        chestplate:
+          type: ARMOR
+          armor-type: RedMushroomChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RedMushroomLeggings
+        boots:
+          type: ARMOR
+          armor-type: RedMushroomBoots
 
 
 ManEatingPlant:
@@ -629,31 +658,35 @@ ManEatingPlant:
   is-headshottable: false
   loot-id: loot-generic
 
-  on-update:
-    cooldown: 5
-    particle:
-      type: SOUL_FIRE_FLAME
-      count: 10
-  on-nearby-ally:
-    cooldown: 10
-    range: 0.8
-    spawn:
-      mob-id: PlantFang
-      amount: 1
-  on-damaged:
-    if:
-      condition: '"{event_reason}" == "MELEE" || "{event_reason}" == "MELEE_WEAK" || "{event_reason}" == "ENTITY_MELEE"'
-      then:
+  modules:
+    on-update:
+      cooldown: 5
+      particle:
+        type: SOUL_FIRE_FLAME
+        count: 10
+    on-nearby-ally:
+      cooldown: 10
+      range: 0.8
+      modules:
         spawn:
           mob-id: PlantFang
           amount: 1
-        external-call:
-          id: '"{damager_uuid}"'
-          damage: 5
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: PlantHead
+    on-damaged:
+      if:
+        condition: '"{event_reason}" == "MELEE" || "{event_reason}" == "MELEE_WEAK" || "{event_reason}" == "ENTITY_MELEE"'
+        then:
+          spawn:
+            mob-id: PlantFang
+            amount: 1
+          external-call:
+            id: '"{damager_uuid}"'
+            modules:
+              damage: 5
+    on-spawn:
+      equipment:
+        helmet:
+          type: ARMOR
+          armor-type: PlantHead
 
 PlantFang:
   hp: 3
@@ -666,20 +699,22 @@ BeeSmall:
   hp: 10
   entity-type: BEE
   knockback: 0.3
-  icon:
-    type: ITEM
-    material: PLAYER_HEAD
-    head-url: 59ac16f296b461d05ea0785d477033e527358b4f30c266aa02f020157ffca736
-  bee:
-    anger: true
-    hive: false
-    sting: false
-    nectar: false
   damage: 4
   is-enemy: true
   is-baby: true
   is-headshottable: false
   loot-id: loot-generic
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+    head-url: 59ac16f296b461d05ea0785d477033e527358b4f30c266aa02f020157ffca736
+  modules:
+    on-spawn:
+      bee:
+        anger: true
+        hive: false
+        sting: false
+        nectar: false
 
 ################ Aquifer ################
 
@@ -697,10 +732,11 @@ GlowSquid:
     type: ITEM
     material: PLAYER_HEAD
     head-url: d31bbecda582013144aab8c09abe29a21a1243b918327a4c5cd402c2a954180f
-  on-update:
-    cooldown: 20
-    shoot:
-      weapon: GlowSquidGun
+  modules:
+    on-update:
+      cooldown: 20
+      shoot:
+        weapon: GlowSquidGun
 
 Squid:
   hp: 50
@@ -716,10 +752,11 @@ Squid:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 01433be242366af126da434b8735df1eb5b3cb2cede39145974e9c483607bac
-  on-update:
-    cooldown: 20
-    shoot:
-      weapon: SquidGun
+  modules:
+    on-update:
+      cooldown: 20
+      shoot:
+        weapon: SquidGun
 
 Guardian:
   hp: 75
@@ -760,8 +797,10 @@ MagmaCubeSmall:
   damage: 3
   knockback: 0.3
   is-headshottable: false
-  effect:
-    FIRE_RESISTANCE: 0
+  modules:
+    on-spawn:
+      effect:
+        FIRE_RESISTANCE: 0
   entity-type: MAGMA_CUBE
   is-enemy: true
   loot-id: loot-generic
@@ -777,26 +816,26 @@ MagmaCube:
   knockback: 0.3
   is-headshottable: false
   entity-type: MAGMA_CUBE
-  effect:
-    FIRE_RESISTANCE: 0
   is-enemy: true
   loot-id: loot-generic
   icon:
     type: ITEM
     material: PLAYER_HEAD
     head-url: a1c97a06efde04d00287bf20416404ab2103e10f08623087e1b0c1264a1c0f0c
-  on-death:
-    spawn:
-      mob-id: MagmaCubeSmall
-      amount: "{rng_2,3}"
+  modules:
+    on-spawn:
+      effect:
+        FIRE_RESISTANCE: 0
+    on-death:
+      spawn:
+        mob-id: MagmaCubeSmall
+        amount: "{rng_2,3}"
 
 Hoglin:
   hp: 50
   damage: 12
   knockback: 0.3
   is-headshottable: false
-  effect:
-    FIRE_RESISTANCE: 0
   entity-type: HOGLIN
   is-enemy: true
   loot-id: loot-generic
@@ -804,6 +843,10 @@ Hoglin:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 9bb9bc0f01dbd762a08d9e77c08069ed7c95364aa30ca1072208561b730e8d75
+  modules:
+    on-spawn:
+      effect:
+        FIRE_RESISTANCE: 0
 
 BatEnemy:
   hp: 25
@@ -811,14 +854,16 @@ BatEnemy:
   show-hp: false
   range: 4
   knockback: 0.3
-  effect:
-    FIRE_RESISTANCE: 0
-  on-nearby-ally:
-    range: 4
-    cooldown: 5
-    metamorphosis:
-      mob-id: WitchEnemy
-      on-ground: true
+  modules:
+    on-spawn:
+      effect:
+        FIRE_RESISTANCE: 0
+    on-nearby-ally:
+      range: 4
+      cooldown: 5
+      metamorphosis:
+        mob-id: WitchEnemy
+        on-ground: true
   damage: 6
   is-headshottable: false
   entity-type: BAT
@@ -836,8 +881,6 @@ WitchEnemy:
   damage: 6
   is-headshottable: true
   head-size: 0.625
-  effect:
-    FIRE_RESISTANCE: 0
   entity-type: WITCH
   is-enemy: true
   loot-id: loot-generic
@@ -845,37 +888,43 @@ WitchEnemy:
     type: ITEM
     material: PLAYER_HEAD
     head-url: fce6604157fc4ab5591e4bcf507a749918ee9c41e357d47376e0ee7342074c90
+  modules:
+    on-spawn:
+      effect:
+        FIRE_RESISTANCE: 0
 
 BurningSkeletonWeak:
   hp: 100
   damage: 7
   speed: 1.1
   knockback: 0.3
-  effect:
-    FIRE_RESISTANCE: 0
-  on-update:
-    cooldown: 5
-    particle:
-      type: SOUL_FIRE_FLAME
-      offset:
-        x: .25
-        y: .75
-        z: .25
-      location:
-        x: 0
-        y: 2
-        z: 0
-      count: 10
+  modules:
+    on-spawn:
+      effect:
+        FIRE_RESISTANCE: 0
+      equipment:
+        helmet:
+          type: ARMOR
+          armor-type: SoulBurningWitherHead
+    on-update:
+      cooldown: 5
+      particle:
+        type: SOUL_FIRE_FLAME
+        offset:
+          x: .25
+          y: .75
+          z: .25
+        location:
+          x: 0
+          y: 2
+          z: 0
+        count: 10
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-generic
   elements: [fire]
   is-headshottable: true
   head-size: 0.5
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: SoulBurningWitherHead
 
 Piglin:
   hp: 40
@@ -883,8 +932,10 @@ Piglin:
   knockback: 0.3
   entity-type: PIGLIN
   is-headshottable: true
-  effect:
-    FIRE_RESISTANCE: 0
+  modules:
+    on-spawn:
+      effect:
+        FIRE_RESISTANCE: 0
   is-enemy: true
   loot-id: loot-generic
   icon:
@@ -898,8 +949,10 @@ HoglinJockey:
   damage: 12
   knockback: 0.3
   is-headshottable: false
-  effect:
-    FIRE_RESISTANCE: 0
+  modules:
+    on-spawn:
+      effect:
+        FIRE_RESISTANCE: 0
   entity-type: HOGLIN
   is-enemy: true
   loot-id: loot-generic
@@ -920,23 +973,25 @@ RedDad:
   is-enemy: false
   is-headshottable: false
   lifespan: 500
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: MinerHelmet
-    chestplate:
-      type: ARMOR
-      armor-type: MinerChestplate
-    leggings:
-      type: ARMOR
-      armor-type: MinerLeggings
-    boots:
-      type: ARMOR
-      armor-type: MinerBoots
-  on-death:
-    spawn: 
-      mob-id: RedButton
-      amount: 1
+  modules:
+    on-spawn:
+      equipment:
+        helmet:
+          type: ARMOR
+          armor-type: MinerHelmet
+        chestplate:
+          type: ARMOR
+          armor-type: MinerChestplate
+        leggings:
+          type: ARMOR
+          armor-type: MinerLeggings
+        boots:
+          type: ARMOR
+          armor-type: MinerBoots
+      on-death:
+        spawn:
+          mob-id: RedButton
+          amount: 1
 
 RedButton :
   hp: 1
@@ -950,14 +1005,15 @@ RedButton :
   is-enemy: false
   is-headshottable: false
   can-damage: false
-  on-spawn:
-    delay: 
-      cooldown: 60    
-      explosion:
-        player-friendly: true
-        damage: 25
-        range: 3
-      remove: true
+  modules:
+    on-spawn:
+      delay:
+        cooldown: 60
+        explosion:
+          player-friendly: true
+          damage: 25
+          range: 3
+        remove: true
 
 
 SpiderMate:
@@ -971,11 +1027,12 @@ SpiderMate:
   is-enemy: false
   is-headshottable: false
   lifespan: 250
-  on-update:
-    cooldown: 5
-    particle:
-      type: HEART
-    count: 1
+  modules:
+    on-update:
+      cooldown: 5
+      particle:
+        type: HEART
+      count: 1
   icon:
     type: ITEM
     material: PLAYER_HEAD
@@ -1030,13 +1087,15 @@ SuperHusk:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 9b9da6b8d06cd28d441398b96766c3b4f370de85c7898205e5c429f178a24597
-  main:
-    type: WEAPON
-    weapon-type: Knife
-  equipment:
-    helmet:
-      type: ITEM
-      material: IRON_HELMET
+  modules:
+    on-spawn:
+      equipment:
+        helmet:
+          type: ITEM
+          material: IRON_HELMET
+        main:
+          type: WEAPON
+          weapon-type: Knife
 
 # SuperSilverfish:
 #   hp: 1
@@ -1058,71 +1117,72 @@ DynamiteEntity:
   is-invulnerable: true
   damage: 2
   range: 5
-  time-phases:
-    phase-delay: 5
-    RED:
-      item-display:
-        item:
-          material: RED_CANDLE
-        translation:
-          y: 0.3
-        scale:
-          x: 0.6
-          y: 0.6
-          z: 0.6
-        billboard: VERTICAL
-    WHITE:
-      item-display:
-        item:
-          material: WHITE_CANDLE
-        translation:
-          y: 0.3
-        scale:
-          x: 0.6
-          y: 0.6
-          z: 0.6
-        billboard: VERTICAL
-  on-spawn:
-    delay:
-      cooldown: "{rng_10,30}"
-      explosion:
-        player-friendly: true
-        damage: 20
-        range: 5
-      remove: true
-    sound:
-      sound: ENTITY_CREEPER_PRIMED
-      volume: 1
-      pitch: 1
-  on-ground:
-    y: 0.1
-  on-update:
-    cooldown: 5
-    branch:
-      LAVA_PARTICLE:
-        particle:
-          type: LAVA
-          location:
-            y: 0.8
-          count: 1
-      FLAME_PARTICLE:
-        particle:
-          type: FLAME
-          location:
-            y: 0.8
-          count: 1
-      SMOKE_PARTICLE:
-        particle:
-          type: SMOKE_NORMAL
-          location:
-            y: 0.8
-          count: 2
-      CRIT_PARTICLE:
-        particle:
-          type: CRIT
-          location:
-            y: 0.8
-          count: 2
+  modules:
+    time-phases:
+      phase-delay: 5
+      RED:
+        item-display:
+          item:
+            material: RED_CANDLE
+          translation:
+            y: 0.3
+          scale:
+            x: 0.6
+            y: 0.6
+            z: 0.6
+          billboard: VERTICAL
+      WHITE:
+        item-display:
+          item:
+            material: WHITE_CANDLE
+          translation:
+            y: 0.3
+          scale:
+            x: 0.6
+            y: 0.6
+            z: 0.6
+          billboard: VERTICAL
+    on-spawn:
+      delay:
+        cooldown: "{rng_10,30}"
+        explosion:
+          player-friendly: true
+          damage: 20
+          range: 5
+        remove: true
+      sound:
+        sound: ENTITY_CREEPER_PRIMED
+        volume: 1
+        pitch: 1
+      on-ground:
+        y: 0.1
+    on-update:
+      cooldown: 5
+      branch:
+        LAVA_PARTICLE:
+          particle:
+            type: LAVA
+            location:
+              y: 0.8
+            count: 1
+        FLAME_PARTICLE:
+          particle:
+            type: FLAME
+            location:
+              y: 0.8
+            count: 1
+        SMOKE_PARTICLE:
+          particle:
+            type: SMOKE_NORMAL
+            location:
+              y: 0.8
+            count: 2
+        CRIT_PARTICLE:
+          particle:
+            type: CRIT
+            location:
+              y: 0.8
+            count: 2
   speed: 0
   entity-type: ITEM_DISPLAY
   loot-id: empty
@@ -1150,43 +1210,44 @@ BurningSkeleton:
   damage: 7
   speed: 1.1
   knockback: 0.3
-  branch:
-    PARTICLES:
-      on-update:
+  modules:
+    - on-update:
         cooldown: 5
-        particle:
-          type: FLAME
-          offset:
-            x: .25
-            y: .75
-            z: .25
-          location:
-            x: 0
-            y: 2
-            z: 0
-          count: 3
-    SHOOT:
-      on-update:
+        modules:
+          particle:
+            type: FLAME
+            offset:
+              x: .25
+              y: .75
+              z: .25
+            location:
+              x: 0
+              y: 2
+              z: 0
+            count: 3
+    - on-update:
         cooldown: 15
-        circular-shoot:
-          weapon: EnemyFireballLauncher
-          range: 30
-          rays: "3 * {game_players}"
-  adaptive:
-    hp: 25
+        modules:
+          circular-shoot:
+            weapon: EnemyFireballLauncher
+            range: 30
+            rays: "3 * {game_players}"
+    - on-spawn:
+        equipment:
+          main:
+            type: ITEM
+            material: STONE_AXE
+          helmet:
+            type: ARMOR
+            armor-type: BurningWitherHead
+        adaptive:
+          hp: 25
   entity-type: WITHER_SKELETON
   is-enemy: true
   loot-id: loot-boss-burning-skeleton
   elements: [fire]
   is-headshottable: true
   head-size: 0.5
-  equipment:
-    main:
-      type: ITEM
-      material: STONE_AXE
-    helmet:
-      type: ARMOR
-      armor-type: BurningWitherHead
 
 Broodmother:
   hp: 300
@@ -1198,47 +1259,49 @@ Broodmother:
     material: PLAYER_HEAD
     # https://minecraft-heads.com/custom-heads/head/23540-blood-spider
     head-url: 8300986ed0a04ea79904f6ae53f49ed3a0ff5b1df62bba622ecbd3777f156df8
-  on-update:
-    cooldown: 5
-    particle:
-      type: VILLAGER_ANGRY
-      offset:
-        x: .5
-        y: .5
-        z: .5
-      location:
+  modules:
+    on-update:
+      cooldown: 5
+      particle:
+        type: VILLAGER_ANGRY
+        offset:
+          x: .5
+          y: .5
+          z: .5
+        location:
+          x: 0
+          y: .25
+          z: 0
+        count: 6
+    on-spawn:
+      adaptive:
+        hp: 25
+      climbless: true
+    on-death:
+      spawn:
+        mob-id: BabySpider
+        amount: "{rng_15,20}"
+    leap:
+      range: 5
+      cooldown: 120
+      mob-id: BabySpiderBroodmother
+      mob-offset:
         x: 0
-        y: .25
+        y: 0
         z: 0
-      count: 6
-  adaptive:
-    hp: 25
+      amount: 5
+      power:
+        spawned:
+          height: 2.2
+          velocity: 1.4
+        entity:
+          height: 2
+          velocity: 1.4
   speed: 1.5
   entity-type: SPIDER
-  climbless: true
-  leap:
-    range: 5
-    cooldown: 120
-    mob-id: BabySpiderBroodmother
-    mob-offset:
-      x: 0
-      y: 0
-      z: 0
-    amount: 5
-    power:
-      spawned:
-        height: 2.2
-        velocity: 1.4
-      entity:
-        height: 2
-        velocity: 1.4
   is-enemy: true
   loot-id: loot-boss-broodmother
   is-headshottable: false
-  on-death:
-    spawn:
-      mob-id: BabySpider
-      amount: "{rng_15,20}"
 
 CorruptedMiner:
   hp: 175
@@ -1250,39 +1313,12 @@ CorruptedMiner:
     type: ITEM
     material: PLAYER_HEAD
     head-url: b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
-  on-update:
-    cooldown: 5
-    particle:
-      type: VILLAGER_ANGRY
-      offset:
-        x: .25
-        y: 1
-        z: .25
-      location:
-        x: 0
-        y: 1.25
-        z: 0
-      count: 3
-  adaptive:
-    hp: 65 # the percentage of the boss hp added per player present in the game
-    damage: 10
-    speed: 5
-  time-phases:
-    phase-delay: 200
-    WAITING:
-      cooldown: 300
-    SpawnMiners:
-      cooldown: 100
-      broadcast: "§4[CORRUPTED MINER] §cCome to me my minions !"
-      spawn:
-        mob-id: CorruptedSbir
-        amount: "{rng_3,5}"
-        cooldown: 0
-        instant-spawn: true
-      on-update:
-        cooldown: 5
+  modules:
+    on-update:
+      cooldown: 5
+      modules:
         particle:
-          type: SPELL_MOB_AMBIENT
+          type: VILLAGER_ANGRY
           offset:
             x: .25
             y: 1
@@ -1291,42 +1327,88 @@ CorruptedMiner:
             x: 0
             y: 1.25
             z: 0
-          count: 10
-      speed: 0
-      on-damaged:
-        cancel: true
-        sound:
-          sound: ENTITY_IRON_GOLEM_HURT
-          pitch: 1.0
-          volume: 1.0
-    Reset:
-      cooldown: 5
-      speed: 1.5
+          count: 3
+    on-spawn:
+      var:
+        name: "summoning"
+        value: "false"
       adaptive:
+        hp: 65 # the percentage of the boss hp added per player present in the game
+        damage: 10
         speed: 5
+      equipment:
+        main:
+          type: ITEM
+          material: DIAMOND_PICKAXE
+        offhand:
+          type: ITEM
+          material: SOUL_TORCH
+        helmet:
+          type: ARMOR
+          armor-type: RookieHelmet
+        chestplate:
+          type: ARMOR
+          armor-type: RookieChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RookieLeggings
+        boots:
+          type: ARMOR
+          armor-type: RookieBoots
+    on-damaged:
+      if:
+        condition: '"{summoning}" == "true"'
+        then:
+          var:
+            name: "event_cancel"
+            value: "true"
+          sound:
+            sound: ENTITY_IRON_GOLEM_HURT
+            pitch: 1.0
+            volume: 1.0
+    time-phases:
+      phase-delay: 200
+      WAITING:
+        cooldown: 300
+      SpawnMiners:
+        cooldown: 100
+        modules:
+          broadcast: "§4[CORRUPTED MINER] §cCome to me my minions !"
+          var:
+            name: "summoning"
+            value: "true"
+          spawn:
+            mob-id: CorruptedSbir
+            amount: "{rng_3,5}"
+            cooldown: 0
+            instant-spawn: true
+          on-update:
+            cooldown: 5
+            particle:
+              type: SPELL_MOB_AMBIENT
+              offset:
+                x: .25
+                y: 1
+                z: .25
+              location:
+                x: 0
+                y: 1.25
+                z: 0
+              count: 10
+          speed: 0
+      Reset:
+        cooldown: 5
+        modules:
+          var:
+            name: "summoning"
+            value: "false"
+          speed: 1.5
+          adaptive:
+            speed: 5
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-boss-corrupted-miner
   is-headshottable: true
-  equipment:
-    main:
-      type: ITEM
-      material: DIAMOND_PICKAXE
-    offhand:
-      type: ITEM
-      material: SOUL_TORCH
-    helmet:
-      type: ARMOR
-      armor-type: RookieHelmet
-    chestplate:
-      type: ARMOR
-      armor-type: RookieChestplate
-    leggings:
-      type: ARMOR
-      armor-type: RookieLeggings
-    boots:
-      type: ARMOR
-      armor-type: RookieBoots
 
 CorruptedSbir:
   hp: 15
@@ -1338,35 +1420,37 @@ CorruptedSbir:
     type: ITEM
     material: PLAYER_HEAD
     head-url: b696bb79734dc213dcc55b48e682fb12c9cf0562823c294e983b48e913382117
-  on-update:
-    cooldown: 5
-    particle:
-      type: VILLAGER_ANGRY
-      offset:
-        x: .25
-        y: 1
-        z: .25
-      location:
-        x: 0
-        y: 1.25
-        z: 0
-      count: 1
-  adaptive:
-    hp: 50
+  modules:
+    on-update:
+      cooldown: 5
+      particle:
+        type: VILLAGER_ANGRY
+        offset:
+          x: .25
+          y: 1
+          z: .25
+        location:
+          x: 0
+          y: 1.25
+          z: 0
+        count: 1
+    on-spawn:
+      adaptive:
+        hp: 50
+      equipment:
+        main:
+          type: ITEM
+          material: DIAMOND_PICKAXE
+        offhand:
+          type: ITEM
+          material: SOUL_TORCH
+        chestplate:
+          type: ARMOR
+          armor-type: RookieChestplate
   entity-type: ZOMBIE
   is-enemy: true
   loot-id: loot-generic-ammo
   is-headshottable: true
-  equipment:
-    main:
-      type: ITEM
-      material: DIAMOND_PICKAXE
-    offhand:
-      type: ITEM
-      material: SOUL_TORCH
-    chestplate:
-      type: ARMOR
-      armor-type: RookieChestplate
 
 MushroomBoss:
   hp: 250
@@ -1380,35 +1464,37 @@ MushroomBoss:
   icon:
     type: ARMOR
     armor-type: MushroomHood
-  on-damaged:
-    random:
-      probability: 10
-      spawn:
-        mob-id: MushroomBossSbir
-        is-important: false
-        amount: 1
-  adaptive:
-    hp: 30
+  modules:
+    on-damaged:
+      random:
+        probability: 10
+        spawn:
+          mob-id: MushroomBossSbir
+          is-important: false
+          amount: 1
+    on-spawn:
+      adaptive:
+        hp: 30
+      equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomDadHelmet
+        chestplate:
+          type: ARMOR
+          armor-type: MushroomDadChestplate
+        leggings:
+          type: ARMOR
+          armor-type: MushroomDadLeggings
+        boots:
+          type: ARMOR
+          armor-type: MushroomDadBoots
   loot-id: Loot-Boss-mushroom-boss
-  equipment:
-    main:
-      type: ITEM
-      material: WARPED_FUNGUS
-    offhand:
-      type: ITEM
-      material: WARPED_FUNGUS
-    helmet:
-      type: ARMOR
-      armor-type: MushroomDadHelmet
-    chestplate:
-      type: ARMOR
-      armor-type: MushroomDadChestplate
-    leggings:
-      type: ARMOR
-      armor-type: MushroomDadLeggings
-    boots:
-      type: ARMOR
-      armor-type: MushroomDadBoots
 
 MushroomBossSbir:
   hp: 35
@@ -1422,35 +1508,37 @@ MushroomBossSbir:
   icon:
     type: ARMOR
     armor-type: MushroomHood
-  adaptive:
-    hp: 25
-  on-damaged:
-    random:
-      probability: 50
-      spawn:
-        mob-id: MushroomBossBaby
-        is-important: false
-        amount: 1
+  modules:
+    on-spawn:
+      adaptive:
+        hp: 25
+      equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomHood
+        chestplate:
+          type: ARMOR
+          armor-type: RedMushroomChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RedMushroomLeggings
+        boots:
+          type: ARMOR
+          armor-type: RedMushroomBoots
+    on-damaged:
+      random:
+        probability: 50
+        spawn:
+          mob-id: MushroomBossBaby
+          is-important: false
+          amount: 1
   loot-id: loot-generic-ammo
-  equipment:
-    main:
-      type: ITEM
-      material: WARPED_FUNGUS
-    offhand:
-      type: ITEM
-      material: WARPED_FUNGUS
-    helmet:
-      type: ARMOR
-      armor-type: MushroomHood
-    chestplate:
-      type: ARMOR
-      armor-type: RedMushroomChestplate
-    leggings:
-      type: ARMOR
-      armor-type: RedMushroomLeggings
-    boots:
-      type: ARMOR
-      armor-type: RedMushroomBoots
 
 MushroomBossBaby:
   hp: 1
@@ -1461,28 +1549,30 @@ MushroomBossBaby:
   is-enemy: true
   is-baby: true
   is-headshottable: true
-  adaptive:
-    hp: 25
   loot-id: empty
-  equipment:
-    main:
-      type: ITEM
-      material: WARPED_FUNGUS
-    offhand:
-      type: ITEM
-      material: WARPED_FUNGUS
-    helmet:
-      type: ARMOR
-      armor-type: MushroomSporeHead
-    chestplate:
-      type: ARMOR
-      armor-type: RedMushroomChestplate
-    leggings:
-      type: ARMOR
-      armor-type: RedMushroomLeggings
-    boots:
-      type: ARMOR
-      armor-type: RedMushroomBoots
+  modules:
+    on-spawn:
+      adaptive:
+        hp: 25
+      equipment:
+        main:
+          type: ITEM
+          material: WARPED_FUNGUS
+        offhand:
+          type: ITEM
+          material: WARPED_FUNGUS
+        helmet:
+          type: ARMOR
+          armor-type: MushroomSporeHead
+        chestplate:
+          type: ARMOR
+          armor-type: RedMushroomChestplate
+        leggings:
+          type: ARMOR
+          armor-type: RedMushroomLeggings
+        boots:
+          type: ARMOR
+          armor-type: RedMushroomBoots
 
 ShopKeeper:
   hp: 300
@@ -1493,16 +1583,17 @@ ShopKeeper:
     type: ITEM
     material: PLAYER_HEAD
     head-url: ee011aac817259f2b48da3e5ef266094703866608b3d7d1754432bf249cd2234
-  angry:
-    on-update:
-      cooldown: 20
-      shoot:
-        weapon: EnemyShotgun
-    speed: 2
-    equipment:
-      main:
-        type: ITEM
-        material: STONE_HOE
+  modules:
+    angry:
+      on-update:
+        cooldown: 20
+        shoot:
+          weapon: EnemyShotgun
+      speed: 2
+      equipment:
+        main:
+          type: ITEM
+          material: STONE_HOE
   speed: 0
   damage: 6
   entity-type: VINDICATOR
@@ -1535,10 +1626,6 @@ BabySpiderBroodmother:
 MushroomSkeleton: #Disable#
   hp: 300
   damage: 10
-  on-update:
-    cooldown: 4
-    shoot:
-     weapon: EnemySlowPistol
   speed: 1
   knockback: 0.3
   entity-type: SKELETON
@@ -1546,13 +1633,19 @@ MushroomSkeleton: #Disable#
   is-baby: true
   is-headshottable: true
   loot-id: loot-boss
-  equipment:
-    main:
-      type: WEAPON
-      weapon-type: EnemySlowPistol
-    helmet:
-      type: ARMOR
-      armor-type: MushroomSkeletonHead
+  modules:
+    on-spawn:
+      equipment:
+        main:
+          type: WEAPON
+          weapon-type: EnemySlowPistol
+        helmet:
+          type: ARMOR
+          armor-type: MushroomSkeletonHead
+    on-update:
+      cooldown: 4
+      shoot:
+        weapon: EnemySlowPistol
 
 MushroomJockey: #Disable#
   hp: 50
@@ -1580,31 +1673,35 @@ BeeQueen:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 650a8eaefbbeae2e66d5a0b34200111865c715eb629be951c1e1ce42def9a850
-  bee:
-    anger: true
-    hive: false
-    sting: false
-    nectar: false
-  on-update:
-    cooldown: 2
-    shoot:
-      weapon: BeeBossDartGun
-  time-phases:
-    phase-delay: 250
-    SpawnSwarms:
-      spawn:
-        mob-id: BeeSwarm
-        amount: "{rng_2,4}"
-        cooldown: 80
-    SpawnHoneyOnPlayer:
-      player-spawn:
-        mob-id: HoneyPatch
-        amount: 1
-        cooldown: 60
-        range: 20
+  modules:
+    on-spawn:
+      adaptive:
+        hp: 25
+      bee:
+        anger: true
+        hive: false
+        sting: false
+        nectar: false
+    on-update:
+      cooldown: 2
+      shoot:
+        weapon: BeeBossDartGun
+    time-phases:
+      phase-delay: 250
+      SpawnSwarms:
+        modules:
+          spawn:
+            mob-id: BeeSwarm
+            amount: "{rng_2,4}"
+            cooldown: 80
+      SpawnHoneyOnPlayer:
+        modules:
+          player-spawn:
+            mob-id: HoneyPatch
+            amount: 1
+            cooldown: 60
+            range: 20
   damage: 10
-  adaptive:
-    hp: 25
   is-enemy: true
   loot-id: loot-boss
   is-headshottable: false
@@ -1620,11 +1717,13 @@ BeeSwarm:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 59ac16f296b461d05ea0785d477033e527358b4f30c266aa02f020157ffca736
-  bee:
-    anger: true
-    hive: false
-    sting: false
-    nectar: false
+  modules:
+    on-spawn:
+      bee:
+        anger: true
+        hive: false
+        sting: false
+        nectar: false
   damage: 8
   is-enemy: true
   loot-id: empty
@@ -1634,94 +1733,97 @@ HoneyPatch:
   entity-type: BLOCK_DISPLAY
   is-headshottable: false
   loot-id: empty
-  on-ground: true
-  block-display:
-    material: HONEY_BLOCK
-    translation:
-      x: -0.5
-      y: -0.75
-      z: -0.5
-    scale:
-      x: 1
-      y: 1
-      z: 1
-    visible: true
-  cloud:
-    spawn-delay: 20
-    duration: 200
-    radius: 0.75
-    is-single-use: true
-    radius-on-use: 0
-    color:
-      r: 180
-      g: 90
-      b: 7
-    effect:
-      type: SLOW
-      duration: 100
-      amplifier: 3
+  modules:
+    on-spawn:
+      on-ground: true
+      block-display:
+        material: HONEY_BLOCK
+        translation:
+          x: -0.5
+          y: -0.75
+          z: -0.5
+        scale:
+          x: 1
+          y: 1
+          z: 1
+        visible: true
+    cloud:
+      spawn-delay: 20
+      duration: 200
+      radius: 0.75
+      is-single-use: true
+      radius-on-use: 0
+      color:
+        r: 180
+        g: 90
+        b: 7
+      effect:
+        type: SLOW
+        duration: 100
+        amplifier: 3
 
 SlimeSporeBoss:
   hp: 250
   name: "§4Mushroom Spore"
   damage: 10
-  adaptive:
-    hp: 35
-    speed: 15
   knockback: 0.3
   icon:
     type: ITEM
     material: PLAYER_HEAD
     head-url: be72b395d063dc4fb4792119eeb4858afb5dda5c2ecd72354aba6087824d4750
-  branch:
-    PARTICLES:
-      on-update:
+  modules:
+    - on-spawn:
+        size: 5
+        adaptive:
+          hp: 35
+          speed: 15
+    - on-update:
         cooldown: 5
-        particle:
-          type: VILLAGER_ANGRY
-          offset:
-            x: 2
-            y: 2
-            z: 2
-          location:
-            x: 0
-            y: 2
-            z: 0
-          count: 20
-    SHOOT:
-      on-update:
+        modules:
+          particle:
+            type: VILLAGER_ANGRY
+            offset:
+              x: 2
+              y: 2
+              z: 2
+            location:
+              x: 0
+              y: 2
+              z: 0
+            count: 20
+    - on-update:
         cooldown: 30
-        circular-shoot:
-          weapon: SlimeShockwaveGun
-          rays: 48
-          offset:
-            y: -1.5
-  health-phases:
-    100:
-      player-spawn:
-        mob-id: BabySlimeSpore
-        amount: 2
-        cooldown: 160
-        range: 30
-    66:
-      player-spawn:
-        mob-id: BabySlimeSpore
-        amount: 3
-        cooldown: 140
-        range: 30
-    33:
-      player-spawn:
-        mob-id: BabySlimeSpore
-        amount: 4
-        cooldown: 120
-        range: 30
-  on-death:
-    spawn:
-      mob-id: LittleSlimeSporeBoss
-      amount: 2
+        modules:
+          circular-shoot:
+            weapon: SlimeShockwaveGun
+            rays: 48
+            offset:
+              y: -1.5
+    - health-phases:
+        100:
+          player-spawn:
+            mob-id: BabySlimeSpore
+            amount: 2
+            cooldown: 160
+            range: 30
+        66:
+          player-spawn:
+            mob-id: BabySlimeSpore
+            amount: 3
+            cooldown: 140
+            range: 30
+        33:
+          player-spawn:
+            mob-id: BabySlimeSpore
+            amount: 4
+            cooldown: 120
+            range: 30
+    - on-death:
+        spawn:
+          mob-id: LittleSlimeSporeBoss
+          amount: 2
   speed: 1.5
   entity-type: SLIME
-  size: 5
   is-enemy: true
   loot-id: loot-boss
   is-headshottable: false
@@ -1730,40 +1832,41 @@ LittleSlimeSporeBoss:
   hp: 150
   name: "§4Mushroom Spore"
   damage: 8
-  adaptive:
-    hp: 25
   knockback: 0.3
   icon:
     type: ITEM
     material: PLAYER_HEAD
     head-url: be72b395d063dc4fb4792119eeb4858afb5dda5c2ecd72354aba6087824d4750
-  branch:
-    PARTICLES:
-      on-update:
+  modules:
+    - on-spawn:
+        adaptive:
+          hp: 25
+    - on-update:
         cooldown: 5
-        particle:
-          type: VILLAGER_ANGRY
-          offset:
-            x: 2
-            y: 2
-            z: 2
-          location:
-            x: 0
-            y: 2
-            z: 0
-          count: 15
-    SHOOT:
-      on-update:
+        modules:
+          particle:
+            type: VILLAGER_ANGRY
+            offset:
+              x: 2
+              y: 2
+              z: 2
+            location:
+              x: 0
+              y: 2
+              z: 0
+            count: 15
+    - on-update:
         cooldown: 35
-        circular-shoot:
-          weapon: SlimeShockwaveGun
-          rays: 48
-          offset:
-            y: -1.5
-  on-death:
-    spawn:
-      mob-id: SmallSlimeSporeBoss
-      amount: 2
+        modules:
+          circular-shoot:
+            weapon: SlimeShockwaveGun
+            rays: 48
+            offset:
+              y: -1.5
+    - on-death:
+        spawn:
+          mob-id: SmallSlimeSporeBoss
+          amount: 2
   speed: 1.5
   entity-type: SLIME
   size: 4
@@ -1780,34 +1883,35 @@ SmallSlimeSporeBoss:
     type: ITEM
     material: PLAYER_HEAD
     head-url: be72b395d063dc4fb4792119eeb4858afb5dda5c2ecd72354aba6087824d4750
-  branch:
-    PARTICLES:
-      on-update:
+  modules:
+    - on-update:
         cooldown: 5
-        particle:
-          type: VILLAGER_ANGRY
-          offset:
-            x: 2
-            y: 2
-            z: 2
-          location:
-            x: 0
-            y: 2
-            z: 0
-          count: 10
-    SHOOT:
-      on-update:
+        modules:
+          particle:
+            type: VILLAGER_ANGRY
+            offset:
+              x: 2
+              y: 2
+              z: 2
+            location:
+              x: 0
+              y: 2
+              z: 0
+            count: 10
+    - on-update:
         cooldown: 40
-        circular-shoot:
-          weapon: SlimeShockwaveGun
-          rays: 48
-          offset:
-            y: -1.5
-  speed: 1.5
-  adaptive:
-    hp: 25
+        modules:
+          circular-shoot:
+            weapon: SlimeShockwaveGun
+            rays: 48
+            offset:
+              y: -1.5
+    - on-spawn:
+      speed: 1.5
+      adaptive:
+        hp: 25
+      size: 3
   entity-type: SLIME
-  size: 3
   is-enemy: true
   loot-id: empty
   is-headshottable: false
@@ -1816,12 +1920,14 @@ BabySlimeSpore:
   hp: 5
   name: "§4Baby Slime Spore"
   damage: 2
-  adaptive:
-    hp: 25
+  modules:
+    on-spawn:
+      adaptive:
+        hp: 25
+      size: 2
   speed: 3
   knockback: 0.3
   entity-type: SLIME
-  size: 2
   is-enemy: true
   is-headshottable: false
   loot-id: empty
@@ -1835,8 +1941,6 @@ LaserDolphin:
   hp: 150
   name: "§4Laser Dolphin"
   damage: 12
-  adaptive:
-    hp: 25
   speed: 3
   knockback: 0.3
   entity-type: DOLPHIN
@@ -1847,11 +1951,16 @@ LaserDolphin:
     type: ITEM
     material: PLAYER_HEAD
     head-url: 8e9688b950d880b55b7aa2cfcd76e5a0fa94aac6d16f78e833f7443ea29fed3
-  on-update:
-    cooldown: 25
-    spherical-shoot:
-      weapon: LaserDolphinGun
-      rays: 24
+  modules:
+    on-spawn:
+      adaptive:
+        hp: 25
+    on-update:
+      cooldown: 25
+      modules:
+        spherical-shoot:
+          weapon: LaserDolphinGun
+          rays: 24
 
 
 #  MinionDrowned
@@ -1887,6 +1996,7 @@ MinionDrowned:
     type: ITEM
     material: PLAYER_HEAD
     head-url: c3f7ccf61dbc3f9fe9a6333cde0c0e14399eb2eea71d34cf223b3ace22051
+
 MinionDrownedShort:
   hp: 75
   name: "§4Guardian"
@@ -1913,93 +2023,94 @@ SpongeBoss:
   knockback: 0
   is-enemy: true
   loot-id: loot-generic
-  size: 5
   is-headshottable: false
   can-drown: false
-  on-ground:
-    x: 0
-    y: 3
-    z: 0
-  following-block-display:
-    material: SPONGE
-    offset:
-      x: 0
-      y: 0
-      z: 0
-  time-phases:
-    phase-delay: 60
-    Rise:
-      boss-room-liquid-level:
-        level: 11
-        duration: 60
-    SpawnGuardians:
-      size: 4
-      spawn:
-        mob-id: MinionGuardian
-        amount: "{rng_6,8}"
-    6secs:
-      on-damaged:
-        damage: 0
-    9secs:
-      on-damaged:
-        damage: 0
-    12secs:
-      on-damaged:
-        damage: 0
-    15secs:
-      on-damaged:
-        damage: 0
-    18secs:
-      on-damaged:
-        damage: 0
-    21secs:
-      on-damaged:
-        damage: 0
-    24secs:
-      on-damaged:
-        damage: 0
-    27secs:
-      on-damaged:
-        damage: 0
-    30secs:
-      on-damaged:
-        damage: 0
+  modules:
+    on-spawn:
+      size: 5
+      on-ground:
+        x: 0
+        y: 3
+        z: 0
+      following-block-display:
+        material: SPONGE
+        offset:
+          x: 0
+          y: 0
+          z: 0
+      equipment:
+        helmet:
+          type: ARMOR
+          armor-type: ZombieMinerHead
+    time-phases:
+      phase-delay: 60
+      Rise:
+        boss-room-liquid-level:
+          level: 11
+          duration: 60
+      SpawnGuardians:
+        size: 4
+        spawn:
+          mob-id: MinionGuardian
+          amount: "{rng_6,8}"
+      6secs:
+        on-damaged:
+          damage: 0
+      9secs:
+        on-damaged:
+          damage: 0
+      12secs:
+        on-damaged:
+          damage: 0
+      15secs:
+        on-damaged:
+          damage: 0
+      18secs:
+        on-damaged:
+          damage: 0
+      21secs:
+        on-damaged:
+          damage: 0
+      24secs:
+        on-damaged:
+          damage: 0
+      27secs:
+        on-damaged:
+          damage: 0
+      30secs:
+        on-damaged:
+          damage: 0
 
-    Fall:
-      size: 6
-      boss-room-liquid-level:
-        level: 0
-        duration: 60
+      Fall:
+        size: 6
+        boss-room-liquid-level:
+          level: 0
+          duration: 60
 
-    SpawnDrowned:
-      spawn:
-        mob-id: MinionDrowned
-        amount: "{rng_4,6}"
-    6secs_nowater:
-      donothing: true
-    9secs_nowater:
-      donothing: true
-    12secs_nowater:
-      donothing: true
-    15secs_nowater:
-      donothing: true
-    SpawnDrowned2:
-      spawn:
-        mob-id: MinionDrownedShort
-        amount: "{rng_4,6}"
-    21secs_nowater:
-      donothing: true
-    24secs_nowater:
-      donothing: true
-    27secs_nowater:
-      donothing: true
-    30secs_nowater:
-      donothing: true
-
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: ZombieMinerHead
+      SpawnDrowned:
+        spawn:
+          mob-id: MinionDrowned
+          amount: "{rng_4,6}"
+      6secs_nowater:
+        donothing: true
+      9secs_nowater:
+        donothing: true
+      12secs_nowater:
+        donothing: true
+      15secs_nowater:
+        donothing: true
+      SpawnDrowned2:
+        spawn:
+          mob-id: MinionDrownedShort
+          amount: "{rng_4,6}"
+      21secs_nowater:
+        donothing: true
+      24secs_nowater:
+        donothing: true
+      27secs_nowater:
+        donothing: true
+      30secs_nowater:
+        donothing: true
 
 
 MagmaCubeBoss:
@@ -2015,59 +2126,60 @@ MagmaCubeBoss:
   size: 5
   is-headshottable: false
   can-drown: false
-  on-ground:
-    x: 0
-    y: 3
-    z: 0
-  following-block-display:
-    material: SPONGE
-    offset:
-      x: 0
-      y: 0
-      z: 0
-  time-phases:
-    phase-delay: 60
-    Rise:
-      boss-room-liquid-level:
-        level: 11
-        duration: 60
-    SpawnGuardians:
-      size: 4
-      spawn:
-        mob-id: MinionGuardian
-        amount: "{rng_6,8}"
-    Fall:
-      size: 6
-      boss-room-liquid-level:
-        level: 0
-        duration: 60
+  modules:
+    on-spawn:
+      equipment:
+        helmet:
+          type: ARMOR
+          armor-type: ZombieMinerHead
+      on-ground:
+        x: 0
+        y: 3
+        z: 0
+      following-block-display:
+        material: SPONGE
+        offset:
+          x: 0
+          y: 0
+          z: 0
+    time-phases:
+      phase-delay: 60
+      Rise:
+        boss-room-liquid-level:
+          level: 11
+          duration: 60
+      SpawnGuardians:
+        size: 4
+        spawn:
+          mob-id: MinionGuardian
+          amount: "{rng_6,8}"
+      Fall:
+        size: 6
+        boss-room-liquid-level:
+          level: 0
+          duration: 60
 
-    SpawnDrowned:
-      spawn:
-        mob-id: MinionDrowned
-        amount: "{rng_4,6}"
-    6secs_nowater:
-      donothing: true
-    9secs_nowater:
-      donothing: true
-    12secs_nowater:
-      donothing: true
-    15secs_nowater:
-      donothing: true
-    SpawnDrowned2:
-      spawn:
-        mob-id: MinionDrownedShort
-        amount: "{rng_4,6}"
-    21secs_nowater:
-      donothing: true
-    24secs_nowater:
-      donothing: true
-    27secs_nowater:
-      donothing: true
-    30secs_nowater:
-      donothing: true
-
-  equipment:
-    helmet:
-      type: ARMOR
-      armor-type: ZombieMinerHead
+      SpawnDrowned:
+        spawn:
+          mob-id: MinionDrowned
+          amount: "{rng_4,6}"
+      6secs_nowater:
+        donothing: true
+      9secs_nowater:
+        donothing: true
+      12secs_nowater:
+        donothing: true
+      15secs_nowater:
+        donothing: true
+      SpawnDrowned2:
+        spawn:
+          mob-id: MinionDrownedShort
+          amount: "{rng_4,6}"
+      21secs_nowater:
+        donothing: true
+      24secs_nowater:
+        donothing: true
+      27secs_nowater:
+        donothing: true
+      30secs_nowater:
+        donothing: true

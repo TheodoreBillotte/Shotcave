@@ -1,8 +1,9 @@
 default:
   properties:
     debug: "this is a test"
-  on-travel:
-    broadcast: "{bullet_distance}"
+  modules:
+    on-travel:
+      broadcast: "{bullet_distance}"
 
 test:
   properties:

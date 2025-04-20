@@ -11,13 +11,12 @@ import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
 public class OnDamagedEntityModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
-    private BooleanResult cancel;
-    private DoubleResult damage;
 
     public OnDamagedEntityModule(ConfigurationContext section) {
         super(section);
@@ -25,24 +24,15 @@ public class OnDamagedEntityModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-        List<String> blacklist = List.of("cancel", "damage");
-
-        this.cancel = section.getBoolean("cancel", false);
-        this.damage = section.getDouble("damage", -1);
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), blacklist);
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-damaged") ? "" : "on-damaged";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (!(event instanceof GameLivingEntityDamagedEvent damagedEvent))
             return;
-
-        damagedEvent.setCancelled(cancel.get(variablesPackage));
-
-        double damage = this.damage.get(variablesPackage);
-        if (damage > 0)
-            damagedEvent.setDamage(damage);
 
         ContextVariables contextVariables = new ContextVariables();
         contextVariables.setString("event_damage", () -> String.valueOf(damagedEvent.getDamage()));
@@ -59,5 +49,11 @@ public class OnDamagedEntityModule extends GameAction {
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
+
+        boolean canceled = contextVariables.getValue("event_cancel").getBoolean();
+        double damage = contextVariables.getValue("event_damage").getDouble();
+
+        damagedEvent.setDamage(Math.max(0, damage));
+        damagedEvent.setCancelled(canceled);
     }
 }

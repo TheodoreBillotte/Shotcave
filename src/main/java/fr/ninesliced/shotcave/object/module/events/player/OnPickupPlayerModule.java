@@ -9,6 +9,7 @@ import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
@@ -22,11 +23,9 @@ public class OnPickupPlayerModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-
-        this.cancel = section.getBoolean("cancel", false);
-
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), List.of("cancel"));
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-pickup") ? "" : "on-pickup";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override
@@ -34,15 +33,15 @@ public class OnPickupPlayerModule extends GameAction {
         if (!(event instanceof GamePlayerPickUpCollectibleEvent playerEvent))
             return;
 
-        playerEvent.setCancelled(cancel.get(variablesPackage));
-
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setString("event_item", () -> playerEvent.getCollectible().getDroppedName(playerEvent.getAmount()));
-        contextVariables.setString("event_amount", () -> String.valueOf(playerEvent.getAmount()));
-        contextVariables.setString("event_cancel", () -> String.valueOf(playerEvent.isCancelled()));
+        contextVariables.setString("event_item", playerEvent.getCollectible().getCollectibleId());
+        contextVariables.setInt("event_amount", playerEvent.getAmount());
+        contextVariables.setBoolean("event_cancel", playerEvent.isCancelled());
 
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
+
+        playerEvent.setCancelled(contextVariables.getValue("event_cancel").getBoolean());
     }
 }

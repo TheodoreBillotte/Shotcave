@@ -28,10 +28,11 @@ public class ForRangeModule extends GameAction {
         ConfigurationContext section = getSection();
 
         ConfigurationContext rangeSection = section.getConfigurationSection("range");
-        this.container = new ConfigModuleContainer(section.getConfigurationSection(), List.of("range"));
+        this.container = new ConfigModuleContainer(section.getConfigurationSection(), "modules");
+
+        this.varname = section.getString("varname", "index");
 
         if (rangeSection == null) {
-            this.varname = section.getString("varname", "index");
             this.end = section.getInt("range", 0);
             return;
         }

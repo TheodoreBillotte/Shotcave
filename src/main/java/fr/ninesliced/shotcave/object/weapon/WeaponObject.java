@@ -3,11 +3,16 @@ package fr.ninesliced.shotcave.object.weapon;
 import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.object.GameObject;
 import fr.ninesliced.shotcave.variables.ContextVariables;
+import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -143,5 +148,25 @@ public class WeaponObject extends GameObject implements IWeaponObject {
 
     public void removeEffect(GameEffectParameters effect) {
         this.effects.remove(effect);
+    }
+
+    @Override
+    public void onMeleeAttack(@NotNull IGameEntity attacker, @Nullable IGameLivingEntity victim, double damage) {
+        weapon.onMeleeAttack(attacker, victim, damage);
+    }
+
+    @Override
+    public double computeExtraDamage(IGameEntity attacker) {
+        return weapon.computeExtraDamage(attacker);
+    }
+
+    @Override
+    public void hit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
+        weapon.hit(damager, victim, hitLocation);
+    }
+
+    @Override
+    public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
+        weapon.onHit(damager, victim, hitLocation);
     }
 }

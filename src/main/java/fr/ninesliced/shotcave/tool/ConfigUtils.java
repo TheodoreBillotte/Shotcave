@@ -1,10 +1,13 @@
 package fr.ninesliced.shotcave.tool;
 
+import fr.ninesliced.shotcave.api.object.module.GameAction;
+import fr.ninesliced.shotcave.manager.GameModuleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
 import org.bukkit.inventory.meta.trim.TrimPattern;
 import org.bukkit.potion.PotionEffect;
@@ -15,6 +18,11 @@ import org.joml.Vector2d;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class ConfigUtils {
 
@@ -153,5 +161,69 @@ public class ConfigUtils {
                 section.getDouble("y", 0),
                 section.getDouble("z", 0)
         );
+    }
+
+    public static List<GameAction> getGameActions(ConfigurationSection section, String path) {
+        if (section == null)
+            return new ArrayList<>();
+
+        List<GameAction> actions = new ArrayList<>();
+
+        if (section.isConfigurationSection(path)) {
+            section = section.getConfigurationSection(path);
+            if (section == null)
+                return actions;
+            
+            for (String key : section.getKeys(false)) {
+                ConfigurationSection moduleSection = section.getConfigurationSection(key);
+                if (moduleSection == null)
+                    moduleSection = section;
+
+                GameAction module = GameModuleManager.getInstance().getModule(key, moduleSection);
+                if (module == null)
+                    continue;
+                
+                actions.add(module);
+            }
+        } else if (section.isList(path)) {
+            Map<String, ConfigurationSection> sections = ConfigUtils.getConfigurationMap(section, path);
+            for (Map.Entry<String, ConfigurationSection> entry : sections.entrySet()) {
+                GameAction module = GameModuleManager.getInstance().getModule(entry.getKey(), entry.getValue());
+                if (module == null)
+                    continue;
+
+                actions.add(module);
+            }
+        }
+
+        return actions;
+    }
+
+    public static Map<String, ConfigurationSection> getConfigurationMap(ConfigurationSection section, String path) {
+        if (section == null)
+            return null;
+
+        Map<String, ConfigurationSection> configs = new HashMap<>();
+        List<Map<?, ?>> mapList = section.getMapList(path);
+
+        for (Map<?,?> modEntry : mapList) {
+            Map.Entry<?,?> e = modEntry.entrySet().iterator().next();
+            String moduleName = e.getKey().toString();
+            YamlConfiguration tmp = new YamlConfiguration();
+
+            if (e.getValue() instanceof Map) {
+                @SuppressWarnings("unchecked")
+                Map<String, Object> data = (Map<String, Object>) e.getValue();
+
+                tmp.createSection(moduleName, data);
+
+                configs.put(moduleName, tmp.getConfigurationSection(moduleName));
+            } else {
+                tmp.set(moduleName, e.getValue());
+                configs.put(moduleName, tmp);
+            }
+        }
+
+        return configs;
     }
 }

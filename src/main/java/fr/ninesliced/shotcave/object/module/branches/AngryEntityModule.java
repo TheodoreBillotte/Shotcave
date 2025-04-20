@@ -25,7 +25,8 @@ public class AngryEntityModule extends GameAction implements IUpdateModule {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection().getConfigurationSection();
-        moduleContainer = new ConfigModuleContainer(section);
+        String path = section.getName().equals("angry") ? "" : "angry";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override

@@ -20,7 +20,7 @@ public class WhileEntityModule extends GameAction {
     @Override
     public void onLoad() {
         ConfigurationContext section = getSection();
-        this.container = new ConfigModuleContainer(section.getConfigurationSection());
+        this.container = new ConfigModuleContainer(section.getConfigurationSection(), "modules");
         this.condition = section.getBoolean("condition");
     }
 

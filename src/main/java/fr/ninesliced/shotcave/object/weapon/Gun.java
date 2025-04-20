@@ -8,6 +8,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.sounds.ISoundPlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
@@ -83,9 +84,9 @@ public abstract class Gun extends Weapon implements IGun {
      * @return The ammo of the gun, or -1 if no gun is held
      */
     public static int getAmmo(IGamePlayer player) {
-        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(player);
+        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(player);
         IDataContainer dataContainer = WeaponConfigManager.getInstance().getWeaponData(player);
-        if (weapon instanceof Gun && dataContainer != null && dataContainer.containsInt("ammo")) {
+        if (weapon instanceof IGunObject && dataContainer != null && dataContainer.containsInt("ammo")) {
             return dataContainer.getInt("ammo");
         }
         return -1;
@@ -213,6 +214,11 @@ public abstract class Gun extends Weapon implements IGun {
         update(itemStack);
 
         return gameObject;
+    }
+
+    @Override
+    protected IWeaponObject getWeaponObjectInstance(IGame game, ItemStack itemStack) {
+        return new GunObject(game, this, itemStack);
     }
 
     @Override

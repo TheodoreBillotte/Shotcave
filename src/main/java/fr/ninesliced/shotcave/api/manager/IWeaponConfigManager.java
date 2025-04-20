@@ -3,6 +3,7 @@ package fr.ninesliced.shotcave.api.manager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
@@ -13,9 +14,9 @@ public interface IWeaponConfigManager {
     @Nullable
     IWeapon getWeapon(String id);
     @Nullable
-    IWeapon getWeapon(IGameLivingEntity entity);
+    IWeaponObject getWeapon(IGameLivingEntity entity);
     @Nullable
-    IWeapon getWeapon(ItemStack itemStack);
+    IWeaponObject getWeapon(ItemStack itemStack);
     @Nullable
     IDataContainer getWeaponData(IGameLivingEntity shooter);
     @Nullable

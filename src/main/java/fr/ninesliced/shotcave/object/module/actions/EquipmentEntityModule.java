@@ -20,33 +20,20 @@ public class EquipmentEntityModule extends GameAction {
 
     @Override
     public void onLoad() {
-        // TODO: use variables here instead of this deprecated use
         ConfigurationSection section = getSection().getConfigurationSection();
 
         if (section.contains("helmet"))
-            equipment.setHelmet(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("helmet"))
-            );
+            equipment.setHelmet(section.getConfigurationSection("helmet"));
         if (section.contains("chestplate"))
-            equipment.setChestplate(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("chestplate"))
-            );
+            equipment.setChestplate(section.getConfigurationSection("chestplate"));
         if (section.contains("leggings"))
-            equipment.setLeggings(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("leggings"))
-            );
+            equipment.setLeggings(section.getConfigurationSection("leggings"));
         if (section.contains("boots"))
-            equipment.setBoots(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("boots"))
-            );
+            equipment.setBoots(section.getConfigurationSection("boots"));
         if (section.contains("main"))
-            equipment.setMainHand(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("main"))
-            );
+            equipment.setMainHand(section.getConfigurationSection("main"));
         if (section.contains("offhand"))
-            equipment.setOffHand(
-                    LootTableManager.getItemFromLootEntry(section.getConfigurationSection("offhand"))
-            );
+            equipment.setOffHand(section.getConfigurationSection("offhand"));
     }
 
     @Override
@@ -54,7 +41,7 @@ public class EquipmentEntityModule extends GameAction {
         if (!(object instanceof IGameLivingEntity living))
             return;
 
-        equipment.equip(living.getLivingEntity());
+        equipment.equip(living);
     }
 
     public GameEntityEquipment getEquipment() {

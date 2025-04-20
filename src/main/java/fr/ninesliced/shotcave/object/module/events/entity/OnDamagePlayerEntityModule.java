@@ -10,6 +10,7 @@ import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
@@ -24,23 +25,15 @@ public class OnDamagePlayerEntityModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-        List<String> blacklist = List.of("cancel", "damage");
-
-        this.cancel = section.getBoolean("cancel", false);
-        this.damage = section.getDouble("damage", -1);
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), blacklist);
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-damage-player") ? "" : "on-damage-player";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (!(event instanceof GameLivingEntityDamageGamePlayerEvent damageEvent))
             return;
-
-        damageEvent.setCancelled(cancel.get(variablesPackage));
-        double damage = this.damage.get(variablesPackage);
-        if (damage > 0)
-            damageEvent.setDamage(damage);
 
         ContextVariables contextVariables = new ContextVariables();
         contextVariables.setString("event_damage", () -> String.valueOf(damageEvent.getDamage()));
@@ -51,5 +44,11 @@ public class OnDamagePlayerEntityModule extends GameAction {
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
+
+        boolean canceled = contextVariables.getValue("event_cancel").getBoolean();
+        double damage = contextVariables.getValue("event_damage").getDouble();
+
+        damageEvent.setDamage(Math.max(0, damage));
+        damageEvent.setCancelled(canceled);
     }
 }

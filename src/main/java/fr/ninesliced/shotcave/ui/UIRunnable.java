@@ -2,7 +2,9 @@ package fr.ninesliced.shotcave.ui;
 
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
 import fr.ninesliced.shotcave.object.weapon.Gun;
@@ -109,9 +111,9 @@ public class UIRunnable extends BukkitRunnable {
 
     private void showAmmoInXpBar(Player player, StringBuilder message) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
-        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(itemStack);
+        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(itemStack);
         IDataContainer weaponData = WeaponConfigManager.getInstance().getWeaponData(itemStack);
-        if (weaponData != null && weapon instanceof Gun gun) {
+        if (weaponData != null && weapon instanceof IGunObject gun) {
             int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
             int maxAmmo = gun.getMaxAmmo();
             double ratio = ((double) ammo) / ((double) maxAmmo);
@@ -129,7 +131,7 @@ public class UIRunnable extends BukkitRunnable {
         }
     }
 
-    private void appendGunAmmoBar(StringBuilder message, IDataContainer weaponData, Gun gun) {
+    private void appendGunAmmoBar(StringBuilder message, IDataContainer weaponData, IGunObject gun) {
         int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
         int maxAmmo = gun.getMaxAmmo();
         double ratio = ((double) ammo) / ((double) maxAmmo);

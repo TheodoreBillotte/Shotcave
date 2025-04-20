@@ -21,8 +21,8 @@ public class IfEntityModule extends GameAction {
     @Override
     public void onLoad() {
         ConfigurationContext section = getSection();
-        this.thenContainer = new ConfigModuleContainer(section.getConfigurationSection().getConfigurationSection("then"));
-        this.elseContainer = new ConfigModuleContainer(section.getConfigurationSection().getConfigurationSection("else"));
+        this.thenContainer = new ConfigModuleContainer(section.getConfigurationSection(), "then");
+        this.elseContainer = new ConfigModuleContainer(section.getConfigurationSection(), "else");
         this.condition = section.getBoolean("condition");
     }
 

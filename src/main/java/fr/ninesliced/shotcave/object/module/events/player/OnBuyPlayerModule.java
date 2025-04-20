@@ -9,12 +9,12 @@ import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
 public class OnBuyPlayerModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
-    private BooleanResult cancel;
 
     public OnBuyPlayerModule(ConfigurationContext section) {
         super(section);
@@ -22,21 +22,15 @@ public class OnBuyPlayerModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-
-        List<String> blacklist = List.of("cancel");
-
-        this.cancel = section.getBoolean("cancel", false);
-
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), blacklist);
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-buy") ? "" : "on-buy";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (!(event instanceof GamePlayerBuyEvent buyEvent))
             return;
-
-        buyEvent.setCancelled(cancel.get(variablesPackage));
 
         ContextVariables contextVariables = new ContextVariables();
         contextVariables.setString("event_item", () -> buyEvent.getBuyingItem().getName());
@@ -46,5 +40,9 @@ public class OnBuyPlayerModule extends GameAction {
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
+
+        boolean canceled = contextVariables.getValue("event_cancel").getBoolean();
+
+        buyEvent.setCancelled(canceled);
     }
 }

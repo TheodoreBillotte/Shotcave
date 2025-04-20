@@ -171,7 +171,7 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         this.initLore();
         itemLore.applyLore(itemStack);
 
-        IWeaponObject weaponObject = new WeaponObject(game, this, itemStack);
+        IWeaponObject weaponObject = getWeaponObjectInstance(game, itemStack);
 
         DataContainer dataContainer = new DataContainer(itemStack);
         dataContainer.setString("type", "weapon");
@@ -183,6 +183,10 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         }
 
         return weaponObject;
+    }
+
+    protected IWeaponObject getWeaponObjectInstance(IGame game, ItemStack itemStack) {
+        return new WeaponObject(game, this, itemStack);
     }
 
     public void initLore() {

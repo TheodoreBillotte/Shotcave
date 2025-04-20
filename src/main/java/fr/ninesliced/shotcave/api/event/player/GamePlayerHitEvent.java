@@ -2,19 +2,20 @@ package fr.ninesliced.shotcave.api.event.player;
 
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import org.bukkit.event.Cancellable;
 
 public class GamePlayerHitEvent extends GamePlayerEvent implements Cancellable {
 
-    private final IWeapon weapon;
+    private final IWeaponObject weapon;
     private boolean cancel = false;
 
-    public GamePlayerHitEvent(IGamePlayer gamePlayer, IWeapon weapon) {
+    public GamePlayerHitEvent(IGamePlayer gamePlayer, IWeaponObject weapon) {
         super(gamePlayer);
         this.weapon = weapon;
     }
 
-    public IWeapon getWeapon() {
+    public IWeaponObject getWeapon() {
         return weapon;
     }
 

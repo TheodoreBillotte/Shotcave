@@ -4,6 +4,7 @@ import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
+import fr.ninesliced.shotcave.variables.VariableValue;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.StringResult;
 
@@ -30,6 +31,10 @@ public class VariableEntityModule extends GameAction {
 
         if (name == null || value == null)
             return;
+
+        VariableValue variableValue = variablesPackage.getValue(name);
+        if (variableValue != null)
+            variableValue.setValue(value);
 
         object.getContextVariables().setString(name, value);
     }

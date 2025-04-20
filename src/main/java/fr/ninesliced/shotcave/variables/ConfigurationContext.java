@@ -5,6 +5,7 @@ import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.variables.types.*;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Display;
 import org.bukkit.util.Vector;
 import org.joml.Vector2i;
@@ -21,6 +22,11 @@ public class ConfigurationContext {
 
     public ConfigurationContext(ConfigurationSection section) {
         this.section = section;
+    }
+
+    public ConfigurationContext(String path, String value) {
+        this.section = new YamlConfiguration();
+        this.section.set(path, value);
     }
 
     public boolean contains(String key) {

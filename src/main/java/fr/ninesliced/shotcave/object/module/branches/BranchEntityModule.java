@@ -24,7 +24,7 @@ public class BranchEntityModule extends GameAction implements IUpdateModule {
     public void onLoad() {
         ConfigurationSection section = getSection().getConfigurationSection();
 
-        section.getKeys(false).forEach(key -> branches.add(new ConfigModuleContainer(section.getConfigurationSection(key))));
+        section.getKeys(false).forEach(key -> branches.add(new ConfigModuleContainer(section, key)));
     }
 
     @Override

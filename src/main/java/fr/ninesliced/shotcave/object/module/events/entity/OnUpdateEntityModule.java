@@ -25,7 +25,7 @@ public class OnUpdateEntityModule extends GameAction implements IUpdateModule {
         List<String> blacklist = List.of("cooldown");
 
         this.cooldown = section.getInt("cooldown", 0);
-        this.moduleContainer = new ConfigModuleContainer(section, blacklist);
+        this.moduleContainer = new ConfigModuleContainer(section, "modules");
     }
 
     @Override

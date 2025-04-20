@@ -34,7 +34,7 @@ public class OnNearbyAllyEntityModule extends GameAction implements IUpdateModul
 
         this.cooldown = section.getInt("cooldown", 0);
         this.range = section.getDouble("range", 0);
-        this.moduleContainer = new ConfigModuleContainer(section, blacklist);
+        this.moduleContainer = new ConfigModuleContainer(section, "modules");
     }
 
     @Override
@@ -44,8 +44,7 @@ public class OnNearbyAllyEntityModule extends GameAction implements IUpdateModul
             location = entityEvent.getGameEntity().getEntity().getLocation();
         else if (object instanceof IGameAlly ally)
             location = ally.getEntity().getLocation();
-        else
-            return;
+        else return;
 
         setTime(object, getTime(object) + 1);
         if (cooldown > 0 && getTime(object) % cooldown != 0)

@@ -37,9 +37,6 @@ public class HealthPhaseEntityModule extends GameAction implements IUpdateModule
 
         moduleContainers.clear();
         for (String key : section.getKeys(false)) {
-            ConfigurationSection phaseSection = section.getConfigurationSection(key);
-            if (phaseSection == null) continue;
-
             int healthCap;
             try {
                 healthCap = Integer.parseInt(key);
@@ -52,7 +49,7 @@ public class HealthPhaseEntityModule extends GameAction implements IUpdateModule
                 continue;
             }
 
-            ConfigModuleContainer moduleContainer = new ConfigModuleContainer(phaseSection);
+            ConfigModuleContainer moduleContainer = new ConfigModuleContainer(section, key);
             healthCapsList.add(new Tuple<>(healthCap, moduleContainer));
         }
 

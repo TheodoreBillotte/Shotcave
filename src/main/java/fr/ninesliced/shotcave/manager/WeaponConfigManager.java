@@ -4,6 +4,7 @@ import fr.ninesliced.shotcave.api.manager.IWeaponConfigManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.object.weapon.MeleeWeapon;
 import fr.ninesliced.shotcave.object.weapon.Weapon;
 import fr.ninesliced.shotcave.object.weapon.projectile_gun.PotatoCannon;
@@ -52,7 +53,7 @@ public class WeaponConfigManager implements IWeaponConfigManager {
     }
 
     @Nullable
-    public IWeapon getWeapon(IGameLivingEntity entity) {
+    public IWeaponObject getWeapon(IGameLivingEntity entity) {
         if (entity.getLivingEntity().getEquipment() == null)
             return null;
         return getWeapon(entity.getLivingEntity().getEquipment().getItemInMainHand());
@@ -70,16 +71,8 @@ public class WeaponConfigManager implements IWeaponConfigManager {
     }
 
     @Nullable
-    public IWeapon getWeapon(ItemStack itemStack) {
-        if (itemStack == null || !isWeapon(itemStack))
-            return null;
-
-        DataContainer dataContainer = new DataContainer(itemStack);
-        String id = dataContainer.getString("id");
-        if (id == null) {
-            return null;
-        }
-        return getWeapon(id);
+    public IWeaponObject getWeapon(ItemStack itemStack) {
+        return GameManager.getInstance().getWeaponObject(itemStack);
     }
 
     public void load() {

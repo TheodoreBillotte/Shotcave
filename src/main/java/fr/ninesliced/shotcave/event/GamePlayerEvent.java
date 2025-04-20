@@ -11,6 +11,7 @@ import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.ninesliced.shotcave.api.generation.rooms.IRoom;
 import fr.ninesliced.shotcave.api.generation.rooms.RoomType;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
@@ -249,7 +250,7 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
 
-        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
         if (weapon != null)
             event.setCancelled(true);
     }

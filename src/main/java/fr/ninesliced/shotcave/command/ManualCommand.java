@@ -1,7 +1,9 @@
 package fr.ninesliced.shotcave.command;
 
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.manager.ArmorManager;
+import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
 import fr.ninesliced.shotcave.object.module.actions.EquipmentEntityModule;
@@ -47,8 +49,10 @@ public class ManualCommand implements CommandExecutor {
         UIButton buttonArmor   = header.addChild(new UIButton(context, 1, 0, ICON_ARMORS));
         UIButton buttonEnemies = header.addChild(new UIButton(context, 2, 0, ICON_ENEMIES));
 
+        IGame game = GameManager.getInstance().getGame(player);
+
         // Viewer pages
-        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getInstance().getWeapon(str).build(null).getItem(), false, true);
+        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getInstance().getWeapon(str).build(game).getItem(), false, true);
         UIArea armors = getConfigNavigator(context, "armors", (str) -> ArmorManager.getInstance().getArmor(str).build(null).getItem(), true, true);
         UIArea enemies = getConfigNavigator(context, "entities", ManualCommand::getEnemyIcon, false, false);
 
@@ -82,9 +86,9 @@ public class ManualCommand implements CommandExecutor {
         if (config.getIcon() != null) {
             icon = config.getIcon();
         } else if (nonNullEquipment
-                && equipmentModule.getEquipment().getHelmet() != null
-                && equipmentModule.getEquipment().getHelmet().getType().equals(Material.PLAYER_HEAD)) {
-            icon = equipmentModule.getEquipment().getHelmet();
+                && equipmentModule.getEquipment().getHelmet(null) != null
+                && equipmentModule.getEquipment().getHelmet(null).getType().equals(Material.PLAYER_HEAD)) {
+            icon = equipmentModule.getEquipment().getHelmet(null);
         } else {
             icon = new ItemStack(Material.ZOMBIE_HEAD);
         }

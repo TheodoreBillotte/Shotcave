@@ -3,6 +3,7 @@ package fr.ninesliced.shotcave.variables;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +65,7 @@ public class VariablesPackage {
         return this.localVariables.pop();
     }
 
+    @Nullable
     public VariableValue getValue(String variable) {
         for (ContextVariables contextVariables : this.localVariables) {
             VariableValue value = contextVariables.getValue(variable);

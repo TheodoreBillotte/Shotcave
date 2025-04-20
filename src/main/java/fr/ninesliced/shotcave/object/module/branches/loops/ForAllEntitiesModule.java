@@ -17,7 +17,7 @@ public class ForAllEntitiesModule extends GameAction {
 
     @Override
     public void onLoad() {
-        this.container = new ConfigModuleContainer(getSection());
+        this.container = new ConfigModuleContainer(getSection(), "modules");
     }
 
     @Override

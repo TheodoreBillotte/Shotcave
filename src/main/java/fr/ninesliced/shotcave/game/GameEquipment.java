@@ -1,11 +1,11 @@
 package fr.ninesliced.shotcave.game;
 
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.IGameEquipment;
+import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.game.loot.LootTableManager;
 import fr.ninesliced.shotcave.object.weapon.WeaponSlot;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
 import java.util.HashMap;
@@ -13,16 +13,14 @@ import java.util.Map;
 
 public class GameEquipment implements IGameEquipment {
 
-    private final ItemStack helmet;
-    private final ItemStack chestplate;
-    private final ItemStack leggings;
-    private final ItemStack boots;
-    private final HashMap<Integer, ItemStack> inventory;
-    private final GameStructure structure;
+    private final ConfigurationSection helmet;
+    private final ConfigurationSection chestplate;
+    private final ConfigurationSection leggings;
+    private final ConfigurationSection boots;
+    private final HashMap<Integer, ConfigurationSection> inventory;
 
-    public GameEquipment(GameStructure structure, ConfigurationSection section) {
+    public GameEquipment(ConfigurationSection section) {
         this.inventory = new HashMap<>();
-        this.structure = structure;
         if (section == null) {
             this.helmet = null;
             this.chestplate = null;
@@ -31,44 +29,37 @@ public class GameEquipment implements IGameEquipment {
             return;
         }
 
-        ConfigurationSection inventorySection = section.getConfigurationSection("helmet");
-        if (inventorySection != null)
-            this.helmet = LootTableManager.getItemFromLootEntry(inventorySection);
-        else
-            this.helmet = null;
-        inventorySection = section.getConfigurationSection("chestplate");
-        if (inventorySection != null)
-            this.chestplate = LootTableManager.getItemFromLootEntry(inventorySection);
-        else
-            this.chestplate = null;
-        inventorySection = section.getConfigurationSection("leggings");
-        if (inventorySection != null)
-            this.leggings = LootTableManager.getItemFromLootEntry(inventorySection);
-        else
-            this.leggings = null;
-        inventorySection = section.getConfigurationSection("boots");
-        if (inventorySection != null)
-            this.boots = LootTableManager.getItemFromLootEntry(inventorySection);
-        else
-            this.boots = null;
-        inventorySection = section.getConfigurationSection("inventory");
-        if (inventorySection == null) return;
+        this.helmet = section.getConfigurationSection("helmet");
+        this.chestplate = section.getConfigurationSection("chestplate");
+        this.leggings = section.getConfigurationSection("leggings");
+        this.boots = section.getConfigurationSection("boots");
+
+        ConfigurationSection inventorySection = section.getConfigurationSection("inventory");
+        if (inventorySection == null)
+            return;
+
         for (String key : inventorySection.getKeys(false)) {
-            ConfigurationSection itemSection = inventorySection.getConfigurationSection(key);
-            assert itemSection != null;
-            this.inventory.put(Integer.parseInt(key), LootTableManager.getItemFromLootEntry(itemSection));
+            this.inventory.put(Integer.parseInt(key), inventorySection.getConfigurationSection(key));
         }
     }
 
-    public void giveItems(Player player) {
-        PlayerInventory inventory = player.getInventory();
-        if (this.helmet != null) inventory.setHelmet(this.helmet);
-        if (this.chestplate != null) inventory.setChestplate(this.chestplate);
-        if (this.leggings != null) inventory.setLeggings(this.leggings);
-        if (this.boots != null) inventory.setBoots(this.boots);
-        for (int i = 0; i < structure.getMaxWeapons(); i++)
+    public void giveItems(IGamePlayer player) {
+        PlayerInventory inventory = player.getPlayer().getInventory();
+        IGame game = player.getGame();
+
+        if (this.helmet != null)
+            inventory.setHelmet(LootTableManager.getItemFromLootEntry(game, this.helmet));
+        if (this.chestplate != null)
+            inventory.setChestplate(LootTableManager.getItemFromLootEntry(game, this.chestplate));
+        if (this.leggings != null)
+            inventory.setLeggings(LootTableManager.getItemFromLootEntry(game, this.leggings));
+        if (this.boots != null)
+            inventory.setBoots(LootTableManager.getItemFromLootEntry(game, this.boots));
+
+        for (int i = 0; i < game.getStructure().getMaxWeapons(); i++)
             inventory.setItem(i, WeaponSlot.getItem(i));
-        for (Map.Entry<Integer, ItemStack> entry : this.inventory.entrySet())
-            inventory.setItem(entry.getKey(), entry.getValue());
+
+        for (Map.Entry<Integer, ConfigurationSection> entry : this.inventory.entrySet())
+            inventory.setItem(entry.getKey(), LootTableManager.getItemFromLootEntry(game, entry.getValue()));
     }
 }

@@ -1,6 +1,9 @@
 package fr.ninesliced.shotcave.object.module.tools;
 
-import org.bukkit.entity.LivingEntity;
+import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
+import fr.ninesliced.shotcave.game.loot.LootTableManager;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -8,68 +11,68 @@ import org.jetbrains.annotations.Nullable;
 
 public class GameEntityEquipment {
 
-    private ItemStack helmet = null;
-    private ItemStack chestplate = null;
-    private ItemStack leggings = null;
-    private ItemStack boots = null;
-    private ItemStack mainHand = null;
-    private ItemStack offHand = null;
+    private ConfigurationSection helmet = null;
+    private ConfigurationSection chestplate = null;
+    private ConfigurationSection leggings = null;
+    private ConfigurationSection boots = null;
+    private ConfigurationSection mainHand = null;
+    private ConfigurationSection offHand = null;
 
     @Nullable
-    public ItemStack getHelmet() {
-        return helmet;
+    public ItemStack getHelmet(IGame game) {
+        return LootTableManager.getItemFromLootEntry(game, helmet);
     }
 
     @Nullable
-    public ItemStack getChestplate() {
-        return chestplate;
+    public ItemStack getChestplate(IGame game) {
+        return LootTableManager.getItemFromLootEntry(game, chestplate);
     }
 
     @Nullable
-    public ItemStack getLeggings() {
-        return leggings;
+    public ItemStack getLeggings(IGame game) {
+        return LootTableManager.getItemFromLootEntry(game, leggings);
     }
 
     @Nullable
-    public ItemStack getBoots() {
-        return boots;
+    public ItemStack getBoots(IGame game) {
+        return LootTableManager.getItemFromLootEntry(game, boots);
     }
 
     @Nullable
-    public ItemStack getMainHand() {
-        return mainHand;
+    public ItemStack getMainHand(IGame game) {
+        return LootTableManager.getItemFromLootEntry(game, mainHand);
     }
 
     @Nullable
-    public ItemStack getOffHand() {
-        return offHand;
+    public ItemStack getOffHand(IGame game) {
+        return LootTableManager.getItemFromLootEntry(game, offHand);
     }
 
-    public void setHelmet(ItemStack helmet) {
+    public void setHelmet(ConfigurationSection helmet) {
         this.helmet = helmet;
     }
 
-    public void setChestplate(ItemStack chestplate) {
+    public void setChestplate(ConfigurationSection chestplate) {
         this.chestplate = chestplate;
     }
 
-    public void setLeggings(ItemStack leggings) {
+    public void setLeggings(ConfigurationSection leggings) {
         this.leggings = leggings;
     }
 
-    public void setBoots(ItemStack boots) {
+    public void setBoots(ConfigurationSection boots) {
         this.boots = boots;
     }
 
-    public void setMainHand(ItemStack mainHand) {
+    public void setMainHand(ConfigurationSection mainHand) {
         this.mainHand = mainHand;
     }
 
-    public void setOffHand(ItemStack offHand) {
+    public void setOffHand(ConfigurationSection offHand) {
         this.offHand = offHand;
     }
 
-    public void setItem(ItemStack item, EquipmentSlot slot) {
+    public void setItem(ConfigurationSection item, EquipmentSlot slot) {
         switch (slot) {
             case HEAD:
                 setHelmet(item);
@@ -92,23 +95,25 @@ public class GameEntityEquipment {
         }
     }
 
-    public void equip(LivingEntity entity) {
-        EntityEquipment equipment = entity.getEquipment();
+    public void equip(IGameLivingEntity entity) {
+        EntityEquipment equipment = entity.getLivingEntity().getEquipment();
         if (equipment == null)
             return;
 
+        IGame game = entity.getGame();
+
         if (helmet != null)
-            equipment.setHelmet(helmet);
+            equipment.setHelmet(LootTableManager.getItemFromLootEntry(game, helmet));
         if (chestplate != null)
-            equipment.setChestplate(chestplate);
+            equipment.setChestplate(LootTableManager.getItemFromLootEntry(game, chestplate));
         if (leggings != null)
-            equipment.setLeggings(leggings);
+            equipment.setLeggings(LootTableManager.getItemFromLootEntry(game, leggings));
         if (boots != null)
-            equipment.setBoots(boots);
+            equipment.setBoots(LootTableManager.getItemFromLootEntry(game, boots));
         if (mainHand != null)
-            equipment.setItemInMainHand(mainHand);
+            equipment.setItemInMainHand(LootTableManager.getItemFromLootEntry(game, mainHand));
         if (offHand != null)
-            equipment.setItemInOffHand(offHand);
+            equipment.setItemInOffHand(LootTableManager.getItemFromLootEntry(game, offHand));
     }
 
     public void clear() {

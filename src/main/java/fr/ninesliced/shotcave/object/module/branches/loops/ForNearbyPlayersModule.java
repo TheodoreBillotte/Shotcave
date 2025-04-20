@@ -24,7 +24,7 @@ public class ForNearbyPlayersModule extends GameAction {
     @Override
     public void onLoad() {
         this.range = getSection().getDouble("range", 0);
-        this.container = new ConfigModuleContainer(getSection(), "range");
+        this.container = new ConfigModuleContainer(getSection(), "modules");
     }
 
     @Override

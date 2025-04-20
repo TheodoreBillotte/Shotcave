@@ -44,7 +44,7 @@ public class TimePhaseEntityModule extends GameAction implements IUpdateModule {
             else
                 delay = defaultDelay;
 
-            moduleContainers.add(new Tuple<>(new ConfigModuleContainer(phaseSection, List.of("delay")), delay));
+            moduleContainers.add(new Tuple<>(new ConfigModuleContainer(phaseSection, "modules"), delay));
         }
     }
 
@@ -77,23 +77,23 @@ public class TimePhaseEntityModule extends GameAction implements IUpdateModule {
             return 0;
         }
 
-        return Integer.parseInt(object.getContextVariables().getValue(PHASE_PROPERTY).getString());
+        return object.getContextVariables().getValue(PHASE_PROPERTY).getInt();
     }
 
     public void setPhase(IModularObject object, int phase) {
-        object.getContextVariables().setString(PHASE_PROPERTY, String.valueOf(phase));
+        object.getContextVariables().setInt(PHASE_PROPERTY, phase);
     }
 
     public int getLivingTime(IModularObject object) {
         if (!object.getContextVariables().contains(TIME_PROPERTY)) {
-            object.getContextVariables().setString(TIME_PROPERTY, "0");
+            object.getContextVariables().setInt(TIME_PROPERTY, 0);
             return 0;
         }
 
-        return Integer.parseInt(object.getContextVariables().getValue(TIME_PROPERTY).getString());
+        return object.getContextVariables().getValue(TIME_PROPERTY).getInt();
     }
 
     public void setLivingTime(IModularObject object, int time) {
-        object.getContextVariables().setString(TIME_PROPERTY, String.valueOf(time));
+        object.getContextVariables().setInt(TIME_PROPERTY, time);
     }
 }

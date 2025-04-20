@@ -8,6 +8,7 @@ import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
+import org.bukkit.configuration.ConfigurationSection;
 
 public class OnShootPlayerModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
@@ -18,8 +19,9 @@ public class OnShootPlayerModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection());
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-shoot") ? "" : "on-shoot";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override
@@ -29,7 +31,7 @@ public class OnShootPlayerModule extends GameAction {
 
         ContextVariables contextVariables = new ContextVariables();
 
-        contextVariables.setString("gun_id", shootEvent.getGun().getId());
+        shootEvent.getGun().setVariables(contextVariables, "gun");
 
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);

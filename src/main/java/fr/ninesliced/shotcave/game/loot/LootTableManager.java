@@ -1,5 +1,6 @@
 package fr.ninesliced.shotcave.game.loot;
 
+import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.loots.ILootEntry;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.loots.LootType;
@@ -65,7 +66,7 @@ public class LootTableManager {
      * @param entryConfig The configuration section to read from
      * @return The ItemStack corresponding to the configuration section
      */
-    public static ItemStack getItemFromLootEntry(ConfigurationSection entryConfig) {
+    public static ItemStack getItemFromLootEntry(IGame game, ConfigurationSection entryConfig) {
         ILootEntry lootEntry = getLootEntry(entryConfig);
         if (lootEntry == null) {
             LoggerUtil.warning("LootTableManager.getItemFromLootEntry: Loot entry is null");
@@ -73,7 +74,7 @@ public class LootTableManager {
         }
 
         // FIXME SCOTCH!!! instead, have an item loader class that is used by lootentry, not the opposite way like we're doing!!!
-        return lootEntry.getItemStack(null);
+        return lootEntry.getItemStack(game);
     }
 
 

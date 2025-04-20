@@ -48,7 +48,7 @@ public class GameStructure implements IGameStructure {
         this.maxPlayers = section.getInt("max-players", 4);
         this.gameMode = GameMode.valueOf(section.getString("gamemode", "ADVENTURE").toUpperCase());
 
-        this.equipments = new GameEquipment(this, section.getConfigurationSection("equipment"));
+        this.equipments = new GameEquipment(section.getConfigurationSection("equipment"));
         this.lobby = new Lobby(section.getConfigurationSection("lobby"));
 
         String worldName = section.getString("world");
@@ -93,7 +93,7 @@ public class GameStructure implements IGameStructure {
             return null;
         } else if (!structures.containsKey(name)) {
             LoggerUtil.warning("PluginConfig.getDefaultGameStructure: the game structure '" + name + "' was not found. Please make sure it is defined in games.yml");
-            return structures.values().stream().toList().get(0);
+            return structures.values().stream().toList().getFirst();
         } else {
             return structures.get(name);
         }

@@ -30,11 +30,9 @@ public class OnNearbyEnemyEntityModule extends GameAction implements IUpdateModu
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection().getConfigurationSection();
-        List<String> blacklist = List.of("cooldown", "range");
-
         this.cooldown = section.getInt("cooldown", 0);
         this.range = section.getDouble("range", 0);
-        this.moduleContainer = new ConfigModuleContainer(section, blacklist);
+        this.moduleContainer = new ConfigModuleContainer(section, "modules");
     }
 
     @Override

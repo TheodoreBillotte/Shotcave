@@ -11,6 +11,7 @@ import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.StringResult;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.UUID;
 
@@ -27,7 +28,7 @@ public class ExternalCallEntityModule extends GameAction {
         ConfigurationContext section = getSection();
 
         this.entityId = section.getString("id", null);
-        this.container = new ConfigModuleContainer(section.getConfigurationSection());
+        this.container = new ConfigModuleContainer(section.getConfigurationSection(), "modules");
     }
 
     @Override

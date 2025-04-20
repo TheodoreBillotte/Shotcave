@@ -9,12 +9,12 @@ import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
 public class OnDropPlayerModule extends GameAction {
      private ConfigModuleContainer moduleContainer;
-     private BooleanResult cancel;
 
     public OnDropPlayerModule(ConfigurationContext section) {
         super(section);
@@ -22,11 +22,9 @@ public class OnDropPlayerModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-
-        this.cancel = section.getBoolean("cancel", false);
-
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), List.of("cancel"));
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-drop") ? "" : "on-drop";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override
@@ -34,14 +32,16 @@ public class OnDropPlayerModule extends GameAction {
         if (!(event instanceof GamePlayerDropEvent dropEvent))
             return;
 
-        dropEvent.setCancelled(cancel.get(variablesPackage));
-
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setString("event_item", () -> dropEvent.getDropItem().getName());
-        contextVariables.setString("event_cancel", () -> String.valueOf(dropEvent.isCancelled()));
+        contextVariables.setString("event_item", dropEvent.getDropItem().getName());
+        contextVariables.setBoolean("event_cancel", dropEvent.isCancelled());
 
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
+
+        boolean canceled = contextVariables.getValue("event_cancel").getBoolean();
+
+        dropEvent.setCancelled(canceled);
     }
 }

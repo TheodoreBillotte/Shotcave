@@ -3,7 +3,9 @@ package fr.ninesliced.shotcave.event;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerHitEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerShootEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
 import fr.ninesliced.shotcave.object.weapon.Gun;
@@ -45,9 +47,9 @@ public class WeaponEvent implements Listener {
         if (gamePlayer == null)
             return;
 
-        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
 
-        if (weapon instanceof Gun gun) {
+        if (weapon instanceof IGunObject gun) {
             // Call the shoot event
             GamePlayerShootEvent shootEvent = new GamePlayerShootEvent(gamePlayer, gun);
             Bukkit.getPluginManager().callEvent(shootEvent);
@@ -68,8 +70,8 @@ public class WeaponEvent implements Listener {
         if (gamePlayer == null)
             return;
 
-        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
-        if (weapon == null || weapon instanceof Gun)
+        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+        if (weapon == null || weapon instanceof IGunObject)
             return;
 
         // Call the hit event;

@@ -8,6 +8,7 @@ import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
+import org.bukkit.configuration.ConfigurationSection;
 
 public class OnRevivingPlayerModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
@@ -18,8 +19,9 @@ public class OnRevivingPlayerModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection());
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-reviving") ? "" : "on-reviving";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override

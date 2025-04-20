@@ -1,6 +1,8 @@
 package fr.ninesliced.shotcave.object.collectible;
 
 import fr.ninesliced.shotcave.api.event.player.GamePlayerPickUpCollectibleEvent;
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
@@ -35,14 +37,14 @@ public class Ammo extends Collectible {
     @Override
     public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         ItemStack itemStack = item.getItemStack();
-        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(player);
+        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(player);
 
         if (!CollectibleManager.getInstance().isValidCollectible(item)) {
             return false;
         }
 
         // Prevent guns with full ammo from being picked up
-        if (weapon instanceof Gun && Gun.getAmmo(player) == ((Gun) weapon).getMaxAmmo()) {
+        if (weapon instanceof IGunObject gun && Gun.getAmmo(player) == gun.getMaxAmmo()) {
             UIManager.newNotification(player.getPlayer(), Text.get("game.ammo-full"));
             return false;
         }
@@ -73,10 +75,10 @@ public class Ammo extends Collectible {
 
         // Check if player item is a valid weapon
         IDataContainer weaponDataContainer = WeaponConfigManager.getInstance().getWeaponData(gamePlayer);
-        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
         if (weaponDataContainer == null || weapon == null)
             return null;
-        if (!(weapon instanceof Gun gun))
+        if (!(weapon instanceof IGunObject gun))
             return null;
 
         // Add ammo

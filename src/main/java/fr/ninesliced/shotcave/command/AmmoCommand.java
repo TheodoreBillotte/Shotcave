@@ -1,5 +1,7 @@
 package fr.ninesliced.shotcave.command;
 
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
@@ -32,15 +34,15 @@ public class AmmoCommand implements CommandExecutor {
         }
 
         if (args.length == 0) {
-            IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+            IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
             IDataContainer weaponData = WeaponConfigManager.getInstance().getWeaponData(gamePlayer);
-            if (weaponData == null || !(weapon instanceof Gun gun)) {
+            if (weaponData == null || !(weapon instanceof IGunObject gun)) {
                 commandSender.sendMessage(Text.get("command.ammo.invalid-weapon-held"));
                 return false;
             }
             commandSender.sendMessage(Text.get("command.ammo.weapon-charged-max"));
             weaponData.setInt("ammo", gun.getMaxAmmo());
-            ((Gun) weapon).update(player.getInventory().getItemInMainHand());
+            gun.update(player.getInventory().getItemInMainHand());
             return true;
         }
 

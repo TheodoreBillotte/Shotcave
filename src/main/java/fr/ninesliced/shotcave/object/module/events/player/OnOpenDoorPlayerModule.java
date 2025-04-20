@@ -7,6 +7,7 @@ import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
+import org.bukkit.configuration.ConfigurationSection;
 
 public class OnOpenDoorPlayerModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
@@ -17,8 +18,9 @@ public class OnOpenDoorPlayerModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection());
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-open-door") ? "" : "on-open-door";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override

@@ -20,7 +20,8 @@ public class OnDeathEntityModule extends GameAction {
     @Override
     public void onLoad() {
         ConfigurationSection section = getSection().getConfigurationSection();
-        moduleContainer = new ConfigModuleContainer(section);
+        String path = section.getName().equals("on-death") ? "" : "on-death";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override

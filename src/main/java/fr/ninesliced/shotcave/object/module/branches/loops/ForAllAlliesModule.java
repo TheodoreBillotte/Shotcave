@@ -18,7 +18,7 @@ public class ForAllAlliesModule extends GameAction {
 
     @Override
     public void onLoad() {
-        this.container = new ConfigModuleContainer(getSection());
+        this.container = new ConfigModuleContainer(getSection().getConfigurationSection(), "modules");
     }
 
     @Override

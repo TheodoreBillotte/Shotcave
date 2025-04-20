@@ -123,7 +123,7 @@ public class MobConfig extends ModuleContainer implements IMobConfig {
             this.lootTable = new LootTableContainer();
         }
 
-        this.icon = config.contains("icon") ? LootTableManager.getItemFromLootEntry(config.getConfigurationSection("icon")) : null;
+        this.icon = config.contains("icon") ? LootTableManager.getItemFromLootEntry(null, config.getConfigurationSection("icon")) : null;
     }
 
     public IGameConfigurableEntity spawn(Location loc, IGame game) {

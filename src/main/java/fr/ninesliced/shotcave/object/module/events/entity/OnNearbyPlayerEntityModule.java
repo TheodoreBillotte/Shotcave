@@ -33,7 +33,7 @@ public class OnNearbyPlayerEntityModule extends GameAction implements IUpdateMod
 
         this.cooldown = section.getInt("cooldown", 0);
         this.range = section.getDouble("range", 0);
-        this.moduleContainer = new ConfigModuleContainer(section, blacklist);
+        this.moduleContainer = new ConfigModuleContainer(section, "modules");
     }
 
     @Override

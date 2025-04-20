@@ -853,7 +853,7 @@ public class Game implements IGame {
             gamePlayer.reset();
             gamePlayer.refillHealth();
 
-            this.structure.getEquipments().giveItems(player);
+            this.structure.getEquipments().giveItems(gamePlayer);
         });
 
         this.forAllTotalPlayers(p -> {
@@ -1193,7 +1193,7 @@ public class Game implements IGame {
             if (gamePlayer.getState() == PlayerState.DEAD) {
                 gamePlayer.revive(null, dungeonLoc);
                 gamePlayer.refillHealth();
-                structure.getEquipments().giveItems(player);
+                structure.getEquipments().giveItems(gamePlayer);
             } else if (gamePlayer.getState() == PlayerState.FAINTED) {
                 gamePlayer.revive(null, dungeonLoc);
             }

@@ -5,12 +5,14 @@ import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.manager.GameModuleManager;
+import fr.ninesliced.shotcave.tool.ConfigUtils;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class ConfigModuleContainer extends ModuleContainer {
 
@@ -20,38 +22,17 @@ public class ConfigModuleContainer extends ModuleContainer {
         this.section = null;
     }
 
-    public ConfigModuleContainer(ConfigurationSection section) {
-        this(section, new ArrayList<>());
+    public ConfigModuleContainer(ConfigurationContext section, String path) {
+        this(section.getConfigurationSection(), path);
     }
 
-    public ConfigModuleContainer(ConfigurationSection section, String... blacklist) {
-        this(section, List.of(blacklist));
-    }
+    public ConfigModuleContainer(ConfigurationSection section, String path) {
+        if (section != null && section.isConfigurationSection(path))
+            this.section = section.getConfigurationSection(path);
+        else
+            this.section = null;
 
-    public ConfigModuleContainer(ConfigurationContext section, List<String> blacklist) {
-        this(section.getConfigurationSection(), blacklist);
-    }
-
-    public ConfigModuleContainer(ConfigurationContext section, String... blacklist) {
-        this(section.getConfigurationSection(), List.of(blacklist));
-    }
-
-    public ConfigModuleContainer(ConfigurationSection section, List<String> blacklist) {
-        this.section = section;
-        if (section == null)
-            return;
-
-        for (String key : section.getKeys(false)) {
-            if (blacklist.contains(key))
-                continue;
-
-            ConfigurationSection moduleSection = section.getConfigurationSection(key);
-            if (moduleSection == null)
-                moduleSection = section;
-
-            GameAction module = GameModuleManager.getInstance().getModule(key, moduleSection);
-            if (module == null)
-                continue;
+        for (GameAction module : ConfigUtils.getGameActions(section, path)) {
             addModule(module);
             module.onLoad();
         }

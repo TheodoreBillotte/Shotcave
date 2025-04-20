@@ -7,6 +7,7 @@ import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.module.tools.ConfigModuleContainer;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
@@ -19,10 +20,9 @@ public class OnTravelBulletModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-        List<String> blacklist = List.of();
-
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), blacklist);
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-travel") ? "" : "on-travel";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override

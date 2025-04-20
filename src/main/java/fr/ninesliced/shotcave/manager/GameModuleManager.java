@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.manager;
 import fr.ninesliced.shotcave.api.manager.IGameModuleManager;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
-import fr.ninesliced.shotcave.api.object.weapons.IGun;
+import fr.ninesliced.shotcave.tool.ConfigUtils;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import org.bukkit.configuration.ConfigurationSection;
@@ -26,39 +26,24 @@ public class GameModuleManager implements IGameModuleManager {
 
     public void load() {
         LoggerUtil.info("loading modules...");
-        for (Map.Entry<String, Class<? extends GameAction>> entry : modules.entrySet()) {
-            String moduleName = entry.getKey();
-            Class<? extends GameAction> moduleClass = entry.getValue();
-            loadModule(moduleName, moduleClass);
-        }
+        loadModules(MobConfigManager.getInstance().getMobConfigs());
+        loadModules(ArmorManager.getInstance().getArmors());
+        loadModules(WeaponConfigManager.getInstance().getWeapons());
+        loadModules(BulletManager.getInstance().getBulletConfigs());
         LoggerUtil.info("loaded " + modules.size() + " modules");
     }
 
-    private void loadModule(String name, Class<? extends GameAction> moduleClass) {
-        loadModule(name, moduleClass, MobConfigManager.getInstance().getMobConfigs());
-        loadModule(name, moduleClass, ArmorManager.getInstance().getArmors());
-        loadModule(name, moduleClass, WeaponConfigManager.getInstance().getWeapons());
-        loadModule(name, moduleClass, BulletManager.getInstance().getBulletConfigs());
+    private void loadModules() {
     }
 
-    private <T extends IModuleContainer> void loadModule(String name, Class<? extends GameAction> moduleClass, List<T> containers) {
+    private <T extends IModuleContainer> void loadModules(List<T> containers) {
         for (IModuleContainer container : containers) {
-            if (!container.getSection().contains(name))
-                continue;
+            List<GameAction> modules = ConfigUtils.getGameActions(container.getSection(), "modules");
 
-            if (container.hasModule(moduleClass)) {
-                container.loadModule(moduleClass);
-                continue;
-            }
-
-            ConfigurationSection section = container.getSection().getConfigurationSection(name + ".module");
-            GameAction moduleInstance = getModule(name, section != null ? section : container.getSection());
-
-            if (moduleInstance == null)
-                continue;
-
-            container.addModule(moduleInstance);
-            moduleInstance.onLoad();
+            modules.forEach(module -> {
+                container.addModule(module);
+                module.onLoad();
+            });
         }
     }
 

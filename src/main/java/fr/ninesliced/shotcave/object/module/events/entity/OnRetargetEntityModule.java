@@ -11,12 +11,12 @@ import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
 
 public class OnRetargetEntityModule extends GameAction {
     private ConfigModuleContainer moduleContainer;
-    private BooleanResult cancel;
 
     public OnRetargetEntityModule(ConfigurationContext section) {
         super(section);
@@ -24,19 +24,15 @@ public class OnRetargetEntityModule extends GameAction {
 
     @Override
     public void onLoad() {
-        ConfigurationContext section = getSection();
-        List<String> blacklist = List.of("cancel");
-
-        this.cancel = section.getBoolean("cancel", false);
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), blacklist);
+        ConfigurationSection section = getSection().getConfigurationSection();
+        String path = section.getName().equals("on-retarget") ? "" : "on-retarget";
+        moduleContainer = new ConfigModuleContainer(section, path);
     }
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (!(event instanceof GameLivingEntityChangeTargetEvent targetEvent))
             return;
-
-        targetEvent.setCancelled(cancel.get(variablesPackage));
 
         ContextVariables contextVariables = new ContextVariables();
         contextVariables.setString("event_cancel", () -> String.valueOf(targetEvent.isCancelled()));
@@ -47,5 +43,9 @@ public class OnRetargetEntityModule extends GameAction {
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
+
+        boolean cancelled = contextVariables.getValue("event_cancel").getBoolean();
+
+        targetEvent.setCancelled(cancelled);
     }
 }

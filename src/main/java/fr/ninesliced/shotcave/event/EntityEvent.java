@@ -6,6 +6,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
@@ -114,7 +115,7 @@ public class EntityEvent implements Listener {
         }
 
         // Check if damager has a weapon
-        IWeapon weapon = WeaponConfigManager.getInstance().getWeapon(damagerGameLivEnt);
+        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(damagerGameLivEnt);
         if (weapon == null) {
             victimGameLivEnt.damage(damagerGameLivEnt, damage, damager instanceof Player ? DamageReason.MELEE : DamageReason.ENTITY_MELEE, null, false);
             return true;

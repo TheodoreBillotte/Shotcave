@@ -63,12 +63,15 @@ public class TimePhaseEntityModule extends GameAction implements IUpdateModule {
         int currentPhase = getPhase(object);
         Tuple<ConfigModuleContainer, Integer> phase = this.moduleContainers.get(currentPhase);
 
+        setLivingTime(object, getLivingTime(object) + 1);
         if (getLivingTime(object) == phase.getB()) {
             currentPhase = (currentPhase + 1) % moduleContainers.size();
             setPhase(object, currentPhase);
             setLivingTime(object, 0);
             moduleContainers.get(currentPhase).getA().action(event, variablesPackage, object);
         }
+
+        moduleContainers.get(currentPhase).getA().getUpdateModules().forEach(m -> m.onUpdate(event, variablesPackage, object));
     }
 
     public int getPhase(IModularObject object) {

@@ -15,6 +15,8 @@ import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 
+import java.util.Locale;
+
 public class SoundEntityModule extends GameAction {
     private SoundCategoryResult category;
     private SoundResult sound;
@@ -57,7 +59,7 @@ public class SoundEntityModule extends GameAction {
         float pitch = this.pitch.get(variablesPackage);
 
         if (sound == null) {
-            String soundName = this.soundName.get(variablesPackage);
+            String soundName = this.soundName.get(variablesPackage).toLowerCase(Locale.ROOT);
             if (category == null)
                 location.getWorld().playSound(location, soundName, volume, pitch);
             else

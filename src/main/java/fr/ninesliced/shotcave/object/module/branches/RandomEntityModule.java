@@ -21,7 +21,7 @@ public class RandomEntityModule extends GameAction {
     public void onLoad() {
         ConfigurationContext section = getSection();
         this.probability = section.getInt("probability", 0);
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), "probability");
+        this.moduleContainer = new ConfigModuleContainer(section, "modules");
     }
 
     @Override

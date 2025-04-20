@@ -35,7 +35,7 @@ public class VariableEntityModule extends GameAction {
         VariableValue variableValue = variablesPackage.getValue(name);
         if (variableValue != null)
             variableValue.setValue(value);
-
-        object.getContextVariables().setString(name, value);
+        else
+            object.getContextVariables().setString(name, value);
     }
 }

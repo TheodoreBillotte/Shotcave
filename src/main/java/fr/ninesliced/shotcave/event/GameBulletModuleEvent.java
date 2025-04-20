@@ -16,7 +16,10 @@ public class GameBulletModuleEvent implements Listener {
         IBullet bullet = event.getBullet();
 
         VariablesPackage variablesPackage = new VariablesPackage(bullet);
+
+        variablesPackage.pushLocalVariable(bullet.getContextVariables());
         bullet.getBulletConfig().actions(event, variablesPackage, bullet);
+        variablesPackage.popLocalVariable();
     }
 
     @EventHandler
@@ -24,7 +27,10 @@ public class GameBulletModuleEvent implements Listener {
         IBullet bullet = event.getBullet();
 
         VariablesPackage variablesPackage = new VariablesPackage(bullet);
+
+        variablesPackage.pushLocalVariable(bullet.getContextVariables());
         bullet.getBulletConfig().actions(event, variablesPackage, bullet);
+        variablesPackage.popLocalVariable();
     }
 
     @EventHandler
@@ -32,6 +38,8 @@ public class GameBulletModuleEvent implements Listener {
         IBullet bullet = event.getBullet();
 
         VariablesPackage variablesPackage = new VariablesPackage(bullet);
+
+        variablesPackage.pushLocalVariable(bullet.getContextVariables());
         bullet.getBulletConfig().actions(event, variablesPackage, bullet);
 
         if (event.getHitBlock() != null) {
@@ -42,6 +50,7 @@ public class GameBulletModuleEvent implements Listener {
             variablesPackage.pushLocalVariable(ModuleUtil.getEntityVariables(event.getHitEntity(), "entity"));
             bullet.getBulletConfig().actions(event, variablesPackage, bullet);
         }
+        variablesPackage.popLocalVariable();
     }
 
     @EventHandler
@@ -49,6 +58,9 @@ public class GameBulletModuleEvent implements Listener {
         IBullet bullet = event.getBullet();
 
         VariablesPackage variablesPackage = new VariablesPackage(bullet);
+
+        variablesPackage.pushLocalVariable(bullet.getContextVariables());
         bullet.getBulletConfig().actions(event, variablesPackage, bullet);
+        variablesPackage.popLocalVariable();
     }
 }

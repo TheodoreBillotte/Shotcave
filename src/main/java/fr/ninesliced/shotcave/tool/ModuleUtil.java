@@ -15,14 +15,20 @@ public class ModuleUtil {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         VariablesPackage variables = new VariablesPackage(gameEntity);
 
+        variables.pushLocalVariable(gameEntity.getContextVariables());
         gameEntity.getMobConfig().getModules().forEach(
                 module -> module.action(event, variables, gameEntity)
         );
+        variables.popLocalVariable();
 
         ArmorManager.getInstance().getFullArmor(gameEntity).forEach(
-                armor -> armor.getArmor().getModules().forEach(
-                        module -> module.action(event, variables, armor)
-                )
+                armor -> {
+                    variables.pushLocalVariable(armor.getContextVariables());
+                    armor.getArmor().getModules().forEach(
+                            module -> module.action(event, variables, armor)
+                    );
+                    variables.popLocalVariable();
+                }
         );
     }
 
@@ -30,14 +36,20 @@ public class ModuleUtil {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
         VariablesPackage variables = new VariablesPackage(gameEntity);
 
+        variables.pushLocalVariable(gameEntity.getContextVariables());
         gameEntity.getMobConfig().getUpdateModules().forEach(
                 module -> module.onUpdate(event, variables, gameEntity)
         );
+        variables.popLocalVariable();
 
         ArmorManager.getInstance().getFullArmor(gameEntity).forEach(
-                armor -> armor.getArmor().getUpdateModules().forEach(
-                        module -> module.onUpdate(event, variables, armor)
-                )
+                armor -> {
+                    variables.pushLocalVariable(armor.getContextVariables());
+                    armor.getArmor().getUpdateModules().forEach(
+                            module -> module.onUpdate(event, variables, armor)
+                    );
+                    variables.popLocalVariable();
+                }
         );
     }
 

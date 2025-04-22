@@ -20,7 +20,7 @@ import fr.ninesliced.shotcave.manager.*;
 import fr.ninesliced.shotcave.object.module.*;
 import fr.ninesliced.shotcave.object.module.actions.*;
 import fr.ninesliced.shotcave.object.module.branches.*;
-import fr.ninesliced.shotcave.object.module.events.bullet.OnTravelBulletModule;
+import fr.ninesliced.shotcave.object.module.events.bullet.*;
 import fr.ninesliced.shotcave.object.module.events.entity.*;
 import fr.ninesliced.shotcave.object.module.events.player.*;
 import fr.ninesliced.shotcave.tool.Configs;
@@ -105,6 +105,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         pm.registerEvents(new ItemEvent(), this);
         pm.registerEvents(new GameEntityModuleEvent(), this);
         pm.registerEvents(new GamePlayerModuleEvent(), this);
+        pm.registerEvents(new GameBulletModuleEvent(), this);
 
         UIManager.load();
 
@@ -214,6 +215,11 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
         // BULLET EVENTS
         manager.addModule("on-travel", OnTravelBulletModule.class);
+        manager.addModule("on-hit", OnHitBulletModule.class);
+        manager.addModule("on-hit-entity", OnHitEntityBulletModule.class);
+        manager.addModule("on-hit-block", OnHitBlockBulletModule.class);
+        manager.addModule("on-shoot", OnShootBulletModule.class);
+        manager.addModule("on-expire", OnExpireBulletModule.class);
 
         // UTILS
         manager.addModule("var", VariableEntityModule.class);

@@ -14,6 +14,8 @@ public class GameBulletModuleEvent implements Listener {
     @EventHandler
     public void onShoot(GameBulletShootEvent event) {
         IBullet bullet = event.getBullet();
+        if (bullet.getBulletConfig() == null)
+            return;
 
         VariablesPackage variablesPackage = new VariablesPackage(bullet);
 
@@ -25,6 +27,8 @@ public class GameBulletModuleEvent implements Listener {
     @EventHandler
     public void onTravel(GameBulletTravelEvent event) {
         IBullet bullet = event.getBullet();
+        if (bullet.getBulletConfig() == null)
+            return;
 
         VariablesPackage variablesPackage = new VariablesPackage(bullet);
 
@@ -36,26 +40,21 @@ public class GameBulletModuleEvent implements Listener {
     @EventHandler
     public void onHit(GameBulletHitEvent event) {
         IBullet bullet = event.getBullet();
+        if (bullet.getBulletConfig() == null)
+            return;
 
         VariablesPackage variablesPackage = new VariablesPackage(bullet);
 
         variablesPackage.pushLocalVariable(bullet.getContextVariables());
         bullet.getBulletConfig().actions(event, variablesPackage, bullet);
-
-        if (event.getHitBlock() != null) {
-            variablesPackage.pushLocalVariable(ModuleUtil.getBlockVariables(event.getHitBlock(), "block"));
-            bullet.getBulletConfig().actions(event, variablesPackage, bullet);
-            variablesPackage.popLocalVariable();
-        } else if (event.getHitEntity() != null) {
-            variablesPackage.pushLocalVariable(ModuleUtil.getEntityVariables(event.getHitEntity(), "entity"));
-            bullet.getBulletConfig().actions(event, variablesPackage, bullet);
-        }
         variablesPackage.popLocalVariable();
     }
 
     @EventHandler
     public void onExpire(GameBulletExpireEvent event) {
         IBullet bullet = event.getBullet();
+        if (bullet.getBulletConfig() == null)
+            return;
 
         VariablesPackage variablesPackage = new VariablesPackage(bullet);
 

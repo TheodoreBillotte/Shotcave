@@ -35,6 +35,7 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static final double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
     private final ConfigurationSection configSection;
+    private PropertyWrapper properties;
     public ItemLore itemLore;
     private String category;
     private String id;
@@ -101,6 +102,7 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
 
         this.elements = ChemistryManager.getInstance().getElements(section.getStringList("elements"));
         this.effects = ChemistryManager.getInstance().buildEffectParameterList(section.getConfigurationSection("effects"));
+        this.properties = new PropertyWrapper(section.getConfigurationSection("properties"));
 
         this.itemLore = new ItemLore();
     }
@@ -243,6 +245,11 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
 
     protected DamageReason getMeleeDamageReason() {
         return DamageReason.MELEE_WEAK;
+    }
+
+    @Override
+    public PropertyWrapper getProperties() {
+        return properties;
     }
 
     public Predicate<Entity> getHitCondition(IGameEntity attacker) {

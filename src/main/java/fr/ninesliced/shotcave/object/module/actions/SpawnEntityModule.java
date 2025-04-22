@@ -28,7 +28,7 @@ public class SpawnEntityModule extends GameAction {
         ConfigurationContext section = getSection();
 
         this.mobToSpawn = section.getMobConfig("mob-id");
-        this.amount = section.getInt("amount");
+        this.amount = section.getInt("amount", 1);
         this.isSpawnedImportant = section.getBoolean("is-important", false);
     }
 

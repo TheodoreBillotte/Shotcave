@@ -21,7 +21,7 @@ public class DelayEntityModule extends GameAction {
     public void onLoad() {
         ConfigurationContext section = getSection();
         this.duration = section.getInt("cooldown");
-        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), "cooldown");
+        this.moduleContainer = new ConfigModuleContainer(section.getConfigurationSection(), "modules");
     }
 
     @Override

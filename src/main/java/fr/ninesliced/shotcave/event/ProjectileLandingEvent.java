@@ -70,6 +70,9 @@ public class ProjectileLandingEvent implements Listener {
             Entity hitEntity = event.getHitEntity();
             IGameEntity hitGameEnt = GameManager.getInstance().getGameEntity(hitEntity);
 
+            if (hitGameEnt == null)
+                return;
+
             hitEvent = new GameBulletHitEvent(bullet, hitGameEnt, null);
             Bukkit.getPluginManager().callEvent(hitEvent);
 

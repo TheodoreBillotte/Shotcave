@@ -35,19 +35,19 @@ public class PropertyWrapper {
         }
     }
 
-    private void merge(ConfigurationSection section) {
+    public void merge(ConfigurationSection section) {
         this.merge(section, false);
     }
 
-    private void merge(ConfigurationSection section, boolean override) {
+    public void merge(ConfigurationSection section, boolean override) {
         this.merge(new PropertyWrapper(section), override);
     }
 
-    private void merge(PropertyWrapper wrapper) {
+    public void merge(PropertyWrapper wrapper) {
         this.merge(wrapper, false);
     }
 
-    private void merge(PropertyWrapper wrapper, boolean override) {
+    public void merge(PropertyWrapper wrapper, boolean override) {
         for (String key : wrapper.properties.keySet()) {
             if (override || !properties.containsKey(key)) {
                 properties.put(key, wrapper.properties.get(key));
@@ -55,8 +55,12 @@ public class PropertyWrapper {
         }
     }
 
+    public HashMap<String, String> getProperties() {
+        return properties;
+    }
+
     @Override
-    protected Object clone() throws CloneNotSupportedException {
+    public PropertyWrapper clone() {
         PropertyWrapper clone = new PropertyWrapper();
         clone.properties.putAll(this.properties);
         return clone;

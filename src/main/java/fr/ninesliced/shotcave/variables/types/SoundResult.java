@@ -7,6 +7,8 @@ import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 
+import java.util.Locale;
+
 public class SoundResult {
     private final StringResult rawValue;
     private final Sound defaultValue;
@@ -21,7 +23,7 @@ public class SoundResult {
         if (result == null)
             return defaultValue;
         try {
-            return GameUtil.getSound(result);
+            return GameUtil.getSound(result.toLowerCase(Locale.ROOT));
         } catch (Exception ignored) {
             return defaultValue;
         }

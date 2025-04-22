@@ -6,6 +6,7 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
+import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -22,6 +23,7 @@ public interface IWeapon extends IModuleContainer {
     /////////////////////
 
     ConfigurationSection getConfigSection();
+    PropertyWrapper getProperties();
 
     String getId();
     String getName();

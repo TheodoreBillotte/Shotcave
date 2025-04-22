@@ -5,6 +5,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.object.GameObject;
+import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -42,7 +43,16 @@ public abstract class Bullet extends GameObject implements IBullet {
 
     public void setVariables(ContextVariables contextVariables, String id) {
         contextVariables.setString(id + "_type", weapon.getCategory());
-        contextVariables.setString(id + "_id", bulletConfig.getId());
+        if (bulletConfig != null) {
+            contextVariables.setString(id + "_id", bulletConfig.getId());
+
+            PropertyWrapper wrapper = bulletConfig.getProperties().clone();
+            wrapper.merge(weapon.getProperties(), true);
+
+            wrapper.getProperties().forEach((key, value) -> {
+                contextVariables.setString(key, () -> String.valueOf(value));
+            });
+        }
 
         contextVariables.setString(id + "_loc_x", () -> String.valueOf(bulletLoc.getX()));
         contextVariables.setString(id + "_loc_y", () -> String.valueOf(bulletLoc.getY()));

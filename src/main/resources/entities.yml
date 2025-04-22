@@ -972,9 +972,9 @@ RedDad:
   loot-id: empty
   is-enemy: false
   is-headshottable: false
-  lifespan: 500
   modules:
     on-spawn:
+      lifespan: 500
       equipment:
         helmet:
           type: ARMOR
@@ -1026,8 +1026,9 @@ SpiderMate:
   loot-id: empty
   is-enemy: false
   is-headshottable: false
-  lifespan: 250
   modules:
+    on-spawn:
+      lifespan: 250
     on-update:
       cooldown: 5
       particle:
@@ -1048,7 +1049,9 @@ SuperWolf:
   entity-type: WOLF
   is-enemy: false
   is-headshottable: false
-  lifespan: 400
+  modules:
+    on-spawn:
+      lifespan: 400
   icon:
     type: ITEM
     material: PLAYER_HEAD
@@ -1081,7 +1084,6 @@ SuperHusk:
   loot-id: empty
   entity-type: HUSK
   is-enemy: false
-  lifespan: 700
   is-headshottable: true
   icon:
     type: ITEM
@@ -1089,6 +1091,7 @@ SuperHusk:
     head-url: 9b9da6b8d06cd28d441398b96766c3b4f370de85c7898205e5c429f178a24597
   modules:
     on-spawn:
+      lifespan: 700
       equipment:
         helmet:
           type: ITEM
@@ -1121,35 +1124,38 @@ DynamiteEntity:
     time-phases:
       phase-delay: 5
       RED:
-        item-display:
-          item:
-            material: RED_CANDLE
-          translation:
-            y: 0.3
-          scale:
-            x: 0.6
-            y: 0.6
-            z: 0.6
-          billboard: VERTICAL
+        modules:
+          item-display:
+            item:
+              material: RED_CANDLE
+            translation:
+              y: 0.3
+            scale:
+              x: 0.6
+              y: 0.6
+              z: 0.6
+            billboard: VERTICAL
       WHITE:
-        item-display:
-          item:
-            material: WHITE_CANDLE
-          translation:
-            y: 0.3
-          scale:
-            x: 0.6
-            y: 0.6
-            z: 0.6
-          billboard: VERTICAL
+        modules:
+          item-display:
+            item:
+              material: WHITE_CANDLE
+            translation:
+              y: 0.3
+            scale:
+              x: 0.6
+              y: 0.6
+              z: 0.6
+            billboard: VERTICAL
     on-spawn:
       delay:
         cooldown: "{rng_10,30}"
-        explosion:
-          player-friendly: true
-          damage: 20
-          range: 5
-        remove: true
+        modules:
+          explosion:
+            player-friendly: true
+            damage: 20
+            range: 5
+          remove: true
       sound:
         sound: ENTITY_CREEPER_PRIMED
         volume: 1
@@ -1158,27 +1164,23 @@ DynamiteEntity:
         y: 0.1
     on-update:
       cooldown: 5
-      branch:
-        LAVA_PARTICLE:
-          particle:
+      modules:
+        - particle:
             type: LAVA
             location:
               y: 0.8
             count: 1
-        FLAME_PARTICLE:
-          particle:
+        - particle:
             type: FLAME
             location:
               y: 0.8
             count: 1
-        SMOKE_PARTICLE:
-          particle:
+        - particle:
             type: SMOKE_NORMAL
             location:
               y: 0.8
             count: 2
-        CRIT_PARTICLE:
-          particle:
+        - particle:
             type: CRIT
             location:
               y: 0.8
@@ -1925,13 +1927,13 @@ BabySlimeSpore:
       adaptive:
         hp: 25
       size: 2
+    lifespan: 250
   speed: 3
   knockback: 0.3
   entity-type: SLIME
   is-enemy: true
   is-headshottable: false
   loot-id: empty
-  lifespan: 250
   icon:
     type: ITEM
     material: PLAYER_HEAD
@@ -1974,7 +1976,9 @@ MinionGuardian:
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
-  lifespan: 600
+  modules:
+    on-spawn:
+      lifespan: 600
   icon:
     type: ITEM
     material: PLAYER_HEAD
@@ -1991,7 +1995,9 @@ MinionDrowned:
   is-enemy: true
   is-headshottable: true
   loot-id: loot-generic
-  lifespan: 600
+  modules:
+    on-spawn:
+      lifespan: 600
   icon:
     type: ITEM
     material: PLAYER_HEAD
@@ -2007,7 +2013,9 @@ MinionDrownedShort:
   is-enemy: true
   is-headshottable: true
   loot-id: loot-generic
-  lifespan: 300
+  modules:
+    on-spawn:
+      lifespan: 300
   icon:
     type: ITEM
     material: PLAYER_HEAD

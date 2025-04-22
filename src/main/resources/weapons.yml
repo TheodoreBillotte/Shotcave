@@ -560,6 +560,7 @@ BroodmotherWand:
 
 WandOfTheLethalCreep:
   category: summoner
+  bullet: default
   projectile:
     type: SNOWBALL
     item:
@@ -586,8 +587,10 @@ WandOfTheLethalCreep:
       random-offset: 0.2
 
 ShamanWand:
-  category: summoner
-  bullet: default
+  category: projectile
+  bullet: summoner
+  properties:
+    mob: "SuperWolf"
   projectile:
     type: SNOWBALL
     item:
@@ -616,6 +619,7 @@ ShamanWand:
 
 WandOfTheHusk:
   category: summoner
+  bullet: default
   projectile:
     type: SNOWBALL
     item:
@@ -644,6 +648,7 @@ WandOfTheHusk:
 
 WandOfTheSilverfish:
   category: summoner
+  bullet: default
   projectile:
     type: SNOWBALL
     item:
@@ -673,6 +678,7 @@ WandOfTheSilverfish:
 
 Dynamite:
   category: dynamite
+  bullet: default
   projectile:
     item:
       material: RED_CANDLE

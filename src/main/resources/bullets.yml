@@ -8,3 +8,22 @@ summoner:
       spawn:
         mob-id: "{mob}"
         amount: 1
+
+rainbow:
+  properties:
+    change-rate: 0.1
+  modules:
+    on-shoot:
+      var:
+        name: "shoot-hue"
+        value: "0"
+    on-travel:
+      distance: 1
+      modules:
+        var:
+          name: "shoot-hue"
+          value: "{shoot-hue} + {change-rate}"
+        hsv:
+          hue: "{shoot-hue}"
+          saturation: 1
+          value: 1

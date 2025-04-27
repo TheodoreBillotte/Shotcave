@@ -40,6 +40,7 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
         super(game, gun, item);
         this.gun = gun;
 
+        this.ammo = gun.getMaxAmmo();
         this.maxAmmo = gun.getMaxAmmo();
         this.ammoPerShot = gun.getAmmoPerShot();
         this.numberBullets = gun.getNumberBullets();

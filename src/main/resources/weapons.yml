@@ -72,8 +72,10 @@ TeslaGun:
       random-offset: 0.1
 
 Unicorn:
-  category: unicorn
-  bullet: "default"
+  category: laser
+  bullet: "rainbow"
+  properties:
+    change-rate: 0.1
   max-ammo: 150
   damage: 3
   cooldown: 10

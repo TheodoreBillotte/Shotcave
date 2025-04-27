@@ -19,6 +19,8 @@ import fr.ninesliced.shotcave.generation.roomblock.SpawnerBlock;
 import fr.ninesliced.shotcave.manager.*;
 import fr.ninesliced.shotcave.object.module.*;
 import fr.ninesliced.shotcave.object.module.actions.*;
+import fr.ninesliced.shotcave.object.module.actions.bullet.HSVBulletModule;
+import fr.ninesliced.shotcave.object.module.actions.bullet.RGBBulletModule;
 import fr.ninesliced.shotcave.object.module.actions.entity.*;
 import fr.ninesliced.shotcave.object.module.branches.*;
 import fr.ninesliced.shotcave.object.module.events.bullet.*;
@@ -240,6 +242,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("sound", SoundEntityModule.class);
         manager.addModule("on-ground", OnGroundEntityModule.class);
         manager.addModule("following-block-display", FollowingBlockDisplayEntityModule.class);
+        manager.addModule("hsv", HSVBulletModule.class);
+        manager.addModule("rgb", RGBBulletModule.class);
 
         // SKILLS
         manager.addModule("explosive", ExplosiveEntityModule.class);

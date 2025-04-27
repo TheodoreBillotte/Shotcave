@@ -10,7 +10,6 @@ import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.object.weapon.object.LaserGunObject;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -36,7 +35,7 @@ public class LaserBullet extends Bullet {
     public LaserBullet(IGame game, Location bulletLoc, Vector bulletDir, IGunObject weapon, IGameEntity shooter, int range) {
         super(game, bulletLoc, bulletDir, weapon, shooter);
 
-        LaserGun gun = (LaserGun) this.weapon;
+        LaserGunObject gun = (LaserGunObject) this.weapon;
 
         this.range = range;
         this.piercing = gun.getPiercing();
@@ -100,7 +99,7 @@ public class LaserBullet extends Bullet {
 
         bulletLoc.add(tickVelocity);
         particleProgress = (particleProgress + tickVelAmount) % gun.getParticleSpacing();
-        distanceTravelled += tickVelAmount;
+        distanceTravelled += tickVelAmount + particleProgress;
 
         if (distanceTravelled >= range && piercing > 0 && blockResult == null) {
             GameBulletExpireEvent expireEvent = new GameBulletExpireEvent(this);
@@ -124,11 +123,12 @@ public class LaserBullet extends Bullet {
         Location loc = startLoc.clone();
         Vector directionToAdd = direction.clone().multiply(this.particleSpacing);
         for (double m = startDist; m <= maxDist; m += this.particleSpacing) {
-            loc.add(directionToAdd);
-            spawnParticle(loc);
-
+            distanceTravelled += this.particleSpacing;
             GameBulletTravelEvent event = new GameBulletTravelEvent(bullet);
             Bukkit.getPluginManager().callEvent(event);
+
+            loc.add(directionToAdd);
+            spawnParticle(loc);
         }
     }
 

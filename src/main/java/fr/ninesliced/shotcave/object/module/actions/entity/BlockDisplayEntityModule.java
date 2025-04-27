@@ -1,28 +1,26 @@
-package fr.ninesliced.shotcave.object.module.actions;
+package fr.ninesliced.shotcave.object.module.actions.entity;
 
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
-import fr.ninesliced.shotcave.tool.ItemBuilder;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
-import fr.ninesliced.shotcave.variables.types.BillboardResult;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
+import fr.ninesliced.shotcave.variables.types.MaterialResult;
 import fr.ninesliced.shotcave.variables.types.Vector3fResult;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.entity.ItemDisplay;
-import org.bukkit.inventory.ItemStack;
+import org.bukkit.entity.BlockDisplay;
 import org.bukkit.util.Transformation;
 
-public class ItemDisplayEntityModule extends GameAction {
-    private ItemStack item;
+public class BlockDisplayEntityModule extends GameAction {
+    private MaterialResult material;
     private Vector3fResult translation;
     private Vector3fResult scale;
     private BooleanResult visible;
-    private BillboardResult billboard;
 
-    public ItemDisplayEntityModule(ConfigurationContext section) {
+    public BlockDisplayEntityModule(ConfigurationContext section) {
         super(section);
     }
 
@@ -30,31 +28,27 @@ public class ItemDisplayEntityModule extends GameAction {
     public void onLoad() {
         ConfigurationContext section = getSection();
 
-        if (!section.getConfigurationSection().isConfigurationSection("item"))
-            this.item = new ItemStack(Material.BARRIER);
-        else
-            this.item = new ItemBuilder(section.getConfigurationSection().getConfigurationSection("item")).getItem();
-
+        this.material = section.getMaterial("material", Material.STONE);
         this.translation = section.getVector3f("translation");
         this.scale = section.getVector3f("scale");
         this.visible = section.getBoolean("visible", true);
-        this.billboard = section.getBillboard("billboard");
     }
 
+    @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
-        if (!(object instanceof IGameEntity gameEntity) || !(gameEntity.getEntity() instanceof ItemDisplay display))
+        if (!(object instanceof IGameEntity entity) || !(entity.getEntity() instanceof BlockDisplay display))
             return;
 
-        display.setItemStack(item);
+        display.setBlock(Bukkit.createBlockData(material.get(variablesPackage)));
+        Transformation transformation = display.getTransformation();
         display.setTransformation(
                 new Transformation(
                         translation.get(variablesPackage),
-                        display.getTransformation().getLeftRotation(),
+                        transformation.getLeftRotation(),
                         scale.get(variablesPackage),
-                        display.getTransformation().getRightRotation()
+                        transformation.getRightRotation()
                 )
         );
-        display.setBillboard(billboard.get(variablesPackage));
         display.setVisibleByDefault(visible.get(variablesPackage));
     }
 }

@@ -1,10 +1,9 @@
-package fr.ninesliced.shotcave.object.module.actions;
+package fr.ninesliced.shotcave.object.module.actions.entity;
 
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
-import fr.ninesliced.shotcave.game.loot.LootTableManager;
 import fr.ninesliced.shotcave.object.module.tools.GameEntityEquipment;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;

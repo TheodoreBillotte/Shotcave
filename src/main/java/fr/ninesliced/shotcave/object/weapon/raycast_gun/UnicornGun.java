@@ -2,13 +2,14 @@ package fr.ninesliced.shotcave.object.weapon.raycast_gun;
 
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
+import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.jetbrains.annotations.NotNull;
 
-public class UnicornGun extends RaycastGun {
+public class UnicornGun extends LaserGun {
     private final double rainbowStep;
     private double rainbowColor = 0;
     public UnicornGun(ConfigurationSection section) {
@@ -27,8 +28,6 @@ public class UnicornGun extends RaycastGun {
         return itemStack;
     }
 
-
-    @Override
     @NotNull
     protected Particle.DustOptions getParticleDustOptions() {
         this.rainbowColor = (this.rainbowColor + this.rainbowStep) % 1.0d;

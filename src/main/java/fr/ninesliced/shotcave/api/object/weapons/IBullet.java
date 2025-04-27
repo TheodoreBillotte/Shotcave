@@ -11,7 +11,7 @@ public interface IBullet extends IModularObject {
 
     BulletConfig getBulletConfig();
     IGameEntity getShooter();
-    IGun getWeapon();
+    IGunObject getWeapon();
 
     boolean move();
 }

@@ -3,12 +3,11 @@ package fr.ninesliced.shotcave.ui;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
-import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
-import fr.ninesliced.shotcave.object.weapon.Gun;
-import fr.ninesliced.shotcave.object.weapon.Weapon;
+import fr.ninesliced.shotcave.object.weapon.config.Gun;
+import fr.ninesliced.shotcave.object.weapon.config.Weapon;
 import fr.ninesliced.shotcave.translation.Text;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -43,6 +42,10 @@ public class UIRunnable extends BukkitRunnable {
             if (gamePlayer == null)
                 continue;
 
+            IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+            if (!(weapon instanceof IGunObject gun))
+                continue;
+
             // Being a ghost overwrites everything
             StringBuilder message = new StringBuilder();
 
@@ -64,7 +67,7 @@ public class UIRunnable extends BukkitRunnable {
             if (gamePlayer.isDead())
                 player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(Text.get("game.you-are-ghost")));
 
-            int ammo = Gun.getAmmo(gamePlayer);
+            int ammo = gun.getAmmo();
             if (ammo != -1) {
                 if (ammo == 0) {
                     player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(Text.get("game.ammo-none")));
@@ -112,9 +115,8 @@ public class UIRunnable extends BukkitRunnable {
     private void showAmmoInXpBar(Player player, StringBuilder message) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
         IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(itemStack);
-        IDataContainer weaponData = WeaponConfigManager.getInstance().getWeaponData(itemStack);
-        if (weaponData != null && weapon instanceof IGunObject gun) {
-            int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
+        if (weapon instanceof IGunObject gun) {
+            int ammo = gun.getAmmo();
             int maxAmmo = gun.getMaxAmmo();
             double ratio = ((double) ammo) / ((double) maxAmmo);
 
@@ -123,7 +125,7 @@ public class UIRunnable extends BukkitRunnable {
 
             // For debugging
             if (player.getGameMode().equals(GameMode.CREATIVE)) {
-                appendGunAmmoBar(message, weaponData, gun);
+                appendGunAmmoBar(message, gun);
             }
         } else {
             player.setExp(0);
@@ -131,8 +133,8 @@ public class UIRunnable extends BukkitRunnable {
         }
     }
 
-    private void appendGunAmmoBar(StringBuilder message, IDataContainer weaponData, IGunObject gun) {
-        int ammo = weaponData.get("ammo", PersistentDataType.INTEGER);
+    private void appendGunAmmoBar(StringBuilder message, IGunObject gun) {
+        int ammo = gun.getAmmo();
         int maxAmmo = gun.getMaxAmmo();
         double ratio = ((double) ammo) / ((double) maxAmmo);
         String color = (ratio <= Weapon.LOW_AMMO_PERCENTAGE) ? "§c" : "§f";
@@ -144,12 +146,10 @@ public class UIRunnable extends BukkitRunnable {
                 .append(" ");
 
         // Little "(+42)" text when ammo collected
-        if (weaponData.containsDouble("last-collected-ammo-time") && weaponData.containsInt("last-collected-ammo-amount")) {
-            if (((double) System.currentTimeMillis()) - weaponData.getDouble("last-collected-ammo-time") <= this.notificationTimeMillis) {
-                message.append("§6(+")
-                        .append(weaponData.getInt("last-collected-ammo-amount"))
-                        .append(") ");
-            }
+        if (((double) System.currentTimeMillis()) - gun.getLastCollectedAmount() <= this.notificationTimeMillis) {
+            message.append("§6(+")
+                    .append(gun.getLastCollectedAmount())
+                    .append(") ");
         }
         message.append(UIManager.getBar(ammo, maxAmmo, Math.min(maxAmmo / 5, 30), color));
     }

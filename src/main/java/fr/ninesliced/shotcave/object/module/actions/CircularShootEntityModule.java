@@ -7,8 +7,9 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
-import fr.ninesliced.shotcave.object.weapon.Gun;
-import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
+import fr.ninesliced.shotcave.object.weapon.config.Gun;
+import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -63,10 +64,12 @@ public class CircularShootEntityModule extends GameAction {
             return;
         Vector3f offset = this.offset.get(variablesPackage);
         double range;
-        if (gun instanceof RaycastGun raycastGun)
+        if (gun instanceof LaserGun raycastGun)
             range = raycastGun.getRange();
         else
             range = this.range.get(variablesPackage);
+
+        IGunObject weapon = (IGunObject) gun.build(event.getGame());
 
         location = location.clone();
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(location, range);
@@ -76,7 +79,7 @@ public class CircularShootEntityModule extends GameAction {
 
         for (double angle = 0; angle < Math.PI * 2; angle += step) {
             Vector shootDirection = new Vector(Math.cos(angle), 0, Math.sin(angle));
-            gun.shoot(shooter, location, shootDirection);
+            weapon.shoot(shooter, location, shootDirection);
         }
     }
 }

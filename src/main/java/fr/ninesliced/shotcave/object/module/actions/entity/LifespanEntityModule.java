@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.object.module.actions;
+package fr.ninesliced.shotcave.object.module.actions.entity;
 
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameAlly;

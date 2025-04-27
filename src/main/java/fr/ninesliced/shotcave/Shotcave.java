@@ -19,6 +19,7 @@ import fr.ninesliced.shotcave.generation.roomblock.SpawnerBlock;
 import fr.ninesliced.shotcave.manager.*;
 import fr.ninesliced.shotcave.object.module.*;
 import fr.ninesliced.shotcave.object.module.actions.*;
+import fr.ninesliced.shotcave.object.module.actions.entity.*;
 import fr.ninesliced.shotcave.object.module.branches.*;
 import fr.ninesliced.shotcave.object.module.events.bullet.*;
 import fr.ninesliced.shotcave.object.module.events.entity.*;

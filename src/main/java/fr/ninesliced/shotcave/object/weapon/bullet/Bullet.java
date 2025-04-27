@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.object.weapon.bullet;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
-import fr.ninesliced.shotcave.api.object.weapons.IGun;
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.object.GameObject;
 import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.variables.ContextVariables;
@@ -15,7 +15,7 @@ public abstract class Bullet extends GameObject implements IBullet {
     protected final World world;
     protected final Location bulletLoc;
     protected final Vector bulletDir;
-    protected final IGun weapon;
+    protected final IGunObject weapon;
     protected final BulletConfig bulletConfig;
     protected final IGameEntity shooter;
     private final ContextVariables context;
@@ -23,13 +23,13 @@ public abstract class Bullet extends GameObject implements IBullet {
     protected double distanceTravelled = 0.0;
     protected double particleProgress = 0.25; // minium distance for particle to spawn
 
-    public Bullet(IGame game, Location bulletLoc, Vector bulletDir, IGun weapon, IGameEntity shooter) {
+    public Bullet(IGame game, Location bulletLoc, Vector bulletDir, IGunObject weapon, IGameEntity shooter) {
         super(game);
 
         this.world = bulletLoc.getWorld();
         this.bulletLoc = bulletLoc.clone();
         this.bulletDir = bulletDir.clone();
-        this.bulletConfig = weapon.getBulletConfig();
+        this.bulletConfig = weapon.getGun().getBulletConfig();
         this.weapon = weapon;
         this.shooter = shooter;
 
@@ -42,12 +42,12 @@ public abstract class Bullet extends GameObject implements IBullet {
     }
 
     public void setVariables(ContextVariables contextVariables, String id) {
-        contextVariables.setString(id + "_type", weapon.getCategory());
+        contextVariables.setString(id + "_type", weapon.getGun().getCategory());
         if (bulletConfig != null) {
             contextVariables.setString(id + "_id", bulletConfig.getId());
 
             PropertyWrapper wrapper = bulletConfig.getProperties().clone();
-            wrapper.merge(weapon.getProperties(), true);
+            wrapper.merge(weapon.getWeapon().getProperties(), true);
 
             wrapper.getProperties().forEach((key, value) -> {
                 contextVariables.setString(key, () -> String.valueOf(value));
@@ -79,7 +79,7 @@ public abstract class Bullet extends GameObject implements IBullet {
         return bulletDir;
     }
 
-    public IGun getWeapon() {
+    public IGunObject getWeapon() {
         return weapon;
     }
 

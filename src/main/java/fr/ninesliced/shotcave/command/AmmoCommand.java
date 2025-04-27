@@ -5,10 +5,8 @@ import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
-import fr.ninesliced.shotcave.object.weapon.Gun;
 import fr.ninesliced.shotcave.translation.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -35,14 +33,13 @@ public class AmmoCommand implements CommandExecutor {
 
         if (args.length == 0) {
             IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
-            IDataContainer weaponData = WeaponConfigManager.getInstance().getWeaponData(gamePlayer);
-            if (weaponData == null || !(weapon instanceof IGunObject gun)) {
+            if (!(weapon instanceof IGunObject gun)) {
                 commandSender.sendMessage(Text.get("command.ammo.invalid-weapon-held"));
                 return false;
             }
             commandSender.sendMessage(Text.get("command.ammo.weapon-charged-max"));
-            weaponData.setInt("ammo", gun.getMaxAmmo());
-            gun.update(player.getInventory().getItemInMainHand());
+            gun.setAmmo(gun.getMaxAmmo());
+            gun.update();
             return true;
         }
 

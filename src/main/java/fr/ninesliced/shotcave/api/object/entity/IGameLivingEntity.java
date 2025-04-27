@@ -7,7 +7,7 @@ import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.ExtraDamageInfo;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
-import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
 import org.bukkit.Location;
@@ -86,7 +86,7 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason);
     void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, boolean isBonusDamage);
     void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation);
-    void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon);
+    void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeaponObject weapon);
     void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage);
     //void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage);
 

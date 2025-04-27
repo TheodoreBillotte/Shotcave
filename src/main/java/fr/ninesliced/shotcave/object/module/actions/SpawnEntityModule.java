@@ -1,5 +1,7 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
+import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
@@ -41,15 +43,14 @@ public class SpawnEntityModule extends GameAction {
         Location location;
         boolean isBoss = false;
         IGameEntity summoner;
-        if (object instanceof IGameEntity entity) {
-            location = entity.getEntity().getLocation();
-            isBoss = entity.isBoss();
-            summoner = entity;
-        } else if (object instanceof IBullet bullet) {
-            location = bullet.getLocation();
-            summoner = bullet.getShooter();
-        } else
-            return;
+        if (event instanceof GameEntityEvent entityEvent) {
+            location = entityEvent.getGameEntity().getEntity().getLocation();
+            isBoss = entityEvent.getGameEntity().isBoss();
+            summoner = entityEvent.getGameEntity();
+        } else if (event instanceof GameBulletEvent bulletEvent) {
+            location = bulletEvent.getBullet().getLocation();
+            summoner = bulletEvent.getBullet().getShooter();
+        } else return;
 
         int amount = this.amount.get(variablesPackage);
         boolean isSpawnedImportant = this.isSpawnedImportant.get(variablesPackage);

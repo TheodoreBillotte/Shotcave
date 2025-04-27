@@ -1,17 +1,14 @@
-package fr.ninesliced.shotcave.object.weapon;
+package fr.ninesliced.shotcave.object.weapon.config;
 
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
+import fr.ninesliced.shotcave.object.weapon.object.MeleeWeaponObject;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
-import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.jetbrains.annotations.NotNull;
-
-import javax.annotation.Nullable;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * Close-range weapon that can deals damage through direct
@@ -38,8 +35,13 @@ public class MeleeWeapon extends Weapon {
 //    }
 
     @Override
-    protected DamageReason getMeleeDamageReason() {
+    public DamageReason getMeleeDamageReason() {
         return DamageReason.MELEE;
+    }
+
+    @Override
+    public IWeaponObject getWeaponObjectInstance(IGame game, ItemStack itemStack) {
+        return new MeleeWeaponObject(game, this, itemStack);
     }
 
     @Override
@@ -48,20 +50,7 @@ public class MeleeWeapon extends Weapon {
     }
 
     @Override
-    public void hit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
-        // Do nothing, damage is dealt in onMeleeAttack
-        assert true;
-    }
-
-    @Override
-    public void onMeleeAttack(@NotNull IGameEntity attacker, @Nullable IGameLivingEntity victim, double damage) {
-        super.onMeleeAttack(attacker, victim, damage);
-        this.applyEffectsToVictim(attacker, victim);
-        this.applyElementInteractions(attacker, victim);
-    }
-
-    @Override
-    protected double getArmorDamageBoost(IGameLivingEntity shooter) {
+    public double getArmorDamageBoost(IGameLivingEntity shooter) {
         return ArmorManager.getInstance().getMeleeDamage(shooter);
     }
 }

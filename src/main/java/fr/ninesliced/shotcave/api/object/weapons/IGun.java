@@ -19,22 +19,10 @@ public interface IGun extends IWeapon {
     int getBurstDelay();
 
     double getSpread();
+    int getNumberBullets();
 
     ISoundPlayer getShootSound();
     ISoundPlayer getNoAmmoSound();
 
     BulletConfig getBulletConfig();
-
-
-    /////////////////////////////
-    //     IMPLEMENTATIONS     //
-    /////////////////////////////
-
-    boolean shoot(IGameEntity shooter);
-    boolean shoot(IGameEntity shooter, Vector direction);
-    boolean shoot(IGameEntity shooter, Location location);
-    boolean shoot(IGameEntity shooter, Location location, Vector direction);
-    void shootBullet(IGameEntity shooter, Location location, Vector direction);
-    void playShootSound(Location location, ItemStack itemStack);
-    void update(ItemStack itemStack);
 }

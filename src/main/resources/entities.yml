@@ -1927,7 +1927,7 @@ BabySlimeSpore:
       adaptive:
         hp: 25
       size: 2
-    lifespan: 250
+      lifespan: 250
   speed: 3
   knockback: 0.3
   entity-type: SLIME

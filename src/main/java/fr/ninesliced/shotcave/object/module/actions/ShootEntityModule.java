@@ -8,7 +8,8 @@ import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
-import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
+import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -56,12 +57,14 @@ public class ShootEntityModule extends GameAction {
 
         IGun gun = this.weapon.get(variablesPackage);
         if (gun == null) return;
-        double range = gun instanceof RaycastGun ray ? ray.getRange() : this.range.get(variablesPackage);
+        double range = gun instanceof LaserGun ray ? ray.getRange() : this.range.get(variablesPackage);
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(location, range);
         if (target == null) return;
 
+        IGunObject weapon = (IGunObject) gun.build(event.getGame());
+
         Vector3f offset = this.offset.get(variablesPackage);
         location = location.clone().add(offset.x, offset.y, offset.z);
-        gun.shoot(shooter, location);
+        weapon.shoot(shooter, location);
     }
 }

@@ -4,7 +4,7 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponConfigManager;
-import fr.ninesliced.shotcave.object.weapon.Weapon;
+import fr.ninesliced.shotcave.object.weapon.config.Weapon;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.translation.Text;

@@ -2,16 +2,15 @@ package fr.ninesliced.shotcave.object.weapon.raycast_gun;
 
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
+import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.sound.MusicPlayer;
 import fr.ninesliced.shotcave.tool.DataContainer;
-import fr.ninesliced.shotcave.tool.LoggerUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
-public class InstrumentWeapon extends RaycastGun {
+public class InstrumentWeapon extends LaserGun {
     private final Particle spinParticle;
     private final double particleRotationSpeed; // Radians per meter
     private final double particleRotationRadius; // Meters
@@ -77,16 +76,15 @@ public class InstrumentWeapon extends RaycastGun {
         return res;
     }
 
-    @Override
-    public void playShootSound(Location location, ItemStack itemStack) {
-        assert location.getWorld() != null;
-
-        DataContainer data = new DataContainer(itemStack);
-        if (data.containsInt("note")) {
-            this.musicPlayer.playNote(data.getInt("note"), location);
-            data.setInt("note", (data.getInt("note") + 1) % musicPlayer.musicLength);
-        } else {
-            LoggerUtil.warning("InstrumentWeapon.playShootSound: attempt to play sound while no 'note' attribute is defined ");
-        }
-    }
+//    public void playShootSound(Location location) {
+//        assert location.getWorld() != null;
+//
+//        DataContainer data = new DataContainer(itemStack);
+//        if (data.containsInt("note")) {
+//            this.musicPlayer.playNote(data.getInt("note"), location);
+//            data.setInt("note", (data.getInt("note") + 1) % musicPlayer.musicLength);
+//        } else {
+//            LoggerUtil.warning("InstrumentWeapon.playShootSound: attempt to play sound while no 'note' attribute is defined ");
+//        }
+//    }
 }

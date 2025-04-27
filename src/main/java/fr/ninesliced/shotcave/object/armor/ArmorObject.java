@@ -1,12 +1,18 @@
 package fr.ninesliced.shotcave.object.armor;
 
+import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.armor.IArmor;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.object.GameObject;
 import fr.ninesliced.shotcave.variables.ContextVariables;
+import org.bukkit.NamespacedKey;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -122,14 +128,40 @@ public class ArmorObject extends GameObject implements IArmorObject {
         return armor.getSlot();
     }
 
+    protected NamespacedKey getKey(String key) {
+        return new NamespacedKey(Shotcave.instance, key);
+    }
+
     @Override
     public void setDefense(double defense) {
         this.defense = defense;
+
+        ItemStack itemStack = getItem();
+        ItemMeta meta = item.getItemMeta();
+
+        if (meta == null)
+            return;
+
+        meta.removeAttributeModifier(Attribute.ARMOR);
+        meta.addAttributeModifier(Attribute.ARMOR, new AttributeModifier(
+                getKey("defense"), this.getDefense(), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.ARMOR
+        ));
     }
 
     @Override
     public void setDefenseToughness(double defenseToughness) {
         this.defenseToughness = defenseToughness;
+
+        ItemStack itemStack = getItem();
+        ItemMeta meta = item.getItemMeta();
+
+        if (meta == null)
+            return;
+
+        meta.removeAttributeModifier(Attribute.ARMOR_TOUGHNESS);
+        meta.addAttributeModifier(Attribute.ARMOR_TOUGHNESS, new AttributeModifier(
+                getKey("defense_toughness"), this.getDefenseToughness(), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.ARMOR
+        ));
     }
 
     @Override
@@ -160,11 +192,34 @@ public class ArmorObject extends GameObject implements IArmorObject {
     @Override
     public void setMaxHealth(double maxHealth) {
         this.maxHealth = maxHealth;
+
+        ItemStack itemStack = getItem();
+        ItemMeta meta = item.getItemMeta();
+
+        if (meta == null)
+            return;
+
+        meta.removeAttributeModifier(Attribute.MAX_HEALTH);
+        meta.addAttributeModifier(Attribute.MAX_HEALTH, new AttributeModifier(
+                getKey("max_health"), this.getMaxHealth(), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.ARMOR
+        ));
     }
 
     @Override
     public void setSpeed(double speed) {
         this.speed = speed;
+
+        ItemStack itemStack = getItem();
+        ItemMeta meta = item.getItemMeta();
+
+        if (meta == null)
+            return;
+
+        meta.removeAttributeModifier(Attribute.MOVEMENT_SPEED);
+        meta.addAttributeModifier(Attribute.MOVEMENT_SPEED, new AttributeModifier(
+                getKey("speed"), this.getSpeed(), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.ARMOR
+        ));
+
     }
 
     @Override

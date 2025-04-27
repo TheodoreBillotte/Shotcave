@@ -20,6 +20,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.exception.NotAGameLivingEntityException;
 import fr.ninesliced.shotcave.game.GamePlayer;
@@ -499,7 +500,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     @Override
-    public void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon) {
+    public void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeaponObject weapon) {
         if (livingEntity.getNoDamageTicks() > 0)
             return;
         if (!reason.equals(DamageReason.EXPLOSION) && !isDamageInteractionLegal(attacker, damageLocation))
@@ -515,7 +516,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         this.finalApplyDamage(attacker, amount, reason, damageLocation, weapon, damageInfo.isBonusDamage());
     }
 
-    protected void finalApplyDamage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage) {
+    protected void finalApplyDamage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, IWeaponObject weapon, boolean isBonusDamage) {
         Location loc = entity.getLocation();
 
         if (getHealth() < 0) {

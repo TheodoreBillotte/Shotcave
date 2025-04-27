@@ -10,6 +10,7 @@ import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
@@ -80,7 +81,7 @@ public class ProjectileLandingEvent implements Listener {
                 if (hitLivingGameEnt.isDamageInteractionLegal(shooterGameEnt, location)) {
                     hitLivingGameEnt.damage(shooterGameEnt, damage, DamageReason.PROJECTILE, location);
 
-                    IWeapon sourceWeapon = bullet.getWeapon();
+                    IWeaponObject sourceWeapon = bullet.getWeapon();
                     if (sourceWeapon != null)
                         sourceWeapon.onHit(shooterGameEnt, hitLivingGameEnt, location);
                 }

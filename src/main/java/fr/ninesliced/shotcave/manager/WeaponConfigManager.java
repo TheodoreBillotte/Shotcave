@@ -5,14 +5,11 @@ import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
-import fr.ninesliced.shotcave.object.weapon.MeleeWeapon;
-import fr.ninesliced.shotcave.object.weapon.Weapon;
-import fr.ninesliced.shotcave.object.weapon.projectile_gun.PotatoCannon;
-import fr.ninesliced.shotcave.object.weapon.projectile_gun.ProjectileGun;
-import fr.ninesliced.shotcave.object.weapon.projectile_gun.summoner_gun.DynamiteWeapon;
-import fr.ninesliced.shotcave.object.weapon.projectile_gun.summoner_gun.SummonerGun;
+import fr.ninesliced.shotcave.object.weapon.config.MeleeWeapon;
+import fr.ninesliced.shotcave.object.weapon.config.Weapon;
+import fr.ninesliced.shotcave.object.weapon.config.ProjectileGun;
 import fr.ninesliced.shotcave.object.weapon.raycast_gun.InstrumentWeapon;
-import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
+import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.object.weapon.raycast_gun.RicochetGun;
 import fr.ninesliced.shotcave.object.weapon.raycast_gun.UnicornGun;
 import fr.ninesliced.shotcave.tool.Configs;
@@ -90,13 +87,10 @@ public class WeaponConfigManager implements IWeaponConfigManager {
 
             String categoryString = configSection.getString("category", "");
             Weapon weapon = switch (categoryString) {
-                case "raycast" -> new RaycastGun(configSection);
+                case "laser" -> new LaserGun(configSection);
                 case "projectile" -> new ProjectileGun(configSection);
-                case "summoner" -> new SummonerGun(configSection);
                 case "melee" -> new MeleeWeapon(configSection);
                 case "instrument" -> new InstrumentWeapon(configSection);
-                case "potato-cannon" -> new PotatoCannon(configSection);
-                case "dynamite" -> new DynamiteWeapon(configSection);
                 case "ricochet" -> new RicochetGun(configSection);
                 case "unicorn" -> new UnicornGun(configSection);
                 default -> {

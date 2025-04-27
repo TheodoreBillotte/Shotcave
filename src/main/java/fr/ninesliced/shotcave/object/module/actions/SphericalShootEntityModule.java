@@ -3,12 +3,14 @@ package fr.ninesliced.shotcave.object.module.actions;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.object.IGameObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
-import fr.ninesliced.shotcave.object.weapon.Gun;
-import fr.ninesliced.shotcave.object.weapon.raycast_gun.RaycastGun;
+import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
+import fr.ninesliced.shotcave.object.weapon.config.Gun;
+import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
@@ -62,11 +64,13 @@ public class SphericalShootEntityModule extends GameAction {
         if (gun == null)
             return;
 
+        IGunObject weapon = (IGunObject) gun.build(event.getGame());
+
         Vector3f offset = this.offset.get(variablesPackage);
         double range;
 
-        if (gun instanceof RaycastGun raycastGun)
-            range = raycastGun.getRange();
+        if (gun instanceof LaserGun laserGun)
+            range = laserGun.getRange();
         else
             range = this.range.get(variablesPackage);
 
@@ -79,7 +83,7 @@ public class SphericalShootEntityModule extends GameAction {
         GameMath math = new GameMath(event.getGame());
 
         for (int i = 0; i < rays; i++) {
-            gun.shoot(shooter, location, math.gaussianVector());
+            weapon.shoot(shooter, location, math.gaussianVector());
         }
     }
 }

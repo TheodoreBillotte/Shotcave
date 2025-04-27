@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.object.module.actions;
+package fr.ninesliced.shotcave.object.module.actions.entity;
 
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;

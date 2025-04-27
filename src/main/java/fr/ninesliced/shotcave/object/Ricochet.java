@@ -5,6 +5,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEnemy;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.tool.Tuple;
 import org.bukkit.Location;
@@ -23,14 +24,14 @@ public class Ricochet {
     private final double ricochetRange;
     private final double particleSpacing;
 //    private final Particle particle; // TODO
-    private final IWeapon weapon;
+    private final IWeaponObject weapon;
     private final boolean excludeSource;
 //    private record NearbyEntity(double distSq) {};
 
     public Ricochet(ConfigurationSection config) {
         this(config, null);
     }
-    public Ricochet(@NotNull ConfigurationSection config, IWeapon weapon) {
+    public Ricochet(@NotNull ConfigurationSection config, IWeaponObject weapon) {
         this.weapon = weapon;
 
         this.ricochetNumber = config.getInt("number", 3);
@@ -158,7 +159,7 @@ public class Ricochet {
         return ricochetNumber;
     }
 
-    public IWeapon getWeapon() {
+    public IWeaponObject getWeapon() {
         return weapon;
     }
 }

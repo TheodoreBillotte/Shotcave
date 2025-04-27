@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.object.weapon;
+package fr.ninesliced.shotcave.object.weapon.config;
 
 import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.chemistry.Element;
@@ -6,40 +6,31 @@ import fr.ninesliced.shotcave.api.chemistry.GameEffect;
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
-import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
-import fr.ninesliced.shotcave.manager.GameManager;
+import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
+import fr.ninesliced.shotcave.object.weapon.object.WeaponObject;
 import fr.ninesliced.shotcave.tool.*;
 import fr.ninesliced.shotcave.translation.Text;
-import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Objects;
-import java.util.function.Predicate;
 
 public abstract class Weapon extends ModuleContainer implements IWeapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
-    public static final double LOW_AMMO_PERCENTAGE = 0.222222222; // equals 4/18
+    public static final double LOW_AMMO_PERCENTAGE = (double) 4 / 18;
     private final ConfigurationSection configSection;
     private PropertyWrapper properties;
     public ItemLore itemLore;
     private String category;
     private String id;
-    private String name; // This doesn't seem to be used, remove?
+    private String name;
     private String description;
 
     private double damage;
@@ -187,10 +178,6 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         return weaponObject;
     }
 
-    protected IWeaponObject getWeaponObjectInstance(IGame game, ItemStack itemStack) {
-        return new WeaponObject(game, this, itemStack);
-    }
-
     public void initLore() {
         this.itemLore = new ItemLore();
 
@@ -211,39 +198,7 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         }
     }
 
-    @Override
-    public void onMeleeAttack(@NotNull IGameEntity damager, @Nullable IGameLivingEntity victim, double damage) {
-        Entity livingEntity = damager.getEntity();
-
-        if (damager instanceof IGamePlayer playerDamager) {
-            Player player = playerDamager.getPlayer();
-            if (player == null)
-                return;
-
-            ItemStack itemStack = player.getInventory().getItemInMainHand();
-            if (player.getCooldown(itemStack.getType()) > 0)
-                return;
-
-            double attackSpeed = ArmorManager.getInstance().getAttackSpeedIncrease(playerDamager);
-            player.setCooldown(itemStack.getType(), (int) Math.max(getMeleeCooldown() * (1 - attackSpeed / 100), 0));
-        }
-
-        Location damageLocation = GameUtil.raytraceDamageLocation(damager, victim);
-        DamageReason damageReason = this.getMeleeDamageReason();
-
-        damage = this.computeExtraDamage(damager);
-
-//        ExtraDamageInfo damageInfo = victimGameLivEnt.computeExtraDamage(damager, damage, damageReason, damageLocation);
-//        damage = damageInfo.amount();
-
-        if (victim == null)
-            return;
-
-        victim.damage(damager, damage, damageReason, damageLocation, this);//, damageInfo.isBonusDamage());
-        this.onMeleeHit(damager, victim, null);
-    }
-
-    protected DamageReason getMeleeDamageReason() {
+    public DamageReason getMeleeDamageReason() {
         return DamageReason.MELEE_WEAK;
     }
 
@@ -252,74 +207,9 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         return properties;
     }
 
-    public Predicate<Entity> getHitCondition(IGameEntity attacker) {
-        return (victim) -> {
-            if (victim == attacker.getEntity())
-                return false;
-
-            if (victim instanceof Player p) {
-                IGamePlayer player = GameManager.getInstance().getGamePlayer(p);
-                if (player == null)
-                    return false;
-                return !(attacker instanceof IGamePlayer) && player.isAlive();
-            }
-
-            if (victim instanceof Projectile)
-                return true;
-
-            IGameLivingEntity livingVictim = GameManager.getInstance().getGameLivingEntity(victim);
-            if (livingVictim == null)
-                return false;
-
-            return livingVictim.isDamageInteractionLegal(attacker);
-        };
-    }
-
-    public double computeExtraDamage(IGameEntity attacker) {
-        // Armor boost
-        double armorDamageBoost = attacker instanceof IGameLivingEntity living ? getArmorDamageBoost(living): 1;
-        return getDamage() * armorDamageBoost;
-    }
-
-    public void hit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
-        double damageVal = this.computeExtraDamage(damager);
-        victim.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation, this);
-
-        this.onHit(damager, victim, hitLocation);
-    };
-
-    public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
-
-    }
-
-    public void onMeleeHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
-
-    }
-
-    protected void applyEffectsToVictim(IGameEntity damager, IGameLivingEntity victim) {
-        if (victim == null)
-            return;
-
-        double durationBonus = damager instanceof IGameLivingEntity living ? ArmorManager.getInstance().getEffectDurationBonus(living) : 1;
-        for (GameEffectParameters effectParam: this.effects) {
-            double duration = effectParam.durationTicks() * durationBonus;
-            victim.applyEffect(effectParam, (int) duration);
-        }
-    }
-
-    protected double getArmorDamageBoost(IGameLivingEntity shooter) {
+    public double getArmorDamageBoost(IGameLivingEntity shooter) {
         // Should be overridden in child classes
         return 1;
-    }
-
-    protected void applyElementInteractions(IGameEntity attacker, IGameLivingEntity victim) {
-        if (victim == null) return;
-
-        victim.forAllTotalElements((victimElement) -> {
-            for (Element myElement : this.getElements()) {
-                ChemistryManager.getInstance().applyReaction(victim, victimElement, myElement);
-            }
-        });
     }
 
     public String getName() {

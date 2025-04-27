@@ -3,12 +3,13 @@ package fr.ninesliced.shotcave.object.weapon.raycast_gun;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.object.Ricochet;
+import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import fr.ninesliced.shotcave.translation.Text;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 
-public class RicochetGun extends RaycastGun  {
+public class RicochetGun extends LaserGun {
     private Ricochet ricochet;
 
     public RicochetGun(ConfigurationSection section) {
@@ -22,14 +23,14 @@ public class RicochetGun extends RaycastGun  {
         this.ricochet = new Ricochet(section.getConfigurationSection("ricochet"));
     }
 
-    @Override
-    public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation){
-        super.onHit(damager, victim, hitLocation);
-        if (ricochet == null)
-            return;
-
-        this.ricochet.spawn(damager, victim, hitLocation);
-    }
+//    @Override
+//    public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation){
+//        super.onHit(damager, victim, hitLocation);
+//        if (ricochet == null)
+//            return;
+//
+//        this.ricochet.spawn(damager, victim, hitLocation);
+//    }
 
     @Override
     public void initLore() {

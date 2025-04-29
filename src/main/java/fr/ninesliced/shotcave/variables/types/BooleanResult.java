@@ -1,42 +1,13 @@
 package fr.ninesliced.shotcave.variables.types;
 
-import fr.ninesliced.shotcave.variables.VariableParser;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class BooleanResult {
-    private final String rawValue;
-    private final boolean cached;
-    private final boolean cache;
+    private final StringResult rawValue;
 
     public BooleanResult(ConfigurationSection section, String key, boolean defaultValue) {
-        if (!section.contains(key)) {
-            this.cache = defaultValue;
-            this.cached = true;
-            this.rawValue = null;
-            return;
-        }
-
-        this.rawValue = section.getString(key);
-        if (rawValue == null) {
-            this.cache = defaultValue;
-            this.cached = true;
-            return;
-        }
-
-        boolean cache;
-        boolean cached;
-
-        if (VariableParser.isStatic(rawValue)) {
-            cache = getBoolean(rawValue);
-            cached = true;
-        } else {
-            cache = false;
-            cached = false;
-        }
-
-        this.cache = cache;
-        this.cached = cached;
+        this.rawValue = new StringResult(section, key, Boolean.toString(defaultValue));
     }
 
     private boolean getBoolean(String rawValue) {
@@ -44,9 +15,6 @@ public class BooleanResult {
     }
 
     public boolean get(VariablesPackage variablesPackage) {
-        if (this.cached)
-            return this.cache;
-        String parsed = VariableParser.parse(this.rawValue, variablesPackage);
-        return getBoolean(parsed);
+        return getBoolean(this.rawValue.get(variablesPackage));
     }
 }

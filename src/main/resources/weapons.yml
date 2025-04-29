@@ -49,8 +49,14 @@ Darter:
       random-offset: 0.15
 
 TeslaGun:
-  category: ricochet
-  bullet: "default"
+  category: laser
+  bullet: "ricochet"
+  properties:
+    ricochets: 6
+    range: 3
+    particle-spacing: 0.1
+    exclude-source: true
+    damage: 6
   max-ammo: 50
   damage: 6
   spread: 1

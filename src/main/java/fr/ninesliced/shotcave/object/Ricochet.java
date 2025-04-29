@@ -46,6 +46,15 @@ public class Ricochet {
         this.excludeSource = config.getBoolean("exclude-source", false);
     }
 
+    public Ricochet(IWeaponObject weapon, int ricochetNumber, int ricochetRange, double damage, double particleSpacing, boolean excludeSource) {
+        this.weapon = weapon;
+        this.ricochetNumber = ricochetNumber;
+        this.ricochetRange = ricochetRange;
+        this.particleSpacing = particleSpacing;
+        this.excludeSource = excludeSource;
+        this.damage = damage;
+    }
+
     public void spawn(@Nullable IGameEntity damager, @NotNull IGameLivingEntity victim, Location hitLocation) {
         if (ricochetNumber == 0)
             return;

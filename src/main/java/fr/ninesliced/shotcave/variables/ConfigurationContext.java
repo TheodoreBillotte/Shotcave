@@ -2,6 +2,7 @@ package fr.ninesliced.shotcave.variables;
 
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.variables.types.*;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
@@ -255,6 +256,14 @@ public class ConfigurationContext {
 
     public RangeResult getRange(String amount, Vector2i defaultValue) {
         return new RangeResult(section, amount, defaultValue);
+    }
+
+    public GameEntityResult getGameEntity(String victim) {
+        return new GameEntityResult(section, victim, null);
+    }
+
+    public GameEntityResult getGameEntity(String victim, IGameEntity defaultValue) {
+        return new GameEntityResult(section, victim, defaultValue);
     }
 
     public ConfigurationSection getConfigurationSection() {

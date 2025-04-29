@@ -27,3 +27,20 @@ rainbow:
           hue: "{shoot-hue}"
           saturation: 1
           value: 1
+
+ricochet:
+  properties:
+    ricochets: 5
+    range: 10
+    particle-spacing: 0.5
+    exclude-source: true
+    damage: 5
+  modules:
+    on-hit-entity:
+      ricochet:
+        victim: "{victim_uuid}"
+        ricochets: "{ricochets}"
+        range: "{range}"
+        particle-spacing: "{particle-spacing}"
+        exclude-source: "{exclude-source}"
+        damage: "{damage}"

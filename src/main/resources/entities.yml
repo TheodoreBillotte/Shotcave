@@ -108,7 +108,7 @@ TNTZombie:
             armor-type: TNTBoots
     - on-death:
         if:
-          condition: '"{exploded}" == "false"'
+          condition: '!{exploded}'
           then:
             - var:
                 name: "exploded"
@@ -1359,7 +1359,7 @@ CorruptedMiner:
           armor-type: RookieBoots
     on-damaged:
       if:
-        condition: '"{summoning}" == "true"'
+        condition: '{summoning}'
         then:
           var:
             name: "event_cancel"

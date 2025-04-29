@@ -12,12 +12,13 @@ import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.DamageReasonResult;
+import fr.ninesliced.shotcave.variables.types.GameEntityResult;
 import fr.ninesliced.shotcave.variables.types.StringResult;
 
 import java.util.UUID;
 
 public class KillEntityModule extends GameAction {
-    private StringResult killer;
+    private GameEntityResult killer;
     private DamageReasonResult cause;
 
     public KillEntityModule(ConfigurationContext section) {
@@ -29,10 +30,10 @@ public class KillEntityModule extends GameAction {
         ConfigurationContext section = getSection();
 
         if (section.contains("kill")) {
-            this.killer = section.getString("kill", null);
+            this.killer = section.getGameEntity("kill", null);
             this.cause = section.getDamageReason("cause-does-not-exist", DamageReason.CUSTOM);
         } else {
-            this.killer = section.getString("killer", null);
+            this.killer = section.getGameEntity("killer", null);
             this.cause = section.getDamageReason("cause", DamageReason.UNKNOWN);
         }
     }
@@ -49,13 +50,8 @@ public class KillEntityModule extends GameAction {
         if (!(gameEntity instanceof IGameLivingEntity living))
             return;
 
-        IGamePlayer killer = null;
-        String killerId = this.killer.get(variablesPackage);
-        try {
-            UUID uuid = UUID.fromString(killerId);
-            killer = event.getGame().getGamePlayer(uuid);
-        } catch (Exception ignored) {}
+        IGamePlayer killerEntity = (IGamePlayer) this.killer.get(event.getGame(), variablesPackage);
 
-        living.kill(killer, cause.get(variablesPackage));
+        living.kill(killerEntity, cause.get(variablesPackage));
     }
 }

@@ -244,6 +244,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("following-block-display", FollowingBlockDisplayEntityModule.class);
         manager.addModule("hsv", HSVBulletModule.class);
         manager.addModule("rgb", RGBBulletModule.class);
+        manager.addModule("ricochet", RicochetModule.class);
 
         // SKILLS
         manager.addModule("explosive", ExplosiveEntityModule.class);

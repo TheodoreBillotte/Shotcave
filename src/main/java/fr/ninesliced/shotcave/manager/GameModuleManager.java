@@ -40,10 +40,15 @@ public class GameModuleManager implements IGameModuleManager {
         for (IModuleContainer container : containers) {
             List<GameAction> modules = ConfigUtils.getGameActions(container.getSection(), "modules");
 
-            modules.forEach(module -> {
-                container.addModule(module);
-                module.onLoad();
-            });
+            try {
+                modules.forEach(module -> {
+                    container.addModule(module);
+                    module.onLoad();
+                });
+            } catch (Exception e) {
+                LoggerUtil.warning("Error while loading modules for " + container.getSection().getName() + ": " + e.getMessage());
+                e.printStackTrace();
+            }
         }
     }
 

@@ -7,6 +7,7 @@ import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.object.weapon.config.ProjectileGun;
+import fr.ninesliced.shotcave.object.weapon.object.ProjectileGunObject;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.VersionMapper;
 import org.bukkit.Bukkit;
@@ -25,17 +26,20 @@ public class ProjectileBullet extends Bullet {
     private Location previousLocation;
 
     private EntityType projectileType;
-    private int projectileSpeed;
+    private double projectileSpeed;
     private ItemStack projectileItem;
 
     public ProjectileBullet(IGame game, Location bulletLoc, Vector bulletDir, IGunObject weapon, IGameEntity shooter, double bulletSpeed) {
         super(game, bulletLoc, bulletDir, weapon, shooter);
         this.bulletDir.multiply(bulletSpeed);
 
-        ProjectileGun projGun = (ProjectileGun) weapon;
-        this.projectile = this.shootProjectile(shooter, bulletLoc, bulletDir, projGun.getDamage());
+        ProjectileGunObject projGun = (ProjectileGunObject) weapon;
+        this.projectileType = projGun.getProjectileType();
+        this.projectileItem = projGun.getProjectileItem();
+        this.projectileSpeed = projGun.getProjectileSpeed();
         this.previousLocation = bulletLoc.clone();
 
+        this.projectile = this.shootProjectile(shooter, bulletLoc, bulletDir, projGun.getDamage());
         BulletManager.getInstance().registerBullet(this);
     }
 
@@ -93,5 +97,25 @@ public class ProjectileBullet extends Bullet {
 
     public Projectile getProjectile() {
         return projectile;
+    }
+
+    public ItemStack getProjectileItem() {
+        return projectileItem;
+    }
+
+    public EntityType getProjectileType() {
+        return projectileType;
+    }
+
+    public void setProjectileItem(ItemStack projectileItem) {
+        this.projectileItem = projectileItem;
+    }
+
+    public void setProjectileType(EntityType projectileType) {
+        this.projectileType = projectileType;
+    }
+
+    public void setProjectileSpeed(int projectileSpeed) {
+        this.projectileSpeed = projectileSpeed;
     }
 }

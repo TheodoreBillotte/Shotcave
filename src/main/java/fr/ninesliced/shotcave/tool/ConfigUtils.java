@@ -19,10 +19,7 @@ import org.joml.Vector2i;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ConfigUtils {
 
@@ -186,9 +183,9 @@ public class ConfigUtils {
                 actions.add(module);
             }
         } else if (section.isList(path)) {
-            Map<String, ConfigurationSection> sections = ConfigUtils.getConfigurationMap(section, path);
-            for (Map.Entry<String, ConfigurationSection> entry : sections.entrySet()) {
-                GameAction module = GameModuleManager.getInstance().getModule(entry.getKey(), entry.getValue());
+            List<Tuple<String, ConfigurationSection>> sections = ConfigUtils.getConfigurationMap(section, path);
+            for (Tuple<String, ConfigurationSection> entry : sections) {
+                GameAction module = GameModuleManager.getInstance().getModule(entry.getA(), entry.getB());
                 if (module == null)
                     continue;
 
@@ -199,11 +196,11 @@ public class ConfigUtils {
         return actions;
     }
 
-    public static Map<String, ConfigurationSection> getConfigurationMap(ConfigurationSection section, String path) {
+    public static List<Tuple<String, ConfigurationSection>> getConfigurationMap(ConfigurationSection section, String path) {
         if (section == null)
             return null;
 
-        Map<String, ConfigurationSection> configs = new HashMap<>();
+        List<Tuple<String, ConfigurationSection>> configs = new ArrayList<>();
         List<Map<?, ?>> mapList = section.getMapList(path);
 
         for (Map<?,?> modEntry : mapList) {
@@ -217,10 +214,10 @@ public class ConfigUtils {
 
                 tmp.createSection(moduleName, data);
 
-                configs.put(moduleName, tmp.getConfigurationSection(moduleName));
+                configs.add(new Tuple<>(moduleName, tmp.getConfigurationSection(moduleName)));
             } else {
                 tmp.set(moduleName, e.getValue());
-                configs.put(moduleName, tmp);
+                configs.add(new Tuple<>(moduleName, tmp));
             }
         }
 

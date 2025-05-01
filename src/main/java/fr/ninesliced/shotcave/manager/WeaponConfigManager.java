@@ -8,9 +8,7 @@ import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.object.weapon.config.MeleeWeapon;
 import fr.ninesliced.shotcave.object.weapon.config.Weapon;
 import fr.ninesliced.shotcave.object.weapon.config.ProjectileGun;
-import fr.ninesliced.shotcave.object.weapon.raycast_gun.InstrumentWeapon;
 import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
-import fr.ninesliced.shotcave.object.weapon.raycast_gun.RicochetGun;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
@@ -89,8 +87,6 @@ public class WeaponConfigManager implements IWeaponConfigManager {
                 case "laser" -> new LaserGun(configSection);
                 case "projectile" -> new ProjectileGun(configSection);
                 case "melee" -> new MeleeWeapon(configSection);
-                case "instrument" -> new InstrumentWeapon(configSection);
-                case "ricochet" -> new RicochetGun(configSection);
                 default -> {
                     LoggerUtil.warning("WeaponConfigManager.load: invalid category provided for '" + id + "' weapon: '" + categoryString + "'");
                     yield new MeleeWeapon(configSection);

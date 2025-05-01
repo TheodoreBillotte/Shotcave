@@ -237,8 +237,13 @@ FlameThrower:
       random-offset: 0.2
 
 Keytar:
-  category: instrument
+  category: laser
   bullet: "default"
+  decorator:
+    type: "spin"
+    rotation-radius: 0.3
+    particle:
+      type: "NOTE"
   max-ammo: 250
   damage: 5
   cooldown: 4
@@ -268,8 +273,9 @@ Keytar:
   sound:
     shoot:
       name: "BLOCK_NOTE_BLOCK_GUITAR"
-      pitch: 1.2
       random-offset: 0.7
+      notes: "c3 b2 c3 d3 c3 d3 d#3 d3 c3 a#2 f3 c4 g3 g3 f3 d#3 d3 d#3 d3"
+      type: "ordered" # "ordered" or "random"
 
 Freezinator:
   category: laser
@@ -321,8 +327,13 @@ PetroleumHose:
 
 
 PotatoCannon:
-  category: potato-cannon
+  category: projectile
   bullet: "default"
+  decorator:
+    type: "spin"
+    rotation-radius: 0.2
+    particle:
+      type: "FLAME"
   projectile:
     type: SNOWBALL
     item:

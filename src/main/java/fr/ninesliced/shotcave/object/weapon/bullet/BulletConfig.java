@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.object.weapon.bullet;
 
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
+import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import org.bukkit.configuration.ConfigurationSection;
 

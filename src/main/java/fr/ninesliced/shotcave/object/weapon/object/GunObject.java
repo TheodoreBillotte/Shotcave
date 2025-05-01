@@ -5,10 +5,12 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.sounds.ISoundPlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.object.weapon.config.Weapon;
+import fr.ninesliced.shotcave.sound.SoundPlayer;
 import fr.ninesliced.shotcave.translation.Text;
 import fr.ninesliced.shotcave.ui.UIManager;
 import fr.ninesliced.shotcave.variables.ContextVariables;
@@ -36,6 +38,9 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
     private double lastCollectedTime = 0;
     private int lastCollectedAmount = 0;
 
+    private final ISoundPlayer shootSound;
+    private final ISoundPlayer noAmmoSound;
+
     public GunObject(IGame game, IGun gun, ItemStack item) {
         super(game, gun, item);
         this.gun = gun;
@@ -47,6 +52,9 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
         this.burstCount = gun.getBurstCount();
         this.burstDelay = gun.getBurstDelay();
         this.spread = gun.getSpread();
+
+        this.shootSound = gun.getShootSound().clone();
+        this.noAmmoSound = gun.getNoAmmoSound().clone();
     }
 
     @Override
@@ -82,7 +90,7 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
                 return false;
 
             if (ammo < getAmmoPerShot()) {
-                gun.getNoAmmoSound().play(location);
+                this.noAmmoSound.play(location);
                 return false;
             }
 
@@ -115,17 +123,12 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
                     shootBullet(shooter, location, shootDirection);
 
                     if (ammo > -1 && ((double) ammo) / ((double) getMaxAmmo()) <= Weapon.LOW_AMMO_PERCENTAGE)
-                        gun.getNoAmmoSound().play(location);
-                    playShootSound(location);
+                        this.noAmmoSound.play(location);
+                    this.shootSound.play(location);
                 }
             }, (long) j * getBurstDelay());
         }
         return true;
-    }
-
-    @Override
-    public void playShootSound(Location location) {
-        this.gun.getShootSound().play(location);
     }
 
     @Override
@@ -207,16 +210,6 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
     }
 
     @Override
-    public void setMaxAmmo(int maxAmmo) {
-        this.maxAmmo = maxAmmo;
-    }
-
-    @Override
-    public void setAmmo(int ammo) {
-        this.ammo = Math.min(maxAmmo, ammo);
-    }
-
-    @Override
     public double getLastCollectedTime() {
         return lastCollectedTime;
     }
@@ -224,6 +217,26 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
     @Override
     public int getLastCollectedAmount() {
         return lastCollectedAmount;
+    }
+
+    @Override
+    public ISoundPlayer getShootSound() {
+        return shootSound;
+    }
+
+    @Override
+    public ISoundPlayer getNoAmmoSound() {
+        return noAmmoSound;
+    }
+
+    @Override
+    public void setMaxAmmo(int maxAmmo) {
+        this.maxAmmo = maxAmmo;
+    }
+
+    @Override
+    public void setAmmo(int ammo) {
+        this.ammo = Math.min(maxAmmo, ammo);
     }
 
     @Override

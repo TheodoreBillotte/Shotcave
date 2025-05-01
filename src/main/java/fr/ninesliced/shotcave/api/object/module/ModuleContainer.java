@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class ModuleContainer implements IModuleContainer {
-    protected final ArrayList<IGameAction> modules = new ArrayList<>();
-    protected final ArrayList<IUpdateModule> updateModules = new ArrayList<>();
+    protected final List<IGameAction> modules = new ArrayList<>();
+    protected final List<IUpdateModule> updateModules = new ArrayList<>();
 
     public void addModule(IGameAction module) {
         modules.add(module);

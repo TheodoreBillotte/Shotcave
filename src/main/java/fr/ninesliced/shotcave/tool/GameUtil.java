@@ -451,8 +451,16 @@ public class GameUtil {
     }
 
     @Nullable
-    public static Sound getSound(String sound) {
-        return Registry.SOUNDS.get(NamespacedKey.minecraft(sound.toLowerCase(Locale.ROOT)));
+    public static Sound getSound(String name) {
+        NamespacedKey key = NamespacedKey.fromString(name.toLowerCase(Locale.ROOT));
+        Sound sound = key != null ? Registry.SOUNDS.get(key) : null;
+
+        if (sound == null) {
+            try {
+                sound = (Sound) Sound.class.getField(name).get(null);
+            } catch (IllegalAccessException | NoSuchFieldException ignored) {}
+        }
+        return sound;
     }
 
     @Nullable

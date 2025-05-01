@@ -91,6 +91,11 @@ public class ProjectileBullet extends Bullet {
     }
 
     @Override
+    public Vector getDirection() {
+        return projectile.getVelocity().normalize();
+    }
+
+    @Override
     public Vector getBulletDir() {
         return projectile.getVelocity();
     }

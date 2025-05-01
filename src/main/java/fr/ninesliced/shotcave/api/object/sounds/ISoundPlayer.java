@@ -10,9 +10,11 @@ public interface ISoundPlayer {
      //     GETTERS     //
     /////////////////////
 
-    double getPitch();
-    double getVolume();
+    float getPitch();
+    float getVolume();
     Sound getSound();
+
+    ISoundPlayer clone();
 
 
       /////////////////////////////

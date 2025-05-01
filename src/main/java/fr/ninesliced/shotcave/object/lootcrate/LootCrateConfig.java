@@ -37,7 +37,7 @@ public abstract class LootCrateConfig implements ILootCrateConfig {
         if (lootTableConfig.contains("sound.break")) {
             this.breakSoundPlayer = new SoundPlayer(lootTableConfig.getConfigurationSection("sound.break"));
         } else {
-            this.breakSoundPlayer = new SoundPlayer(Sound.BLOCK_GLASS_BREAK, 0.8, 0.5, 0.1);
+            this.breakSoundPlayer = new SoundPlayer(Sound.BLOCK_GLASS_BREAK, 0.8f, 0.5f, 0.1f);
         }
     }
 

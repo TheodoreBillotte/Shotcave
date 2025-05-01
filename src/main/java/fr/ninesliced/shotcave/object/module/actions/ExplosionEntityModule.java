@@ -44,6 +44,7 @@ public class ExplosionEntityModule extends GameAction {
 
         Explosion explosion = new Explosion(
                 event.getGame(),
+                entity.getEntity().getLocation(),
                 entity,
                 range.get(variablesPackage),
                 damage.get(variablesPackage),

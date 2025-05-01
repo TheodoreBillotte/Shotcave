@@ -4,12 +4,15 @@ import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.object.weapon.bullet.BulletConfig;
+import fr.ninesliced.shotcave.object.weapon.bullet.DecoratorParticle;
 import fr.ninesliced.shotcave.object.weapon.bullet.ProjectileBullet;
+import fr.ninesliced.shotcave.object.weapon.bullet.decorator.SpinDecorator;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -19,10 +22,13 @@ public class BulletManager {
     private final HashMap<String, BulletConfig> bulletConfigs;
     private final HashSet<IBullet> bulletInstances;
     private final HashMap<UUID, IBullet> projectileBulletInstances;
+    private final HashMap<String, Class<? extends DecoratorParticle>> decoratorClasses;
 
     public static BulletManager getInstance() {
         if (instance == null) {
             instance = new BulletManager();
+
+            instance.registerDecorators();
         }
         return instance;
     }
@@ -31,6 +37,7 @@ public class BulletManager {
         this.bulletConfigs = new HashMap<>();
         this.bulletInstances = new HashSet<>();
         this.projectileBulletInstances = new HashMap<>();
+        this.decoratorClasses = new HashMap<>();
 
         Bukkit.getScheduler().runTaskTimer(Shotcave.instance, this::moveBullets, 0, 1);
     }
@@ -54,6 +61,10 @@ public class BulletManager {
             bulletConfigs.put(id, bullet);
         }
         LoggerUtil.info("loaded " + bulletConfigs.size() + " bullets");
+    }
+
+    private void registerDecorators() {
+        decoratorClasses.put("spin", SpinDecorator.class);
     }
 
     public List<IModuleContainer> getBulletConfigs() {
@@ -82,6 +93,27 @@ public class BulletManager {
 
     public IBullet getBullet(UUID uuid) {
         return projectileBulletInstances.get(uuid);
+    }
+
+    public DecoratorParticle buildDecorator(@Nullable ConfigurationSection section) {
+        if (section == null)
+            return null;
+
+        String decoratorName = section.getString("type", "spin");
+        Class<? extends DecoratorParticle> decoratorClass = decoratorClasses.get(decoratorName);
+
+        if (decoratorClass == null) {
+            LoggerUtil.warning("BulletManager.getDecorator: cannot find decorator with name '" + decoratorName + "'");
+            return null;
+        }
+
+        try {
+            return decoratorClass.getConstructor(ConfigurationSection.class).newInstance(section);
+        } catch (Exception e) {
+            LoggerUtil.warning("BulletManager.getDecorator: cannot create decorator with name '" + decoratorName + "'");
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public void moveBullets() {

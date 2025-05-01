@@ -7,6 +7,7 @@ import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.object.weapon.bullet.BulletConfig;
+import fr.ninesliced.shotcave.object.weapon.bullet.DecoratorParticle;
 import fr.ninesliced.shotcave.sound.SoundPlayer;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.ItemLore;
@@ -26,11 +27,14 @@ public abstract class Gun extends Weapon implements IGun {
     // Projectiles
     private final double spread;
     private final int numberBullets;
+    private final int burstCount;
+    private final int burstDelay;
     // SFX
     private final SoundPlayer shootSound;
     private final SoundPlayer noAmmoSound;
-    private final int burstCount;
-    private final int burstDelay;
+
+    // Decorator
+    private final DecoratorParticle decoratorParticle;
 
     private final BulletConfig bulletConfig;
 
@@ -45,15 +49,16 @@ public abstract class Gun extends Weapon implements IGun {
         this.numberBullets = section.getInt("number-bullets", 1);
         this.displayDamagePerSec = section.getBoolean("display-damage-per-sec", false);
         this.bulletConfig = BulletManager.getInstance().getBullet(section.getString("bullet"));
+        this.decoratorParticle = BulletManager.getInstance().buildDecorator(section.getConfigurationSection("decorator"));
 
         // SFX
         if (section.getConfigurationSection("sound.shoot") == null)
-            this.shootSound = new SoundPlayer(Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.0, 1.2, 0.2);
+            this.shootSound = new SoundPlayer(Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.0f, 1.2f, 0.2f);
         else
             this.shootSound = new SoundPlayer(section.getConfigurationSection("sound.shoot"));
 
         if (section.getConfigurationSection("sound.no-ammo") == null)
-            this.noAmmoSound = new SoundPlayer(Sound.BLOCK_IRON_DOOR_OPEN, 1.0, 1.8, 0.2);
+            this.noAmmoSound = new SoundPlayer(Sound.BLOCK_IRON_DOOR_OPEN, 1.0f, 1.8f, 0.2f);
         else
             this.noAmmoSound = new SoundPlayer(section.getConfigurationSection("sound.no-ammo"));
 
@@ -136,5 +141,9 @@ public abstract class Gun extends Weapon implements IGun {
 
     public BulletConfig getBulletConfig() {
         return bulletConfig;
+    }
+
+    public DecoratorParticle getDecorator() {
+        return decoratorParticle;
     }
 }

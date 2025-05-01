@@ -49,6 +49,11 @@ public class LaserBullet extends Bullet {
     }
 
     @Override
+    public Vector getDirection() {
+        return bulletDir.clone();
+    }
+
+    @Override
     public boolean move() {
         LaserGunObject gun = (LaserGunObject) this.weapon;
         double bulletSpeed = gun.getBulletSpeed();
@@ -99,7 +104,7 @@ public class LaserBullet extends Bullet {
 
         bulletLoc.add(tickVelocity);
         particleProgress = (particleProgress + tickVelAmount) % gun.getParticleSpacing();
-        distanceTravelled += tickVelAmount + particleProgress;
+        distanceTravelled += Math.max(0, tickVelAmount - particleProgress);
 
         if (distanceTravelled >= range && piercing > 0 && blockResult == null) {
             GameBulletExpireEvent expireEvent = new GameBulletExpireEvent(this);

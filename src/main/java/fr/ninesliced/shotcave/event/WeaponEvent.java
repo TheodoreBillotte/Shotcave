@@ -1,8 +1,10 @@
 package fr.ninesliced.shotcave.event;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletTravelEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerHitEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerShootEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
@@ -96,6 +98,21 @@ public class WeaponEvent implements Listener {
         String type = data.get("type", PersistentDataType.STRING);
         if (type.equals("weapon"))
             event.setCancelled(true);
+    }
+
+    /**
+     * Spawn decorator particle if needed
+     *
+     * @param event The event about the bullet travel
+     */
+    @EventHandler
+    public void onTravel(GameBulletTravelEvent event) {
+        IBullet bullet = event.getBullet();
+
+        if (bullet.getDecorator() == null)
+            return;
+
+        bullet.getDecorator().spawn(bullet.getLocation().clone(), bullet.getDirection(), bullet.getDistanceTravelled());
     }
 
 }

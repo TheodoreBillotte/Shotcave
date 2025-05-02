@@ -239,11 +239,11 @@ FlameThrower:
 Keytar:
   category: laser
   bullet: "default"
-  decorator:
-    type: "spin"
-    rotation-radius: 0.3
-    particle:
-      type: "NOTE"
+  decorators:
+    - type: "spin"
+      rotation-radius: 0.3
+      particle:
+        type: "NOTE"
   max-ammo: 250
   damage: 5
   cooldown: 4
@@ -329,11 +329,19 @@ PetroleumHose:
 PotatoCannon:
   category: projectile
   bullet: "default"
-  decorator:
-    type: "spin"
-    rotation-radius: 0.2
-    particle:
-      type: "FLAME"
+  decorators:
+    - type: "spin"
+      rotation-radius: 0.2
+      particle:
+        type: "FLAME"
+    - type: "spin"
+      rotation-radius: 0.1
+      particle:
+        type: "SOUL_FIRE_FLAME"
+    - type: "spin"
+      rotation-radius: 0.3
+      particle:
+        type: "FLAME"
   projectile:
     type: SNOWBALL
     item:

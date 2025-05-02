@@ -12,7 +12,6 @@ public interface IBullet extends IModularObject {
     Location getLocation();
     Vector getDirection();
 
-    DecoratorParticle getDecorator();
     BulletConfig getBulletConfig();
     IGameEntity getShooter();
     IGunObject getWeapon();

@@ -4,6 +4,8 @@ import fr.ninesliced.shotcave.api.object.sounds.ISoundPlayer;
 import fr.ninesliced.shotcave.object.weapon.bullet.BulletConfig;
 import fr.ninesliced.shotcave.object.weapon.bullet.DecoratorParticle;
 
+import java.util.List;
+
 public interface IGun extends IWeapon {
 
     /////////////////////
@@ -22,5 +24,5 @@ public interface IGun extends IWeapon {
     ISoundPlayer getNoAmmoSound();
 
     BulletConfig getBulletConfig();
-    DecoratorParticle getDecorator();
+    List<DecoratorParticle> getDecorators();
 }

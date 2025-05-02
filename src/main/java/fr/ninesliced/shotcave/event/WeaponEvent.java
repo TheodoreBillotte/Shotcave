@@ -109,10 +109,12 @@ public class WeaponEvent implements Listener {
     public void onTravel(GameBulletTravelEvent event) {
         IBullet bullet = event.getBullet();
 
-        if (bullet.getDecorator() == null)
+        if (bullet.getWeapon().getGun().getDecorators().isEmpty())
             return;
 
-        bullet.getDecorator().spawn(bullet.getLocation().clone(), bullet.getDirection(), bullet.getDistanceTravelled());
+        bullet.getWeapon().getGun().getDecorators().forEach(d ->
+                d.spawn(bullet.getLocation().clone(), bullet.getDirection(), bullet.getDistanceTravelled())
+        );
     }
 
 }

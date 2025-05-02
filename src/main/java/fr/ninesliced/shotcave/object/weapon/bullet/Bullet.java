@@ -11,6 +11,9 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.util.Vector;
 
+import java.util.List;
+
+
 public abstract class Bullet extends GameObject implements IBullet {
     protected final World world;
     protected final Location bulletLoc;
@@ -19,7 +22,6 @@ public abstract class Bullet extends GameObject implements IBullet {
     protected final BulletConfig bulletConfig;
     protected final IGameEntity shooter;
     private final ContextVariables context;
-    private final DecoratorParticle decorator;
 
     protected double distanceTravelled = 0.0;
     protected double particleProgress = 0.25; // minium distance for particle to spawn
@@ -33,9 +35,6 @@ public abstract class Bullet extends GameObject implements IBullet {
         this.bulletConfig = weapon.getGun().getBulletConfig();
         this.weapon = weapon;
         this.shooter = shooter;
-
-        DecoratorParticle decorator = weapon.getGun().getDecorator();
-        this.decorator = decorator != null ? decorator.clone() : null;
 
         this.context = new ContextVariables();
         setVariables(this.context, "bullet");
@@ -101,9 +100,5 @@ public abstract class Bullet extends GameObject implements IBullet {
 
     public BulletConfig getBulletConfig() {
         return bulletConfig;
-    }
-
-    public DecoratorParticle getDecorator() {
-        return decorator;
     }
 }

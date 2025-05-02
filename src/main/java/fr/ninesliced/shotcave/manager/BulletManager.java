@@ -95,6 +95,19 @@ public class BulletManager {
         return projectileBulletInstances.get(uuid);
     }
 
+    public void moveBullets() {
+        bulletInstances.removeIf(bullet -> !bullet.move());
+    }
+
+    public void removeBullet(IBullet bullet) {
+        if (bullet instanceof ProjectileBullet projectileBullet) {
+            projectileBulletInstances.remove(projectileBullet.getProjectile().getUniqueId());
+            projectileBullet.getProjectile().remove();
+        }
+
+        bulletInstances.remove(bullet);
+    }
+
     public DecoratorParticle buildDecorator(@Nullable ConfigurationSection section) {
         if (section == null)
             return null;
@@ -116,16 +129,15 @@ public class BulletManager {
         }
     }
 
-    public void moveBullets() {
-        bulletInstances.removeIf(bullet -> !bullet.move());
-    }
+    public List<DecoratorParticle> buildDecorators(List<Map<?, ?>> decorator) {
+        List<DecoratorParticle> decorators = new ArrayList<>();
 
-    public void removeBullet(IBullet bullet) {
-        if (bullet instanceof ProjectileBullet projectileBullet) {
-            projectileBulletInstances.remove(projectileBullet.getProjectile().getUniqueId());
-            projectileBullet.getProjectile().remove();
+        for (Map<?, ?> map : decorator) {
+            YamlConfiguration config = new YamlConfiguration();
+            config.createSection("decorator", map);
+            decorators.add(buildDecorator(config.getConfigurationSection("decorator")));
         }
 
-        bulletInstances.remove(bullet);
+        return decorators;
     }
 }

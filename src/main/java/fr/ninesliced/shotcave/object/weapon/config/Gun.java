@@ -12,9 +12,12 @@ import fr.ninesliced.shotcave.sound.SoundPlayer;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.ItemLore;
 import fr.ninesliced.shotcave.translation.Text;
+import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
 
 /**
  * Weapon that is capable of shooting and holding ammo.
@@ -34,7 +37,7 @@ public abstract class Gun extends Weapon implements IGun {
     private final SoundPlayer noAmmoSound;
 
     // Decorator
-    private final DecoratorParticle decoratorParticle;
+    private final List<DecoratorParticle> decoratorParticles;
 
     private final BulletConfig bulletConfig;
 
@@ -49,7 +52,7 @@ public abstract class Gun extends Weapon implements IGun {
         this.numberBullets = section.getInt("number-bullets", 1);
         this.displayDamagePerSec = section.getBoolean("display-damage-per-sec", false);
         this.bulletConfig = BulletManager.getInstance().getBullet(section.getString("bullet"));
-        this.decoratorParticle = BulletManager.getInstance().buildDecorator(section.getConfigurationSection("decorator"));
+        this.decoratorParticles = BulletManager.getInstance().buildDecorators(section.getMapList("decorators"));
 
         // SFX
         if (section.getConfigurationSection("sound.shoot") == null)
@@ -143,7 +146,7 @@ public abstract class Gun extends Weapon implements IGun {
         return bulletConfig;
     }
 
-    public DecoratorParticle getDecorator() {
-        return decoratorParticle;
+    public List<DecoratorParticle> getDecorators() {
+        return decoratorParticles;
     }
 }

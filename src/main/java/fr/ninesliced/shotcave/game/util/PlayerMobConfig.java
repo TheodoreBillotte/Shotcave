@@ -129,8 +129,8 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public EntityType getEntityType() {
-        return EntityType.PLAYER;
+    public String getEntityType() {
+        return EntityType.PLAYER.name();
     }
 
     @Override

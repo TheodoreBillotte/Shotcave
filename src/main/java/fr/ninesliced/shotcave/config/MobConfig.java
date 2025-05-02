@@ -357,8 +357,8 @@ public class MobConfig extends ModuleContainer implements IMobConfig {
         return knockback;
     }
 
-    public EntityType getEntityType() {
-        return EntityType.valueOf(entityType.toUpperCase(Locale.ROOT));
+    public String getEntityType() {
+        return entityType;
     }
 
     public LootTableContainer getLootTable() {

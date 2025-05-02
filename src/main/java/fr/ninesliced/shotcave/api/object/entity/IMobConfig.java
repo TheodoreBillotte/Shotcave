@@ -37,7 +37,7 @@ public interface IMobConfig extends IModuleContainer {
 
     ArrayList<Element> getElements();
 
-    EntityType getEntityType();
+    String getEntityType();
     ILootTableContainer getLootTable();
 
     IGameConfigurableEntity spawn(Location loc, IGame game);

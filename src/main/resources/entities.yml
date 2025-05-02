@@ -15,6 +15,26 @@ Dummy:
           type: ARMOR
           armor-type: ZombieMinerHead
 
+NinjaSkeleton:
+  entity-type: NinjaSkeleton
+  hp: 10
+  damage: 5
+  knockback: 0.3
+  speed: 1
+  is-enemy: true
+  is-headshottable: true
+  loot-id: loot-miner-zombie
+
+KindertonJR:
+  entity-type: KindertonJR
+  hp: 75
+  damage: 1
+  knockback: 0.3
+  speed: 1
+  is-enemy: true
+  is-headshottable: true
+  loot-id: loot-miner-zombie
+
 ################ Coal Mine ################
 
 MinerZombie:

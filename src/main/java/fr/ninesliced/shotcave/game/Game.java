@@ -651,7 +651,7 @@ public class Game implements IGame {
         startPos.add(offset).setY(info.entrance().y + highestFloorHeight);
 
         for (int i = highestFloorHeight; i < generator.getRoomHeight(); i++) {
-            if (EntityUtil.canSpawn(EntityType.PLAYER, startPos)) {
+            if (EntityUtil.canSpawn(EntityType.PLAYER.name(), startPos)) {
                 player.teleport(startPos);
                 return;
             }

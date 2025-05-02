@@ -33,7 +33,6 @@ public class SpawnerCommand implements CommandExecutor {
         dataContainer.setString("spawner-id", enemy.getId());
 
         CreatureSpawner spawner = (CreatureSpawner) block.getBlockData();
-        spawner.setSpawnedType(enemy.getEntityType());
         spawner.setDelay(0);
         spawner.setSpawnCount(0);
         spawner.setSpawnRange(0);

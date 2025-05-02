@@ -461,7 +461,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        player.sendMessage(String.valueOf(EntityUtil.canSpawn(entityType, player.getLocation())));
+        player.sendMessage(String.valueOf(EntityUtil.canSpawn(entityType.name(), player.getLocation())));
     }
 
     private void cmdDisplayText(Player player, String[] args) {

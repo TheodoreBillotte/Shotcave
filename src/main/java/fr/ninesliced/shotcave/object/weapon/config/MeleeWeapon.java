@@ -19,7 +19,7 @@ public class MeleeWeapon extends Weapon {
     }
 
     public IWeaponObject build(IGame game) {
-        IWeaponObject itemStack = super.build(game);
+        IWeaponObject itemStack = super.build(game, true);
         ConfigurationSection itemSection = this.getConfigSection().getConfigurationSection("item");
         if (itemSection == null) {
             LoggerUtil.warning("MeleeWeapon.build: config section for '" + this.getId() + "' has null item section, please create it or verify if it is valid");

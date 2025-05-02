@@ -104,6 +104,11 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
 
     @Override
     public IWeaponObject build(IGame game) {
+        return build(game, false);
+    }
+
+    @Override
+    public IWeaponObject build(IGame game, boolean hasToBeSaved) {
         ConfigurationSection itemSection = configSection.getConfigurationSection("item");
 
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
@@ -172,7 +177,9 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
 
         if (game != null) {
             dataContainer.setString("game", game.getName());
-            game.addWeapon(weaponObject);
+
+            if (hasToBeSaved)
+                game.addWeapon(weaponObject);
         }
 
         return weaponObject;

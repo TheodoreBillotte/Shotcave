@@ -81,7 +81,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             return false;
         }
         IGame game = GameManager.getInstance().getGame(player);
-        target.getInventory().addItem(weapon.build(game).getItem());
+        target.getInventory().addItem(weapon.build(game, true).getItem());
         return true;
     }
 
@@ -100,7 +100,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             if (configSection == null)
                 continue;
             Weapon weapon = WeaponConfigManager.getInstance().weapons.get(id);
-            player.getInventory().addItem(weapon.build(game).getItem());
+            player.getInventory().addItem(weapon.build(game, true).getItem());
         }
     }
 

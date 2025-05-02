@@ -25,6 +25,6 @@ public class LootEntryWeapon extends LootEntryCollectibleItem {
             LoggerUtil.warning("LootEntryWeapon.getItemStack: weapon of type '" + this.weaponType + "' is null. Returning null.");
             return null;
         }
-        return weapon.build(game).getItem(); // /!\ may be null
+        return weapon.build(game, true).getItem(); // /!\ may be null
     }
 }

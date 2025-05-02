@@ -20,6 +20,7 @@ import fr.ninesliced.shotcave.variables.types.GunResult;
 import fr.ninesliced.shotcave.variables.types.IntResult;
 import fr.ninesliced.shotcave.variables.types.Vector3fResult;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.entity.Mob;
 import org.joml.Vector3f;
 
@@ -64,7 +65,7 @@ public class SphericalShootEntityModule extends GameAction {
         if (gun == null)
             return;
 
-        IGunObject weapon = (IGunObject) gun.build(event.getGame());
+        IGunObject weapon = (IGunObject) gun.build(event.getGame(), false);
 
         Vector3f offset = this.offset.get(variablesPackage);
         double range;

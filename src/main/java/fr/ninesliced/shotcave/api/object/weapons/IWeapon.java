@@ -57,5 +57,6 @@ public interface IWeapon extends IModuleContainer {
     /////////////////////////////
 
     IWeaponObject build(IGame game);
+    IWeaponObject build(IGame game, boolean hasToBeSaved);
 
 }

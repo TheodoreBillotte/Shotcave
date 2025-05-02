@@ -67,7 +67,7 @@ public abstract class Gun extends Weapon implements IGun {
 
     @Override
     public IWeaponObject build(IGame game) {
-        IGunObject gameObject = (IGunObject) super.build(game);
+        IGunObject gameObject = (IGunObject) super.build(game, true);
         ItemStack itemStack = gameObject.getItem();
 
         DataContainer dataContainer = new DataContainer(itemStack);

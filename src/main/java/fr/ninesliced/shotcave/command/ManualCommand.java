@@ -52,7 +52,7 @@ public class ManualCommand implements CommandExecutor {
         IGame game = GameManager.getInstance().getGame(player);
 
         // Viewer pages
-        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getInstance().getWeapon(str).build(game).getItem(), false, true);
+        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getInstance().getWeapon(str).build(game, true).getItem(), false, true);
         UIArea armors = getConfigNavigator(context, "armors", (str) -> ArmorManager.getInstance().getArmor(str).build(null).getItem(), true, true);
         UIArea enemies = getConfigNavigator(context, "entities", ManualCommand::getEnemyIcon, false, false);
 

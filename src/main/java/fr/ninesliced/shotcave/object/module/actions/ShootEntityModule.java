@@ -61,7 +61,7 @@ public class ShootEntityModule extends GameAction {
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(location, range);
         if (target == null) return;
 
-        IGunObject weapon = (IGunObject) gun.build(event.getGame());
+        IGunObject weapon = (IGunObject) gun.build(event.getGame(), false);
 
         Vector3f offset = this.offset.get(variablesPackage);
         location = location.clone().add(offset.x, offset.y, offset.z);

@@ -69,7 +69,7 @@ public class CircularShootEntityModule extends GameAction {
         else
             range = this.range.get(variablesPackage);
 
-        IGunObject weapon = (IGunObject) gun.build(event.getGame());
+        IGunObject weapon = (IGunObject) gun.build(event.getGame(), false);
 
         location = location.clone();
         IGameLivingEntity target = GameUtil.getNearestAttackableAlly(location, range);

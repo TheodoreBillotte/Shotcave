@@ -33,6 +33,6 @@ public class GameLivingEntityDamageGameLivingEntityEvent extends GameLivingEntit
     }
 
     public void setDamage(double damage) {
-        this.damage = damage;
+        this.damage = Math.max(0, damage);
     }
 }

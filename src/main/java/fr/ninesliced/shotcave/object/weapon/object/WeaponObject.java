@@ -81,11 +81,11 @@ public abstract class WeaponObject extends GameObject implements IWeaponObject {
 
     @Override
     public void setVariables(ContextVariables contextVariables, String id) {
-        contextVariables.setDouble(id + "_knockback", this::getKnockback);
-        contextVariables.setDouble(id + "_attackSpeed", this::getAttackSpeed);
-        contextVariables.setDouble(id + "_speed", this::getSpeed);
-        contextVariables.setDouble(id + "_damage", this::getDamage);
-        contextVariables.setInt(id + "_cooldown", this::getCooldown);
+        contextVariables.setDouble(id + "_knockback", this::getKnockback, this::setKnockback);
+        contextVariables.setDouble(id + "_attackSpeed", this::getAttackSpeed, this::setAttackSpeed);
+        contextVariables.setDouble(id + "_speed", this::getSpeed, this::setSpeed);
+        contextVariables.setDouble(id + "_damage", this::getDamage, this::setDamage);
+        contextVariables.setInt(id + "_cooldown", this::getCooldown, this::setCooldown);
 
         contextVariables.setString(id + "_name", getWeapon().getName());
         contextVariables.setString(id + "_type", getWeapon().getCategory());

@@ -286,19 +286,19 @@ public class ArmorObject extends GameObject implements IArmorObject {
 
     @Override
     public void setVariables(ContextVariables contextVariables, String id) {
-        contextVariables.setDouble(id + "_defense", this::getDefense);
-        contextVariables.setDouble(id + "_defense_toughness", this::getDefenseToughness);
-        contextVariables.setDouble(id + "_bullet_damage", this::getBulletDamage);
-        contextVariables.setDouble(id + "_summon_life_duration", this::getSummonLifeDuration);
-        contextVariables.setDouble(id + "_melee_damage", this::getMeleeDamage);
-        contextVariables.setDouble(id + "_cooldown_reduction", this::getCooldownReduction);
-        contextVariables.setDouble(id + "_attack_speed", this::getAttackSpeed);
-        contextVariables.setDouble(id + "_max_health", this::getMaxHealth);
-        contextVariables.setDouble(id + "_speed", this::getSpeed);
-        contextVariables.setDouble(id + "_revive_reduction", this::getReviveReduction);
-        contextVariables.setDouble(id + "_faint_bonus_millis", this::getFaintBonusMillis);
-        contextVariables.setDouble(id + "_effect_duration_bonus", this::getEffectDurationBonus);
-        contextVariables.setDouble(id + "_thorns_percentage", this::getThornsPercentage);
+        contextVariables.setDouble(id + "_defense", this::getDefense, this::setDefense);
+        contextVariables.setDouble(id + "_defense_toughness", this::getDefenseToughness, this::setDefenseToughness);
+        contextVariables.setDouble(id + "_bullet_damage", this::getBulletDamage, this::setBulletDamage);
+        contextVariables.setDouble(id + "_summon_life_duration", this::getSummonLifeDuration, this::setSummonLifeDuration);
+        contextVariables.setDouble(id + "_melee_damage", this::getMeleeDamage, this::setMeleeDamage);
+        contextVariables.setDouble(id + "_cooldown_reduction", this::getCooldownReduction, this::setCooldownReduction);
+        contextVariables.setDouble(id + "_attack_speed", this::getAttackSpeed, this::setAttackSpeed);
+        contextVariables.setDouble(id + "_max_health", this::getMaxHealth, this::setMaxHealth);
+        contextVariables.setDouble(id + "_speed", this::getSpeed, this::setSpeed);
+        contextVariables.setDouble(id + "_revive_reduction", this::getReviveReduction, this::setReviveReduction);
+        contextVariables.setDouble(id + "_faint_bonus_millis", this::getFaintBonusMillis, this::setFaintBonusMillis);
+        contextVariables.setDouble(id + "_effect_duration_bonus", this::getEffectDurationBonus, this::setEffectDurationBonus);
+        contextVariables.setDouble(id + "_thorns_percentage", this::getThornsPercentage, this::setThornsPercentage);
 
         contextVariables.setString(id + "_name", getArmor().getName());
         contextVariables.setString(id + "_slot", getSlot().toString());

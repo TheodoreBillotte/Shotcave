@@ -100,14 +100,14 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     private void initVariables() {
-        contextVariables.setString("entity_health", () -> String.valueOf(this.getHealth()));
-        contextVariables.setString("entity_max_health", () -> String.valueOf(this.getMaxHealth()));
-        contextVariables.setString("entity_damage", () -> String.valueOf(this.getDamage()));
-        contextVariables.setString("entity_speed", () -> String.valueOf(this.getSpeed()));
-        contextVariables.setString("entity_knockback", () -> String.valueOf(this.getKnockback()));
-        contextVariables.setString("entity_range", () -> String.valueOf(range));
-        contextVariables.setString("entity_show_health", () -> String.valueOf(this.isShowHealth()));
-        contextVariables.setString("entity_elements", () -> String.join(",", this.getElements().stream().map(Element::getName).toList()));
+        contextVariables.setDouble("entity_health", this::getHealth, this::setHealth);
+        contextVariables.setDouble("entity_max_health", this::getMaxHealth, this::setMaxHealth);
+        contextVariables.setDouble("entity_damage", this::getDamage, this::setDamage);
+        contextVariables.setDouble("entity_speed", this::getSpeed, this::setSpeed);
+        contextVariables.setDouble("entity_knockback", this::getKnockback, this::setKnockback);
+        contextVariables.setDouble("entity_range", () -> this.range, (range) -> this.range = range);
+        contextVariables.setBoolean("entity_show_health", this::isShowHealth, this::setShowHealth);
+        contextVariables.setString("entity_elements", () -> String.join(",", this.getElements().stream().map(Element::getName).toList()), null);
     }
 
     @Override

@@ -33,16 +33,12 @@ public class OnBuyPlayerModule extends GameAction {
             return;
 
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setString("event_item", () -> buyEvent.getBuyingItem().getName());
-        contextVariables.setString("event_price", () -> String.valueOf(buyEvent.getPrice()));
-        contextVariables.setString("event_cancel", () -> String.valueOf(buyEvent.isCancelled()));
+        contextVariables.setString("event_item", () -> buyEvent.getBuyingItem().getName(), null);
+        contextVariables.setInt("event_price", buyEvent::getPrice, null);
+        contextVariables.setBoolean("event_cancel", buyEvent::isCancelled, buyEvent::setCancelled);
 
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
-
-        boolean canceled = contextVariables.getValue("event_cancel").getBoolean();
-
-        buyEvent.setCancelled(canceled);
     }
 }

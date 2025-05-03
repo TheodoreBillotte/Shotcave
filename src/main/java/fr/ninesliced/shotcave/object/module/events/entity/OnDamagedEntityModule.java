@@ -35,9 +35,10 @@ public class OnDamagedEntityModule extends GameAction {
             return;
 
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setString("event_damage", () -> String.valueOf(damagedEvent.getDamage()));
-        contextVariables.setString("event_cancel", () -> String.valueOf(damagedEvent.isCancelled()));
-        contextVariables.setString("event_reason", () -> damagedEvent.getReason().name());
+        contextVariables.setDouble("event_damage", damagedEvent::getDamage, damagedEvent::setDamage);
+        contextVariables.setBoolean("event_cancel", damagedEvent::isCancelled, damagedEvent::setCancelled);
+        contextVariables.setString("event_reason", () -> damagedEvent.getReason().name(), null);
+
         IGameEntity damager = null;
         if (damagedEvent.getLivingEntityDamager() != null)
             damager = damagedEvent.getLivingEntityDamager();
@@ -49,11 +50,5 @@ public class OnDamagedEntityModule extends GameAction {
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
-
-        boolean canceled = contextVariables.getValue("event_cancel").getBoolean();
-        double damage = contextVariables.getValue("event_damage").getDouble();
-
-        damagedEvent.setDamage(Math.max(0, damage));
-        damagedEvent.setCancelled(canceled);
     }
 }

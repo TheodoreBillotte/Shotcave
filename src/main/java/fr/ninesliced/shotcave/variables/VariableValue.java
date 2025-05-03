@@ -1,35 +1,47 @@
 package fr.ninesliced.shotcave.variables;
 
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class VariableValue {
     private String value;
-    private Supplier<String> supplier;
+    private Supplier<String> getter;
+    private Consumer<String> setter;
 
     public VariableValue(String value) {
         this.value = value;
-        this.supplier = null;
+        this.getter = null;
+        this.setter = null;
     }
 
-    public VariableValue(Supplier<String> supplier) {
+    public VariableValue(Supplier<String> getter, Consumer<String> setter) {
         this.value = null;
-        this.supplier = supplier;
+        this.getter = getter;
+        this.setter = setter;
     }
 
     public void setValue(String value) {
-        this.supplier = null;
+        if (this.getter != null) {
+            if (this.setter == null)
+                return;
+
+            this.setter.accept(value);
+            return;
+        }
+
         this.value = value;
     }
 
-    public void setValue(Supplier<String> supplier) {
-        this.supplier = supplier;
+    public void setValue(Supplier<String> supplier, Consumer<String> setter) {
+        this.getter = supplier;
+        this.setter = setter;
         this.value = null;
     }
 
     public String getString() {
-        if (this.supplier == null)
+        if (this.getter == null)
             return this.value;
-        return this.supplier.get();
+        return this.getter.get();
     }
 
     public Integer getInt() {
@@ -45,10 +57,10 @@ public class VariableValue {
     }
 
     public boolean isDynamic() {
-        return this.supplier != null;
+        return this.getter != null;
     }
 
     public boolean isStatic() {
-        return this.supplier == null;
+        return this.getter == null;
     }
 }

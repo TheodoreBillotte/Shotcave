@@ -248,24 +248,24 @@ public class Game implements IGame {
         // STATIC VARIABLES
         variables.setString("game", this.getName());
         variables.setString("game_host", this.getHost().getName());
-        variables.setString("game_max_players", String.valueOf(this.getStructure().getMaxPlayers()));
-        variables.setString("game_min_players", String.valueOf(this.getStructure().getMinPlayers()));
-        variables.setString("game_levels", String.valueOf(this.getStructure().getLevels().size()));
+        variables.setInt("game_max_players", () -> this.getStructure().getMaxPlayers(), null);
+        variables.setInt("game_min_players", () -> this.getStructure().getMinPlayers(), null);
+        variables.setInt("game_levels", () -> this.getStructure().getLevels().size(), null);
 
         // DYNAMIC VARIABLES
-        variables.setString("game_players", () -> String.valueOf(this.getPlayers().size()));
-        variables.setString("game_level", () -> String.valueOf(this.getCurrentLevel() + 1));
-        variables.setString("game_level_name", () -> this.getLevel().getName());
-        variables.setString("game_state", () -> this.getState().name());
-        variables.setString("game_money", () -> String.valueOf(this.getMoney()));
-        variables.setString("game_remaining_mobs", () -> String.valueOf(this.getRemainingMobs()));
-        variables.setString("game_level_spawned_mobs", () -> String.valueOf(this.getLevelSpawnedMobs()));
-        variables.setString("game_bosses", () -> String.valueOf(this.getBosses().size()));
-        variables.setString("game_bosses_health", () -> String.valueOf(this.getBossHealthSum()));
-        variables.setString("game_bosses_max_health", () -> String.valueOf(this.getBossMaxHealthSum()));
-        variables.setString("game_bosses_health_percent", () -> String.valueOf(this.getBossHealthSum() / this.getBossMaxHealthSum() * 100));
-        variables.setString("game_duration_ms", () -> String.valueOf(System.currentTimeMillis() - this.getStartTimeMillis()));
-        variables.setString("game_duration_s", () -> String.valueOf((System.currentTimeMillis() - this.getStartTimeMillis()) / 1000));
+        variables.setInt("game_players", () -> this.getPlayers().size(), null);
+        variables.setInt("game_level", () -> this.getCurrentLevel() + 1, null);
+        variables.setString("game_level_name", () -> this.getLevel().getName(), null);
+        variables.setString("game_state", () -> this.getState().name(), null);
+        variables.setInt("game_money", this::getMoney, this::setMoney);
+        variables.setInt("game_remaining_mobs", this::getRemainingMobs, null);
+        variables.setInt("game_level_spawned_mobs", this::getLevelSpawnedMobs, null);
+        variables.setInt("game_bosses", () -> this.getBosses().size(), null);
+        variables.setDouble("game_bosses_health", this::getBossMaxHealthSum, null);
+        variables.setDouble("game_bosses_max_health", this::getBossMaxHealthSum, null);
+        variables.setDouble("game_bosses_health_percent", () -> this.getBossHealthSum() / this.getBossMaxHealthSum() * 100, null);
+        variables.setLong("game_duration_ms", () -> System.currentTimeMillis() - this.getStartTimeMillis(), null);
+        variables.setLong("game_duration_s", () -> (System.currentTimeMillis() - this.getStartTimeMillis()) / 1000, null);
 
         return variables;
     }

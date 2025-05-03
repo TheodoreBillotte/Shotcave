@@ -36,19 +36,13 @@ public class OnDamagePlayerEntityModule extends GameAction {
             return;
 
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setString("event_damage", () -> String.valueOf(damageEvent.getDamage()));
-        contextVariables.setString("event_cancel", () -> String.valueOf(damageEvent.isCancelled()));
+        contextVariables.setDouble("event_damage", damageEvent::getDamage, damageEvent::setDamage);
+        contextVariables.setBoolean("event_cancel", damageEvent::isCancelled, damageEvent::setCancelled);
         if (damageEvent.getVictim() != null)
             damageEvent.getVictim().setVariables(contextVariables, "victim");
 
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
-
-        boolean canceled = contextVariables.getValue("event_cancel").getBoolean();
-        double damage = contextVariables.getValue("event_damage").getDouble();
-
-        damageEvent.setDamage(Math.max(0, damage));
-        damageEvent.setCancelled(canceled);
     }
 }

@@ -54,15 +54,15 @@ public class GameEntity implements IGameEntity {
 
     @Override
     public void setVariables(ContextVariables contextVariables, String id) {
-        contextVariables.setString(id + "_type", entity.getType().name());
-        contextVariables.setString(id + "_uuid", entity.getUniqueId().toString());
-        contextVariables.setString(id + "_id", data.getString("id"));
-        contextVariables.setString(id + "_game", data.getString("game"));
+        contextVariables.setString(id + "_type", () -> entity.getType().name(), null);
+        contextVariables.setString(id + "_uuid", () -> entity.getUniqueId().toString(), null);
+        contextVariables.setString(id + "_id", () -> data.getString("id"), null);
+        contextVariables.setString(id + "_game", () -> data.getString("game"), null);
 
-        contextVariables.setString(id + "_boss", () -> String.valueOf(isBoss()));
-        contextVariables.setString(id + "_important", () -> String.valueOf(isImportant()));
-        contextVariables.setString(id + "_name", entity::getName);
-        contextVariables.setString(id + "_alive", () -> String.valueOf(isAlive()));
+        contextVariables.setBoolean(id + "_boss", this::isBoss, this::setBoss);
+        contextVariables.setBoolean(id + "_important", this::isImportant, this::setImportant);
+        contextVariables.setString(id + "_name", entity::getName, null);
+        contextVariables.setBoolean(id + "_alive", this::isAlive, null);
     }
 
     @Override

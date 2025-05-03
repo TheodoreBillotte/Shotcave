@@ -52,20 +52,19 @@ public abstract class Bullet extends GameObject implements IBullet {
             PropertyWrapper wrapper = bulletConfig.getProperties().clone();
             wrapper.merge(weapon.getWeapon().getProperties(), true);
 
-            wrapper.getProperties().forEach((key, value) -> {
-                contextVariables.setString(key, () -> String.valueOf(value));
-            });
+            wrapper.getProperties().forEach((key, value) ->
+                    contextVariables.setString(key, () -> value, (v) -> bulletConfig.getProperties().getProperties().put(key, v)));
         }
 
-        contextVariables.setString(id + "_loc_x", () -> String.valueOf(bulletLoc.getX()));
-        contextVariables.setString(id + "_loc_y", () -> String.valueOf(bulletLoc.getY()));
-        contextVariables.setString(id + "_loc_z", () -> String.valueOf(bulletLoc.getZ()));
+        contextVariables.setDouble(id + "_loc_x", bulletLoc::getX, bulletLoc::setX);
+        contextVariables.setDouble(id + "_loc_y", bulletLoc::getY, bulletLoc::setY);
+        contextVariables.setDouble(id + "_loc_z", bulletLoc::getZ, bulletLoc::setZ);
 
-        contextVariables.setString(id + "_dir_x", () -> String.valueOf(bulletDir.getX()));
-        contextVariables.setString(id + "_dir_y", () -> String.valueOf(bulletDir.getY()));
-        contextVariables.setString(id + "_dir_z", () -> String.valueOf(bulletDir.getZ()));
+        contextVariables.setDouble(id + "_dir_x", bulletDir::getX, bulletDir::setX);
+        contextVariables.setDouble(id + "_dir_y", bulletDir::getY, bulletDir::setY);
+        contextVariables.setDouble(id + "_dir_z", bulletDir::getZ, bulletDir::setZ);
 
-        contextVariables.setString(id + "_distance", () -> String.valueOf(distanceTravelled));
+        contextVariables.setDouble(id + "_distance", () -> distanceTravelled, (v) -> distanceTravelled = v);
     }
 
     public abstract boolean move();

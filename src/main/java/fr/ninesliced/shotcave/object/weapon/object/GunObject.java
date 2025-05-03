@@ -278,10 +278,10 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
     public void setVariables(ContextVariables contextVariables, String id) {
         super.setVariables(contextVariables, id);
 
-        contextVariables.setInt(id + "_maxAmmo", this::getMaxAmmo);
-        contextVariables.setInt(id + "_ammoPerShot", this::getAmmoPerShot);
-        contextVariables.setInt(id + "_burstCount", this::getBurstCount);
-        contextVariables.setInt(id + "_burstDelay", this::getBurstDelay);
-        contextVariables.setDouble(id + "_spread", this::getSpread);
+        contextVariables.setInt(id + "_maxAmmo", this::getMaxAmmo, this::setMaxAmmo);
+        contextVariables.setInt(id + "_ammoPerShot", this::getAmmoPerShot, this::setAmmoPerShot);
+        contextVariables.setInt(id + "_burstCount", this::getBurstCount, this::setBurstCount);
+        contextVariables.setInt(id + "_burstDelay", this::getBurstDelay, this::setBurstDelay);
+        contextVariables.setDouble(id + "_spread", this::getSpread, this::setSpread);
     }
 }

@@ -35,7 +35,7 @@ public class OnRetargetEntityModule extends GameAction {
             return;
 
         ContextVariables contextVariables = new ContextVariables();
-        contextVariables.setString("event_cancel", () -> String.valueOf(targetEvent.isCancelled()));
+        contextVariables.setBoolean("event_cancel", targetEvent::isCancelled, targetEvent::setCancelled);
         IGameLivingEntity target = EntityManager.getInstance().getGameLivingEntity(targetEvent.getTarget());
         if (target != null)
             target.setVariables(contextVariables, "target");
@@ -43,9 +43,5 @@ public class OnRetargetEntityModule extends GameAction {
         variablesPackage.pushLocalVariable(contextVariables);
         moduleContainer.action(event, variablesPackage, object);
         variablesPackage.popLocalVariable();
-
-        boolean cancelled = contextVariables.getValue("event_cancel").getBoolean();
-
-        targetEvent.setCancelled(cancelled);
     }
 }

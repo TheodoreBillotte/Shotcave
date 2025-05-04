@@ -11,8 +11,6 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.util.Vector;
 
-import java.util.List;
-
 
 public abstract class Bullet extends GameObject implements IBullet {
     protected final World world;

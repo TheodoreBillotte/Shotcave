@@ -331,17 +331,18 @@ ShulkerHead:
   modules:
     on-update:
       cooldown: 5
-      particle:
-        type: END_ROD
-        offset:
-          x: 0
-          y: 0.5
-          z: 0
-        location:
-          x: 0
-          y: 0.5
-          z: 0
-        count: 7
+      modules:
+        particle:
+          type: END_ROD
+          offset:
+            x: 0
+            y: 0.5
+            z: 0
+          location:
+            x: 0
+            y: 0.5
+            z: 0
+          count: 7
     on-spawn:
       equipment:
         helmet:

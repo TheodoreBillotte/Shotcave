@@ -1,10 +1,10 @@
 package fr.ninesliced.shotcave.object.armor;
 
 import fr.ninesliced.shotcave.Shotcave;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.armor.IArmor;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
 import fr.ninesliced.shotcave.object.GameObject;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import org.bukkit.NamespacedKey;
@@ -14,13 +14,13 @@ import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import java.util.ArrayList;
 import java.util.UUID;
 
 public class ArmorObject extends GameObject implements IArmorObject {
     private final UUID uuid;
     private final IArmor armor;
     private final ItemStack item;
+    private final IArmorSet armorSet;
 
     private double defense;
     private double defenseToughness;
@@ -34,16 +34,16 @@ public class ArmorObject extends GameObject implements IArmorObject {
     private double reviveReduction;
     private double faintBonusMillis;
     private double effectDurationBonus;
-    private double thornsPercentage;
 
-    private final ArrayList<GameEffectParameters> revengeEffects;
     private final ContextVariables contextVariables;
 
     public ArmorObject(IGame game, IArmor armor, ItemStack item) {
         super(game);
         this.uuid = UUID.randomUUID();
+        this.armorSet = armor.getArmorSet();
         this.armor = armor;
         this.item = item;
+
         this.defense = armor.getDefense();
         this.defenseToughness = armor.getDefenseToughness();
         this.bulletDamage = armor.getBulletDamage();
@@ -56,8 +56,6 @@ public class ArmorObject extends GameObject implements IArmorObject {
         this.reviveReduction = armor.getReviveReduction();
         this.faintBonusMillis = armor.getFaintBonusMillis();
         this.effectDurationBonus = armor.getEffectDurationBonus();
-        this.thornsPercentage = armor.getThornsPercentage();
-        this.revengeEffects = armor.getRevengeEffects();
 
         this.contextVariables = new ContextVariables();
         setVariables(contextVariables, "armor");
@@ -116,11 +114,6 @@ public class ArmorObject extends GameObject implements IArmorObject {
     @Override
     public double getReviveReduction() {
         return reviveReduction;
-    }
-
-    @Override
-    public ArrayList<GameEffectParameters> getRevengeEffects() {
-        return revengeEffects;
     }
 
     @Override
@@ -238,25 +231,6 @@ public class ArmorObject extends GameObject implements IArmorObject {
     }
 
     @Override
-    public void setThornsPercentage(double thornsPercentage) {
-        this.thornsPercentage = thornsPercentage;
-    }
-
-    @Override
-    public void addRevengeEffect(GameEffectParameters effect) {
-        if (effect != null) {
-            revengeEffects.add(effect);
-        }
-    }
-
-    @Override
-    public void removeRevengeEffect(GameEffectParameters effect) {
-        if (effect != null) {
-            revengeEffects.remove(effect);
-        }
-    }
-
-    @Override
     public double getFaintBonusMillis() {
         return faintBonusMillis;
     }
@@ -266,13 +240,13 @@ public class ArmorObject extends GameObject implements IArmorObject {
         return effectDurationBonus;
     }
 
-    @Override
-    public double getThornsPercentage() {
-        return thornsPercentage;
-    }
-
     public ItemStack getItem() {
         return item;
+    }
+
+    @Override
+    public IArmorSet getArmorSet() {
+        return this.armorSet;
     }
 
     public IArmor getArmor() {
@@ -298,7 +272,6 @@ public class ArmorObject extends GameObject implements IArmorObject {
         contextVariables.setDouble(id + "_revive_reduction", this::getReviveReduction, this::setReviveReduction);
         contextVariables.setDouble(id + "_faint_bonus_millis", this::getFaintBonusMillis, this::setFaintBonusMillis);
         contextVariables.setDouble(id + "_effect_duration_bonus", this::getEffectDurationBonus, this::setEffectDurationBonus);
-        contextVariables.setDouble(id + "_thorns_percentage", this::getThornsPercentage, this::setThornsPercentage);
 
         contextVariables.setString(id + "_name", getArmor().getName());
         contextVariables.setString(id + "_slot", getSlot().toString());

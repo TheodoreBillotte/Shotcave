@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.command;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.weapon.config.Weapon;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
@@ -69,7 +69,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             if (args[0].equals("*")) {
                 giveAllWeapons(player, args);
             }
-            weapon = WeaponConfigManager.getInstance().getWeapon(args[0]);
+            weapon = WeaponManager.getInstance().getWeapon(args[0]);
         }
 
         if (args.length == 0)
@@ -99,7 +99,7 @@ public class WeaponCommand implements CommandExecutor, TabCompleter {
             ConfigurationSection configSection = config.getConfigurationSection(id);
             if (configSection == null)
                 continue;
-            Weapon weapon = WeaponConfigManager.getInstance().weapons.get(id);
+            Weapon weapon = WeaponManager.getInstance().weapons.get(id);
             player.getInventory().addItem(weapon.build(game, true).getItem());
         }
     }

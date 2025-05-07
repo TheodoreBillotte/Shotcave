@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.api.object.armor;
 
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
 import org.bukkit.inventory.ItemStack;
@@ -8,27 +9,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.UUID;
 
-public interface IArmorObject extends IModularObject {
+public interface IArmorObject extends IModularObject, IArmorStat {
     UUID getObjectId();
     IArmor getArmor();
     ItemStack getItem();
-
-    double getDefense();
-    double getDefenseToughness();
-    double getBulletDamage();
-    double getSummonLifeDuration();
-    double getMeleeDamage();
-    double getCooldownReduction();
-    double getAttackSpeed();
-    double getMaxHealth();
-    double getSpeed();
-
-    double getReviveReduction();
-    double getFaintBonusMillis();
-    double getEffectDurationBonus();
-    double getThornsPercentage();
-
-    ArrayList<GameEffectParameters> getRevengeEffects();
+    IArmorSet getArmorSet();
     ArmorSlot getSlot();
 
     void setDefense(double defense);
@@ -43,8 +28,4 @@ public interface IArmorObject extends IModularObject {
     void setReviveReduction(double reviveReduction);
     void setFaintBonusMillis(double faintBonusMillis);
     void setEffectDurationBonus(double effectDurationBonus);
-    void setThornsPercentage(double thornsPercentage);
-
-    void addRevengeEffect(GameEffectParameters effect);
-    void removeRevengeEffect(GameEffectParameters effect);
 }

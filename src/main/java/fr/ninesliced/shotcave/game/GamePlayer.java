@@ -1,6 +1,8 @@
 package fr.ninesliced.shotcave.game;
 
 import fr.ninesliced.shotcave.Shotcave;
+import fr.ninesliced.shotcave.api.event.armor.GameArmorEquipEvent;
+import fr.ninesliced.shotcave.api.event.armor.GameArmorUnequipEvent;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerDeathEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerFaintEvent;
@@ -9,9 +11,9 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.PlayerState;
 import fr.ninesliced.shotcave.api.game.death.ICorpse;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStepObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.exception.CannotWearArmorException;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
@@ -19,13 +21,10 @@ import fr.ninesliced.shotcave.game.death.Corpse;
 import fr.ninesliced.shotcave.game.death.CorpseSummoner;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
 import fr.ninesliced.shotcave.object.entity.GameAlly;
-import fr.ninesliced.shotcave.tool.EntityUtil;
-import fr.ninesliced.shotcave.tool.GameMath;
-import fr.ninesliced.shotcave.tool.GameUtil;
-import fr.ninesliced.shotcave.tool.LoggerUtil;
+import fr.ninesliced.shotcave.tool.*;
 import fr.ninesliced.shotcave.translation.Text;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
@@ -47,6 +46,8 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     private final Game game;
     private PlayerState state;
     private Corpse corpse;
+
+    private HashMap<String, Tuple<IArmorSetStepObject, IArmorSetStepObject>> armorSetSteps = new HashMap<>();
 
     public GamePlayer(Player player, Game game) throws NotAGameEntityException {
         super(player, game);
@@ -77,6 +78,27 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     public String getName() {
         return player.getName();
+    }
+
+    @Override
+    public HashMap<String, Tuple<IArmorSetStepObject, IArmorSetStepObject>> getArmorSetSteps() {
+        return armorSetSteps;
+    }
+
+    @Override
+    public Tuple<IArmorSetStepObject, IArmorSetStepObject> getArmorSetStep(String armorSetName) {
+        if (this.armorSetSteps.containsKey(armorSetName))
+            return this.armorSetSteps.get(armorSetName);
+        return null;
+    }
+
+    @Override
+    public void putArmorSetStep(String armorSetName, IArmorSetStepObject defaultSetStep, IArmorSetStepObject armorSetStep) {
+        if (armorSetStep == null || armorSetStep.getIndex() == 0) {
+            this.armorSetSteps.remove(armorSetName);
+            return;
+        }
+        this.armorSetSteps.put(armorSetName, new Tuple<>(defaultSetStep, armorSetStep));
     }
 
     public static boolean isPlayerGhost(Entity entity) {
@@ -328,7 +350,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     @Override
     public boolean giveItem(ItemStack itemStack) {
-        if (WeaponConfigManager.getInstance().isWeapon(itemStack))
+        if (WeaponManager.getInstance().isWeapon(itemStack))
             return this.giveWeapon(itemStack);
 
         Player player = this.getPlayer();
@@ -346,11 +368,11 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
             throw new CannotWearArmorException("Invalid armor");
         }
 
-        return swapArmor(itemStack, armor);
+        return swapArmor(armor);
     }
 
     @Override
-    public ItemStack swapArmor(ItemStack itemStack, @NotNull IArmorObject armor) throws CannotWearArmorException {
+    public ItemStack swapArmor(@NotNull IArmorObject armor) throws CannotWearArmorException {
         Player player = getPlayer();
         if (player == null)
             throw new CannotWearArmorException("Invalid player");
@@ -362,7 +384,17 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         ItemStack oldArmor = this.getArmor(armor.getSlot());
         if (oldArmor != null)
             oldArmor = oldArmor.clone();
-        this.setArmor(armor.getSlot(), itemStack);
+
+        if (oldArmor != null && oldArmor.getType() != Material.AIR) {
+            IArmorObject oldArmorObject = ArmorManager.getInstance().getArmor(oldArmor);
+            GameArmorUnequipEvent unequipEvent = new GameArmorUnequipEvent(oldArmorObject, this);
+            Bukkit.getPluginManager().callEvent(unequipEvent);
+        }
+
+        GameArmorEquipEvent equipEvent = new GameArmorEquipEvent(armor, this);
+        Bukkit.getPluginManager().callEvent(equipEvent);
+
+        this.setArmor(armor.getSlot(), armor.getItem());
 
         return oldArmor;
     }

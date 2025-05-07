@@ -1,0 +1,39 @@
+Healer:
+  0:
+    defense: 0
+  1:
+    defense: 10
+    revive-reduction: 0
+    faint-time-bonus: 0
+  2:
+    properties:
+      regen_amount: 0
+    revive-reduction: 1
+    faint-time-bonus: 20
+  3:
+    properties:
+      regen_amount: 1
+    revive-reduction: 2
+    faint-time-bonus: 40
+  4:
+    properties:
+      regen_amount: 2
+    revive-reduction: 3
+    faint-time-bonus: 60
+    modules:
+      on-set:
+        effect:
+          heal: 1
+        delay:
+          cooldown: 100
+          modules:
+            effect:
+              clear:
+  default:
+    properties:
+      regen_amount: 0
+    modules:
+      on-update:
+        cooldown: 300
+        modules:
+          heal: "{regen_amount}"

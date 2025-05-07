@@ -2,23 +2,28 @@ package fr.ninesliced.shotcave.manager;
 
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.armor.IArmorStat;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStep;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStepObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
+import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import fr.ninesliced.shotcave.object.armor.Armor;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
+import fr.ninesliced.shotcave.object.armor.set.ArmorSet;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
+import fr.ninesliced.shotcave.tool.Tuple;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 
 public class ArmorManager {
@@ -32,8 +37,33 @@ public class ArmorManager {
     }
 
     private final HashMap<String, Armor> armors = new HashMap<>();
+    private final HashMap<String, IArmorSet> armorSets = new HashMap<>();
 
     public void load() {
+        loadArmorSets();
+        loadArmors();
+    }
+
+    private void loadArmorSets() {
+        LoggerUtil.info("loading armor sets...");
+        YamlConfiguration config = Configs.getConfig("armor-sets");
+        if (config == null) {
+            LoggerUtil.warning("ArmorManager.load: no armor-sets.yml file found. Aborting loading of armor sets.");
+            return;
+        }
+        armorSets.clear();
+        for (String id : config.getKeys(false)) {
+            ConfigurationSection configSection = config.getConfigurationSection(id);
+            if (configSection == null)
+                continue;
+
+            IArmorSet armorSet = new ArmorSet(configSection);
+            armorSets.put(id, armorSet);
+        }
+        LoggerUtil.info("loaded " + armorSets.size() + " armor sets");
+    }
+
+    private void loadArmors() {
         LoggerUtil.info("loading armors...");
         YamlConfiguration config = Configs.getConfig("armors");
         if (config == null) {
@@ -135,74 +165,104 @@ public class ArmorManager {
         return getFullArmor((IGameLivingEntity) entity);
     }
 
-    private double getArmorPropertySum(IGameLivingEntity entity, Function<IArmorObject, Double> damageFunction) {
+    public List<IArmorSetStepObject> getArmorSetStep(IGameLivingEntity entity) {
+        if (!(entity instanceof IGamePlayer player))
+            return List.of();
+
+        List<IArmorSetStepObject> armorSetSteps = new ArrayList<>();
+        for (Tuple<IArmorSetStepObject, IArmorSetStepObject> armorSetStep : player.getArmorSetSteps().values()) {
+            armorSetSteps.add(armorSetStep.getA());
+            armorSetSteps.add(armorSetStep.getB());
+        }
+
+        return armorSetSteps;
+    }
+
+    public List<IArmorSet> getArmorSets() {
+        return new ArrayList<>(armorSets.values());
+    }
+
+    public List<IArmorSetStep> getArmorSetSteps() {
+        List<IArmorSetStep> armorSetSteps = new ArrayList<>();
+        for (IArmorSet armorSet : armorSets.values()) {
+            armorSetSteps.addAll(Arrays.asList(armorSet.getStep()));
+            armorSetSteps.add(armorSet.getDefaultStep());
+        }
+        return armorSetSteps;
+    }
+
+    public IArmorSet getArmorSet(String armorSet) {
+        return armorSets.get(armorSet);
+    }
+
+    private double getArmorPropertySum(IGameLivingEntity entity, Function<IArmorStat, Double> damageFunction) {
         double propertySum = 0;
-//        IGameLivingEntity gameLivEnt = EntityManager.getGameLivingEntity(entity);
-//        if (gameLivEnt == null)
-//            return 0.0;
-//        for (Armor armor: gameLivEnt.getArmors()) {
-//            propertySum += damageFunction.apply(helmet);
-//        }
-//        return propertySum;
+
         IArmorObject helmet = getHelmet(entity);
         if (helmet != null) {
             propertySum += damageFunction.apply(helmet);
         }
+
         IArmorObject chestplate = getChestplate(entity);
         if (chestplate != null) {
             propertySum += damageFunction.apply(chestplate);
         }
+
         IArmorObject leggings = getLeggings(entity);
         if (leggings != null) {
             propertySum += damageFunction.apply(leggings);
         }
+
         IArmorObject boots = getBoots(entity);
         if (boots != null) {
             propertySum += damageFunction.apply(boots);
         }
+
+        List<IArmorSetStepObject> armorSetSteps = getArmorSetStep(entity);
+        for (IArmorSetStepObject armorSetStep : armorSetSteps)
+            propertySum += damageFunction.apply(armorSetStep);
+
         return propertySum;
     }
 
     public double getBulletDamage(IGameLivingEntity entity) {
-        return 1 + getArmorPropertySum(entity, (IArmorObject::getBulletDamage) );
+        return 1 + getArmorPropertySum(entity, IArmorStat::getBulletDamage);
     }
 
     public double getTotalDefense(IGameLivingEntity entity) {
-        return getArmorPropertySum(entity, (IArmorObject::getDefense) );
+        return getArmorPropertySum(entity, IArmorStat::getDefense);
     }
+
     public double getTotalDefenseToughness(IGameLivingEntity entity) {
-        return getArmorPropertySum(entity, (IArmorObject::getDefenseToughness) );
+        return getArmorPropertySum(entity, IArmorStat::getDefenseToughness);
     }
 
     public double getMeleeDamage(IGameLivingEntity entity) {
-        return 1 + getArmorPropertySum(entity, (IArmorObject::getMeleeDamage) );
+        return 1 + getArmorPropertySum(entity, IArmorStat::getMeleeDamage);
     }
 
     public double getCooldownReduction(IGameLivingEntity entity) {
-        return getArmorPropertySum(entity, (IArmorObject::getCooldownReduction) );
+        return getArmorPropertySum(entity, IArmorStat::getCooldownReduction);
     }
 
     public double getAttackSpeedIncrease(IGameLivingEntity entity) {
-        return getArmorPropertySum(entity, (IArmorObject::getAttackSpeed) );
+        return getArmorPropertySum(entity, IArmorStat::getAttackSpeed);
     }
 
     public double getSummonLifeDuration(IGameLivingEntity entity) {
-        return getArmorPropertySum(entity, (IArmorObject::getSummonLifeDuration) );
+        return getArmorPropertySum(entity, IArmorStat::getSummonLifeDuration);
     }
 
     public double getReviveReduction(IGameLivingEntity entity) {
-        return getArmorPropertySum(entity, (IArmorObject::getReviveReduction) );
+        return getArmorPropertySum(entity, IArmorStat::getReviveReduction);
     }
+
     public double getFaintBonusMillis(IGameLivingEntity entity) {
-        return getArmorPropertySum(entity, (IArmorObject::getFaintBonusMillis));
+        return getArmorPropertySum(entity, IArmorStat::getFaintBonusMillis);
     }
 
     public double getEffectDurationBonus(IGameLivingEntity entity) {
-        return 1 + getArmorPropertySum(entity, (IArmorObject::getEffectDurationBonus));
-    }
-
-    public double getThornsPercentage(IGameLivingEntity entity) {
-        return getArmorPropertySum(entity, (IArmorObject::getThornsPercentage));
+        return 1 + getArmorPropertySum(entity, IArmorStat::getEffectDurationBonus);
     }
 
     public ArmorSlot getArmorSlot(Material material) {

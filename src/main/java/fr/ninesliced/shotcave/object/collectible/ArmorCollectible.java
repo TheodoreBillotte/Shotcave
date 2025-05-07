@@ -53,7 +53,7 @@ public class ArmorCollectible extends CollectibleItemStack {
             return null;
 
         try {
-            oldPlayerArmor = player.swapArmor(item.getItemStack(), armor);
+            oldPlayerArmor = player.swapArmor(armor);
         } catch (CannotWearArmorException e) {
             LoggerUtil.warning("ArmorCollectible.giveItem: cannot wear armor");
             return null;

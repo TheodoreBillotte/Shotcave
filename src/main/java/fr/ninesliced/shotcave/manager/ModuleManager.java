@@ -11,14 +11,13 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-public class GameModuleManager implements IGameModuleManager {
-    private static GameModuleManager instance;
+public class ModuleManager implements IGameModuleManager {
+    private static ModuleManager instance;
 
-    public static GameModuleManager getInstance() {
+    public static ModuleManager getInstance() {
         if (instance == null)
-            instance = new GameModuleManager();
+            instance = new ModuleManager();
         return instance;
     }
 
@@ -28,7 +27,8 @@ public class GameModuleManager implements IGameModuleManager {
         LoggerUtil.info("loading modules...");
         loadModules(MobConfigManager.getInstance().getMobConfigs());
         loadModules(ArmorManager.getInstance().getArmors());
-        loadModules(WeaponConfigManager.getInstance().getWeapons());
+        loadModules(ArmorManager.getInstance().getArmorSetSteps());
+        loadModules(WeaponManager.getInstance().getWeapons());
         loadModules(BulletManager.getInstance().getBulletConfigs());
         LoggerUtil.info("loaded " + modules.size() + " modules");
     }
@@ -47,7 +47,6 @@ public class GameModuleManager implements IGameModuleManager {
                 });
             } catch (Exception e) {
                 LoggerUtil.warning("Error while loading modules for " + container.getSection().getName() + ": " + e.getMessage());
-                e.printStackTrace();
             }
         }
     }

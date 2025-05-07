@@ -7,7 +7,7 @@ import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.collectible.CollectInfo;
 import fr.ninesliced.shotcave.api.object.collectible.CollectMethod;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.translation.Text;
 import fr.ninesliced.shotcave.ui.UIManager;
@@ -34,7 +34,7 @@ public class Ammo extends Collectible {
     @Override
     public boolean collect(Item item, IGamePlayer player, CollectMethod method) {
         ItemStack itemStack = item.getItemStack();
-        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(player);
+        IWeaponObject weapon = WeaponManager.getInstance().getWeapon(player);
 
         if (!CollectibleManager.getInstance().isValidCollectible(item)) {
             return false;
@@ -71,7 +71,7 @@ public class Ammo extends Collectible {
             return null;
 
         // Check if player item is a valid weapon
-        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+        IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);
         if (!(weapon instanceof IGunObject gun))
             return null;
 

@@ -4,29 +4,25 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.PlayerState;
 import fr.ninesliced.shotcave.api.game.death.ICorpse;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStepObject;
 import fr.ninesliced.shotcave.exception.CannotWearArmorException;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
+import fr.ninesliced.shotcave.tool.Tuple;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
+import java.util.HashMap;
 
 public interface IGamePlayer extends IGameAlly {
 
     IGame getGame();
 
-    @Override
     boolean isHeadshottable();
-
-    @Override
     boolean isInvisible();
-
-    @Override
     boolean isEnemy();
-
-    @Override
     boolean isBoss();
 
     OfflinePlayer getOfflinePlayer();
@@ -34,6 +30,10 @@ public interface IGamePlayer extends IGameAlly {
     ICorpse getCorpse();
     PlayerState getState();
     String getName();
+
+    HashMap<String, Tuple<IArmorSetStepObject, IArmorSetStepObject>> getArmorSetSteps();
+    Tuple<IArmorSetStepObject, IArmorSetStepObject> getArmorSetStep(String armorSetName);
+    void putArmorSetStep(String armorSetName, IArmorSetStepObject defaultSetStep, IArmorSetStepObject armorSetStep);
 
     void setState(PlayerState state);
 
@@ -66,8 +66,7 @@ public interface IGamePlayer extends IGameAlly {
      * @throws CannotWearArmorException Thrown if the provided armor is invalid.
      */
     ItemStack swapArmor(ItemStack itemStack) throws CannotWearArmorException;
-    // TODO: move these to igamelivingentity
-    ItemStack swapArmor(ItemStack itemStack, IArmorObject armor) throws CannotWearArmorException;
+    ItemStack swapArmor(IArmorObject armor) throws CannotWearArmorException;
     void setArmor(ArmorSlot slot, ItemStack itemStack) throws CannotWearArmorException;
     ItemStack getArmor(ArmorSlot slot);
 }

@@ -1,11 +1,10 @@
 package fr.ninesliced.shotcave.ui;
 
-import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.weapon.config.Gun;
 import fr.ninesliced.shotcave.object.weapon.config.Weapon;
 import fr.ninesliced.shotcave.translation.Text;
@@ -15,7 +14,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.Collection;
@@ -42,7 +40,7 @@ public class UIRunnable extends BukkitRunnable {
             if (gamePlayer == null)
                 continue;
 
-            IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+            IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);
             if (!(weapon instanceof IGunObject gun))
                 continue;
 
@@ -114,7 +112,7 @@ public class UIRunnable extends BukkitRunnable {
 
     private void showAmmoInXpBar(Player player, StringBuilder message) {
         ItemStack itemStack = player.getInventory().getItemInMainHand();
-        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(itemStack);
+        IWeaponObject weapon = WeaponManager.getInstance().getWeapon(itemStack);
         if (weapon instanceof IGunObject gun) {
             int ammo = gun.getAmmo();
             int maxAmmo = gun.getMaxAmmo();

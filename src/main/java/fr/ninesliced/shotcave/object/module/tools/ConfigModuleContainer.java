@@ -4,15 +4,10 @@ import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
-import fr.ninesliced.shotcave.manager.GameModuleManager;
 import fr.ninesliced.shotcave.tool.ConfigUtils;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.configuration.ConfigurationSection;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 public class ConfigModuleContainer extends ModuleContainer {
 

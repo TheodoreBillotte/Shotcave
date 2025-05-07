@@ -19,7 +19,6 @@ import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.exception.NotAGameLivingEntityException;
@@ -587,20 +586,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             this.initHPBar();
         }
 
-        if (reason == DamageReason.MELEE || reason == DamageReason.MELEE_WEAK || reason == DamageReason.ENTITY_MELEE) {
-            if (living != null) {
-                // Revenge armor effects
-                this.applyRandomArmorRevengeEffects(living);
-
-                // Armor thorns
-                double thornsPercentage = ArmorManager.getInstance().getThornsPercentage(this);
-                if (thornsPercentage > 0.0) {
-                    double damage = thornsPercentage * ArmorManager.getInstance().getTotalDefense(this);
-                    living.damage(this, damage, DamageReason.THORNS);
-                }
-            }
-        }
-
         this.updateName();
 
         // Kill
@@ -662,19 +647,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
             livingEntity.setInvisible(true);
             FloatingDisplay.spawnFollowingText(this, new Vector3d(0, livingEntity.getHeight(), 0), " ",
                     armorStand -> armorStand.setCustomName(livingEntity.getCustomName()));
-        }
-    }
-
-    private void applyRandomArmorRevengeEffects(IGameLivingEntity victim) {
-        GameMath math = new GameMath(game.getRandom());
-        for (IArmorObject armor: this.getArmors()) {
-            // TODO use probability directly in applyEffect
-            for (GameEffectParameters effectParams: armor.getRevengeEffects()) {
-                if (math.randDoubleUnit() < effectParams.probability()) {
-                    double duration = effectParams.durationTicks() * ArmorManager.getInstance().getEffectDurationBonus(this);
-                    victim.applyEffect(effectParams, (int) duration);
-                }
-            }
         }
     }
 

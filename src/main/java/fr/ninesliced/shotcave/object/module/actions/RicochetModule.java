@@ -7,9 +7,8 @@ import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
-import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.Ricochet;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -52,7 +51,7 @@ public class RicochetModule extends GameAction {
             if (!(damager instanceof IGameLivingEntity damagerEntity))
                 return;
 
-            weapon = WeaponConfigManager.getInstance().getWeapon(damagerEntity);
+            weapon = WeaponManager.getInstance().getWeapon(damagerEntity);
         } else return;
 
         IGameEntity victim = this.victim.get(event.getGame(), variablesPackage);

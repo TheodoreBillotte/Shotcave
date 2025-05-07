@@ -1,7 +1,7 @@
 package fr.ninesliced.shotcave.tool;
 
 import fr.ninesliced.shotcave.api.object.module.GameAction;
-import fr.ninesliced.shotcave.manager.GameModuleManager;
+import fr.ninesliced.shotcave.manager.ModuleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -176,7 +176,7 @@ public class ConfigUtils {
                 if (moduleSection == null)
                     moduleSection = section;
 
-                GameAction module = GameModuleManager.getInstance().getModule(key, moduleSection);
+                GameAction module = ModuleManager.getInstance().getModule(key, moduleSection);
                 if (module == null)
                     continue;
                 
@@ -185,7 +185,7 @@ public class ConfigUtils {
         } else if (section.isList(path)) {
             List<Tuple<String, ConfigurationSection>> sections = ConfigUtils.getConfigurationMap(section, path);
             for (Tuple<String, ConfigurationSection> entry : sections) {
-                GameAction module = GameModuleManager.getInstance().getModule(entry.getA(), entry.getB());
+                GameAction module = ModuleManager.getInstance().getModule(entry.getA(), entry.getB());
                 if (module == null)
                     continue;
 

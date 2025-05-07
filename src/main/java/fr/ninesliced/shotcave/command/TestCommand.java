@@ -13,7 +13,7 @@ import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.tool.*;
 import fr.ninesliced.shotcave.translation.Text;
 import fr.ninesliced.shotcave.ui.FloatingDisplay;
@@ -572,7 +572,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             IGameLivingEntity living = GameManager.getInstance().getGameLivingEntity(entity);
             if (living == null)
                 continue;
-            IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(living);
+            IWeaponObject weapon = WeaponManager.getInstance().getWeapon(living);
             if (weapon instanceof IGunObject gun)
                 gun.shoot(living);
         }

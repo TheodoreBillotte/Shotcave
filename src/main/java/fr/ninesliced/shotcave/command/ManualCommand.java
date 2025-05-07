@@ -5,7 +5,7 @@ import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.module.actions.entity.EquipmentEntityModule;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.GameMath;
@@ -52,7 +52,7 @@ public class ManualCommand implements CommandExecutor {
         IGame game = GameManager.getInstance().getGame(player);
 
         // Viewer pages
-        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponConfigManager.getInstance().getWeapon(str).build(game, true).getItem(), false, true);
+        UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponManager.getInstance().getWeapon(str).build(game, true).getItem(), false, true);
         UIArea armors = getConfigNavigator(context, "armors", (str) -> ArmorManager.getInstance().getArmor(str).build(null).getItem(), true, true);
         UIArea enemies = getConfigNavigator(context, "entities", ManualCommand::getEnemyIcon, false, false);
 

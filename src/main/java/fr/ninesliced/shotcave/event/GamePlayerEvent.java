@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.event;
 
 import fr.ninesliced.shotcave.Shotcave;
+import fr.ninesliced.shotcave.api.event.armor.GameArmorUnequipEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerDropEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerOpenDoorEvent;
 import fr.ninesliced.shotcave.api.game.GameState;
@@ -11,16 +12,16 @@ import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.ninesliced.shotcave.api.generation.rooms.IRoom;
 import fr.ninesliced.shotcave.api.generation.rooms.RoomType;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.config.PluginConfig;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.EntityManager;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.collectible.Collectible;
 import fr.ninesliced.shotcave.object.collectible.CollectibleItemStack;
 import fr.ninesliced.shotcave.object.weapon.WeaponSlot;
@@ -223,6 +224,9 @@ public class GamePlayerEvent implements Listener {
         // Dropping weapons
         onWeaponDrop(event, itemStack, gamePlayer);
 
+        // Dropping armor
+        onArmorDrop(event, itemStack, gamePlayer);
+
         // call event
         Bukkit.getPluginManager().callEvent(new GamePlayerDropEvent(gamePlayer, collectible, item));
     }
@@ -232,7 +236,7 @@ public class GamePlayerEvent implements Listener {
             event.setCancelled(true);
 
         Player player = event.getPlayer();
-        if (WeaponConfigManager.getInstance().isWeapon(itemStack)) {
+        if (WeaponManager.getInstance().isWeapon(itemStack)) {
             for (int i = 0; i < gamePlayer.getGame().getStructure().getMaxWeapons(); i++) {
                 ItemStack inventoryItem = player.getInventory().getItem(i);
                 if (inventoryItem == null || inventoryItem.getType().equals(Material.AIR)) {
@@ -243,6 +247,16 @@ public class GamePlayerEvent implements Listener {
         }
     }
 
+    private static void onArmorDrop(PlayerDropItemEvent event, ItemStack itemStack, IGamePlayer gamePlayer) {
+        Player player = event.getPlayer();
+        IArmorObject armor = ArmorManager.getInstance().getArmor(itemStack);
+        if (armor == null)
+            return;
+
+        GameArmorUnequipEvent unequipEvent = new GameArmorUnequipEvent(armor, gamePlayer);
+        Bukkit.getPluginManager().callEvent(unequipEvent);
+    }
+
     @EventHandler
     public void disableItemDurability(PlayerItemDamageEvent event) {
         Player player = event.getPlayer();
@@ -250,7 +264,7 @@ public class GamePlayerEvent implements Listener {
         if (gamePlayer == null)
             return;
 
-        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+        IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);
         if (weapon != null)
             event.setCancelled(true);
     }

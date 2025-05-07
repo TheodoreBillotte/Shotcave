@@ -8,7 +8,7 @@ import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.manager.WeaponConfigManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.tool.ActionUtil;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import org.bukkit.Bukkit;
@@ -47,7 +47,7 @@ public class WeaponEvent implements Listener {
         if (gamePlayer == null)
             return;
 
-        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+        IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);
 
         if (weapon instanceof IGunObject gun) {
             // Call the shoot event
@@ -70,7 +70,7 @@ public class WeaponEvent implements Listener {
         if (gamePlayer == null)
             return;
 
-        IWeaponObject weapon = WeaponConfigManager.getInstance().getWeapon(gamePlayer);
+        IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);
         if (weapon == null || weapon instanceof IGunObject)
             return;
 

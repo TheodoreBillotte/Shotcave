@@ -7,6 +7,7 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.armor.IArmor;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
@@ -37,18 +38,17 @@ public class Armor extends ModuleContainer implements IArmor {
     private final double reviveReduction;
     private final double faintBonusMillis;
     private final double effectDurationBonus;
-    private final double thornsPercentage;
     private final String id;
     private String name;
     private final List<String> lore;
     private final ArmorSlot slot;
-    private final ArrayList<GameEffectParameters> revengeEffects;
-    private final Ricochet revengeShock;
+    private final IArmorSet armorSet;
 
 
     public Armor(ConfigurationSection config) {
         this.configSection = config;
         this.id = config.getCurrentPath();
+        this.armorSet = ArmorManager.getInstance().getArmorSet(config.getString("armor-set"));
 
         Material material = Material.BARRIER;
         if (!config.contains("item.material"))
@@ -76,10 +76,6 @@ public class Armor extends ModuleContainer implements IArmor {
         this.reviveReduction = config.getDouble("revive-reduction", 0.0);
         this.faintBonusMillis = GameUtil.ticksToMillis(config.getInt("faint-time-bonus", 0));
         this.effectDurationBonus = config.getDouble("effect-duration-bonus", 0.0) / 100.0;
-        this.thornsPercentage = config.getDouble("thorns", 0.0) / 100.0;
-
-        this.revengeEffects = ChemistryManager.getInstance().buildEffectParameterList(config.getConfigurationSection("revenge-effects"));
-        this.revengeShock = config.contains("electric") ? new Ricochet(config.getConfigurationSection("electric")) : null;
 
         this.lore = config.getStringList("lore");
 
@@ -138,9 +134,6 @@ public class Armor extends ModuleContainer implements IArmor {
         if (summonLifeDuration != 0) {
             itemLore.add(Text.format("armor.lore.ally-lifespan", summonLifeDuration), 4);
         }
-        if (thornsPercentage != 0) {
-            itemLore.add(Text.format("armor.lore.thorns", thornsPercentage * 100), 4);
-        }
         if (speed != 0) {
             itemLore.add(Text.format("armor.lore.speed", speed), 5);
             itemBuilder.setSpeed((speed / 100) * 0.2);
@@ -150,21 +143,6 @@ public class Armor extends ModuleContainer implements IArmor {
         }
         if (reviveReduction != 0) {
             itemLore.add(Text.format("armor.lore.faint-time-bonus", faintBonusMillis/1000.0), 6);
-        }
-        if (!this.revengeEffects.isEmpty()) {
-            for (GameEffectParameters effectParams: this.revengeEffects) {
-                itemLore.add(Text.format("armor.lore.revenge-effect", effectParams.probability()*100), 7);
-                if (effectParams.probability() < 1.0) {
-                    GameEffect effect = effectParams.effect();
-                    itemLore.add("  " + effect.getLoreText(effectParams), 7);
-                }
-            }
-        }
-        if (this.revengeShock != null) {
-            itemLore.add(Text.get("weapon.lore.revenge-shock.title"), 8);
-            itemLore.add(Text.format("weapon.lore.revenge-shock.damage", this.revengeShock.getDamage()), 8);
-            itemLore.add(Text.format("weapon.lore.revenge-shock.number", this.revengeShock.getRicochetNumber()), 8);
-            itemLore.add(Text.format("weapon.lore.revenge-shock.range", this.revengeShock.getRicochetRange()), 8);
         }
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);
@@ -241,6 +219,11 @@ public class Armor extends ModuleContainer implements IArmor {
     }
 
     @Override
+    public IArmorSet getArmorSet() {
+        return this.armorSet;
+    }
+
+    @Override
     public double getSpeed() {
         return speed;
     }
@@ -265,11 +248,6 @@ public class Armor extends ModuleContainer implements IArmor {
     }
 
     @Override
-    public ArrayList<GameEffectParameters> getRevengeEffects() {
-        return revengeEffects;
-    }
-
-    @Override
     public double getFaintBonusMillis() {
         return faintBonusMillis;
     }
@@ -277,15 +255,5 @@ public class Armor extends ModuleContainer implements IArmor {
     @Override
     public double getEffectDurationBonus() {
         return effectDurationBonus;
-    }
-
-    @Override
-    public double getThornsPercentage() {
-        return thornsPercentage;
-    }
-
-    @Override
-    public Ricochet getRevengeShock() {
-        return revengeShock;
     }
 }

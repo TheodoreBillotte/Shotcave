@@ -720,6 +720,7 @@ SporeBoots:
 
 ########################### healer Armor ################################
 HealerHelmet:
+  armor-set: Healer
   item:
     name: "§6Healer helmet"
     material: LEATHER_HELMET
@@ -736,6 +737,7 @@ HealerHelmet:
     
     
 HealerChestplate:
+  armor-set: Healer
   item:
     name: "§6Healer Chestplate"
     material: LEATHER_CHESTPLATE
@@ -751,6 +753,7 @@ HealerChestplate:
   faint-time-bonus: 300
 
 HealerLeggings:
+  armor-set: Healer
   item:
     name: "§6Healer Leggings"
     material: LEATHER_LEGGINGS
@@ -767,6 +770,7 @@ HealerLeggings:
   faint-time-bonus: 200
 
 HealerBoots:
+  armor-set: Healer
   item:
     name: "§6Healer Boots"
     material: LEATHER_BOOTS

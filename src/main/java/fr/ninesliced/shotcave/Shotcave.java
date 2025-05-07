@@ -64,6 +64,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Configs.register("levels");
         Configs.register("lootcrates");
         Configs.register("games");
+        Configs.register("armor-sets");
         Configs.register("chemistry/elements");
         Configs.register("chemistry/reactions");
         Configs.register("chemistry/effects");
@@ -81,7 +82,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();
         BulletManager.getInstance().load();
-        WeaponConfigManager.getInstance().load();
+        WeaponManager.getInstance().load();
         LootCrateManager.getInstance().load();
 
         Level.load();
@@ -109,40 +110,12 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         pm.registerEvents(new GameEntityModuleEvent(), this);
         pm.registerEvents(new GamePlayerModuleEvent(), this);
         pm.registerEvents(new GameBulletModuleEvent(), this);
+        pm.registerEvents(new ArmorSetEvent(), this);
 
         UIManager.load();
 
         // ENTITY MODULES
         loadGameEntityModules();
-
-        // REMOVEME
-//        Bukkit.getScheduler().runTaskTimer(this, () -> {
-//            Bukkit.getOnlinePlayers().forEach(onlinePlayer -> {
-//                onlinePlayer.getWorld().getEntities().forEach(entity -> {
-//                    if (entity.getType().equals(EntityType.PLAYER)) {
-//                        return;
-//                    }
-//                    IGameEntity gameEntity = GameManager.getGameEntityStatic(entity);
-//                    DataContainer data = new DataContainer(entity);
-//                    String name = "";
-//                    if (gameEntity == null) {
-//                        name = "not a gameEntity";
-//                        IGameEntity testGameEntity = GameManager.getGameEntityStatic(entity);
-//                    } else {
-//                        name = "gameEnt@" + gameEntity.getGame().removemeGetCreationDate();
-//                    }
-//                    name += " / dataCont.game=" + (data.containsString("removemegame") ? data.getString("removemegame") : "none");
-//                    entity.setCustomName(name);
-//                });
-//
-//                IGame game = GameManager.getGameStatic(onlinePlayer);
-//                if (game == null) {
-//                    return;
-//                }
-//                HashMap<UUID, IGameEntity> map = game.getEntitiesMap();
-//                assert map == map;
-//            });
-//        }, 10, 10);
     }
 
     @Override
@@ -181,7 +154,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
     }
 
     private void loadGameEntityModules() {
-        GameModuleManager manager = GameModuleManager.getInstance();
+        ModuleManager manager = ModuleManager.getInstance();
 
         // BRANCHES
         manager.addModule("time-phases", TimePhaseEntityModule.class);
@@ -320,7 +293,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public IGameModuleManager getGameEntityModuleManager() {
-        return GameModuleManager.getInstance();
+        return ModuleManager.getInstance();
     }
 
     @Override
@@ -345,7 +318,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public IWeaponConfigManager getWeaponConfigManager() {
-        return WeaponConfigManager.getInstance();
+        return WeaponManager.getInstance();
     }
 
     public void load() {
@@ -358,12 +331,12 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();
         BulletManager.getInstance().load();
-        WeaponConfigManager.getInstance().load();
+        WeaponManager.getInstance().load();
         LootCrateManager.getInstance().load();
 
         Level.load();
         GameStructure.load();
 
-        GameModuleManager.getInstance().load();
+        ModuleManager.getInstance().load();
     }
 }

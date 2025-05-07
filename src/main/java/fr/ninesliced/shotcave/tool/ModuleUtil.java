@@ -1,18 +1,25 @@
 package fr.ninesliced.shotcave.tool;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.IGameAction;
 import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.manager.ArmorManager;
+import fr.ninesliced.shotcave.object.entity.GameLivingEntity;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.block.Block;
 
 public class ModuleUtil {
-    public static <T extends GameEntityEvent, A extends IGameAction> void callEntityModuleEvent(T event) {
+    public static <T extends GameEntityEvent> void callEntityModuleEvent(T event) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
+        callEntityModuleEvent(event, gameEntity);
+    }
+
+    public static <T extends GameEvent> void callEntityModuleEvent(T event, IGameConfigurableEntity gameEntity) {
         VariablesPackage variables = new VariablesPackage(gameEntity);
 
         variables.pushLocalVariable(gameEntity.getContextVariables());
@@ -30,10 +37,27 @@ public class ModuleUtil {
                     variables.popLocalVariable();
                 }
         );
+
+        if (!(gameEntity instanceof IGameLivingEntity livingEntity))
+            return;
+
+        ArmorManager.getInstance().getArmorSetStep(livingEntity).forEach(
+                armorSetStep -> {
+                    variables.pushLocalVariable(armorSetStep.getContextVariables());
+                    armorSetStep.getArmorSetStep().getModules().forEach(
+                            module -> module.action(event, variables, armorSetStep)
+                    );
+                    variables.popLocalVariable();
+                }
+        );
     }
 
-    public static <T extends GameEntityEvent, A extends IUpdateModule> void callUpdateEntityModuleEvent(T event) {
+    public static <T extends GameEntityEvent> void callUpdateEntityModuleEvent(T event) {
         IGameConfigurableEntity gameEntity = event.getGameEntity();
+        callUpdateEntityModuleEvent(event, gameEntity);
+    }
+
+    public static <T extends GameEvent> void callUpdateEntityModuleEvent(T event, IGameConfigurableEntity gameEntity) {
         VariablesPackage variables = new VariablesPackage(gameEntity);
 
         variables.pushLocalVariable(gameEntity.getContextVariables());
@@ -47,6 +71,19 @@ public class ModuleUtil {
                     variables.pushLocalVariable(armor.getContextVariables());
                     armor.getArmor().getUpdateModules().forEach(
                             module -> module.onUpdate(event, variables, armor)
+                    );
+                    variables.popLocalVariable();
+                }
+        );
+
+        if (!(gameEntity instanceof IGameLivingEntity livingEntity))
+            return;
+
+        ArmorManager.getInstance().getArmorSetStep(livingEntity).forEach(
+                armorSetStep -> {
+                    variables.pushLocalVariable(armorSetStep.getContextVariables());
+                    armorSetStep.getArmorSetStep().getUpdateModules().forEach(
+                            module -> module.onUpdate(event, variables, armorSetStep)
                     );
                     variables.popLocalVariable();
                 }

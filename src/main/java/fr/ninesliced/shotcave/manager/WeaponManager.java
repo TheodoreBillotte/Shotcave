@@ -21,12 +21,12 @@ import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.List;
 
-public class WeaponConfigManager implements IWeaponConfigManager {
-    private static WeaponConfigManager instance;
+public class WeaponManager implements IWeaponConfigManager {
+    private static WeaponManager instance;
 
-    public static WeaponConfigManager getInstance() {
+    public static WeaponManager getInstance() {
         if (instance == null)
-            instance = new WeaponConfigManager();
+            instance = new WeaponManager();
         return instance;
     }
 

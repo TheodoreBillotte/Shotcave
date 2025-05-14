@@ -1,5 +1,6 @@
 package fr.ninesliced.shotcave.game.death;
 
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.tool.DataContainer;
@@ -21,7 +22,7 @@ public class CorpseSummoner {
     public static final double DEF_FAINT_TIME_MILLIS = 30_000;
     public static final double DEF_REVIVE_TIME_MILLIS = 5_000;
 
-    public static Corpse onFaint(IGamePlayer gamePlayer) {
+    public static Corpse onFaint(IGamePlayer gamePlayer, IGameLivingEntity killer) {
         Player player = gamePlayer.getPlayer();
         if (player == null) {
             LoggerUtil.warning("CorpseSummoner.onFaint: Player " + gamePlayer.getOfflinePlayer().getName() + " is not online");
@@ -44,7 +45,7 @@ public class CorpseSummoner {
         long faintDuration = (long) (DEF_FAINT_TIME_MILLIS + ArmorManager.getInstance().getFaintBonusMillis(gamePlayer));
         dataContainer.setLong("faint-duration", faintDuration);
 
-        return new Corpse(gamePlayer, corpse, deathTime, faintDuration, deathLocation);
+        return new Corpse(gamePlayer, killer, corpse, deathTime, faintDuration, deathLocation);
     }
 
     private static ArmorStand summonArmorStand(Location location, IGamePlayer player) {

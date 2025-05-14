@@ -28,4 +28,5 @@ public interface IArmorObject extends IModularObject, IArmorStat {
     void setReviveReduction(double reviveReduction);
     void setFaintBonusMillis(double faintBonusMillis);
     void setEffectDurationBonus(double effectDurationBonus);
+    void setLuck(int luck);
 }

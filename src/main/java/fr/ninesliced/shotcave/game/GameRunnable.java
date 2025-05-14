@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.game;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
+import fr.ninesliced.shotcave.api.event.player.GamePlayerEvent;
 import fr.ninesliced.shotcave.api.game.EndCause;
 import fr.ninesliced.shotcave.api.game.GameState;
 import fr.ninesliced.shotcave.api.game.ILevel;
@@ -192,8 +193,10 @@ public class GameRunnable extends BukkitRunnable {
             }
         }
 
-        for (IGamePlayer gamePlayer: game.getPlayers())
+        for (IGamePlayer gamePlayer: game.getPlayers()) {
+            ModuleUtil.callUpdateEntityModuleEvent(new GamePlayerEvent(gamePlayer));
             gamePlayer.updateEffects();
+        }
     }
 
     private void updateBossBar(double percentageKilled, int remainingMobs) {

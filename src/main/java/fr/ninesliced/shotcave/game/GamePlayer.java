@@ -13,6 +13,7 @@ import fr.ninesliced.shotcave.api.game.death.ICorpse;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStepObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.exception.CannotWearArmorException;
@@ -47,7 +48,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     private PlayerState state;
     private Corpse corpse;
 
-    private HashMap<String, Tuple<IArmorSetStepObject, IArmorSetStepObject>> armorSetSteps = new HashMap<>();
+    private final HashMap<String, IArmorSetStepObject> armorSetSteps = new HashMap<>();
 
     public GamePlayer(Player player, Game game) throws NotAGameEntityException {
         super(player, game);
@@ -81,24 +82,24 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
     @Override
-    public HashMap<String, Tuple<IArmorSetStepObject, IArmorSetStepObject>> getArmorSetSteps() {
+    public HashMap<String, IArmorSetStepObject> getArmorSetSteps() {
         return armorSetSteps;
     }
 
     @Override
-    public Tuple<IArmorSetStepObject, IArmorSetStepObject> getArmorSetStep(String armorSetName) {
+    public IArmorSetStepObject getArmorSetStep(String armorSetName) {
         if (this.armorSetSteps.containsKey(armorSetName))
             return this.armorSetSteps.get(armorSetName);
         return null;
     }
 
     @Override
-    public void putArmorSetStep(String armorSetName, IArmorSetStepObject defaultSetStep, IArmorSetStepObject armorSetStep) {
+    public void putArmorSetStep(String armorSetName, IArmorSetStepObject armorSetStep) {
         if (armorSetStep == null || armorSetStep.getIndex() == 0) {
             this.armorSetSteps.remove(armorSetName);
             return;
         }
-        this.armorSetSteps.put(armorSetName, new Tuple<>(defaultSetStep, armorSetStep));
+        this.armorSetSteps.put(armorSetName, armorSetStep);
     }
 
     public static boolean isPlayerGhost(Entity entity) {
@@ -112,11 +113,11 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         this.state = state;
     }
 
-    public void faintPlayer() {
+    public void faintPlayer(IGameLivingEntity killer) {
         Player player = getPlayer();
         if (player == null) return;
         this.state = PlayerState.FAINTED;
-        this.corpse = CorpseSummoner.onFaint(this);
+        this.corpse = CorpseSummoner.onFaint(this, killer);
 
         if (this.game.getPlayers().size() > 1)
             this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), CorpseSummoner.DEF_FAINT_TIME_MILLIS / 1000));
@@ -149,7 +150,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         super.finalApplyDamage(attacker, amount, reason, damageLocation, weapon, isBonusDamage);
     }
 
-    public void killPlayer() {
+    public void killPlayer(@Nullable IGameLivingEntity killer) {
         Player player = getPlayer();
         if (player == null) return;
         this.setState(PlayerState.DEAD);
@@ -160,7 +161,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         enableGhostMode();
         player.hidePlayer(Shotcave.instance, player);
 
-        Bukkit.getPluginManager().callEvent(new GamePlayerDeathEvent(this));
+        Bukkit.getPluginManager().callEvent(new GamePlayerDeathEvent(this, killer));
     }
 
     public void revive(@Nullable IGamePlayer reviver, Location reviveLocation) {

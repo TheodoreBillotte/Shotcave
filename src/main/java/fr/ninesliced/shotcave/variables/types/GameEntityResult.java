@@ -22,6 +22,9 @@ public class GameEntityResult {
     public IGameEntity get(IGame game, VariablesPackage variablesPackage) {
         String rawId = this.rawValue.get(variablesPackage);
 
+        if (rawId == null || rawId.isEmpty())
+            return defaultValue;
+
         UUID uuid;
         try {
             uuid = UUID.fromString(rawId);

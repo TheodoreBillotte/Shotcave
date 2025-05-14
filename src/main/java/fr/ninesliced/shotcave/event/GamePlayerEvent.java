@@ -13,6 +13,7 @@ import fr.ninesliced.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.ninesliced.shotcave.api.generation.rooms.IRoom;
 import fr.ninesliced.shotcave.api.generation.rooms.RoomType;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
@@ -60,8 +61,16 @@ public class GamePlayerEvent implements Listener {
         event.getDrops().clear();
         event.setDeathMessage(null);
 
+        IGameLivingEntity killer = null;
+        if (event.getEntity().getKiller() != null) {
+            IGamePlayer killerPlayer = GameManager.getInstance().getGamePlayer(event.getEntity().getKiller());
+            if (killerPlayer != null) {
+                killer = killerPlayer;
+            }
+        }
+
         Location deathLocation = event.getEntity().getLocation();
-        gamePlayer.faintPlayer();
+        gamePlayer.faintPlayer(killer);
         player.spigot().respawn();
         Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> player.teleport(deathLocation), 4);
     }
@@ -167,7 +176,7 @@ public class GamePlayerEvent implements Listener {
 
         if (game.getState() == GameState.IN_GAME) {
             game.teleportToLevel(player);
-            gamePlayer.killPlayer();
+            gamePlayer.killPlayer(null);
         }
     }
 
@@ -190,7 +199,7 @@ public class GamePlayerEvent implements Listener {
 //        if (gamePlayer.getState() == PlayerState.FAINTED || gamePlayer.getState() == PlayerState.REVIVING) {
 //            gamePlayer.getCorpse().getRunnable().stop();
 //        }
-        gamePlayer.killPlayer();
+        gamePlayer.killPlayer(null);
 
         gamePlayer.setState(PlayerState.OFFLINE);
     }

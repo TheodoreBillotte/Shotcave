@@ -31,14 +31,14 @@ public interface IGamePlayer extends IGameAlly {
     PlayerState getState();
     String getName();
 
-    HashMap<String, Tuple<IArmorSetStepObject, IArmorSetStepObject>> getArmorSetSteps();
-    Tuple<IArmorSetStepObject, IArmorSetStepObject> getArmorSetStep(String armorSetName);
-    void putArmorSetStep(String armorSetName, IArmorSetStepObject defaultSetStep, IArmorSetStepObject armorSetStep);
+    HashMap<String, IArmorSetStepObject> getArmorSetSteps();
+    IArmorSetStepObject getArmorSetStep(String armorSetName);
+    void putArmorSetStep(String armorSetName, IArmorSetStepObject armorSetStep);
 
     void setState(PlayerState state);
 
-    void faintPlayer();
-    void killPlayer();
+    void faintPlayer(@Nullable IGameLivingEntity killer);
+    void killPlayer(@Nullable IGameLivingEntity killer);
 
     void revive(@Nullable IGamePlayer reviver, Location reviveLocation);
     void revive(@Nullable IGamePlayer reviver, Location reviveLocation, double reviveHealth);

@@ -53,7 +53,7 @@ public class ManualCommand implements CommandExecutor {
 
         // Viewer pages
         UIArea weapons = getConfigNavigator(context, "weapons", (str) -> WeaponManager.getInstance().getWeapon(str).build(game, true).getItem(), false, true);
-        UIArea armors = getConfigNavigator(context, "armors", (str) -> ArmorManager.getInstance().getArmor(str).build(null).getItem(), true, true);
+        UIArea armors = getConfigNavigator(context, "armors", (str) -> ArmorManager.getInstance().getArmor(str).build(game).getItem(), true, true);
         UIArea enemies = getConfigNavigator(context, "entities", ManualCommand::getEnemyIcon, false, false);
 
         UITabber tabber = context.getBody().addChild(new UITabber(context, 0, 1, 9, 5));

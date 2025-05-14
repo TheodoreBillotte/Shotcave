@@ -2,14 +2,14 @@ package fr.ninesliced.shotcave.object.armor.set;
 
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStep;
-import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStepObject;
-import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
+import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class ArmorSetStep extends ModuleContainer implements IArmorSetStep {
     private final ConfigurationSection section;
+    private final PropertyWrapper propertyWrapper;
     private final IArmorSet armorSet;
     private final boolean valid;
     private final int index;
@@ -26,17 +26,12 @@ public class ArmorSetStep extends ModuleContainer implements IArmorSetStep {
     private final double reviveReduction;
     private final double faintBonusMillis;
     private final double effectDurationBonus;
+    private final int luck;
 
-    public ArmorSetStep(ConfigurationSection section, IArmorSet armorSet) {
+    public ArmorSetStep(ConfigurationSection section, IArmorSet armorSet, int index) {
         this.armorSet = armorSet;
         this.section = section;
-        int idx;
-        try {
-            idx = Integer.parseInt(section.getName());
-        } catch (NumberFormatException | NullPointerException e) {
-            idx = -1;
-        }
-        this.index = idx;
+        this.index = index;
 
         if (section == null) {
             this.valid = false;
@@ -52,10 +47,13 @@ public class ArmorSetStep extends ModuleContainer implements IArmorSetStep {
             this.reviveReduction = 0;
             this.faintBonusMillis = 0;
             this.effectDurationBonus = 0;
+            this.luck = 0;
+            this.propertyWrapper = new PropertyWrapper();
             return;
         }
 
         this.valid = true;
+        this.propertyWrapper = new PropertyWrapper(section.getConfigurationSection("properties"));
         this.defense = section.getDouble("defense", 0);
         this.defenseToughness = section.getDouble("defense-toughness", 0);
         this.speed = section.getDouble("speed", 0);
@@ -69,6 +67,12 @@ public class ArmorSetStep extends ModuleContainer implements IArmorSetStep {
         this.reviveReduction = section.getDouble("revive-reduction", 0.0);
         this.faintBonusMillis = GameUtil.ticksToMillis(section.getInt("faint-time-bonus", 0));
         this.effectDurationBonus = section.getDouble("effect-duration-bonus", 0.0) / 100.0;
+        this.luck = section.getInt("luck", 0);
+    }
+
+    @Override
+    public PropertyWrapper getPropertyWrapper() {
+        return this.propertyWrapper;
     }
 
     @Override
@@ -142,8 +146,8 @@ public class ArmorSetStep extends ModuleContainer implements IArmorSetStep {
     }
 
     @Override
-    public IArmorSetStepObject apply(IGamePlayer player) {
-        return new ArmorSetStepObject(player, this);
+    public int getLuck() {
+        return this.luck;
     }
 
     @Override

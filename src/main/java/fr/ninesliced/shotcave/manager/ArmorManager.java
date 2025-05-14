@@ -169,13 +169,7 @@ public class ArmorManager {
         if (!(entity instanceof IGamePlayer player))
             return List.of();
 
-        List<IArmorSetStepObject> armorSetSteps = new ArrayList<>();
-        for (Tuple<IArmorSetStepObject, IArmorSetStepObject> armorSetStep : player.getArmorSetSteps().values()) {
-            armorSetSteps.add(armorSetStep.getA());
-            armorSetSteps.add(armorSetStep.getB());
-        }
-
-        return armorSetSteps;
+        return new ArrayList<>(player.getArmorSetSteps().values());
     }
 
     public List<IArmorSet> getArmorSets() {
@@ -186,7 +180,6 @@ public class ArmorManager {
         List<IArmorSetStep> armorSetSteps = new ArrayList<>();
         for (IArmorSet armorSet : armorSets.values()) {
             armorSetSteps.addAll(Arrays.asList(armorSet.getStep()));
-            armorSetSteps.add(armorSet.getDefaultStep());
         }
         return armorSetSteps;
     }

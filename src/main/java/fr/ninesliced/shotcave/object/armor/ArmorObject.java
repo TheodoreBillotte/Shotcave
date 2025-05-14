@@ -34,6 +34,7 @@ public class ArmorObject extends GameObject implements IArmorObject {
     private double reviveReduction;
     private double faintBonusMillis;
     private double effectDurationBonus;
+    private int luck;
 
     private final ContextVariables contextVariables;
 
@@ -56,6 +57,7 @@ public class ArmorObject extends GameObject implements IArmorObject {
         this.reviveReduction = armor.getReviveReduction();
         this.faintBonusMillis = armor.getFaintBonusMillis();
         this.effectDurationBonus = armor.getEffectDurationBonus();
+        this.luck = armor.getLuck();
 
         this.contextVariables = new ContextVariables();
         setVariables(contextVariables, "armor");
@@ -231,6 +233,11 @@ public class ArmorObject extends GameObject implements IArmorObject {
     }
 
     @Override
+    public void setLuck(int luck) {
+        this.luck = luck;
+    }
+
+    @Override
     public double getFaintBonusMillis() {
         return faintBonusMillis;
     }
@@ -238,6 +245,11 @@ public class ArmorObject extends GameObject implements IArmorObject {
     @Override
     public double getEffectDurationBonus() {
         return effectDurationBonus;
+    }
+
+    @Override
+    public int getLuck() {
+        return this.luck;
     }
 
     public ItemStack getItem() {
@@ -272,6 +284,7 @@ public class ArmorObject extends GameObject implements IArmorObject {
         contextVariables.setDouble(id + "_revive_reduction", this::getReviveReduction, this::setReviveReduction);
         contextVariables.setDouble(id + "_faint_bonus_millis", this::getFaintBonusMillis, this::setFaintBonusMillis);
         contextVariables.setDouble(id + "_effect_duration_bonus", this::getEffectDurationBonus, this::setEffectDurationBonus);
+        contextVariables.setInt(id + "_luck", this::getLuck, this::setLuck);
 
         contextVariables.setString(id + "_name", getArmor().getName());
         contextVariables.setString(id + "_slot", getSlot().toString());

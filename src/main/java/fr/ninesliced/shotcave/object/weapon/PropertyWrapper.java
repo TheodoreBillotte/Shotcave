@@ -55,6 +55,10 @@ public class PropertyWrapper {
         }
     }
 
+    public void setValue(String key, String value) {
+        properties.put(key, value);
+    }
+
     public HashMap<String, String> getProperties() {
         return properties;
     }

@@ -4,6 +4,7 @@ import fr.ninesliced.shotcave.api.event.player.GamePlayerRevivingEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.PlayerState;
 import fr.ninesliced.shotcave.api.game.death.ICorpseRunnable;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.GameManager;
@@ -33,13 +34,15 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
     private final Location deathLocation;
     private final HashMap<IGamePlayer, Long> revivingPlayers;
     private final ItemStack[] inventory;
+    private final IGameLivingEntity killer;
 
     private final IGame game;
 
-    public CorpseRunnable(IGamePlayer player, ArmorStand armorStand, double deathTime, long faintDuration, Location deathLocation) {
+    public CorpseRunnable(IGamePlayer player, IGameLivingEntity killer, ArmorStand armorStand, double deathTime, long faintDuration, Location deathLocation) {
         this.faintedPlayer = player;
         this.game = player.getGame();
         this.playerUUID = player.getOfflinePlayer().getUniqueId();
+        this.killer = killer;
 
         this.armorStand = armorStand;
         this.progressBar = FloatingDisplay.spawnFloatingText(deathLocation.clone().add(0, -0.1, 0), " ");
@@ -164,7 +167,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
         // Kill player after delay is over AND no player is reviving
         if (remainingTime < 0 && !hasPlayerReviving) {
             game.broadcast(Text.format("game.player-died", faintedPlayer.getOfflinePlayer().getName()));
-            faintedPlayer.killPlayer();
+            faintedPlayer.killPlayer(this.killer);
 
             this.stop();
         }

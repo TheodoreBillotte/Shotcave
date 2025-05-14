@@ -31,7 +31,7 @@ public class OnUpdateEntityModule extends GameAction implements IUpdateModule {
     @Override
     public void onUpdate(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         setLivingTime(object, getLivingTime(object) + 1);
-        if (cooldown > 0 && getLivingTime(object) == cooldown)
+        if (cooldown > 0 && getLivingTime(object) < cooldown)
             return;
 
         setLivingTime(object, 0);

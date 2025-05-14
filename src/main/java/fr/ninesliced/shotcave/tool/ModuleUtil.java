@@ -44,6 +44,9 @@ public class ModuleUtil {
         ArmorManager.getInstance().getArmorSetStep(livingEntity).forEach(
                 armorSetStep -> {
                     variables.pushLocalVariable(armorSetStep.getContextVariables());
+                    armorSetStep.getArmorSetStep().getArmorSet().getModules().forEach(
+                            module -> module.action(event, variables, armorSetStep)
+                    );
                     armorSetStep.getArmorSetStep().getModules().forEach(
                             module -> module.action(event, variables, armorSetStep)
                     );
@@ -82,6 +85,9 @@ public class ModuleUtil {
         ArmorManager.getInstance().getArmorSetStep(livingEntity).forEach(
                 armorSetStep -> {
                     variables.pushLocalVariable(armorSetStep.getContextVariables());
+                    armorSetStep.getArmorSetStep().getArmorSet().getUpdateModules().forEach(
+                            module -> module.onUpdate(event, variables, armorSetStep)
+                    );
                     armorSetStep.getArmorSetStep().getUpdateModules().forEach(
                             module -> module.onUpdate(event, variables, armorSetStep)
                     );

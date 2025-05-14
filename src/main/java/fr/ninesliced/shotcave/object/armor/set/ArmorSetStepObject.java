@@ -1,10 +1,13 @@
 package fr.ninesliced.shotcave.object.armor.set;
 
 import fr.ninesliced.shotcave.Shotcave;
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStep;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStepObject;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.object.GameObject;
+import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -13,13 +16,18 @@ import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlotGroup;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ArmorSetStepObject extends GameObject implements IArmorSetStepObject {
     private final NamespacedKey attributesKey;
+    private final PropertyWrapper propertyWrapper;
 
     private final ContextVariables contextVariables;
-    private final IArmorSetStep armorSetStep;
+    private ContextVariables propertyVariables;
+    private IArmorSetStep armorSetStep;
     private final IGamePlayer player;
-    private final int index;
+    private int index;
 
     private double speed;
     private double defense;
@@ -33,27 +41,18 @@ public class ArmorSetStepObject extends GameObject implements IArmorSetStepObjec
     private double reviveReduction;
     private double faintBonusMillis;
     private double effectDurationBonus;
+    private int luck;
 
-    public ArmorSetStepObject(IGamePlayer player, IArmorSetStep armorSetStep) {
+    private final List<IArmorObject> armorObjects = new ArrayList<>();
+
+    public ArmorSetStepObject(IGamePlayer player, IArmorObject armor) {
         super(player.getGame());
-        this.index = armorSetStep.getIndex();
-        this.armorSetStep = armorSetStep;
         this.player = player;
-
+        this.armorSetStep = armor.getArmorSet().getStep(0);
         this.attributesKey = new NamespacedKey(Shotcave.instance, "armor_set_" + armorSetStep.getArmorSet().getId());
-
-        this.setDefense(armorSetStep.getDefense());
-        this.setDefenseToughness(armorSetStep.getDefenseToughness());
-        this.setMaxHealth(armorSetStep.getMaxHealth());
-        this.setSpeed(armorSetStep.getSpeed());
-        this.setBulletDamage(armorSetStep.getBulletDamage());
-        this.setMeleeDamage(armorSetStep.getMeleeDamage());
-        this.setCooldownReduction(armorSetStep.getCooldownReduction());
-        this.setAttackSpeed(armorSetStep.getAttackSpeed());
-        this.setSummonLifeDuration(armorSetStep.getSummonLifeDuration());
-        this.setReviveReduction(armorSetStep.getReviveReduction());
-        this.setFaintBonusMillis(armorSetStep.getFaintBonusMillis());
-        this.setEffectDurationBonus(armorSetStep.getEffectDurationBonus());
+        this.propertyWrapper = armor.getArmorSet().getPropertyWrapper().clone();
+        this.applyStep(armor, armorSetStep);
+        this.armorObjects.add(armor);
 
         this.contextVariables = new ContextVariables();
         setVariables(contextVariables, "armor_set");
@@ -61,7 +60,7 @@ public class ArmorSetStepObject extends GameObject implements IArmorSetStepObjec
 
     @Override
     public ContextVariables getContextVariables() {
-        return this.contextVariables;
+        return this.propertyVariables;
     }
 
     @Override
@@ -78,6 +77,8 @@ public class ArmorSetStepObject extends GameObject implements IArmorSetStepObjec
         contextVariables.setDouble(id + "_revive_reduction", this::getReviveReduction, this::setReviveReduction);
         contextVariables.setDouble(id + "_faint_bonus_millis", this::getFaintBonusMillis, this::setFaintBonusMillis);
         contextVariables.setDouble(id + "_effect_duration_bonus", this::getEffectDurationBonus, this::setEffectDurationBonus);
+        contextVariables.setInt(id + "_luck", this::getLuck, this::setLuck);
+        contextVariables.setInt(id + "_sum_luck", this::sumArmorLuck, null);
     }
 
     @Override
@@ -88,6 +89,57 @@ public class ArmorSetStepObject extends GameObject implements IArmorSetStepObjec
     @Override
     public int getIndex() {
         return this.index;
+    }
+
+    @Override
+    public void addStep(IArmorObject armor) throws IllegalArgumentException {
+        IArmorSet armorSet = armor.getArmorSet();
+        IArmorSetStep step = armorSet.getStep(this.index);
+
+        if (this.armorObjects.contains(armor))
+            throw new IllegalArgumentException("Trying to add an armor that is already in the set");
+
+        this.applyStep(armor, step);
+        this.armorObjects.add(armor);
+    }
+
+    @Override
+    public void removeStep(IArmorObject armor) throws IllegalArgumentException {
+        IArmorSet armorSet = armor.getArmorSet();
+        IArmorSetStep step = armorSet.getStep(this.index - 2);
+
+        if (!this.armorObjects.contains(armor))
+            throw new IllegalArgumentException("Trying to remove an armor that is not in the set");
+
+        this.applyStep(armor, step);
+        this.armorObjects.remove(armor);
+    }
+
+    private void applyStep(IArmorObject object, IArmorSetStep step) {
+        this.armorSetStep = step;
+        this.index = step.getIndex();
+        this.propertyWrapper.merge(step.getPropertyWrapper(), true);
+        this.propertyWrapper.merge(object.getArmor().getPropertyWrapper(), true);
+        this.propertyVariables = this.contextVariables.clone();
+        this.propertyVariables.addProperties(this.propertyWrapper);
+
+        setDefense(step.getDefense());
+        setDefenseToughness(step.getDefenseToughness());
+        setMaxHealth(step.getMaxHealth());
+        setSpeed(step.getSpeed());
+        setBulletDamage(step.getBulletDamage());
+        setMeleeDamage(step.getMeleeDamage());
+        setCooldownReduction(step.getCooldownReduction());
+        setAttackSpeed(step.getAttackSpeed());
+        setSummonLifeDuration(step.getSummonLifeDuration());
+        setReviveReduction(step.getReviveReduction());
+        setFaintBonusMillis(step.getFaintBonusMillis());
+        setEffectDurationBonus(step.getEffectDurationBonus());
+        setLuck(step.getLuck());
+    }
+
+    private int sumArmorLuck() {
+        return this.luck + this.armorObjects.stream().mapToInt(IArmorObject::getLuck).sum();
     }
 
     @Override
@@ -148,6 +200,11 @@ public class ArmorSetStepObject extends GameObject implements IArmorSetStepObjec
     @Override
     public double getEffectDurationBonus() {
         return this.effectDurationBonus;
+    }
+
+    @Override
+    public int getLuck() {
+        return this.luck;
     }
 
     @Override
@@ -215,6 +272,11 @@ public class ArmorSetStepObject extends GameObject implements IArmorSetStepObjec
     @Override
     public void setEffectDurationBonus(double effectDurationBonus) {
         this.effectDurationBonus = effectDurationBonus;
+    }
+
+    @Override
+    public void setLuck(int luck) {
+        this.luck = luck;
     }
 
     private void setAttributeModifier(Attribute attribute, double value) {

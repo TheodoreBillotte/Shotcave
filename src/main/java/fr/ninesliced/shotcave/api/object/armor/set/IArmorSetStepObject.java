@@ -1,11 +1,15 @@
 package fr.ninesliced.shotcave.api.object.armor.set;
 
+import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.armor.IArmorStat;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 
 public interface IArmorSetStepObject extends IModularObject, IArmorStat {
     IArmorSetStep getArmorSetStep();
     int getIndex();
+
+    void addStep(IArmorObject armor);
+    void removeStep(IArmorObject armor);
 
     void setDefense(double defense);
     void setDefenseToughness(double defenseToughness);
@@ -19,4 +23,5 @@ public interface IArmorSetStepObject extends IModularObject, IArmorStat {
     void setReviveReduction(double reviveReduction);
     void setFaintBonusMillis(double faintBonusMillis);
     void setEffectDurationBonus(double effectDurationBonus);
+    void setLuck(int luck);
 }

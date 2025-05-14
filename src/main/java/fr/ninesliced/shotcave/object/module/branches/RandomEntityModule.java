@@ -27,7 +27,8 @@ public class RandomEntityModule extends GameAction {
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         GameMath gameMath = new GameMath(event.getGame());
-        if (gameMath.randInt(0, 100) > probability.get(variablesPackage))
+        int prob = probability.get(variablesPackage);
+        if (prob < 100 && gameMath.randInt(0, 100) >= prob)
             return;
 
         moduleContainer.action(event, variablesPackage, object);

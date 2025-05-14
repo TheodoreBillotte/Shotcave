@@ -1,5 +1,6 @@
 package fr.ninesliced.shotcave.variables;
 
+import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -55,6 +56,11 @@ public class ContextVariables {
     
     public void setBoolean(String variable, Supplier<Boolean> value, Consumer<Boolean> setter) {
         setString(variable, () -> String.valueOf(value.get()), (v) -> setter.accept(Boolean.parseBoolean(v)));
+    }
+
+    public void addProperties(PropertyWrapper wrapper) {
+        wrapper.getProperties().forEach((key, value) ->
+                setString(key, () -> value, (v) -> wrapper.setValue(key, v)));
     }
 
     public boolean contains(String variable) {

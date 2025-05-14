@@ -12,6 +12,7 @@ import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.Ricochet;
+import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.tool.*;
 import fr.ninesliced.shotcave.translation.Text;
 import org.bukkit.Material;
@@ -26,6 +27,8 @@ import java.util.Objects;
 
 public class Armor extends ModuleContainer implements IArmor {
     private final ConfigurationSection configSection;
+    private final PropertyWrapper propertyWrapper;
+
     private final double speed;
     private final double defense;
     private final double defenseToughness;
@@ -38,6 +41,7 @@ public class Armor extends ModuleContainer implements IArmor {
     private final double reviveReduction;
     private final double faintBonusMillis;
     private final double effectDurationBonus;
+    private final int luck;
     private final String id;
     private String name;
     private final List<String> lore;
@@ -49,6 +53,7 @@ public class Armor extends ModuleContainer implements IArmor {
         this.configSection = config;
         this.id = config.getCurrentPath();
         this.armorSet = ArmorManager.getInstance().getArmorSet(config.getString("armor-set"));
+        this.propertyWrapper = new PropertyWrapper(config.getConfigurationSection("properties"));
 
         Material material = Material.BARRIER;
         if (!config.contains("item.material"))
@@ -76,6 +81,7 @@ public class Armor extends ModuleContainer implements IArmor {
         this.reviveReduction = config.getDouble("revive-reduction", 0.0);
         this.faintBonusMillis = GameUtil.ticksToMillis(config.getInt("faint-time-bonus", 0));
         this.effectDurationBonus = config.getDouble("effect-duration-bonus", 0.0) / 100.0;
+        this.luck = config.getInt("luck", 0);
 
         this.lore = config.getStringList("lore");
 
@@ -224,6 +230,11 @@ public class Armor extends ModuleContainer implements IArmor {
     }
 
     @Override
+    public PropertyWrapper getPropertyWrapper() {
+        return propertyWrapper;
+    }
+
+    @Override
     public double getSpeed() {
         return speed;
     }
@@ -255,5 +266,10 @@ public class Armor extends ModuleContainer implements IArmor {
     @Override
     public double getEffectDurationBonus() {
         return effectDurationBonus;
+    }
+
+    @Override
+    public int getLuck() {
+        return luck;
     }
 }

@@ -12,12 +12,14 @@ import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
 import fr.ninesliced.shotcave.variables.types.GameEffectParameterListResult;
+import fr.ninesliced.shotcave.variables.types.GameEntityResult;
 
 public class ExplosionEntityModule extends GameAction {
     private DoubleResult range;
     private DoubleResult damage;
     private GameEffectParameterListResult effects;
     private BooleanResult playerFriendly;
+    private GameEntityResult source;
 
     public ExplosionEntityModule(ConfigurationContext section) {
         super(section);
@@ -31,6 +33,7 @@ public class ExplosionEntityModule extends GameAction {
         this.damage = section.getDouble("damage", 15.0);
         this.playerFriendly = section.getBoolean("player-friendly", true);
         this.effects = section.getGameEffectParameterList("effects");
+        this.source = section.getGameEntity("source");
     }
 
     @Override
@@ -45,7 +48,7 @@ public class ExplosionEntityModule extends GameAction {
         Explosion explosion = new Explosion(
                 event.getGame(),
                 entity.getEntity().getLocation(),
-                entity,
+                source.get(event.getGame(), variablesPackage),
                 range.get(variablesPackage),
                 damage.get(variablesPackage),
                 playerFriendly.get(variablesPackage),

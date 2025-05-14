@@ -734,8 +734,8 @@ HealerHelmet:
   defense: 2
   revive-reduction: 0.1
   faint-time-bonus: 100
-    
-    
+  luck: 5
+
 HealerChestplate:
   armor-set: Healer
   item:
@@ -751,6 +751,7 @@ HealerChestplate:
   defense: 6
   revive-reduction: 0.3
   faint-time-bonus: 300
+  luck: 15
 
 HealerLeggings:
   armor-set: Healer
@@ -768,6 +769,7 @@ HealerLeggings:
   speed: 5
   revive-reduction: 0.2
   faint-time-bonus: 200
+  luck: 10
 
 HealerBoots:
   armor-set: Healer
@@ -785,6 +787,7 @@ HealerBoots:
   speed: 5
   revive-reduction: 0.1
   faint-time-bonus: 100
+  luck: 5
 
 ########################### infest Armor ################################
 

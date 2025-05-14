@@ -134,6 +134,7 @@ TNTZombie:
                 name: "exploded"
                 value: "true"
             - explosion:
+                source: "{killer_uuid}"
                 player-friendly: false
                 damage: 10
                 range: 5
@@ -142,7 +143,7 @@ TNTZombie:
           condition: '("{event_reason}" == "EXPLOSION" || "{event_reason}" == "FIRE") && !{exploded}'
           then:
             - kill:
-                killer: '"{damager_uuid}"'
+                killer: '{damager_uuid}'
                 reason: "EXPLOSION"
   entity-type: ZOMBIE
   loot-id: empty
@@ -458,7 +459,9 @@ SlimeSmall:
   speed: 1
   knockback: 0.3
   entity-type: SLIME
-  size: 2
+  modules:
+    on-spawn:
+      size: 2
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
@@ -474,7 +477,6 @@ Slime:
   speed: 1
   knockback: 0.3
   entity-type: SLIME
-  size: 3
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
@@ -484,6 +486,8 @@ Slime:
     head-url: 7f58355989d1eaad98f839fdf791be8fa8d892bdef9d308555fb7aff0dc9efb7
     amount: 2
   modules:
+    on-spawn:
+      size: 3
     on-death:
       spawn:
         mob-id: SlimeSmall
@@ -496,7 +500,6 @@ SlimeBig:
   speed: 1
   knockback: 0.3
   entity-type: SLIME
-  size: 4
   is-enemy: true
   is-headshottable: false
   loot-id: loot-generic
@@ -506,6 +509,8 @@ SlimeBig:
     head-url: 7f58355989d1eaad98f839fdf791be8fa8d892bdef9d308555fb7aff0dc9efb7
     amount: 3
   modules:
+    on-spawn:
+      size: 4
     on-death:
       spawn:
         mob-id: Slime
@@ -814,12 +819,12 @@ Drowned:
 
 MagmaCubeSmall:
   hp: 10
-  size: 1
   damage: 3
   knockback: 0.3
   is-headshottable: false
   modules:
     on-spawn:
+      size: 1
       effect:
         FIRE_RESISTANCE: 0
   entity-type: MAGMA_CUBE
@@ -832,7 +837,6 @@ MagmaCubeSmall:
 
 MagmaCube:
   hp: 30
-  size: 2
   damage: 6
   knockback: 0.3
   is-headshottable: false
@@ -845,6 +849,7 @@ MagmaCube:
     head-url: a1c97a06efde04d00287bf20416404ab2103e10f08623087e1b0c1264a1c0f0c
   modules:
     on-spawn:
+      size: 2
       effect:
         FIRE_RESISTANCE: 0
     on-death:
@@ -897,7 +902,6 @@ BatEnemy:
 
 WitchEnemy:
   hp: 70
-  size: 2
   knockback: 0.3
   damage: 6
   is-headshottable: true
@@ -1121,21 +1125,23 @@ SuperHusk:
           type: WEAPON
           weapon-type: Knife
 
-# SuperSilverfish:
-#   hp: 1
-#   name: "§dSuper Silverfish"
-#   damage: 6
-#   speed: 2
-#   knockback: 0.3
-#   loot-id: empty
-#   entity-type: SILVERFISH
-#   is-enemy: false
-#   lifespan: 200
-#   is-headshottable: false
-#   icon:
-#     type: ITEM
-#     material: PLAYER_HEAD
-#     head-url: da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540
+SuperSilverfish:
+  hp: 1
+  name: "§dSuper Silverfish"
+  damage: 6
+  speed: 2
+  knockback: 0.3
+  loot-id: empty
+  entity-type: SILVERFISH
+  is-enemy: false
+  modules:
+    on-spawn:
+      lifespan: 200
+  is-headshottable: false
+  icon:
+    type: ITEM
+    material: PLAYER_HEAD
+  head-url: da91dab8391af5fda54acd2c0b18fbd819b865e1a8f1d623813fa761e924540
 
 DynamiteEntity:
   is-invulnerable: true
@@ -1228,12 +1234,12 @@ DynamiteEntity:
 
 BurningSkeleton:
   hp: 300
-  fire-trail:
-    max-fire-trail: 10
   damage: 7
   speed: 1.1
   knockback: 0.3
   modules:
+    - fire-trail:
+        max-fire-trail: 10
     - on-update:
         cooldown: 5
         modules:
@@ -1491,10 +1497,11 @@ MushroomBoss:
     on-damaged:
       random:
         probability: 10
-        spawn:
-          mob-id: MushroomBossSbir
-          is-important: false
-          amount: 1
+        modules:
+          spawn:
+            mob-id: MushroomBossSbir
+            is-important: false
+            amount: 1
     on-spawn:
       adaptive:
         hp: 30
@@ -1557,10 +1564,11 @@ MushroomBossSbir:
     on-damaged:
       random:
         probability: 50
-        spawn:
-          mob-id: MushroomBossBaby
-          is-important: false
-          amount: 1
+        modules:
+          spawn:
+            mob-id: MushroomBossBaby
+            is-important: false
+            amount: 1
   loot-id: loot-generic-ammo
 
 MushroomBossBaby:
@@ -1610,8 +1618,9 @@ ShopKeeper:
     angry:
       on-update:
         cooldown: 20
-        shoot:
-          weapon: EnemyShotgun
+        modules:
+          shoot:
+            weapon: EnemyShotgun
       speed: 2
       equipment:
         main:
@@ -1707,8 +1716,9 @@ BeeQueen:
         nectar: false
     on-update:
       cooldown: 2
-      shoot:
-        weapon: BeeBossDartGun
+      modules:
+        shoot:
+          weapon: BeeBossDartGun
     time-phases:
       phase-delay: 250
       SpawnSwarms:
@@ -1862,6 +1872,7 @@ LittleSlimeSporeBoss:
     head-url: be72b395d063dc4fb4792119eeb4858afb5dda5c2ecd72354aba6087824d4750
   modules:
     - on-spawn:
+        size: 4
         adaptive:
           hp: 25
     - on-update:
@@ -1892,7 +1903,6 @@ LittleSlimeSporeBoss:
           amount: 2
   speed: 1.5
   entity-type: SLIME
-  size: 4
   is-enemy: true
   loot-id: empty
   is-headshottable: false
@@ -2152,11 +2162,11 @@ MagmaCubeBoss:
   knockback: 0
   is-enemy: true
   loot-id: loot-generic
-  size: 5
   is-headshottable: false
   can-drown: false
   modules:
     on-spawn:
+      size: 5
       equipment:
         helmet:
           type: ARMOR

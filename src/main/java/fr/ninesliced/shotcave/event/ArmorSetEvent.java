@@ -4,11 +4,10 @@ import fr.ninesliced.shotcave.api.event.armor.GameArmorEquipEvent;
 import fr.ninesliced.shotcave.api.event.armor.GameArmorUnequipEvent;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
-import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStep;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStepObject;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.object.armor.set.ArmorSetStepObject;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
-import fr.ninesliced.shotcave.tool.Tuple;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -23,29 +22,14 @@ public class ArmorSetEvent implements Listener {
         if (armorSet == null)
             return;
 
-        Tuple<IArmorSetStepObject, IArmorSetStepObject> object = player.getArmorSetStep(armorSet.getId());
+        IArmorSetStepObject object = player.getArmorSetStep(armorSet.getId());
         if (object == null) {
-            IArmorSetStepObject defaultObject = armorSet.getDefaultStep().apply(player);
-            IArmorSetStepObject firstObject = armorSet.getStep(1).apply(player);
-            player.putArmorSetStep(armorSet.getId(), defaultObject, firstObject);
+            IArmorSetStepObject firstObject = new ArmorSetStepObject(player, armor);
+            player.putArmorSetStep(armorSet.getId(), firstObject);
             return;
         }
 
-        int step = object.getB().getIndex() + 1;
-        IArmorSetStep nextStep = armorSet.getStep(step);
-        if (nextStep == null) {
-            player.putArmorSetStep(armorSet.getId(), null, null);
-            LoggerUtil.warning("ArmorSetEvent: Player " + player.getName() + " has reached the maximum step of armor set " + armorSet.getId() + " (" + step + ")");
-            return;
-        }
-
-        IArmorSetStepObject nextObject = nextStep.apply(player);
-        if (nextObject == null) {
-            LoggerUtil.warning("ArmorSetEvent: Player " + player.getName() + " has reached the maximum step of armor set " + armorSet.getId() + " (" + step + ")");
-            return;
-        }
-
-        object.setB(nextObject);
+        object.addStep(armor);
     }
 
     @EventHandler
@@ -57,26 +41,17 @@ public class ArmorSetEvent implements Listener {
         if (armorSet == null)
             return;
 
-        Tuple<IArmorSetStepObject, IArmorSetStepObject> object = player.getArmorSetStep(armorSet.getId());
+        IArmorSetStepObject object = player.getArmorSetStep(armorSet.getId());
         if (object == null) {
             LoggerUtil.warning("ArmorSetEvent: Player " + player.getName() + " has no armor set step for armor set " + armorSet.getId());
             return;
         }
 
-        int step = object.getB().getIndex() - 1;
-        IArmorSetStep nextStep = armorSet.getStep(step);
-        if (nextStep == null) {
-            player.putArmorSetStep(armorSet.getId(), null, null);
-            LoggerUtil.warning("ArmorSetEvent: Player " + player.getName() + " has reached the minimum step of armor set " + armorSet.getId() + " (" + step + ")");
+        if (object.getIndex() == 1) {
+            player.putArmorSetStep(armorSet.getId(), null);
             return;
         }
 
-        IArmorSetStepObject nextObject = nextStep.apply(player);
-        if (nextObject == null) {
-            LoggerUtil.warning("ArmorSetEvent: Player " + player.getName() + " has reached the minimum step of armor set " + armorSet.getId() + " (" + step + ")");
-            return;
-        }
-
-        object.setB(nextObject);
+        object.removeStep(armor);
     }
 }

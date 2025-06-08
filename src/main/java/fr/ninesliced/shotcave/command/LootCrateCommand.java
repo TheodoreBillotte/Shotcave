@@ -57,7 +57,7 @@ public class LootCrateCommand implements CommandExecutor, TabCompleter {
                 player.sendMessage(Text.get("command.game.not-in-game"));
                 return false;
             }
-            lootCrateConfig.create(game, player.getLocation());
+            lootCrateConfig.create(game, player.getLocation(), game.getLevel());
 
         } else if (subcommand.equals("roomblock")) {
             Block block = player.getWorld().getBlockAt(player.getLocation());

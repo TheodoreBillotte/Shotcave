@@ -22,7 +22,7 @@ public class LootcrateBlock implements IRoomBlock {
     public void spawnBlock(IGame game, ILevel level, Location loc, String data, Vector3i pos) {
         ILootCrateConfig lootCrateConfig = LootCrateManager.getInstance().getLootCrateConfig(data);
         if (lootCrateConfig == null) return;
-        lootCrateConfig.create(game, loc);
+        lootCrateConfig.create(game, loc, level);
     }
 
     @Override

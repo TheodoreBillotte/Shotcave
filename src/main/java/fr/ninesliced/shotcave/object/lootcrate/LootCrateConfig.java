@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.object.lootcrate;
 
 import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrateConfig;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
@@ -43,11 +44,11 @@ public abstract class LootCrateConfig implements ILootCrateConfig {
 
     public abstract void open(Block block, IGameEntity opener);
 
-    public void create(IGame game, Location loc) {
+    public void create(IGame game, Location loc, ILevel level) {
         Block block = loc.getBlock();
 
         block.setType(this.blockMaterial);
-        game.registerLootCrate(new LootCrate(game, this, block), block);
+        game.registerLootCrate(new LootCrate(game, this, block, level), block, level);
     }
 
     protected void breakBlock(IGame game, Block block) {

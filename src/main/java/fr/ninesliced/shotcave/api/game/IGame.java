@@ -180,9 +180,10 @@ public interface IGame {
     void sendTitle(String title, String subtitle);
     void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut);
 
-    void registerLootCrate(ILootCrate lootCrate, Block block);
-    HashMap<Block, ILootCrate> getLootCrates();
-    boolean isLootCrate(Block clickedBlock);
+    void registerLootCrate(ILootCrate lootCrate, Block block, ILevel level);
+    HashMap<ILevel, HashMap<Block, ILootCrate>> getLootCrates();
+    HashMap<Block, ILootCrate> getLootCrates(int level);
+    boolean isLootCrate(Block clickedBlock, ILevel level);
 
     void sendCreationMessages(Player player);
 }

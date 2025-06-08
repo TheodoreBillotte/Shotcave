@@ -32,7 +32,7 @@ public class LootCrateEvent implements Listener {
 
         IGame game = gamePlayer.getGame();
         Player player = gamePlayer.getPlayer();
-        if (player == null || !game.isLootCrate(clickedBlock))
+        if (player == null || !game.isLootCrate(clickedBlock, game.getLevel()))
             return;
 
 //        TileState tileState = (TileState) clickedBlock.getState();

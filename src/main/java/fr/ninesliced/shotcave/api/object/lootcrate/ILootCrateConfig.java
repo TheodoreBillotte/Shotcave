@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.api.object.lootcrate;
 
 import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import org.bukkit.Location;
@@ -49,7 +50,9 @@ public interface ILootCrateConfig {
 
     /**
      * Creates a loot crate in the world at the given Location.
-     * @param loc The location of the loot crate
+     *
+     * @param loc   The location of the loot crate
+     * @param level
      */
-    void create(IGame game, Location loc);
+    void create(IGame game, Location loc, ILevel level);
 }

@@ -4,10 +4,13 @@ import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.IGameScoreboard;
+import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
+import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
+import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrateConfig;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
@@ -242,8 +245,11 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
-        for (Block block: game.getLootCrates().keySet()) {
-            player.sendMessage("- (" + block.getX() + ", " + block.getY() + ", " + block.getZ() + ") : " + game.getLootCrates().get(block).getConfig().getId());
+        for (Map.Entry<ILevel, HashMap<Block, ILootCrate>> entry : game.getLootCrates().entrySet()) {
+            player.sendMessage("Level: " + entry.getKey().getName());
+            for (Block block : entry.getValue().keySet()) {
+                player.sendMessage("- (" + block.getX() + ", " + block.getY() + ", " + block.getZ() + ") : " + game.getLootCrates().get(entry.getKey()).get(block).getConfig().getId());
+            }
         }
     }
 

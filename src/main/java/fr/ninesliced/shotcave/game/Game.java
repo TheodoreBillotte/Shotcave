@@ -86,7 +86,7 @@ public class Game implements IGame {
 
     private final HashMap<String, List<PendingEnemy>> pendingEnemies = new HashMap<>();
     private final HashMap<String, List<PendingShopDisplay>> pendingShopDisplays = new HashMap<>();
-    private final HashMap<Block, ILootCrate> lootCrates;
+    private final HashMap<ILevel, HashMap<Block, ILootCrate>> lootCrates;
 
     public Game(GameStructure structure, Player host) {
         this(structure, host, false);
@@ -95,6 +95,9 @@ public class Game implements IGame {
     public Game(GameStructure structure, Player host, boolean queueStart) {
         this.queueStart = queueStart;
         this.lootCrates = new HashMap<>();
+        for (ILevel level : structure.getLevels()) {
+            this.lootCrates.put(level, new HashMap<>());
+        }
 
         this.structure = structure;
         this.scoreboard = new GameScoreboard(this);
@@ -1208,19 +1211,19 @@ public class Game implements IGame {
     }
 
     @Override
-    public void registerLootCrate(ILootCrate lootCrate, Block block) {
-        this.lootCrates.put(block, lootCrate);
+    public void registerLootCrate(ILootCrate lootCrate, Block block, ILevel level) {
+        this.lootCrates.get(level).put(block, lootCrate);
     }
 
     @Nullable
     @Override
     public ILootCrate getLootCrate(Block block) {
-        return this.lootCrates.get(block);
+        return this.lootCrates.get(getLevel()).get(block);
     }
 
     @Override
     public void removeLootCrate(Block block) {
-        this.lootCrates.remove(block);
+        this.lootCrates.get(getLevel()).remove(block);
     }
 
     private void spawnPending() {
@@ -1410,13 +1413,18 @@ public class Game implements IGame {
     }
 
     @Override
-    public HashMap<Block, ILootCrate> getLootCrates() {
+    public HashMap<ILevel, HashMap<Block, ILootCrate>> getLootCrates() {
         return lootCrates;
     }
 
     @Override
-    public boolean isLootCrate(Block clickedBlock) {
-        return this.getLootCrates().containsKey(clickedBlock);
+    public HashMap<Block, ILootCrate> getLootCrates(int level) {
+        return lootCrates.get(level);
+    }
+
+    @Override
+    public boolean isLootCrate(Block clickedBlock, ILevel level) {
+        return this.getLootCrates().get(level).containsKey(clickedBlock);
     }
 
     @Override

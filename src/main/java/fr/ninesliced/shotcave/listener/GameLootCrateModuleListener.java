@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
@@ -6,7 +6,7 @@ import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-public class GameLootCrateModuleEvent implements Listener {
+public class GameLootCrateModuleListener implements Listener {
     @EventHandler
     public void onLootCrateOpen(GameLootCrateOpenEvent event) {
         ILootCrate lootCrate = event.getLootCrate();

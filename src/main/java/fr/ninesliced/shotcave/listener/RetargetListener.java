@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityChangeTargetEvent;
 import fr.ninesliced.shotcave.api.object.entity.*;
@@ -11,7 +11,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 
-public class RetargetEvent implements Listener {
+public class RetargetListener implements Listener {
 
     @EventHandler
     public void onRetarget(EntityTargetLivingEntityEvent event) {

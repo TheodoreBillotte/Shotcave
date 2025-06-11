@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.manager.GameManager;
@@ -20,7 +20,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
-public class InventoryEvent implements Listener {
+public class InventoryListener implements Listener {
     @EventHandler
     public void uiMenuClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))

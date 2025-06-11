@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.event.armor.GameArmorUnequipEvent;
@@ -47,7 +47,7 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
-public class GamePlayerEvent implements Listener {
+public class GamePlayerListener implements Listener {
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();

@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.manager.GameManager;
@@ -13,7 +13,7 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 
-public class GhostEvent implements Listener {
+public class GhostListener implements Listener {
     private static boolean isGhost(Player player) {
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         return gamePlayer != null && gamePlayer.isDead();

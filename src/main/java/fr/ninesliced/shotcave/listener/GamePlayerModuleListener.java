@@ -1,11 +1,11 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.player.*;
 import fr.ninesliced.shotcave.tool.ModuleUtil;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-public class GamePlayerModuleEvent implements Listener {
+public class GamePlayerModuleListener implements Listener {
 
     @EventHandler
     public void onGamePlayerBuy(GamePlayerBuyEvent event) {

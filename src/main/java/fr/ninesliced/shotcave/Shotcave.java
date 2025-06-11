@@ -8,7 +8,7 @@ import fr.ninesliced.shotcave.api.manager.*;
 import fr.ninesliced.shotcave.command.*;
 import fr.ninesliced.shotcave.command.shotcave.CommandBuilder;
 import fr.ninesliced.shotcave.command.shotcave.ShotCaveCommand;
-import fr.ninesliced.shotcave.event.*;
+import fr.ninesliced.shotcave.listener.*;
 import fr.ninesliced.shotcave.game.GameStructure;
 import fr.ninesliced.shotcave.generation.Level;
 import fr.ninesliced.shotcave.generation.generator.Snake;
@@ -97,22 +97,22 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Objects.requireNonNull(getCommand("test")).setExecutor(new TestCommand());
 
         // EVENTS
-        pm.registerEvents(new BlockGameEvent(), this);
-        pm.registerEvents(new GamePlayerEvent(), this);
-        pm.registerEvents(new InventoryEvent(), this);
-        pm.registerEvents(new GhostEvent(), this);
-        pm.registerEvents(new LootCrateEvent(), this);
-        pm.registerEvents(new EntityEvent(), this);
-        pm.registerEvents(new WeaponEvent(), this);
-        pm.registerEvents(new ProjectileLandingEvent(), this);
-        pm.registerEvents(new TeleportEvent(), this);
-        pm.registerEvents(new RetargetEvent(), this);
-        pm.registerEvents(new ItemEvent(), this);
-        pm.registerEvents(new GameEntityModuleEvent(), this);
-        pm.registerEvents(new GamePlayerModuleEvent(), this);
-        pm.registerEvents(new GameBulletModuleEvent(), this);
-        pm.registerEvents(new GameLootCrateModuleEvent(), this);
-        pm.registerEvents(new ArmorSetEvent(), this);
+        pm.registerEvents(new BlockGameListener(), this);
+        pm.registerEvents(new GamePlayerListener(), this);
+        pm.registerEvents(new InventoryListener(), this);
+        pm.registerEvents(new GhostListener(), this);
+        pm.registerEvents(new LootCrateListener(), this);
+        pm.registerEvents(new EntityListener(), this);
+        pm.registerEvents(new WeaponListener(), this);
+        pm.registerEvents(new ProjectileLandingListener(), this);
+        pm.registerEvents(new TeleportListener(), this);
+        pm.registerEvents(new RetargetListener(), this);
+        pm.registerEvents(new ItemListener(), this);
+        pm.registerEvents(new GameEntityModuleListener(), this);
+        pm.registerEvents(new GamePlayerModuleListener(), this);
+        pm.registerEvents(new GameBulletModuleListener(), this);
+        pm.registerEvents(new GameLootCrateModuleListener(), this);
+        pm.registerEvents(new ArmorSetListener(), this);
 
         UIManager.load();
 

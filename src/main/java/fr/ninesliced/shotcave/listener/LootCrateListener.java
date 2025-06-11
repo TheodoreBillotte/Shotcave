@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
@@ -19,7 +19,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 
-public class LootCrateEvent implements Listener {
+public class LootCrateListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void opened(PlayerInteractEvent event) {

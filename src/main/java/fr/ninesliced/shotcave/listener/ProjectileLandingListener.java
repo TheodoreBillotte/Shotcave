@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
@@ -24,7 +24,7 @@ import org.bukkit.util.Vector;
 import java.util.Objects;
 
 
-public class ProjectileLandingEvent implements Listener {
+public class ProjectileLandingListener implements Listener {
 
     @EventHandler
     public void onProjectileHit(ProjectileHitEvent event) {

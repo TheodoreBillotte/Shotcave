@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.*;
@@ -6,7 +6,7 @@ import fr.ninesliced.shotcave.tool.ModuleUtil;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-public class GameEntityModuleEvent implements Listener {
+public class GameEntityModuleListener implements Listener {
 
     @EventHandler
     public void onGameEntitySpawn(GameEntitySpawnEvent event) {

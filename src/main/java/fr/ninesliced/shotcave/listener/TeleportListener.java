@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.manager.GameManager;
 import org.bukkit.entity.EntityType;
@@ -6,7 +6,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityTeleportEvent;
 
-public class TeleportEvent implements Listener {
+public class TeleportListener implements Listener {
     @EventHandler
     public void cancelEnemyTeleportation(EntityTeleportEvent event) {
         EntityType type = event.getEntity().getType();

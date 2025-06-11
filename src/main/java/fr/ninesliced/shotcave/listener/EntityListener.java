@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 
-public class EntityEvent implements Listener {
+public class EntityListener implements Listener {
 
     @EventHandler
     public void onArrowHit(EntityDamageByEntityEvent event) {

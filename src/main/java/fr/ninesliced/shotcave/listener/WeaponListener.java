@@ -1,4 +1,4 @@
-package fr.ninesliced.shotcave.event;
+package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletTravelEvent;
 import fr.ninesliced.shotcave.api.event.player.GamePlayerHitEvent;
@@ -26,7 +26,7 @@ import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Objects;
 
-public class WeaponEvent implements Listener {
+public class WeaponListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     public void shoot(PlayerInteractEvent event) {

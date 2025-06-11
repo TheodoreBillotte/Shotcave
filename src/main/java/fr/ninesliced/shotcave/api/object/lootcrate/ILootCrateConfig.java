@@ -1,15 +1,17 @@
 package fr.ninesliced.shotcave.api.object.lootcrate;
 
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
 import org.jetbrains.annotations.Nullable;
 
-public interface ILootCrateConfig {
+public interface ILootCrateConfig extends IModuleContainer {
 
       /////////////////////
      //     GETTERS     //
@@ -43,10 +45,14 @@ public interface ILootCrateConfig {
 
     /**
      * Opens the loot crate associated with the given block.
-     * @param block The block to open
-     * @param opener The LivingEntity opening this loot crate
+     *
+     * @param lootcrate The block to open
+     * @param opener    The LivingEntity opening this loot crate
+     * @param damage
+     * @param cause
+     * @param weapon
      */
-    void open(Block block, IGameEntity opener);
+    void open(ILootCrate lootcrate, IGameEntity opener, double damage, GameLootCrateOpenEvent.Cause cause, IWeaponObject weapon);
 
     /**
      * Creates a loot crate in the world at the given Location.

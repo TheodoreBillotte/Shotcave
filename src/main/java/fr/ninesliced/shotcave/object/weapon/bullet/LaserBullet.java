@@ -3,6 +3,7 @@ package fr.ninesliced.shotcave.object.weapon.bullet;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletExpireEvent;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletTravelEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -95,12 +96,12 @@ public class LaserBullet extends Bullet {
             }
         }
 
-        onRaytraceHit(blockResult, bulletLoc, shooter, entityResults, this);
+        this.onRaytraceHit(blockResult, bulletLoc, shooter, entityResults);
 
         Location endLocation = getBulletEndLocation(lastResult, bulletLoc, bulletDir, tickVelAmount);
         tickVelAmount = bulletLoc.distance(endLocation);
 
-        spawnParticlesLine(bulletLoc, bulletDir.clone(), tickVelAmount, particleProgress, this);
+        this.spawnParticlesLine(bulletLoc, bulletDir.clone(), tickVelAmount, particleProgress);
 
         bulletLoc.add(tickVelocity);
         particleProgress = (particleProgress + tickVelAmount) % gun.getParticleSpacing();
@@ -120,16 +121,16 @@ public class LaserBullet extends Bullet {
                 rayTraceResult.getHitPosition().toLocation(eyeLocation.getWorld());
     }
 
-    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist, Bullet bullet) {
-        spawnParticlesLine(startLoc, direction, maxDist, 0.0, bullet);
+    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist) {
+        spawnParticlesLine(startLoc, direction, maxDist, 0.0);
     }
 
-    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist, double startDist, Bullet bullet) {
+    public void spawnParticlesLine(Location startLoc, Vector direction, double maxDist, double startDist) {
         Location loc = startLoc.clone();
         Vector directionToAdd = direction.clone().multiply(this.particleSpacing);
         for (double m = startDist; m <= maxDist; m += this.particleSpacing) {
             distanceTravelled += this.particleSpacing;
-            GameBulletTravelEvent event = new GameBulletTravelEvent(bullet);
+            GameBulletTravelEvent event = new GameBulletTravelEvent(this);
             Bukkit.getPluginManager().callEvent(event);
 
             loc.add(directionToAdd);
@@ -154,7 +155,7 @@ public class LaserBullet extends Bullet {
         return new Particle.DustOptions(this.particleColor, this.particleSize);
     }
 
-    public void onRaytraceHit(@Nullable RayTraceResult blockResult, Location startLoc, IGameEntity shooter, List<RayTraceResult> entityResults, Bullet bullet) {
+    public void onRaytraceHit(@Nullable RayTraceResult blockResult, Location startLoc, IGameEntity shooter, List<RayTraceResult> entityResults) {
         World world = startLoc.getWorld();
         if (world == null)
             return;
@@ -168,7 +169,7 @@ public class LaserBullet extends Bullet {
                 // Hit block
                 ILootCrate lootCrate = shooter.getGame().getLootCrate(hitBlock);
                 if (lootCrate != null)
-                    lootCrate.open(shooter);
+                    lootCrate.open(shooter, damage, GameLootCrateOpenEvent.Cause.LASER, weapon);
 
                 // Particles & sounds
                 world.spawnParticle(Particle.FALLING_DUST, hitLocation, 8, 0, 0, 0,
@@ -176,7 +177,7 @@ public class LaserBullet extends Bullet {
                 Sound hitSound = hitBlock.getBlockData().getSoundGroup().getBreakSound();
                 world.playSound(hitLocation, hitSound, 0.8f, 1f);
 
-                hitEvent = new GameBulletHitEvent(bullet, null, hitBlock);
+                hitEvent = new GameBulletHitEvent(this, null, hitBlock);
                 Bukkit.getPluginManager().callEvent(hitEvent);
             }
         }
@@ -189,12 +190,10 @@ public class LaserBullet extends Bullet {
                 continue;
 
             IGameEntity gameEntity = GameManager.getInstance().getGameEntity(entity);
-            hitEvent = new GameBulletHitEvent(bullet, gameEntity, null);
-            Bukkit.getPluginManager().callEvent(hitEvent);
 
             // Hit entity
             if (gameEntity instanceof IGameLivingEntity livingTarget)
-                weapon.hit(shooter, livingTarget, hitLocation);
+                this.hit(livingTarget, hitLocation);
             else
                 entity.remove();
         }

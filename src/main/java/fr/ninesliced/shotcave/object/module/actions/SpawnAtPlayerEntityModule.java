@@ -8,6 +8,7 @@ import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.tool.GameUtil;
+import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
@@ -41,14 +42,10 @@ public class SpawnAtPlayerEntityModule extends GameAction {
         if (mob == null)
             return;
 
-        Location location;
-        boolean isBoss = false;
-        if (object instanceof IGameEntity entity) {
-            location = entity.getEntity().getLocation();
-            isBoss = entity.isBoss();
-        } else if (object instanceof IBullet bullet)
-            location = bullet.getLocation();
-        else
+        Location location = ModuleUtil.getLocationFromEvent(event);
+        boolean isBoss = ModuleUtil.getIsBossFromEvent(event);
+
+        if (location == null)
             return;
 
         IGameAlly nearbyAlly = GameUtil.getNearestAttackableAlly(location, range.get(variablesPackage));

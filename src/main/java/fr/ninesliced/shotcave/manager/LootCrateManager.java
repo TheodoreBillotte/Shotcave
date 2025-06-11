@@ -5,6 +5,7 @@ import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrateConfig;
 import fr.ninesliced.shotcave.object.lootcrate.BeehiveLootCrateConfig;
 import fr.ninesliced.shotcave.object.lootcrate.BlockLootCrateConfig;
 import fr.ninesliced.shotcave.object.lootcrate.EnemyLootCrateConfig;
+import fr.ninesliced.shotcave.object.lootcrate.LootCrateConfig;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -37,17 +38,18 @@ public class LootCrateManager implements ILootCrateManager {
         lootCrateConfigs.clear();
         for (String id : config.getKeys(false)) {
             ConfigurationSection configurationSection = Objects.requireNonNull(config.getConfigurationSection(id));
-            String crateType = configurationSection.getString("crate-type", "NORMAL");
+//            String crateType = configurationSection.getString("crate-type", "NORMAL");
             lootCrateConfigs.add(
-                    switch (crateType) {
-                        case "NORMAL" -> new BlockLootCrateConfig(configurationSection);
-                        case "ENEMY" -> new EnemyLootCrateConfig(configurationSection);
-                        case "BEEHIVE" -> new BeehiveLootCrateConfig(configurationSection);
-                        default -> {
-                            LoggerUtil.warning("LootCrateManager.load: loot crate '" + id + "' was provided invalid crate-type: '" + crateType + "'");
-                            yield new BlockLootCrateConfig(configurationSection);
-                        }
-                    }
+                    new LootCrateConfig(configurationSection)
+//                    switch (crateType) {
+//                        case "NORMAL" -> new BlockLootCrateConfig(configurationSection);
+//                        case "ENEMY" -> new EnemyLootCrateConfig(configurationSection);
+//                        case "BEEHIVE" -> new BeehiveLootCrateConfig(configurationSection);
+//                        default -> {
+//                            LoggerUtil.warning("LootCrateManager.load: loot crate '" + id + "' was provided invalid crate-type: '" + crateType + "'");
+//                            yield new BlockLootCrateConfig(configurationSection);
+//                        }
+//                    }
             );
         }
         LoggerUtil.info("loaded " + lootCrateConfigs.size() + " loot crates");

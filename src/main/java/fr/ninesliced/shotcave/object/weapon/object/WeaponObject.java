@@ -153,10 +153,7 @@ public abstract class WeaponObject extends GameObject implements IWeaponObject {
     }
 
     public void hit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
-        double damageVal = this.computeExtraDamage(damager);
-        victim.damage(damager, damageVal, DamageReason.RAYCAST, hitLocation, this);
 
-        this.onHit(damager, victim, hitLocation);
     }
 
     public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {

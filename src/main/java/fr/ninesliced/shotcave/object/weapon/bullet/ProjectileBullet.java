@@ -3,6 +3,7 @@ package fr.ninesliced.shotcave.object.weapon.bullet;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletTravelEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IGun;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
 import fr.ninesliced.shotcave.manager.BulletManager;
@@ -80,7 +81,6 @@ public class ProjectileBullet extends Bullet {
         projectileEntity.setShooter((ProjectileSource) shooter.getEntity());
 
         double damage = weapon.computeExtraDamage(shooter);
-        dataContainer.setDouble("damage", damage);
 
         return projectileEntity;
     }

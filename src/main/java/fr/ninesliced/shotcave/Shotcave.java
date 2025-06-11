@@ -25,6 +25,7 @@ import fr.ninesliced.shotcave.object.module.actions.entity.*;
 import fr.ninesliced.shotcave.object.module.branches.*;
 import fr.ninesliced.shotcave.object.module.events.bullet.*;
 import fr.ninesliced.shotcave.object.module.events.entity.*;
+import fr.ninesliced.shotcave.object.module.events.lootcrate.OnLootCrateOpenModule;
 import fr.ninesliced.shotcave.object.module.events.player.*;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.translation.Text;
@@ -110,6 +111,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         pm.registerEvents(new GameEntityModuleEvent(), this);
         pm.registerEvents(new GamePlayerModuleEvent(), this);
         pm.registerEvents(new GameBulletModuleEvent(), this);
+        pm.registerEvents(new GameLootCrateModuleEvent(), this);
         pm.registerEvents(new ArmorSetEvent(), this);
 
         UIManager.load();
@@ -196,6 +198,9 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("on-hit-block", OnHitBlockBulletModule.class);
         manager.addModule("on-shoot", OnShootBulletModule.class);
         manager.addModule("on-expire", OnExpireBulletModule.class);
+
+        // LOOTCRATE EVENTS
+        manager.addModule("on-open", OnLootCrateOpenModule.class);
 
         // UTILS
         manager.addModule("var", VariableEntityModule.class);

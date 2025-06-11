@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.game.util;
 
 import fr.ninesliced.shotcave.api.chemistry.Element;
+import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
@@ -8,8 +9,10 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.module.IGameAction;
+import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.tool.EntityUtil;
+import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
@@ -201,6 +204,9 @@ public class PlayerMobConfig implements IMobConfig {
     public <T extends IUpdateModule> List<T> getUpdateModules(Class<T> clazz) {
         return List.of();
     }
+
+    @Override
+    public void actions(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {}
 
     @Override
     public List<IGameAction> getModules() {

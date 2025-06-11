@@ -1,9 +1,11 @@
 package fr.ninesliced.shotcave.object.lootcrate;
 
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.object.GameObject;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import org.bukkit.block.Block;
@@ -27,8 +29,8 @@ public class LootCrate extends GameObject implements ILootCrate {
     }
 
     @Override
-    public void open(IGameEntity opener) {
-        this.getConfig().open(this.getBlock(), opener);
+    public void open(IGameEntity opener, double damage, GameLootCrateOpenEvent.Cause cause, IWeaponObject weapon) {
+        this.getConfig().open(this, opener, damage, cause, weapon);
     }
 
     @Override

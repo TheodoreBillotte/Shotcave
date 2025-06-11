@@ -1,12 +1,20 @@
 package fr.ninesliced.shotcave.object.weapon.bullet;
 
+import fr.ninesliced.shotcave.api.chemistry.Element;
+import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
+import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.api.object.weapons.IGunObject;
+import fr.ninesliced.shotcave.manager.ArmorManager;
+import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.GameObject;
 import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.variables.ContextVariables;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.util.Vector;
@@ -20,6 +28,7 @@ public abstract class Bullet extends GameObject implements IBullet {
     protected final BulletConfig bulletConfig;
     protected final IGameEntity shooter;
     private final ContextVariables context;
+    protected double damage;
 
     protected double distanceTravelled = 0.0;
     protected double particleProgress = 0.25; // minium distance for particle to spawn
@@ -31,6 +40,7 @@ public abstract class Bullet extends GameObject implements IBullet {
         this.bulletLoc = bulletLoc.clone();
         this.bulletDir = bulletDir.clone();
         this.bulletConfig = weapon.getGun().getBulletConfig();
+        this.damage = weapon.computeExtraDamage(shooter);
         this.weapon = weapon;
         this.shooter = shooter;
 
@@ -63,6 +73,43 @@ public abstract class Bullet extends GameObject implements IBullet {
         contextVariables.setDouble(id + "_dir_z", bulletDir::getZ, bulletDir::setZ);
 
         contextVariables.setDouble(id + "_distance", () -> distanceTravelled, (v) -> distanceTravelled = v);
+        contextVariables.setDouble(id + "_damage", () -> damage, (v) -> damage = v);
+    }
+
+    public void hit(IGameEntity victim, Location hitLocation) {
+        DamageReason reason = this instanceof LaserBullet ? DamageReason.RAYCAST : DamageReason.PROJECTILE;
+
+        GameBulletHitEvent hitEvent = new GameBulletHitEvent(this, victim, null);
+        Bukkit.getPluginManager().callEvent(hitEvent);
+
+        if (!(victim instanceof IGameLivingEntity livingVictim))
+            return;
+
+        livingVictim.damage(shooter, damage, DamageReason.RAYCAST, hitLocation, this.weapon);
+
+        this.applyEffectsToVictim(livingVictim);
+        this.applyElementInteractions(livingVictim);
+    }
+
+    protected void applyEffectsToVictim(IGameLivingEntity victim) {
+        if (victim == null)
+            return;
+
+        double durationBonus = shooter instanceof IGameLivingEntity living ? ArmorManager.getInstance().getEffectDurationBonus(living) : 1;
+        for (GameEffectParameters effectParam: this.weapon.getEffects()) {
+            double duration = effectParam.durationTicks() * durationBonus;
+            victim.applyEffect(effectParam, (int) duration);
+        }
+    }
+
+    protected void applyElementInteractions(IGameLivingEntity victim) {
+        if (victim == null) return;
+
+        victim.forAllTotalElements((victimElement) -> {
+            for (Element myElement : this.weapon.getElements()) {
+                ChemistryManager.getInstance().applyReaction(victim, victimElement, myElement);
+            }
+        });
     }
 
     public abstract boolean move();
@@ -89,6 +136,10 @@ public abstract class Bullet extends GameObject implements IBullet {
 
     public double getDistanceTravelled() {
         return distanceTravelled;
+    }
+
+    public double getDamage() {
+        return damage;
     }
 
     public double getParticleProgress() {

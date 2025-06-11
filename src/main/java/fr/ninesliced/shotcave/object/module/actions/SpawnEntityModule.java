@@ -3,11 +3,13 @@ package fr.ninesliced.shotcave.object.module.actions;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
+import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.BooleanResult;
@@ -40,17 +42,12 @@ public class SpawnEntityModule extends GameAction {
         if (mobToSpawn == null)
             return;
 
-        Location location;
-        boolean isBoss = false;
-        IGameEntity summoner;
-        if (event instanceof GameEntityEvent entityEvent) {
-            location = entityEvent.getGameEntity().getEntity().getLocation();
-            isBoss = entityEvent.getGameEntity().isBoss();
-            summoner = entityEvent.getGameEntity();
-        } else if (event instanceof GameBulletEvent bulletEvent) {
-            location = bulletEvent.getBullet().getLocation();
-            summoner = bulletEvent.getBullet().getShooter();
-        } else return;
+        Location location = ModuleUtil.getLocationFromEvent(event);
+        boolean isBoss = ModuleUtil.getIsBossFromEvent(event);
+        IGameEntity summoner = ModuleUtil.getEntityFromEvent(event);
+
+        if (location == null || summoner == null)
+            return;
 
         int amount = this.amount.get(variablesPackage);
         boolean isSpawnedImportant = this.isSpawnedImportant.get(variablesPackage);

@@ -159,12 +159,6 @@ public abstract class GunObject extends WeaponObject implements IGunObject {
     @Override
     public abstract void shootBullet(IGameEntity shooter, Location location, Vector direction);
 
-    @Override
-    public void onHit(IGameEntity damager, IGameLivingEntity victim, Location hitLocation) {
-        this.applyEffectsToVictim(damager, victim);
-        this.applyElementInteractions(damager, victim);
-    }
-
     protected double getArmorDamageBoost(IGameLivingEntity shooter) {
         return ArmorManager.getInstance().getBulletDamage(shooter);
     }

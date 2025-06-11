@@ -40,7 +40,6 @@ barrel:
 
 beehive:
   block: BEE_NEST
-  crate-type: BEEHIVE
   loot-id: beehive-loot
   enemy:
     id: BeeSmall
@@ -51,14 +50,20 @@ beehive:
       volume: 1
       pitch: 1
       random-offset: 0.2
+  modules:
+    on-open:
+      spawn:
+        mob-id: BeeSmall
+        number: 3~5
 
 snifferegg:
-#  block: SNIFFER_EGG
-  block: BARREL
+  build-block: BARREL
+  block: SNIFFER_EGG
+#  block: BARREL
   loot-id: snifferegg
   sound:
     break:
       name: ENTITY_ZOMBIE_BREAK_WOODEN_DOOR
       volume: 1
       pitch: 1
-      random-offset: 0.2 
+      random-offset: 0.2

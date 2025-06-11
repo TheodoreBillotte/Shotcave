@@ -1,16 +1,21 @@
 package fr.ninesliced.shotcave.tool;
 
+import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.IGameAction;
 import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
+import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
+import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.entity.GameLivingEntity;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
+import org.bukkit.Location;
 import org.bukkit.block.Block;
 
 public class ModuleUtil {
@@ -22,11 +27,9 @@ public class ModuleUtil {
     public static <T extends GameEvent> void callEntityModuleEvent(T event, IGameConfigurableEntity gameEntity) {
         VariablesPackage variables = new VariablesPackage(gameEntity);
 
-        variables.pushLocalVariable(gameEntity.getContextVariables());
         gameEntity.getMobConfig().getModules().forEach(
                 module -> module.action(event, variables, gameEntity)
         );
-        variables.popLocalVariable();
 
         ArmorManager.getInstance().getFullArmor(gameEntity).forEach(
                 armor -> {
@@ -110,5 +113,44 @@ public class ModuleUtil {
         ContextVariables variables = new ContextVariables();
         hitEntity.setVariables(variables, entity);
         return variables;
+    }
+
+    public static Location getLocationFromEvent(GameEvent event) {
+        return switch (event) {
+            case GameEntityEvent entityEvent -> entityEvent.getGameEntity().getEntity().getLocation();
+            case GameBulletEvent bulletEvent -> bulletEvent.getBullet().getLocation();
+            case GameLootCrateOpenEvent openEvent -> openEvent.getLootCrate().getBlock().getLocation();
+            case null, default -> null;
+        };
+    }
+
+    public static IGameEntity getEntityFromEvent(GameEvent event) {
+        return switch (event) {
+            case GameEntityEvent entityEvent -> entityEvent.getGameEntity();
+            case GameBulletEvent bulletEvent -> bulletEvent.getBullet().getShooter();
+            case GameLootCrateOpenEvent openEvent -> openEvent.getOpener();
+            case null, default -> null;
+        };
+    }
+
+    public static IWeaponObject getWeaponFromEvent(GameEvent event) {
+        return switch (event) {
+            case GameBulletEvent bulletEvent -> bulletEvent.getBullet().getWeapon();
+            case GameLootCrateOpenEvent openEvent -> openEvent.getWeapon();
+            case GameEntityEvent entityEvent -> {
+                IGameEntity damager = entityEvent.getGameEntity();
+                if (!(damager instanceof IGameLivingEntity damagerEntity)) {
+                    yield null;
+                }
+                yield WeaponManager.getInstance().getWeapon(damagerEntity);
+            }
+            case null, default -> null;
+        };
+    }
+
+    public static boolean getIsBossFromEvent(GameEvent event) {
+        if (event instanceof GameEntityEvent entityEvent)
+            return entityEvent.getGameEntity().isBoss();
+        return false;
     }
 }

@@ -6,6 +6,7 @@ import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
+import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.LootTableContainerResult;
@@ -26,13 +27,7 @@ public class DropEntityModule extends GameAction {
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
-        Location location;
-        if (event instanceof GameEntityEvent entityEvent)
-            location = entityEvent.getGameEntity().getEntity().getLocation();
-        else if (event instanceof GameBulletEvent bulletEvent)
-            location = bulletEvent.getBullet().getLocation();
-        else
-            return;
+        Location location = ModuleUtil.getLocationFromEvent(event);
 
         ILootTableContainer lootEntry = lootID.get(variablesPackage);
         if (lootEntry == null)

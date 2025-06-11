@@ -5,6 +5,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
+import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.FloatResult;
@@ -42,15 +43,9 @@ public class SoundEntityModule extends GameAction {
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
-        Location location;
-        if (object instanceof IGameEntity entity)
-            location = entity.getEntity().getLocation();
-        else if (object instanceof Bullet bullet)
-            location = bullet.getLocation();
-        else
-            return;
+        Location location = ModuleUtil.getLocationFromEvent(event);
 
-        if (location.getWorld() == null)
+        if (location == null || location.getWorld() == null)
             return;
 
         Sound sound = this.sound.get(variablesPackage);

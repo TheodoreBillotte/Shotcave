@@ -5,6 +5,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
+import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.IntResult;
@@ -41,15 +42,9 @@ public class ParticleEntityModule extends GameAction {
         if (particle == null)
             return;
 
-        Location currLocation;
-        if (object instanceof IGameEntity entity)
-            currLocation = entity.getEntity().getLocation();
-        else if (object instanceof IBullet bullet)
-            currLocation = bullet.getLocation();
-        else
-            return;
+        Location currLocation = ModuleUtil.getLocationFromEvent(event);
 
-        if (currLocation.getWorld() == null)
+        if (currLocation == null || currLocation.getWorld() == null)
             return;
 
         Vector3f location = this.location.get(variablesPackage);

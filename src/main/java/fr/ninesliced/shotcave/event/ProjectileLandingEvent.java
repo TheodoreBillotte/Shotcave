@@ -2,18 +2,15 @@ package fr.ninesliced.shotcave.event;
 
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
-import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.BulletManager;
 import fr.ninesliced.shotcave.manager.GameManager;
-import fr.ninesliced.shotcave.manager.MobConfigManager;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -32,6 +29,30 @@ public class ProjectileLandingEvent implements Listener {
     @EventHandler
     public void onProjectileHit(ProjectileHitEvent event) {
         Projectile projectileEntity = event.getEntity();
+        DataContainer projData = new DataContainer(projectileEntity);
+
+        // Only shulkers or entity that shoot projectiles can contains damage
+        // Use another logic because shulkers don't use bullets, because they are not weapons
+        if (projData.containsDouble("damage")) {
+            LivingEntity shooter = null;
+            if (projectileEntity.getShooter() instanceof LivingEntity entity)
+                shooter = entity;
+            IGameEntity shooterGameEnt = GameManager.getInstance().getGameEntity(shooter);
+            if (shooterGameEnt == null)
+                return;
+
+            Entity hitEntity = event.getHitEntity();
+            Location location = projectileEntity.getLocation();
+            IGameEntity hitGameEnt = GameManager.getInstance().getGameEntity(hitEntity);
+            if (!(hitGameEnt instanceof IGameLivingEntity hitLivingGameEnt)
+                    || !hitLivingGameEnt.isDamageInteractionLegal(shooterGameEnt, location))
+                return;
+
+            double damage = projData.getDouble("damage");
+
+            hitLivingGameEnt.damage(shooterGameEnt, damage, DamageReason.PROJECTILE, location);
+        }
+
         IBullet bullet = BulletManager.getInstance().getBullet(projectileEntity.getUniqueId());
 
         if (bullet == null)
@@ -54,53 +75,28 @@ public class ProjectileLandingEvent implements Listener {
             IGame game = shooterGameEnt.getGame();
             ILootCrate lootCrate = game.getLootCrate(block);
             if (lootCrate != null) {
-                lootCrate.open(shooterGameEnt);
+                IWeaponObject weapon = null;
+                if (bullet.getWeapon() instanceof IWeaponObject weaponObject)
+                    weapon = weaponObject;
+
+                lootCrate.open(shooterGameEnt, bullet.getDamage(), GameLootCrateOpenEvent.Cause.PROJECTILE, weapon);
             }
 
             hitEvent = new GameBulletHitEvent(bullet, null, block);
             Bukkit.getPluginManager().callEvent(hitEvent);
         }
 
-        DataContainer projData = new DataContainer(projectileEntity);
-
         // Sanity checks
-        if (!projData.getString("type", "").equals("projectile")) return;
-
-        if (projData.containsDouble("damage")) {
-            double damage = projData.getDouble("damage");
-            Entity hitEntity = event.getHitEntity();
-            IGameEntity hitGameEnt = GameManager.getInstance().getGameEntity(hitEntity);
-
-            if (hitGameEnt == null)
-                return;
-
-            hitEvent = new GameBulletHitEvent(bullet, hitGameEnt, null);
-            Bukkit.getPluginManager().callEvent(hitEvent);
-
-            if (hitGameEnt instanceof IGameLivingEntity hitLivingGameEnt) {
-                if (hitLivingGameEnt.isDamageInteractionLegal(shooterGameEnt, location)) {
-                    hitLivingGameEnt.damage(shooterGameEnt, damage, DamageReason.PROJECTILE, location);
-
-                    IWeaponObject sourceWeapon = bullet.getWeapon();
-                    if (sourceWeapon != null)
-                        sourceWeapon.onHit(shooterGameEnt, hitLivingGameEnt, location);
-                }
-            }
-        }
-
-        if (!projData.containsString("summon-mob"))
+        if (!projData.getString("type", "").equals("projectile"))
             return;
 
-        IMobConfig enemy = MobConfigManager.getInstance().getMobConfig(projData.getString("summon-mob"));
-        Player player = shooter instanceof Player ? (Player) shooter : null;
 
-        if (player == null || enemy == null)
+        Entity hitEntity = event.getHitEntity();
+        IGameEntity hitGameEnt = GameManager.getInstance().getGameEntity(hitEntity);
+        if (!(hitGameEnt instanceof IGameLivingEntity hitLivingGameEnt)
+                || !hitLivingGameEnt.isDamageInteractionLegal(shooterGameEnt, location))
             return;
 
-        IGameConfigurableEntity ally = enemy.spawn(location, shooterGameEnt.getGame(), shooterGameEnt);
-
-        if (ally != null && ally.getEntity() instanceof Tameable tameable)
-            tameable.setOwner(player);
-        projectileEntity.remove();
+        bullet.hit(hitGameEnt, location);
     }
 }

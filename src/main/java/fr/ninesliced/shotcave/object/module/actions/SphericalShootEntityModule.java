@@ -3,6 +3,7 @@ package fr.ninesliced.shotcave.object.module.actions;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.object.IGameObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -13,6 +14,7 @@ import fr.ninesliced.shotcave.object.weapon.config.Gun;
 import fr.ninesliced.shotcave.object.weapon.config.LaserGun;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.GameUtil;
+import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.DoubleResult;
@@ -46,19 +48,10 @@ public class SphericalShootEntityModule extends GameAction {
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
-        Location location;
-        IGameEntity shooter;
+        Location location = ModuleUtil.getLocationFromEvent(event);
+        IGameEntity shooter = ModuleUtil.getEntityFromEvent(event);
 
-        if (event instanceof GameEntityEvent entityEvent) {
-            if (entityEvent.getGameEntity().getEntity() instanceof Mob mob)
-                location = mob.getEyeLocation();
-            else
-                location = entityEvent.getGameEntity().getEntity().getLocation();
-            shooter = entityEvent.getGameEntity();
-        } else if (event instanceof GameBulletEvent bulletEvent) {
-            location = bulletEvent.getBullet().getLocation();
-            shooter = bulletEvent.getBullet().getShooter();
-        } else
+        if (location == null || shooter == null)
             return;
 
         Gun gun = (Gun) weapon.get(variablesPackage);

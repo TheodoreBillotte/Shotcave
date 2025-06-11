@@ -31,7 +31,7 @@ public class OnOpenCratePlayerModule extends GameAction {
 
         ContextVariables contextVariables = new ContextVariables();
 
-        contextVariables.setString("event_crate_id", crateEvent.getLootCrate().getConfig().getId());
+        crateEvent.getLootCrate().setVariables(contextVariables, "event_crate");
         contextVariables.setString("event_loot_table_id", crateEvent.getLootCrate().getConfig().getLootTableId());
 
         variablesPackage.pushLocalVariable(contextVariables);

@@ -10,6 +10,7 @@ import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.Ricochet;
+import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.*;
@@ -41,18 +42,11 @@ public class RicochetModule extends GameAction {
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
-        IGameEntity damager;
-        IWeaponObject weapon;
-        if (object instanceof IBullet bullet) {
-            damager = bullet.getShooter();
-            weapon = bullet.getWeapon();
-        } else if (event instanceof GameEntityEvent entityEvent) {
-            damager = entityEvent.getGameEntity();
-            if (!(damager instanceof IGameLivingEntity damagerEntity))
-                return;
+        IGameEntity damager = ModuleUtil.getEntityFromEvent(event);
+        IWeaponObject weapon = ModuleUtil.getWeaponFromEvent(event);
 
-            weapon = WeaponManager.getInstance().getWeapon(damagerEntity);
-        } else return;
+        if (damager == null || weapon == null)
+            return;
 
         IGameEntity victim = this.victim.get(event.getGame(), variablesPackage);
         if (victim == null)

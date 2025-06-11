@@ -31,6 +31,7 @@ public class ModuleManager implements IGameModuleManager {
         loadModules(ArmorManager.getInstance().getArmorSetSteps());
         loadModules(WeaponManager.getInstance().getWeapons());
         loadModules(BulletManager.getInstance().getBulletConfigs());
+        loadModules(LootCrateManager.getInstance().getLootCrateConfigs());
         LoggerUtil.info("loaded " + modules.size() + " modules");
     }
 

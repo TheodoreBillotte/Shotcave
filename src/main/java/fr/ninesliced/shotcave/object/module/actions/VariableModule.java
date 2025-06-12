@@ -8,11 +8,11 @@ import fr.ninesliced.shotcave.variables.VariableValue;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.StringResult;
 
-public class VariableEntityModule extends GameAction {
+public class VariableModule extends GameAction {
     private StringResult name;
     private StringResult value;
 
-    public VariableEntityModule(ConfigurationContext section) {
+    public VariableModule(ConfigurationContext section) {
         super(section);
     }
 

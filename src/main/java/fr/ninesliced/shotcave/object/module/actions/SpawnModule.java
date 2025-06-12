@@ -1,14 +1,10 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
-import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -17,13 +13,13 @@ import fr.ninesliced.shotcave.variables.types.IntResult;
 import fr.ninesliced.shotcave.variables.types.MobConfigResult;
 import org.bukkit.Location;
 
-public class SpawnEntityModule extends GameAction {
+public class SpawnModule extends GameAction {
 
     private MobConfigResult mobToSpawn;
     private IntResult amount;
     private BooleanResult isSpawnedImportant;
 
-    public SpawnEntityModule(ConfigurationContext section) {
+    public SpawnModule(ConfigurationContext section) {
         super(section);
     }
 

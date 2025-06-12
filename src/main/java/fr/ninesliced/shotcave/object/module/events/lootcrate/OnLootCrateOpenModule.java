@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.object.module.events.lootcrate;
 
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateDamagedEvent;
 import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
@@ -31,9 +32,7 @@ public class OnLootCrateOpenModule extends GameAction {
 
         ContextVariables contextVariables = new ContextVariables();
         openEvent.getOpener().setVariables(contextVariables, "opener");
-        contextVariables.setDouble("event_damage", openEvent::getDamage, openEvent::setDamage);
-        contextVariables.setString("event_cause", () -> openEvent.getCause().toString(), null);
-        contextVariables.setBoolean("event_cancelled", openEvent::isCancelled, openEvent::setCancelled);
+        contextVariables.setBoolean("event_cancel", openEvent::isCancelled, openEvent::setCancelled);
         contextVariables.setBoolean("event_should_loot", openEvent::shouldLoot, openEvent::setLoot);
 
         variablesPackage.pushLocalVariable(contextVariables);

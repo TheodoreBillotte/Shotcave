@@ -1,6 +1,6 @@
 package fr.ninesliced.shotcave.object.lootcrate;
 
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateDamagedEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
@@ -26,10 +26,12 @@ public class LootCrateConfig extends ModuleContainer implements ILootCrateConfig
     private final LootTableContainer lootTable;
     protected final SoundPlayer breakSoundPlayer;
     private final ConfigurationSection section;
+    private final double health;
 
     public LootCrateConfig(ConfigurationSection section) {
         this.id = section.getName();
         this.blockMaterial = Material.getMaterial(section.getString("block", "MAGENTA_GLAZED_TERRACOTTA"));
+        this.health = section.getDouble("health", 0.0);
         this.section = section;
 
         if (section.contains("loot-id")) {
@@ -48,18 +50,12 @@ public class LootCrateConfig extends ModuleContainer implements ILootCrateConfig
         }
     }
 
-    public void open(ILootCrate lootcrate, IGameEntity opener, double damage, GameLootCrateOpenEvent.Cause cause, IWeaponObject weapon) {
-        GameLootCrateOpenEvent event = new GameLootCrateOpenEvent(opener.getGame(), lootcrate, opener, damage, cause, weapon);
-        Bukkit.getPluginManager().callEvent(event);
-
-        if (event.isCancelled())
-            return;
-
+    public void open(ILootCrate lootcrate, IGameEntity opener, double damage, GameLootCrateDamagedEvent.Cause cause, IWeaponObject weapon, boolean shouldLoot) {
         Block lootBlock = lootcrate.getBlock();
         breakBlock(opener.getGame(), lootBlock);
         this.breakSoundPlayer.play(lootBlock.getLocation());
 
-        if (!event.shouldLoot())
+        if (!shouldLoot)
             return;
 
         LootTableContainer lootTable = this.getLootTable();
@@ -83,7 +79,7 @@ public class LootCrateConfig extends ModuleContainer implements ILootCrateConfig
         game.registerLootCrate(new LootCrate(game, this, block, level), block, level);
     }
 
-    protected void breakBlock(IGame game, Block block) {
+    public void breakBlock(IGame game, Block block) {
         game.removeLootCrate(block);
 
         block.setType(Material.AIR);

@@ -22,6 +22,7 @@ import fr.ninesliced.shotcave.object.module.actions.*;
 import fr.ninesliced.shotcave.object.module.actions.bullet.HSVBulletModule;
 import fr.ninesliced.shotcave.object.module.actions.bullet.RGBBulletModule;
 import fr.ninesliced.shotcave.object.module.actions.entity.*;
+import fr.ninesliced.shotcave.object.module.actions.lootcrate.OpenLootCrateModule;
 import fr.ninesliced.shotcave.object.module.branches.*;
 import fr.ninesliced.shotcave.object.module.events.bullet.*;
 import fr.ninesliced.shotcave.object.module.events.entity.*;
@@ -165,6 +166,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("if", IfEntityModule.class);
         manager.addModule("for", ForModule.class);
         manager.addModule("while", WhileEntityModule.class);
+        manager.addModule("random", RandomEntityModule.class);
+        manager.addModule("delay", DelayEntityModule.class);
 
         // EVENTS
         // ENTITY EVENTS
@@ -203,26 +206,25 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("on-open", OnLootCrateOpenModule.class);
 
         // UTILS
-        manager.addModule("var", VariableEntityModule.class);
-        manager.addModule("random", RandomEntityModule.class);
-        manager.addModule("delay", DelayEntityModule.class);
+        manager.addModule("var", VariableModule.class);
         manager.addModule("size", SizeEntityModule.class);
         manager.addModule("color", ColorableEntityModule.class);
         manager.addModule("bee", BeeEntityModule.class);
         manager.addModule("block-display", BlockDisplayEntityModule.class);
         manager.addModule("item-display", ItemDisplayEntityModule.class);
-        manager.addModule("drop", DropEntityModule.class);
-        manager.addModule("remove", RemoveEntityModule.class);
+        manager.addModule("drop", DropModule.class);
+        manager.addModule("remove", RemoveModule.class);
         manager.addModule("kill", KillEntityModule.class);
         manager.addModule("heal", HealEntityModule.class);
         manager.addModule("damage", DamageEntityModule.class);
-        manager.addModule("explosion", ExplosionEntityModule.class);
-        manager.addModule("sound", SoundEntityModule.class);
+        manager.addModule("explosion", ExplosionModule.class);
+        manager.addModule("sound", SoundModule.class);
         manager.addModule("on-ground", OnGroundEntityModule.class);
         manager.addModule("following-block-display", FollowingBlockDisplayEntityModule.class);
         manager.addModule("hsv", HSVBulletModule.class);
         manager.addModule("rgb", RGBBulletModule.class);
         manager.addModule("ricochet", RicochetModule.class);
+        manager.addModule("open", OpenLootCrateModule.class);
 
         // SKILLS
         manager.addModule("explosive", ExplosiveEntityModule.class);
@@ -230,19 +232,19 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("metamorphosis", MetamorphosisEntityModule.class);
         manager.addModule("fire-trail", FireTrailEntityModule.class);
         manager.addModule("leap", LeapEntityModule.class);
-        manager.addModule("shoot", ShootEntityModule.class);
-        manager.addModule("circular-shoot", CircularShootEntityModule.class);
-        manager.addModule("spherical-shoot", SphericalShootEntityModule.class);
-        manager.addModule("spawn", SpawnEntityModule.class);
-        manager.addModule("player-spawn", SpawnAtPlayerEntityModule.class);
+        manager.addModule("shoot", ShootModule.class);
+        manager.addModule("circular-shoot", CircularShootModule.class);
+        manager.addModule("spherical-shoot", SphericalShootModule.class);
+        manager.addModule("spawn", SpawnModule.class);
+        manager.addModule("player-spawn", SpawnAtPlayerModule.class);
         manager.addModule("cloud", CloudEntityModule.class);
-        manager.addModule("particle", ParticleEntityModule.class);
+        manager.addModule("particle", ParticleModule.class);
         manager.addModule("effect", EffectEntityModule.class);
         manager.addModule("lifespan", LifespanEntityModule.class);
         manager.addModule("speed", SpeedEntityModule.class);
         manager.addModule("equipment", EquipmentEntityModule.class);
         manager.addModule("adaptive", AdaptiveEntityModule.class);
-        manager.addModule("broadcast", BroadcastEntityModule.class);
+        manager.addModule("broadcast", BroadcastModule.class);
         manager.addModule("boss-room-water-level", BossRoomWaterLevelEntityModule.class);
         manager.addModule("external-call", ExternalCallEntityModule.class);
 

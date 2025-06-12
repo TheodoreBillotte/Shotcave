@@ -1,10 +1,8 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
-import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
-import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -15,14 +13,14 @@ import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.joml.Vector3f;
 
-public class ParticleEntityModule extends GameAction {
+public class ParticleModule extends GameAction {
     private ParticleResult particle;
     private Vector3fResult location;
     private Vector3fResult offset;
     private IntResult extra;
     private IntResult count;
 
-    public ParticleEntityModule(ConfigurationContext section) {
+    public ParticleModule(ConfigurationContext section) {
         super(section);
     }
 

@@ -7,21 +7,15 @@ import org.bukkit.event.Cancellable;
 
 public class GamePlayerOpenLootCrateEvent extends GamePlayerEvent implements Cancellable {
     private final ILootCrate lootCrate;
-    private final Block block;
     private boolean cancel = false;
 
-    public GamePlayerOpenLootCrateEvent(IGamePlayer gamePlayer, ILootCrate lootCrate, Block block) {
+    public GamePlayerOpenLootCrateEvent(IGamePlayer gamePlayer, ILootCrate lootCrate) {
         super(gamePlayer);
         this.lootCrate = lootCrate;
-        this.block = block;
     }
 
     public ILootCrate getLootCrate() {
         return lootCrate;
-    }
-
-    public Block getBlock() {
-        return block;
     }
 
     @Override

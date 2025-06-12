@@ -1,10 +1,8 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
-import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
-import fr.ninesliced.shotcave.object.weapon.bullet.Bullet;
 import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
@@ -18,7 +16,7 @@ import org.bukkit.SoundCategory;
 
 import java.util.Locale;
 
-public class SoundEntityModule extends GameAction {
+public class SoundModule extends GameAction {
     private SoundCategoryResult category;
     private SoundResult sound;
 
@@ -26,7 +24,7 @@ public class SoundEntityModule extends GameAction {
     private FloatResult volume;
     private FloatResult pitch;
 
-    public SoundEntityModule(ConfigurationContext section) {
+    public SoundModule(ConfigurationContext section) {
         super(section);
     }
 

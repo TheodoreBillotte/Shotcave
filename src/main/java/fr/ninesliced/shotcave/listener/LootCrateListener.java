@@ -1,7 +1,6 @@
 package fr.ninesliced.shotcave.listener;
 
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
-import fr.ninesliced.shotcave.api.event.player.GamePlayerOpenLootCrateEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateDamagedEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
@@ -9,7 +8,6 @@ import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponManager;
 import fr.ninesliced.shotcave.object.weapon.object.MeleeWeaponObject;
-import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -45,11 +43,6 @@ public class LootCrateListener implements Listener {
             return;
         }
 
-        // Call the open lootcrate event
-        GamePlayerOpenLootCrateEvent openLootCrateEvent = new GamePlayerOpenLootCrateEvent(gamePlayer, lootCrate, clickedBlock);
-        Bukkit.getPluginManager().callEvent(openLootCrateEvent);
-        if (openLootCrateEvent.isCancelled()) return;
-
         double damage = 0;
         if (event.getAction().equals(Action.LEFT_CLICK_BLOCK)) {
             IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);
@@ -58,6 +51,6 @@ public class LootCrateListener implements Listener {
         }
 
         // Open the lootcrate
-        lootCrate.open(gamePlayer, 0, GameLootCrateOpenEvent.Cause.OPEN, null);
+        lootCrate.open(gamePlayer, 0, GameLootCrateDamagedEvent.Cause.OPEN, null);
     }
 }

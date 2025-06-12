@@ -2,9 +2,6 @@ package fr.ninesliced.shotcave.manager;
 
 import fr.ninesliced.shotcave.api.manager.ILootCrateManager;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrateConfig;
-import fr.ninesliced.shotcave.object.lootcrate.BeehiveLootCrateConfig;
-import fr.ninesliced.shotcave.object.lootcrate.BlockLootCrateConfig;
-import fr.ninesliced.shotcave.object.lootcrate.EnemyLootCrateConfig;
 import fr.ninesliced.shotcave.object.lootcrate.LootCrateConfig;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.LoggerUtil;

@@ -1,9 +1,6 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
@@ -20,17 +17,16 @@ import fr.ninesliced.shotcave.variables.types.GunResult;
 import fr.ninesliced.shotcave.variables.types.IntResult;
 import fr.ninesliced.shotcave.variables.types.Vector3fResult;
 import org.bukkit.Location;
-import org.bukkit.entity.Mob;
 import org.bukkit.util.Vector;
 import org.joml.Vector3f;
 
-public class CircularShootEntityModule extends GameAction {
+public class CircularShootModule extends GameAction {
     private GunResult weapon = null;
     private DoubleResult range;
     private IntResult rays;
     private Vector3fResult offset;
 
-    public CircularShootEntityModule(ConfigurationContext section) {
+    public CircularShootModule(ConfigurationContext section) {
         super(section);
     }
 

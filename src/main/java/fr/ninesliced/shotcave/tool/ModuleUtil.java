@@ -3,16 +3,14 @@ package fr.ninesliced.shotcave.tool;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
 import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateDamagedEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
-import fr.ninesliced.shotcave.api.object.module.IGameAction;
-import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.WeaponManager;
-import fr.ninesliced.shotcave.object.entity.GameLivingEntity;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.Location;
@@ -119,7 +117,7 @@ public class ModuleUtil {
         return switch (event) {
             case GameEntityEvent entityEvent -> entityEvent.getGameEntity().getEntity().getLocation();
             case GameBulletEvent bulletEvent -> bulletEvent.getBullet().getLocation();
-            case GameLootCrateOpenEvent openEvent -> openEvent.getLootCrate().getBlock().getLocation();
+            case GameLootCrateEvent lootCrateEvent -> lootCrateEvent.getLootCrate().getBlock().getLocation();
             case null, default -> null;
         };
     }
@@ -128,7 +126,7 @@ public class ModuleUtil {
         return switch (event) {
             case GameEntityEvent entityEvent -> entityEvent.getGameEntity();
             case GameBulletEvent bulletEvent -> bulletEvent.getBullet().getShooter();
-            case GameLootCrateOpenEvent openEvent -> openEvent.getOpener();
+            case GameLootCrateEvent lootCrateEvent -> lootCrateEvent.getOpener();
             case null, default -> null;
         };
     }
@@ -136,7 +134,7 @@ public class ModuleUtil {
     public static IWeaponObject getWeaponFromEvent(GameEvent event) {
         return switch (event) {
             case GameBulletEvent bulletEvent -> bulletEvent.getBullet().getWeapon();
-            case GameLootCrateOpenEvent openEvent -> openEvent.getWeapon();
+            case GameLootCrateDamagedEvent damageEvent -> damageEvent.getWeapon();
             case GameEntityEvent entityEvent -> {
                 IGameEntity damager = entityEvent.getGameEntity();
                 if (!(damager instanceof IGameLivingEntity damagerEntity)) {

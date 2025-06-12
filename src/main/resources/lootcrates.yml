@@ -41,9 +41,6 @@ barrel:
 beehive:
   block: BEE_NEST
   loot-id: beehive-loot
-  enemy:
-    id: BeeSmall
-    number: 3~5
   sound:
     break:
       name: ENTITY_ZOMBIE_BREAK_WOODEN_DOOR
@@ -54,7 +51,7 @@ beehive:
     on-open:
       spawn:
         mob-id: BeeSmall
-        number: 3~5
+        number: {rng_3,5}
 
 snifferegg:
   build-block: BARREL
@@ -67,3 +64,60 @@ snifferegg:
       volume: 1
       pitch: 1
       random-offset: 0.2
+
+explosive:
+  block: TNT
+  sound:
+    break:
+      name: ENTITY_TNT_PRIMED
+      volume: 1
+      pitch: 1
+      random-offset: 0.2
+  modules:
+    on-damaged:
+      if:
+        condition: '"{event_cause}" == "EXPLOSION" || "{event_cause}" == "LASER" || "{event_cause}" == "PROJECTILE"'
+        then:
+          explosion:
+            player-friendly: false
+            damage: 15
+            range: 3
+          remove: true
+    on-open:
+      var:
+        name: 'event_cancel'
+        value: true
+
+damage:
+  block: EMERALD_BLOCK
+  sound:
+    break:
+    name: ENTITY_PLAYER_HURT
+    volume: 1
+    pitch: 1
+    random-offset: 0.2
+  modules:
+    on-damaged:
+      if:
+        condition: '"{damage}".startsWith("{")'
+        then:
+          var:
+            name: 'damage'
+            value: '{event_damage}'
+          delay:
+            cooldown: 100
+            freeze-context: false
+            modules:
+              for:
+                range: "Math.round({damage} / 5)"
+                modules:
+                  drop: single-money
+              remove: true
+        else:
+          var:
+            name: 'damage'
+            value: "{event_damage} + {damage}"
+    on-open:
+      var:
+        name: 'event_cancel'
+        value: true

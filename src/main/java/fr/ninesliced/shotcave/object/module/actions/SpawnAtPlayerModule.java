@@ -2,11 +2,9 @@ package fr.ninesliced.shotcave.object.module.actions;
 
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
-import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
-import fr.ninesliced.shotcave.api.object.weapons.IBullet;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
@@ -16,13 +14,13 @@ import fr.ninesliced.shotcave.variables.types.IntResult;
 import fr.ninesliced.shotcave.variables.types.MobConfigResult;
 import org.bukkit.Location;
 
-public class SpawnAtPlayerEntityModule extends GameAction {
+public class SpawnAtPlayerModule extends GameAction {
     private MobConfigResult mob;
     private IntResult amount;
     private IntResult range;
     private BooleanResult isSpawnedImportant;
 
-    public SpawnAtPlayerEntityModule(ConfigurationContext section) {
+    public SpawnAtPlayerModule(ConfigurationContext section) {
         super(section);
     }
 

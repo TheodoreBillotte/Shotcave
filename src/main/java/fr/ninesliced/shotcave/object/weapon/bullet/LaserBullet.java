@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.object.weapon.bullet;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletExpireEvent;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletTravelEvent;
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateDamagedEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -169,7 +169,7 @@ public class LaserBullet extends Bullet {
                 // Hit block
                 ILootCrate lootCrate = shooter.getGame().getLootCrate(hitBlock);
                 if (lootCrate != null)
-                    lootCrate.open(shooter, damage, GameLootCrateOpenEvent.Cause.LASER, weapon);
+                    lootCrate.open(shooter, damage, GameLootCrateDamagedEvent.Cause.LASER, weapon);
 
                 // Particles & sounds
                 world.spawnParticle(Particle.FALLING_DUST, hitLocation, 8, 0, 0, 0,

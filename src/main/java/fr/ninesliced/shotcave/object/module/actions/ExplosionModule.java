@@ -1,9 +1,6 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
@@ -17,14 +14,14 @@ import fr.ninesliced.shotcave.variables.types.GameEffectParameterListResult;
 import fr.ninesliced.shotcave.variables.types.GameEntityResult;
 import org.bukkit.Location;
 
-public class ExplosionEntityModule extends GameAction {
+public class ExplosionModule extends GameAction {
     private DoubleResult range;
     private DoubleResult damage;
     private GameEffectParameterListResult effects;
     private BooleanResult playerFriendly;
     private GameEntityResult source;
 
-    public ExplosionEntityModule(ConfigurationContext section) {
+    public ExplosionModule(ConfigurationContext section) {
         super(section);
     }
 

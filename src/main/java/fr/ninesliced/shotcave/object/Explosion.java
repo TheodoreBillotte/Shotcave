@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.object;
 
 import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateDamagedEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
@@ -86,7 +86,7 @@ public class Explosion {
                         Block block = explosionLoc.clone().add(ix, iy, iz).getBlock();
                         ILootCrate lootCrate = this.game.getLootCrate(block);
                         if (lootCrate != null)
-                            lootCrate.open(sourceEntity, damage, GameLootCrateOpenEvent.Cause.EXPLODE, null);
+                            lootCrate.open(sourceEntity, damage, GameLootCrateDamagedEvent.Cause.EXPLODE, null);
                     }
                 }
             }

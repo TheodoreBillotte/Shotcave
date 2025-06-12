@@ -1,7 +1,5 @@
 package fr.ninesliced.shotcave.object.module.actions;
 
-import fr.ninesliced.shotcave.api.event.bullet.GameBulletEvent;
-import fr.ninesliced.shotcave.api.event.entities.GameEntityEvent;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
@@ -12,10 +10,10 @@ import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.LootTableContainerResult;
 import org.bukkit.Location;
 
-public class DropEntityModule extends GameAction {
+public class DropModule extends GameAction {
     private LootTableContainerResult lootID;
 
-    public DropEntityModule(ConfigurationContext section) {
+    public DropModule(ConfigurationContext section) {
         super(section);
     }
 

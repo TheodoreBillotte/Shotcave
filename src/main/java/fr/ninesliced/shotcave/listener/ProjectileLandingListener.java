@@ -2,7 +2,7 @@ package fr.ninesliced.shotcave.listener;
 
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
-import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateOpenEvent;
+import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateDamagedEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -79,7 +79,7 @@ public class ProjectileLandingListener implements Listener {
                 if (bullet.getWeapon() instanceof IWeaponObject weaponObject)
                     weapon = weaponObject;
 
-                lootCrate.open(shooterGameEnt, bullet.getDamage(), GameLootCrateOpenEvent.Cause.PROJECTILE, weapon);
+                lootCrate.open(shooterGameEnt, bullet.getDamage(), GameLootCrateDamagedEvent.Cause.PROJECTILE, weapon);
             }
 
             hitEvent = new GameBulletHitEvent(bullet, null, block);

@@ -7,10 +7,10 @@ import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import fr.ninesliced.shotcave.variables.types.StringResult;
 
-public class BroadcastEntityModule extends GameAction {
+public class BroadcastModule extends GameAction {
     private StringResult message;
 
-    public BroadcastEntityModule(ConfigurationContext section) {
+    public BroadcastModule(ConfigurationContext section) {
         super(section);
     }
 

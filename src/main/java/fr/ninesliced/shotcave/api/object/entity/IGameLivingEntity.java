@@ -1,23 +1,19 @@
 package fr.ninesliced.shotcave.api.object.entity;
 
-import fr.ninesliced.shotcave.api.chemistry.Element;
-import fr.ninesliced.shotcave.api.chemistry.GameEffect;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.ExtraDamageInfo;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffect;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffectObject;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
-import fr.ninesliced.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
 import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.function.Consumer;
 
 public interface IGameLivingEntity extends IGameConfigurableEntity {
 
@@ -27,19 +23,18 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     double getMaxHealth();
 
     // Effects
-    void applyEffect(GameEffectParameters effectParameters, int durationTicks);
-    void applyEffect(GameEffectParameters effectParameters);
+    void applyEffect(IGameEffect effect, int durationTicks);
+    void applyEffect(IGameEffectObject effectObject);
     void updateEffects();
-    boolean hasEffect(GameEffect effect);
+    boolean hasEffect(IGameEffect effect);
 
-    GameEffectInstance getEffect(GameEffect effect);
+    IGameEffectObject getEffect(IGameEffect effect);
+    IGameEffectObject getEffect(String effectId);
 
-    GameEffectInstance getEffect(String effectId);
+    void removeEffect(IGameEffect effect);
+    void removeEffect(String effectId);
 
-    boolean removeEffect(String effectId);
-    boolean removeEffect(GameEffect effect);
-    List<String> getEffectIds();
-    ArrayList<GameEffectInstance> getEffects();
+    List<IGameEffectObject> getEffects();
 
     void initHPBar();
 
@@ -66,7 +61,7 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     void setDamage(double damage);
     void setShowHealth(boolean showHealth);
     void setAlive(boolean alive);
-    void setElements(ArrayList<Element> elements);
+    void setElements(List<String> elements);
     void setKnockback(double knockback);
     void setKnockbackResistance(double knockbackResistance);
     void setScale(double scale);
@@ -90,13 +85,9 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     void damage(@Nullable IGameEntity attacker, double amount, DamageReason reason, Location damageLocation, boolean isBonusDamage);
     //void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage);
 
-    HashSet<Element> getTotalElements();
-    ArrayList<Element> getElements();
-    boolean hasElement(Element element);
-    boolean hasElement(String elementName);
-
-
-    void forAllTotalElements(Consumer<Element> consumer);
+    HashSet<String> getTotalElements();
+    List<String> getElements();
+    boolean hasElement(String element);
 
     void knockback(@Nullable IGameEntity attacker, double multiplier);
 

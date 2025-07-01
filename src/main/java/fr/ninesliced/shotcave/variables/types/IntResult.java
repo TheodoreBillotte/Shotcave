@@ -12,7 +12,20 @@ public class IntResult {
         this.defaultValue = defaultValue;
     }
 
+    public IntResult(String key, int defaultValue) {
+        this.rawValue = new StringResult(key, Integer.toString(defaultValue));
+        this.defaultValue = defaultValue;
+    }
+
+    public IntResult(int defaultValue) {
+        this.rawValue = null;
+        this.defaultValue = defaultValue;
+    }
+
     public int get(VariablesPackage variablesPackage) {
+        if (this.rawValue == null)
+            return defaultValue;
+
         try {
             return Integer.parseInt(this.rawValue.get(variablesPackage));
         } catch (NumberFormatException e) {

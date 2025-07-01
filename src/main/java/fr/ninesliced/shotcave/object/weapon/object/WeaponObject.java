@@ -1,8 +1,7 @@
 package fr.ninesliced.shotcave.object.weapon.object;
 
 import fr.ninesliced.shotcave.Shotcave;
-import fr.ninesliced.shotcave.api.chemistry.Element;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.event.chemistry.GameEffectParameter;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
@@ -32,6 +31,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Predicate;
 
@@ -46,8 +46,8 @@ public abstract class WeaponObject extends GameObject implements IWeaponObject {
     private double attackSpeed;
     private double speed;
     private int cooldown;
-    private final ArrayList<Element> elements;
-    private final ArrayList<GameEffectParameters> effects;
+    private final List<String> elements;
+    private final List<GameEffectParameter> effects;
 
     private final ContextVariables contextVariables;
 
@@ -169,17 +169,18 @@ public abstract class WeaponObject extends GameObject implements IWeaponObject {
             return;
 
         double durationBonus = damager instanceof IGameLivingEntity living ? ArmorManager.getInstance().getEffectDurationBonus(living) : 1;
-        for (GameEffectParameters effectParam: this.effects) {
-            double duration = effectParam.durationTicks() * durationBonus;
-            victim.applyEffect(effectParam, (int) duration);
+        for (GameEffectParameter effectParam: this.effects) {
+            int duration = (int) (effectParam.duration() * durationBonus);
+
+            victim.applyEffect(effectParam.effect(), duration);
         }
     }
 
     protected void applyElementInteractions(IGameEntity attacker, IGameLivingEntity victim) {
         if (victim == null) return;
 
-        victim.forAllTotalElements((victimElement) -> {
-            for (Element myElement : this.getElements()) {
+        victim.getTotalElements().forEach((victimElement) -> {
+            for (String myElement : this.getElements()) {
                 ChemistryManager.getInstance().applyReaction(victim, victimElement, myElement);
             }
         });
@@ -211,12 +212,12 @@ public abstract class WeaponObject extends GameObject implements IWeaponObject {
     }
 
     @Override
-    public ArrayList<Element> getElements() {
+    public List<String> getElements() {
         return elements;
     }
 
     @Override
-    public ArrayList<GameEffectParameters> getEffects() {
+    public List<GameEffectParameter> getEffects() {
         return effects;
     }
 
@@ -285,19 +286,19 @@ public abstract class WeaponObject extends GameObject implements IWeaponObject {
         ));
     }
 
-    public void addElement(Element element) {
+    public void addElement(String element) {
         this.elements.add(element);
     }
 
-    public void addEffect(GameEffectParameters effect) {
+    public void addEffect(GameEffectParameter effect) {
         this.effects.add(effect);
     }
 
-    public void removeElement(Element element) {
+    public void removeElement(String element) {
         this.elements.remove(element);
     }
 
-    public void removeEffect(GameEffectParameters effect) {
+    public void removeEffect(GameEffectParameter effect) {
         this.effects.remove(effect);
     }
 

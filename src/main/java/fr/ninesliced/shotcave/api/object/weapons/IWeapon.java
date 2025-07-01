@@ -1,24 +1,16 @@
 package fr.ninesliced.shotcave.api.object.weapons;
 
-import fr.ninesliced.shotcave.api.chemistry.Element;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.event.chemistry.GameEffectParameter;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.object.IGameObject;
-import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.tool.ItemLore;
-import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Entity;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.function.Predicate;
+import java.util.List;
 
 public interface IWeapon extends IModuleContainer {
 
@@ -34,7 +26,7 @@ public interface IWeapon extends IModuleContainer {
     String getDescription();
     String getCategory();
 
-    ArrayList<String> getLore();
+    List<String> getLore();
     ItemLore getItemLore();
 
     double getKnockback();
@@ -44,8 +36,8 @@ public interface IWeapon extends IModuleContainer {
 
     int getCooldown();
 
-    ArrayList<Element> getElements();
-    ArrayList<GameEffectParameters> getEffects();
+    List<String> getElements();
+    List<GameEffectParameter> getEffects();
     double getArmorDamageBoost(IGameLivingEntity shooter);
 
     DamageReason getMeleeDamageReason();

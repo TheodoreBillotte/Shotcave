@@ -1,12 +1,10 @@
 package fr.ninesliced.shotcave.api.object.armor;
 
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
 import java.util.UUID;
 
 public interface IArmorObject extends IModularObject, IArmorStat {

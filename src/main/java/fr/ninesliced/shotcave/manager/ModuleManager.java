@@ -32,6 +32,8 @@ public class ModuleManager implements IGameModuleManager {
         loadModules(WeaponManager.getInstance().getWeapons());
         loadModules(BulletManager.getInstance().getBulletConfigs());
         loadModules(LootCrateManager.getInstance().getLootCrateConfigs());
+        loadModules(ChemistryManager.getInstance().getEffects());
+        loadModules(ChemistryManager.getInstance().getReactions());
         LoggerUtil.info("loaded " + modules.size() + " modules");
     }
 

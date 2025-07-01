@@ -414,7 +414,7 @@ public class TestCommand implements CommandExecutor, TabCompleter {
             if (nearbyEnt == player)
                 continue;
             IGameLivingEntity gameLivingEntity = GameManager.getInstance().getGameLivingEntity(livingEntity);
-            player.sendMessage("Effects : " + new ArrayList<>(gameLivingEntity.getEffectIds().stream().map(s -> "'" + s + "'").toList()));
+            player.sendMessage("Effects : " + new ArrayList<>(gameLivingEntity.getEffects().stream().map(s -> "'" + s.getEffect().getId() + "'").toList()));
         }
     }
 

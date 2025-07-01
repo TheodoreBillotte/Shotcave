@@ -1,7 +1,6 @@
 package fr.ninesliced.shotcave.config;
 
 import fr.ninesliced.shotcave.Shotcave;
-import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.*;
@@ -10,7 +9,6 @@ import fr.ninesliced.shotcave.exception.NotAGameConfigurableEntityException;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
 import fr.ninesliced.shotcave.game.loot.LootTableManager;
-import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.manager.EntityManager;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
@@ -31,6 +29,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class MobConfig extends ModuleContainer implements IMobConfig {
@@ -69,7 +68,7 @@ public class MobConfig extends ModuleContainer implements IMobConfig {
     private final boolean isKillOnPassengerDeath;
     private final boolean hasSaddle;
     private final boolean canDrown;
-    private final ArrayList<Element> elements;
+    private final List<String> elements;
     private final ItemStack icon;
 
     public MobConfig(ConfigurationSection config) {
@@ -109,7 +108,7 @@ public class MobConfig extends ModuleContainer implements IMobConfig {
         this.requiresHeadshot = config.getBoolean("requires-headshot", false);
         this.headSize = config.getDouble("head-size", 0.5);
 
-        this.elements = ChemistryManager.getInstance().getElements(config.getStringList("elements"));
+        this.elements = config.getStringList("elements");
 
         this.showHP = config.getBoolean("show-hp", true);
         this.showHPAfterDamage = config.getBoolean("show-hp-after-damage", false);
@@ -410,7 +409,7 @@ public class MobConfig extends ModuleContainer implements IMobConfig {
     }
 
     @Override
-    public ArrayList<Element> getElements() {
+    public List<String> getElements() {
         return elements;
     }
 

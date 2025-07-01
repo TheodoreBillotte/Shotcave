@@ -1,7 +1,6 @@
 package fr.ninesliced.shotcave.api.object.weapons;
 
-import fr.ninesliced.shotcave.api.chemistry.Element;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.event.chemistry.GameEffectParameter;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -11,7 +10,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public interface IWeaponObject extends IModularObject {
@@ -26,8 +25,8 @@ public interface IWeaponObject extends IModularObject {
     double getDamage();
     int getCooldown();
 
-    ArrayList<Element> getElements();
-    ArrayList<GameEffectParameters> getEffects();
+    List<String> getElements();
+    List<GameEffectParameter> getEffects();
 
     void setAttackSpeed(double attackSpeed);
     void setKnockback(double knockback);
@@ -35,11 +34,11 @@ public interface IWeaponObject extends IModularObject {
     void setDamage(double damage);
     void setCooldown(int cooldown);
 
-    void addElement(Element element);
-    void addEffect(GameEffectParameters effect);
+    void addElement(String element);
+    void addEffect(GameEffectParameter effect);
 
-    void removeElement(Element element);
-    void removeEffect(GameEffectParameters effect);
+    void removeElement(String element);
+    void removeEffect(GameEffectParameter effect);
 
     void onMeleeAttack(@NotNull IGameEntity attacker, @Nullable IGameLivingEntity victim, double damage);
     double computeExtraDamage(IGameEntity attacker);

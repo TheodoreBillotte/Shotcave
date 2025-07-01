@@ -1,6 +1,5 @@
 package fr.ninesliced.shotcave.game.util;
 
-import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.event.game.GameEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
@@ -127,7 +126,7 @@ public class PlayerMobConfig implements IMobConfig {
     }
 
     @Override
-    public ArrayList<Element> getElements() {
+    public List<String> getElements() {
         return new ArrayList<>();
     }
 

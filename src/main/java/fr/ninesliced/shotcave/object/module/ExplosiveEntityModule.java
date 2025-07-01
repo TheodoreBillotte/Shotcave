@@ -1,6 +1,5 @@
 package fr.ninesliced.shotcave.object.module;
 
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
@@ -12,24 +11,24 @@ import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.GameAction;
 import fr.ninesliced.shotcave.api.object.module.IModularObject;
 import fr.ninesliced.shotcave.api.object.module.IUpdateModule;
-import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.Explosion;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.variables.ConfigurationContext;
 import fr.ninesliced.shotcave.variables.VariableValue;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
-import org.bukkit.configuration.ConfigurationSection;
+import fr.ninesliced.shotcave.variables.types.BooleanResult;
+import fr.ninesliced.shotcave.variables.types.DoubleResult;
+import fr.ninesliced.shotcave.variables.types.GameEffectParameterListResult;
 import org.bukkit.entity.Entity;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ExplosiveEntityModule extends GameAction implements IUpdateModule {
-    private double explosionRange;
-    private double explosionDamage;
-    private boolean chainReaction;
-    private double activateRadius;
-    private ArrayList<GameEffectParameters> effects;
+    private DoubleResult explosionRange;
+    private DoubleResult explosionDamage;
+    private BooleanResult chainReaction;
+    private DoubleResult activateRadius;
+    private GameEffectParameterListResult effects;
 
     public ExplosiveEntityModule(ConfigurationContext section) {
         super(section);
@@ -37,48 +36,51 @@ public class ExplosiveEntityModule extends GameAction implements IUpdateModule {
 
     @Override
     public void onLoad() {
-        ConfigurationSection section = getSection().getConfigurationSection();
+        ConfigurationContext section = getSection();
 
         this.explosionRange = section.getDouble("range", 5.0);
         this.explosionDamage = section.getDouble("damage", 15.0);
         this.chainReaction = section.getBoolean("chain-reaction", false);
         this.activateRadius = section.getDouble("activate-radius", 0.0);
-        if (section.contains("effects"))
-            this.effects = ChemistryManager.getInstance().buildEffectParameterList(section.getConfigurationSection("effects"));
-        else
-            this.effects = new ArrayList<>();
+        this.effects = section.getGameEffectParameterList("effects");
     }
 
     @Override
     public void action(GameEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (event instanceof GameLivingEntityDeathEvent)
-            onDeath((GameLivingEntityDeathEvent) event, object);
+            onDeath((GameLivingEntityDeathEvent) event, variablesPackage, object);
         else if (event instanceof GameEntitySpawnEvent)
             onSpawn((GameEntitySpawnEvent) event, object);
         else if (event instanceof GameLivingEntityDamagedEvent)
-            onDamaged((GameLivingEntityDamagedEvent) event, object);
+            onDamaged((GameLivingEntityDamagedEvent) event, variablesPackage, object);
     }
 
     public void onSpawn(GameEntitySpawnEvent event, IModularObject object) {
         setExploded(object, false);
     }
 
-    public void onDeath(GameLivingEntityDeathEvent event, IModularObject object) {
+    public void onDeath(GameLivingEntityDeathEvent event, VariablesPackage variablesPackage, IModularObject object) {
         if (hasExploded(object) || !event.getGameEntity().isAlive() || event.getGameEntity().getEntity().isDead())
             return;
 
         setExploded(object, true);
-        Explosion explosion = new Explosion(event.getGame(), event.getGameEntity(), explosionRange, explosionDamage, true, this.effects);
+        Explosion explosion = new Explosion(
+                event.getGame(),
+                event.getGameEntity(),
+                this.explosionRange.get(variablesPackage),
+                this.explosionDamage.get(variablesPackage),
+                true,
+                this.effects.get(variablesPackage));
         explosion.spawn();
     }
 
-    public void onDamaged(GameLivingEntityDamagedEvent event, IModularObject object) {
+    public void onDamaged(GameLivingEntityDamagedEvent event, VariablesPackage variablesPackage, IModularObject object) {
         IGameLivingEntity gameLivingEntity = event.getGameLivingEntity();
         if (gameLivingEntity == null)
             return;
         boolean cannotExplode = gameLivingEntity.getEntity().isDead() || gameLivingEntity.getHealth() <= 0 ||
                 !gameLivingEntity.isAlive() || hasExploded(object);
-        if (!chainReaction || !event.getReason().equals(DamageReason.EXPLOSION) || cannotExplode)
+        if (!chainReaction.get(variablesPackage) || !event.getReason().equals(DamageReason.EXPLOSION) || cannotExplode)
             return;
 
         event.getGameLivingEntity().kill(event.getGamePlayerDamager(), event.getReason());
@@ -86,14 +88,14 @@ public class ExplosiveEntityModule extends GameAction implements IUpdateModule {
 
     @Override
     public void onUpdate(GameEvent event, VariablesPackage variables, IModularObject object) {
-        if (activateRadius == 0.0 || !(object instanceof IGameEntity gameEntity))
+        if (activateRadius.get(variables) == 0.0 || !(object instanceof IGameEntity gameEntity))
             return;
 
         Entity entity = gameEntity.getEntity();
         if (entity.getTicksLived() % 20 != 0 || (!(object instanceof IGameLivingEntity gameLivingEntity)))
             return;
 
-        List<IGameAlly> ally = GameUtil.getNearbyAllies(entity.getLocation(), explosionRange);
+        List<IGameAlly> ally = GameUtil.getNearbyAllies(entity.getLocation(), explosionRange.get(variables));
         if (ally.isEmpty())
             return;
 

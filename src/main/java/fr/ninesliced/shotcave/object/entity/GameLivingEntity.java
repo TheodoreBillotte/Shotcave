@@ -1,8 +1,5 @@
 package fr.ninesliced.shotcave.object.entity;
 
-import fr.ninesliced.shotcave.api.chemistry.Element;
-import fr.ninesliced.shotcave.api.chemistry.GameEffect;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDamageGameLivingEntityEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDamagedEvent;
 import fr.ninesliced.shotcave.api.event.entities.living_entity.GameLivingEntityDeathEvent;
@@ -15,6 +12,8 @@ import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.ExtraDamageInfo;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffect;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffectObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -23,10 +22,10 @@ import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.exception.NotAGameLivingEntityException;
 import fr.ninesliced.shotcave.game.GamePlayer;
-import fr.ninesliced.shotcave.game.chemistry.effect.GameEffectInstance;
 import fr.ninesliced.shotcave.game.loot.LootTableContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
+import fr.ninesliced.shotcave.object.chemistry.GameEffectObject;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
@@ -50,7 +49,6 @@ import org.joml.Vector3d;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.function.Consumer;
 
 import static fr.ninesliced.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
 
@@ -70,11 +68,11 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     protected double jumpStrength = 0;
     protected double burningTime = 0;
 
-    protected ArrayList<Element> elements = new ArrayList<>();
+    protected List<String> elements = new ArrayList<>();
     protected LootTableContainer lootTable = null;
 
     protected boolean showHealth = false;
-    private ArrayList<GameEffectInstance> effects = new ArrayList<>();
+    private List<IGameEffectObject> effects = new ArrayList<>();
 
     public GameLivingEntity(Entity entity) throws NotAGameEntityException {
         super(entity);
@@ -106,7 +104,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         contextVariables.setDouble("entity_knockback", this::getKnockback, this::setKnockback);
         contextVariables.setDouble("entity_range", () -> this.range, (range) -> this.range = range);
         contextVariables.setBoolean("entity_show_health", this::isShowHealth, this::setShowHealth);
-        contextVariables.setString("entity_elements", () -> String.join(",", this.getElements().stream().map(Element::getName).toList()), null);
+        contextVariables.setString("entity_elements", () -> String.join(",", this.getElements()), null);
     }
 
     @Override
@@ -304,25 +302,32 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
 
     @Override
-    public void applyEffect(GameEffectParameters effectParams, int durationTicks) {
-        applyEffect(new GameEffectParameters(effectParams.effect(), durationTicks, effectParams.probability()));
-    }
-
-    @Override
-    public void applyEffect(GameEffectParameters effectParams) {
-        if (this.hasEffect(effectParams.effect()) &&
-                this.getEffect(effectParams.effect()).getRemainingTicks() > effectParams.durationTicks()) {
+    public void applyEffect(IGameEffect effect, int durationTicks) {
+        if (this.hasEffect(effect) &&
+                this.getEffect(effect).getRemainingTicks() > durationTicks) {
             return;
         }
 
-        if (this.hasEffect(effectParams.effect())) {
-            this.removeEffect(effectParams.effect());
+        if (this.hasEffect(effect)) {
+            this.removeEffect(effect);
         }
-        this.effects.add(new GameEffectInstance(effectParams));
-        effectParams.effect().onStart(this, effectParams.durationTicks());
-//        this.updateEffects();
+        this.effects.add(new GameEffectObject(this.game, effect, this, durationTicks));
     }
 
+    @Override
+    public void applyEffect(IGameEffectObject effectObject) {
+        IGameEffect effect = effectObject.getEffect();
+        if (this.hasEffect(effect) &&
+                this.getEffect(effect).getRemainingTicks() > effectObject.getRemainingTicks()) {
+            return;
+        }
+
+        if (this.hasEffect(effect)) {
+            this.removeEffect(effect);
+        }
+
+        this.effects.add(effectObject);
+    }
 
     protected void assignEffectData(IGameLivingEntity gameLivingEntity, int durationTicks) {
         IDataContainer data = gameLivingEntity.getDataContainer();
@@ -336,38 +341,22 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
     @Override
     public void updateEffects() {
-        List<GameEffectInstance> effects = List.copyOf(getEffects());
+        List<IGameEffectObject> effects = List.copyOf(getEffects());
 
         for (int i = effects.size()-1; i >= 0; i--) {
-            GameEffectInstance effectInst = effects.get(i);
-            GameEffect effect = effectInst.getEffect();
+            IGameEffectObject effect = effects.get(i);
 
-            long timeElapsed = System.currentTimeMillis() - effectInst.getStartTime();
-            int iterations = effectInst.getIterations();
-            if (timeElapsed > iterations * effect.getIntervalMillis()) {
-                effect.update(this);
-
-                this.forAllTotalElements((myElement) -> {
-                    for (Element effectElement : effect.getElements()) {
-                        ChemistryManager.getInstance().applyReaction(this, myElement, effectElement);
-                    }
-                });
-
-                effectInst.addIteration();
-            }
-            if (timeElapsed > effectInst.getDurationMillis()) {
-                this.removeEffect(effect);
-            }
+            effect.tick();
         }
     }
 
     @Override
-    public GameEffectInstance getEffect(GameEffect effect) {
+    public IGameEffectObject getEffect(IGameEffect effect) {
         return this.getEffect(effect.getId());
     }
 
     @Override
-    public GameEffectInstance getEffect(String effectId) {
+    public IGameEffectObject getEffect(String effectId) {
         return this.effects.stream()
                 .filter(effectInst -> effectInst.getEffect().getId().equals(effectId))
                 .findFirst()
@@ -375,37 +364,28 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     }
 
     @Override
-    public boolean removeEffect(String effectId) {
-        return this.removeEffect(ChemistryManager.getInstance().getEffect(effectId));
-    }
-    @Override
-    public boolean removeEffect(GameEffect effect) {
-        if (effect == null)
-            return false;
-
-        boolean success = this.effects.removeIf(effectInst -> effectInst.getEffect().equals(effect));
-        if (success)
-            effect.onEffectEnd(this);
-        return success;
+    public void removeEffect(String effectId) {
+        this.removeEffect(ChemistryManager.getInstance().getEffect(effectId));
     }
 
     @Override
-    public boolean hasEffect(GameEffect effect) {
+    public void removeEffect(IGameEffect effect) {
+        IGameEffectObject object = getEffect(effect);
+        object.remove();
+    }
+
+    @Override
+    public boolean hasEffect(IGameEffect effect) {
         if (effect == null)
             return false;
 
-        return this.effects.stream().anyMatch((GameEffectInstance effectInst) ->
+        return this.effects.stream().anyMatch((IGameEffectObject effectInst) ->
             effectInst.getEffect().equals(effect)
         );
     }
 
     @Override
-    public List<String> getEffectIds() {
-        return this.effects.stream().map(effectInst -> effectInst.getEffect().getId()).toList();
-    }
-
-    @Override
-    public ArrayList<GameEffectInstance> getEffects() {
+    public List<IGameEffectObject> getEffects() {
         return this.effects;
     }
 
@@ -416,51 +396,22 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
      * @return All the elements associated with this GameLivingEntity
      */
     @Override
-    public HashSet<Element> getTotalElements() {
-        HashSet<Element> elements = new HashSet<>(this.elements);
-        for (GameEffectInstance effectInst : getEffects()) {
-            elements.addAll(effectInst.getEffect().getElements());
+    public HashSet<String> getTotalElements() {
+        HashSet<String> elements = new HashSet<>(this.elements);
+        for (IGameEffectObject effect : getEffects()) {
+            elements.addAll(effect.getEffect().getElements());
         }
         return elements;
     }
 
     @Override
-    public ArrayList<Element> getElements() {
+    public List<String> getElements() {
         return this.elements;
     }
 
     @Override
-    public boolean hasElement(Element element) {
+    public boolean hasElement(String element) {
         return elements.contains(element);
-    }
-    @Override
-    public boolean hasElement(String elementName) {
-        return this.mobConfig.getElements().contains(ChemistryManager.getInstance().getElement(elementName));
-    }
-
-
-    /**
-     * Runs through all the elements associated with this GameLivingEntity and applies the function given as parameter.
-     * These include the entity's elements, and those of its currently applied effects.
-     * @param consumer A function taking an Element as a parameter.
-     */
-    @Override
-    public void forAllTotalElements(Consumer<Element> consumer) {
-        HashSet<Element> alreadySeen = new HashSet<>();
-        for (GameEffectInstance effect: List.copyOf(getEffects())) {
-            for (Element element: effect.getEffect().getElements()) {
-                if (!alreadySeen.contains(element)) {
-                    consumer.accept(element);
-                    alreadySeen.add(element);
-                }
-            }
-        }
-        for (Element element: this.mobConfig.getElements()) {
-            if (!alreadySeen.contains(element)) {
-                consumer.accept(element);
-                alreadySeen.add(element);
-            }
-        }
     }
 
     @Override
@@ -686,7 +637,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         return livingEntity.getEquipment();
     }
 
-    public void setElements(ArrayList<Element> elements) {
+    public void setElements(List<String> elements) {
         this.elements = elements;
     }
 

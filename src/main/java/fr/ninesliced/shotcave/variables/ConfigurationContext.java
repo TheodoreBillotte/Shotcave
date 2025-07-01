@@ -1,13 +1,17 @@
 package fr.ninesliced.shotcave.variables;
 
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.event.chemistry.GameEffectParameter;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffect;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
+import fr.ninesliced.shotcave.object.chemistry.GameEffect;
 import fr.ninesliced.shotcave.variables.types.*;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Display;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
@@ -210,11 +214,19 @@ public class ConfigurationContext {
         return new GameEffectResult(section, key, defaultEffectId);
     }
 
+    public GameEffectListResult getGameEffectList(String key) {
+        return new GameEffectListResult(section, key, new ArrayList<>());
+    }
+
+    public GameEffectListResult getGameEffectList(String key, List<IGameEffect> defaultValue) {
+        return new GameEffectListResult(section, key, defaultValue);
+    }
+
     public GameEffectParameterResult getGameEffectParameter(String key) {
         return new GameEffectParameterResult(section, key, null);
     }
 
-    public GameEffectParameterResult getGameEffectParameter(String key, GameEffectParameters defaultValue) {
+    public GameEffectParameterResult getGameEffectParameter(String key, GameEffectParameter defaultValue) {
         return new GameEffectParameterResult(section, key, defaultValue);
     }
 
@@ -222,8 +234,40 @@ public class ConfigurationContext {
         return new GameEffectParameterListResult(section, key, new ArrayList<>());
     }
 
-    public GameEffectParameterListResult getGameEffectParameterList(String key, List<GameEffectParameters> defaultValue) {
+    public GameEffectParameterListResult getGameEffectParameterList(String key, List<GameEffectParameter> defaultValue) {
         return new GameEffectParameterListResult(section, key, defaultValue);
+    }
+
+    public PotionEffectResult getPotionEffect(String key) {
+        return new PotionEffectResult(section, key, null);
+    }
+
+    public PotionEffectResult getPotionEffect(String key, PotionEffect defaultValue) {
+        return new PotionEffectResult(section, key, defaultValue);
+    }
+
+    public PotionEffectListResult getPotionEffectList(String key) {
+        return new PotionEffectListResult(section, key, new ArrayList<>());
+    }
+
+    public PotionEffectListResult getPotionEffectList(String key, List<PotionEffect> defaultValue) {
+        return new PotionEffectListResult(section, key, defaultValue);
+    }
+
+    public PotionEffectTypeResult getPotionEffectType(String key) {
+        return new PotionEffectTypeResult(section, key, null);
+    }
+
+    public PotionEffectTypeResult getPotionEffectType(String key, PotionEffectType defaultValue) {
+        return new PotionEffectTypeResult(section, key, defaultValue);
+    }
+
+    public PotionEffectTypeListResult getPotionEffectTypeList(String key) {
+        return new PotionEffectTypeListResult(section, key, new ArrayList<>());
+    }
+
+    public PotionEffectTypeListResult getPotionEffectTypeList(String key, List<PotionEffectType> defaultValue) {
+        return new PotionEffectTypeListResult(section, key, defaultValue);
     }
 
     public ColorResult getColor(String key) {

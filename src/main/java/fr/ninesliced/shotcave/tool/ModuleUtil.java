@@ -54,6 +54,14 @@ public class ModuleUtil {
                     variables.popLocalVariable();
                 }
         );
+
+        livingEntity.getEffects().forEach(effect -> {
+            variables.pushLocalVariable(effect.getContextVariables());
+            effect.getEffect().getModules().forEach(
+                    module -> module.action(event, variables, livingEntity)
+            );
+            variables.popLocalVariable();
+        });
     }
 
     public static <T extends GameEntityEvent> void callUpdateEntityModuleEvent(T event) {

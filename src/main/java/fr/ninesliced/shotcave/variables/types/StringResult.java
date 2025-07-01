@@ -8,7 +8,7 @@ public class StringResult {
     private final VariableParser.CompiledExpression rawValue;
 
     public StringResult(ConfigurationSection section, String key, String defaultValue) {
-        this(section.getString(key, defaultValue), defaultValue);
+        this(section == null ? null : section.getString(key, defaultValue), defaultValue);
     }
 
     public StringResult(String rawValue, String defaultValue) {

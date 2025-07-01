@@ -25,6 +25,10 @@ import fr.ninesliced.shotcave.object.module.actions.entity.*;
 import fr.ninesliced.shotcave.object.module.actions.lootcrate.OpenLootCrateModule;
 import fr.ninesliced.shotcave.object.module.branches.*;
 import fr.ninesliced.shotcave.object.module.events.bullet.*;
+import fr.ninesliced.shotcave.object.module.events.effect.OnEffectApplyModule;
+import fr.ninesliced.shotcave.object.module.events.effect.OnEffectRemoveModule;
+import fr.ninesliced.shotcave.object.module.events.effect.OnEffectTickModule;
+import fr.ninesliced.shotcave.object.module.events.effect.OnReactionTriggerModule;
 import fr.ninesliced.shotcave.object.module.events.entity.*;
 import fr.ninesliced.shotcave.object.module.events.lootcrate.OnLootCrateOpenModule;
 import fr.ninesliced.shotcave.object.module.events.player.*;
@@ -113,6 +117,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         pm.registerEvents(new GamePlayerModuleListener(), this);
         pm.registerEvents(new GameBulletModuleListener(), this);
         pm.registerEvents(new GameLootCrateModuleListener(), this);
+        pm.registerEvents(new GameEffectModuleListener(), this);
         pm.registerEvents(new ArmorSetListener(), this);
 
         UIManager.load();
@@ -205,6 +210,12 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         // LOOTCRATE EVENTS
         manager.addModule("on-open", OnLootCrateOpenModule.class);
 
+        // EFFECT EVENTS
+        manager.addModule("on-apply", OnEffectApplyModule.class);
+        manager.addModule("on-remove", OnEffectRemoveModule.class);
+        manager.addModule("on-tick", OnEffectTickModule.class);
+        manager.addModule("on-trigger", OnReactionTriggerModule.class);
+
         // UTILS
         manager.addModule("var", VariableModule.class);
         manager.addModule("size", SizeEntityModule.class);
@@ -239,7 +250,12 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("player-spawn", SpawnAtPlayerModule.class);
         manager.addModule("cloud", CloudEntityModule.class);
         manager.addModule("particle", ParticleModule.class);
-        manager.addModule("effect", EffectEntityModule.class);
+        manager.addModule("add-potion-effect", AddPotionEffectEntityModule.class);
+        manager.addModule("remove-potion-effect", RemovePotionEffectEntityModule.class);
+        manager.addModule("clear-potion-effect", ClearPotionEffectEntityModule.class);
+        manager.addModule("add-custom-effect", AddCustomEffectEntityModule.class);
+        manager.addModule("remove-custom-effect", RemoveCustomEffectEntityModule.class);
+        manager.addModule("clear-custom-effect", ClearCustomEffectEntityModule.class);
         manager.addModule("lifespan", LifespanEntityModule.class);
         manager.addModule("speed", SpeedEntityModule.class);
         manager.addModule("equipment", EquipmentEntityModule.class);

@@ -1,8 +1,6 @@
 package fr.ninesliced.shotcave.object.armor;
 
 import fr.ninesliced.shotcave.Shotcave;
-import fr.ninesliced.shotcave.api.chemistry.GameEffect;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.IDataContainer;
 import fr.ninesliced.shotcave.api.object.armor.IArmor;
@@ -10,8 +8,6 @@ import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSet;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
-import fr.ninesliced.shotcave.manager.ChemistryManager;
-import fr.ninesliced.shotcave.object.Ricochet;
 import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.tool.*;
 import fr.ninesliced.shotcave.translation.Text;
@@ -21,7 +17,6 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 

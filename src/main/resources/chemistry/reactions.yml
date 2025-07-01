@@ -1,19 +1,21 @@
 explosive-petroleum:
-  base: petroleum
-  outside: fire
-  reciprocal: true
-  consequences:
+  reactants:
+    - petroleum
+    - fire
+  modules:
     explosion:
       range: 5
       damage: 20
       player-friendly: true
     remove-effects:
-      effects: [petroleum-soak, burn]
+      - petroleum-soak
+      - burn
 
 ice-break:
-  base: ice
-  outside: heavy
-  consequences:
+  reactants:
+    - ice
+    - heavy
+  modules:
     damage: 15
     remove-effects: 
-      effects: [frost]
+      - frost

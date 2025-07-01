@@ -1,8 +1,7 @@
 package fr.ninesliced.shotcave.object.weapon.bullet;
 
-import fr.ninesliced.shotcave.api.chemistry.Element;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
 import fr.ninesliced.shotcave.api.event.bullet.GameBulletHitEvent;
+import fr.ninesliced.shotcave.api.event.chemistry.GameEffectParameter;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
@@ -96,17 +95,17 @@ public abstract class Bullet extends GameObject implements IBullet {
             return;
 
         double durationBonus = shooter instanceof IGameLivingEntity living ? ArmorManager.getInstance().getEffectDurationBonus(living) : 1;
-        for (GameEffectParameters effectParam: this.weapon.getEffects()) {
-            double duration = effectParam.durationTicks() * durationBonus;
-            victim.applyEffect(effectParam, (int) duration);
+        for (GameEffectParameter effectParam: this.weapon.getEffects()) {
+            double duration = effectParam.duration() * durationBonus;
+            victim.applyEffect(effectParam.effect(), (int) duration);
         }
     }
 
     protected void applyElementInteractions(IGameLivingEntity victim) {
         if (victim == null) return;
 
-        victim.forAllTotalElements((victimElement) -> {
-            for (Element myElement : this.weapon.getElements()) {
+        victim.getTotalElements().forEach((victimElement) -> {
+            for (String myElement : this.weapon.getElements()) {
                 ChemistryManager.getInstance().applyReaction(victim, victimElement, myElement);
             }
         });

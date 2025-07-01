@@ -1,14 +1,12 @@
 package fr.ninesliced.shotcave.api.object.entity;
 
-import fr.ninesliced.shotcave.api.chemistry.Element;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.loots.ILootTableContainer;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 import org.bukkit.Location;
-import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public interface IMobConfig extends IModuleContainer {
     String getId();
@@ -35,7 +33,7 @@ public interface IMobConfig extends IModuleContainer {
     boolean canDrown();
 
 
-    ArrayList<Element> getElements();
+    List<String> getElements();
 
     String getEntityType();
     ILootTableContainer getLootTable();

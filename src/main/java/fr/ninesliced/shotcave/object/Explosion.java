@@ -1,9 +1,11 @@
 package fr.ninesliced.shotcave.object;
 
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.event.chemistry.GameEffectParameter;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.event.lootcrate.GameLootCrateDamagedEvent;
 import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffect;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffectObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameAlly;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
@@ -28,7 +30,7 @@ public class Explosion {
     @Nullable private final IGameEntity sourceEntity;
     private final double range;
     private final double damage;
-    private final List<GameEffectParameters> effects;
+    private final List<GameEffectParameter> effects;
     private final boolean playerFriendly;
 
     public Explosion(IGame game, Location explosionLoc, double range, double damage, boolean playerFriendly) {
@@ -39,7 +41,7 @@ public class Explosion {
         this(game, entity, range, damage, playerFriendly, new ArrayList<>());
     }
 
-    public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean playerFriendly, List<GameEffectParameters> effects) {
+    public Explosion(IGame game, IGameEntity entity, double range, double damage, boolean playerFriendly, List<GameEffectParameter> effects) {
         this(game, entity.getEntity().getLocation(), entity, range, damage, playerFriendly, effects);
     }
 
@@ -48,7 +50,7 @@ public class Explosion {
     }
 
     public Explosion(IGame game, @NotNull Location explosionLoc, @Nullable IGameEntity sourceEntity, double range, double damage,
-                     boolean playerFriendly, List<GameEffectParameters> effects) {
+                     boolean playerFriendly, List<GameEffectParameter> effects) {
         this.game = game;
         this.explosionLoc = explosionLoc;
         this.sourceEntity = sourceEntity;
@@ -69,8 +71,8 @@ public class Explosion {
             if (canDamage(livingEnt)) {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
                 livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);
-                for (GameEffectParameters effectParam: this.effects) {
-                    livingEnt.applyEffect(effectParam);
+                for (GameEffectParameter effectParam: this.effects) {
+                    livingEnt.applyEffect(effectParam.effect(), effectParam.duration());
                 }
             }
         }
@@ -113,7 +115,7 @@ public class Explosion {
         return damage * distFac;
     }
 
-    public List<GameEffectParameters> getEffects() {
+    public List<GameEffectParameter> getEffects() {
         return effects;
     }
 

@@ -1,25 +1,23 @@
 package fr.ninesliced.shotcave.object.weapon.config;
 
 import fr.ninesliced.shotcave.Shotcave;
-import fr.ninesliced.shotcave.api.chemistry.Element;
-import fr.ninesliced.shotcave.api.chemistry.GameEffect;
-import fr.ninesliced.shotcave.api.chemistry.GameEffectParameters;
+import fr.ninesliced.shotcave.api.event.chemistry.GameEffectParameter;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffect;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
-import fr.ninesliced.shotcave.object.weapon.object.WeaponObject;
 import fr.ninesliced.shotcave.tool.*;
 import fr.ninesliced.shotcave.translation.Text;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public abstract class Weapon extends ModuleContainer implements IWeapon {
@@ -48,9 +46,9 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
     private double reach;
 
 
-    private ArrayList<String> lore;
-    private ArrayList<Element> elements;
-    private ArrayList<GameEffectParameters> effects;
+    private List<String> lore;
+    private List<String> elements;
+    private List<GameEffectParameter> effects;
 
     public Weapon(ConfigurationSection section) {
         this.configSection = section;
@@ -91,8 +89,8 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         this.burnTime = section.getDouble("burn-time", 0.0d);
         this.reach = section.getDouble("reach", 0.0d);
 
-        this.elements = ChemistryManager.getInstance().getElements(section.getStringList("elements"));
-        this.effects = ChemistryManager.getInstance().buildEffectParameterList(section.getConfigurationSection("effects"));
+        this.elements = section.getStringList("elements");
+        this.effects = GameEffectParameter.buildList(section.getConfigurationSection("effects"));
         this.properties = new PropertyWrapper(section.getConfigurationSection("properties"));
 
         this.itemLore = new ItemLore();
@@ -199,9 +197,9 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         if (getCooldown() != 0) {
             itemLore.add(Text.format("weapon.lore.cooldown", ((double) getCooldown() / 20)), 5);
         }
-        for (GameEffectParameters effectParams: this.effects) {
-            GameEffect effect = effectParams.effect();
-            itemLore.add(effect.getLoreText(effectParams), 7);
+        for (GameEffectParameter effectParams: this.effects) {
+            IGameEffect effect = effectParams.effect();
+//            itemLore.add(effect.getLoreText(effectParams), 7);
         }
     }
 
@@ -223,7 +221,7 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         return name;
     }
 
-    public ArrayList<String> getLore() {
+    public List<String> getLore() {
         return lore;
     }
 
@@ -267,11 +265,11 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         return category;
     }
 
-    public ArrayList<Element> getElements() {
+    public List<String> getElements() {
         return elements;
     }
 
-    public ArrayList<GameEffectParameters> getEffects() {
+    public List<GameEffectParameter> getEffects() {
         return effects;
     }
 

@@ -825,7 +825,7 @@ MagmaCubeSmall:
   modules:
     on-spawn:
       size: 1
-      effect:
+      add-potion-effect:
         FIRE_RESISTANCE: 0
   entity-type: MAGMA_CUBE
   is-enemy: true
@@ -850,7 +850,7 @@ MagmaCube:
   modules:
     on-spawn:
       size: 2
-      effect:
+      add-potion-effect:
         FIRE_RESISTANCE: 0
     on-death:
       spawn:
@@ -871,7 +871,7 @@ Hoglin:
     head-url: 9bb9bc0f01dbd762a08d9e77c08069ed7c95364aa30ca1072208561b730e8d75
   modules:
     on-spawn:
-      effect:
+      add-potion-effect:
         FIRE_RESISTANCE: 0
 
 BatEnemy:
@@ -882,7 +882,7 @@ BatEnemy:
   knockback: 0.3
   modules:
     on-spawn:
-      effect:
+      add-potion-effect:
         FIRE_RESISTANCE: 0
     on-nearby-ally:
       range: 4
@@ -915,7 +915,7 @@ WitchEnemy:
     head-url: fce6604157fc4ab5591e4bcf507a749918ee9c41e357d47376e0ee7342074c90
   modules:
     on-spawn:
-      effect:
+      add-potion-effect:
         FIRE_RESISTANCE: 0
 
 BurningSkeletonWeak:
@@ -925,7 +925,7 @@ BurningSkeletonWeak:
   knockback: 0.3
   modules:
     on-spawn:
-      effect:
+      add-potion-effect:
         FIRE_RESISTANCE: 0
       equipment:
         helmet:
@@ -959,7 +959,7 @@ Piglin:
   is-headshottable: true
   modules:
     on-spawn:
-      effect:
+      add-potion-effect:
         FIRE_RESISTANCE: 0
   is-enemy: true
   loot-id: loot-generic
@@ -976,7 +976,7 @@ HoglinJockey:
   is-headshottable: false
   modules:
     on-spawn:
-      effect:
+      add-potion-effect:
         FIRE_RESISTANCE: 0
   entity-type: HOGLIN
   is-enemy: true

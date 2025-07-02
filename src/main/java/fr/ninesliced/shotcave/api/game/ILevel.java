@@ -2,6 +2,7 @@ package fr.ninesliced.shotcave.api.game;
 
 import fr.ninesliced.shotcave.api.generation.ILevelFloor;
 import fr.ninesliced.shotcave.api.generation.INaturalSpawn;
+import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.generation.WallPattern;
 import fr.ninesliced.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.ninesliced.shotcave.api.generation.rooms.IRoom;
@@ -37,6 +38,9 @@ public interface ILevel {
     double getEndKillPercentage();
     int getMobSpawnProtection();
     boolean isBranchImportant();
+
+    MazeInfo getMazeInfo();
+    void setMazeInfo(MazeInfo mazeInfo);
 
 
     /////////////////////////////

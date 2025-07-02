@@ -3,6 +3,7 @@ package fr.ninesliced.shotcave.generation;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.generation.ILevelFloor;
 import fr.ninesliced.shotcave.api.generation.INaturalSpawn;
+import fr.ninesliced.shotcave.api.generation.MazeInfo;
 import fr.ninesliced.shotcave.api.generation.WallPattern;
 import fr.ninesliced.shotcave.api.generation.generator.IDungeonGenerator;
 import fr.ninesliced.shotcave.api.generation.rooms.IRoom;
@@ -25,6 +26,7 @@ import java.util.*;
 public class Level implements ILevel {
     private static final HashMap<String, Level> levels = new HashMap<>();
 
+    private MazeInfo mazeInfo;
     private final IDungeonGenerator generator;
     private final String name;
     private final String worldNameId;
@@ -226,5 +228,13 @@ public class Level implements ILevel {
 
     public int getMobSpawnProtection() {
         return mobSpawnProtection;
+    }
+
+    public MazeInfo getMazeInfo() {
+        return mazeInfo;
+    }
+
+    public void setMazeInfo(MazeInfo mazeInfo) {
+        this.mazeInfo = mazeInfo;
     }
 }

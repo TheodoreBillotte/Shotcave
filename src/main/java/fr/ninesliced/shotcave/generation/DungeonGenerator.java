@@ -607,7 +607,7 @@ public class DungeonGenerator implements IDungeonGenerator {
 
         public CleanScheduler(IGame game, DungeonGenerator generator, Location location) {
             this.size = (game.getStructure().getDungeonSize() / generator.getRoomSize()) + 1;
-            this.maxPerTick = Math.max(1, 5000 / (generator.getRoomSize() * generator.getRoomSize() * generator.getRoomHeight()));
+            this.maxPerTick = Math.max(1, 10000 / (generator.getRoomSize() * generator.getRoomSize() * generator.getRoomHeight()));
             this.generator = generator;
             this.location = location;
             this.game = game;
@@ -624,6 +624,12 @@ public class DungeonGenerator implements IDungeonGenerator {
                     }
                     x = 0;
                     z++;
+                }
+
+                if (this.generator.level.getMazeInfo().maze()[z][x] == GenerationRoomType.VOID) {
+                    x++;
+                    i--;
+                    continue;
                 }
 
                 Vector2i pos = new Vector2i(x, z);

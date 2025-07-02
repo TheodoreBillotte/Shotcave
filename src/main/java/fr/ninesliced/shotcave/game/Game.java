@@ -202,6 +202,8 @@ public class Game implements IGame {
                 if (info == null)
                     continue;
 
+                level.setMazeInfo(info);
+
                 if (i == 0) {
                     startPos = size / 2 * generator.getRoomSize() + 1;
                     Location barrierPos = dungeonSpawn.clone();

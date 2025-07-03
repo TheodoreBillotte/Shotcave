@@ -596,6 +596,7 @@ public class DungeonGenerator implements IDungeonGenerator {
 
     private static class CleanScheduler extends BukkitRunnable {
 
+        private final GenerationRoomType[][] maze;
         private final DungeonGenerator generator;
         private final Location location;
         private final IGame game;
@@ -606,27 +607,30 @@ public class DungeonGenerator implements IDungeonGenerator {
         private int z = 0;
 
         public CleanScheduler(IGame game, DungeonGenerator generator, Location location) {
-            this.size = (game.getStructure().getDungeonSize() / generator.getRoomSize()) + 1;
-            this.maxPerTick = Math.max(1, 10000 / (generator.getRoomSize() * generator.getRoomSize() * generator.getRoomHeight()));
+            this.maxPerTick = Math.max(1, 5000 / (generator.getRoomSize() * generator.getRoomSize() * generator.getRoomHeight()));
             this.generator = generator;
+            this.maze = generator.level.getMazeInfo().maze();
+            this.size = maze.length;
             this.location = location;
             this.game = game;
         }
 
         @Override
         public void run() {
+            GenerationRoomType[][] maze = this.generator.level.getMazeInfo().maze();
             for (int i = 0; i < maxPerTick; i++) {
                 if (x >= size) {
+                    x = 0;
+                    z++;
+
                     if (z >= size) {
                         this.game.levelCleaned();
                         this.cancel();
                         return;
                     }
-                    x = 0;
-                    z++;
                 }
 
-                if (this.generator.level.getMazeInfo().maze()[z][x] == GenerationRoomType.VOID) {
+                if (maze[z][x] == GenerationRoomType.VOID) {
                     x++;
                     i--;
                     continue;

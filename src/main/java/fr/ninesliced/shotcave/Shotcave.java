@@ -263,6 +263,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("broadcast", BroadcastModule.class);
         manager.addModule("boss-room-water-level", BossRoomWaterLevelEntityModule.class);
         manager.addModule("external-call", ExternalCallEntityModule.class);
+        manager.addModule("burn", BurnEntityModule.class);
 
         // LOAD
         manager.load();
@@ -350,6 +351,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
         // Reload all util classes
         Text.load();
+        ChemistryManager.getInstance().load();
         CollectibleManager.getInstance().load();
         ArmorManager.getInstance().load();
         MobConfigManager.getInstance().load();

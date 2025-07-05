@@ -103,6 +103,14 @@ public class ModuleUtil {
                     variables.popLocalVariable();
                 }
         );
+
+        livingEntity.getEffects().forEach(effect -> {
+            variables.pushLocalVariable(effect.getContextVariables());
+            effect.getEffect().getUpdateModules().forEach(
+                    module -> module.onUpdate(event, variables, livingEntity)
+            );
+            variables.popLocalVariable();
+        });
     }
 
     public static ContextVariables getBlockVariables(Block hitBlock, String prefix) {

@@ -97,7 +97,7 @@ public abstract class Bullet extends GameObject implements IBullet {
         double durationBonus = shooter instanceof IGameLivingEntity living ? ArmorManager.getInstance().getEffectDurationBonus(living) : 1;
         for (GameEffectParameter effectParam: this.weapon.getEffects()) {
             double duration = effectParam.duration() * durationBonus;
-            victim.applyEffect(effectParam.effect(), (int) duration);
+            victim.applyEffect(effectParam.effect(), shooter, (int) duration);
         }
     }
 
@@ -106,7 +106,7 @@ public abstract class Bullet extends GameObject implements IBullet {
 
         victim.getTotalElements().forEach((victimElement) -> {
             for (String myElement : this.weapon.getElements()) {
-                ChemistryManager.getInstance().applyReaction(victim, victimElement, myElement);
+                ChemistryManager.getInstance().applyReaction(victim, shooter, victimElement, myElement);
             }
         });
     }

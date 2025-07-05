@@ -32,7 +32,7 @@ public class PotionEffectResult {
 
         return new PotionEffect(
                 type.get(variablesPackage),
-                duration == Integer.MAX_VALUE ? Integer.MAX_VALUE : Math.max(1, duration) * 20,
+                duration == Integer.MAX_VALUE ? Integer.MAX_VALUE : Math.max(1, duration),
                 effectAmplifier.get(variablesPackage)
         );
     }

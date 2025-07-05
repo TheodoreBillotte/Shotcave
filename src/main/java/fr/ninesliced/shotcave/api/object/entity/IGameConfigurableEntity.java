@@ -5,6 +5,8 @@ import fr.ninesliced.shotcave.api.object.IDataContainer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
+import java.util.List;
+
 public interface IGameConfigurableEntity extends IGameEntity {
 
     String getName();
@@ -16,6 +18,9 @@ public interface IGameConfigurableEntity extends IGameEntity {
     IMobConfig getMobConfig();
     Entity getEntity();
     IGame getGame();
+
+    List<String> getElements();
+    boolean hasElement(String element);
 
     boolean isHeadshottable();
     boolean isInvisible();

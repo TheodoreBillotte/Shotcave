@@ -5,37 +5,66 @@ import fr.ninesliced.shotcave.api.event.chemistry.GameEffectRemoveEvent;
 import fr.ninesliced.shotcave.api.event.chemistry.GameEffectUpdateEvent;
 import fr.ninesliced.shotcave.api.object.chemistry.IGameEffect;
 import fr.ninesliced.shotcave.api.object.chemistry.IGameEffectObject;
-import fr.ninesliced.shotcave.api.game.IGame;
-import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.object.GameObject;
+import fr.ninesliced.shotcave.ui.FloatingDisplay;
 import fr.ninesliced.shotcave.variables.ContextVariables;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.util.Transformation;
+import org.joml.Vector3d;
+import org.joml.Vector3f;
 
 public class GameEffectObject extends GameObject implements IGameEffectObject {
 
     private final IGameEffect effect;
     private final ContextVariables context;
     private final IGameLivingEntity entity;
+    private final IGameEntity source;
+    private BlockDisplay block = null;
     private int interval;
     private int duration;
 
     private int tickCount = 0;
 
-    public GameEffectObject(IGame game, IGameEffect effect, IGameLivingEntity entity, int duration) {
-        super(game);
+    public GameEffectObject(IGameEffect effect, IGameLivingEntity entity, IGameEntity source, int duration) {
+        super(entity.getGame());
 
         this.interval = effect.getInterval();
         this.duration = duration;
         this.effect = effect;
         this.entity = entity;
+        this.source = source;
 
         this.context = new ContextVariables();
         this.setVariables(this.context, "effect");
 
         GameEffectApplyEvent event = new GameEffectApplyEvent(this);
         Bukkit.getPluginManager().callEvent(event);
+
+        LivingEntity livingEntity = entity.getLivingEntity();
+        float width = (float) livingEntity.getWidth() + 0.1f;
+        long startTime = System.currentTimeMillis();
+
+        if (!this.effect.getBlock().isAir()) {
+            this.block = FloatingDisplay.spawnFollowingBlockDisplay(
+                    entity,
+                    new Vector3d(0, livingEntity.getHeight() - width / 2, 0),
+                    effect.getBlock(),
+                    (e -> {
+                        if (!(e instanceof BlockDisplay display))
+                            return;
+                        display.setTransformation(new Transformation(
+                                new Vector3f(-width / 2, -width / 2, -width / 2),
+                                display.getTransformation().getLeftRotation(),
+                                new Vector3f(width, width, width),
+                                display.getTransformation().getRightRotation()
+                        ));
+                    })
+            );
+        }
     }
 
     @Override
@@ -74,6 +103,11 @@ public class GameEffectObject extends GameObject implements IGameEffectObject {
     }
 
     @Override
+    public IGameEntity getSource() {
+        return this.source;
+    }
+
+    @Override
     public IGameEffect getEffect() {
         return this.effect;
     }
@@ -86,20 +120,19 @@ public class GameEffectObject extends GameObject implements IGameEffectObject {
         }
 
         if (tickCount >= duration) {
-            onRemove();
+            remove();
         }
     }
 
     @Override
     public void remove() {
         onRemove();
-    }
 
-    private void onApply() {
-        GameEffectApplyEvent event = new GameEffectApplyEvent(this);
-        Bukkit.getPluginManager().callEvent(event);
-
-        entity.applyEffect(this);
+        this.entity.getEffects().removeIf(effectInst -> effectInst.getEffect().equals(effect));
+        if (this.block != null && !this.block.isDead()) {
+            this.block.remove();
+            this.block = null;
+        }
     }
 
     private void onRemove() {

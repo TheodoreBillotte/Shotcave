@@ -15,6 +15,7 @@ public interface IGameEffectObject extends IModularObject {
     int getElapsedTicks();
 
     IGameLivingEntity getEntity();
+    IGameEntity getSource();
     IGameEffect getEffect();
 
     void tick();

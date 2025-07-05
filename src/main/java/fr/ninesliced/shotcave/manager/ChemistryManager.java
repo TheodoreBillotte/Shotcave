@@ -2,8 +2,10 @@ package fr.ninesliced.shotcave.manager;
 
 import fr.ninesliced.shotcave.api.manager.IChemistryManager;
 import fr.ninesliced.shotcave.api.object.chemistry.IGameEffect;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffectObject;
 import fr.ninesliced.shotcave.api.object.chemistry.IGameReaction;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
+import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.object.chemistry.GameEffect;
 import fr.ninesliced.shotcave.object.chemistry.GameReaction;
@@ -27,6 +29,9 @@ public class ChemistryManager implements IChemistryManager {
     }
 
     public void load() {
+        reactions.clear();
+        effects.clear();
+
         loadReactions();
         loadEffects();
     }
@@ -90,20 +95,21 @@ public class ChemistryManager implements IChemistryManager {
         return allReactions.stream().toList();
     }
 
-    public void applyReaction(IGameConfigurableEntity victim, String baseReactant, String outsideReactant) {
-        getReactions(baseReactant, outsideReactant).forEach(conseq -> conseq.trigger(victim));
+    public void applyReaction(IGameConfigurableEntity victim, IGameEntity source, String baseReactant, String outsideReactant) {
+        getReactions(baseReactant, outsideReactant).forEach(conseq -> conseq.trigger(victim, source, baseReactant, outsideReactant));
     }
 
-    public void applyReaction(IGameLivingEntity entity, IGameEffect effect) {
+    public void applyReaction(IGameEffectObject effect) {
+        IGameLivingEntity entity = effect.getEntity();
         HashSet<String> elements = entity.getTotalElements();
 
-        for (String element : effect.getElements()) {
+        for (String element : effect.getEffect().getElements()) {
             for (Map.Entry<String, List<IGameReaction>> reactionEntry : reactions.getOrDefault(element, new HashMap<>()).entrySet()) {
                 String reactant = reactionEntry.getKey();
 
                 if (elements.contains(reactant)) {
                     for (IGameReaction reaction : reactionEntry.getValue()) {
-                        reaction.trigger(entity);
+                        reaction.trigger(entity, effect.getSource(), element, reactant);
                     }
                 }
             }

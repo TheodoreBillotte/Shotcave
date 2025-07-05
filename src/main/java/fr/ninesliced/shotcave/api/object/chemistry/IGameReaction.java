@@ -1,5 +1,6 @@
 package fr.ninesliced.shotcave.api.object.chemistry;
 
+import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.IModuleContainer;
 
@@ -9,5 +10,5 @@ public interface IGameReaction extends IModuleContainer {
     String getId();
     List<String> getReactants();
 
-    void trigger(IGameEntity entity);
+    void trigger(IGameConfigurableEntity entity, IGameEntity source, String base, String reactant);
 }

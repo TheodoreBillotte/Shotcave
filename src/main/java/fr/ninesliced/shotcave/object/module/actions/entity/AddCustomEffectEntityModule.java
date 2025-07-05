@@ -36,6 +36,6 @@ public class AddCustomEffectEntityModule extends GameAction {
         if (!(gameEntity instanceof IGameLivingEntity livingEntity))
             return;
 
-        effects.forEach(effect -> livingEntity.applyEffect(effect.effect(), effect.duration()));
+        effects.forEach(effect -> livingEntity.applyEffect(effect.effect(), gameEntity, effect.duration()));
     }
 }

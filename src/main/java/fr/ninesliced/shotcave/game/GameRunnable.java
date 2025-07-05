@@ -12,6 +12,7 @@ import fr.ninesliced.shotcave.tool.GameMath;
 import fr.ninesliced.shotcave.tool.GameUtil;
 import fr.ninesliced.shotcave.tool.ModuleUtil;
 import fr.ninesliced.shotcave.translation.Text;
+import org.bukkit.Particle;
 import org.bukkit.boss.BarColor;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;

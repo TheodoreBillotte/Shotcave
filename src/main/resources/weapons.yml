@@ -222,8 +222,7 @@ FlameThrower:
   display-damage-per-sec: true
 
   effects:
-    burn:
-      duration: 100
+    burn: 100
   item:
     material: "GOLDEN_HOE"
   sound:
@@ -290,8 +289,7 @@ Freezinator:
   particle:
     type: SNOWFLAKE
   effects:
-    frost:
-      duration: 80
+    frost: 80
   item:
     material: "DIAMOND_AXE"
   sound:
@@ -308,8 +306,7 @@ PetroleumHose:
   damage: 3
   knockback: 1
   effects:
-    petroleum-soak:
-      duration: 400 # = 20 sec
+    petroleum-soak: 400 # = 20 sec
   spread: 1
   cooldown: 12
   range: 10.0
@@ -403,15 +400,9 @@ WeaponOfTheElementalGod:
     size: 0.3
   display-damage-per-sec: false
   effects:
-    1:
-    burn:
-      duration: 50
-    2:
-    frost:
-      duration: 50
-    3:
-    poison:
-      duration: 50
+    burn: 50
+    frost: 50
+    poison: 50
   item:
     material: "WOODEN_PICKAXE"
   sound:
@@ -491,8 +482,7 @@ CoralDagger:
   item:
     material: "AMETHYST_CLUSTER"
   effect:
-    poison: #remplacer par effet de seignement qd implémenté pour monde 3#
-      duration: 60
+    poison: 60
 
 
 IceSaber:
@@ -502,8 +492,7 @@ IceSaber:
   #  attack-speed: 0.1
   cooldown: 12
   effects:
-    frost:
-      duration: 60
+    frost: 60
   item:
     material: "DIAMOND_SWORD"
 
@@ -514,8 +503,7 @@ FireSaber:
   cooldown: 12
   knockback: 1
   effects:
-    burn:
-      duration: 60
+    burn: 60
   item:
     material: "GOLDEN_SWORD"
 
@@ -542,8 +530,7 @@ ToxicSaber:
   cooldown: 12
   knockback: 1
   effects:
-    poison:
-      duration: 60
+    poison: 60
   item:
     material: "WOODEN_SWORD"
 
@@ -960,8 +947,7 @@ SnowCannon:
       material: SNOWBALL
     speed: 1.75
   effects:
-    frost:
-      duration: 80
+    frost: 80
   item:
     material: "DIAMOND_AXE"
   sound:
@@ -1051,8 +1037,7 @@ DebugGun:
   knockback: 1
   range: 30
   effects:
-    frost:
-      duration: 100
+    frost: 100
     burn:
       duration: 100
   item:

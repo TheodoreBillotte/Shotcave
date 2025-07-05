@@ -131,7 +131,9 @@ public class FloatingDisplay {
                     continue;
                 }
 
-                entity.teleport(getOffsetLocation(follow, offset));
+                if (offset != null) {
+                    entity.teleport(getOffsetLocation(follow, offset));
+                }
                 consumer.accept(entity);
 
                 if (follow.isDead()) {

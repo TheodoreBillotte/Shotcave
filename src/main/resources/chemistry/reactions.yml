@@ -1,5 +1,6 @@
 explosive-petroleum:
   reactants:
+    - tnt
     - petroleum
     - fire
   modules:
@@ -7,7 +8,8 @@ explosive-petroleum:
       range: 5
       damage: 20
       player-friendly: true
-    remove-effects:
+      source: "{source_uuid}"
+    remove-custom-effect:
       - petroleum-soak
       - burn
 
@@ -17,5 +19,5 @@ ice-break:
     - heavy
   modules:
     damage: 15
-    remove-effects: 
+    remove-custom-effect:
       - frost

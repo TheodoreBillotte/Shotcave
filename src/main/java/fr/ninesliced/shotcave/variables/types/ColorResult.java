@@ -1,5 +1,6 @@
 package fr.ninesliced.shotcave.variables.types;
 
+import fr.ninesliced.shotcave.tool.ColorUtil;
 import fr.ninesliced.shotcave.variables.VariablesPackage;
 import org.bukkit.Color;
 import org.bukkit.configuration.ConfigurationSection;
@@ -20,14 +21,14 @@ public class ColorResult {
         if (section.contains(key) && section.isConfigurationSection(key)) {
             section = section.getConfigurationSection(key);
             this.isRGB = true;
-            this.rawValueA = new IntResult(section, "a", defaultValue.getAlpha());
-            this.rawValueR = new IntResult(section, "r", defaultValue.getRed());
-            this.rawValueG = new IntResult(section, "g", defaultValue.getGreen());
-            this.rawValueB = new IntResult(section, "b", defaultValue.getBlue());
+            this.rawValueA = new IntResult(section, "a", defaultValue != null ? defaultValue.getAlpha() : 255);
+            this.rawValueR = new IntResult(section, "r", defaultValue != null ? defaultValue.getRed() : 0);
+            this.rawValueG = new IntResult(section, "g", defaultValue != null ? defaultValue.getGreen() : 0);
+            this.rawValueB = new IntResult(section, "b", defaultValue != null ? defaultValue.getBlue() : 0);
             return;
         }
 
-        this.rawValueColor = new StringResult(section, key, Integer.toHexString(defaultValue.asARGB()).toUpperCase());
+        this.rawValueColor = new StringResult(section, key, defaultValue != null ? Integer.toHexString(defaultValue.asARGB()).toUpperCase() : null);
         this.isRGB = false;
     }
 
@@ -40,10 +41,9 @@ public class ColorResult {
             return Color.fromARGB(a, r, g, b);
         } else {
             String color = rawValueColor.get(variablesPackage);
-            java.awt.Color c = java.awt.Color.getColor(color);
-            if (c == null)
+            if (color == null || color.isEmpty())
                 return defaultValue;
-            return Color.fromARGB(c.getAlpha(), c.getRed(), c.getGreen(), c.getBlue());
+            return ColorUtil.fromString(color.toUpperCase());
         }
     }
 }

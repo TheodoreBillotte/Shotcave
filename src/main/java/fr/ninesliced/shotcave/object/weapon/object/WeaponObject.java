@@ -172,7 +172,7 @@ public abstract class WeaponObject extends GameObject implements IWeaponObject {
         for (GameEffectParameter effectParam: this.effects) {
             int duration = (int) (effectParam.duration() * durationBonus);
 
-            victim.applyEffect(effectParam.effect(), duration);
+            victim.applyEffect(effectParam.effect(), damager, duration);
         }
     }
 
@@ -181,7 +181,7 @@ public abstract class WeaponObject extends GameObject implements IWeaponObject {
 
         victim.getTotalElements().forEach((victimElement) -> {
             for (String myElement : this.getElements()) {
-                ChemistryManager.getInstance().applyReaction(victim, victimElement, myElement);
+                ChemistryManager.getInstance().applyReaction(victim, attacker, victimElement, myElement);
             }
         });
     }

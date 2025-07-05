@@ -26,7 +26,7 @@ public class RemoveCustomEffectEntityModule extends GameAction {
     public void onLoad() {
         ConfigurationContext section = getSection();
 
-        this.effectsResult = section.getGameEffectList("");
+        this.effectsResult = section.getGameEffectList("remove-custom-effect");
     }
 
     @Override

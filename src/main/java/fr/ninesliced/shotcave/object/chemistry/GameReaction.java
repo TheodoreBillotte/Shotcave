@@ -1,6 +1,8 @@
 package fr.ninesliced.shotcave.object.chemistry;
 
 import fr.ninesliced.shotcave.api.object.chemistry.IGameReaction;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameReactionObject;
+import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import org.bukkit.configuration.ConfigurationSection;
@@ -28,8 +30,8 @@ public class GameReaction extends ModuleContainer implements IGameReaction {
     }
 
     @Override
-    public void trigger(IGameEntity entity) {
-
+    public void trigger(IGameConfigurableEntity entity, IGameEntity source, String base, String reactant) {
+        new GameReactionObject(entity, source, this, base, reactant);
     }
 
     @Override

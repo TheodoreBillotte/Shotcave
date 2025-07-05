@@ -72,7 +72,7 @@ public class Explosion {
                 double dmg = getRangeDamage(explosionLoc, ent.getLocation(), range, damage);
                 livingEnt.damage(sourceEntity, dmg, DamageReason.EXPLOSION);
                 for (GameEffectParameter effectParam: this.effects) {
-                    livingEnt.applyEffect(effectParam.effect(), effectParam.duration());
+                    livingEnt.applyEffect(effectParam.effect(), sourceEntity, effectParam.duration());
                 }
             }
         }

@@ -1,6 +1,8 @@
 package fr.ninesliced.shotcave.variables;
 
 import fr.ninesliced.shotcave.api.game.IGame;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameEffectObject;
+import fr.ninesliced.shotcave.api.object.chemistry.IGameReactionObject;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
 import fr.ninesliced.shotcave.api.object.weapons.IBullet;
@@ -55,6 +57,30 @@ public class VariablesPackage {
         this.localVariables = new Stack<>();
         this.globalVariables.add(lootCrate.getContextVariables());
         this.globalVariables.add(lootCrate.getGame().getContextVariables());
+    }
+
+    public VariablesPackage(IGameEffectObject effectObject) {
+        this.globalVariables = new ArrayList<>();
+        this.localVariables = new Stack<>();
+        this.globalVariables.add(effectObject.getContextVariables());
+        this.globalVariables.add(effectObject.getGame().getContextVariables());
+
+        ContextVariables contextVariables = new ContextVariables();
+        effectObject.getEntity().setVariables(contextVariables, "entity");
+        effectObject.getSource().setVariables(contextVariables, "source");
+        this.globalVariables.add(contextVariables);
+    }
+
+    public VariablesPackage(IGameReactionObject reactionObject) {
+        this.globalVariables = new ArrayList<>();
+        this.localVariables = new Stack<>();
+        this.globalVariables.add(reactionObject.getContextVariables());
+        this.globalVariables.add(reactionObject.getGame().getContextVariables());
+
+        ContextVariables contextVariables = new ContextVariables();
+        reactionObject.getEntity().setVariables(contextVariables, "entity");
+        reactionObject.getSource().setVariables(contextVariables, "source");
+        this.globalVariables.add(contextVariables);
     }
 
     public void pushGlobalVariable(ContextVariables variable) {

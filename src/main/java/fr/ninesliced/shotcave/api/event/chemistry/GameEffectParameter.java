@@ -18,8 +18,8 @@ public record GameEffectParameter(IGameEffect effect, int duration) {
         if (section == null) {
             return List.of();
         }
-        return section.getKeys(false).stream().filter(section::isConfigurationSection)
-            .map(key -> new GameEffectParameter(section.getConfigurationSection(key)))
+        return section.getKeys(false).stream()
+            .map(key -> new GameEffectParameter(ChemistryManager.getInstance().getEffect(key), section.getInt(key)))
             .toList();
     }
 }

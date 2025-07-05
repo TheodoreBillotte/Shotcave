@@ -23,7 +23,7 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     double getMaxHealth();
 
     // Effects
-    void applyEffect(IGameEffect effect, int durationTicks);
+    void applyEffect(IGameEffect effect, IGameEntity source, int durationTicks);
     void applyEffect(IGameEffectObject effectObject);
     void updateEffects();
     boolean hasEffect(IGameEffect effect);
@@ -61,7 +61,6 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     void setDamage(double damage);
     void setShowHealth(boolean showHealth);
     void setAlive(boolean alive);
-    void setElements(List<String> elements);
     void setKnockback(double knockback);
     void setKnockbackResistance(double knockbackResistance);
     void setScale(double scale);
@@ -86,7 +85,6 @@ public interface IGameLivingEntity extends IGameConfigurableEntity {
     //void damage(@Nullable Entity attacker, double amount, DamageReason reason, Location damageLocation, IWeapon weapon, boolean isBonusDamage);
 
     HashSet<String> getTotalElements();
-    List<String> getElements();
     boolean hasElement(String element);
 
     void knockback(@Nullable IGameEntity attacker, double multiplier);

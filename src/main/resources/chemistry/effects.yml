@@ -1,22 +1,91 @@
 frost:
   elements: [ice]
-  damage: 1
   interval: 10
-  slowness: 2
   block: ICE
+  modules:
+    on-tick:
+      damage: 1
+      add-potion-effect:
+        SLOWNESS:
+          duration: 12
+          amplifier: 2
+    on-update:
+      cooldown: 5
+      modules:
+        particle:
+          type: SNOWFLAKE
+          count: 7
+          offset:
+            x: 0.2
+            y: 0.5
+            z: 0.2
+          location:
+            y: 1
+          extra: 0
+          speed: 0.1
 
 burn:
   elements: [fire]
   interval: 20
-#  duration: 100
+  modules:
+    on-update:
+      cooldown: 5
+      modules:
+        particle:
+          type: FLAME
+          count: 8
+          offset:
+            x: 0.2
+            y: 0.5
+            z: 0.2
+          location:
+            y: 1
+    on-apply:
+      burn: 25
+    on-tick:
+      burn: 25
 
 petroleum-soak:
   elements: [petroleum]
-  interval: 10
-#  duration: 200
+  interval: 20
+  modules:
+    on-update:
+      cooldown: 5
+      modules:
+        particle:
+          type: SQUID_INK
+          count: 7
+          offset:
+            x: 0.2
+            y: 0.5
+            z: 0.2
+          location:
+            y: 1
+          extra: 0
+          speed: 0.1
+    on-tick:
+      add-potion-effect:
+        SLOWNESS:
+          duration: 25
+          amplifier: 1
 
 poison:
   elements: [poison]
   interval: 10
-  damage: 1
+  modules:
+    on-update:
+      cooldown: 5
+      modules:
+        particle:
+          type: ENTITY_EFFECT
+          count: 7
+          offset:
+            x: 0.2
+            y: 0.5
+            z: 0.2
+          location:
+            y: 1
+          color: "6ad90f"
+    on-tick:
+      damage: 1
 

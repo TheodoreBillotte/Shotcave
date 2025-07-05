@@ -8,6 +8,8 @@ import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.manager.MobConfigManager;
 import org.bukkit.entity.Entity;
 
+import java.util.List;
+
 public class GameConfigurableEntity extends GameEntity implements IGameConfigurableEntity {
 
     protected final IMobConfig mobConfig;
@@ -61,6 +63,16 @@ public class GameConfigurableEntity extends GameEntity implements IGameConfigura
     @Override
     public IMobConfig getMobConfig() {
         return mobConfig;
+    }
+
+    @Override
+    public List<String> getElements() {
+        return mobConfig.getElements();
+    }
+
+    @Override
+    public boolean hasElement(String element) {
+        return mobConfig.getElements().contains(element);
     }
 
     @Override

@@ -68,7 +68,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     protected double jumpStrength = 0;
     protected double burningTime = 0;
 
-    protected List<String> elements = new ArrayList<>();
     protected LootTableContainer lootTable = null;
 
     protected boolean showHealth = false;
@@ -302,7 +301,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
 
     @Override
-    public void applyEffect(IGameEffect effect, int durationTicks) {
+    public void applyEffect(IGameEffect effect, IGameEntity source, int durationTicks) {
         if (this.hasEffect(effect) &&
                 this.getEffect(effect).getRemainingTicks() > durationTicks) {
             return;
@@ -311,7 +310,10 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         if (this.hasEffect(effect)) {
             this.removeEffect(effect);
         }
-        this.effects.add(new GameEffectObject(this.game, effect, this, durationTicks));
+        IGameEffectObject effectObject = new GameEffectObject(effect, this, source, durationTicks);
+        this.effects.add(effectObject);
+
+        ChemistryManager.getInstance().applyReaction(effectObject);
     }
 
     @Override
@@ -397,21 +399,11 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
      */
     @Override
     public HashSet<String> getTotalElements() {
-        HashSet<String> elements = new HashSet<>(this.elements);
+        HashSet<String> elements = new HashSet<>(this.getElements());
         for (IGameEffectObject effect : getEffects()) {
             elements.addAll(effect.getEffect().getElements());
         }
         return elements;
-    }
-
-    @Override
-    public List<String> getElements() {
-        return this.elements;
-    }
-
-    @Override
-    public boolean hasElement(String element) {
-        return elements.contains(element);
     }
 
     @Override
@@ -637,10 +629,6 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
         return livingEntity.getEquipment();
     }
 
-    public void setElements(List<String> elements) {
-        this.elements = elements;
-    }
-
     public void setKnockback(double knockback) {
         if (!(entity instanceof Attributable mob))
             return;
@@ -731,6 +719,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
 
         AttributeInstance attribute;
         attribute = mob.getAttribute(Attribute.BURNING_TIME);
+        entity.setFireTicks((int) burnTime);
         if (attribute != null)
             attribute.setBaseValue(burnTime);
         else

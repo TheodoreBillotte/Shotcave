@@ -61,14 +61,15 @@ TeslaGun:
   damage: 6
   spread: 1
   cooldown: 8
-  ricochet:
-    number: 6
-    range: 3
-    exclude-source: true
   range: 10.0
   particle:
     type: ELECTRIC_SPARK
   range-randomness: 1.0
+  lore:
+    - "§e⚡ Shock:"
+    - "  §4☠ Damage: §a6 ❤"
+    - "  §6★ Ricochets: §a6"
+    - "  §c\uD83C\uDFF9 Range: §a3 blocks"
   item:
     material: IRON_HOE
   sound:
@@ -565,6 +566,11 @@ BroodmotherWand:
   durability: 100
   burst-count: 3
   burst-delay: 10
+  lore:
+    - "§b☻ Summoned ally: §aSpider Mate §e(x3)"
+    - "  §4☠ Damage: §a2 ❤"
+    - "  §c❤ Health: §a4 ❤"
+    - "  §9⌚ Lifespan: §a12s"
   item:
     material: WOODEN_AXE
   sound:
@@ -620,6 +626,11 @@ ShamanWand:
   knockback: 1
   #  attack-speed: 0.1
   durability: 100
+  lore:
+    - "§b☻ Summoned ally: §aSuper Wolf §e(x1)"
+    - "  §4☠ Damage: §a5 ❤"
+    - "  §c❤ Health: §a5 ❤"
+    - "  §9⌚ Lifespan: §a20s"
   item:
     material: "IRON_SHOVEL"
   sound:
@@ -650,6 +661,11 @@ WandOfTheHusk:
   knockback: 1
   #  attack-speed: 0.1
   durability: 100
+  lore:
+    - "§b☻ Summoned ally: §aSuper Husk §e(x1)"
+    - "  §4☠ Damage: §a3 ❤"
+    - "  §c❤ Health: §a30 ❤"
+    - "  §9⌚ Lifespan: §a35s"
   item:
     material: "GOLDEN_SHOVEL"
   sound:
@@ -680,6 +696,11 @@ WandOfTheSilverfish:
   knockback: 1
   #  attack-speed: 0.1
   durability: 100
+  lore:
+    - "§b☻ Summoned ally: §aSuper Silverfish §e(x1)"
+    - "  §4☠ Damage: §a6 ❤"
+    - "  §c❤ Health: §a1 ❤"
+    - "  §9⌚ Lifespan: §a10s"
   item:
     material: "STONE_SHOVEL"
   sound:
@@ -714,6 +735,11 @@ Dynamite:
     material: WOODEN_SHOVEL
   #    material: PLAYER_HEAD
   #    head-url: http://textures.minecraft.net/texture/9e4352680d0bb29b9138af783301a391b34090cb4941d52c087ca73c8036cb51
+  lore:
+    - "§c☀ Explosion:"
+    - "  §4☠ Damage: §a20 ❤"
+    - "  §e⌚ Fuse Time: §a1s §7-§a 2s"
+    - "  §c\uD83C\uDFF9 Range: §a5 blocks"
   sound:
     shoot:
       name: "ENTITY_SNOWBALL_THROW"

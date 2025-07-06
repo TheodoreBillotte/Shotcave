@@ -9,7 +9,6 @@ import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeapon;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
-import fr.ninesliced.shotcave.manager.ChemistryManager;
 import fr.ninesliced.shotcave.object.weapon.PropertyWrapper;
 import fr.ninesliced.shotcave.tool.*;
 import fr.ninesliced.shotcave.translation.Text;
@@ -24,6 +23,7 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
     public static final int DEFAULT_MELEE_COOLDOWN = 10;
     public static final double LOW_AMMO_PERCENTAGE = (double) 4 / 18;
     private final ConfigurationSection configSection;
+    private List<String> customLore;
     private PropertyWrapper properties;
     public ItemLore itemLore;
     private String category;
@@ -64,7 +64,7 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
 
         this.id = section.getCurrentPath();
 
-        this.name = Text.get("weapon." + section.getName() + ".name"); // Doesn't seem to be used, remove?
+        this.name = Text.get("weapon." + section.getName() + ".name");
         this.description = Text.get("weapon." + section.getName() + ".description");
         if (!section.contains("category")) {
             LoggerUtil.warning("Weapon.<init>: no category provided for '" +
@@ -92,6 +92,7 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         this.elements = section.getStringList("elements");
         this.effects = GameEffectParameter.buildList(section.getConfigurationSection("effects"));
         this.properties = new PropertyWrapper(section.getConfigurationSection("properties"));
+        this.customLore = section.getStringList("lore");
 
         this.itemLore = new ItemLore();
     }
@@ -197,9 +198,21 @@ public abstract class Weapon extends ModuleContainer implements IWeapon {
         if (getCooldown() != 0) {
             itemLore.add(Text.format("weapon.lore.cooldown", ((double) getCooldown() / 20)), 5);
         }
-        for (GameEffectParameter effectParams: this.effects) {
-            IGameEffect effect = effectParams.effect();
-//            itemLore.add(effect.getLoreText(effectParams), 7);
+
+        if (this.customLore != null && !this.customLore.isEmpty()) {
+            itemLore.add(" ", 30);
+            for (String loreLine : this.customLore) {
+                itemLore.add(Text.format(loreLine), 30);
+            }
+        }
+
+        if (!this.effects.isEmpty()) {
+            itemLore.add(" ", 31);
+            itemLore.add(Text.format("weapon.lore.effects", this.effects.size()), 31);
+            for (GameEffectParameter effectParams : this.effects) {
+                IGameEffect effect = effectParams.effect();
+                itemLore.add(Text.format("weapon.lore.effect." + effectParams.effect().getId(), GameUtil.ticksToSeconds(effectParams.duration())), 31);
+            }
         }
     }
 

@@ -141,26 +141,12 @@ weapon:
     range-single: "§9\uD83C\uDFF9 Range: §a{0}m"
     range-double: "§9\uD83C\uDFF9 Range: §a{0}m §7-§a {1}m"
     bullet-speed: "§9☄ Bullet speed: §a{0}m/s"
+    effects: "§eEffects §a({0})§e:" # {0} is the number of effects
     effect:
-      burn: "§e\uD83D\uDD25 Burn effect: §a{0} ❤ §7(over {1}s)"
-      frost: "§b❄ Frost effect: §a{0} ❤ §7(over {1}s)"
+      burn: "§e\uD83D\uDD25 Burn effect: §a1 ❤§e/s §7(over {0}s)"
+      frost: "§b❄ Frost effect: §a 2 ❤§b/s §7(over {0}s)"
       petroleum-soak: "§9⚗ Petroleum soak: §a{0}s"
-      poison: "§2⚗ Poison: §a{0} ❤ §7(over {1}s)"
-    explosion:
-      title:     "§c☀ Explosion:"
-      damage:    "  §c☠ Damage: §a{0} ❤"
-      fuse-time: "  §c⌚ Fuse Time: §a{0}s §7-§a {1}s"
-      range:     "  §c\uD83C\uDFF9 Range: §a{0}m"
-    ally:
-      title:    "§b☻ Summoned ally:"
-      damage:   "  §b☠ Damage: §a{0} ❤"
-      health:   "  §b❤ Health: §a{0} ❤"
-      lifespan: "  §b⌚ Lifespan: §a{0}s"
-    revenge-shock:
-      title:  "§e⚡ Shock:"
-      damage: "  §e☠ Damage: §a{0} ❤"
-      number: "  §e★ Ricochets: §a{0}"
-      range:  "  §e\uD83C\uDFF9 Range: §a{0}m"
+      poison: "§2⚗ Poison: §a2 ❤§2/s §7(over {0}s)"
 
 armor:
   TNTChestplate:

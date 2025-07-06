@@ -1043,7 +1043,6 @@ RedButton :
 
 SpiderMate:
   hp: 4
-  climbless: true
   damage: 2
   speed: 1.3
   knockback: 0.3
@@ -1053,7 +1052,7 @@ SpiderMate:
   is-headshottable: false
   modules:
     on-spawn:
-      lifespan: 250
+      lifespan: 240
     on-update:
       cooldown: 5
       particle:
@@ -1176,7 +1175,7 @@ DynamiteEntity:
             billboard: VERTICAL
     on-spawn:
       delay:
-        cooldown: "{rng_10,30}"
+        cooldown: "{rng_20,40}"
         modules:
           explosion:
             player-friendly: true

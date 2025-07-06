@@ -41,8 +41,6 @@ public class UIRunnable extends BukkitRunnable {
                 continue;
 
             IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);
-            if (!(weapon instanceof IGunObject gun))
-                continue;
 
             // Being a ghost overwrites everything
             StringBuilder message = new StringBuilder();
@@ -64,6 +62,9 @@ public class UIRunnable extends BukkitRunnable {
             // Message overwrite for important actions
             if (gamePlayer.isDead())
                 player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(Text.get("game.you-are-ghost")));
+
+            if (!(weapon instanceof IGunObject gun))
+                continue;
 
             int ammo = gun.getAmmo();
             if (ammo != -1) {

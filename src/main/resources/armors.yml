@@ -720,7 +720,6 @@ SporeBoots:
 
 ########################### healer Armor ################################
 HealerHelmet:
-  armor-set: Healer
   item:
     name: "§6Healer helmet"
     material: LEATHER_HELMET
@@ -734,10 +733,8 @@ HealerHelmet:
   defense: 2
   revive-reduction: 0.1
   faint-time-bonus: 100
-  luck: 5
 
 HealerChestplate:
-  armor-set: Healer
   item:
     name: "§6Healer Chestplate"
     material: LEATHER_CHESTPLATE
@@ -751,10 +748,8 @@ HealerChestplate:
   defense: 6
   revive-reduction: 0.3
   faint-time-bonus: 300
-  luck: 15
 
 HealerLeggings:
-  armor-set: Healer
   item:
     name: "§6Healer Leggings"
     material: LEATHER_LEGGINGS
@@ -769,10 +764,8 @@ HealerLeggings:
   speed: 5
   revive-reduction: 0.2
   faint-time-bonus: 200
-  luck: 10
 
 HealerBoots:
-  armor-set: Healer
   item:
     name: "§6Healer Boots"
     material: LEATHER_BOOTS
@@ -787,7 +780,6 @@ HealerBoots:
   speed: 5
   revive-reduction: 0.1
   faint-time-bonus: 100
-  luck: 5
 
 ########################### infest Armor ################################
 
@@ -895,10 +887,6 @@ FaradayHelmet:
   item:
     name: "§6Faraday Helmet"
     material: NETHERITE_HELMET
-    color:
-      r: 225
-      g: 85
-      b: 237
     trim:
       pattern: RIB
       material: COPPER
@@ -914,10 +902,6 @@ FaradayChestplate:
   item:
     name: "§6Faraday Chestplate"
     material: NETHERITE_CHESTPLATE
-    color:
-      r: 225
-      g: 85
-      b: 237
     trim:
       pattern: WARD
       material: COPPER
@@ -933,10 +917,6 @@ FaradayLeggings:
   item:
     name: "§6Faraday Leggings"
     material: NETHERITE_LEGGINGS
-    color:
-      r: 225
-      g: 85
-      b: 237
     trim:
       pattern: SNOUT
       material: COPPER
@@ -952,10 +932,6 @@ FaradayBoots:
   item:
     name: "§6Faraday Boots"
     material: NETHERITE_BOOTS
-    color:
-      r: 225
-      g: 85
-      b: 237
     trim:
       pattern: EYE
       material: COPPER
@@ -965,3 +941,53 @@ FaradayBoots:
     exclude-source: false
   defense: 2
   speed: 5
+
+########################### Ice Armor ################################
+
+IceHelmet:
+  item:
+    name: "§6Ice Helmet"
+    material: NETHERITE_HELMET
+    trim:
+      pattern: SNOUT
+      material: LAPIS
+  armor-set: IceRevenge
+  defense: 2
+  speed: 5
+  luck: 8
+
+IceChestplate:
+  item:
+    name: "§6Ice Chestplate"
+    material: NETHERITE_CHESTPLATE
+    trim:
+      pattern: SNOUT
+      material: LAPIS
+  armor-set: IceRevenge
+  defense: 5
+  speed: 5
+  luck: 15
+
+IceLeggings:
+  item:
+    name: "§6Ice Leggings"
+    material: NETHERITE_LEGGINGS
+    trim:
+      pattern: SNOUT
+      material: LAPIS
+  armor-set: IceRevenge
+  defense: 4
+  speed: 5
+  luck: 10
+
+IceBoots:
+  item:
+    name: "§6Ice Boots"
+    material: NETHERITE_BOOTS
+    trim:
+      pattern: SNOUT
+      material: LAPIS
+  armor-set: IceRevenge
+  defense: 2
+  speed: 5
+  luck: 7

@@ -163,47 +163,91 @@ weapon:
       range:  "  §e\uD83C\uDFF9 Range: §a{0}m"
 
 armor:
-  TNTChestplate: "§6TNT Chestplate"
-  TNTLeggings: "§6TNT Leggings"
-  TNTBoots: "§6TNT Boots"
-  MinerHelmet: "§6Miner Helmet"
-  MinerChestplate: "§6Miner Chestplate"
-  MinerLeggings: "§6Miner Leggings"
-  MinerBoots: "§6Miner Boots"
-  AdventurerHelmet: "§6Adventurer Helmet"
-  AdventurerChestplate: "§6Adventurer Chestplate"
-  AdventurerLeggings: "§6Adventurer Leggings"
-  AdventurerBoots: "§6Adventurer Boots"
-  RookieHelmet: "§6Rookie Helmet"
-  RookieChestplate: "§6Rookie Chestplate"
-  RookieLeggings: "§6Rookie Leggings"
-  RookieBoots: "§6Rookie Boots"
-  GunnerHelmet: "§6Gunner Helmet"
-  GunnerChestplate: "§6Gunner Chestplate"
-  GunnerLeggings: "§6Gunner Leggings"
-  GunnerBoots: "§6Gunner Boots"
-  TacticianHelmet: "§6Tactician Helmet"
-  TacticianChestplate: "§6Tactician Chestplate"
-  TacticianLeggings: "§6Tactician Leggings"
-  TacticianBoots: "§6Tactician Boots"
-  BerserkerHelmet: "§6Berserker Helmet"
-  BerserkerChestplate: "§6Berserker Chestplate"
-  BerserkerLeggings: "§6Berserker Leggings"
-  BerserkerBoots: "§6Berserker Boots"
-  WizardHelmet: "§6Wizard Helmet"
-  WizardChestplate: "§6Wizard Chestplate"
-  WizardLeggings: "§6Wizard Leggings"
-  WizardBoots: "§6Wizard Boots"
-  DebugChestplate: "§6Debug Chestplate"
+  TNTChestplate:
+    name: "§6TNT Chestplate"
+  TNTLeggings:
+    name: "§6TNT Leggings"
+  TNTBoots:
+    name: "§6TNT Boots"
+  MinerHelmet:
+    name: "§6Miner Helmet"
+  MinerChestplate:
+    name: "§6Miner Chestplate"
+  MinerLeggings:
+    name: "§6Miner Leggings"
+  MinerBoots:
+    name: "§6Miner Boots"
+  AdventurerHelmet:
+    name: "§6Adventurer Helmet"
+  AdventurerChestplate:
+    name: "§6Adventurer Chestplate"
+  AdventurerLeggings:
+    name: "§6Adventurer Leggings"
+  AdventurerBoots:
+    name: "§6Adventurer Boots"
+  RookieHelmet:
+    name: "§6Rookie Helmet"
+  RookieChestplate:
+    name: "§6Rookie Chestplate"
+  RookieLeggings:
+    name: "§6Rookie Leggings"
+  RookieBoots:
+    name: "§6Rookie Boots"
+  GunnerHelmet:
+    name: "§6Gunner Helmet"
+  GunnerChestplate:
+    name: "§6Gunner Chestplate"
+  GunnerLeggings:
+    name: "§6Gunner Leggings"
+  GunnerBoots:
+    name: "§6Gunner Boots"
+  TacticianHelmet:
+    name: "§6Tactician Helmet"
+  TacticianChestplate:
+    name: "§6Tactician Chestplate"
+  TacticianLeggings:
+    name: "§6Tactician Leggings"
+  TacticianBoots:
+    name: "§6Tactician Boots"
+  BerserkerHelmet:
+    name: "§6Berserker Helmet"
+  BerserkerChestplate:
+    name: "§6Berserker Chestplate"
+  BerserkerLeggings:
+    name: "§6Berserker Leggings"
+  BerserkerBoots:
+    name: "§6Berserker Boots"
+  WizardHelmet:
+    name: "§6Wizard Helmet"
+  WizardChestplate:
+    name: "§6Wizard Chestplate"
+  WizardLeggings:
+    name: "§6Wizard Leggings"
+  WizardBoots:
+    name: "§6Wizard Boots"
+  IceHelmet:
+    name: "§6Ice Helmet"
+    description: "§bFreezes §7your enemies when damaged."
+  IceChestplate:
+    name: "§6Ice Chestplate"
+    description: "§bFreezes §7your enemies when damaged."
+  IceLeggings:
+    name: "§6Ice Leggings"
+    description: "§bFreezes §7your enemies when damaged."
+  IceBoots:
+    name: "§6Ice Boots"
+    description: "§bFreezes §7your enemies when damaged."
+  DebugChestplate:
+    name: "§6Debug Chestplate"
 
   lore:
-    defense: "§e\uD83D\uDEE1 Defense: §a{0}"
+    defense: "§e🛡 Defense: §a{0}"
     defense-toughness: "§e⛨ Defense Toughness: §a{0}"
     max-health: "§c❤ Max Health: §a{0} ❤"
-    bullet-damage: "§4\uD83C\uDFF9 Bullet Damage: §a +{0}%"
-    melee-damage: "§4\uD83D\uDDE1 Melee Damage: §a +{0}%"
-    cooldown-reduction: "§d\uD83E\uDDEA Cooldown Reduction: §a +{0}%"
-    attack-speed: "§d\uD83D\uDDE1 Attack Speed: §a +{0}%"
+    bullet-damage: "§4🏹 Bullet Damage: §a +{0}%"
+    melee-damage: "§4🗡 Melee Damage: §a +{0}%"
+    cooldown-reduction: "§d🧪 Cooldown Reduction: §a +{0}%"
+    attack-speed: "§d🗡 Attack Speed: §a +{0}%"
     ally-lifespan: "§d⌚ Ally Lifespan: §a +{0}%"
     effect-duration-bonus: "§d⚗ Effect Duration: §a +{0}%"
     speed: "§b☄ Speed: §a+{0}%"
@@ -211,6 +255,18 @@ armor:
     faint-time-bonus: "§d⌚ Faint time: §a+{0}s"
     thorns: "§c☀ Thorns: §a+{0}% × total defense"
     revenge-effect: "§f⚗ +{0}% chance on damage:"
+
+  sets:
+    title: "§6Armor Set: "
+    pieces-set: "{0} Piece(s): "
+    full-set: "§eFull Set: "
+
+    IceRevenge:
+      name: "§bIce Revenge"
+      description: "§7Ice set that gives you a chance to §c☠ damage §7and §b❄ freeze §7your enemies for §a5s §7when damaged."
+      piece-description: "§7This armor piece gives you §a{0}% §7chance of applying the effect."
+      pieces:
+        4: "§7Gives you §a100% §7chance to apply the §beffect§7." # FULL SET
 
 enemy:
   # World 1 mobs

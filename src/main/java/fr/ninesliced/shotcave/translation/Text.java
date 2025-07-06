@@ -11,6 +11,7 @@ import java.io.File;
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Objects;
 
 public class Text {
 
@@ -106,18 +107,34 @@ public class Text {
         }
 
         text = defaultLanguage.get(textId);
-        if (text != null) {
-//            LoggerUtil.warning("Text.get: failed getting translation '" + currentLanguageId +"/"+ textId + "'. Defaulting to '" + defaultLanguageId + "' language.");
-            return text;
-        }
-
-//        LoggerUtil.warning("Text.get: failed getting translation id '" + textId + "' for language '" + currentLanguageId + "' OR default language (" + defaultLanguageId + ").");
-        return textId;
+        return Objects.requireNonNullElse(text, textId);
     }
 
     public static String format(String textId, Object... args) {
         String placeholderText = get(textId);
         return MessageFormat.format(placeholderText.replaceAll("'", "''"), args);
+    }
+
+    public static boolean contains(String textId) {
+        if (textId == null || textId.isEmpty())
+            return false;
+
+        if (currentLanguage.contains(textId)) {
+            return true;
+        }
+
+        return defaultLanguage.contains(textId);
+    }
+
+    public static boolean configContains(String s) {
+        if (s == null || s.isEmpty())
+            return false;
+
+        if (currentLanguage.getConfigurationSection() != null && currentLanguage.getConfigurationSection().contains(s)) {
+            return true;
+        }
+
+        return defaultLanguage.getConfigurationSection() != null && defaultLanguage.getConfigurationSection().contains(s);
     }
 
     public static void sendMessage(Player player, String textId) {

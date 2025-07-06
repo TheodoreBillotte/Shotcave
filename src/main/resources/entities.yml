@@ -140,7 +140,7 @@ TNTZombie:
                 range: 5
     - on-damaged:
         if:
-          condition: '("{event_reason}" == "EXPLOSION" || "{event_reason}" == "FIRE") && !{exploded}'
+          condition: '"{event_reason}" == "EXPLOSION" && !{exploded}'
           then:
             - kill:
                 killer: '{damager_uuid}'

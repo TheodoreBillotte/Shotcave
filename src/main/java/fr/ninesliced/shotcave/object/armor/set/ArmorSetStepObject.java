@@ -51,11 +51,12 @@ public class ArmorSetStepObject extends GameObject implements IArmorSetStepObjec
         this.armorSetStep = armor.getArmorSet().getStep(0);
         this.attributesKey = new NamespacedKey(Shotcave.instance, "armor_set_" + armorSetStep.getArmorSet().getId());
         this.propertyWrapper = armor.getArmorSet().getPropertyWrapper().clone();
-        this.applyStep(armor, armorSetStep);
         this.armorObjects.add(armor);
 
         this.contextVariables = new ContextVariables();
         setVariables(contextVariables, "armor_set");
+
+        this.applyStep(armor, armorSetStep);
     }
 
     @Override

@@ -9,6 +9,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.object.chemistry.GameEffect;
 import fr.ninesliced.shotcave.object.chemistry.GameReaction;
+import fr.ninesliced.shotcave.object.chemistry.ReactionReactant;
 import fr.ninesliced.shotcave.tool.Configs;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
 import org.bukkit.configuration.ConfigurationSection;
@@ -60,15 +61,16 @@ public class ChemistryManager implements IChemistryManager {
     }
 
     private void addReaction(IGameReaction reaction) {
-        List<String> reactants = reaction.getReactants();
+        List<ReactionReactant> reactants = reaction.getReactants();
 
-        for (String reactant1 : reactants) {
-            for (String reactant2 : reactants) {
-                if (reactant1.equals(reactant2))
-                    continue;
+        for (ReactionReactant reactant : reactants) {
+            reactions.computeIfAbsent(reactant.base(), k -> new HashMap<>())
+                    .computeIfAbsent(reactant.reactant(), k -> new ArrayList<>())
+                    .add(reaction);
 
-                reactions.computeIfAbsent(reactant1, k -> new HashMap<>())
-                        .computeIfAbsent(reactant2, k -> new ArrayList<>())
+            if (reactant.reciprocal()) {
+                reactions.computeIfAbsent(reactant.reactant(), k -> new HashMap<>())
+                        .computeIfAbsent(reactant.base(), k -> new ArrayList<>())
                         .add(reaction);
             }
         }

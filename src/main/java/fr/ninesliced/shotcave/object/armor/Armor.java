@@ -97,53 +97,82 @@ public class Armor extends ModuleContainer implements IArmor {
 
         ItemBuilder itemBuilder = new ItemBuilder(Objects.requireNonNull(itemSection));
 
-        itemBuilder.setName(itemBuilder.getName());
+        itemBuilder.setName(Text.format("armor." + id + ".name"));
         itemBuilder.setUnbreakable(true);
 
         ItemLore itemLore = new ItemLore();
+        int bucketOffset = 0;
         if (defense != 0) {
-//            itemLore.add("§e\uD83D\uDEE1 Defense: §a" + defense, 2);
-            itemLore.add(Text.format("armor.lore.defense", defense), 2);
+            itemLore.add(Text.format("armor.lore.defense", defense), 0);
             itemBuilder.setDefense(defense);
         }
         if (defenseToughness != 0) {
-//            itemLore.add("§e⛨ Defense Toughness: §a" + defenseToughness, 2);
-            itemLore.add(Text.format("armor.lore.defense-toughness", defenseToughness), 2);
+            itemLore.add(Text.format("armor.lore.defense-toughness", defenseToughness), bucketOffset + 1);
             itemBuilder.setDefenseToughness(defenseToughness);
         }
         if (maxHealth != 0) {
-//            itemLore.add("§c❤ Max Health: §a" + maxHealth + " ❤", 3);
-            itemLore.add(Text.format("armor.lore.max-health", maxHealth), 3);
+            itemLore.add(Text.format("armor.lore.max-health", maxHealth), bucketOffset + 2);
             itemBuilder.setmaxHealth(maxHealth);
         }
         if (bulletDamage != 0) {
-//            itemLore.add("§4\uD83C\uDFF9 Bullet Damage: §a +" + bulletDamage + "%", 4);
-            itemLore.add(Text.format("armor.lore.bullet-damage", bulletDamage * 100), 4);
+            itemLore.add(Text.format("armor.lore.bullet-damage", bulletDamage * 100), bucketOffset + 3);
         }
         if (meleeDamage != 0) {
-            itemLore.add(Text.format("armor.lore.melee-damage", meleeDamage * 100), 4);
+            itemLore.add(Text.format("armor.lore.melee-damage", meleeDamage * 100), bucketOffset + 4);
         }
         if (cooldownReduction != 0) {
-            itemLore.add(Text.format("armor.lore.cooldown-reduction", cooldownReduction), 4);
+            itemLore.add(Text.format("armor.lore.cooldown-reduction", cooldownReduction), bucketOffset + 5);
         }
         if (effectDurationBonus != 0) {
-            itemLore.add(Text.format("armor.lore.effect-duration-bonus", effectDurationBonus*100), 4);
+            itemLore.add(Text.format("armor.lore.effect-duration-bonus", effectDurationBonus*100), bucketOffset + 6);
         }
         if (attackSpeed != 0) {
-            itemLore.add(Text.format("armor.lore.attack-speed", attackSpeed), 4);
+            itemLore.add(Text.format("armor.lore.attack-speed", attackSpeed), bucketOffset + 7);
         }
         if (summonLifeDuration != 0) {
-            itemLore.add(Text.format("armor.lore.ally-lifespan", summonLifeDuration), 4);
+            itemLore.add(Text.format("armor.lore.ally-lifespan", summonLifeDuration), bucketOffset + 8);
         }
         if (speed != 0) {
-            itemLore.add(Text.format("armor.lore.speed", speed), 5);
+            itemLore.add(Text.format("armor.lore.speed", speed), 9);
             itemBuilder.setSpeed((speed / 100) * 0.2);
         }
         if (reviveReduction != 0) {
-            itemLore.add(Text.format("armor.lore.revive-reduction", 100*reviveReduction), 6);
+            itemLore.add(Text.format("armor.lore.revive-reduction", 100*reviveReduction), bucketOffset + 10);
         }
         if (reviveReduction != 0) {
-            itemLore.add(Text.format("armor.lore.faint-time-bonus", faintBonusMillis/1000.0), 6);
+            itemLore.add(Text.format("armor.lore.faint-time-bonus", faintBonusMillis/1000.0), bucketOffset + 11);
+        }
+
+        bucketOffset += 12;
+        if (Text.contains("armor." + id + ".lore")) {
+            itemLore.add(" ", bucketOffset);
+            itemLore.add(Text.format("armor." + id + ".lore"), bucketOffset);
+            bucketOffset += 1;
+        }
+
+        if (armorSet != null) {
+            itemLore.add(" ", bucketOffset);
+            itemLore.add(Text.format("armor.sets.title") + Text.format("armor.sets." + armorSet.getId() + ".name"), bucketOffset);
+            itemLore.add(Text.format("armor.sets." + armorSet.getId() + ".description"), bucketOffset);
+            itemLore.add(" ", bucketOffset);
+            itemLore.add(Text.format("armor.sets." + armorSet.getId() + ".piece-description", this.luck), bucketOffset);
+
+            if (Text.configContains("armor.sets." + armorSet.getId() + ".pieces")) {
+                itemLore.add(" ", bucketOffset);
+
+                if (Text.contains("armor.sets." + armorSet.getId() + ".pieces.1")) {
+                    itemLore.add(Text.format("armor.sets.pieces-set", 1) + Text.format("armor.sets." + armorSet.getId() + ".pieces.1"), bucketOffset);
+                }
+                if (Text.contains("armor.sets." + armorSet.getId() + ".pieces.2")) {
+                    itemLore.add(Text.format("armor.sets.pieces-set", 2) + Text.format("armor.sets." + armorSet.getId() + ".pieces.2"), bucketOffset);
+                }
+                if (Text.contains("armor.sets." + armorSet.getId() + ".pieces.3")) {
+                    itemLore.add(Text.format("armor.sets.pieces-set", 3) + Text.format("armor.sets." + armorSet.getId() + ".pieces.3"), bucketOffset);
+                }
+                if (Text.contains("armor.sets." + armorSet.getId() + ".pieces.4")) {
+                    itemLore.add(Text.format("armor.sets.full-set") + Text.format("armor.sets." + armorSet.getId() + ".pieces.4"), bucketOffset);
+                }
+            }
         }
 
         itemBuilder.getFlags().add(ItemFlag.HIDE_ATTRIBUTES);

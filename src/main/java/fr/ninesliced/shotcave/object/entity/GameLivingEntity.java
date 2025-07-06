@@ -71,7 +71,7 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     protected LootTableContainer lootTable = null;
 
     protected boolean showHealth = false;
-    private List<IGameEffectObject> effects = new ArrayList<>();
+    private final List<IGameEffectObject> effects = new ArrayList<>();
 
     public GameLivingEntity(Entity entity) throws NotAGameEntityException {
         super(entity);
@@ -373,6 +373,8 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     @Override
     public void removeEffect(IGameEffect effect) {
         IGameEffectObject object = getEffect(effect);
+        if (object == null)
+            return;
         object.remove();
     }
 

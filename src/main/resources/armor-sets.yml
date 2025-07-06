@@ -7,28 +7,17 @@
 # ajout d'une propriété "luck" sur les armures pour pouvoir lire la variable `armor_luck` dans un set ou une armure, retournant la somme de la luck de toutes les pièces d'armure, voir même du set (à voir)
 # ajout d'un système de lore pour décrire les effets du set d'armure
 
-Revenge:
+IceRevenge:
   4:
     luck: 100
   modules:
     on-damaged:
       random:
-        probability: "{set_sum_luck}"
+        probability: "{armor_set_sum_luck}"
         modules:
           external-call:
             id: '{damager_uuid}'
             modules:
               damage: 5
-              custom-effect:
-                type: "ice"
-                duration: 100
-
-Healer:
-  4:
-    luck: 100
-  modules:
-    on-damage:
-      random:
-        probability: "{armor_set_sum_luck}"
-        modules:
-          heal: "{event_damage}"
+              add-custom-effect:
+                frost: 100

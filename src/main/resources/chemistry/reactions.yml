@@ -1,8 +1,11 @@
 explosive-petroleum:
   reactants:
-    - tnt
-    - petroleum
-    - fire
+    - base: tnt
+      reactant: fire
+      reciprocal: true
+    - base: petroleum
+      reactant: fire
+      reciprocal: true
   modules:
     explosion:
       range: 5
@@ -15,8 +18,9 @@ explosive-petroleum:
 
 ice-break:
   reactants:
-    - ice
-    - heavy
+    base: ice
+    reactant: heavy
+    reciprocal: false
   modules:
     damage: 15
     remove-custom-effect:

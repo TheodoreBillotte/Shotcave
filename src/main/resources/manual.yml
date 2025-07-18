@@ -78,6 +78,10 @@ armors:
     - FaradayChestplate
     - FaradayLeggings
     - FaradayBoots
+    - IceHelmet
+    - IceChestplate
+    - IceLeggings
+    - IceBoots
   #  - PrismarineHelmet
   #  - PrismarineChestplate
   #  - PrismarineLeggings

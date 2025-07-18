@@ -8,6 +8,7 @@ import fr.ninesliced.shotcave.api.manager.*;
 import fr.ninesliced.shotcave.command.*;
 import fr.ninesliced.shotcave.command.shotcave.CommandBuilder;
 import fr.ninesliced.shotcave.command.shotcave.ShotCaveCommand;
+import fr.ninesliced.shotcave.database.Database;
 import fr.ninesliced.shotcave.listener.*;
 import fr.ninesliced.shotcave.game.GameStructure;
 import fr.ninesliced.shotcave.generation.Level;
@@ -80,6 +81,8 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         Text.registerTranslations();
         Configs.load();
 
+        // DATABASE
+        Database.getInstance();
 
         // LOAD CLASSES
         Text.load();
@@ -119,6 +122,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         pm.registerEvents(new GameLootCrateModuleListener(), this);
         pm.registerEvents(new GameEffectModuleListener(), this);
         pm.registerEvents(new ArmorSetListener(), this);
+        pm.registerEvents(new PlayerStatsListener(), this);
 
         UIManager.load();
 
@@ -261,7 +265,6 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
         manager.addModule("equipment", EquipmentEntityModule.class);
         manager.addModule("adaptive", AdaptiveEntityModule.class);
         manager.addModule("broadcast", BroadcastModule.class);
-        manager.addModule("boss-room-water-level", BossRoomWaterLevelEntityModule.class);
         manager.addModule("external-call", ExternalCallEntityModule.class);
         manager.addModule("burn", BurnEntityModule.class);
 

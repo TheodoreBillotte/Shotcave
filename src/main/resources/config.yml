@@ -3,9 +3,16 @@ resource-pack-enabled: true
 resource-pack-url: https://github.com/Bytebroth/ShotcaveResourcePack/raw/main/roguelike_pack.zip
 clear-dungeon: true
 
+database:
+  host: 89.81.205.213
+  port: 35566
+  database: shotcave
+  user: ""
+  pass: ""
+
 default-game-structure: normal
 lobby:
   world: world
   x: 0
   y: -35
-  z: 10000.5
+  z: 1000.5

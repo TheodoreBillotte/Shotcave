@@ -149,6 +149,14 @@ weapon:
       poison: "§2⚗ Poison: §a2 ❤§2/s §7(over {0}s)"
 
 armor:
+  HighVisHelmet:
+    name: "§6High Visibility Helmet"
+  HighVisChestplate:
+    name: "§6High Visibility Chestplate"
+  HighVisLeggings:
+    name: "§6High Visibility Leggings"
+  HighVisBoots:
+    name: "§6High Visibility Boots"
   TNTChestplate:
     name: "§6TNT Chestplate"
   TNTLeggings:
@@ -223,6 +231,46 @@ armor:
   IceBoots:
     name: "§6Ice Boots"
     description: "§bFreezes §7your enemies when damaged."
+  SporeHelmet:
+    name: "§6Spore Helmet"
+    description: "§aPoison §7your enemies when damaged."
+  SporeChestplate:
+    name: "§6Spore Chestplate"
+    description: "§aPoison §7your enemies when damaged."
+  SporeLeggings:
+    name: "§6Spore Leggings"
+    description: "§aPoison §7your enemies when damaged."
+  SporeBoots:
+    name: "§6Spore Boots"
+    description: "§aPoison §7your enemies when damaged."
+  HealerHelmet:
+    name: "§6Healer Helmet"
+  HealerChestplate:
+    name: "§6Healer Chestplate"
+  HealerLeggings:
+    name: "§6Healer Leggings"
+  HealerBoots:
+    name: "§6Healer Boots"
+  InfectHelmet:
+    name: "§6Infect Helmet"
+  InfectChestplate:
+    name: "§6Infect Chestplate"
+  InfectLeggings:
+    name: "§6Infect Leggings"
+  InfectBoots:
+    name: "§6Infect Boots"
+  FaradayHelmet:
+    name: "§6Faraday Helmet"
+    description: "§5Zap §7nearby enemies when damaged."
+  FaradayChestplate:
+    name: "§6Faraday Chestplate"
+    description: "§5Zap §7nearby enemies when damaged."
+  FaradayLeggings:
+    name: "§6Faraday Leggings"
+    description: "§5Zap §7nearby enemies when damaged."
+  FaradayBoots:
+    name: "§6Faraday Boots"
+    description: "§5Zap §7nearby enemies when damaged."
   DebugChestplate:
     name: "§6Debug Chestplate"
 
@@ -253,6 +301,20 @@ armor:
       piece-description: "§7This armor piece gives you §a{0}% §7chance of applying the effect."
       pieces:
         4: "§7Gives you §a100% §7chance to apply the §beffect§7." # FULL SET
+
+    Faraday:
+      name: "§5Faraday"
+      description: "§7Electric set that gives you a chance to §5⚡ zap §7your enemies for §a3s §7when damaged."
+      piece-description: "§7This armor piece gives you §a{0}% §7chance of applying the effect."
+      pieces:
+        4: "§7Gives you §a100% §7chance to apply the §5effect§7." # FULL SET
+
+    Poisonous:
+      name: "§aPoisonous"
+      description: "§7Poison set that gives you a chance to §a⚗ poison §7your enemies for §a5s §7when damaged."
+      piece-description: "§7This armor piece gives you §a{0}% §7chance of applying the effect."
+      pieces:
+        4: "§7Gives you §a100% §7chance to apply the §aeffect§7." # FULL SET
 
 enemy:
   # World 1 mobs
@@ -501,6 +563,8 @@ game:
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/shotcave game start"
 
   sidebar:
+    game-mode: "§6Game mode §f{0}"
+    players: "§6Players §e({0})§6:"
     money: "§a♦ Team gems §f{0}"
     time: "§9⌚ Time §f{0}"
 
@@ -588,6 +652,17 @@ ui:
 
   shop:
     not-enough-money: "§cNot enough money!"
+
+  browse:
+    game:
+      title: "§6§l{0}'s§r§6 Game"
+      status:
+        available: "§cWaiting for players"
+        started: "§aGame started"
+        ended: "§cGame ended"
+      players: "§aPlayers: §f({0}/{1})"
+    new:
+      create: "§aCreate a new game"
 
 licences:
   title: "§l§6★ Open source licences"

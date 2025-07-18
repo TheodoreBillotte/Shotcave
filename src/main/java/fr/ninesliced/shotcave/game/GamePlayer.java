@@ -16,6 +16,7 @@ import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
+import fr.ninesliced.shotcave.database.entity.PrimitivePlayerStats;
 import fr.ninesliced.shotcave.exception.CannotWearArmorException;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.game.death.Corpse;
@@ -47,6 +48,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     private final Game game;
     private PlayerState state;
     private Corpse corpse;
+    private final PrimitivePlayerStats stats;
 
     private final HashMap<String, IArmorSetStepObject> armorSetSteps = new HashMap<>();
 
@@ -57,6 +59,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         this.game = game;
         this.state = PlayerState.ALIVE;
         this.corpse = null;
+        this.stats = new PrimitivePlayerStats(player.getUniqueId());
     }
 
     public IGame getGame() {
@@ -317,6 +320,11 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     public PlayerState getState() {
         return this.state;
+    }
+
+    @Override
+    public PrimitivePlayerStats getStats() {
+        return this.stats;
     }
 
     public boolean giveWeapon(ItemStack itemStack) {

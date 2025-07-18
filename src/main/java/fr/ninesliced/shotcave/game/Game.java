@@ -1,5 +1,8 @@
 package fr.ninesliced.shotcave.game;
 
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.result.InsertOneResult;
 import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.event.game.*;
 import fr.ninesliced.shotcave.api.game.*;
@@ -16,6 +19,9 @@ import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.api.object.lootcrate.ILootCrate;
 import fr.ninesliced.shotcave.api.object.weapons.IWeaponObject;
 import fr.ninesliced.shotcave.config.PluginConfig;
+import fr.ninesliced.shotcave.database.Database;
+import fr.ninesliced.shotcave.database.entity.GameStats;
+import fr.ninesliced.shotcave.database.entity.PlayerStats;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.object.ShopDisplay;
@@ -24,9 +30,10 @@ import fr.ninesliced.shotcave.translation.Text;
 import fr.ninesliced.shotcave.ui.FloatingDisplay;
 import fr.ninesliced.shotcave.ui.GameScoreboard;
 import fr.ninesliced.shotcave.variables.ContextVariables;
+import org.bson.Document;
+import org.bson.types.ObjectId;
 import org.bukkit.*;
 import org.bukkit.block.Block;
-import org.bukkit.block.data.Waterlogged;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
@@ -78,7 +85,6 @@ public class Game implements IGame {
     protected ArmorStand beginningStartTutorial;
     protected final GameScoreboard scoreboard;
     protected boolean queueStart;
-    protected int bossRoomWaterLevel = -1;
 
     private IRoom lobbyRoom = null;
 
@@ -909,6 +915,33 @@ public class Game implements IGame {
             exit();
         else
             Bukkit.getScheduler().runTaskLater(Shotcave.instance, this::exit, 20 * 10);
+        saveStats(cause);
+    }
+
+    private void saveStats(EndCause cause) {
+        Database database = Database.getInstance();
+        MongoCollection<GameStats> gameStats = database.getGameCollection();
+        MongoCollection<PlayerStats> playerStats = database.getPlayerCollection();
+
+        GameStats gameStat = new GameStats(this, cause);
+        InsertOneResult gameResult = gameStats.insertOne(gameStat);
+        ObjectId gameId = gameResult.getInsertedId().asObjectId().getValue();
+
+        for (IGamePlayer gamePlayer : players) {
+            UUID uuid = gamePlayer.getOfflinePlayer().getUniqueId();
+            PlayerStats playerStat = playerStats.find(Filters.eq("uuid", uuid.toString())).first();
+
+            if (playerStat == null) {
+                playerStat = new PlayerStats(gamePlayer, gameId);
+                playerStats.insertOne(playerStat);
+                continue;
+            }
+
+            playerStat.addPlayerStats(gamePlayer.getStats(), gameId, cause);
+
+            Document updateDoc = new Document("$set", database.toBsonDocument(playerStat));
+            playerStats.updateOne(Filters.eq("uuid", uuid.toString()), updateDoc);
+        }
     }
 
     protected void exit() {
@@ -1334,41 +1367,6 @@ public class Game implements IGame {
         this.lastCollectedMoneyTimeMillis = System.currentTimeMillis();
     }
 
-    @Override
-    public void setBossRoomWaterLevel(int newLevel) {
-        Cuboidi bossBounds = this.getBossRoomBounds();
-        Vector3i a = bossBounds.getA();
-        Vector3i b = bossBounds.getB();
-
-        int newY = Math.min(a.y + newLevel, b.y - 1);
-        for (int ix = a.x + 1; ix < b.x - 1; ix++) {
-            for (int iz = a.z + 1; iz < b.z - 1; iz++) {
-                for (int iy = a.y; iy < newY; iy++) {
-                    Block block = this.getStructure().getWorld().getBlockAt(ix, iy, iz);
-                    if (block.getType() == Material.AIR) {
-                        block.setType(Material.WATER);
-                    }
-                    if (block.getBlockData() instanceof Waterlogged waterlogged) {
-                        waterlogged.setWaterlogged(true);
-                        block.setBlockData(waterlogged);
-                    }
-                }
-                for (int iy = newY; iy < b.y; iy++) {
-                    Block block = this.getStructure().getWorld().getBlockAt(ix, iy, iz);
-                    if (block.getType() == Material.WATER) {
-                        block.setType(Material.AIR);
-                    }
-                    if (block.getBlockData() instanceof Waterlogged waterlogged) {
-                        waterlogged.setWaterlogged(false);
-                        block.setBlockData(waterlogged);
-                    }
-                }
-            }
-        }
-
-        this.bossRoomWaterLevel = newLevel;
-    }
-
     public void subMoney(int amount) {
         this.money -= amount;
     }
@@ -1421,7 +1419,7 @@ public class Game implements IGame {
 
     @Override
     public HashMap<Block, ILootCrate> getLootCrates(int level) {
-        return lootCrates.get(level);
+        return lootCrates.get(structure.getLevels().get(level));
     }
 
     @Override
@@ -1439,11 +1437,6 @@ public class Game implements IGame {
     @Override
     public ContextVariables getContextVariables() {
         return contextVariables;
-    }
-
-    @Override
-    public int getBossRoomWaterLevel() {
-        return bossRoomWaterLevel;
     }
 
     public GameMath getMath() {

@@ -18,6 +18,35 @@ IceRevenge:
           external-call:
             id: '{damager_uuid}'
             modules:
-              damage: 5
               add-custom-effect:
-                frost: 100
+                frost: 200
+
+Faraday:
+  4:
+    luck: 100
+  modules:
+    on-damaged:
+    random:
+      probability: "{armor_set_sum_luck}"
+      modules:
+        ricochet:
+          victim: "{damager_uuid}"
+          ricochets: 6
+          range: 3
+          particle-spacing: 0.1
+          exclude-source: false
+          damage: 5
+
+Poisonous:
+  4:
+    luck: 100
+  modules:
+    on-damaged:
+      random:
+        probability: "{armor_set_sum_luck}"
+        modules:
+          external-call:
+            id: '{damager_uuid}'
+            modules:
+              add-custom-effect:
+                poison: 200

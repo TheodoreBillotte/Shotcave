@@ -166,8 +166,6 @@ public interface IGame {
 
     Recti getBossActivationBounds();
     Cuboidi getBossRoomBounds();
-    int getBossRoomWaterLevel();
-    void setBossRoomWaterLevel(int newLevel);
 
     void spawnBoss();
     void nextLevel();

@@ -5,9 +5,9 @@ import fr.ninesliced.shotcave.api.game.PlayerState;
 import fr.ninesliced.shotcave.api.game.death.ICorpse;
 import fr.ninesliced.shotcave.api.object.armor.IArmorObject;
 import fr.ninesliced.shotcave.api.object.armor.set.IArmorSetStepObject;
+import fr.ninesliced.shotcave.database.entity.PrimitivePlayerStats;
 import fr.ninesliced.shotcave.exception.CannotWearArmorException;
 import fr.ninesliced.shotcave.object.armor.ArmorSlot;
-import fr.ninesliced.shotcave.tool.Tuple;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -29,6 +29,7 @@ public interface IGamePlayer extends IGameAlly {
     @Nullable Player getPlayer();
     ICorpse getCorpse();
     PlayerState getState();
+    PrimitivePlayerStats getStats();
     String getName();
 
     HashMap<String, IArmorSetStepObject> getArmorSetSteps();

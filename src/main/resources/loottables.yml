@@ -561,8 +561,10 @@ random-tier2-armor:
       type: LOOT_TABLE
       loot-id: random-faraday-armor
       weight: 50
-#    7:
-#      type: LOOT_TABLE
+    7:
+      type: LOOT_TABLE
+      loot-id: random-ice-armor
+      weight: 50
 
 ########################### Armor loot ################################
 
@@ -792,4 +794,24 @@ random-faraday-armor:
     4:
       type: ARMOR
       armor-type: FaradayBoots
+      weight: 50
+
+random-ice-armor:
+  random-type: WEIGHTED
+  entries:
+    1:
+      type: ARMOR
+      armor-type: IceHelmet
+      weight: 50
+    2:
+      type: ARMOR
+      armor-type: IceChestplate
+      weight: 50
+    3:
+      type: ARMOR
+      armor-type: IceLeggings
+      weight: 50
+    4:
+      type: ARMOR
+      armor-type: IceBoots
       weight: 50

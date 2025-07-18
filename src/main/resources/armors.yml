@@ -644,6 +644,7 @@ DebugStrongChestplate:
 
 ########################### Spore Armor ################################
 SporeHelmet:
+  armor-set: Poisonous
   item:
     name: "§6Spore Helmet"
     material: LEATHER_HELMET
@@ -654,14 +655,12 @@ SporeHelmet:
     trim:
       pattern: TIDE
       material: REDSTONE
-  revenge-effects:
-    poison:
-      probability: 15
-      duration: 40
+  luck: 15
   defense: 2
   speed: 5
   
 SporeChestplate:
+  armor-set: Poisonous
   item:
     name: "§6Spore Chestplate"
     material: LEATHER_CHESTPLATE
@@ -672,15 +671,13 @@ SporeChestplate:
     trim:
       pattern: TIDE
       material: REDSTONE
-  revenge-effects:
-    poison:
-      probability: 35
-      duration: 40
+  luck: 35
   defense: 5
   speed: 5
   
   
 SporeLeggings:
+  armor-set: Poisonous
   item:
     name: "§6Spore Leggings"
     material: LEATHER_LEGGINGS
@@ -698,8 +695,10 @@ SporeLeggings:
       duration: 40
   defense: 4
   speed: 5
+  luck: 25
   
 SporeBoots:
+  armor-set: Poisonous
   item:
     name: "§6Spore Boots"
     material: LEATHER_BOOTS
@@ -710,12 +709,9 @@ SporeBoots:
     trim:
       pattern: TIDE
       material: REDSTONE
-  revenge-effects:
-    poison:
-      probability: 15
-      duration: 40
   defense: 2
   speed: 5
+  luck: 15
   
 
 ########################### healer Armor ################################
@@ -884,61 +880,50 @@ PrismarineBoots:
 ########################### Electric Armor ################################
 
 FaradayHelmet:
+  armor-set: Faraday
   item:
     name: "§6Faraday Helmet"
     material: NETHERITE_HELMET
     trim:
       pattern: RIB
       material: COPPER
-
-  electric:
-    number: 3
-    range: 3
-    exclude-source: false
+  luck: 15
   defense: 2
   speed: 5
 
 FaradayChestplate:
+  armor-set: Faraday
   item:
     name: "§6Faraday Chestplate"
     material: NETHERITE_CHESTPLATE
     trim:
       pattern: WARD
       material: COPPER
-
-  electric:
-    number: 3
-    range: 3
-    exclude-source: false
+  luck: 35
   defense: 5
   speed: 5
 
 FaradayLeggings:
+  armor-set: Faraday
   item:
     name: "§6Faraday Leggings"
     material: NETHERITE_LEGGINGS
     trim:
       pattern: SNOUT
       material: COPPER
-
-  electric:
-    number: 3
-    range: 3
-    exclude-source: false
+  luck: 25
   defense: 4
   speed: 5
 
 FaradayBoots:
+  armor-set: Faraday
   item:
     name: "§6Faraday Boots"
     material: NETHERITE_BOOTS
     trim:
       pattern: EYE
       material: COPPER
-  electric:
-    number: 3
-    range: 3
-    exclude-source: false
+  luck: 15
   defense: 2
   speed: 5
 
@@ -954,7 +939,7 @@ IceHelmet:
   armor-set: IceRevenge
   defense: 2
   speed: 5
-  luck: 8
+  luck: 15
 
 IceChestplate:
   item:
@@ -966,7 +951,7 @@ IceChestplate:
   armor-set: IceRevenge
   defense: 5
   speed: 5
-  luck: 15
+  luck: 35
 
 IceLeggings:
   item:
@@ -978,7 +963,7 @@ IceLeggings:
   armor-set: IceRevenge
   defense: 4
   speed: 5
-  luck: 10
+  luck: 25
 
 IceBoots:
   item:
@@ -990,4 +975,4 @@ IceBoots:
   armor-set: IceRevenge
   defense: 2
   speed: 5
-  luck: 7
+  luck: 15

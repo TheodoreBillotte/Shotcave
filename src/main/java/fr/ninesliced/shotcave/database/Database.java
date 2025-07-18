@@ -68,7 +68,6 @@ public class Database {
         String password = config.getString("pass", "");
         int port = config.getInt("port", 27017);
 
-        // Configuration améliorée du codec POJO
         PojoCodecProvider pojoProvider = PojoCodecProvider.builder()
                 .automatic(true)
                 .conventions(org.bson.codecs.pojo.Conventions.DEFAULT_CONVENTIONS)
@@ -87,7 +86,6 @@ public class Database {
                 )
                 .codecRegistry(codecRegistry);
 
-        // Only apply credentials if both username and password are not empty
         if (username != null && !username.isEmpty() && password != null && !password.isEmpty()) {
             MongoCredential credential = MongoCredential.createCredential(
                     username,

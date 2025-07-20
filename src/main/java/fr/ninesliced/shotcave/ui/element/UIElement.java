@@ -9,14 +9,17 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 
 public abstract class UIElement {
+    private static long nextId = 0;
+
     private final UIContext context;
-    private int id;
+    private long id;
     private Recti rect;
     private ArrayList<UIElement> children;
     private UIElement parent;
     private Runnable preDraw = () -> {};
 
     public UIElement(UIContext context, int x, int y, int w, int h) {
+        this.id = nextId++;
         this.rect = new Recti(x, y, w, h);
         this.context = context;
 
@@ -81,12 +84,8 @@ public abstract class UIElement {
         return context;
     }
 
-    public int getId() {
+    public long getId() {
         return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public ArrayList<UIElement> getChildren() {

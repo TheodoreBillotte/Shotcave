@@ -22,7 +22,7 @@ public class ItemUtil {
             Text.get("ui.manual.next")
     );
     public static ItemStack ICON_BG_PRIMARY = renameItem(Material.ORANGE_STAINED_GLASS_PANE, "");
-    public static ItemStack ICON_BG_BLANK = renameItem(Material.WHITE_STAINED_GLASS_PANE, "");
+    public static ItemStack ICON_BG_BLANK = renameItem(Material.LIGHT_GRAY_STAINED_GLASS_PANE, "");
     public static ItemStack ICON_INVALID = new ItemStack(Material.BARRIER);
 
 

@@ -10,6 +10,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 public class PluginConfig {
 
     private static PluginConfig instance = null;
+    private int utc;
     private String language;
     private Location lobby;
     private boolean resourcePackEnabled;
@@ -29,6 +30,7 @@ public class PluginConfig {
         this.lobby = ConfigUtils.getLocation(config.getConfigurationSection("lobby"));
         this.resourcePackEnabled = config.getBoolean("resource-pack-enabled", true);
         this.resourcePackURL = config.getString("resource-pack-url", "https://github.com/Bytebroth/ShotcaveResourcePack/raw/main/roguelike_pack.zip");
+        this.utc = config.getInt("utc", 2);
 
         this.defaultGameStructureName = config.getString("default-game-structure", "normal");
         this.clearDungeonOnEnd = config.getBoolean("clear-dungeon", true);
@@ -70,5 +72,9 @@ public class PluginConfig {
         GameStructure structure = GameStructure.getStructure(defaultGameStructureName);
         this.defaultGameStructure = structure;
         return structure;
+    }
+
+    public int getUtc() {
+        return utc;
     }
 }

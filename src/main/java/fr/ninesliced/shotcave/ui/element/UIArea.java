@@ -43,7 +43,7 @@ public class UIArea extends UIDiv {
         }
         this.itemData = new DataContainer(this.itemStack);
         this.itemData.setBoolean("ui-element", true);
-        this.itemData.setInt("ui-id", this.getId());
+        this.itemData.setLong("ui-id", this.getId());
     }
 
     public void draw() {

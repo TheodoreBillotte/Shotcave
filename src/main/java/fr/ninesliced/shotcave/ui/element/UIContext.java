@@ -10,8 +10,11 @@ import org.bukkit.inventory.ItemStack;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;
+import java.util.Stack;
 
 public class UIContext {
+    private static long nextId = 0;
+
     private final Player player;
     private final Inventory inventory;
     private ArrayList<UIElement> elements;
@@ -24,8 +27,6 @@ public class UIContext {
         this.elements = new ArrayList<>();
         this.bounds = new Recti(0, 0, 9, numberLines);
 
-        UIManager.newContext(this);
-
         // Add body
         this.addElement(new UIDiv(this, 0, 0, 9, numberLines));
     }
@@ -34,6 +35,7 @@ public class UIContext {
         return inventory;
     }
     public void openInventory(Player player) {
+        UIManager.newContext(this);
         player.openInventory(this.getInventory());
     }
     public void closeInventory(Player player) {
@@ -47,15 +49,31 @@ public class UIContext {
     public ArrayList<UIElement> getElements() {
         return elements;
     }
-    public UIElement getElement(int id) {
-        return elements.get(id);
+    public UIElement getElement(long id) {
+        Stack<UIElement> stack = new Stack<>();
+        for (UIElement element : elements) {
+            if (element.getId() == id) {
+                return element;
+            }
+            stack.push(element);
+        }
+
+        while (!stack.isEmpty()) {
+            UIElement element = stack.pop();
+            if (element.getId() == id) {
+                return element;
+            }
+            for (UIElement child : element.getChildren()) {
+                stack.push(child);
+            }
+        }
+        return null;
     }
     public UIElement getBody() {
-        return elements.get(0);
+        return elements.getFirst();
     }
 
     public <T extends UIElement> T addElement(T element) {
-        element.setId(this.getElements().size());
         element.init();
 
         this.elements.add(element);
@@ -71,11 +89,11 @@ public class UIContext {
 
     public void onClick(ItemStack clickedItem, Vector2i position) {
         DataContainer data = new DataContainer(clickedItem);
-        if (!data.containsInt("ui-id")) {
+        if (!data.containsLong("ui-id")) {
             return;
         }
 
-        int id = data.getInt("ui-id", -1);
+        long id = data.getLong("ui-id", -1);
         if (id == -1) {
             return;
         }

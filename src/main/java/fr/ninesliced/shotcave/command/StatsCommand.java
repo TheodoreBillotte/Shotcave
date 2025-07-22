@@ -275,6 +275,6 @@ public class StatsCommand implements CommandExecutor {
 
         return Database.getInstance().getGameCollection()
                 .find(Filters.in("_id", gameIds))
-                .into(new ArrayList<>());
+                .into(new ArrayList<>()).reversed();
     }
 }

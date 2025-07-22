@@ -184,4 +184,5 @@ public interface IGame {
     boolean isLootCrate(Block clickedBlock, ILevel level);
 
     void sendCreationMessages(Player player);
+    void sendMessage(String message);
 }

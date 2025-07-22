@@ -915,33 +915,6 @@ public class Game implements IGame {
             exit();
         else
             Bukkit.getScheduler().runTaskLater(Shotcave.instance, this::exit, 20 * 10);
-        saveStats(cause);
-    }
-
-    private void saveStats(EndCause cause) {
-        Database database = Database.getInstance();
-        MongoCollection<GameStats> gameStats = database.getGameCollection();
-        MongoCollection<PlayerStats> playerStats = database.getPlayerCollection();
-
-        GameStats gameStat = new GameStats(this, cause);
-        InsertOneResult gameResult = gameStats.insertOne(gameStat);
-        ObjectId gameId = gameResult.getInsertedId().asObjectId().getValue();
-
-        for (IGamePlayer gamePlayer : players) {
-            UUID uuid = gamePlayer.getOfflinePlayer().getUniqueId();
-            PlayerStats playerStat = playerStats.find(Filters.eq("uuid", uuid.toString())).first();
-
-            if (playerStat == null) {
-                playerStat = new PlayerStats(gamePlayer, gameId);
-                playerStats.insertOne(playerStat);
-                continue;
-            }
-
-            playerStat.addPlayerStats(gamePlayer.getStats(), gameId, cause);
-
-            Document updateDoc = new Document("$set", database.toBsonDocument(playerStat));
-            playerStats.updateOne(Filters.eq("uuid", uuid.toString()), updateDoc);
-        }
     }
 
     protected void exit() {
@@ -1432,6 +1405,11 @@ public class Game implements IGame {
         player.sendMessage(Text.get("command.game.created-confirm"));
         player.sendMessage(Text.format("command.game.created-join", player.getName()));
         player.sendMessage(Text.get("command.game.generating"));
+    }
+
+    @Override
+    public void sendMessage(String message) {
+        this.forAllTotalPlayers(player -> player.sendMessage(message));
     }
 
     @Override

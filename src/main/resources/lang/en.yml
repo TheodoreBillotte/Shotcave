@@ -562,6 +562,19 @@ game:
   generation-not-done: "§cGeneration not finished yet. The game will start in a moment..."
   level-generated: "§a★ §lLevel generated. §r§aStart the game using §2/shotcave game start"
 
+  stats:
+    title: "§6§lShotcave §f- §a{0} with §e{1}"
+    duration: "§eGame ended after §a{0} §eat floor §c{1}"
+    top_players: "§6Top players of the game:"
+    top_kills: "§a⚔ §fKills:    §a{0} with §e{1}"
+    top_faints: "§c⚠ §fFaints:   §a{0} with §e{1}"
+    top_revives: "§d❤ §fRevives:      §a{0} with §e{1}"
+    top_damage_dealt: "§4☠ §fDealt damage:  §a{0} with §e{1} ❤"
+    top_damage_taken: "§4☠ §fTaken damage:  §a{0} with §e{1} ❤"
+    top_damage_healed: "§d❤ §fHealed damage: §a{0} with §e{1} ❤"
+    top_money_earned: "§a♦ §fEarned gems:   §a{0} with §e{1} ♦"
+    top_money_spent: "§a♦ §fSpent gems:    §a{0} with §e{1} ♦"
+
   sidebar:
     game-mode: "§6Game mode §f{0}"
     players: "§6Players §e({0})§6:"

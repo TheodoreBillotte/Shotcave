@@ -162,8 +162,10 @@ public class GameRunnable extends BukkitRunnable {
                     }
                 } else {
                     List<IGamePlayer> alivePlayers = game.getAlivePlayers();
-                    Player playerToTeleportTo = alivePlayers.get(0).getPlayer();
-                    if (!alivePlayers.isEmpty() && playerToTeleportTo != null) {
+                    if (alivePlayers.isEmpty())
+                        return;
+                    Player playerToTeleportTo = alivePlayers.getFirst().getPlayer();
+                    if (playerToTeleportTo != null) {
                         player.teleport(playerToTeleportTo.getLocation());
                     }
                 }
@@ -195,6 +197,8 @@ public class GameRunnable extends BukkitRunnable {
         }
 
         for (IGamePlayer gamePlayer: game.getPlayers()) {
+            if (gamePlayer.getPlayer() == null)
+                continue;
             ModuleUtil.callUpdateEntityModuleEvent(new GamePlayerEvent(gamePlayer));
             gamePlayer.updateEffects();
         }

@@ -22,12 +22,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlayerMobConfig implements IMobConfig {
-    private final Player player;
+    private Player player;
     private final IGamePlayer gamePlayer;
 
     public PlayerMobConfig(Player player, IGamePlayer gamePlayer) {
         this.player = player;
         this.gamePlayer = gamePlayer;
+    }
+
+    public void rebindPlayer(Player player) {
+        this.player = player;
     }
 
     @Override

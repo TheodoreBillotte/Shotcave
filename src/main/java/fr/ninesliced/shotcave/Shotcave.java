@@ -34,6 +34,7 @@ import fr.ninesliced.shotcave.object.module.events.entity.*;
 import fr.ninesliced.shotcave.object.module.events.lootcrate.OnLootCrateOpenModule;
 import fr.ninesliced.shotcave.object.module.events.player.*;
 import fr.ninesliced.shotcave.tool.Configs;
+import fr.ninesliced.shotcave.tool.Laser;
 import fr.ninesliced.shotcave.translation.Text;
 import fr.ninesliced.shotcave.ui.UIManager;
 import org.bukkit.command.CommandExecutor;
@@ -132,6 +133,7 @@ public final class Shotcave extends JavaPlugin implements IShotcave {
 
     @Override
     public void onDisable() {
+        Laser.stopAll();
         GameManager.getInstance().getGames().values().stream().toList()
             .forEach(game ->
                 game.end(true, EndCause.SERVER_SHUTDOWN)

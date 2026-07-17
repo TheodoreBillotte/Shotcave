@@ -8,7 +8,10 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -16,7 +19,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 public class GhostListener implements Listener {
     private static boolean isGhost(Player player) {
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
-        return gamePlayer != null && gamePlayer.isDead();
+        return gamePlayer != null && gamePlayer.isGhost();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -33,7 +36,12 @@ public class GhostListener implements Listener {
         }
     }
 
-    // disableGhostPlayerPickup(EntityPickupItemEvent event) -> Moved to other event functions
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableGhostPlayerPickup(EntityPickupItemEvent event) {
+        if (event.getEntity() instanceof Player player && isGhost(player)) {
+            event.setCancelled(true);
+        }
+    }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerDrop(PlayerDropItemEvent event) {
@@ -62,6 +70,20 @@ public class GhostListener implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void disableGhostPlayerTargeting(EntityTargetEvent event) {
         if (event.getTarget() instanceof Player player && isGhost(player)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableGhostInventoryClick(InventoryClickEvent event) {
+        if (event.getWhoClicked() instanceof Player player && isGhost(player)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void disableGhostInventoryDrag(InventoryDragEvent event) {
+        if (event.getWhoClicked() instanceof Player player && isGhost(player)) {
             event.setCancelled(true);
         }
     }

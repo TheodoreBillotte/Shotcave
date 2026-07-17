@@ -148,7 +148,7 @@ Levels can be composed of multiple floors with different entities and different 
 
 #### Fainting
 
-If a player loses all their health, they will faint. Other players will then have 30 seconds to revive them. If a player is revived, they will not lose their equipment, but they will only have 2 HP. Otherwise, they will die and will only be revived until the next level, without their previously earned equipment.
+If a player loses all their health, they will faint. Other players will then have 30 seconds to revive them. If a player is revived, they will not lose their equipment, but they will only have 2 HP. Otherwise, they will die and will not be revived until the next level, without their previously earned equipment.
 
 ![](todo.png)
 
@@ -157,20 +157,17 @@ If a player loses all their health, they will faint. Other players will then hav
 ### General details
 
 Compatibility
-: Shotcave is made using the Java Spigot Library for Minecraft version 1.20.1. It might be possible to adapt it for other versions if needed.
+: Shotcave is built with the Spigot API and targets Minecraft **26.2** on **Java 25**. It might be possible to adapt it for other versions if needed.
 
 Resource pack
 : While it is recommended to play with the included resource pack, Shotcave is designed to work without a resource pack. All enemies and items are based on default Minecraft objects.
 
-<deflist>
-    <def title="Commands">
-        The plugin uses a few commands to manage the game. They are designed to be easy to use and understand.
-        <note>
-            We also have a help menu that displays only the commands that the player can use at the moment.<br></br>
-            Just type <code>/shotcave help</code> to display the help menu.
-        </note>
-    </def>
-</deflist>
+[Installation &amp; Setup](Installation.md)
+: How to install the plugin, what it generates, and how to start your first game.
+
+[Commands](Commands.md)
+: The plugin uses a few commands to manage the game. A help menu displays only the commands the player
+can currently use — just type <code>/shotcave help</code>.
 
 [Configuration](Configurations.md)
 : The plugin uses a lot of YAML configuration files, which makes it easy to customize the game as needed, even without prior knowledge of the codebase.

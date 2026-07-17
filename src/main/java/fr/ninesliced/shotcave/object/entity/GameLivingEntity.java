@@ -53,7 +53,7 @@ import java.util.List;
 import static fr.ninesliced.shotcave.config.MobConfig.HEADSHOT_MULTIPLIER;
 
 public class GameLivingEntity extends GameConfigurableEntity implements IGameLivingEntity {
-    private final LivingEntity livingEntity;
+    private LivingEntity livingEntity;
 
     protected double health = 0;
     protected double maxHealth = 0;
@@ -625,6 +625,11 @@ public class GameLivingEntity extends GameConfigurableEntity implements IGameLiv
     @Override
     public LivingEntity getLivingEntity() {
         return livingEntity;
+    }
+
+    protected void rebindLivingEntity(LivingEntity livingEntity) {
+        this.livingEntity = livingEntity;
+        rebindEntity(livingEntity);
     }
 
     public EntityEquipment getEquipment() {

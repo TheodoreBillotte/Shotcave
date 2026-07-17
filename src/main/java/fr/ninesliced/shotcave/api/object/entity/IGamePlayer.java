@@ -32,6 +32,14 @@ public interface IGamePlayer extends IGameAlly {
     PrimitivePlayerStats getStats();
     String getName();
 
+    /**
+     * Returns whether this player is currently using the non-interactive ghost state. This includes fainted,
+     * reviving, dead, offline, and spectator players.
+     */
+    default boolean isGhost() {
+        return getState() != PlayerState.ALIVE;
+    }
+
     HashMap<String, IArmorSetStepObject> getArmorSetSteps();
     IArmorSetStepObject getArmorSetStep(String armorSetName);
     void putArmorSetStep(String armorSetName, IArmorSetStepObject armorSetStep);

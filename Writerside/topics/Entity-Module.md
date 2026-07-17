@@ -3,7 +3,7 @@
 ## There are three types of modules:
 
 [**Events**](#events)
-: Events are actions that are triggered by a specific event, like when the mob is damaged, dies, or attacks.
+: Events are hooks that are triggered by something happening in the game, like when the mob is damaged, dies, or attacks.
 An event can call an action or a branch.
 
 [**Branches**](#branches)
@@ -47,12 +47,17 @@ An event can call an action or a branch.
 : This meta-event is **triggered** when the mob is **angry**.
 The mob is set as angry when it **takes damage**.
 
+> Player, bullet, loot-crate and chemistry contexts expose additional events (for example `on-buy`,
+> `on-pickup`, `on-hit`, `on-open`, `on-tick`). See [Weapon Modules](Weapon-Module.md),
+> [Armor Modules](Armor-Module.md) and [Chemistry](Chemistry.md).
+> {style="note"}
+
 ## Branches
 [**branch**](Branch-Module.md)
 : A branch is a **module** that allow you to **declare multiple times** a same **module**, because as we are using the **YAML format**, we can't declare multiple times the same module.
 
 [**random**](Random-Module.md)
-: This branch is used to execute the nester modules only if the **random** generated number is greater than a **probability**.
+: This branch executes the nested modules with a given **probability** (a percentage from 0 to 100).
 
 [**delay**](Delay-Module.md)
 : This branch is used to **delay** the execution of the nested modules.
@@ -72,88 +77,21 @@ The mob is set as angry when it **takes damage**.
 [**health-phase**](Health-Phase-Module.md)
 : This is a meta-branch that is used to execute the nested modules and events only if the mob's health is in a specific phase.
 
+[**external-call**](External-Call-Module.md)
+: This branch runs nested modules against **another** entity, selected by UUID.
 
 ## Actions
-[**adaptive**](Adaptive-Module.md)
-: This action is used to **adapt** the mob's **stats** to the number of **players** in the game.
 
-[**block-display**](Block-Display-Module.md)
-: This action is used to modify the block-display behavior if the mob is a block-display entity.
+Actions are the leaf modules that perform a concrete behavior. Each has its own page; see the
+[**Actions**](Actions.md) index for the full, categorized list. A quick reference:
 
-[**broadcast**](Broadcast-Module.md)
-: This action is used to **broadcast** a **message** to all the **players**.
-
-[**circular-shoot**](Circular-Shoot-Module.md)
-: This action is used to make the mob **shoot** with a **weapon** in a **circular** pattern.
-
-[**colorable**](Colorable-Module.md)
-: This action is used to **change** the **color** of the mob. This action is only available for the **Colorable** entities like the **sheep**.
-
-[**damage**](Damage-Module.md)
-: This action is used to **damage** the **entity**.
-
-[**drop**](Drop-Module.md)
-: This action is used to make the mob **drop** items following a **loot-table**.
-
-[**effect**](Effect-Module.md)
-: This action is used to **apply** a **potion effect** to the mob.
-
-[**equipment**](Equipment-Module.md)
-: This action is used to **equip** the mob with **armor** and **weapons**.
-It can also be used to **change** the mob's **equipment** during the game.
-
-[**explosion**](Explosion-Module.md)
-: This action is used to create an **explosion** at the mob's location.
-
-[**following-block-display**](Following-Block-Display-Module.md)
-: This action allow you to create a block-display entity that will follow the mob.
-
-[**heal**](Heal-Module.md)
-: This action is used to **heal** the mob.
-
-[**item-display**](Item-Display-Module.md)
-: This action is used to create an **item-display** entity at the mob's location.
-
-[**kill**](Kill-Module.md)
-: This action is used to **kill** the mob.
-
-[**lifespan**](Lifespan-Module.md)
-: This action is used to **set** the mob's **lifespan**. The mob will **die** after the **lifespan**.
-
-[**metamorphosis**](Metamorphosis-Module.md)
-: This action is used to **change** the mob's **type**.
-It removes the current entity and replaces it with the new one only if the new entity has enough space to spawn.
-
-[**on-ground**](On-Ground-Module.md)
-: This action is used to **set** the mob **on the ground**.
-You can configure an offset to set the mob at a specific height.
-
-[**particle**](Particle-Module.md)
-: This action is used to **create** **particles** at the mob's location.
-
-[**remove**](Remove-Module.md)
-: This action is used to **remove** the mob.
-
-[**shoot**](Shoot-Module.md)
-: This action is used to make the mob **shoot** with a **weapon**.
-
-[**size**](Size-Module.md)
-: This action is used to **change** the mob's **size**. This action is only available for the **resizable** entities like the **slime**.
-
-[**sound**](Sound-Module.md)
-: This action is used to **play** a **sound** at the mob's location.
-
-[**spawn-at-player**](Spawn-At-Player-Module.md)
-: This action is used to **spawn** a **mob** at the nearest **player's location**.
-
-[**spawn**](Spawn-Module.md)
-: This action is used to **spawn** a **mob** at the mob's location.
-
-[**speed**](Speed-Module.md)
-: This action is used to **change** the mob's **speed**.
-
-[**spherical-shoot**](Spherical-Shoot-Module.md)
-: This action is used to make the mob **shoot** with a **weapon** in a **spherical** pattern.
-
-[**variable**](Variable-Module.md)
-: This action is used to **set** a **variable** to a **value**.
+| Category | Actions |
+|----------|---------|
+| General | [var](Variable-Module.md), [broadcast](Broadcast-Module.md), [drop](Drop-Module.md), [remove](Remove-Module.md), [sound](Sound-Module.md), [particle](Particle-Module.md), [explosion](Explosion-Module.md) |
+| Spawning &amp; shooting | [spawn](Spawn-Module.md), [player-spawn](Spawn-At-Player-Module.md), [shoot](Shoot-Module.md), [circular-shoot](Circular-Shoot-Module.md), [spherical-shoot](Spherical-Shoot-Module.md) |
+| Entity | [damage](Damage-Module.md), [heal](Heal-Module.md), [kill](Kill-Module.md), [burn](Burn-Module.md), [speed](Speed-Module.md), [size](Size-Module.md), [color](Colorable-Module.md), [on-ground](On-Ground-Module.md), [metamorphosis](Metamorphosis-Module.md), [adaptive](Adaptive-Module.md), [equipment](Equipment-Module.md), [lifespan](Lifespan-Module.md) |
+| Effects | [add-potion-effect](Add-Potion-Effect-Module.md), [remove-potion-effect](Remove-Potion-Effect-Module.md), [clear-potion-effect](Clear-Potion-Effect-Module.md), [add-custom-effect](Add-Custom-Effect-Module.md), [remove-custom-effect](Remove-Custom-Effect-Module.md), [clear-custom-effect](Clear-Custom-Effect-Module.md) |
+| Displays | [block-display](Block-Display-Module.md), [item-display](Item-Display-Module.md), [following-block-display](Following-Block-Display-Module.md) |
+| Bullet | [hsv](HSV-Module.md), [rgb](RGB-Module.md), [ricochet](Ricochet-Module.md) |
+| Loot crate | [open](Open-Module.md) |
+| Behavioral | [bee](Bee-Module.md), [explosive](Explosive-Module.md), [fire-trail](Fire-Trail-Module.md), [leap](Leap-Module.md), [cloud](Cloud-Module.md), [external-call](External-Call-Module.md) |

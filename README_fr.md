@@ -115,7 +115,7 @@ Si un joueur perd tous ses points de vie, il s'évanouira. Les autres joueurs au
 
 ### Compatibilité
 
-Shotcave est développé en utilisant la bibliothèque Java Spigot pour Minecraft version 1.20.1. Il est possible de l'adapter à des versions plus anciennes si nécessaire.
+Shotcave est développé en utilisant la bibliothèque Java Spigot pour Minecraft version 26.2. Il est possible de l'adapter à d'autres versions si nécessaire.
 
 ### Pack de ressources
 

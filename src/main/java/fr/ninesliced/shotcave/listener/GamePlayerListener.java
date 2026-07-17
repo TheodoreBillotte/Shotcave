@@ -19,6 +19,7 @@ import fr.ninesliced.shotcave.manager.CollectibleManager;
 import fr.ninesliced.shotcave.api.object.entity.IGameEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
 import fr.ninesliced.shotcave.config.PluginConfig;
+import fr.ninesliced.shotcave.game.GamePlayer;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.EntityManager;
 import fr.ninesliced.shotcave.manager.GameManager;
@@ -52,10 +53,9 @@ public class GamePlayerListener implements Listener {
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
-        if (gamePlayer == null)
+        if (gamePlayer == null || !gamePlayer.isAlive())
             return;
 
-        player.setRespawnLocation(player.getLocation(), true);
         event.setKeepInventory(true);
         event.setKeepLevel(true);
         event.getDrops().clear();
@@ -72,7 +72,12 @@ public class GamePlayerListener implements Listener {
         Location deathLocation = event.getEntity().getLocation();
         gamePlayer.faintPlayer(killer);
         player.spigot().respawn();
-        Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> player.teleport(deathLocation), 4);
+        Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> {
+            if (!player.isOnline() || GameManager.getInstance().getGamePlayer(player) != gamePlayer || !gamePlayer.isGhost())
+                return;
+            gamePlayer.enableGhostMode();
+            player.teleport(deathLocation);
+        }, 4);
     }
 
     @EventHandler
@@ -169,6 +174,9 @@ public class GamePlayerListener implements Listener {
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         if (gamePlayer == null)
             return;
+        if (gamePlayer instanceof GamePlayer concreteGamePlayer)
+            concreteGamePlayer.rebindPlayer(player);
+
         IGame game = gamePlayer.getGame();
         player.setGameMode(game.getStructure().getGameMode());
         game.getScoreboard().addPlayer(player);
@@ -178,6 +186,8 @@ public class GamePlayerListener implements Listener {
             game.teleportToLevel(player);
             gamePlayer.killPlayer(null);
         }
+
+        synchronizeGhostVisibility(game, gamePlayer, player);
     }
 
     @EventHandler
@@ -186,22 +196,42 @@ public class GamePlayerListener implements Listener {
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
         if (gamePlayer == null)
             return;
-        if (gamePlayer.getGame().getState() != GameState.IN_GAME) {
-            gamePlayer.getGame().removePlayer(gamePlayer.getPlayer());
-            return;
-        }
 
         if (gamePlayer.getState() == PlayerState.SPECTATOR) {
             gamePlayer.getGame().removeSpectator(player);
             return;
         }
 
-//        if (gamePlayer.getState() == PlayerState.FAINTED || gamePlayer.getState() == PlayerState.REVIVING) {
-//            gamePlayer.getCorpse().getRunnable().stop();
-//        }
+        if (gamePlayer.getGame().getState() != GameState.IN_GAME) {
+            gamePlayer.getGame().removePlayer(player);
+            return;
+        }
+
         gamePlayer.killPlayer(null);
+        gamePlayer.disableGhostMode();
 
         gamePlayer.setState(PlayerState.OFFLINE);
+    }
+
+    private static void synchronizeGhostVisibility(IGame game, IGamePlayer joiningGamePlayer, Player joiningPlayer) {
+        game.getPlayers().forEach(otherGamePlayer -> synchronizeGhostVisibility(joiningGamePlayer, joiningPlayer, otherGamePlayer));
+        game.getSpectators().forEach(otherGamePlayer -> synchronizeGhostVisibility(joiningGamePlayer, joiningPlayer, otherGamePlayer));
+    }
+
+    private static void synchronizeGhostVisibility(IGamePlayer joiningGamePlayer, Player joiningPlayer, IGamePlayer otherGamePlayer) {
+        Player otherPlayer = otherGamePlayer.getPlayer();
+        if (otherPlayer == null || otherPlayer.getUniqueId().equals(joiningPlayer.getUniqueId()))
+            return;
+
+        if (otherGamePlayer.isGhost())
+            joiningPlayer.hidePlayer(Shotcave.instance, otherPlayer);
+        else
+            joiningPlayer.showPlayer(Shotcave.instance, otherPlayer);
+
+        if (joiningGamePlayer.isGhost())
+            otherPlayer.hidePlayer(Shotcave.instance, joiningPlayer);
+        else
+            otherPlayer.showPlayer(Shotcave.instance, joiningPlayer);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -212,7 +242,7 @@ public class GamePlayerListener implements Listener {
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(event.getPlayer());
         if (gamePlayer == null)
             return;
-        if (gamePlayer.isDead()) {
+        if (gamePlayer.isGhost()) {
             event.setCancelled(true);
             return;
         }
@@ -290,27 +320,30 @@ public class GamePlayerListener implements Listener {
             return;
 
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(event.getPlayer());
-        if (gamePlayer == null) return;
+        if (gamePlayer == null || gamePlayer.isGhost()) return;
 
         IGame game = gamePlayer.getGame();
         if (game == null) return;
 
         MazeInfo mazeInfo = game.getGenerationInfos().get(game.getCurrentLevel());
-        Location dungeonLoc = game.getDungeonSpawn().clone();
         if (mazeInfo == null) return;
+        ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
+        int roomSize = level.getGenerator().getRoomSize();
+        Location levelOrigin = game.getDungeonSpawn().clone().add(mazeInfo.offset());
+        levelOrigin.setY(mazeInfo.entrance().y);
 
-        Vector2i relativePos = new Vector2i((block.getX() - dungeonLoc.getBlockX()) / 4, (block.getZ() - dungeonLoc.getBlockZ()) / 4);
+        Vector2i relativePos = new Vector2i(
+                Math.floorDiv(block.getX() - levelOrigin.getBlockX(), roomSize),
+                Math.floorDiv(block.getZ() - levelOrigin.getBlockZ(), roomSize)
+        );
         if (relativePos.x < 0 || relativePos.y < 0 || relativePos.x >= mazeInfo.maze().length || relativePos.y >= mazeInfo.maze().length ||
                 mazeInfo.maze()[relativePos.y][relativePos.x] != GenerationRoomType.DOOR)
             return;
 
-        ILevel level = game.getStructure().getLevels().get(game.getCurrentLevel());
-        MazeInfo info = game.getGenerationInfos().get(game.getCurrentLevel());
         IRoom room = level.getRooms()[RoomType.DOOR_OPEN.ordinal()].getFirst();
 
         int rotation = getRotation(relativePos, mazeInfo);
-        dungeonLoc.setY(info.entrance().y);
-        level.getGenerator().spawnRoom(game, room, rotation, dungeonLoc, relativePos.x, relativePos.y);
+        level.getGenerator().spawnRoom(game, room, rotation, levelOrigin, relativePos.x, relativePos.y);
         block.getWorld().playSound(block.getLocation(), Sound.BLOCK_IRON_DOOR_OPEN, 1, 1);
         Bukkit.getScheduler().runTask(Shotcave.instance, () -> block.setType(Material.AIR));
 

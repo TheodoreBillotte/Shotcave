@@ -44,7 +44,7 @@ public class WeaponListener implements Listener {
 
         Player player = event.getPlayer();
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
-        if (gamePlayer == null)
+        if (gamePlayer == null || gamePlayer.isGhost())
             return;
 
         IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);
@@ -67,7 +67,7 @@ public class WeaponListener implements Listener {
 
         Player player = event.getPlayer();
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
-        if (gamePlayer == null)
+        if (gamePlayer == null || gamePlayer.isGhost())
             return;
 
         IWeaponObject weapon = WeaponManager.getInstance().getWeapon(gamePlayer);

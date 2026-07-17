@@ -4,8 +4,8 @@ import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.game.ILevel;
 import fr.ninesliced.shotcave.api.generation.rooms.GenerationRoomType;
 import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
-import jline.internal.Nullable;
 import org.bukkit.Location;
+import org.jetbrains.annotations.Nullable;
 
 public interface INaturalSpawn {
 

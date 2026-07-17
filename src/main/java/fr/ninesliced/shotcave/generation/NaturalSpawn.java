@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.generation;
 
 import fr.ninesliced.shotcave.Shotcave;
+import fr.ninesliced.shotcave.api.game.GameState;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.generation.ILevelFloor;
 import fr.ninesliced.shotcave.api.generation.INaturalSpawn;
@@ -11,10 +12,10 @@ import fr.ninesliced.shotcave.api.object.entity.IGameConfigurableEntity;
 import fr.ninesliced.shotcave.api.object.entity.IMobConfig;
 import fr.ninesliced.shotcave.tool.EntityUtil;
 import fr.ninesliced.shotcave.tool.Recti;
-import jline.internal.Nullable;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
 public class NaturalSpawn implements INaturalSpawn {
@@ -58,7 +59,7 @@ public class NaturalSpawn implements INaturalSpawn {
     }
 
     public void spawnMobs(IGame game, MazeInfo generation, Location loc) {
-        Location spawnLoc = loc.clone().add(generation.offset());
+        Location spawnLoc = loc.clone();
 
         Bukkit.getScheduler().runTaskAsynchronously(Shotcave.instance, () -> {
             GenerationRoomType roomType;
@@ -84,6 +85,8 @@ public class NaturalSpawn implements INaturalSpawn {
                             Location blockLoc = spawnLoc.clone().add(ix * roomSize + x, 0, iz * roomSize + z);
                             final GenerationRoomType finalRoomType = roomType;
                             Bukkit.getScheduler().runTask(Shotcave.instance, () -> {
+                                if (game.getState() != GameState.IN_GAME || game.getLevel() != level)
+                                    return;
                                 for (int floor = 0; floor < floors; floor++)
                                     spawnMob(game, blockLoc, floor, finalRoomType);
                             });

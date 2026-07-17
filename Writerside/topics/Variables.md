@@ -26,7 +26,7 @@ There are four types of variables:
 
 ### Global Variables
 Global variables are used to store data that is accessible from anywhere in the game.
-They contain game information, like much game information, like the game's name and player count.
+They contain game information, like the game's name and player count.
 
 #### Variables List (Game)
 | Variable Name                  | Type    | Description                                                       |
@@ -78,7 +78,17 @@ They contain information about the mob's health, damage, and behavior.
 | **entity_knockback**   | Double  | The **knockback resistance** of the mob.                            |
 | **entity_range**       | Double  | The **target range** of the mob.                                    |
 | **entity_show_health** | Boolean | Indicates whether the mob's **health bar** is shown or not.         |
-| **entity_elements**    | List    | The **elements** of the mob. The values are coma-separated strings. |
+| **entity_elements**    | List    | The **elements** of the mob. The values are comma-separated strings. |
+
+### Prefixed variables
+Many events expose another entity under a **prefix**, such as `victim_`, `damager_`, `target_`,
+`ally_`, `enemy_`, `player_`, `killer_`, `shooter_` or `source_`. Each prefix provides the same base
+fields as the entity list above (`<prefix>_type`, `<prefix>_uuid`, `<prefix>_name`, `<prefix>_boss`,
+`<prefix>_important`, `<prefix>_alive`).
+
+> Living-entity stats such as `_health`, `_max_health` and `_damage` exist **only** under the mob's own
+> `entity_` prefix. `victim_health` or `target_health`, for example, are not available.
+> {style="warning"}
 
 ### Event Variables
 Event variables are used to store data that is specific to an event.

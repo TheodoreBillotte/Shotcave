@@ -36,11 +36,13 @@ public class GameManager implements IGameManager {
 
     public void removeGame(IGame game) {
         game.getPlayers().forEach(p -> GameManager.getInstance().removePlayer(p));
+        game.getSpectators().forEach(p -> GameManager.getInstance().removePlayer(p));
         game.getPlayers().clear();
-        games.remove(game.getHost().getName());
+        game.getSpectators().clear();
+        boolean removed = games.remove(game.getHost().getName(), game);
 
         Player player = game.getHost().getPlayer();
-        if (player != null) {
+        if (removed && player != null) {
             player.sendMessage("§cThe game has been deleted, you can start a new one.");
         }
     }

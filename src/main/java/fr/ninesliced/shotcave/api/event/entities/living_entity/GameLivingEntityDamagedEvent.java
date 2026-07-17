@@ -3,8 +3,8 @@ package fr.ninesliced.shotcave.api.event.entities.living_entity;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import jline.internal.Nullable;
 import org.bukkit.event.Cancellable;
+import org.jetbrains.annotations.Nullable;
 
 public class GameLivingEntityDamagedEvent extends GameLivingEntityEvent implements Cancellable {
     private final DamageReason reason;

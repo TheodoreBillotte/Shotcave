@@ -37,10 +37,12 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
     private final IGameLivingEntity killer;
 
     private final IGame game;
+    private boolean stopped;
 
     public CorpseRunnable(IGamePlayer player, IGameLivingEntity killer, ArmorStand armorStand, double deathTime, long faintDuration, Location deathLocation) {
         this.faintedPlayer = player;
         this.game = player.getGame();
+        this.stopped = false;
         this.playerUUID = player.getOfflinePlayer().getUniqueId();
         this.killer = killer;
 
@@ -68,6 +70,10 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
     }
 
     public void stop() {
+        if (this.stopped)
+            return;
+        this.stopped = true;
+
         this.armorStand.remove();
         this.progressBar.remove();
         this.cancel();
@@ -78,6 +84,9 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
 
     @Override
     public void run() {
+        if (this.stopped)
+            return;
+
         // Sanity checks
         if (faintedPlayer == null || faintedPlayer.getGame() == null) {
             this.stop();
@@ -94,7 +103,7 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
                     !nearbyPlayer.getUniqueId().equals(playerUUID))
             ) continue;
             IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(nearbyPlayer);
-            if (gamePlayer == null || gamePlayer.isDead())
+            if (gamePlayer == null || gamePlayer.getGame() != game || !gamePlayer.isAlive())
                 continue;
 
             nearbySneakingPlayers.add(gamePlayer);
@@ -113,14 +122,17 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
             double playerReviveBeginning = entry.getValue();
             IGamePlayer reviver = entry.getKey();
 
-            if (playerReviveBeginning != -1L && reviver != null && !reviver.isDead()) {
-                hasPlayerReviving = true;
+            if (playerReviveBeginning != -1L && reviver != null && reviver.isAlive()) {
                 double reviveProgress = System.currentTimeMillis() - playerReviveBeginning;
                 String reviveProgressBar = UIManager.getBar(reviveProgress, getReviveTimeMillis(reviver), 30);
 
                 // Set title for reviver
                 Player playerReviver = reviver.getPlayer();
-                if (playerReviver == null) continue;
+                if (playerReviver == null) {
+                    entry.setValue(-1L);
+                    continue;
+                }
+                hasPlayerReviving = true;
                 playerReviver.sendTitle(
                     reviveProgressBar,
                     Text.format(
@@ -138,7 +150,6 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
 
                 // Revive fainted player
                 if (reviveProgress >= getReviveTimeMillis(reviver)) {
-                    faintedPlayer.setState(PlayerState.ALIVE);
                     revivePlayer(reviver);
                     this.stop();
                     return;
@@ -187,7 +198,6 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
 
         player.resetTitle();
         faintedPlayer.revive(reviver, deathLocation);
-        faintedPlayer.setState(PlayerState.ALIVE);
     }
 
     private void updateCrouchTimers(ArrayList<IGamePlayer> nearbySneakingPlayers) {
@@ -197,11 +207,11 @@ public class CorpseRunnable extends BukkitRunnable implements ICorpseRunnable {
             if (nearbySneakingPlayers.contains(gamePlayer)) {
                 if (player.isSneaking()) {
                     // New reviving player
-                    if (this.revivingPlayers.get(gamePlayer) == -1L)
+                    if (this.revivingPlayers.getOrDefault(gamePlayer, -1L) == -1L)
                         this.revivingPlayers.put(gamePlayer, System.currentTimeMillis());
                 } else {
                     // Remove non-sneaking player that is no longer sneaking
-                    if (this.revivingPlayers.get(gamePlayer) != -1L)
+                    if (this.revivingPlayers.getOrDefault(gamePlayer, -1L) != -1L)
                         this.revivingPlayers.put(gamePlayer, -1L);
                 }
             } else {

@@ -1,10 +1,10 @@
 package fr.ninesliced.shotcave.tool;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.level.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Projectile;
+import org.bukkit.entity.ThrowableProjectile;
 import org.bukkit.inventory.ItemStack;
 
 import java.lang.reflect.InvocationTargetException;
@@ -30,11 +30,8 @@ public class VersionMapper {
 
     public static void changeProjectile(Projectile projectile, ItemStack item)
     {
-        try {
-            ((ThrowableItemProjectile) projectile.getClass().getMethod("getHandle").invoke(projectile)).setItem(itemStackToNMS(item));
-        } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
-            throw new RuntimeException(e);
-        }
+        if (projectile instanceof ThrowableProjectile throwableProjectile)
+            throwableProjectile.setItem(item);
     }
 
     public static net.minecraft.world.item.ItemStack itemStackToNMS(ItemStack itemStack) {

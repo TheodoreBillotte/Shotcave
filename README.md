@@ -135,7 +135,7 @@ If a player loses all their health, they will faint. Other players will then hav
 
 ### Compatibility
 
-Shotcave is made using the Java Spigot Library for Minecraft version 1.20.1. It might be possible to adapt it for older versions if needed.
+Shotcave is made using the Java Spigot library for Minecraft version 26.2. It might be possible to adapt it for other versions if needed.
 
 ### Resource pack
 
@@ -182,4 +182,3 @@ With these modules you can modify the dungeon generation as you wish, like the g
 #### Entity Modules
 With these modules you can fully customize the mob behavior, like the TNT Zombie who, when killed, explodes and explodes if he takes explosion damage.
 Entity modules are like an event wrapper but much more easy-to-use for game designers because they can be modified from the entity's configuration. If an entity contains a module, this module is enabled for this kind of entity.
-

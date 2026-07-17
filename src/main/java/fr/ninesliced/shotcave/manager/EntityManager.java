@@ -12,11 +12,11 @@ import fr.ninesliced.shotcave.object.entity.GameEnemy;
 import fr.ninesliced.shotcave.object.entity.GameEntity;
 import fr.ninesliced.shotcave.tool.DataContainer;
 import fr.ninesliced.shotcave.tool.LoggerUtil;
-import jline.internal.Nullable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 public class EntityManager implements IEntityManager {
 

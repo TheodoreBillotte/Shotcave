@@ -23,6 +23,6 @@ mob:
         broadcast: "Hello :)"
       10-15:
         # if you want a different cooldown for this phase, you can add a `cooldown` key
-        cooldown: 5 * 20 # 10 seconds = 200 ticks
+        cooldown: 5 * 20 # 5 seconds = 100 ticks
         broadcast: "Goodbye :)"
 ```

@@ -70,7 +70,7 @@ public class PlayerCommand implements CommandExecutor, TabCompleter {
                     return false;
                 }
                 player.sendMessage("game: " + gamePlayer.getGame().getHost().getName());
-                player.sendMessage("is ghost: " + gamePlayer.isDead());
+                player.sendMessage("is ghost: " + gamePlayer.isGhost());
                 player.sendMessage("state: " + gamePlayer.getState());
             }
             case "revive" -> {

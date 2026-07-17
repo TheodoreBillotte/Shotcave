@@ -21,6 +21,7 @@ import fr.ninesliced.shotcave.exception.CannotWearArmorException;
 import fr.ninesliced.shotcave.exception.NotAGameEntityException;
 import fr.ninesliced.shotcave.game.death.Corpse;
 import fr.ninesliced.shotcave.game.death.CorpseSummoner;
+import fr.ninesliced.shotcave.game.util.PlayerMobConfig;
 import fr.ninesliced.shotcave.manager.ArmorManager;
 import fr.ninesliced.shotcave.manager.GameManager;
 import fr.ninesliced.shotcave.manager.WeaponManager;
@@ -55,7 +56,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     public GamePlayer(Player player, Game game) throws NotAGameEntityException {
         super(player, game);
 
-        this.player = player;
+        this.player = Bukkit.getOfflinePlayer(player.getUniqueId());
         this.game = game;
         this.state = PlayerState.ALIVE;
         this.corpse = null;
@@ -64,6 +65,15 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     public IGame getGame() {
         return game;
+    }
+
+    public void rebindPlayer(Player player) {
+        if (!this.player.getUniqueId().equals(player.getUniqueId()))
+            throw new IllegalArgumentException("Cannot rebind GamePlayer to a different player");
+
+        rebindLivingEntity(player);
+        if (this.mobConfig instanceof PlayerMobConfig playerMobConfig)
+            playerMobConfig.rebindPlayer(player);
     }
 
     public OfflinePlayer getOfflinePlayer() {
@@ -109,7 +119,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (!(entity instanceof Player player))
             return false;
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
-        return gamePlayer != null && gamePlayer.isDead();
+        return gamePlayer != null && gamePlayer.isGhost();
     }
 
     public void setState(PlayerState state) {
@@ -118,9 +128,14 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
     public void faintPlayer(IGameLivingEntity killer) {
         Player player = getPlayer();
-        if (player == null) return;
+        if (player == null || !isAlive()) return;
+
         this.state = PlayerState.FAINTED;
         this.corpse = CorpseSummoner.onFaint(this, killer);
+        if (this.corpse == null) {
+            killPlayer(killer);
+            return;
+        }
 
         if (this.game.getPlayers().size() > 1)
             this.game.broadcast(Text.format("game.player-fainted", player.getDisplayName(), CorpseSummoner.DEF_FAINT_TIME_MILLIS / 1000));
@@ -154,17 +169,19 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
     public void killPlayer(@Nullable IGameLivingEntity killer) {
-        Player player = getPlayer();
-        if (player == null) return;
+        PlayerState previousState = this.state;
         this.setState(PlayerState.DEAD);
-        if (this.corpse != null)
-            this.corpse.getRunnable().stop();
-        this.corpse = null;
 
-        enableGhostMode();
-        player.hidePlayer(Shotcave.instance, player);
+        clearCorpse();
 
-        Bukkit.getPluginManager().callEvent(new GamePlayerDeathEvent(this, killer));
+        Player player = getPlayer();
+        if (player != null) {
+            player.getInventory().clear();
+            enableGhostMode();
+        }
+
+        if (previousState != PlayerState.DEAD && previousState != PlayerState.OFFLINE)
+            Bukkit.getPluginManager().callEvent(new GamePlayerDeathEvent(this, killer));
     }
 
     public void revive(@Nullable IGamePlayer reviver, Location reviveLocation) {
@@ -172,8 +189,6 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     }
 
     public void revive(@Nullable IGamePlayer reviver, Location reviveLocation, double reviveHealth) {
-        this.state = PlayerState.ALIVE;
-
         Player player = getPlayer();
         if (player == null) {
             LoggerUtil.warning("GamePlayer.revive: attempt to revive offline player");
@@ -182,7 +197,14 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
         Player reviverPlayer = reviver == null ? null : reviver.getPlayer();
 
-        player.setHealth(reviveHealth);
+        if (this.corpse != null) {
+            player.getInventory().setContents(this.corpse.getInventory());
+            clearCorpse();
+        }
+
+        reset();
+        player.setHealth(Math.min(reviveHealth, EntityUtil.getMaxHeath(player)));
+
         if (reviverPlayer != null) {
             game.broadcast(Text.format("game.player-revived", player.getName(), reviver.getName()));
             player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 20 * 10, 4, false, false));
@@ -190,14 +212,6 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
             reviverPlayer.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1, false, false));
         }
 
-        if (this.corpse != null) {
-            player.getInventory().setContents(this.corpse.getInventory());
-            this.corpse.getRunnable().stop();
-            this.corpse = null;
-        }
-
-        disableGhostMode();
-        reset();
         player.teleport(reviveLocation);
 
         Bukkit.getPluginManager().callEvent(new GamePlayerReviveEvent(this, reviver));
@@ -217,6 +231,11 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
     @Override
     public boolean isDead() {
         return this.state == PlayerState.DEAD;
+    }
+
+    @Override
+    public boolean isGhost() {
+        return this.state != PlayerState.ALIVE;
     }
 
 //    public static boolean isAttackable(Player player) {
@@ -269,11 +288,11 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
         hideToAllPlayers();
 
-        this.state = PlayerState.DEAD;
-
         Bukkit.getScheduler().runTaskLater(Shotcave.instance, () -> {
+            if (!player.isOnline() || !isGhost())
+                return;
             for (Entity entity : player.getWorld().getEntities()) {
-                if (entity instanceof Mob mob && mob.getTarget() != null && mob.getTarget().getUniqueId() == player.getUniqueId())
+                if (entity instanceof Mob mob && mob.getTarget() != null && mob.getTarget().getUniqueId().equals(player.getUniqueId()))
                     mob.setTarget(null);
             }
         }, 3);
@@ -300,7 +319,7 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
         if (player == null) return;
         this.game.forAllTotalGamePlayers(gamePlayer -> {
             Player onlinePlayer = gamePlayer.getPlayer();
-            if (onlinePlayer == null)
+            if (onlinePlayer == null || onlinePlayer.getUniqueId().equals(player.getUniqueId()))
                 return;
             onlinePlayer.hidePlayer(Shotcave.instance, player);
         });
@@ -312,10 +331,17 @@ public class GamePlayer extends GameAlly implements IGamePlayer {
 
         this.game.forAllTotalGamePlayers(gamePlayer -> {
             Player onlinePlayer = gamePlayer.getPlayer();
-            if (onlinePlayer == null)
+            if (onlinePlayer == null || onlinePlayer.getUniqueId().equals(player.getUniqueId()))
                 return;
             onlinePlayer.showPlayer(Shotcave.instance, player);
         });
+    }
+
+    private void clearCorpse() {
+        Corpse oldCorpse = this.corpse;
+        this.corpse = null;
+        if (oldCorpse != null)
+            oldCorpse.getRunnable().stop();
     }
 
     public PlayerState getState() {

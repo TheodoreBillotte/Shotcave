@@ -25,6 +25,11 @@ public class InventoryListener implements Listener {
     public void uiMenuClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player))
             return;
+        IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
+        if (gamePlayer != null && gamePlayer.isGhost()) {
+            event.setCancelled(true);
+            return;
+        }
 
         ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null)
@@ -64,8 +69,12 @@ public class InventoryListener implements Listener {
         int hotbarSlot = event.getHotbarButton();
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
 
-        if (gamePlayer == null || gamePlayer.isDead())
+        if (gamePlayer == null)
             return;
+        if (gamePlayer.isGhost()) {
+            event.setCancelled(true);
+            return;
+        }
         if (player.getGameMode().equals(GameMode.CREATIVE))
             return;
         int maxWeapons = gamePlayer.getGame().getStructure().getMaxWeapons();

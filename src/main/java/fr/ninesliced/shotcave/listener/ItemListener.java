@@ -69,7 +69,7 @@ public class ItemListener implements Listener {
     public void itemInteracted(PlayerInteractEvent event) {
         Player player = event.getPlayer();
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
-        if (gamePlayer == null || gamePlayer.isDead())
+        if (gamePlayer == null || gamePlayer.isGhost())
             return;
 
         RayTraceResult result = player.getWorld().rayTraceEntities(
@@ -123,7 +123,9 @@ public class ItemListener implements Listener {
 
         // Check if player is not ghost
         IGamePlayer gamePlayer = GameManager.getInstance().getGamePlayer(player);
-        if (gamePlayer == null || gamePlayer.isDead()) {
+        if (gamePlayer == null)
+            return;
+        if (gamePlayer.isGhost()) {
             event.setCancelled(true);
             return;
         }

@@ -7,8 +7,11 @@ import fr.ninesliced.shotcave.variables.VariableValue;
 import io.lumine.mythic.api.mobs.MythicMob;
 import io.lumine.mythic.bukkit.BukkitAdapter;
 import io.lumine.mythic.bukkit.MythicBukkit;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Entity;
@@ -31,11 +34,11 @@ public class EntityUtil {
     }
 
     public static net.minecraft.world.entity.EntityType<?> getNMSEntityType(EntityType type) {
-        try {
-            return (net.minecraft.world.entity.EntityType<?>) net.minecraft.world.entity.EntityType.class.getField(type.name()).get(null);
-        } catch (IllegalAccessException | NoSuchFieldException e) {
+        NamespacedKey key = type.getKeyOrNull();
+        if (key == null)
             return null;
-        }
+
+        return BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.fromNamespaceAndPath(key.getNamespace(), key.getKey()));
     }
 
     /*

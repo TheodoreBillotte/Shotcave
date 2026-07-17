@@ -54,6 +54,9 @@ public interface IDungeonGenerator {
     void spawnBarriers(GenerationRoomType[][] maze, Location loc, int i, int j, Material toReplace, Material material);
 
     void clean(IGame game, Location location, Vector offset);
+    default void clean(IGame game, Location location, Vector offset, GenerationRoomType[][] maze) {
+        clean(game, location, offset);
+    }
     void cleanRoom(IRoom room, Location location, Vector2i pos);
 
     void findNewDir(Vector2i mov);

@@ -2,6 +2,7 @@ package fr.ninesliced.shotcave.config;
 
 import fr.ninesliced.shotcave.Shotcave;
 import fr.ninesliced.shotcave.api.event.entities.GameEntitySpawnEvent;
+import fr.ninesliced.shotcave.api.game.GameState;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.object.entity.*;
 import fr.ninesliced.shotcave.api.object.module.ModuleContainer;
@@ -142,7 +143,7 @@ public class MobConfig extends ModuleContainer implements IMobConfig {
     }
 
     public IGameConfigurableEntity spawn(Location loc, IGame game, boolean isBoss, IGameEntity summoner, boolean isImportant) {
-         if (loc.getWorld() == null)
+        if (game == null || game.getState() == GameState.ENDING || loc.getWorld() == null)
             return null;
 
         EntityType type = EntityType.UNKNOWN;

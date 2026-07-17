@@ -3,7 +3,7 @@ package fr.ninesliced.shotcave.api.event.entities.living_entity;
 import fr.ninesliced.shotcave.api.event.enums.DamageReason;
 import fr.ninesliced.shotcave.api.object.entity.IGameLivingEntity;
 import fr.ninesliced.shotcave.api.object.entity.IGamePlayer;
-import jline.internal.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class GameLivingEntityDeathEvent extends GameLivingEntityEvent {
     private final IGamePlayer killer; // TODO: should be a GameAlly

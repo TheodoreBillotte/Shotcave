@@ -1,6 +1,7 @@
 package fr.ninesliced.shotcave.generation;
 
 import fr.ninesliced.shotcave.Shotcave;
+import fr.ninesliced.shotcave.api.game.GameState;
 import fr.ninesliced.shotcave.api.game.IGame;
 import fr.ninesliced.shotcave.api.generation.BossRoomInfo;
 import fr.ninesliced.shotcave.api.generation.MazeInfo;
@@ -149,15 +150,32 @@ public class DungeonGenerator implements IDungeonGenerator {
             }
         }
 
+        if (game.getState() == GameState.ENDING)
+            return info;
+
+        // Register the exact per-game maze before any main-thread block task can run.
+        // Cleanup can then always account for rooms spawned by this scheduler.
+        game.getGenerationInfos().add(info);
+        if (game.getState() == GameState.ENDING)
+            return info;
+
         Location roomsLoc = location.clone().add(offset);
         new GenerationScheduler(game, this, roomsToSpawn, maze, roomsLoc, info.bossRoomInfo())
                 .runTaskTimer(Shotcave.instance, 0, 1);
         return info;
     }
 
+    @Override
     public void clean(IGame game, Location location, Vector offset) {
+        MazeInfo info = level.getMazeInfo();
+        if (info != null)
+            clean(game, location, offset, info.maze());
+    }
+
+    @Override
+    public void clean(IGame game, Location location, Vector offset, GenerationRoomType[][] maze) {
         Location loc = location.clone().add(offset);
-        new CleanScheduler(game, this, loc).runTaskTimer(Shotcave.instance, 0, 1);
+        new CleanScheduler(game, this, maze, loc).runTaskTimer(Shotcave.instance, 0, 1);
     }
 
     private int getRoomRotation(GenerationRoomType[][] maze, int i, int j, RoomType type) {
@@ -580,6 +598,11 @@ public class DungeonGenerator implements IDungeonGenerator {
 
         @Override
         public void run() {
+            if (game.getState() == GameState.ENDING) {
+                this.cancel();
+                return;
+            }
+
             if (roomsToSpawn.isEmpty()) {
                 generator.spawnBossRoom(game, bossRoomInfo, roomsLoc, false);
                 game.levelGenerated();
@@ -606,10 +629,10 @@ public class DungeonGenerator implements IDungeonGenerator {
         private int x = 0;
         private int z = 0;
 
-        public CleanScheduler(IGame game, DungeonGenerator generator, Location location) {
+        public CleanScheduler(IGame game, DungeonGenerator generator, GenerationRoomType[][] maze, Location location) {
             this.maxPerTick = Math.max(1, 5000 / (generator.getRoomSize() * generator.getRoomSize() * generator.getRoomHeight()));
             this.generator = generator;
-            this.maze = generator.level.getMazeInfo().maze();
+            this.maze = maze;
             this.size = maze.length;
             this.location = location;
             this.game = game;
@@ -617,7 +640,6 @@ public class DungeonGenerator implements IDungeonGenerator {
 
         @Override
         public void run() {
-            GenerationRoomType[][] maze = this.generator.level.getMazeInfo().maze();
             for (int i = 0; i < maxPerTick; i++) {
                 if (x >= size) {
                     x = 0;

@@ -12,8 +12,8 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
 public class GameEntity implements IGameEntity {
-    protected final Entity entity;
-    protected final DataContainer data;
+    protected Entity entity;
+    protected DataContainer data;
     protected final IGame game;
 
     protected boolean isBoss = false;
@@ -88,10 +88,7 @@ public class GameEntity implements IGameEntity {
     @Override
     public void remove() {
         entity.remove();
-        game.getEntities().forEach(e -> {
-            if (e != null && e.getEntity().getUniqueId().equals(entity.getUniqueId()))
-                game.removeEntity(e);
-        });
+        game.removeEntity(this);
 
         if (isBoss() && this instanceof IGameLivingEntity)
             game.removeBoss((IGameLivingEntity) this);
@@ -134,5 +131,10 @@ public class GameEntity implements IGameEntity {
 
     public ContextVariables getContextVariables() {
         return contextVariables;
+    }
+
+    protected void rebindEntity(Entity entity) {
+        this.entity = entity;
+        this.data = new DataContainer(entity);
     }
 }
